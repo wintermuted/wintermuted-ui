@@ -16,7 +16,7 @@ Import `Accordion` from `@wintermuted/ui-react` (version `2.0.2`); CSS package v
 
 **Required library props:** `title: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/accordion.css`
 
@@ -35,7 +35,7 @@ Import `ActionDisclosure` from `@wintermuted/ui-react` (version `2.0.2`); CSS pa
 
 **Required library props:** `title: React.ReactNode`; `children: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/action-disclosure.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -54,7 +54,7 @@ Import `Alert` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/alert.css`
 
@@ -73,7 +73,7 @@ Import `Badge` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/badge.css`
 
@@ -92,7 +92,7 @@ Import `Breadcrumbs` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** `items: readonly BreadcrumbItem[]`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/nav.css`
 
@@ -111,7 +111,7 @@ Import `Button` from `@wintermuted/ui-react` (version `2.0.2`); CSS package vers
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -130,7 +130,7 @@ Import `Card` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versio
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -149,7 +149,7 @@ Import `CardBody` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -168,7 +168,7 @@ Import `CardFooter` from `@wintermuted/ui-react` (version `2.0.2`); CSS package 
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -187,7 +187,7 @@ Import `CardHeader` from `@wintermuted/ui-react` (version `2.0.2`); CSS package 
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -206,7 +206,7 @@ Import `CardText` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -225,7 +225,7 @@ Import `CardTitle` from `@wintermuted/ui-react` (version `2.0.2`); CSS package v
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -244,7 +244,7 @@ Import `ColorPicker` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** `value: string`; `groups: readonly ColorGroup[]`; `onSelect: (value: string, group: string, index: number) => void`; `onChange: (value: string) => void`; `label: string`; `inputLabel: string`; `hexLabel: string`; `invalidLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/color-picker.css`
 
@@ -263,7 +263,7 @@ Import `Dialog` from `@wintermuted/ui-react` (version `2.0.2`); CSS package vers
 
 **Required library props:** `open: boolean`; `onClose: () => void`; `title: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/dialog.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -282,7 +282,7 @@ Import `FacetFilter` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** `label: string`; `options: readonly FacetOption<Value>[]`; `selected: readonly Value[]`; `onChange: (selected: Value[]) => void`; `available: boolean`; `emptyLabel: string`; `reset: { label: string; count: number; selected: boolean; onSelect: () => void }`; `moreLabel: string`; `fewerLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/checkbox-filter.css`
 
@@ -301,7 +301,7 @@ Import `FieldGroup` from `@wintermuted/ui-react` (version `2.0.2`); CSS package 
 
 **Required library props:** `label: React.ReactNode`; `children: React.ReactElement`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -320,7 +320,7 @@ Import `FilterPanel` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** `children: React.ReactNode`; `search: React.ReactNode`; `labels: { toggle: string; panel: string; title: string; dismiss: string; close: string }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/filter-panel.css`, `@wintermuted/ui-theme/styles/components/view-header.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -339,7 +339,7 @@ Import `Input` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versi
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -358,7 +358,7 @@ Import `LanguageSelector` from `@wintermuted/ui-react` (version `2.0.2`); CSS pa
 
 **Required library props:** `options: readonly LanguageOption[]`; `value: string`; `onChange: (value: string) => void`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/language-selector.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -377,7 +377,7 @@ Import `ListGroup` from `@wintermuted/ui-react` (version `2.0.2`); CSS package v
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/list-group.css`
 
@@ -396,7 +396,7 @@ Import `ListItem` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/list-group.css`
 
@@ -415,7 +415,7 @@ Import `LoadStatus` from `@wintermuted/ui-react` (version `2.0.2`); CSS package 
 
 **Required library props:** `issues: readonly LoadIssue[]`; `labels: { retry: string; loading: string }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/load-status.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -436,7 +436,7 @@ Import `Menu` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versio
 
 **Required library props:** `label: React.ReactNode`; `items: MenuItem[]`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/menu.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -455,7 +455,7 @@ Import `MultiSelect` from `@wintermuted/ui-react-select` (version `0.1.2`); CSS 
 
 **Required library props:** None.
 
-No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react-select/src/components/MultiSelect.tsx).
+No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react-select/src/components/MultiSelect.tsx).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/search-select.css`
 
@@ -474,7 +474,7 @@ Import `Nav` from `@wintermuted/ui-react` (version `2.0.2`); CSS package version
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/nav.css`
 
@@ -493,7 +493,7 @@ Import `NumberStepper` from `@wintermuted/ui-react` (version `2.0.2`); CSS packa
 
 **Required library props:** `value: number`; `min: number`; `max: number`; `step: number`; `onChange: (value: number) => void`; `label: string`; `decreaseLabel: string`; `increaseLabel: string`; `valueLabel: string`; `decreaseIcon: React.ReactNode`; `increaseIcon: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/number-stepper.css`, `@wintermuted/ui-theme/styles/components/button.css`, `@wintermuted/ui-theme/styles/components/tooltip.css`
 
@@ -512,7 +512,7 @@ Import `PageHeader` from `@wintermuted/ui-react` (version `2.0.2`); CSS package 
 
 **Required library props:** `title: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/view-header.css`
 
@@ -531,7 +531,7 @@ Import `PreviewImage` from `@wintermuted/ui-react` (version `2.0.2`); CSS packag
 
 **Required library props:** `src: string | null`; `alt: string`; `fallbackLabel: string`; `fallback: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/gallery.css`
 
@@ -550,7 +550,7 @@ Import `ProgressBar` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/progress.css`
 
@@ -569,7 +569,7 @@ Import `RankedBarList` from `@wintermuted/ui-react` (version `2.0.2`); CSS packa
 
 **Required library props:** `items: readonly RankedBarItem[]`; `label: string`; `empty: React.ReactNode`; `maximum: number`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/ranked-bar-list.css`
 
@@ -588,7 +588,7 @@ Import `RefreshAction` from `@wintermuted/ui-react` (version `2.0.2`); CSS packa
 
 **Required library props:** `loading: boolean`; `error: boolean`; `onRefresh: React.MouseEventHandler<HTMLButtonElement>`; `labels: { idle: React.ReactNode; loading: React.ReactNode; retry: React.ReactNode }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -607,7 +607,7 @@ Import `Select` from `@wintermuted/ui-react` (version `2.0.2`); CSS package vers
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -626,7 +626,7 @@ Import `SortableTableHeader` from `@wintermuted/ui-react` (version `2.0.2`); CSS
 
 **Required library props:** `column: Key`; `label: string`; `active: boolean`; `direction: "asc" | "desc"`; `onSort: (column: Key) => void`; `onDirection: (column: Key) => void`; `directionLabel: string`; `directionIcon: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/table.css`
 
@@ -645,7 +645,7 @@ Import `Spinner` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ver
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/spinner.css`
 
@@ -664,7 +664,7 @@ Import `StatCard` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ve
 
 **Required library props:** `label: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/stat-card.css`
 
@@ -683,7 +683,7 @@ Import `Table` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/table.css`
 
@@ -702,7 +702,7 @@ Import `Tabs` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versio
 
 **Required library props:** `items: TabItem[]`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/tab-bar.css`
 
@@ -721,7 +721,7 @@ Import `ThemeProvider` from `@wintermuted/ui-react` (version `2.0.2`); CSS packa
 
 **Required library props:** `children: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** None for this context-only component.
 
@@ -740,7 +740,7 @@ Import `ThemeSelect` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -759,7 +759,7 @@ Import `Toast` from `@wintermuted/ui-react` (version `2.0.2`); CSS package versi
 
 **Required library props:** `open: boolean`; `message: React.ReactNode`; `onDismiss: () => void`; `dismissLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/toast.css`
 
@@ -778,7 +778,7 @@ Import `ToggleGroup` from `@wintermuted/ui-react` (version `2.0.2`); CSS package
 
 **Required library props:** `options: readonly ToggleOption<Value>[]`; `value: Value`; `onChange: (value: Value) => void`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/toggle-group.css`
 
@@ -797,7 +797,7 @@ Import `Tooltip` from `@wintermuted/ui-react` (version `2.0.2`); CSS package ver
 
 **Required library props:** `text: string`; `children: React.ReactElement`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/tooltip.css`
 

@@ -11,7 +11,7 @@ Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(valu
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/components/NumberStepper.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/NumberStepper.tsx)
 
 ## Selection and dependencies
 
