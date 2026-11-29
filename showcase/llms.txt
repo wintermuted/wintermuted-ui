@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `ca381f0ea3bfa9bfdddae294ac6f55a56c403a52`.
+Documentation kind: **source**. Source revision: `52b87c43ecfb900049128b515b1e97f9b1fabb74`.
 - `@wintermuted/ui-theme@2.0.2`
 - `@wintermuted/ui-react@2.0.2`
 - `@wintermuted/ui-react-select@0.1.2`
@@ -29,6 +29,7 @@ Documentation kind: **source**. Source revision: `ca381f0ea3bfa9bfdddae294ac6f55
 - [Removed exports and consumer migration](./agent-docs/migration.md)
 - [Task-oriented recipes with complete imports and application-owned state](./agent-docs/recipes.md)
 - [Theme preferences and SSR](./agent-docs/theming.md): Initialization, hydration, storage keys, and CSP.
+- [Generated modular CSS imports](./agent-docs/css-imports.md): Complete component snippets, transitive dependencies, and deduplicated compositions; aggregate CSS is the simpler safe alternative.
 
 ## Components
 

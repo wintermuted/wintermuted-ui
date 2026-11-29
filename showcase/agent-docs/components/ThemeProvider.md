@@ -13,8 +13,14 @@ Related exports in this contract: [ThemeSelect](./ThemeSelect.md).
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ThemeProvider.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ThemeProvider.tsx)
 
 ## Selection and dependencies
 
 [Catalog entry](../component-catalog.md#themeprovider) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+Context-only; no own CSS. Styled descendants still require their styles.
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load `@wintermuted/ui-theme/index.css` once instead.

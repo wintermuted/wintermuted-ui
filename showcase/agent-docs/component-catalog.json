@@ -1,6 +1,246 @@
 {
   "schemaVersion": 1,
   "description": "Component selection catalog for this deployment's source, not a guarantee of published npm availability. Relative URLs resolve from this catalog under agent-docs/.",
+  "css": {
+    "aggregate": "@wintermuted/ui-theme/index.css",
+    "tokens": "@wintermuted/ui-theme/styles/tokens.css",
+    "base": "@wintermuted/ui-theme/styles/base.css",
+    "stylesheets": [
+      {
+        "importPath": "@wintermuted/ui-theme/styles/tokens.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/base.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/card.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/button.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/badge.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/tag.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/list.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/separator.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/side-nav.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/stat-card.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/tab-bar.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/modal.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/empty-state.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/file-upload.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/view-header.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/layout.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/inline-panel.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/checkbox-filter.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/chart.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/gallery.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/toggle.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/slider.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/toggle-group.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/toast.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/code-block.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/alert.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/spinner.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/progress.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/field.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/list-group.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/table.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/nav.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/accordion.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/menu.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/tooltip.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/dialog.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/search-select.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/color-picker.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/ranked-bar-list.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/number-stepper.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/language-selector.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/filter-panel.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/load-status.css",
+        "imports": [
+          "@wintermuted/ui-theme/styles/components/spinner.css"
+        ]
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components/action-disclosure.css",
+        "imports": []
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/styles/components.css",
+        "imports": [
+          "@wintermuted/ui-theme/styles/components/card.css",
+          "@wintermuted/ui-theme/styles/components/button.css",
+          "@wintermuted/ui-theme/styles/components/badge.css",
+          "@wintermuted/ui-theme/styles/components/tag.css",
+          "@wintermuted/ui-theme/styles/components/list.css",
+          "@wintermuted/ui-theme/styles/components/separator.css",
+          "@wintermuted/ui-theme/styles/components/side-nav.css",
+          "@wintermuted/ui-theme/styles/components/stat-card.css",
+          "@wintermuted/ui-theme/styles/components/tab-bar.css",
+          "@wintermuted/ui-theme/styles/components/modal.css",
+          "@wintermuted/ui-theme/styles/components/empty-state.css",
+          "@wintermuted/ui-theme/styles/components/file-upload.css",
+          "@wintermuted/ui-theme/styles/components/view-header.css",
+          "@wintermuted/ui-theme/styles/components/layout.css",
+          "@wintermuted/ui-theme/styles/components/inline-panel.css",
+          "@wintermuted/ui-theme/styles/components/checkbox-filter.css",
+          "@wintermuted/ui-theme/styles/components/chart.css",
+          "@wintermuted/ui-theme/styles/components/gallery.css",
+          "@wintermuted/ui-theme/styles/components/toggle.css",
+          "@wintermuted/ui-theme/styles/components/slider.css",
+          "@wintermuted/ui-theme/styles/components/toggle-group.css",
+          "@wintermuted/ui-theme/styles/components/toast.css",
+          "@wintermuted/ui-theme/styles/components/code-block.css",
+          "@wintermuted/ui-theme/styles/components/alert.css",
+          "@wintermuted/ui-theme/styles/components/spinner.css",
+          "@wintermuted/ui-theme/styles/components/progress.css",
+          "@wintermuted/ui-theme/styles/components/field.css",
+          "@wintermuted/ui-theme/styles/components/list-group.css",
+          "@wintermuted/ui-theme/styles/components/table.css",
+          "@wintermuted/ui-theme/styles/components/nav.css",
+          "@wintermuted/ui-theme/styles/components/accordion.css",
+          "@wintermuted/ui-theme/styles/components/menu.css",
+          "@wintermuted/ui-theme/styles/components/tooltip.css",
+          "@wintermuted/ui-theme/styles/components/dialog.css",
+          "@wintermuted/ui-theme/styles/components/search-select.css",
+          "@wintermuted/ui-theme/styles/components/color-picker.css",
+          "@wintermuted/ui-theme/styles/components/ranked-bar-list.css",
+          "@wintermuted/ui-theme/styles/components/number-stepper.css",
+          "@wintermuted/ui-theme/styles/components/language-selector.css",
+          "@wintermuted/ui-theme/styles/components/filter-panel.css",
+          "@wintermuted/ui-theme/styles/components/load-status.css",
+          "@wintermuted/ui-theme/styles/components/action-disclosure.css"
+        ]
+      },
+      {
+        "importPath": "@wintermuted/ui-theme/index.css",
+        "imports": [
+          "@wintermuted/ui-theme/styles/tokens.css",
+          "@wintermuted/ui-theme/styles/base.css",
+          "@wintermuted/ui-theme/styles/components.css"
+        ]
+      }
+    ]
+  },
   "components": [
     {
       "name": "Accordion",
@@ -18,7 +258,7 @@
         "inherited": [
           "Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, \"title\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "AccordionProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -31,6 +271,18 @@
           "@wintermuted/ui-theme/styles/components/accordion.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/accordion.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/accordion.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/accordion.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Keep the summary title noninteractive; use ActionDisclosure for a separate header action.",
@@ -40,13 +292,13 @@
       ],
       "contract": "Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior.",
       "documentation": "./components/Accordion.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Accordion.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Accordion.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Accordion.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Accordion.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -77,7 +329,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ActionDisclosureProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -91,6 +343,20 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/action-disclosure.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/action-disclosure.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/action-disclosure.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Keep title noninteractive, choose headingLevel, and put secondary controls in action or the panel. Host owns post-render focus.",
@@ -100,13 +366,13 @@
       ],
       "contract": "Required `title` and children; optional `headingLevel` 2-6 (default 3), `headingId`, `defaultExpanded` (default true), `onCollapse()`, decorative `indicator`, `className`, `classNames: {header?,heading?,action?}`. Stable unique panel IDs; keyboard heading button toggles mounted hidden children. Optional `action: {label,icon?,buttonRef?,onClick}` is a sibling Button, never nested in the trigger. Collapse callback runs before scheduling hiding; the action schedules expansion then calls its callback. Post-render focus and domain cleanup belong to the host.",
       "documentation": "./components/ActionDisclosure.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ActionDisclosure.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ActionDisclosure.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ActionDisclosure.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ActionDisclosure.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -138,7 +404,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLDivElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "AlertProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -151,6 +417,18 @@
           "@wintermuted/ui-theme/styles/components/alert.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/alert.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/alert.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/alert.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Default role=status is nonurgent; use role=alert only for urgent messages.",
@@ -160,13 +438,13 @@
       ],
       "contract": "`tone`: neutral, info, success, warning, danger. Alert defaults to `role=\"status\"`; opt into `role=\"alert\"` for urgent messages.",
       "documentation": "./components/Alert.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Alert.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Alert.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Alert.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Alert.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -206,7 +484,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLSpanElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "BadgeProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -219,6 +497,18 @@
           "@wintermuted/ui-theme/styles/components/badge.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/badge.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/badge.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/badge.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Include readable status text rather than conveying meaning only through color.",
@@ -228,13 +518,13 @@
       ],
       "contract": "`tone`: neutral, info, success, warning, danger. Alert defaults to `role=\"status\"`; opt into `role=\"alert\"` for urgent messages.",
       "documentation": "./components/Badge.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Badge.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Badge.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Badge.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Badge.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -269,7 +559,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "BreadcrumbsProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -282,6 +572,18 @@
           "@wintermuted/ui-theme/styles/components/nav.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/nav.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/nav.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/nav.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply navigation label and unique stable IDs; custom link renderers own current-link ARIA.",
@@ -290,13 +592,13 @@
       ],
       "contract": "Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current=\"page\"`; custom link renderers own current-link ARIA. Optional additive `className`.",
       "documentation": "./components/Breadcrumbs.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Breadcrumbs.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Breadcrumbs.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Breadcrumbs.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Breadcrumbs.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -320,7 +622,7 @@
         "inherited": [
           "React.ButtonHTMLAttributes<HTMLButtonElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ButtonProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -333,6 +635,18 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply an accessible name for icon-only buttons; icons are decorative.",
@@ -342,13 +656,13 @@
       ],
       "contract": "Native button; defaults to `type=\"button\"`. `variant`: primary, secondary, ghost, danger, success, warning, link. Optional `size=\"sm\"` and decorative `icon`. Supply an accessible name for icon-only buttons.",
       "documentation": "./components/Button.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Button.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Button.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Button.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Button.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -377,7 +691,7 @@
       "purpose": "Group related content in a semantic section.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"section\">"
         ],
@@ -392,6 +706,18 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Keep section headings meaningful.",
@@ -401,13 +727,13 @@
       ],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/Card.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Card.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Card.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -444,7 +770,7 @@
       "purpose": "Contain a card's main content.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"div\">"
         ],
@@ -459,19 +785,31 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Use semantic controls and text within the slot.",
       "alternatives": [],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/CardBody.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/CardBody.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/CardBody.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -508,7 +846,7 @@
       "purpose": "Group a card's footer content and actions.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"footer\">"
         ],
@@ -523,19 +861,31 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Name each action; load styles for composed controls separately.",
       "alternatives": [],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/CardFooter.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/CardFooter.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/CardFooter.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -572,7 +922,7 @@
       "purpose": "Provide a card's header slot.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"header\">"
         ],
@@ -587,6 +937,18 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Preserve the surrounding heading hierarchy.",
@@ -595,13 +957,13 @@
       ],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/CardHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/CardHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/CardHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -638,7 +1000,7 @@
       "purpose": "Provide paragraph copy within a card.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"p\">"
         ],
@@ -653,19 +1015,31 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Do not place block-level content inside the default paragraph.",
       "alternatives": [],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/CardText.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/CardText.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/CardText.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -702,7 +1076,7 @@
       "purpose": "Provide a card heading (h3 by default).",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"h3\">"
         ],
@@ -717,6 +1091,18 @@
           "@wintermuted/ui-theme/styles/components/card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Use as to match the document's heading hierarchy.",
@@ -725,13 +1111,13 @@
       ],
       "contract": "Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.",
       "documentation": "./components/CardTitle.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/CardTitle.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/CardTitle.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -802,7 +1188,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ColorPickerProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -815,6 +1201,18 @@
           "@wintermuted/ui-theme/styles/components/color-picker.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/color-picker.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/color-picker.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/color-picker.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply all labels and errors; draftValue and onDraftChange must be provided together.",
@@ -824,13 +1222,13 @@
       ],
       "contract": "Controlled six-digit hex `value`, labeled `groups`/choices, `onSelect(value,groupId,index)`, `onChange(value)`, optional Enter-only `onCommit(value)`. Required `label`, `inputLabel`, `hexLabel`, `invalidLabel`; optional unique `inputId`, `disabled`, `placement` (above/right), `className`, `triggerClassName`. Supply `draftValue` and `onDraftChange` together to retain unfinished drafts across unmounts. Invalid drafts stay visible with an associated error; valid blur normalizes without firing `onCommit`. Escape, outside click and swatch selection close the popup.",
       "documentation": "./components/ColorPicker.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ColorPicker.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ColorPicker.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ColorPicker.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ColorPicker.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -871,7 +1269,7 @@
         "inherited": [
           "Omit<React.DialogHTMLAttributes<HTMLDialogElement>, \"open\" | \"onClose\" | \"title\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "DialogProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -885,6 +1283,20 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/dialog.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/dialog.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/dialog.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.",
@@ -894,13 +1306,13 @@
       ],
       "contract": "Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.",
       "documentation": "./components/Dialog.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Dialog.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Dialog.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Dialog.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Dialog.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -959,7 +1371,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "FacetFilterProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -972,6 +1384,18 @@
           "@wintermuted/ui-theme/styles/components/checkbox-filter.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/checkbox-filter.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/checkbox-filter.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/checkbox-filter.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply all labels and reset copy; keep selected zero-count options enabled/visible when users must remove them.",
@@ -981,13 +1405,13 @@
       ],
       "contract": "Supplied `options: {value,label,count,disabled?,hidden?}[]`, `selected`, `onChange(values)`, availability and empty/expansion copy. Separate `reset: {label,count,selected,onSelect}`: `all` is an ordinary value. Callers compute counts and keep selected zero-count options enabled/visible if they should remain removable.",
       "documentation": "./components/FacetFilter.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/FacetFilter.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/FacetFilter.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/FacetFilter.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/FacetFilter.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1024,7 +1448,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "FieldGroupProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1037,19 +1461,31 @@
           "@wintermuted/ui-theme/styles/components/field.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/field.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Custom controls must forward input ID and ARIA props; provide error live-region semantics when needed.",
       "alternatives": [],
       "contract": "Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`. Hint and error render independently and simultaneously; both rendered IDs merge with the control's existing `aria-describedby`. Omitted IDs are generated. Errors set `aria-invalid`; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props to their input. Error content can supply its own alert semantics; no live region is imposed.",
       "documentation": "./components/FieldGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/FieldGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/FieldGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/FieldGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/FieldGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1092,7 +1528,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "FilterPanelProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1107,6 +1543,22 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/view-header.css",
+            "@wintermuted/ui-theme/styles/components/filter-panel.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/view-header.css",
+            "@wintermuted/ui-theme/styles/components/filter-panel.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/view-header.css\";\nimport \"@wintermuted/ui-theme/styles/components/filter-panel.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply all labels and labeled search/child controls. No focus trap, initial focus move, or scroll lock; use Dialog for modality.",
@@ -1117,13 +1569,13 @@
       ],
       "contract": "Required search node, children and `labels: {toggle,panel,title,dismiss,close}`; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality.",
       "documentation": "./components/FilterPanel.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/FilterPanel.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/FilterPanel.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/FilterPanel.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/FilterPanel.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1140,7 +1592,7 @@
       "purpose": "Use a native input with native attributes and refs.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"input\">"
         ],
@@ -1155,6 +1607,18 @@
           "@wintermuted/ui-theme/styles/components/field.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/field.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Associate a visible label or accessible name; choose an appropriate input type.",
@@ -1164,13 +1628,13 @@
       ],
       "contract": "Native input/select attributes and refs, including controlled or default values. Select takes native option children.",
       "documentation": "./components/Input.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Input.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Input.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Input.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Input.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1213,7 +1677,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "LanguageSelectorProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1227,6 +1691,20 @@
           "@wintermuted/ui-theme/styles/components/field.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css",
+            "@wintermuted/ui-theme/styles/components/language-selector.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css",
+            "@wintermuted/ui-theme/styles/components/language-selector.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/field.css\";\nimport \"@wintermuted/ui-theme/styles/components/language-selector.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply a group label and meaningful option labels; caller owns translation updates.",
@@ -1236,13 +1714,13 @@
       ],
       "contract": "Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates.",
       "documentation": "./components/LanguageSelector.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/LanguageSelector.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/LanguageSelector.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/LanguageSelector.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/LanguageSelector.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1271,7 +1749,7 @@
       "purpose": "Group divided list rows.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"ul\">"
         ],
@@ -1286,6 +1764,18 @@
           "@wintermuted/ui-theme/styles/components/list-group.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/list-group.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/list-group.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/list-group.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Preserve ul/ol and li semantics when using as.",
@@ -1295,13 +1785,13 @@
       ],
       "contract": "Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current=\"page\"` on active links. Compose grid/flex layout in your application.",
       "documentation": "./components/ListGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ListGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ListGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ListGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ListGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1326,7 +1816,7 @@
       "purpose": "Provide an item in a ListGroup.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"li\">"
         ],
@@ -1341,6 +1831,18 @@
           "@wintermuted/ui-theme/styles/components/list-group.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/list-group.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/list-group.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/list-group.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Use inside an appropriate list; name interactive children.",
@@ -1349,13 +1851,13 @@
       ],
       "contract": "Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current=\"page\"` on active links. Compose grid/flex layout in your application.",
       "documentation": "./components/ListItem.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ListItem.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ListItem.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ListGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ListGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1390,7 +1892,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "LoadStatusProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1406,6 +1908,21 @@
         "transitive": [
           "@wintermuted/ui-theme/styles/components/spinner.css"
         ],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/load-status.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/spinner.css",
+            "@wintermuted/ui-theme/styles/components/load-status.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/load-status.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply retry/loading labels. Errors announce as alerts; warnings as status. Name help controls independently.",
@@ -1416,13 +1933,13 @@
       ],
       "contract": "Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. Help receives the exact space-joined messages and `\"error\"`/`\"warning\"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures.",
       "documentation": "./components/LoadStatus.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/LoadStatus.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/LoadStatus.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/LoadStatus.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/LoadStatus.stories.tsx",
         "examples": [
           {
             "name": "Idle",
@@ -1475,7 +1992,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "MenuProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1489,6 +2006,20 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/menu.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/menu.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/menu.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Name the trigger and items. Use Nav for ordinary persistent navigation.",
@@ -1498,13 +2029,13 @@
       ],
       "contract": "`label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav.",
       "documentation": "./components/Menu.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Menu.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Menu.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Menu.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Menu.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1529,7 +2060,7 @@
           "react-select Props<Option, IsMulti, Group>"
         ],
         "type": "MultiSelectProps",
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react-select/src/components/MultiSelect.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react-select/src/components/MultiSelect.tsx",
         "note": "No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control."
       },
       "css": {
@@ -1541,6 +2072,18 @@
           "@wintermuted/ui-theme/styles/components/search-select.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/search-select.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/search-select.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/search-select.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.",
@@ -1551,14 +2094,14 @@
       ],
       "contract": "MultiSelect forwards react-select props and preserves typed options, groups,\ncallbacks, custom components, and refs exposed through those props. It defaults\nto multi-value selection; pass `isMulti={false}` for single selection. Supply an\naccessible label through `aria-label`, `aria-labelledby`, or an associated label\nand `inputId`. `inputId` takes precedence over the fallback `id`.\n\nThe adapter provides a stable generated instance ID, the `wm-search-select` class,\nand CSS-variable styles that follow Wintermuted theme changes, including open\nmenus. Consumer `styles` overrides are merged over the theme styles. Explicit\n`instanceId`, `className`, and other react-select props remain supported.",
       "documentation": "./components/MultiSelect.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react-select/src/components/MultiSelect.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react-select/src/components/MultiSelect.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0",
         "react-select": "^5.8.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/MultiSelect.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/MultiSelect.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1583,7 +2126,7 @@
       "purpose": "Contain navigation links without owning routing.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"nav\">"
         ],
@@ -1598,6 +2141,18 @@
           "@wintermuted/ui-theme/styles/components/nav.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/nav.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/nav.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/nav.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Label navigation landmarks and mark the current link with aria-current.",
@@ -1607,13 +2162,13 @@
       ],
       "contract": "Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current=\"page\"` on active links. Compose grid/flex layout in your application.",
       "documentation": "./components/Nav.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Nav.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Nav.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Nav.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Nav.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1676,7 +2231,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "NumberStepperProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1691,6 +2246,22 @@
           "@wintermuted/ui-theme/styles/components/tooltip.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/tooltip.css",
+            "@wintermuted/ui-theme/styles/components/number-stepper.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css",
+            "@wintermuted/ui-theme/styles/components/tooltip.css",
+            "@wintermuted/ui-theme/styles/components/number-stepper.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";\nimport \"@wintermuted/ui-theme/styles/components/tooltip.css\";\nimport \"@wintermuted/ui-theme/styles/components/number-stepper.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply group/button/value labels and decorative icons; use positive finite step and valid bounds.",
@@ -1699,13 +2270,13 @@
       ],
       "contract": "Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right.",
       "documentation": "./components/NumberStepper.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/NumberStepper.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/NumberStepper.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/NumberStepper.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/NumberStepper.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1740,7 +2311,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "PageHeaderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1753,6 +2324,18 @@
           "@wintermuted/ui-theme/styles/components/view-header.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/view-header.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/view-header.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/view-header.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Title renders h1; applications own the document heading hierarchy.",
@@ -1762,13 +2345,13 @@
       ],
       "contract": "Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy.",
       "documentation": "./components/PageHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/PageHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/PageHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/PageHeader.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/PageHeader.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1811,7 +2394,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "PreviewImageProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1824,6 +2407,18 @@
           "@wintermuted/ui-theme/styles/components/gallery.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/gallery.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/gallery.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/gallery.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply alt and fallbackLabel; caller owns meaningful descriptions and image sizing.",
@@ -1832,13 +2427,13 @@
       ],
       "contract": "Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides.",
       "documentation": "./components/PreviewImage.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/PreviewImage.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/PreviewImage.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/PreviewImage.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/PreviewImage.stories.tsx",
         "examples": [
           {
             "name": "Missing",
@@ -1862,7 +2457,7 @@
         "inherited": [
           "React.ProgressHTMLAttributes<HTMLProgressElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ProgressBarProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1875,6 +2470,18 @@
           "@wintermuted/ui-theme/styles/components/progress.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/progress.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/progress.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/progress.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply label or a native label/ARIA association; use finite values and a positive maximum.",
@@ -1883,13 +2490,13 @@
       ],
       "contract": "Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw.",
       "documentation": "./components/ProgressBar.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ProgressBar.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ProgressBar.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ProgressBar.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ProgressBar.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1932,7 +2539,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "RankedBarListProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1945,6 +2552,18 @@
           "@wintermuted/ui-theme/styles/components/ranked-bar-list.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/ranked-bar-list.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/ranked-bar-list.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/ranked-bar-list.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply label, empty state, unique stable IDs, and formatted value labels; caller ranks data.",
@@ -1954,13 +2573,13 @@
       ],
       "contract": "Supplied ordered `items: {id,label,value,valueLabel,color?}[]`, accessible `label`, optional `heading`, `empty`, `maximum`, and `minimumWidthPercent` (default 0). Stable unique IDs required. Widths clamp to 100%; zero maximum gives zero widths. Nonfinite/negative scales or values and minimum widths outside 0-100 throw. Callers rank and format data.",
       "documentation": "./components/RankedBarList.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/RankedBarList.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/RankedBarList.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/RankedBarList.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/RankedBarList.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2006,7 +2625,7 @@
           "Omit<ButtonProps, \"children\" | \"onClick\" | \"type\">",
           "React.ButtonHTMLAttributes<HTMLButtonElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "RefreshActionProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2019,6 +2638,18 @@
           "@wintermuted/ui-theme/styles/components/button.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/button.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/button.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply meaningful labels for all three states and an onRefresh handler.",
@@ -2028,13 +2659,13 @@
       ],
       "contract": "Required `loading`, `error`, `onRefresh(event)` and `labels: {idle,loading,retry}` accepting React nodes. Loading takes precedence and disables interaction; caller `disabled` is preserved. Composes Button with native props, styling, icons and forwarded ref; always `type=\"button\"` and `aria-busy` reflects loading.",
       "documentation": "./components/RefreshAction.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/RefreshAction.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/RefreshAction.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/RefreshAction.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/RefreshAction.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2063,7 +2694,7 @@
       "purpose": "Choose values with a native select and option children; no react-select peer.",
       "props": {
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"select\">"
         ],
@@ -2078,6 +2709,18 @@
           "@wintermuted/ui-theme/styles/components/field.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/field.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Associate a visible label or accessible name. Native multiple is available when search is unnecessary.",
@@ -2088,13 +2731,13 @@
       ],
       "contract": "Native input/select attributes and refs, including controlled or default values. Select takes native option children.",
       "documentation": "./components/Select.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Select.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Select.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Select.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Select.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2149,7 +2792,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "SortableTableHeaderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2162,19 +2805,31 @@
           "@wintermuted/ui-theme/styles/components/table.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/table.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/table.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/table.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Render directly in a table row, not inside another th; label direction actions. Caller sorts data.",
       "alternatives": [],
       "contract": "Renders a `th` with `scope=\"col\"` and `aria-sort`; do not nest it in another header. Supply `column`, `label`, `active`, `direction`, independent `onSort(column)`/`onDirection(column)`, `directionLabel` and decorative `directionIcon`. Callers sort the rows.",
       "documentation": "./components/SortableTableHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/SortableTableHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/SortableTableHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/SortableTableHeader.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/SortableTableHeader.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2202,7 +2857,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLSpanElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "SpinnerProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2215,6 +2870,18 @@
           "@wintermuted/ui-theme/styles/components/spinner.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/spinner.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/spinner.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/spinner.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply a context-specific label when Loading is insufficient.",
@@ -2224,13 +2891,13 @@
       ],
       "contract": "`label` defaults to Loading; status text stays available with reduced motion.",
       "documentation": "./components/Spinner.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Spinner.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Spinner.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Spinner.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Spinner.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2253,7 +2920,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "StatCardProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2266,6 +2933,18 @@
           "@wintermuted/ui-theme/styles/components/stat-card.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/stat-card.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/stat-card.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/stat-card.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply a meaningful label; do not convey metric status only through color.",
@@ -2275,13 +2954,13 @@
       ],
       "contract": "`label`, optional `value` (including zero), children, `tone` and `className`. Default uses the existing centered value-first stat card. `variant=\"compact\"` is a label-first, left-aligned metric with value-only tone.",
       "documentation": "./components/StatCard.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/StatCard.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/StatCard.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/StatCard.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/StatCard.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2313,7 +2992,7 @@
         "inherited": [
           "React.TableHTMLAttributes<HTMLTableElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "TableProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2326,6 +3005,18 @@
           "@wintermuted/ui-theme/styles/components/table.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/table.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/table.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/table.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Provide a caption or aria-label and native thead/tbody/th scope markup.",
@@ -2335,13 +3026,13 @@
       ],
       "contract": "Native table attributes/ref, optional `responsive` overflow region. Provide a caption or `aria-label`, and native thead/tbody/th scope markup.",
       "documentation": "./components/Table.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Table.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Table.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Table.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Table.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2374,7 +3065,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "TabsProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2387,6 +3078,18 @@
           "@wintermuted/ui-theme/styles/components/tab-bar.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/tab-bar.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/tab-bar.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/tab-bar.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply a label and unique stable item IDs; disabled tabs are skipped by keyboard navigation.",
@@ -2396,13 +3099,13 @@
       ],
       "contract": "Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right, Home/End skip disabled tabs. Inactive panels stay mounted and hidden.",
       "documentation": "./components/Tabs.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Tabs.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Tabs.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Tabs.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Tabs.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2429,7 +3132,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ThemeProviderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2439,19 +3142,25 @@
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [],
         "transitive": [],
+        "importPlan": {
+          "imports": [],
+          "resolvedStylesheets": [],
+          "includesBase": false,
+          "snippet": ""
+        },
         "note": "Context-only; no own CSS. Styled descendants still require their styles."
       },
       "accessibility": "Keep storage keys aligned with initialization; this context-only component renders no landmark or controls.",
       "alternatives": [],
       "contract": "See theme preferences below.",
       "documentation": "./components/ThemeProvider.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ThemeProvider.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ThemeProvider.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ThemeProvider.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ThemeProvider.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2471,7 +3180,7 @@
         "inherited": [
           "Omit<React.SelectHTMLAttributes<HTMLSelectElement>, \"value\" | \"defaultValue\" | \"onChange\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ThemeSelectProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2484,6 +3193,18 @@
           "@wintermuted/ui-theme/styles/components/field.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/field.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/field.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Use within ThemeProvider; supply a meaningful label when the default is insufficient.",
@@ -2493,13 +3214,13 @@
       ],
       "contract": "See theme preferences below.",
       "documentation": "./components/ThemeSelect.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ThemeSelect.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ThemeSelect.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ThemeSelect.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ThemeSelect.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2538,7 +3259,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ToastProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2551,6 +3272,18 @@
           "@wintermuted/ui-theme/styles/components/toast.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/toast.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/toast.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/toast.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply dismissLabel; applications own timers and must allow enough time to read and activate actions.",
@@ -2560,13 +3293,13 @@
       ],
       "contract": "Controlled `open`, supplied `message`, optional action node, `tone` (success default), `onDismiss()` and `dismissLabel`. Hidden notices are hidden and inert; applications own dismissal timers and navigation.",
       "documentation": "./components/Toast.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Toast.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Toast.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Toast.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Toast.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2609,7 +3342,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "ToggleGroupProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2622,6 +3355,18 @@
           "@wintermuted/ui-theme/styles/components/toggle-group.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/toggle-group.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/toggle-group.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/toggle-group.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "Supply group and option labels; do not rely on swatch color alone.",
@@ -2631,13 +3376,13 @@
       ],
       "contract": "Controlled `value`, `onChange(value)` and typed `options` with labels, icons, swatches and disabled flags. `appearance`: segmented (default), outline, swatches (separated buttons with round color chips); `orientation`: horizontal or vertical; optional `fullWidth`. Uses canonical toggle-group CSS.",
       "documentation": "./components/ToggleGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/ToggleGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/ToggleGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/ToggleGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/ToggleGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2680,7 +3425,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/interfaces.ts",
         "type": "TooltipProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2693,6 +3438,18 @@
           "@wintermuted/ui-theme/styles/components/tooltip.css"
         ],
         "transitive": [],
+        "importPlan": {
+          "imports": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/tooltip.css"
+          ],
+          "resolvedStylesheets": [
+            "@wintermuted/ui-theme/styles/tokens.css",
+            "@wintermuted/ui-theme/styles/components/tooltip.css"
+          ],
+          "includesBase": false,
+          "snippet": "import \"@wintermuted/ui-theme/styles/tokens.css\";\nimport \"@wintermuted/ui-theme/styles/components/tooltip.css\";"
+        },
         "note": "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets."
       },
       "accessibility": "One child must forward ARIA props. Never use as the only accessible name or include interactive tooltip content.",
@@ -2702,13 +3459,13 @@
       ],
       "contract": "`text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name.",
       "documentation": "./components/Tooltip.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/ui-react/src/components/Tooltip.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/ui-react/src/components/Tooltip.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/ca381f0ea3bfa9bfdddae294ac6f55a56c403a52/packages/storybook/src/stories/Tooltip.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/52b87c43ecfb900049128b515b1e97f9b1fabb74/packages/storybook/src/stories/Tooltip.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2725,7 +3482,7 @@
   "documentation": {
     "schemaVersion": 1,
     "kind": "source",
-    "sourceRevision": "ca381f0ea3bfa9bfdddae294ac6f55a56c403a52",
+    "sourceRevision": "52b87c43ecfb900049128b515b1e97f9b1fabb74",
     "sourceDirty": false,
     "packages": {
       "@wintermuted/ui-theme": {
