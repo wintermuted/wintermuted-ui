@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { environmentCases } from "./environment-cases.mjs";
 
 const cases = [
   { id: "components-button--playground", role: "button", name: "Save changes" },
@@ -18,10 +19,11 @@ const cases = [
     id: "components-multiselect--playground", role: "combobox", name: "Project teams",
     open: { key: "ArrowDown", role: "option", name: "Design" },
   },
+  ...environmentCases,
 ];
 
 for (const state of cases) {
-  test(state.id, async ({ page, request, baseURL }, testInfo) => {
+  test(state.snapshot ?? state.id, async ({ page, request, baseURL }, testInfo) => {
     const theme = testInfo.project.name.startsWith("dark-") ? "dark" : "light";
     const index = await request.get(new URL("index.json", baseURL).href);
     expect(index.ok(), "Storybook index must exist").toBe(true);
@@ -37,11 +39,17 @@ for (const state of cases) {
     });
     const url = new URL("iframe.html", baseURL);
     url.search = new URLSearchParams({ id: state.id, viewMode: "story", globals: `theme:${theme}` }).toString();
+    if (state.forcedColors) await page.emulateMedia({ forcedColors: "active" });
     const response = await page.goto(url.href);
     expect(response?.ok(), "Storybook canvas must exist").toBe(true);
+    if (state.documentDirection) {
+      await page.evaluate(direction => { document.documentElement.dir = direction; }, state.documentDirection);
+    }
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-    const control = page.getByRole(state.role, { name: state.name, exact: true });
+    const control = state.selector ? page.locator(state.selector) : page.getByRole(state.role, { name: state.name, exact: true });
     await expect(control).toBeVisible();
+    if (state.direction) await expect(control).toHaveCSS("direction", state.direction);
+    if (state.forcedColors) expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
     if (state.disabled) await expect(control).toBeDisabled();
     if (state.invalid) {
       await expect(control).toHaveAttribute("aria-invalid", "true");
@@ -52,12 +60,13 @@ for (const state of cases) {
       await page.keyboard.press(state.open.key);
       await expect(page.getByRole(state.open.role, { name: state.open.name, exact: true })).toBeVisible();
     }
+    if (state.prepare) await state.prepare(page, control);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, image => image.decode()));
     });
     // Capture the whole viewport: native top-layer dialogs and portaled menus must not be cropped out.
-    await expect(page).toHaveScreenshot(`${state.id}${state.open ? "-open" : ""}.png`);
+    await expect(page).toHaveScreenshot(`${state.snapshot ?? state.id}${state.open ? "-open" : ""}.png`);
     expect(errors, "Storybook canvas runtime or asset errors").toEqual([]);
   });
 }

@@ -278,6 +278,20 @@ with Enter, and MultiSelect Playground with its options open. This is bounded
 representative coverage, not a snapshot of every component or composed catalog.
 Whole-viewport capture includes portaled menus and the native dialog/backdrop.
 
+The additive environment cases in `visual/environment-cases.mjs` contribute
+**48 more screenshots** across those same four projects: canonical RTL Tabs,
+Slider and ToggleGroup with selected keyboard focus, each repeated under Chromium
+`forced-colors: active`; rectangular and circular Skeletons with reduced motion
+and no animation; and the open, input-focused Popover contextual form in ordinary,
+document RTL and forced-colors environments, plus its lower-edge placement story.
+The edge case asserts native top-layer visibility, viewport containment and
+flipping above the trigger. RTL cases assert computed direction; forced-colors
+cases assert the media query is active. Emulation does not change OS accessibility
+settings or replace a real Windows contrast-theme/manual assistive-technology review.
+Both source themes are retained under forced colors even when system-color output
+looks alike. These environment PNGs remain independent of expanded forms,
+density, responsive FilterPanel and recipe coverage.
+
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
 run in both React lanes; visual snapshots do not replace their assertions.
