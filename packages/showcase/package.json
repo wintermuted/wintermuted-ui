@@ -1,6 +1,6 @@
 {
   "name": "@wintermuted/showcase",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Versioned static documentation and React examples for Wintermuted UI.",
   "private": true,
   "type": "module",
