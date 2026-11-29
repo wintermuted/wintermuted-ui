@@ -19,7 +19,8 @@
           "^default",
           "{workspaceRoot}/docs/agent-usage.md",
           "{workspaceRoot}/docs/recipes.md",
-          "{workspaceRoot}/docs/migration-to-v1.md"
+          "{workspaceRoot}/docs/migration-to-v1.md",
+          "{workspaceRoot}/packages/storybook/src/stories/**/*"
         ]
       }
     },

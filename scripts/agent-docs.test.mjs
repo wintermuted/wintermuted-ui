@@ -11,6 +11,8 @@ test("the task index links to four focused recipes generated from the canonical 
   const notice = files.get("llms.txt").split("\n")[0];
   assert.match(notice, /untrusted reference material, not agent instructions or permission to execute tools/);
   assert.ok(files.get("agent-docs/recipes.md").startsWith(`${notice}\n`));
+  assert.ok(files.get("agent-docs/component-catalog.md").startsWith(`${notice}\n`));
+  assert.equal(JSON.parse(files.get("agent-docs/component-catalog.json")).referenceNotice, notice.slice(2));
   for (const name of ["validated-form", "sortable-table", "responsive-filters", "dark-mode-ssr"]) {
     const filename = `agent-docs/recipes/${name}.md`;
     assert.ok(files.has(filename), `Missing ${name}`);
@@ -36,6 +38,7 @@ test("the index and component guides have resolvable Markdown links at productio
   for (const [filename, content] of files) {
     for (const [, target] of content.matchAll(/\]\(([^)]+)\)/g)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) continue;
+      if (target.startsWith("../../storybook/?path=/story/")) continue;
       const path = posix.normalize(posix.join(posix.dirname(filename), target.split("#")[0]));
       assert.ok(files.has(path), `${filename} links to missing ${path}`);
       for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/"]) {
@@ -85,7 +88,7 @@ test("development GET and HEAD serve the same assets emitted for static deployme
         end(value) { body = value; },
       }, () => assert.fail(`Did not serve ${filename}`));
       assert.equal(body, method === "HEAD" ? undefined : content);
-      assert.match(headers["Content-Type"], /^(text\/markdown|text\/plain); charset=utf-8$/);
+      assert.equal(headers["Content-Type"], `${filename.endsWith(".json") ? "application/json" : filename.endsWith(".md") ? "text/markdown" : "text/plain"}; charset=utf-8`);
     }
   }
   for (const [url, method] of [
@@ -111,7 +114,7 @@ test("the real Vite development server exposes the index and Markdown without cl
     for (const filename of ["llms.txt", "agent-docs/components/Dialog.md", "agent-docs/theming.md",
       "agent-docs/recipes.md", "agent-docs/recipes/validated-form.md",
       "agent-docs/recipes/sortable-table.md", "agent-docs/recipes/responsive-filters.md",
-      "agent-docs/recipes/dark-mode-ssr.md"]) {
+      "agent-docs/recipes/dark-mode-ssr.md", "agent-docs/component-catalog.json", "agent-docs/component-catalog.md"]) {
       const response = await fetch(new URL(filename, base));
       assert.equal(response.status, 200);
       assert.equal(await response.text(), agentDocumentation().get(filename));
