@@ -3,8 +3,55 @@
   gap: var(--wm-density-gap, var(--wm-space-2));
 }
 
-.wm-field > label {
+.wm-field > label,
+.wm-field-label {
   font-weight: 600;
+  color: var(--wm-color-text);
+}
+
+.wm-textarea { resize: vertical; }
+
+.wm-checkbox,
+.wm-radio {
+  accent-color: var(--wm-color-accent);
+  width: var(--wm-space-4);
+  height: var(--wm-space-4);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.wm-checkbox:focus-visible,
+.wm-radio:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
+}
+
+.wm-checkbox:disabled,
+.wm-radio:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.wm-checkbox[aria-invalid="true"],
+.wm-radio[aria-invalid="true"] { outline: 2px solid var(--wm-color-danger); outline-offset: 2px; }
+
+.wm-radio-group {
+  display: grid;
+  gap: var(--wm-density-gap, var(--wm-space-2));
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.wm-radio-group > legend {
+  padding: 0;
+  margin-bottom: var(--wm-space-2);
+  font-weight: 600;
+}
+
+.wm-radio-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--wm-density-gap, var(--wm-space-2));
   color: var(--wm-color-text);
 }
 

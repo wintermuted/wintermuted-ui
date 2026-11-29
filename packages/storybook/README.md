@@ -41,7 +41,7 @@ catalog does not prevent local component development.
 
 ## Component coverage
 
-All 38 public React components are represented across 32 component groups. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
+All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.
 
@@ -57,6 +57,11 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | ListGroup, ListItem | Native and ordered lists, plus an item with status |
 | Nav | Active-section links without leaving Storybook |
 | Input | Labeled native input with synchronized value controls |
+| Textarea | Multiline editing, disabled and invalid states with FieldGroup |
+| Checkbox | Controlled native checked state and uncontrolled form reset |
+| RadioGroup | Native options, group-label associations, disabled and invalid states |
+| Switch | Controlled native switch and FieldGroup validation |
+| Slider | Controlled range/readout and uncontrolled native reset |
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |

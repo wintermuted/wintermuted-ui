@@ -65,6 +65,14 @@ RefreshAction uses button CSS alone.
 The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
 themes without changing the existing warning color or Button/Accordion defaults.
 
+The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
+`.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
+`toggle.css` owns Switch markup and `slider.css` owns the native range input.
+Load tokens and the relevant sheets for modular consumption, plus `field.css`
+when composing labeled hints/errors. No React or new stylesheet entry is required.
+Controls retain native semantics and visible focus/invalid/disabled states;
+toggle and slider transitions respect reduced motion.
+
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
 ## Scoped density
