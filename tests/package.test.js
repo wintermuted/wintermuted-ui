@@ -5,6 +5,26 @@ import { readFile, access } from "node:fs/promises";
 const root = new URL("../packages/ui-theme/", import.meta.url);
 const pkg = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
 
+test("consumer guidance has valid package-local README links and declared package files", async () => {
+  for (const project of ["ui-theme", "ui-react", "ui-react-select"]) {
+    const source = new URL(`../${project}/`, root);
+    const manifest = JSON.parse(await readFile(new URL("package.json", source), "utf8"));
+    const readme = await readFile(new URL("README.md", source), "utf8");
+    assert.match(readme, /\[consumer agent guide\]\(\.\/AGENTS\.md\)/, project);
+    assert.ok(manifest.files.includes("AGENTS.md"), project);
+    const guide = await readFile(new URL("AGENTS.md", source), "utf8");
+    for (const [, target] of guide.matchAll(/\]\((\.\/[^)]+)\)/g)) {
+      const [file, anchor] = target.split("#");
+      const content = await readFile(new URL(file, source), "utf8");
+      if (anchor) {
+        const headings = [...content.matchAll(/^#+ (.+)$/gm)].map(([, heading]) =>
+          heading.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s/g, "-"));
+        assert.ok(headings.includes(anchor), `${project}: ${target}`);
+      }
+    }
+  }
+});
+
 test("all exports exist and legacy CSS entry points remain CSS-only", async () => {
   for (const [name, target] of Object.entries(pkg.exports)) {
     for (const path of typeof target === "string" ? [target] : Object.values(target)) {
