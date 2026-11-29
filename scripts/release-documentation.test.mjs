@@ -14,7 +14,8 @@ test("sealing requires downloadable exact source artifacts and pins all document
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const repository = fileURLToPath(new URL("..", import.meta.url));
   for (const path of ["packages/ui-theme", "packages/ui-react", "packages/ui-react-select",
-    "packages/showcase/package.json", "packages/storybook/src/stories", "docs"]) {
+    "packages/showcase/package.json", "packages/showcase/src/examples/recipes",
+    "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });
   }
   const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "pipe", encoding: "utf8" });
@@ -46,6 +47,10 @@ test("sealing requires downloadable exact source artifacts and pins all document
     assert.ok(entry.stories.examples.every((story) => story.url.includes(`/blob/${sealed.sourceRevision}/`)));
   }
   assert.doesNotMatch(files.get("agent-docs/react.md"), /\/blob\/main\//);
+  for (const [recipe, component] of [["settings-form", "SettingsForm"], ["destructive-confirmation", "DestructiveConfirmation"]]) {
+    const source = readFileSync(join(root, `packages/showcase/src/examples/recipes/${component}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(files.get(`agent-docs/recipes/${recipe}.md`).includes(source));
+  }
   assert.match(files.get("llms.txt"), /Documentation kind: \*\*release\*\*/);
   const imports = files.get("agent-docs/css-imports.md");
   assert.ok(imports.includes(`source \`${sealed.sourceRevision}\``));

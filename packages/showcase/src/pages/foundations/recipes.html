@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/react.css" />
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <h2 class="page-title">Composition recipes</h2>
+        <p class="page-lead">Complete workflows assembled from existing components. Application code owns the data and decisions.</p>
+      </header>
+      <nav aria-label="Recipe workflows">
+        <a href="#settings">Settings form</a> · <a href="#search">Searchable list</a> ·
+        <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a>
+      </nav>
+      <p>These examples use neutral demo data and do not contact a server. See the
+        <a href="./agent-docs/recipes.md">canonical recipe guide and complete sources</a> for imports,
+        application boundaries, validation, and integration notes. Use <a href="../storybook/">Storybook</a>
+        to explore the Recipes group independently in light and dark themes.</p>
+      <section id="settings" class="react-doc-section" aria-labelledby="settings-title">
+        <h3 id="settings-title">Complete settings form</h3>
+        <p>Edit workspace details and notification preferences. Save validates and commits the draft; discard restores the last saved values.</p>
+        <div id="settings-recipe"></div>
+      </section>
+      <section id="search" class="react-doc-section" aria-labelledby="search-title">
+        <h3 id="search-title">Searchable document list</h3>
+        <p>Combine text search with category filters. Selected categories remain removable even when their count reaches zero.</p>
+        <div id="search-recipe"></div>
+      </section>
+      <section id="sorting" class="react-doc-section" aria-labelledby="sorting-title">
+        <h3 id="sorting-title">Sortable invoice table</h3>
+        <p>Select a column to sort ascending, or use its separate direction control. Equal values use stable record IDs as a tie-breaker.</p>
+        <div id="table-recipe"></div>
+      </section>
+      <section id="confirmation" class="react-doc-section" aria-labelledby="confirmation-title">
+        <h3 id="confirmation-title">Destructive confirmation</h3>
+        <p>Review the named target and consequences before deletion. Keep list or Escape cancels; successful deletion moves focus to the result.</p>
+        <div id="confirmation-recipe"></div>
+      </section>
+      <noscript>Enable JavaScript to run these React workflows. The recipe guide remains readable without JavaScript.</noscript>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/recipes.tsx"></script>
+  </body>
+</html>

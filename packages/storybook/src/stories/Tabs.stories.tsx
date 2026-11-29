@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
-import { fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Tabs, type TabsProps } from "@wintermuted/ui-react";
 
 function TabsExample(args: TabsProps) {
@@ -41,3 +41,37 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const SettingsSelected: Story = { args: { value: "settings" } };
+
+const interactionValueChange = fn<(value: string) => void>();
+
+export const ControlledInteraction: Story = {
+  args: { onValueChange: interactionValueChange },
+  parameters: {
+    test: { restoreMocks: false },
+    docs: { description: { story: "Replay the Interactions panel to select Settings, skip disabled Billing with ArrowRight, and restore Overview. The same useArgs render keeps Controls synchronized." } },
+  },
+  play: async ({ args, canvas, userEvent, step }) => {
+    interactionValueChange.mockClear();
+    const overview = canvas.getByRole("tab", { name: "Overview" });
+    const settings = canvas.getByRole("tab", { name: "Settings" });
+    await step("Select Settings through the controlled callback", async () => {
+      await userEvent.click(overview);
+      await userEvent.click(settings);
+      await waitFor(async () => {
+        await expect(settings).toHaveAttribute("aria-selected", "true");
+        await expect(canvas.getByRole("tabpanel", { name: "Settings" })).toBeVisible();
+      });
+      await expect(args.onValueChange).toHaveBeenLastCalledWith("settings");
+    });
+    await step("Skip disabled Billing and return to Overview", async () => {
+      await expect(canvas.getByRole("tab", { name: "Billing" })).toBeDisabled();
+      await userEvent.keyboard("{ArrowRight}");
+      await waitFor(async () => {
+        await expect(overview).toHaveAttribute("aria-selected", "true");
+        await expect(canvas.getByRole("tabpanel", { name: "Overview" })).toBeVisible();
+      });
+      await expect(overview).toHaveFocus();
+      await expect(args.onValueChange).toHaveBeenLastCalledWith("overview");
+    });
+  },
+};

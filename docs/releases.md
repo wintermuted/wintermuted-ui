@@ -157,6 +157,21 @@ Successful Auto Release completion triggers Pages via `workflow_run`, restricted
 
 If upload or Pages publication fails after npm/Git finalization, inspect the existing release/archive read-only before recovery. Never clobber an archive or move tags to make a retry pass. A manual Pages dispatch reconciles already-uploaded archives and the live Pages artifact; missing archives require the original sealed artifact, not reconstructed historical documentation. Before the first sealed release, the index explicitly reports no available snapshots. Live Storybook is not immutable release evidence: snapshot component links use pinned Storybook source instead.
 
+For failed closed-PR preview cleanup, first ensure the default-branch cleanup
+workflow fix is on `main`. Do not rerun an old `pull_request` cleanup run:
+its PR ref remains disallowed by the protected `github-pages` environment.
+Dispatch cleanup on `main` with the closed PR number instead:
+
+```powershell
+gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui --ref main -f pr_number=69
+```
+
+Cleanup rechecks that the PR is closed and republishes the current `gh-pages`
+tree even if its preview is already absent. It preserves production, release
+archives, and other previews, and shares the Pages deployment queue. If the
+preview already returns 404 and production is healthy, no immediate redeployment
+is required solely to remove it; historical failed runs remain historical.
+
 The release commit and all selected package tags are pushed together with `git push --atomic`. This protects Git references only. npm publication is a separate external operation and is not transactional across packages.
 
 ## Publication prerequisites

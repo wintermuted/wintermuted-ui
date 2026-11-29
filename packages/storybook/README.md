@@ -107,11 +107,52 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
+**Recipes / Composition** adds complete settings forms, searchable document
+lists, sortable invoice tables, and destructive confirmations. It imports shared
+showcase modules using public components, not copies. Empty-list/table and
+save/delete-failure stories expose recovery states. Demo state is application-owned
+and resets on remount; no network or persistent storage is used. See
+[`docs/recipes.md`](../../docs/recipes.md) for complete sources and integration limits.
+Recipe stories live in `src/recipes`, separate from `src/stories`' one-public-
+component-per-file catalog contract. They use stable `recipes-*` IDs and are
+registered explicitly in `.storybook/main.ts`; do not relax component coverage
+guards to treat private compositions as public exports. Build/typecheck inputs
+include the shared recipe modules.
+
 The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services and standalone CSS-only component examples are deferred.
 
 Table's density stories demonstrate default, compact desktop, comfortable
 touch-oriented spacing, and nested preset/reset scopes using canonical controls
 and menus. They preserve typography, explicit small sizes, and focus indicators.
+
+## Responsive scenarios
+
+The viewport toolbar offers **Narrow (390 x 844)** and **Wide (1280 x 900)**,
+matching the reviewed visual suite, plus **FilterPanel at 48rem (768 x 900)**
+and **FilterPanel above 48rem (769 x 900)**. The last pair brackets the
+inclusive `width <= 48rem` query at the default 16px browser font size.
+Viewport emulation changes CSS dimensions, not touch input or device hardware.
+
+FilterPanel has `Narrow`, `Wide`, `AtBreakpoint` and `AboveBreakpoint` stories;
+PageHeader has `Narrow` and `Wide` stories with the same long title and action.
+Open these in **Canvas**: story-level viewport globals pin the size and
+orientation, while theme switching and component Controls remain available.
+Hide the addon panel if it constrains the selected Canvas height.
+Use Playground and the viewport toolbar for free resizing or rotation.
+Existing Playground and Docs IDs are unchanged; inline Docs examples are not
+the fixed-size responsive canvases.
+
+`src/viewports.ts` owns the named presets. Reuse their keys in typed CSF
+`globals: { viewport: { value: "narrow", isRotated: false } }`; do not constrain
+the component's width with a wrapper to simulate a viewport media query.
+`tests/responsive.test.mjs` checks the real manager-applied Canvas dimensions,
+FilterPanel disclosure/inline behavior on both sides of the breakpoint,
+retained values and focus on dismissal, and PageHeader overflow in both themes.
+It runs with `npm run test:storybook` using the same CI output or
+`STORYBOOK_TEST_URL` override as the interaction checks, without building.
+This complements the existing screenshot gate without modifying its story
+matrix or regenerating reviewed PNGs. Adding responsive stories to that matrix
+requires the explicit pinned-container baseline review described below.
 
 ## Adding stories
 
@@ -143,6 +184,12 @@ The React compatibility workflow runs `npm run test:storybook` against its exist
 
 `tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
 
+Recipe cases also cover settings validation/save/discard, mobile combined filters
+and removable zero counts, numeric sorting, destructive cancellation/focus return,
+surviving result focus, persistence failures, and empty states. Scans wait for finite
+CSS transitions to settle so re-enabled controls are checked at their steady-state
+opacity; infinite animations do not block the scanner.
+
 axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
 
 For permitted local behavioral verification, start the development server using the command above, then in a separate PowerShell terminal run:
@@ -154,6 +201,47 @@ $env:STORYBOOK_TEST_URL = "http://127.0.0.1:6006/"; npm run test:storybook
 The override must include the Storybook base path and trailing slash. Without it, the command requires CI-built output under `dist/packages/storybook`; do not build locally just to run these checks. Chromium must already be installed (otherwise run `npx playwright install chromium`). No browser window opens and no saved consumer preferences are touched.
 
 To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
+
+### Replayable CSF interaction pilot
+
+Two dedicated Canvas stories expose named `play` steps and awaited assertions in
+the **Interactions** panel, which is built into Storybook 10.6.7:
+
+| Story | Replayable scenario |
+| --- | --- |
+| Tabs / ControlledInteraction (`components-tabs--controlled-interaction`) | Select Settings, assert its panel and callback, skip disabled Billing with ArrowRight, and restore Overview and focus |
+| Dialog / OpenAndClose (`components-dialog--open-and-close`) | Open the native modal, assert `:modal` and close-button focus, close through the controlled callback, verify trigger focus, then reopen and close again |
+
+Open Interactions before using **Rerun**; avoid moving focus or changing Controls
+while the play is running. Each story restores its initial controlled state.
+The existing Playground and snapshot story IDs retain their manual behavior.
+No addon, Vitest runner, component copy, or visual baseline change is needed.
+
+These stories deliberately reuse their existing `useArgs` render functions.
+Ordinary plays allow arg-driven rerenders; do **not** destructure `mount` here:
+Storybook remounts mount-driven plays when args change. Its default mock-restoring
+loader also runs on arg rerenders, which erased callback history in the pilot's
+initial compatibility check. Only these two stories set `test.restoreMocks: false`,
+use dedicated `fn` callbacks, and clear those spies at each play start. This keeps
+callback assertions meaningful on initial execution and replay without changing
+other stories' mock policy or controlled-state contracts. Wait for observable DOM
+updates rather than assuming the play context's `args` is a live value snapshot.
+
+The existing `test:storybook` gate runs both plays and a forced-remount replay in
+light/dark, observes controlled arg updates, and scans their completed states.
+It subscribes before render to Storybook's channel, requires the `played` phase
+before accepting successful completion, and rejects caught play exceptions,
+unhandled errors, and failed reporting. An intermediate `useArgs` render finishing
+is **not** proof that the play completed. A bounded intentional failure probe
+verifies caught errors fail this observer, restores the original play, and checks
+successful replay afterward. These channel/runtime integration points are tied
+to the pinned Storybook version and must be rechecked on upgrade.
+
+Play's `userEvent` keyboard simulation does not trigger native dialog Escape
+cancellation; this was checked against the real modal. The existing Playwright
+cases still use browser-native Escape, Tab/Shift+Tab containment, disabled-item
+navigation, and axe scans of open overlays. The pilot complements those checks,
+not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 

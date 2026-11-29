@@ -12,6 +12,16 @@ CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs a
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
 
+`recipes.html` runs settings, searchable-list, sortable-table, and destructive
+confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
+imports the same modules. `docs/recipes.md` remains the recipe index and prose
+source; its settings/confirmation source markers expand to full TSX modules in
+generated Markdown. Update those modules, not emitted code. Focused source
+checks verify table/list snippet parity and application-owned behavior; Storybook
+checks cover keyboard interactions and accessibility in both themes.
+The settings save button applies the theme's neutral modifier through `className`;
+CSS-only modifiers are not additional React `Button` variant values.
+
 The production [release index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) and structured `releases/index.json` list sealed snapshots at `releases/showcase-X.Y.Z/showcase/llms.txt`. Match the complete installed Wintermuted package combination. An adapter-only consumer can match its adapter/theme versions without requiring core; a consumer using all three must match all three. A missing match is not permission to treat latest source docs as release guidance.
 
 `agent-docs/component-catalog.md` and `agent-docs/component-catalog.json` add selection intent, package/import paths, required library props, peers, aggregate/modular CSS, accessibility obligations, alternatives, and actual Storybook examples for every core React component and the standalone MultiSelect adapter. Package exports, TypeScript signatures/interfaces, README contracts, and Storybook metadata are parsed from canonical sources; only intent, accessibility guidance, stylesheet ownership, and alternatives live in `src/templates/component-catalog-data.mjs`. Generation fails on missing or stale coverage, unsupported signatures/inheritance, missing explicit story IDs, and unexported styles. Native/polymorphic props and react-select's delegated props are explicitly distinguished from required library props, not guessed. Storybook is a sibling deployment; standalone archives contain its links but not its files.

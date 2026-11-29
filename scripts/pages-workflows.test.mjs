@@ -7,10 +7,15 @@ import { test } from "node:test";
 
 const readWorkflow = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 const cleanup = readWorkflow("cleanup-showcase-preview");
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+function githubScript(workflow) {
+  const script = workflow.match(/^          script: \|\n((?: {12}[^\n]*(?:\n|$)|\n)*)/m)[1].replace(/^ {12}/gm, "");
+  return new AsyncFunction("github", "context", "core", script);
+}
 const removalStep = cleanup.slice(cleanup.indexOf("      - name: Remove preview directory from gh-pages"));
 const cleanupScript = removalStep.match(/^        run: \|\r?\n((?: {10}[^\r\n]*(?:\r?\n|$)|\r?\n)*)/m)[1]
-  .replace(/^ {10}/gm, "")
-  .replaceAll("${{ github.event.pull_request.number }}", "7");
+  .replace(/^ {10}/gm, "");
+const remainingFiles = [".nojekyll", "showcase/index.html", "storybook/index.html", "coverage/index.html", "releases/showcase-1.0.0/showcase/index.html", "previews/pr-8/showcase/index.html"];
 
 function fixture(t, publishBranch = true) {
   const root = mkdtempSync(join(tmpdir(), "wm-pages-cleanup-"));
@@ -23,7 +28,7 @@ function fixture(t, publishBranch = true) {
   git("config", "user.name", "Pages test");
   git("config", "user.email", "pages-test@example.invalid");
   git("remote", "add", "origin", join(root, "origin.git"));
-  for (const file of ["showcase/index.html", "storybook/index.html", "previews/pr-7/storybook/index.html", "previews/pr-8/showcase/index.html"]) {
+  for (const file of [...remainingFiles, "previews/pr-7/storybook/index.html", "previews/pr-7/showcase/index.html", "previews/pr-7/coverage/index.html"]) {
     const path = join(cwd, file);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, file);
@@ -36,7 +41,7 @@ function fixture(t, publishBranch = true) {
     writeFileSync(output, "");
     execFileSync("bash", ["-e", "-o", "pipefail", "-c", cleanupScript], {
       cwd,
-      env: { ...process.env, GITHUB_OUTPUT: output },
+      env: { ...process.env, GITHUB_OUTPUT: output, PR_NUMBER: "7" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -120,18 +125,74 @@ test("release archives are sealed after publication and refreshed without workfl
 });
 
 test("cleanup limits Pages and OIDC permissions to the publication job", () => {
-  const permissions = cleanup.match(/^permissions:\n((?:  [^\n]*\n)*)/m)?.[1];
-  assert.equal(permissions?.trim(), "contents: write");
+  assert.match(cleanup, /^permissions: \{\}$/m);
   const publishStart = cleanup.indexOf("\n  publish:\n");
   assert.ok(publishStart > 0);
   const cleanupJob = cleanup.slice(cleanup.indexOf("\n  cleanup:\n"), publishStart);
   const publishJob = cleanup.slice(publishStart);
-  assert.doesNotMatch(cleanupJob, /^\s+permissions:/m);
+  assert.match(cleanupJob, /^    permissions:\n      contents: write\n      pull-requests: read\n/m);
+  assert.doesNotMatch(cleanupJob, /pages: write|id-token: write|actions: write/);
   assert.doesNotMatch(cleanupJob, /actions\/configure-pages/);
   assert.match(publishJob, /permissions:\n      pages: write\n      id-token: write/);
   assert.doesNotMatch(publishJob, /contents: write/);
   assert.ok(publishJob.includes("uses: actions/configure-pages@v5"));
   assert.ok(publishJob.indexOf("actions/configure-pages@v5") < publishJob.indexOf("actions/deploy-pages@v4"));
+});
+
+test("cleanup uses only trusted close events or default-branch dispatches and gates mutation", () => {
+  assert.match(cleanup, /pull_request_target:\n    types: \[closed\]\n    branches: \[main\]/);
+  assert.match(cleanup, /workflow_dispatch:\n    inputs:\n      pr_number:/);
+  assert.doesNotMatch(cleanup, /^  pull_request:/m);
+  assert.match(cleanup, /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)$/m);
+  assert.match(cleanup, /uses: actions\/checkout@v4\n        with:\n          ref: \$\{\{ github.event.repository.default_branch \}\}/);
+  for (const name of ["Checkout", "Configure git identity", "Remove preview directory from gh-pages"]) {
+    const step = cleanup.slice(cleanup.indexOf(`      - name: ${name}\n`)).split("\n      - name: ")[0];
+    assert.ok(step.includes("if: steps.validate.outputs.pr_number != ''"), name);
+  }
+  assert.doesNotMatch(removalStep, /github\.event\.pull_request|inputs\.pr_number|git push --force/);
+  assert.match(removalStep, /PR_NUMBER: \$\{\{ steps.validate.outputs.pr_number \}\}/);
+  assert.doesNotMatch(cleanupScript, /\$\{\{/);
+  assert.doesNotMatch(cleanup, /pull_request\.head|head_ref|npm |download-artifact|actions: write/);
+  assert.ok(cleanup.indexOf("Verify closed pull request") < cleanup.indexOf("      - name: Checkout"));
+});
+
+test("cleanup validates numbers before API access and leaves open PRs untouched", async () => {
+  const validate = githubScript(cleanup);
+  for (const input of ["", "0", "-7", "7/../8", "7; echo unsafe", "7.0", "1e2", "9007199254740992"]) {
+    await assert.rejects(validate(
+      { rest: { pulls: { get: () => assert.fail("Invalid input reached the API") } } },
+      { payload: { inputs: { pr_number: input } } }, {},
+    ), /positive safe integer/);
+  }
+  for (const state of ["open", "closed"]) {
+    const outputs = [];
+    const messages = [];
+    await validate(
+      { rest: { pulls: { get: async (args) => {
+        assert.deepEqual(args, { owner: "owner", repo: "repo", pull_number: 7 });
+        return { data: { state, merged: false } };
+      } } } },
+      { repo: { owner: "owner", repo: "repo" }, payload: { inputs: { pr_number: "7" } } },
+      { setOutput: (...args) => outputs.push(args), info: (message) => messages.push(message) },
+    );
+    assert.deepEqual(outputs, state === "closed" ? [["pr_number", "7"]] : []);
+    if (state === "open") assert.match(messages[0], /leaving its preview untouched/);
+  }
+  const eventOutputs = [];
+  await validate(
+    { rest: { pulls: { get: async ({ pull_number }) => {
+      assert.equal(pull_number, 7);
+      return { data: { state: "closed", merged: true } };
+    } } } },
+    { eventName: "pull_request_target", repo: {}, payload: { pull_request: { number: 7, head: { ref: "untrusted" } } } },
+    { setOutput: (...args) => eventOutputs.push(args) },
+  );
+  assert.deepEqual(eventOutputs, [["pr_number", "7"]]);
+  await assert.rejects(validate(
+    { rest: { pulls: { get: async () => { throw new Error("API unavailable"); } } } },
+    { payload: { inputs: { pr_number: "7" } } },
+    { setOutput: () => assert.fail("API failure authorized cleanup") },
+  ), /API unavailable/);
 });
 
 test("cleanup republishes an existing Pages tree on retry even after its preview was removed", (t) => {
@@ -140,7 +201,7 @@ test("cleanup republishes an existing Pages tree on retry even after its preview
   const path = join(cwd, "gh-pages-out");
   const checkRemainingSite = () => {
     assert.ok(!existsSync(join(path, "previews/pr-7")));
-    for (const file of ["showcase/index.html", "storybook/index.html", "previews/pr-8/showcase/index.html"]) {
+    for (const file of remainingFiles) {
       assert.equal(readFileSync(join(path, file), "utf8"), file);
     }
   };

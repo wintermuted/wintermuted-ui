@@ -5,16 +5,83 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import {
+  FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, UPDATE_STORY_ARGS,
+  STORY_FINISHED, STORY_RENDER_PHASE_CHANGED, UNHANDLED_ERRORS_WHILE_PLAYING,
+} from "storybook/internal/core-events";
 
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
+
+async function observePlay(page, storyId) {
+  await page.addInitScript(({ storyId, events }) => {
+    const state = () => ({ played: false, result: null, errors: [], updates: [] });
+    window.wmStorybookPlay = state();
+    // Attach before the first render so fast plays and caught assertion errors cannot be missed.
+    Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+      configurable: true,
+      set(channel) {
+        Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+          configurable: true, writable: true, value: channel,
+        });
+        channel.on(events.phase, ({ storyId: id, newPhase }) => {
+          if (id === storyId && newPhase === "played") window.wmStorybookPlay.played = true;
+        });
+        channel.on(events.finished, result => {
+          // useArgs rerenders can finish while the outer play is still running.
+          if (result.storyId === storyId && (window.wmStorybookPlay.played || result.status === "error")) {
+            window.wmStorybookPlay.result = result;
+          }
+        });
+        for (const event of [events.exception, events.unhandled]) {
+          channel.on(event, error => {
+            window.wmStorybookPlay.errors.push(error);
+            window.wmStorybookPlay.result = { status: "error" };
+          });
+        }
+        channel.on(events.args, ({ storyId: id, updatedArgs }) => {
+          if (id === storyId) window.wmStorybookPlay.updates.push({ value: updatedArgs.value, open: updatedArgs.open });
+        });
+      },
+    });
+  }, {
+    storyId,
+    events: {
+      phase: STORY_RENDER_PHASE_CHANGED, finished: STORY_FINISHED,
+      exception: PLAY_FUNCTION_THREW_EXCEPTION, unhandled: UNHANDLED_ERRORS_WHILE_PLAYING,
+      args: UPDATE_STORY_ARGS,
+    },
+  });
+}
+
+async function completedPlay(page) {
+  await page.waitForFunction(() => window.wmStorybookPlay?.result != null);
+  const state = await page.evaluate(() => window.wmStorybookPlay);
+  assert.deepEqual(state.errors, [], `Storybook play failed: ${JSON.stringify(state.errors)}`);
+  assert.equal(state.result.status, "success", `Storybook play result: ${JSON.stringify(state.result)}`);
+  assert.equal(state.played, true, "Storybook must execute the complete play, not just render");
+  return state;
+}
+
+async function replay(page, storyId) {
+  await page.evaluate(({ event, storyId }) => {
+    window.wmStorybookPlay = { played: false, result: null, errors: [], updates: [] };
+    window.__STORYBOOK_ADDONS_CHANNEL__.emit(event, { storyId });
+  }, { event: FORCE_REMOUNT, storyId });
+}
 
 async function focused(locator) {
   assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
 }
 
 async function accessible(page, state) {
+  // Scan settled states, not transient opacity while a mutation re-enables controls.
+  await page.locator("#storybook-root").evaluate(async root => {
+    const finite = root.getAnimations({ subtree: true })
+      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
+    await Promise.allSettled(finite.map(animation => animation.finished));
+  });
   const results = await page.evaluate(async () => {
     const { violations, incomplete } = await window.wmStorybookTestAxe.run("#storybook-root", {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
@@ -34,6 +101,44 @@ async function accessible(page, state) {
 }
 
 const checks = [
+  ...[
+    ["components-tabs--controlled-interaction", "value", "overview", "settings"],
+    ["components-dialog--open-and-close", "open", false, true],
+  ].map(([id, arg, initial, changed]) => ({
+    id,
+    play: true,
+    async run(page, theme) {
+      for (const attempt of ["initial play", "replay"]) {
+        if (attempt === "replay") await replay(page, id);
+        const state = await completedPlay(page);
+        assert.ok(state.updates.some(update => update[arg] === changed), `${attempt}: controlled arg changed`);
+        assert.equal(state.updates.at(-1)?.[arg], initial, `${attempt}: controlled arg restored`);
+        await accessible(page, `${id} ${attempt}`);
+      }
+      if (arg === "value" && theme === "light") {
+        // Exercise Storybook's caught-play-error path, not only uncaught pageerror events.
+        await page.evaluate(() => {
+          const story = window.__STORYBOOK_PREVIEW__.currentRender.story;
+          window.wmOriginalPlay = story.playFunction;
+          story.playFunction = async context => {
+            await window.wmOriginalPlay(context);
+            throw new Error("Intentional play failure probe");
+          };
+        });
+        try {
+          await replay(page, id);
+          await assert.rejects(completedPlay(page), /Intentional play failure probe/);
+        } finally {
+          await page.evaluate(() => {
+            window.__STORYBOOK_PREVIEW__.currentRender.story.playFunction = window.wmOriginalPlay;
+            delete window.wmOriginalPlay;
+          });
+        }
+        await replay(page, id);
+        await completedPlay(page);
+      }
+    },
+  })),
   ...["compact", "comfortable"].map(density => ({
     id: `components-table--${density}-density`,
     async run(page) {
@@ -133,6 +238,137 @@ const checks = [
       await accessible(page, "controlled radio group");
     },
   },
+  {
+    id: "recipes-composition--settings",
+    async run(page) {
+      const name = page.getByRole("textbox", { name: "Workspace name" });
+      await name.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(name);
+      await accessible(page, "initial settings recipe");
+      await page.keyboard.press("ControlOrMeta+A");
+      await page.keyboard.press("Backspace");
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await focused(name);
+      assert.equal(await name.getAttribute("aria-invalid"), "true");
+      await accessible(page, "settings validation errors");
+      await page.keyboard.type("Shared reading room");
+      await page.getByRole("checkbox", { name: "Receive activity notifications" }).click();
+      assert.equal(await page.getByRole("combobox", { name: "Digest frequency" }).isDisabled(), true);
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await page.getByRole("status").filter({ hasText: "Settings saved" }).waitFor();
+      assert.equal(await page.getByRole("button", { name: "Save settings" }).isDisabled(), true);
+      await accessible(page, "saved settings recipe");
+      await name.fill("Discard this draft");
+      await page.getByRole("button", { name: "Discard changes" }).click();
+      assert.equal(await name.inputValue(), "Shared reading room");
+    },
+  },
+  {
+    id: "recipes-composition--searchable-list",
+    async run(page) {
+      await page.setViewportSize({ width: 375, height: 812 });
+      const search = page.getByRole("searchbox", { name: "Search documents" });
+      await search.waitFor();
+      await search.fill("reference");
+      assert.equal(await page.getByRole("status").textContent(), "2 documents found");
+      const trigger = page.getByRole("button", { name: "Show filters" });
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const references = page.getByRole("checkbox", { name: /References/ });
+      await references.check();
+      await accessible(page, "mobile open list filters");
+      await page.getByRole("button", { name: "Close filters" }).click();
+      await focused(trigger);
+      await search.fill("does not match");
+      await page.getByText("No matching documents.").waitFor();
+      await trigger.click();
+      assert.equal(await references.isChecked(), true);
+      assert.equal(await references.isDisabled(), false);
+      await accessible(page, "mobile no-results with retained selection");
+      await page.getByRole("button", { name: "Close filters" }).click();
+      await page.getByRole("button", { name: "Clear search and filters" }).click();
+      assert.equal(await search.inputValue(), "");
+      assert.equal(await page.getByRole("status").textContent(), "4 documents found");
+    },
+  },
+  {
+    id: "recipes-composition--sortable-table",
+    async run(page) {
+      const total = page.getByRole("button", { name: "Total", exact: true });
+      await total.waitFor();
+      await total.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await page.getByRole("columnheader", { name: /Total/ }).getAttribute("aria-sort"), "ascending");
+      const values = () => page.getByRole("table", { name: "Invoices" }).locator("tbody td").allTextContents();
+      assert.deepEqual(await values(), ["$85.50", "$120.00", "$120.00", "$240.00"]);
+      await page.getByRole("button", { name: "Sort total descending" }).focus();
+      await page.keyboard.press("Enter");
+      assert.deepEqual(await values(), ["$240.00", "$120.00", "$120.00", "$85.50"]);
+      await accessible(page, "sorted recipe table");
+    },
+  },
+  {
+    id: "recipes-composition--destructive-confirmation-flow",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Delete draft reading list" });
+      await trigger.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(trigger);
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Delete draft reading list?" });
+      await dialog.waitFor();
+      await focused(dialog.getByRole("button", { name: "Keep list" }));
+      await accessible(page, "open destructive confirmation");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await page.keyboard.press("Enter");
+      await dialog.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(dialog.getByRole("button", { name: "Confirm delete" }));
+      await page.keyboard.press("Tab");
+      await focused(dialog.getByRole("button", { name: "Keep list" }));
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Enter");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(page.getByRole("status"));
+      await accessible(page, "deleted list surviving focus target");
+    },
+  },
+  ...[
+    ["recipes-composition--settings-save-failure", "Save settings", "Settings could not be saved."],
+    ["recipes-composition--delete-failure", "Confirm delete", "The list could not be deleted."],
+  ].map(([id, action, error]) => ({
+    id,
+    async run(page) {
+      if (id.includes("settings")) {
+        const name = page.getByRole("textbox", { name: "Workspace name" });
+        await name.fill("Retained retry draft");
+      } else {
+        await page.getByRole("button", { name: "Delete draft reading list" }).click();
+      }
+      await page.getByRole("button", { name: action }).click();
+      await page.getByRole("alert").filter({ hasText: error }).waitFor();
+      if (id.includes("settings")) {
+        assert.equal(await page.getByRole("textbox", { name: "Workspace name" }).inputValue(), "Retained retry draft");
+      } else {
+        assert.equal(await page.getByRole("dialog").isVisible(), true);
+        assert.equal(await page.getByRole("button", { name: "Confirm delete" }).isEnabled(), true);
+      }
+      await accessible(page, `${id} recovery`);
+    },
+  })),
+  ...[
+    ["recipes-composition--empty-list", "No matching documents."],
+    ["recipes-composition--empty-table", "No invoices available."],
+  ].map(([id, text]) => ({
+    id,
+    async run(page) {
+      await page.getByText(text).waitFor();
+      await accessible(page, id);
+    },
+  })),
   {
     id: "components-tabs--playground",
     async run(page) {
@@ -291,6 +527,7 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
             page.setDefaultTimeout(5000);
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
+            if (check.play) await observePlay(page, check.id);
             const url = new URL("iframe.html", base);
             url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
             await page.goto(url.href);
@@ -302,7 +539,7 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
               window.wmStorybookTestAxe = window.axe;
               window.axe = previous;
             })();` });
-            await check.run(page);
+            await check.run(page, theme);
             assert.deepEqual(errors, [], "Storybook canvas runtime errors");
           } finally {
             await context.close();
