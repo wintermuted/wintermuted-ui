@@ -5,10 +5,10 @@
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/main/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## CSS-only applications
 
@@ -63,7 +63,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Create a sortable table with controlled column/direction and sorted records.
@@ -79,3 +79,7 @@ Start component selection with `agent-docs/component-catalog.md` or its structur
 Component Markdown is generated from the canonical React README and checked against component exports. Update those existing contracts rather than editing generated output. Applications continue to own routing, fetching, filtering, sorting, formatting, translations, and notification timing.
 
 Share the [production index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. PR previews have their own index under `previews/pr-<number>/showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
+
+For installed packages, prefer the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
+
+Each catalog records component package versions and the CSS package version. `agent-docs/documentation.json` distinguishes `source` deployments from sealed `release` snapshots, recording the actual source commit and, for releases, verified npm checksums. Source manifest versions alone do not prove publication. No matching snapshot means guidance for that combination has not been archived; inspect the installed declarations/exports rather than claim latest docs match. Historical archives without sealed evidence are not backfilled. Snapshot component catalogs link to pinned Storybook source because live Storybook is not version-archived.

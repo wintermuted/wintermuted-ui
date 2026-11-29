@@ -11,7 +11,7 @@ Native button; defaults to `type="button"`. `variant`: primary, secondary, ghost
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/Button.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2/packages/ui-react/src/components/Button.tsx)
 
 ## Selection and dependencies
 

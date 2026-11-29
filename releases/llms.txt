@@ -1,0 +1,3 @@
+# Released Wintermuted UI documentation
+
+No sealed release snapshots have been published yet. Historical archives are not reconstructed. [Latest source documentation](../showcase/llms.txt)

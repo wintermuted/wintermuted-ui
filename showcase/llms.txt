@@ -8,6 +8,18 @@ React components do not inject CSS. Native Select belongs to @wintermuted/ui-rea
 
 These documents describe this deployment's source revision, not confirmation that an API is available in a published npm version. Check the installed package's exports and declarations before using an API.
 
+## Version identity
+
+Documentation kind: **source**. Source revision: `4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2`.
+- `@wintermuted/ui-theme@2.0.2`
+- `@wintermuted/ui-react@2.0.2`
+- `@wintermuted/ui-react-select@0.1.2`
+- `@wintermuted/showcase@0.5.1`
+
+[Machine-readable identity](./agent-docs/documentation.json) records the complete independently versioned combination; manifest versions are not npm publication evidence.
+
+[Released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) lists preserved snapshots. Match every installed Wintermuted package version, not just the showcase version; if no exact combination exists, do not substitute latest documentation as a version match.
+
 ## Guides
 
 - [Installation and package selection](./agent-docs/installation.md)

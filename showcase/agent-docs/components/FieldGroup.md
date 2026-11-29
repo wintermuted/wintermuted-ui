@@ -11,7 +11,7 @@ Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/FieldGroup.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/4d32b88ae6b4c99bc6134469ed030ebd0b32f9f2/packages/ui-react/src/components/FieldGroup.tsx)
 
 ## Selection and dependencies
 
