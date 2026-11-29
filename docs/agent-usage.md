@@ -2,6 +2,10 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
+For a complete copyable application rather than a composition snippet, use the
+[minimal consumer starters](../starters/README.md): CSS-only, client React, and
+Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
+
 To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## CSS-only applications

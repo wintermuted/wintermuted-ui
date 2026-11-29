@@ -53,6 +53,10 @@ Open `http://127.0.0.1:6006`. [Storybook](packages/storybook/README.md) covers a
 
 ## Package usage
 
+For complete external application baselines, copy a [minimal consumer starter](starters/README.md)
+for CSS-only, client React, or Node SSR. Each includes its own entry files and
+manifest, with explicit installation and package-version guidance.
+
 ```sh
 npm install @wintermuted/ui-theme
 ```
