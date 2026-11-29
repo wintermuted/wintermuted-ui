@@ -13,7 +13,7 @@ Related exports in this contract: [ThemeSelect](./ThemeSelect.md).
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/696709d9579bbe7570ceaf0596525a9f939b05af/packages/ui-react/src/components/ThemeProvider.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/029f8145fb2d78435dc6da321d62ac09ad6dad30/packages/ui-react/src/components/ThemeProvider.tsx)
 
 ## Selection and dependencies
 
