@@ -22,6 +22,26 @@
           </p>
         </header>
 
+          <h3 id="form-toolkit">Native form toolkit</h3>
+          <p><a href="./react.html#form-toolkit">Try the React Textarea, Checkbox, RadioGroup, Switch and Slider wrappers</a>,
+            including form reset and FieldGroup validation. React wrappers use the same native HTML and theme styles.</p>
+          <div class="wm-field">
+            <label for="toolkit-notes">Project notes</label>
+            <textarea id="toolkit-notes" class="wm-input wm-textarea" rows="4" aria-describedby="toolkit-notes-hint"></textarea>
+            <div id="toolkit-notes-hint" class="wm-field-hint">Add context for your team.</div>
+          </div>
+          <div class="wm-field">
+            <label for="toolkit-terms">Accept terms</label>
+            <input id="toolkit-terms" class="wm-checkbox" type="checkbox" name="terms" required />
+          </div>
+          <fieldset class="wm-radio-group" role="radiogroup">
+            <legend>Contact method</legend>
+            <label class="wm-radio-option"><input class="wm-radio" type="radio" name="toolkit-contact" value="email" checked /><span>Email</span></label>
+            <label class="wm-radio-option"><input class="wm-radio" type="radio" name="toolkit-contact" value="sms" /><span>SMS</span></label>
+          </fieldset>
+          <p>Load tokens and <code>field.css</code> for these styles. <a href="./toggle.html">Switch markup</a>
+            uses <code>toggle.css</code>; <a href="./slider.html">range inputs</a> use <code>slider.css</code>.</p>
+
           <h3>Controls</h3>
           <div class="stack">
             <label>

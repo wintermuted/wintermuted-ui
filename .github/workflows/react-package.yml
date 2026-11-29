@@ -6,6 +6,11 @@ on:
     branches: [main]
   workflow_call:
   workflow_dispatch:
+    inputs:
+      update_visual_baselines:
+        description: Generate candidate visual baselines for review (never commit automatically)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,3 +56,51 @@ jobs:
           name: storybook-static
           path: dist/packages/storybook
           if-no-files-found: error
+
+  visual:
+    needs: package
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    env:
+      WM_VISUAL_ENV: playwright-1.65.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: dist/packages/storybook
+      - name: Compare reviewed visual baselines
+        if: inputs.update_visual_baselines != true
+        run: npm run test:visual
+      - name: Generate candidate visual baselines
+        if: github.event_name == 'workflow_dispatch' && inputs.update_visual_baselines == true
+        run: npm run test:visual:update
+      - name: Verify candidate baselines are reproducible
+        if: github.event_name == 'workflow_dispatch' && inputs.update_visual_baselines == true
+        run: npm run test:visual
+      - name: Upload candidate baselines for review
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.update_visual_baselines == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baseline-candidates-${{ github.sha }}
+          path: packages/storybook/visual/baselines
+          if-no-files-found: error
+      - name: Verify missing output, missing baselines and screenshot diffs fail
+        run: node packages/storybook/visual/verify-gate.mjs
+      - name: Upload visual report, screenshots, diffs and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-visual-results
+          path: |
+            playwright-report/visual
+            test-results/visual
+          if-no-files-found: error
+          retention-days: 14

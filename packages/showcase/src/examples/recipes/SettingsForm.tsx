@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Alert, Button, FieldGroup, Input, Select } from "@wintermuted/ui-react";
+import { Alert, Button, Checkbox, FieldGroup, Input, Select } from "@wintermuted/ui-react";
 
 export type Settings = { workspace: string; email: string; digest: string; notifications: boolean };
 const defaults: Settings = {
@@ -63,7 +63,9 @@ export function SettingsForm({ onSave = async () => {} }: {
         <Input ref={emailRef} required type="email" name="email" autoComplete="email" value={draft.email}
           onChange={event => update({ email: event.target.value })} />
       </FieldGroup>
-      <label><input type="checkbox" name="notifications" checked={draft.notifications}
+      <label style={{ display: "flex", flexDirection: "row", alignItems: "center",
+        gap: "var(--wm-space-2)", marginBlock: "var(--wm-space-3)" }}>
+        <Checkbox name="notifications" checked={draft.notifications}
         onChange={event => update({ notifications: event.target.checked })} /> Receive activity notifications</label>
       <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
         <Select name="digest" value={draft.digest} disabled={!draft.notifications}

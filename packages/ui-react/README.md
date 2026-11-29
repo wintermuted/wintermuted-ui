@@ -86,7 +86,12 @@ All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitive
 | `Card`, `CardHeader`, `CardBody`, `CardTitle`, `CardText`, `CardFooter` | Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. |
 | `ListGroup`, `ListItem`, `Nav` | Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current="page"` on active links. Compose grid/flex layout in your application. |
 | `Input`, `Select` | Native input/select attributes and refs, including controlled or default values. Select takes native option children. |
-| `FieldGroup` | Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`. Hint and error render independently and simultaneously; both rendered IDs merge with the control's existing `aria-describedby`. Omitted IDs are generated. Errors set `aria-invalid`; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props to their input. Error content can supply its own alert semantics; no live region is imposed. |
+| `Textarea` | Native textarea attributes and textarea ref, controlled `value`/`onChange` or uncontrolled `defaultValue`; supports rows, maxLength, required, disabled, readOnly, name and form. Uses field CSS and vertical resizing. |
+| `Checkbox` | Native checkbox input and input ref; controlled `checked`/`onChange(event)` or uncontrolled `defaultChecked`, native name/value, required, disabled and form reset. Supply a native label or FieldGroup. |
+| `Switch` | Native checkbox with `role="switch"`, input ref and checkbox state/form semantics. Optional visible `label` inside the toggle; otherwise provide FieldGroup or an accessible name. Native attributes, checked/defaultChecked and event handlers forward to the input; `className` composes on the input. Uses existing toggle CSS. |
+| `Slider` | Native range input and input ref; controlled value/onChange or uncontrolled defaultValue, native min/max/step, disabled, name/form and keyboard behavior. Defaults follow the browser (0-100, midpoint); callbacks receive native events and numeric value is available as event.currentTarget.valueAsNumber. Existing slider CSS's filled track follows the actual native value on input, rerender and uncancelled form reset. Supply FieldGroup or a native label/ARIA name; display formatted values separately. |
+| `RadioGroup` | Native fieldset with role=radiogroup and fieldset ref; required name and readonly options with unique string value and React-node label. Options accept native radio attributes including id, disabled, required, form and callbacks, except type/name/checked/defaultChecked. Optional visible legend via label, or use FieldGroup labelMode=group/ARIA name. Controlled value or uncontrolled defaultValue, onValueChange(value,event), and native bubbling fieldset onChange; native exclusivity, arrow-key behavior, required validation and form reset. Fieldset disabled disables all radios; option disabled disables one. Group descriptions/errors propagate to each radio, merging option descriptions. Applications must use a distinct name for unrelated groups in the same form. |
+| `FieldGroup` | Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`, `labelMode` (control by default). Control mode associates a native label with the input. Group mode renders a noninteractive label and merges its ID into the child's aria-labelledby; use for RadioGroup, not label-for on a fieldset. Hint and error render independently and simultaneously; both rendered IDs merge with existing aria-describedby. Omitted IDs are generated. Errors set aria-invalid; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props. Error content can supply alert semantics; no live region is imposed. |
 | `Table` | Native table attributes/ref, optional `responsive` overflow region. Provide a caption or `aria-label`, and native thead/tbody/th scope markup. |
 | `Spinner` | `label` defaults to Loading; status text stays available with reduced motion. |
 | `ProgressBar` | Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw. |
@@ -120,6 +125,36 @@ Public option/props interfaces are exported from the main barrel and emitted as 
 CI runs source behavior, generated declarations, native browser interactions and packed consumers
 against React 18.3 and 19, with TypeScript bundler/NodeNext resolution and no required react-select.
 The React showcase includes all nine controls with neutral invoice/department data.
+
+## Form toolkit
+
+All five wrappers are provider-free and retain native form submission, constraint
+validation and keyboard behavior. Applications own validation messages and controlled
+updates. For controlled forms, reset application state in the form's `onReset`;
+native reset alone does not reset the application's state. Uncontrolled controls
+reset to their native defaults without a form framework.
+
+```tsx
+import { Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@wintermuted/ui-react";
+
+<form>
+  <FieldGroup label="Notes" hint="Add context."><Textarea name="notes" rows={4} /></FieldGroup>
+  <FieldGroup label="Accept terms"><Checkbox name="terms" value="accepted" required /></FieldGroup>
+  <FieldGroup label="Contact method" labelMode="group" hint="Choose one.">
+    <RadioGroup name="contact" defaultValue="email" options={[
+      { value: "email", label: "Email" }, { value: "sms", label: "SMS" },
+    ]} />
+  </FieldGroup>
+  <Switch label="Email notifications" name="notify" defaultChecked />
+  <FieldGroup label="Volume"><Slider name="volume" min={0} max={100} step={5} defaultValue={25} /></FieldGroup>
+  <button type="reset">Reset preferences</button>
+</form>;
+```
+
+For modular styles load tokens and `field.css` for Textarea, Checkbox, RadioGroup
+and FieldGroup; additionally load `toggle.css` for Switch and `slider.css` for
+Slider. The aggregate theme already includes all three. Native checkbox/radio
+styling remains recognizable; neither wrapper emulates a control with buttons.
 
 ## Inventory transfer boundary and post-release adapters
 

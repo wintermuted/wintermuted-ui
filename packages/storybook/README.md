@@ -41,7 +41,7 @@ catalog does not prevent local component development.
 
 ## Component coverage
 
-All 38 public React components are represented across 32 component groups. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
+All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.
 
@@ -57,6 +57,11 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | ListGroup, ListItem | Native and ordered lists, plus an item with status |
 | Nav | Active-section links without leaving Storybook |
 | Input | Labeled native input with synchronized value controls |
+| Textarea | Multiline editing, disabled and invalid states with FieldGroup |
+| Checkbox | Controlled native checked state and uncontrolled form reset |
+| RadioGroup | Native options, group-label associations, disabled and invalid states |
+| Switch | Controlled native switch and FieldGroup validation |
+| Slider | Controlled range/readout and uncontrolled native reset |
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
@@ -88,7 +93,11 @@ registered explicitly in `.storybook/main.ts`; do not relax component coverage
 guards to treat private compositions as public exports. Build/typecheck inputs
 include the shared recipe modules.
 
-The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, and packed-consumer tests remain complementary regression coverage. Visual regression services and CSS-only examples are deferred.
+The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services and standalone CSS-only component examples are deferred.
+
+Table's density stories demonstrate default, compact desktop, comfortable
+touch-oriented spacing, and nested preset/reset scopes using canonical controls
+and menus. They preserve typography, explicit small sizes, and focus indicators.
 
 ## Adding stories
 
@@ -120,6 +129,12 @@ The React compatibility workflow runs `npm run test:storybook` against its exist
 
 `tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
 
+Recipe cases also cover settings validation/save/discard, mobile combined filters
+and removable zero counts, numeric sorting, destructive cancellation/focus return,
+surviving result focus, persistence failures, and empty states. Scans wait for finite
+CSS transitions to settle so re-enabled controls are checked at their steady-state
+opacity; infinite animations do not block the scanner.
+
 axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
 
 For permitted local behavioral verification, start the development server using the command above, then in a separate PowerShell terminal run:
@@ -131,6 +146,89 @@ $env:STORYBOOK_TEST_URL = "http://127.0.0.1:6006/"; npm run test:storybook
 The override must include the Storybook base path and trailing slash. Without it, the command requires CI-built output under `dist/packages/storybook`; do not build locally just to run these checks. Chromium must already be installed (otherwise run `npx playwright install chromium`). No browser window opens and no saved consumer preferences are touched.
 
 To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
+
+## Visual regression checks
+
+`npm run test:visual` compares **32 Chromium viewport screenshots** of eight canonical
+local Canvas stories, each in light/dark themes at 390 x 844 and 1280 x 900:
+Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
+ValidationError, Menu Playground opened with ArrowDown, Dialog Playground opened
+with Enter, and MultiSelect Playground with its options open. This is bounded
+representative coverage, not a snapshot of every component or composed catalog.
+Whole-viewport capture includes portaled menus and the native dialog/backdrop.
+
+The separate `visual` job in the React compatibility workflow downloads the
+React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
+run in both React lanes; visual snapshots do not replace their assertions.
+Comparison and updates use the same pinned
+`mcr.microsoft.com/playwright:v1.65.1-noble` Linux container, Chromium, fonts,
+Node 22, lockfile, CSS-pixel scale, locale, UTC timezone, and single worker.
+Playwright is pinned in this workspace to match that image; update both together
+and review all resulting baselines when upgrading. Contexts are fresh, reduced
+motion is requested, animations are disabled at capture, carets are hidden, and
+fonts/images and accessible open-state controls must be ready. No component
+content is masked. A per-pixel threshold of 0.2 allows small anti-aliasing
+differences; **zero pixels above that threshold** are allowed.
+
+Reviewed PNGs live in `visual/baselines/<theme>-<viewport>/` and are committed
+with the source. Missing PNGs never auto-create during comparison. Missing
+output, absent story IDs, runtime/asset errors, unavailable browsers, unstable
+screenshots, and visual differences fail explicitly. Failure artifacts include
+expected/actual/diff images (when a baseline exists), an HTML report, and traces,
+retained for 14 days as `storybook-visual-results`. No accounts or paid service
+are required beyond the repository's existing GitHub CI.
+
+After successful comparison, `visual/verify-gate.mjs` runs three isolated failure
+probes through the real runner: removes one baseline, substitutes its dark-theme
+counterpart to require a PNG diff, and removes the built iframe to require an
+output error. It restores all files in `finally` blocks and retains probe logs
+and mismatch artifacts alongside the normal report. A failed probe fails CI;
+these expected-negative checks do not change the reviewed baseline set.
+
+### Explicit baseline review and update
+
+1. Dispatch **React package compatibility** on the intended branch with
+   `update_visual_baselines=true`. CI builds the source, generates candidates in
+   the pinned container, and immediately reruns comparison against them. This
+   update run is **not** approval of the changed appearance.
+2. Download `visual-baseline-candidates-<full-source-SHA>` and
+   `storybook-visual-results` from that run. Inspect every new/changed image
+   against the intended theme, responsive layout, overlay, and error state;
+   compare changed candidates with the committed images. Keep the source SHA
+   with the review so an artifact from another revision is not accepted.
+3. Copy the artifact's theme/viewport directories into `visual/baselines`,
+   commit the reviewed PNGs, and rerun normal CI without the update input.
+   Never accept snapshots just to make the gate green. Reviewers should treat
+   baseline-only changes as UI changes too.
+
+For reproducible local comparison **without building locally**, extract CI's
+`storybook-static` artifact to `dist/packages/storybook`, then run from the
+repository root in PowerShell:
+
+```powershell
+docker run --rm --ipc=host -e WM_VISUAL_ENV=playwright-1.65.1-noble -v "${PWD}:/work" -w /work mcr.microsoft.com/playwright:v1.65.1-noble /bin/sh -c "npm ci --no-audit --no-fund && npm run test:visual"
+```
+
+Use a disposable checkout for this command: `npm ci` replaces its dependencies
+with Linux packages. To explicitly generate candidates there, replace the final
+command with `npm run test:visual:update && npm run test:visual`, then inspect
+the images before committing them. Windows/macOS host-generated baselines are
+rejected; do not remove the environment guard. `STORYBOOK_TEST_URL` can point to
+an existing dev server accessible **from the container**, with its base path
+and trailing slash; it never starts a build. Headless browsers never touch the
+user's browser window or saved preferences.
+
+Extend `visual/stories.spec.mjs` with existing stable Canvas IDs and observable
+ready-state assertions, not copied components. Add interaction setup for the
+exact open/selected/error state before taking the screenshot. New form controls
+and density presets should be added only after their canonical stories integrate;
+this initial suite intentionally uses current default density. Generate and
+review all four new theme/viewport baselines in the same environment. A genuinely
+missing documented state belongs in a typed Storybook story, not a test fixture.
+After the independent density work integrates, its Table stories
+`components-table--default-density`, `components-table--compact-density`, and
+`components-table--comfortable-density` are the extension points. Do not add
+those IDs to the gate before they exist on its source revision.
 
 ## GitHub Pages publishing
 

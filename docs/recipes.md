@@ -20,8 +20,8 @@ the demo changes only mounted application state. Remounting resets it.
 ## Build a complete settings form
 
 Use the complete [SettingsForm.tsx source](../packages/showcase/src/examples/recipes/SettingsForm.tsx).
-It composes `FieldGroup`, `Input`, `Select`, `Button`, and `Alert` with a native
-form, fieldset, legend, and checkbox. Copy the module into your application and
+It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
+form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
 
 - Workspace name and notification email are controlled drafts; invalid submission
@@ -245,14 +245,14 @@ on the server, provide safe errors, and define how your application handles slow
 requests or navigation during a mutation. If the trigger survives your real
 workflow, use Dialog's existing focus restoration instead of the result-focus step.
 
-## Post-integration enhancements
+## Integration notes
 
-These recipes use only controls available on the default-branch baseline.
-The separate form-toolkit and density work is not required: native checkboxes
-and existing `Select` work now. After those branches integrate, consumers can
-optionally adopt new form controls and documented density classes. No APIs or CSS
-were copied from them. Showcase links use the existing sibling Storybook navigation
-without a deep-link query, so they do not depend on the pending query-link checker fix.
+These recipes integrate the current default branch, including the canonical
+form-toolkit `Checkbox`; no sibling implementation was copied. They do not require
+a density preset, form framework, or router. Consumers can optionally apply
+documented density classes without changing the recipe's state logic. Showcase
+links use the existing sibling Storybook navigation without a deep-link query.
+Check installed package exports: merged source is not evidence of npm publication.
 
 ## Initialize dark mode with SSR
 

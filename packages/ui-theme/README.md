@@ -65,7 +65,74 @@ RefreshAction uses button CSS alone.
 The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
 themes without changing the existing warning color or Button/Accordion defaults.
 
+The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
+`.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
+`toggle.css` owns Switch markup and `slider.css` owns the native range input.
+Load tokens and the relevant sheets for modular consumption, plus `field.css`
+when composing labeled hints/errors. No React or new stylesheet entry is required.
+Controls retain native semantics and visible focus/invalid/disabled states;
+toggle and slider transitions respect reduced motion.
+
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
+
+## Scoped density
+
+Set `data-density="compact"` or `data-density="comfortable"` on a container,
+control, or document root. Tokens inherit through ordinary DOM descendants;
+siblings outside the scope are unaffected. No JavaScript, provider, extra CSS
+import, font scaling, or transform is required: presets live in `styles/tokens.css`.
+Use `data-density="default"` inside a preset to restore the original component
+spacing, or nest another preset to override it. Removing an attribute resumes
+inheritance; unknown values do not reset an ancestor's preset.
+
+```html
+<section data-density="compact" aria-label="Desktop workspace">
+  <label for="project-name">Project name</label>
+  <input id="project-name" class="wm-input">
+  <button class="wm-btn">Save project</button>
+  <div data-density="comfortable">
+    <button class="wm-btn">Touch-friendly action</button>
+  </div>
+  <div data-density="default">Original component spacing here</div>
+</section>
+```
+
+| Token | Compact | Comfortable | Unselected/default |
+| --- | --- | --- | --- |
+| `--wm-control-height` | 2.25rem | 3rem | 2.75rem |
+| `--wm-control-padding-block` | 0.25rem | 0.625rem | Component fallback |
+| `--wm-control-padding-inline` | 0.5rem | 1rem | Component fallback |
+| `--wm-button-padding-block` | 0.35rem | 0.85rem | 0.7rem |
+| `--wm-button-padding-inline` | 0.75rem | 1.25rem | 1rem |
+| `--wm-table-cell-padding-block` | 0.5rem | 1rem | `--wm-space-3` |
+| `--wm-table-cell-padding-inline` | 0.75rem | 1.25rem | `--wm-space-4` |
+| `--wm-menu-item-height` | 2rem | 2.75rem | Component fallback |
+| `--wm-menu-padding` | 0.25rem | 0.5rem | `--wm-space-1` |
+| `--wm-density-gap` | 0.25rem | 0.75rem | Component fallback |
+
+Covered styles are standard buttons (including `.btn` aliases), `.wm-input`,
+`.wm-select`, `.wm-field`, `.wm-table` cells and sort actions, `.wm-menu-items`
+and its menu items, and `.wm-toggle-group` buttons/swatches. Field/menu padding
+falls back to `--wm-space-2` / `--wm-space-3`; toggle buttons retain their
+0.5rem / 0.9rem defaults. Unselected regions retain all existing fallback values.
+Application layouts can opt into `gap: var(--wm-density-gap, var(--wm-space-2))`;
+the general `--wm-space-*` scale is not changed, so cards and page layout do not
+shrink unexpectedly. Override tokens after the theme CSS, on the intended scope.
+
+Compact is intended for pointer-driven desktop work, not as a touch mode.
+Comfortable increases control heights and separation for touch-oriented use:
+at a 16px root size standard controls are at least 48px high and menu/toggle/sort
+actions at least 44px high. These are minimum heights, not fixed heights; text
+can wrap and grow. Existing explicit small, pill, link, and disclosure button
+variants retain their size contracts and are **not** automatically touch-sized.
+Other components and unclassed native controls are unchanged. Applications must
+still check target width, adjacent targets, zoom, labels, keyboard use, and actual
+devices; this is not accessibility certification. Typography and focus indicators
+are unchanged. Density is independent of `data-theme`.
+
+Portals inherit from their actual DOM mount point, not their logical React
+parent. Apply the same density attribute to a portal container when needed.
+The current React Menu renders inside its trigger's subtree.
 
 ## Migrating to 1.0
 

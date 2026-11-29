@@ -41,6 +41,10 @@ function fixture(t) {
 
 test("showcase output accepts the sibling Storybook link without bundling its artifact", (t) => {
   const output = fixture(t);
+  const page = resolve(output, "density.html");
+  const original = readFileSync(page, "utf8");
+  writeFileSync(page, original.replace("</body>", `<a href="../storybook/?path=/story/components-table--compact-density">Compact density</a>
+    <a href="../storybook/#catalog">Storybook catalog</a></body>`));
   assert.equal(checkShowcase(output), site.pages.length);
 });
 
@@ -60,7 +64,9 @@ test("the Storybook link exception does not bypass missing local links or assets
   for (const markup of [
     '<a href="./missing.html">Missing page</a>',
     '<a href="../missing-catalog/">Missing catalog</a>',
+    '<a href="../storybook/missing.html?path=/story/example">Missing Storybook file</a>',
     '<script src="../storybook/"></script>',
+    '<script src="../storybook/?path=/story/example"></script>',
     '<img src="./missing.png">',
   ]) {
     writeFileSync(page, original.replace("</body>", `${markup}</body>`));

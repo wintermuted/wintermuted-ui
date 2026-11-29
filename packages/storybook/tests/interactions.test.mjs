@@ -15,6 +15,12 @@ async function focused(locator) {
 }
 
 async function accessible(page, state) {
+  // Scan settled states, not transient opacity while a mutation re-enables controls.
+  await page.locator("#storybook-root").evaluate(async root => {
+    const finite = root.getAnimations({ subtree: true })
+      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
+    await Promise.allSettled(finite.map(animation => animation.finished));
+  });
   const results = await page.evaluate(async () => {
     const { violations, incomplete } = await window.wmStorybookTestAxe.run("#storybook-root", {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
@@ -34,6 +40,105 @@ async function accessible(page, state) {
 }
 
 const checks = [
+  ...["compact", "comfortable"].map(density => ({
+    id: `components-table--${density}-density`,
+    async run(page) {
+      const input = page.getByRole("textbox", { name: "Project name" });
+      await input.waitFor();
+      await input.fill("Retained project");
+      const trigger = page.getByRole("button", { name: "Project actions" });
+      await trigger.focus();
+      await page.keyboard.press("ArrowDown");
+      const menu = page.getByRole("menu", { name: "Project actions" });
+      await menu.waitFor();
+      await focused(menu.getByRole("menuitem", { name: "Duplicate project" }));
+      await page.keyboard.press("ArrowDown");
+      await focused(menu.getByRole("menuitem", { name: "Export project" }));
+      if (density === "comfortable") {
+        assert.ok(await input.evaluate(node => node.getBoundingClientRect().height >= 48));
+        assert.ok(await menu.getByRole("menuitem", { name: "Export project" })
+          .evaluate(node => node.getBoundingClientRect().height >= 44));
+      } else {
+        assert.equal(await input.evaluate(node => getComputedStyle(node).minHeight), "36px");
+      }
+      await accessible(page, `open ${density} density menu`);
+      await page.keyboard.press("Escape");
+      await menu.waitFor({ state: "hidden" });
+      await focused(trigger);
+      assert.equal(await input.inputValue(), "Retained project");
+      await page.getByRole("button", { name: "Board", exact: true }).click();
+      assert.equal(await page.getByRole("button", { name: "Board", exact: true }).getAttribute("aria-pressed"), "true");
+    },
+  })),
+  {
+    id: "components-textarea--playground",
+    async run(page) {
+      const control = page.getByRole("textbox", { name: "Project notes" });
+      await control.waitFor();
+      await control.fill("A multiline\nproject note");
+      await page.waitForFunction(() => document.querySelector("textarea")?.value === "A multiline\nproject note");
+      assert.equal(await control.inputValue(), "A multiline\nproject note");
+      await accessible(page, "controlled textarea");
+    },
+  },
+  {
+    id: "components-checkbox--playground",
+    async run(page) {
+      const control = page.getByRole("checkbox", { name: "Accept terms" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("Space");
+      await page.getByRole("checkbox", { name: "Accept terms", checked: true }).waitFor();
+      assert.equal(await control.isChecked(), true);
+      await accessible(page, "controlled checkbox");
+    },
+  },
+  {
+    id: "components-switch--playground",
+    async run(page) {
+      const control = page.getByRole("switch", { name: "Email notifications" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("Space");
+      await page.getByRole("switch", { name: "Email notifications", checked: true }).waitFor();
+      assert.equal(await control.isChecked(), true);
+      await accessible(page, "controlled switch");
+    },
+  },
+  {
+    id: "components-slider--playground",
+    async run(page) {
+      const control = page.getByRole("slider", { name: "Volume" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "30");
+      assert.equal(await control.inputValue(), "30");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      assert.equal(await page.getByText("Current volume: 30%").count(), 1);
+      await accessible(page, "controlled slider");
+    },
+  },
+  {
+    id: "components-radio-group--playground",
+    async run(page) {
+      const group = page.getByRole("radiogroup", { name: "Contact method" });
+      const email = group.getByRole("radio", { name: "Email" });
+      const sms = group.getByRole("radio", { name: "SMS" });
+      await email.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(email);
+      await page.keyboard.press("ArrowRight");
+      await group.getByRole("radio", { name: "SMS", checked: true }).waitFor();
+      await focused(sms);
+      assert.equal(await sms.isChecked(), true);
+      assert.equal(await email.isChecked(), false);
+      await accessible(page, "controlled radio group");
+    },
+  },
   {
     id: "recipes-composition--settings",
     async run(page) {
@@ -146,8 +251,6 @@ const checks = [
       }
       await page.getByRole("button", { name: action }).click();
       await page.getByRole("alert").filter({ hasText: error }).waitFor();
-      await page.waitForFunction(() => [...document.querySelectorAll("#storybook-root button:not(:disabled)")]
-        .every(button => window.getComputedStyle(button).opacity === "1"));
       if (id.includes("settings")) {
         assert.equal(await page.getByRole("textbox", { name: "Workspace name" }).inputValue(), "Retained retry draft");
       } else {

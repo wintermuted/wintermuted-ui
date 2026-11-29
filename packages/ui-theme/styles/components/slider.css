@@ -103,6 +103,17 @@
   outline-offset: 3px;
 }
 
+.wm-slider[aria-invalid="true"] {
+  outline: 2px solid var(--wm-color-danger);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-slider { transition: none; }
+  .wm-slider::-webkit-slider-thumb { transition: none; }
+  .wm-slider::-moz-range-thumb { transition: none; }
+}
+
 /* ── Disabled ────────────────────────────────────────────────────────────── */
 
 .wm-slider:disabled {
