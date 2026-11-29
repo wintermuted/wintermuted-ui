@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/theme-playground.css">
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main theme-playground">
+      <!-- THESIS: Edit existing tokens, see real components, take explicit overrides.
+           OWN-WORLD: Incumbent Wintermuted typography, neutral surfaces and native controls.
+           STORY: Choose preview appearance, tune roles, inspect named pairs, copy scoped CSS.
+           FIRST VIEWPORT: Controls beside an isolated component specimen; export below.
+           FORM: A focused documentation extension, not a new visual identity. -->
+      <header class="page-header">
+        <h2 class="page-title">Theme playground</h2>
+        <p class="page-lead">Tune existing tokens without changing this site's appearance. Preview real CSS components, inspect contrast pairs, then copy only your changes.</p>
+      </header>
+      <noscript>This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain CSS customization examples.</noscript>
+      <p id="playground-status" role="status">Loading the isolated preview...</p>
+      <div class="playground-toolbar">
+        <label for="preview-theme">Preview appearance
+          <select id="preview-theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+        <button id="reset-theme" class="wm-btn wm-btn-secondary" type="button" disabled>Reset selected appearance</button>
+      </div>
+      <p>Light and dark keep separate drafts for this visit only. Reset restores the selected appearance's original theme values.</p>
+      <nav aria-label="Playground sections">
+        <a href="#preview-heading">Jump to preview</a> &middot;
+        <a href="#token-heading">Token controls</a> &middot;
+        <a href="#contrast-heading">Contrast guidance</a> &middot;
+        <a href="#export-heading">CSS overrides</a>
+      </nav>
+      <div class="playground-workbench">
+        <section aria-labelledby="token-heading">
+          <h3 id="token-heading">Token controls</h3>
+          <p>Colors accept opaque #rgb or #rrggbb. Lengths accept 0, px or rem, up to 64px or 4rem. Invalid drafts remain visible; the preview keeps the last valid value.</p>
+          <div id="token-controls"></div>
+        </section>
+        <section class="playground-specimen" aria-labelledby="preview-heading">
+          <h3 id="preview-heading">Live component preview</h3>
+          <p>The frame owns its theme. Card, native form controls and semantic buttons use the existing theme CSS.</p>
+          <iframe id="theme-preview" title="Isolated theme component preview" src="./theme-playground-preview.html"></iframe>
+        </section>
+      </div>
+      <section aria-labelledby="contrast-heading">
+        <h3 id="contrast-heading">Contrast guidance</h3>
+        <p>WCAG AA thresholds: normal text 4.5:1; large text 3:1 (24px regular or approximately 18.67px bold); meaningful UI boundaries 3:1. Ratios below use opaque sRGB colors and unrounded comparisons.</p>
+        <p>These named pairs cover the preview's resting text and input boundaries, not all components, hover states, focus indicators, transparency, portals or accessibility requirements. A warning is not comprehensive certification; subtle decorative borders do not necessarily need 3:1.</p>
+        <div id="contrast-results" class="playground-contrast"></div>
+      </section>
+      <section aria-labelledby="export-heading">
+        <h3 id="export-heading">CSS overrides</h3>
+        <div class="playground-toolbar">
+          <label for="export-target">Export target
+            <select id="export-target"><option value="class">Scoped class</option><option value="document">Document root</option></select>
+          </label>
+          <label for="export-scope">Scope class (without a dot)
+            <input id="export-scope" value="wm-theme-preview" aria-describedby="scope-error" spellcheck="false">
+          </label>
+        </div>
+        <p id="scope-error" class="playground-error"></p>
+        <p id="export-contract">Load overrides after the theme CSS. Put the class and the exported data-theme attribute on the same element. Document export targets the html element. Only changed tokens for the selected appearance are emitted in a fixed order.</p>
+        <p>Inheritance does not isolate nested themes or portaled content. Apply the scope to portal containers as needed and verify selectors that consult dark ancestors. Exporting does not apply changes to this document or save consumer preferences.</p>
+        <label for="css-output">Copyable CSS</label>
+        <textarea id="css-output" readonly rows="10" aria-describedby="export-contract" spellcheck="false"></textarea>
+        <button id="copy-css" type="button" class="wm-btn wm-btn-primary" disabled>Copy CSS</button>
+        <p id="copy-status" role="status"></p>
+      </section>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/theme-playground.js"></script>
+  </body>
+</html>

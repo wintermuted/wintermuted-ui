@@ -14,6 +14,24 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("theme playground discovery uses a separate unlisted standalone preview", () => {
+  for (const file of ["index.html", "installation.html", "theme-playground.html"]) {
+    const dom = render(file);
+    assert.ok(dom.window.document.querySelector('a[href="./theme-playground.html"]'), file);
+    dom.window.close();
+  }
+  const editor = render("theme-playground.html"), preview = render("theme-playground-preview.html");
+  assert.equal(editor.window.document.querySelector("iframe").getAttribute("src"), "./theme-playground-preview.html");
+  assert.equal(editor.window.document.querySelector('iframe').getAttribute("title"), "Isolated theme component preview");
+  assert.equal(preview.window.document.querySelectorAll(".docs-topbar-global, script[src*=showcase]").length, 0);
+  assert.equal(editor.window.document.querySelectorAll('.docs-sidebar a[href="./theme-playground-preview.html"]').length, 0);
+  for (const prefix of ["/showcase/", "/wintermuted-ui/previews/pr-70/showcase/"]) {
+    assert.equal(new URL(editor.window.document.querySelector("iframe").getAttribute("src"), `https://example.com${prefix}theme-playground.html`).pathname, `${prefix}theme-playground-preview.html`);
+  }
+  editor.window.close();
+  preview.window.close();
+});
+
 test("every React component has a registered HTML counterpart or explicit context-only exception", () => {
   const barrel = readFileSync(new URL("../packages/ui-react/src/index.tsx", import.meta.url), "utf8");
   const components = [...barrel.matchAll(/export \{ (\w+) \} from "\.\/components\//g)].map(match => match[1]);
@@ -238,7 +256,8 @@ test("Vite serves expanded layouts for every page and the directory index", asyn
       assert.equal(response.status, 200, file);
       const html = await response.text();
       assert.ok(!/<!--\s*site:/.test(html), file);
-      assert.equal(html.includes('class="docs-topbar docs-topbar-global"'), !file.startsWith("layout-example-"), file);
+      const page = site.pages.find(page => page.file === (file || "index.html"));
+      assert.equal(html.includes('class="docs-topbar docs-topbar-global"'), (page.layout ?? "docs") === "docs", file);
     }
     for (const page of site.pages) {
       const response = await fetch(`${base}pages/${page.source}?preview=1`, { redirect: "manual" });

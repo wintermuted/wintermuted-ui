@@ -1,0 +1,137 @@
+.theme-playground {
+  min-width: 0;
+}
+
+.theme-playground section {
+  margin-top: 2rem;
+  min-width: 0;
+}
+
+.theme-playground h3 {
+  margin-bottom: 0.75rem;
+}
+
+.theme-playground p {
+  max-width: 75ch;
+  margin-bottom: 0.75rem;
+}
+
+.playground-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.playground-toolbar label {
+  flex: 1 1 14rem;
+}
+
+.playground-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.playground-specimen {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+.playground-specimen iframe {
+  width: 100%;
+  height: 680px;
+  border: 1px solid var(--wm-color-border-strong);
+  border-radius: var(--wm-radius-xs);
+}
+
+.playground-token-group {
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.playground-token-group legend {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.playground-token {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.playground-token code,
+.playground-contrast code {
+  overflow-wrap: anywhere;
+}
+
+.playground-token label {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.playground-swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--wm-color-text-secondary);
+  border-radius: 2px;
+}
+
+.theme-playground .playground-error {
+  color: var(--wm-color-danger);
+  margin: 0;
+}
+
+.theme-playground [aria-invalid="true"] {
+  border-color: var(--wm-color-danger);
+}
+
+.playground-contrast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+.playground-contrast article {
+  padding: 1rem 0;
+  border-top: 1px solid var(--wm-color-border);
+}
+
+.playground-contrast h4 {
+  margin-bottom: 0.5rem;
+}
+
+.theme-playground #css-output {
+  display: block;
+  font-family: monospace;
+  min-height: 12rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.theme-playground :is(input, select, button) {
+  min-height: 44px;
+}
+
+.theme-playground button:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 3px;
+}
+
+@media (width <= 900px) {
+  .playground-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .playground-specimen {
+    position: static;
+    grid-row: 1;
+  }
+}

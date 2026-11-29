@@ -1,0 +1,51 @@
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--wm-color-bg);
+  transition: none;
+}
+
+.playground-preview {
+  padding: var(--wm-space-4);
+}
+
+.playground-preview > * + * {
+  margin-top: var(--wm-space-4);
+}
+
+.playground-preview .wm-card {
+  background: var(--wm-color-surface-solid);
+  backdrop-filter: none;
+}
+
+.playground-preview .wm-card-title {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.playground-preview .wm-card-body {
+  display: grid;
+  gap: var(--wm-space-2);
+  padding: var(--wm-space-4);
+}
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wm-space-2);
+}
+
+.preview-note {
+  color: var(--wm-color-text-muted);
+}
+
+.playground-preview button:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 3px;
+}

@@ -50,6 +50,41 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+### Theme playground
+
+`theme-playground.html` is a private runnable documentation tool, linked from
+Foundations, the introduction and installation examples. Its unlisted companion
+`theme-playground-preview.html` is a same-origin iframe with the complete public
+theme CSS and real HTML card, input/select and button markup. It has no shared
+showcase runtime, storage access, React provider or new package dependency.
+Current light/dark originals are read from that iframe's computed token values,
+not a second palette. Each appearance retains independent in-memory drafts.
+
+The curated editor supports opaque 3/6-digit hex colors and nonnegative px/rem
+spacing/radii up to 64px/4rem. Invalid drafts remain visible with associated
+errors; the preview retains the last valid value and CSS export is blocked.
+Reset affects only the selected appearance. Copy errors are reported, with a
+selectable read-only CSS field for manual copying.
+
+Exports contain only changed curated tokens in a stable order for the selected
+appearance. Scoped exports target `.CLASS[data-theme="light"]` or
+`.CLASS[data-theme="dark"]`; document exports target `:root[data-theme="..."]`.
+Load them after theme CSS and set the attribute on the same scope element.
+The playground never applies exported document selectors to its host or writes
+saved consumer theme preferences. Nested themes, dark-ancestor selectors and
+portals still require consumer verification; scoped inheritance alone is not
+complete isolation.
+
+Contrast guidance names actual preview foreground/background token pairs,
+uses the WCAG sRGB transfer function and compares unrounded ratios against AA
+normal text (4.5:1), large text (3:1) and meaningful input boundaries (3:1).
+The preview card deliberately uses the solid surface token rather than the
+default translucent card surface. Hover, disabled opacity, other components,
+focus-ring geometry and comprehensive accessibility certification are excluded.
+Source checks: `node --test tests/theme-playground.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/theme-playground.test.js`; these start
+an ephemeral Vite server and headless Chromium, never build locally.
+
 The showcase uses lightweight build-time layouts within this package; it is not a published site framework. Page content stays plain HTML, and Vite expands explicit comment slots before processing assets in both development and production. The generated site already contains its header, sidebar links, active-page state, and expanded active navigation group without JavaScript. Mobile navigation also remains visible when JavaScript is disabled.
 
 `src/site.config.mjs` owns branding, repository/release settings, page titles, asset profiles, and the sidebar tree. Every HTML source under `src/pages` must have exactly one page registration. A page's `source` is relative to `src/pages`; its `file` is the stable public filename. Navigation references public filenames; registration alone does not add a sidebar link. `components.html` and the standalone layout mocks remain unlisted.
