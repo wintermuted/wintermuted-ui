@@ -134,6 +134,30 @@ Portals inherit from their actual DOM mount point, not their logical React
 parent. Apply the same density attribute to a portal container when needed.
 The current React Menu renders inside its trigger's subtree.
 
+## Customizing tokens
+
+Load CSS overrides after the theme. Set the class and `data-theme` attribute on
+the same element to scope a selected appearance, for example:
+
+```css
+.product-theme[data-theme="light"] {
+  --wm-color-accent: #234f83;
+  --wm-radius-md: 12px;
+}
+```
+
+Use `:root[data-theme="light"]` or `:root[data-theme="dark"]` for document-wide
+overrides. Nested themes, dark-ancestor selectors and portaled components still
+need application-level verification; custom-property inheritance alone does
+not isolate them.
+
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/README.md#theme-playground)
+documents a private runnable showcase editor with separate light/dark drafts,
+reset, changed-only CSS export and named contrast pairs. It adds no production
+package or initialization dependency. Its curated token set follows current
+source CSS, which may differ from an installed version. Contrast warnings are
+limited guidance, not comprehensive accessibility certification.
+
 ## Migrating to 1.0
 
 Version 1.0.0 removes the legacy `react`, `react/select`, and `theme` entry points, their TypeScript mappings, and all React-related peer dependencies. CSS imports and `--wm-*` tokens are unchanged. CSS-only consumers need no React packages.

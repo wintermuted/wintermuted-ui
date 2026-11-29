@@ -1,0 +1,160 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { contrastRatio } from "../packages/showcase/src/examples/theme-playground-model.js";
+
+test("playground edits, resets, exports and contrast remain isolated and keyboard usable", { timeout: 90000 }, async () => {
+  const server = await createServer({
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await server.listen();
+    browser = await chromium.launch();
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage(), failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
+    await context.addInitScript(() => {
+      if (window === window.top) {
+        localStorage.setItem("wm-showcase-theme", "dark");
+        localStorage.setItem("wintermuted:theme", "consumer-sentinel");
+      }
+    });
+    const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+    await page.goto(`${origin}/showcase/theme-playground.html`);
+    const appearance = page.getByLabel("Preview appearance");
+    await page.getByLabel("Accent text and focus", { exact: true }).waitFor();
+    const frame = page.frameLocator("#theme-preview");
+    const accent = page.getByLabel("Accent text and focus", { exact: true });
+    const output = page.getByLabel("Copyable CSS");
+    const originalLight = await accent.inputValue();
+    const hostBefore = await page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      accent: getComputedStyle(document.documentElement).getPropertyValue("--wm-color-accent").trim(),
+      storage: { ...localStorage },
+    }));
+    assert.equal(hostBefore.theme, "dark");
+    assert.equal(await frame.locator("html").getAttribute("data-theme"), "light");
+
+    await accent.focus();
+    await page.keyboard.press("ControlOrMeta+A");
+    await page.keyboard.type("#123");
+    await frame.getByRole("button", { name: "Save changes" }).evaluate(node => getComputedStyle(node).color);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector("iframe").contentDocument.querySelector(".wm-btn-primary")).color === "rgb(17, 34, 51)");
+    assert.match(await output.inputValue(), /--wm-color-accent: #112233;/);
+    await accent.fill("#fff; } body { display: none");
+    assert.equal(await accent.inputValue(), "#fff; } body { display: none");
+    assert.equal(await accent.getAttribute("aria-invalid"), "true");
+    assert.equal(await page.getByRole("button", { name: "Copy CSS", exact: true }).isDisabled(), true);
+    assert.equal(await output.inputValue(), "");
+    assert.equal(await frame.getByRole("button", { name: "Save changes" }).evaluate(node => getComputedStyle(node).color), "rgb(17, 34, 51)");
+    assert.match(await page.locator("#token-color-accent-error").textContent(), /opaque hex/);
+
+    await appearance.focus();
+    await page.keyboard.press("ArrowDown");
+    assert.equal(await appearance.inputValue(), "dark");
+    const originalDark = await accent.inputValue();
+    assert.notEqual(originalDark, originalLight);
+    await accent.fill("#ffffff");
+    await appearance.selectOption("light");
+    assert.equal(await accent.getAttribute("aria-invalid"), "true");
+    await page.getByRole("button", { name: "Reset selected appearance" }).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await accent.inputValue(), originalLight);
+    assert.equal(await accent.getAttribute("aria-invalid"), "false");
+    await appearance.selectOption("dark");
+    assert.equal(await accent.inputValue(), "#ffffff");
+
+    await page.getByLabel("Scope class (without a dot)").fill("product-theme");
+    assert.match(await output.inputValue(), /^\.product-theme\[data-theme="dark"\]/);
+    const exported = await output.inputValue();
+    assert.deepEqual(await page.evaluate(css => {
+      const sheet = document.createElement("style");
+      sheet.textContent = css;
+      const scope = document.createElement("section");
+      scope.className = "product-theme";
+      scope.dataset.theme = "dark";
+      const other = document.createElement("section");
+      other.className = "different-theme";
+      other.dataset.theme = "dark";
+      document.head.append(sheet);
+      document.body.append(scope, other);
+      const result = {
+        scoped: getComputedStyle(scope).getPropertyValue("--wm-color-accent").trim(),
+        outside: getComputedStyle(other).getPropertyValue("--wm-color-accent").trim(),
+      };
+      sheet.remove();
+      scope.remove();
+      other.remove();
+      return result;
+    }, exported), { scoped: "#ffffff", outside: originalDark });
+    await page.getByRole("button", { name: "Copy CSS", exact: true }).click();
+    await page.getByText("CSS copied.", { exact: true }).waitFor();
+    assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n"), await output.inputValue());
+    await page.getByLabel("Scope class (without a dot)").fill("x } body");
+    assert.equal(await page.getByRole("button", { name: "Copy CSS", exact: true }).isDisabled(), true);
+    await page.getByLabel("Export target").selectOption("document");
+    assert.match(await output.inputValue(), /^:root\[data-theme="dark"\]/);
+    assert.equal(await page.getByLabel("Scope class (without a dot)").isDisabled(), true);
+    await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error("Clipboard denied"); }; });
+    await page.getByRole("button", { name: "Copy CSS", exact: true }).click();
+    await page.getByText(/Copy failed: Clipboard denied/).waitFor();
+    assert.equal(await output.evaluate(node => node === document.activeElement), true);
+
+    await appearance.selectOption("light");
+    await page.getByLabel("Secondary text", { exact: true }).fill("#777777");
+    await page.getByLabel("Solid card surface", { exact: true }).fill("#ffffff");
+    const pair = page.locator("#contrast-results article").filter({ has: page.getByRole("heading", { name: "Card body / solid card" }) });
+    assert.match(await pair.textContent(), new RegExp(`${contrastRatio("#777", "#fff").toFixed(2)}:1 - Warning: below 4.5:1`));
+    await page.waitForFunction(() => getComputedStyle(document.querySelector("iframe").contentDocument.querySelector(".wm-card-text")).color === "rgb(119, 119, 119)");
+    assert.equal(await frame.locator(".wm-card").evaluate(node => getComputedStyle(node).backgroundColor), "rgb(255, 255, 255)");
+    assert.equal(await frame.locator(".wm-card-title").evaluate(node => getComputedStyle(node).fontSize), "24px");
+    const length = page.getByLabel("Content padding", { exact: true });
+    await length.fill("65px");
+    assert.equal(await length.getAttribute("aria-invalid"), "true");
+    await length.fill("2rem");
+    await page.waitForFunction(() => getComputedStyle(document.querySelector("iframe").contentDocument.querySelector(".wm-card-body")).paddingTop === "32px");
+
+    const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
+    if (artifacts) await mkdir(artifacts, { recursive: true });
+    for (const theme of ["light", "dark"]) {
+      await appearance.selectOption(theme);
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({ width, height: 1000 });
+        if (width <= 1000) {
+          await page.waitForFunction(() => document.querySelector(".docs-sidebar").getBoundingClientRect().right <= 0);
+        }
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+        assert.equal(await frame.locator("html").evaluate(node => node.scrollWidth <= window.innerWidth), true);
+        await frame.getByLabel("Project name").focus();
+        await page.keyboard.press("Tab");
+        assert.equal(await frame.getByLabel("Project status").evaluate(node => node === document.activeElement), true);
+        if (artifacts) {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.screenshot({ path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
+        }
+      }
+    }
+    assert.deepEqual(await page.evaluate(() => ({
+      theme: document.documentElement.dataset.theme,
+      accent: getComputedStyle(document.documentElement).getPropertyValue("--wm-color-accent").trim(),
+      storage: { ...localStorage },
+    })), hostBefore);
+    await page.reload();
+    await accent.waitFor();
+    assert.equal(await accent.inputValue(), originalLight, "Drafts must not persist across reloads");
+    assert.match(await output.inputValue(), /No token overrides/);
+    assert.deepEqual(failures, []);
+    await context.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
