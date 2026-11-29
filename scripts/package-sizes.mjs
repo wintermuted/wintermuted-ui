@@ -137,6 +137,10 @@ export function compare(report, config) {
     assert.ok(byId[id].totals.raw < byId["core-all-library"].totals.raw,
       `${id}: tree shaking failed; selective import is not smaller than the full public barrel`);
   }
+  const buttonModules = byId["core-button-library"].modules;
+  assert.ok(buttonModules.some(id => id.endsWith("/ui-react/src/components/Button.js")), "Button implementation missing from emitted output");
+  assert.ok(buttonModules.every(id => !id.includes("/ui-react/src/components/") || id.endsWith("/Button.js")),
+    "Button import retained unrelated core components");
   return failures;
 }
 
@@ -196,6 +200,9 @@ export function checkCompiled(root) {
 
 export async function measure(root, output) {
   assert.equal(process.env.CI, "true", "Consumer bundling is CI-owned; locally inspect downloaded reports only.");
+  assert.equal(process.version, "v22.23.5", "Measurements require the reviewed Node version");
+  assert.equal(process.platform, "linux", "Measurements require the CI Linux environment");
+  assert.equal(process.arch, "x64", "Measurements require the CI x64 environment");
   checkCompiled(root);
   assert.ok(process.env.npm_execpath, "Run through npm run size:measure");
   const { build } = await import("vite");
@@ -229,14 +236,15 @@ export async function measure(root, output) {
       writeFileSync(entry, `${definition.entry}\n`);
       const external = peers(definition);
       const modules = new Set();
+      const normalizedModule = id => id.replaceAll(work, "<consumer>").replaceAll(root, "<root>").replaceAll("\\", "/");
       const result = await build({
         root: work, configFile: false, logLevel: "warn",
+        define: { "process.env.NODE_ENV": JSON.stringify("production") },
         plugins: [{
           name: "wm-size-boundaries", enforce: "pre",
           resolveId(id, importer) { checkBoundary(definition, id, importer); },
           transform(_code, id) {
             checkBoundary(definition, id);
-            modules.add(id.replaceAll(work, "<consumer>").replaceAll(root, "<root>").replaceAll("\\", "/"));
           },
         }],
         build: {
@@ -256,6 +264,11 @@ export async function measure(root, output) {
       for (const artifact of outputs) {
         assert.ok(/\.(?:js|css)$/.test(artifact.fileName), `Unexpected emitted asset: ${artifact.fileName}`);
         const content = artifact.type === "chunk" ? artifact.code : artifact.source;
+        if (artifact.type === "chunk") {
+          for (const [id, info] of Object.entries(artifact.modules)) {
+            if (info.renderedLength > 0) modules.add(normalizedModule(id));
+          }
+        }
         const path = `${definition.id}/${artifact.fileName}`;
         mkdirSync(dirname(join(output, path)), { recursive: true });
         writeFileSync(join(output, path), content);
@@ -280,6 +293,7 @@ async function main() {
   const args = process.argv.slice(2);
   assert.ok(args.length <= 1 && (!args.length || args[0] === "--collect"), "Only --collect is supported");
   const output = join(root, "test-results", "package-sizes");
+  rmSync(output, { recursive: true, force: true });
   mkdirSync(output, { recursive: true });
   const report = await measure(root, output);
   const config = args[0] === "--collect" ? undefined
@@ -299,5 +313,12 @@ async function main() {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  await main();
+  try {
+    await main();
+  } catch (error) {
+    const output = fileURLToPath(new URL("../test-results/package-sizes/", import.meta.url));
+    mkdirSync(output, { recursive: true });
+    writeFileSync(join(output, "failure.txt"), `${error.stack ?? error}\n`);
+    throw error;
+  }
 }

@@ -31,7 +31,7 @@ function fixture(directory) {
         external: definition.mode !== "library" ? []
           : definition.kind === "select" ? ["react", "react-dom", "react-select"] : ["react", "react-dom"],
         files: [{ path, type, sha256: createHash("sha256").update(content).digest("hex"), sizes }],
-        totals: { ...sizes }, modules: ["<consumer>/entry.js"],
+        totals: { ...sizes }, modules: ["<consumer>/entry.js", "<consumer>/node_modules/@wintermuted/ui-react/src/components/Button.js"],
       };
     }),
   };
@@ -151,6 +151,13 @@ test("tree shaking is compared with an emitted full-barrel reference even under 
   button.totals.raw = reference.totals.raw;
   config.limits[button.id].raw = reference.totals.raw * 2;
   assert.throws(() => compare(report, config), /tree shaking failed/);
+});
+
+test("a button bundle retaining unrelated implementations fails even if total size fits", () => {
+  const { report, config } = fixture();
+  report.cases.find(row => row.id === "core-button-library").modules.push(
+    "<consumer>/node_modules/@wintermuted/ui-react/src/components/Menu.js");
+  assert.throws(() => compare(report, config), /unrelated core components/);
 });
 
 test("transfer sizes and human-readable comparison shape are explicit", () => {

@@ -1,0 +1,109 @@
+# Package import size budgets
+
+The **Package size budgets** workflow measures public npm content, not source-file
+totals or the npm unpacked-size badges. It uses the existing Nx React staging
+targets and Vite consumer bundler; it does not change publication, prepack guards,
+compatibility, browser, Storybook, or accessibility gates.
+
+## Measurement contract
+
+Every case bundles a fresh entry against real `npm pack` tarballs: source CSS from
+`ui-theme`, compiled ESM from `dist/packages/ui-react` and
+`dist/packages/ui-react-select`. Tarballs are extracted into an isolated consumer
+package under `node_modules`, so public export maps and packed file selection
+apply, not workspace TSX aliases. Consumer peers/transitives resolve from the
+root's unchanged `npm ci` lockfile. This deliberately reuses the locked tooling
+instead of installing floating peer versions in another consumer pipeline.
+Existing packed-consumer compatibility checks separately exercise installation
+with and without peers.
+
+| Case | Public imports | Measurement |
+| --- | --- | --- |
+| theme-aggregate | Theme root (all CSS) | CSS plus any emitted JS loader |
+| theme-modular | Tokens, global base, Button CSS | Selected CSS plus any emitted JS |
+| core-button-library / consumer | Button from core barrel | Library contribution / reachable peer-inclusive output |
+| core-interactive-library / consumer | Dialog, Tabs, Menu from core barrel | Library contribution / reachable peer-inclusive output |
+| theme-helper | initTheme, getThemeScript from ui-react/theme | React-free JavaScript |
+| select-library / consumer | MultiSelect from standalone adapter | Adapter contribution / reachable peer-inclusive output |
+| core-all-library | All runtime core exports | Full-barrel tree-shaking reference, also budgeted |
+
+**Library** cases exclude only React and React DOM (and their subpaths); the
+adapter additionally excludes react-select and its subpaths. All other
+dependencies remain bundled and count toward the budget. **Consumer** cases
+externalize nothing: reachable production React, React DOM, react-select and
+transitive code count. They retain exported component values, not an empty
+unused-import entry. These are import costs, not whole applications: no
+`createRoot`, HTML, app shell, network headers, fonts, or application code.
+CSS is deliberately separate from React imports.
+
+`process.env.NODE_ENV` is explicitly production, target is ES2020, ESM output
+uses Vite's Oxc library minifier and Lightning CSS minification, and sourcemaps
+are disabled. Vite's ESM library minification preserves pure annotations and
+does not promise the same whitespace treatment as an application build.
+Budgets apply to exactly this repeatable output, not an assumed best-case size.
+
+Raw size is the actual emitted JS/CSS byte count. Gzip (level 9) and Brotli
+(quality 11) are computed separately for **each emitted file**, then summed,
+matching independent compressed transfers rather than a concatenated archive.
+Machine-readable JSON stores exact integer bytes; summaries use KB (1024 bytes)
+or MB (1024 KB). A limit is inclusive; even one byte above fails.
+
+Boundary guards inspect raw resolution requests before externalization and
+resolved modules during bundling. CSS/helper entries reject React; all non-select
+entries reject react-select and the adapter; the adapter rejects core; React and
+helper entries reject implicit CSS. Unresolved imports fail normally. Button and
+interactive library bundles must be smaller than the full barrel, and Button
+must emit its implementation without other core component implementations.
+`modules` in the report lists **emitted** modules with positive rendered length,
+not every source traversed by the bundler.
+
+## Environment and evidence
+
+The job uses Ubuntu 24.04 x64, Node 22.23.5, its bundled npm, UTC/C.UTF-8 and the
+root lockfile. The runner rejects other measurement platforms/runtime versions.
+The report records the actual Node/Vite/peer versions, source revision, CI run
+URL, lockfile SHA-256, package versions and packed-tarball SHA-256 hashes.
+
+`scripts/package-size-budgets.json` holds explicit limits and the reviewed
+baseline report. CI never edits it. Every run retains `report.json`, `summary.md`,
+and emitted files in the `package-sizes-<full revision>` artifact for 30 days.
+Failures also retain `failure.txt`; absent compiled exports, invalid config,
+missing/tampered output, and excess size fail instead of skipping. Job summaries
+show actual/budget sizes and deltas from the baseline. Artifacts can be downloaded
+to compare code and module lists before approval. This is comparison with a fixed
+reviewed baseline, not an automatically fetched previous green run.
+
+## Deliberate review/update process
+
+1. Inspect the failed case's raw/gzip/Brotli delta, emitted code, module list,
+   dependency/lockfile changes and the existing packed-consumer boundary checks.
+   Fix accidental growth or coupling; do not raise budgets to make CI green.
+2. For intentional growth, collect evidence using the workflow's manual
+   `collect_only` option. It measures without enforcing budgets, is explicitly
+   labeled non-gating, and never changes the checked-in config. PR/push checks
+   always enforce budgets.
+3. Download and verify the CI artifact. Compare the exact same environment and
+   matrix against the checked-in baseline. Explain changed behavior, per-case
+   measurements, and finite headroom in the change review.
+4. Manually update only justified limits/baseline evidence in the config and
+   rerun the normal enforcing workflow. Dependency/bundler/runtime upgrades
+   require remeasurement and explicit review too; never silently normalize them.
+   A collection-only success is not proof of passing the enforcing gate.
+
+Do not manufacture compiled artifacts locally. Run focused behavior checks
+without compilation:
+
+```powershell
+node --test scripts\package-sizes.test.mjs
+```
+
+Measurement runs only in CI after the existing Nx build targets:
+
+```powershell
+npm run size:measure
+```
+
+Limitations: one locked React 19 peer set and one Vite import-cost matrix, not
+React 18/application/SSR/Webpack bundle guarantees. Those compatibility checks
+remain independent. This is not an npm download-size or browser performance
+budget, and compression models transfer size without network overhead.
