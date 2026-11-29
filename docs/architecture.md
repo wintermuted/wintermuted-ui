@@ -140,7 +140,15 @@ The documentation Pages workflow builds both sites and runs `scripts/stage-pages
 
 Agent documentation records independent package versions and the actual source commit. Production and PR previews remain source documentation. Release sealing verifies all three prepared public artifacts against downloadable npm content before adding release identity/checksums to the existing showcase archive. Pages imports sealed archives at `releases/showcase-X.Y.Z/showcase/`, with a discoverable Markdown/JSON combination index. Imports verify the tag's commit and reject mutations; unsealed historical archives are omitted. A successful Auto Release `workflow_run` refreshes Pages even though release commits skip CI and workflow-token release events do not trigger workflows. No historical documentation is synthesized, and Storybook itself is not archived.
 
-In the cleanup workflow, the branch-update job has only `contents: write`. Pages configuration and publication run in a separate job with only `pages: write` and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.
+Closed PRs trigger a metadata-only `pull_request_target` dispatcher with only
+`actions: write`; it never checks out or executes PR contents. It dispatches
+cleanup on the repository's default branch, so Pages publication uses the allowed
+default-branch context without changing `github-pages` environment protections.
+Cleanup rejects other branch contexts, validates the PR number, and checks its
+current state through the repository API; reopened PRs keep their previews.
+The branch-update job has only `contents: write` and `pull-requests: read`.
+Pages configuration and publication run in a separate job with only `pages: write`
+and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.
 
 Markdown architecture/release documentation stays in `docs` on GitHub; it is not an HTML build input.
 
