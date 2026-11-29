@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -102,6 +103,14 @@ ${related.length ? `\nRelated exports in this contract: ${related.map((other) =>
   }
   files.set("agent-docs/components/MultiSelect.md", files.get("agent-docs/select.md"));
   componentLinks.push("- [MultiSelect](./agent-docs/components/MultiSelect.md): Searchable select from @wintermuted/ui-react-select; requires react-select.");
+  const catalog = componentCatalog(root, contracts);
+  catalog.referenceNotice = referenceNotice.slice(2);
+  files.set("agent-docs/component-catalog.json", `${JSON.stringify(catalog, null, 2)}\n`);
+  files.set("agent-docs/component-catalog.md", `${referenceNotice}\n\n${catalogMarkdown(catalog)}`);
+  for (const { name } of catalog.components) {
+    const filename = `agent-docs/components/${name}.md`;
+    files.set(filename, `${files.get(filename)}\n## Selection and dependencies\n\n[Catalog entry](../component-catalog.md#${name.toLowerCase()}) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.\n`);
+  }
   files.set("llms.txt", `${referenceNotice}
 
 # Wintermuted UI
@@ -118,6 +127,8 @@ ${guides.map(([name, , description]) => `- [${description}](./agent-docs/${name}
 - [Theme preferences and SSR](./agent-docs/theming.md): Initialization, hydration, storage keys, and CSP.
 
 ## Components
+
+Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
 
 ${componentLinks.join("\n")}
 
@@ -141,7 +152,8 @@ export function agentDocsPlugin() {
         try {
           const content = agentDocumentation().get(filename);
           if (content === undefined) return next();
-          response.setHeader("Content-Type", `${filename.endsWith(".md") ? "text/markdown" : "text/plain"}; charset=utf-8`);
+          const contentType = filename.endsWith(".json") ? "application/json" : filename.endsWith(".md") ? "text/markdown" : "text/plain";
+          response.setHeader("Content-Type", `${contentType}; charset=utf-8`);
           response.end(request.method === "HEAD" ? undefined : content);
         } catch (error) {
           next(error);

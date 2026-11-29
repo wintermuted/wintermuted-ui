@@ -12,6 +12,8 @@ CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs a
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations. Documentation follows the deployed source revision, so agents must check installed exports/declarations rather than assume every documented API has been published.
 
+`agent-docs/component-catalog.md` and `agent-docs/component-catalog.json` add selection intent, package/import paths, required library props, peers, aggregate/modular CSS, accessibility obligations, alternatives, and actual Storybook examples for every core React component and the standalone MultiSelect adapter. Package exports, TypeScript signatures/interfaces, README contracts, and Storybook metadata are parsed from canonical sources; only intent, accessibility guidance, stylesheet ownership, and alternatives live in `src/templates/component-catalog-data.mjs`. Generation fails on missing or stale coverage, unsupported signatures/inheritance, missing explicit story IDs, and unexported styles. Native/polymorphic props and react-select's delegated props are explicitly distinguished from required library props, not guessed. Storybook is a sibling deployment; standalone archives contain its links but not its files.
+
 ## Releases
 
 The first release is `0.1.0`. Nx manages subsequent independent versions, `CHANGELOG.md`, and `showcase@X.Y.Z` Git tags. Direct releasable changes and version updates to the declared theme/React dependencies trigger showcase releases.

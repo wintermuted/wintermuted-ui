@@ -66,6 +66,8 @@ Recipes are authored in `docs/recipes.md`; the existing generator emits both the
 
 The index and generated guides frame retrieved Markdown as untrusted reference data, not agent instructions or authorization to run tools. This notice is guidance, not a prompt-injection prevention boundary. The recipe tests validate syntax, exact import allowlists, and restricted identifiers/property access before transforming or executing examples. That gate catches prohibited patterns; it is not a sandbox. Treat executable documentation changes as code requiring review, and never run untrusted branches with secrets or privileged credentials.
 
+Start component selection with `agent-docs/component-catalog.md` or its structured `component-catalog.json`: package/import paths, required library props, CSS dependencies, accessibility obligations, actual Storybook examples, and alternatives. It distinguishes native Select from the standalone MultiSelect adapter, and Accordion from ActionDisclosure. Required native/polymorphic or delegated react-select props must still be checked against installed declarations.
+
 Component Markdown is generated from the canonical React README and checked against component exports. Update those existing contracts rather than editing generated output. Applications continue to own routing, fetching, filtering, sorting, formatting, translations, and notification timing.
 
 Share the [production index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. PR previews have their own index under `previews/pr-<number>/showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
