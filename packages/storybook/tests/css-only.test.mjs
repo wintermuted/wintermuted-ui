@@ -42,7 +42,7 @@ const checks = [
     id: "css-tags--metadata",
     async run(page) {
       const tag = page.getByText("TypeScript", { exact: true });
-      assert.equal(await tag.evaluate(node => getComputedStyle(node).display), "flex");
+      await canonicalColor(tag, "borderTopColor", "--wm-color-border");
       await canonicalColor(tag, "backgroundColor", "--wm-color-surface-muted");
       await canonicalColor(page.getByText("Design system", { exact: true }), "color", "--wm-color-accent");
     },
