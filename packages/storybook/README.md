@@ -160,6 +160,13 @@ expected/actual/diff images (when a baseline exists), an HTML report, and traces
 retained for 14 days as `storybook-visual-results`. No accounts or paid service
 are required beyond the repository's existing GitHub CI.
 
+After successful comparison, `visual/verify-gate.mjs` runs three isolated failure
+probes through the real runner: removes one baseline, substitutes its dark-theme
+counterpart to require a PNG diff, and removes the built iframe to require an
+output error. It restores all files in `finally` blocks and retains probe logs
+and mismatch artifacts alongside the normal report. A failed probe fails CI;
+these expected-negative checks do not change the reviewed baseline set.
+
 ### Explicit baseline review and update
 
 1. Dispatch **React package compatibility** on the intended branch with
