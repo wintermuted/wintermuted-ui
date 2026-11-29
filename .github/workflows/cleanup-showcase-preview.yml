@@ -1,6 +1,10 @@
 name: Cleanup Documentation PR Preview
 
 on:
+  # Trusted default-branch workflow only; never execute pull-request contents.
+  pull_request_target:
+    types: [closed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       pr_number:
@@ -31,7 +35,9 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const input = context.payload.inputs.pr_number;
+            const input = context.eventName === 'pull_request_target'
+              ? String(context.payload.pull_request.number)
+              : context.payload.inputs.pr_number;
             const number = Number(input);
             if (!/^[1-9]\d*$/.test(input) || !Number.isSafeInteger(number)) {
               throw new Error('pr_number must be a positive safe integer');
@@ -61,6 +67,8 @@ jobs:
       - name: Remove preview directory from gh-pages
         id: remove
         if: steps.validate.outputs.pr_number != ''
+        env:
+          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
         run: |
           if ! git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
             echo "gh-pages does not exist; nothing to clean."
@@ -70,13 +78,13 @@ jobs:
           git fetch origin gh-pages
           git worktree add --detach ./gh-pages-out FETCH_HEAD
 
-          preview_dir="gh-pages-out/previews/pr-${{ steps.validate.outputs.pr_number }}"
+          preview_dir="gh-pages-out/previews/pr-${PR_NUMBER}"
           rm -rf "$preview_dir"
 
           cd gh-pages-out
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Cleanup preview for PR #${{ steps.validate.outputs.pr_number }}"
+            git commit -m "Cleanup preview for PR #${PR_NUMBER}"
             git push origin HEAD:refs/heads/gh-pages
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
