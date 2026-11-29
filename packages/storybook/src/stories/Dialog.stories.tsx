@@ -1,6 +1,6 @@
-import { useState, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs } from "storybook/preview-api";
+import { useArgs, useState } from "storybook/preview-api";
 import { expect, fn, waitFor } from "storybook/test";
 import { Button, Dialog } from "@wintermuted/ui-react";
 

@@ -96,7 +96,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
-| Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
+| Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
@@ -242,6 +242,12 @@ Output is written to `dist/packages/storybook`. Leave builds, lint, and typechec
 The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
 
 `tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+
+The nested Dialog story is exercised through opening/reopening the child,
+Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
+Escape returning to the outer opener. Its render uses Storybook's `useState`
+alongside `useArgs`: mixing React state hooks into that preview-hook render
+crashes on local state updates. This is story wiring, not a public Dialog change.
 
 Recipe cases also cover settings validation/save/discard, mobile combined filters
 and removable zero counts, numeric sorting, destructive cancellation/focus return,
@@ -389,7 +395,8 @@ content (notably Slider fill) despite correct computed direction. The pinned
 visual browser supports these selectors; this is a documentation build setting,
 not a change to the published theme's plain CSS.
 
-Together, the core and environment sets contain **80 PNGs**. The 48 environment
+The original core/environment slice contained **80 PNGs**; with the 54 expanded
+states, the integrated matrix contains **134 PNGs**. The 48 environment
 baselines were generated in [candidate run 46320749330](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320749330)
 at source `c99e732c90dc026bef5d6d3f0c8f30d2a01f40cf`, including the cross-browser
 Popover resize fix. The implementing agent inspected every added PNG: all 44
@@ -467,8 +474,8 @@ exact open/selected/error state before taking the screenshot. Generate and revie
 environment; copy only reviewed additions or intentional changes, leaving
 unchanged committed PNGs intact. A genuinely missing documented state belongs
 in a typed Storybook story, not a test fixture. Only add IDs that exist on the
-candidate source revision; this matrix does not depend on unfinished CSS-only
-or content-stress stories.
+candidate source revision; CSS-only and content-stress stories retain separate
+behavioral checks and are not included in this screenshot matrix.
 
 ## GitHub Pages publishing
 

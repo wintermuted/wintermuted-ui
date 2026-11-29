@@ -533,6 +533,40 @@ const checks = [
       await focused(trigger);
     },
   },
+  {
+    id: "components-dialog--nested-dialogs",
+    async run(page) {
+      const opener = page.getByRole("button", { name: "Open workspace", exact: true });
+      const parent = page.getByRole("dialog", { name: "Workspace", exact: true });
+      await opener.waitFor();
+      await opener.focus();
+      await page.keyboard.press("Enter");
+      await parent.waitFor();
+      const trigger = parent.getByRole("button", { name: "Open note details" });
+      const child = page.getByRole("dialog", { name: "Note details", exact: true });
+      for (const attempt of ["open", "reopen"]) {
+        await trigger.focus();
+        await page.keyboard.press("Enter");
+        await child.waitFor();
+        assert.equal(await child.evaluate(node => node.matches(":modal")), true);
+        const close = child.getByRole("button", { name: "Close dialog" });
+        await focused(close);
+        for (const key of ["Tab", "Shift+Tab"]) {
+          await page.keyboard.press(key);
+          await focused(close);
+        }
+        await accessible(page, `${attempt} nested dialog`);
+        await page.keyboard.press("Escape");
+        await child.waitFor({ state: "hidden" });
+        await focused(trigger);
+        assert.equal(await parent.evaluate(node => node.matches(":modal")), true);
+      }
+      await accessible(page, "surviving parent dialog");
+      await page.keyboard.press("Escape");
+      await parent.waitFor({ state: "hidden" });
+      await focused(opener);
+    },
+  },
   ...[
     ["components-dialog--playground", "Open dialog", "Project details", "Close dialog"],
     ["components-dialog--custom-close-action", "Open preferences", "Preferences", "Close preferences"],
