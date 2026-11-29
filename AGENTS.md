@@ -56,6 +56,7 @@ check covering the change; source tests do not require a package build.
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
 | Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
+| Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
 
 Use `npm test` for broader behavior coverage and `npm run test:browser` for the
 native browser suite. `npm run test:pack` requires compiled React artifacts from

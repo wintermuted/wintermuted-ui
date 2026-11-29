@@ -207,6 +207,10 @@ and density presets should be added only after their canonical stories integrate
 this initial suite intentionally uses current default density. Generate and
 review all four new theme/viewport baselines in the same environment. A genuinely
 missing documented state belongs in a typed Storybook story, not a test fixture.
+After the independent density work integrates, its Table stories
+`components-table--default-density`, `components-table--compact-density`, and
+`components-table--comfortable-density` are the extension points. Do not add
+those IDs to the gate before they exist on its source revision.
 
 ## GitHub Pages publishing
 
