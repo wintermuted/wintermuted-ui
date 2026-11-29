@@ -11,7 +11,7 @@ Controlled `value`, `onChange(value)` and typed `options` with labels, icons, sw
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/369435ca60d145f96ace41cb6ff59c1c27d92b41/packages/ui-react/src/components/ToggleGroup.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/696709d9579bbe7570ceaf0596525a9f939b05af/packages/ui-react/src/components/ToggleGroup.tsx)
 
 ## Selection and dependencies
 
