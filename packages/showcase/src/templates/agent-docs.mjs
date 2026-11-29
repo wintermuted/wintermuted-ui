@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
+import { cssImportsMarkdown } from "./css-imports.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -107,9 +108,17 @@ ${related.length ? `\nRelated exports in this contract: ${related.map((other) =>
   catalog.referenceNotice = referenceNotice.slice(2);
   files.set("agent-docs/component-catalog.json", `${JSON.stringify(catalog, null, 2)}\n`);
   files.set("agent-docs/component-catalog.md", `${referenceNotice}\n\n${catalogMarkdown(catalog)}`);
-  for (const { name } of catalog.components) {
+  files.set("agent-docs/css-imports.md", `${referenceNotice}\n\n${cssImportsMarkdown(catalog)}`);
+  for (const { name, css } of catalog.components) {
     const filename = `agent-docs/components/${name}.md`;
-    files.set(filename, `${files.get(filename)}\n## Selection and dependencies\n\n[Catalog entry](../component-catalog.md#${name.toLowerCase()}) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.\n`);
+    files.set(filename, `${files.get(filename)}\n## Selection and dependencies\n\n[Catalog entry](../component-catalog.md#${name.toLowerCase()}) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+${css.importPlan.snippet ? `\`\`\`js\n${css.importPlan.snippet}\n\`\`\`\n` : ""}${css.note}
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load \`${css.aggregate}\` once instead.
+`);
   }
   files.set("llms.txt", `${referenceNotice}
 
@@ -125,6 +134,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ${guides.map(([name, , description]) => `- [${description}](./agent-docs/${name}.md)`).join("\n")}
 - [Theme preferences and SSR](./agent-docs/theming.md): Initialization, hydration, storage keys, and CSP.
+- [Generated modular CSS imports](./agent-docs/css-imports.md): Complete component snippets, transitive dependencies, and deduplicated compositions; aggregate CSS is the simpler safe alternative.
 
 ## Components
 

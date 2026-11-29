@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { posix, resolve } from "node:path";
+import { resolve } from "node:path";
 import { parse } from "@babel/parser";
 import { componentGuidance } from "./component-catalog-data.mjs";
+import { stylesheetImports, themeStylesheets } from "./css-imports.mjs";
 
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
 const packages = ["ui-react", "ui-react-select"];
@@ -124,21 +125,7 @@ export function componentCatalog(root, contracts) {
     .map((node) => [node.id.name, node]));
   const storyMap = stories(root);
   const theme = JSON.parse(text(root, "packages/ui-theme/package.json"));
-  const aggregate = text(root, "packages/ui-theme/styles/components.css");
-  for (const path of ["index.css", "styles/tokens.css"]) {
-    assert.ok(theme.exports[`./${path}`], `Unexported theme dependency: ${path}`);
-    text(root, `packages/ui-theme/${path}`);
-  }
-  function stylesheet(path, seen = new Set()) {
-    assert.ok(!seen.has(path), `Circular stylesheet import: ${path}`);
-    assert.ok(theme.exports[`./${path}`], `Unexported catalog stylesheet: ${path}`);
-    assert.ok(aggregate.includes(`"${path.replace(/^styles\//, "./")}"`), `Missing aggregate stylesheet: ${path}`);
-    const source = text(root, `packages/ui-theme/${path}`);
-    return [...source.matchAll(/@import url\("([^"]+)"\);/g)].flatMap(([, target]) => {
-      const imported = posix.normalize(posix.join(posix.dirname(path), target));
-      return [`${theme.name}/${imported}`, ...stylesheet(imported, new Set([...seen, path]))];
-    });
-  }
+  const css = themeStylesheets(root, theme);
   const entries = [];
   for (const directory of packages) {
     const manifest = JSON.parse(text(root, `packages/${directory}/package.json`));
@@ -157,7 +144,10 @@ export function componentCatalog(root, contracts) {
       const transitive = new Set();
       const modular = sheets.map((sheet) => {
         const path = `styles/components/${sheet}.css`;
-        for (const imported of stylesheet(path)) transitive.add(imported);
+        const publicPath = `${theme.name}/${path}`;
+        for (const imported of stylesheetImports(css, [publicPath]).resolvedStylesheets) {
+          if (imported !== publicPath && imported !== css.tokens) transitive.add(imported);
+        }
         return `${theme.name}/${path}`;
       });
       let props;
@@ -182,6 +172,7 @@ export function componentCatalog(root, contracts) {
         css: { aggregate: `${theme.name}/index.css`,
           modular: modular.length ? [`${theme.name}/styles/tokens.css`, ...modular] : [],
           transitive: [...transitive],
+          importPlan: stylesheetImports(css, modular),
           note: name === "ThemeProvider" ? "Context-only; no own CSS. Styled descendants still require their styles."
             : "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets." },
         accessibility, alternatives, contract,
@@ -198,6 +189,7 @@ export function componentCatalog(root, contracts) {
   for (const entry of entries) for (const other of entry.alternatives) assert.ok(names.has(other), `Unknown catalog alternative: ${entry.name}: ${other}`);
   return { schemaVersion: 1,
     description: "Component selection catalog for this deployment's source, not a guarantee of published npm availability. Relative URLs resolve from this catalog under agent-docs/.",
+    css,
     components: entries };
 }
 
@@ -208,7 +200,7 @@ Choose a component before following its contract or examples. [Structured JSON](
 
 Select is a native control in \`@wintermuted/ui-react\`; MultiSelect is a searchable adapter in \`@wintermuted/ui-react-select\` with a required react-select peer. Accordion uses native details/summary; ActionDisclosure allows an independent sibling header action. FilterPanel is non-modal; Dialog is modal.
 
-Load \`@wintermuted/ui-theme/index.css\` once for the safe aggregate option. Per-component modular imports include tokens and dependencies of library-composed controls; base.css is optional. Caller-supplied content may need additional sheets. Storybook links target the sibling deployment (not included in standalone showcase archives); local Storybook runs separately on port 6006.
+Load \`@wintermuted/ui-theme/index.css\` once for the simpler safe aggregate option. Copyable modular snippets below include tokens and dependencies of library-composed controls; base.css is optional. See [modular CSS imports](./css-imports.md) for document-default requirements and deduplicated compound/control compositions. Caller-supplied content may need additional sheets. Storybook links target the sibling deployment (not included in standalone showcase archives); local Storybook runs separately on port 6006.
 
 ${catalog.components.map((entry) => `## ${entry.name}
 
@@ -222,6 +214,8 @@ ${entry.props.note} [Prop source](${entry.props.source}).
 
 **Modular CSS:** ${entry.css.modular.length ? entry.css.modular.map((path) => `\`${path}\``).join(", ") : "None for this context-only component."}
 ${entry.css.transitive.length ? `\nAutomatically imported by these sheets: ${entry.css.transitive.map((path) => `\`${path}\``).join(", ")}.\n` : ""}
+
+${entry.css.importPlan.snippet ? `\`\`\`js\n${entry.css.importPlan.snippet}\n\`\`\`\n` : ""}${entry.css.note}
 
 **Accessibility:** ${entry.accessibility}
 

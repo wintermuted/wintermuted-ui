@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
+import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 const catalog = (root) => JSON.parse(agentDocumentation(root).get("agent-docs/component-catalog.json"));
@@ -87,6 +88,114 @@ test("story links match the official CSF index and retain the deployment at prod
   }
   assert.equal(component(data, "CardTitle").stories.source, component(data, "Card").stories.source);
   assert.equal(component(data, "ListItem").stories.source, component(data, "ListGroup").stories.source);
+});
+
+test("generated modular snippets cover every component with exported closure and optional document defaults", () => {
+  const data = catalog();
+  const theme = JSON.parse(readFileSync(resolve(repositoryRoot, "packages/ui-theme/package.json"), "utf8"));
+  for (const entry of data.components) {
+    const plan = entry.css.importPlan;
+    assert.deepEqual(plan, catalogCssImports(data, [entry.name]));
+    assert.equal(plan.snippet, plan.imports.map((path) => `import "${path}";`).join("\n"));
+    assert.equal(new Set(plan.resolvedStylesheets).size, plan.resolvedStylesheets.length);
+    assert.equal(plan.includesBase, false);
+    assert.ok(!plan.imports.includes(data.css.base));
+    const loaded = new Set();
+    function load(path) {
+      if (loaded.has(path)) return;
+      loaded.add(path);
+      const relative = path.slice("@wintermuted/ui-theme/".length);
+      const source = readFileSync(resolve(repositoryRoot, "packages/ui-theme", relative), "utf8");
+      for (const [, target] of source.matchAll(/@import url\("([^"]+)"\);/g)) {
+        const dependency = new URL(target, `https://css.test/${relative}`).pathname.slice(1);
+        load(`@wintermuted/ui-theme/${dependency}`);
+      }
+    }
+    plan.imports.forEach(load);
+    assert.deepEqual([...loaded].sort(), [...plan.resolvedStylesheets].sort(), entry.name);
+    for (const path of entry.css.modular) assert.ok(loaded.has(path), `${entry.name}: ${path}`);
+    for (const path of plan.resolvedStylesheets) {
+      const relative = path.slice("@wintermuted/ui-theme/".length);
+      assert.equal(theme.exports[`./${relative}`], `./${relative}`);
+      assert.ok(readFileSync(resolve(repositoryRoot, "packages/ui-theme", relative), "utf8"));
+    }
+    if (entry.name === "ThemeProvider") assert.deepEqual(plan.imports, []);
+    else assert.equal(plan.imports[0], data.css.tokens);
+  }
+  assert.deepEqual(component(data, "MultiSelect").css.importPlan.imports, [
+    data.css.tokens, "@wintermuted/ui-theme/styles/components/search-select.css",
+  ]);
+  const base = catalogCssImports(data, ["Button"], { includeBase: true });
+  assert.equal(base.includesBase, true);
+  assert.deepEqual(base.imports, [data.css.tokens, data.css.base, "@wintermuted/ui-theme/styles/components/button.css"]);
+  assert.deepEqual(catalogCssImports(data, []).imports, []);
+  assert.deepEqual(catalogCssImports(data, [], { includeBase: true }).imports, [data.css.tokens, data.css.base]);
+  assert.throws(() => catalogCssImports(data, ["Unknown"]), /Unknown catalog component: Unknown/);
+});
+
+test("composed controls and compound slots deduplicate imports in canonical order, including CSS-owned dependencies", () => {
+  const data = catalog();
+  const names = ["CardFooter", "LoadStatus", "Spinner", "Button", "Card", "CardBody", "LoadStatus"];
+  const plan = catalogCssImports(data, names);
+  assert.deepEqual(plan, catalogCssImports(data, [...names].reverse()));
+  assert.deepEqual(plan.imports, [
+    data.css.tokens,
+    "@wintermuted/ui-theme/styles/components/card.css",
+    "@wintermuted/ui-theme/styles/components/button.css",
+    "@wintermuted/ui-theme/styles/components/load-status.css",
+  ]);
+  assert.ok(plan.resolvedStylesheets.includes("@wintermuted/ui-theme/styles/components/spinner.css"));
+  const controls = catalogCssImports(data, ["NumberStepper", "FilterPanel", "FieldGroup", "MultiSelect"]);
+  for (const sheet of ["button", "tooltip", "view-header", "field", "search-select", "number-stepper", "filter-panel"]) {
+    assert.ok(controls.resolvedStylesheets.includes(`@wintermuted/ui-theme/styles/components/${sheet}.css`));
+  }
+});
+
+test("new nested imports update snippets and closure without another dependency list", (t) => {
+  const root = fixture(t);
+  change(root, "packages/ui-theme/styles/components/load-status.css",
+    '@import url("./spinner.css");', '@import "./spinner.css";\n@import url(\'./tooltip.css\');');
+  change(root, "packages/ui-theme/styles/components/tooltip.css",
+    ".wm-tooltip-anchor {", '@import url("./button.css");\n.wm-tooltip-anchor {');
+  const data = catalog(root);
+  const plan = catalogCssImports(data, ["LoadStatus", "Tooltip", "Button", "Spinner"]);
+  assert.deepEqual(plan.imports, [data.css.tokens, "@wintermuted/ui-theme/styles/components/load-status.css"]);
+  for (const sheet of ["button", "tooltip", "spinner", "load-status"]) {
+    assert.ok(plan.resolvedStylesheets.includes(`@wintermuted/ui-theme/styles/components/${sheet}.css`));
+  }
+  assert.equal(new Set(plan.resolvedStylesheets).size, plan.resolvedStylesheets.length);
+});
+
+test("invalid stylesheet graphs fail generation rather than emit incomplete imports", (t) => {
+  const root = fixture(t);
+  const cases = [
+    ["packages/ui-theme/package.json", '"./styles/base.css": "./styles/base.css",', "", /Unexported catalog stylesheet/],
+    ["packages/ui-theme/package.json", '"./styles/components/button.css": "./styles/components/button.css"',
+      '"./styles/components/button.css": "./styles/components/badge.css"', /mismatched target: styles\/components\/button.css/],
+    ["packages/ui-theme/styles/components.css", '@import url("./components/button.css");', "", /Missing aggregate stylesheet: styles\/components\/button.css/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '@import url("./missing.css");', /Unexported catalog stylesheet/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '@import url("./load-status.css");', /Circular stylesheet import/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '@import url("./spinner.css") screen;', /Unsupported stylesheet import/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '@import url("https://example.test/spinner.css");', /Nonlocal stylesheet import/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '.fixture { color: red; }\n@import url("./spinner.css");', /Stylesheet import must precede style rules/],
+    ["packages/ui-theme/styles/components/load-status.css", '@import url("./spinner.css");',
+      '@import url("./spinner.css")', /Unsupported stylesheet import|Unterminated stylesheet import/],
+    ["packages/ui-theme/index.css", '@import url("./styles/tokens.css");', "", /Theme foundation import contract changed/],
+  ];
+  for (const [path, before, after, expected] of cases) {
+    const target = resolve(root, path);
+    const original = readFileSync(target, "utf8");
+    change(root, path, before, after);
+    assert.throws(() => catalog(root), expected);
+    writeFileSync(target, original);
+  }
+  rmSync(resolve(root, "packages/ui-theme/styles/components/spinner.css"));
+  assert.throws(() => catalog(root), /ENOENT/);
 });
 
 test("TypeScript changes update required props including inherited and omitted local props", (t) => {
