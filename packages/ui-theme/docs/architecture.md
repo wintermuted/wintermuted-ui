@@ -91,7 +91,7 @@ The removed `react`, `react/select`, and `theme` paths are not aliases in 1.0. R
 2. Reuse `--wm-*` values and keep selectors scoped; preserve existing aliases and public class behavior unless the change is explicitly breaking.
 3. Register a new stylesheet in `styles/components.css` and export its path from `package.json`.
 4. Add or update the showcase page and its navigation alongside the component.
-5. If React exposes the component, keep its class names and documented variants aligned in `ui-react`, without adding a dependency from this package back to React.
+5. If React exposes the component, keep its class names, documented variants, and relevant [Storybook stories](../../storybook/README.md#adding-stories) aligned, without adding a dependency from this package back to React.
 
 Exercise dark/light appearance, focus, disabled state, content growth, and narrow layouts. Keep accessible semantics and reduced-motion behavior intact where the component defines them.
 

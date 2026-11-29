@@ -138,7 +138,7 @@ Independent React changes can release without changing the theme. Theme releases
 2. Reuse primitives and existing ID/focus/theme helpers rather than duplicating behavior.
 3. Add typed TSX components or TypeScript helpers, preserving native props, refs, and controlled-state ownership.
 4. Keep presentation in the theme and update shared class/variant contracts there when required.
-5. Add focused behavior cases to the existing React tests, update the showcase, and document the public contract.
+5. Add focused behavior cases to the existing React tests, update showcase examples and relevant [Storybook stories](../../storybook/README.md#adding-stories), and document the public contract.
 
 Every component has a dedicated unit test in `tests/react/<Component>.test.js`, including the standalone `MultiSelect` adapter. `tests/react-components.test.js` includes these tests in the existing `npm test` command. Shared DOM setup and primitive contract assertions live alongside the tests; individual files can also run independently with Node's test runner.
 

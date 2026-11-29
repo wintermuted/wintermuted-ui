@@ -24,6 +24,8 @@ Size badges show each latest npm release's unpacked package size, not a minified
 
 ## Documentation
 
+Contributors and coding agents should start with the portable [contributor guide](AGENTS.md) for source ownership, component/showcase/Storybook update expectations, and focused checks. Public package-local `AGENTS.md` files instead guide consumers integrating installed dependencies.
+
 Start with the [documentation index](docs/README.md) for package selection and upgrade paths. The [architecture guide](docs/architecture.md) explains source ownership, dependency direction, styling, React boundaries, SSR, and showcase deployment. The [release runbook](docs/releases.md) covers version selection, publication prerequisites, the 1.0 launch, and recovery.
 
 For agent chat, use the [agent usage guide](docs/agent-usage.md) and [task-oriented recipes](docs/recipes.md) for validated forms, sortable tables, responsive filters, and dark mode with SSR. Showcase deployments include an [agent-readable index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) linking to plain Markdown guides, focused recipes, and individual component contracts, generated from the existing documentation.
