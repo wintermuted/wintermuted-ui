@@ -150,9 +150,10 @@ FilterPanel disclosure/inline behavior on both sides of the breakpoint,
 retained values and focus on dismissal, and PageHeader overflow in both themes.
 It runs with `npm run test:storybook` using the same CI output or
 `STORYBOOK_TEST_URL` override as the interaction checks, without building.
-This complements the existing screenshot gate without modifying its story
-matrix or regenerating reviewed PNGs. Adding responsive stories to that matrix
-requires the explicit pinned-container baseline review described below.
+The screenshot gate also covers the Narrow collapsed/open and Wide inline
+FilterPanel states. The 768/769px breakpoint assertions remain behavioral
+coverage, not extra screenshot projects. Changes to the screenshot matrix
+require the explicit pinned-container baseline review described below.
 
 ## Adding stories
 
@@ -253,13 +254,38 @@ not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 
-`npm run test:visual` compares **32 Chromium viewport screenshots** of eight canonical
-local Canvas stories, each in light/dark themes at 390 x 844 and 1280 x 900:
+`npm run test:visual` compares **86 Chromium viewport screenshots** of canonical
+local Canvas states in light/dark themes at 390 x 844 and 1280 x 900.
+The original 32 screenshots remain unchanged:
 Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
 ValidationError, Menu Playground opened with ArrowDown, Dialog Playground opened
 with Enter, and MultiSelect Playground with its options open. This is bounded
 representative coverage, not a snapshot of every component or composed catalog.
 Whole-viewport capture includes portaled menus and the native dialog/backdrop.
+
+The additional 54 screenshots use existing current-main stories and real
+observable states, rather than a blanket catalog snapshot:
+
+| Stable Canvas ID | Captured state | Viewports | PNGs (both themes) |
+| --- | --- | --- | --- |
+| `components-table--default-density`, `--compact-density`, `--comfortable-density` (same component prefix) | Preset controls/table with nested comfortable/default reset scopes | Narrow, wide | 12 |
+| `components-textarea--invalid` | Read-only invalid notes and visible error | Narrow, wide | 4 |
+| `components-checkbox--playground` | Checked with Space; focused | Narrow, wide | 4 |
+| `components-radio-group--playground` | SMS selected with ArrowRight, skipping disabled Fax; focused | Narrow, wide | 4 |
+| `components-switch--disabled` | Checked, disabled switch | Narrow, wide | 4 |
+| `components-slider--playground` | 30% after ArrowRight; updated readout and focus | Narrow, wide | 4 |
+| `components-filterpanel--narrow` | Collapsed search and expanded refinement fields/scrim | Narrow only | 4 |
+| `components-filterpanel--wide` | Inline fields without toggle/scrim | Wide only | 2 |
+| `recipes-composition--settings` | Pristine populated form, disabled save/discard | Narrow, wide | 4 |
+| `recipes-composition--searchable-list` | Search for `reference`, two matching documents | Narrow, wide | 4 |
+| `recipes-composition--sortable-table` | Numeric total descending, sorted rows and active header | Narrow, wide | 4 |
+| `recipes-composition--destructive-confirmation-flow` | Native confirmation open, Keep list focused | Narrow, wide | 4 |
+
+Fixed responsive stories run only at their documented size (six other
+project/case combinations are explicitly skipped). The free-size controls,
+density presets and recipes run in all four projects. Recipe recovery/empty
+states, FilterPanel breakpoint/dismissal behavior, axe, and replayable CSF plays
+remain independent behavioral gates. Screenshots do not replace those checks.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
@@ -324,15 +350,12 @@ user's browser window or saved preferences.
 
 Extend `visual/stories.spec.mjs` with existing stable Canvas IDs and observable
 ready-state assertions, not copied components. Add interaction setup for the
-exact open/selected/error state before taking the screenshot. New form controls
-and density presets should be added only after their canonical stories integrate;
-this initial suite intentionally uses current default density. Generate and
-review all four new theme/viewport baselines in the same environment. A genuinely
-missing documented state belongs in a typed Storybook story, not a test fixture.
-After the independent density work integrates, its Table stories
-`components-table--default-density`, `components-table--compact-density`, and
-`components-table--comfortable-density` are the extension points. Do not add
-those IDs to the gate before they exist on its source revision.
+exact open/selected/error state before taking the screenshot. Generate and review every new/changed theme/viewport baseline in the same
+environment; copy only reviewed additions or intentional changes, leaving
+unchanged committed PNGs intact. A genuinely missing documented state belongs
+in a typed Storybook story, not a test fixture. Only add IDs that exist on the
+candidate source revision; this matrix does not depend on unfinished CSS-only
+or content-stress stories.
 
 ## GitHub Pages publishing
 
