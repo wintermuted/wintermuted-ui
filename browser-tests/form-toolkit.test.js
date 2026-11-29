@@ -65,6 +65,11 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
     assert.equal(await email.isChecked(), true);
     assert.equal(await toggle.isChecked(), true);
     assert.equal(await slider.inputValue(), "25");
+    // Native reset restores the value before Slider's next-task fill synchronization.
+    await page.waitForFunction(() => {
+      const input = document.querySelector('#form-toolkit input[type="range"]');
+      return input.value === "25" && input.style.getPropertyValue("--wm-slider-progress") === "25%";
+    });
     assert.equal(await slider.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "25%");
     const invalid = section.getByRole("radiogroup", { name: "Required contact method" });
     assert.equal(await invalid.getAttribute("aria-invalid"), "true");
