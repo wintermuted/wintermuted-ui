@@ -99,6 +99,35 @@ Table's density stories demonstrate default, compact desktop, comfortable
 touch-oriented spacing, and nested preset/reset scopes using canonical controls
 and menus. They preserve typography, explicit small sizes, and focus indicators.
 
+## Responsive scenarios
+
+The viewport toolbar offers **Narrow (390 x 844)** and **Wide (1280 x 900)**,
+matching the reviewed visual suite, plus **FilterPanel at 48rem (768 x 900)**
+and **FilterPanel above 48rem (769 x 900)**. The last pair brackets the
+inclusive `width <= 48rem` query at the default 16px browser font size.
+Viewport emulation changes CSS dimensions, not touch input or device hardware.
+
+FilterPanel has `Narrow`, `Wide`, `AtBreakpoint` and `AboveBreakpoint` stories;
+PageHeader has `Narrow` and `Wide` stories with the same long title and action.
+Open these in **Canvas**: story-level viewport globals pin the size and
+orientation, while theme switching and component Controls remain available.
+Hide the addon panel if it constrains the selected Canvas height.
+Use Playground and the viewport toolbar for free resizing or rotation.
+Existing Playground and Docs IDs are unchanged; inline Docs examples are not
+the fixed-size responsive canvases.
+
+`src/viewports.ts` owns the named presets. Reuse their keys in typed CSF
+`globals: { viewport: { value: "narrow", isRotated: false } }`; do not constrain
+the component's width with a wrapper to simulate a viewport media query.
+`tests/responsive.test.mjs` checks the real manager-applied Canvas dimensions,
+FilterPanel disclosure/inline behavior on both sides of the breakpoint,
+retained values and focus on dismissal, and PageHeader overflow in both themes.
+It runs with `npm run test:storybook` using the same CI output or
+`STORYBOOK_TEST_URL` override as the interaction checks, without building.
+This complements the existing screenshot gate without modifying its story
+matrix or regenerating reviewed PNGs. Adding responsive stories to that matrix
+requires the explicit pinned-container baseline review described below.
+
 ## Adding stories
 
 Add a typed `*.stories.tsx` file under `src/stories` with a `Components/<section>/<Component>` title and stable `components-<component>` ID. Reuse an existing sidebar section when it fits. Import components from `@wintermuted/ui-react`, MultiSelect from `@wintermuted/ui-react-select`, and theme helpers from `@wintermuted/ui-react/theme`.
