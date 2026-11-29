@@ -286,6 +286,10 @@ project/case combinations are explicitly skipped). The free-size controls,
 density presets and recipes run in all four projects. Recipe recovery/empty
 states, FilterPanel breakpoint/dismissal behavior, axe, and replayable CSF plays
 remain independent behavioral gates. Screenshots do not replace those checks.
+SearchableList's wide captures include FacetFilter count badges. Integrating
+the independent count-contrast correction requires reviewing those affected
+recipe candidates as an intentional appearance change; these baselines record
+the current-main theme, not that unfinished correction.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still

@@ -25,7 +25,7 @@ const cases = [
       await expect(control.getByRole("textbox", { name: "Project name" })).toHaveValue("Component library");
       await expect(control.getByRole("combobox", { name: "Status" })).toHaveValue("review");
       await expect(control.getByRole("button", { name: "Unavailable", exact: true })).toBeDisabled();
-      await expect(control.getByRole("radio", { name: "List", exact: true })).toBeChecked();
+      await expect(control.getByRole("button", { name: "List", exact: true })).toHaveAttribute("aria-pressed", "true");
       await expect(control.getByRole("table", { name: "Project status" })).toBeVisible();
       await expect(control.getByRole("button", { name: "Always comfortable" })).toBeVisible();
       await expect(control.getByRole("button", { name: "Always original spacing" })).toBeVisible();
