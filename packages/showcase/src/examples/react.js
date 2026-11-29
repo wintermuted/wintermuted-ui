@@ -171,6 +171,7 @@ function ReusableControls() {
 
 function Showcase() {
   const [dialog, setDialog] = useState(false);
+  const [nestedDialog, setNestedDialog] = useState(false);
   const [message, setMessage] = useState("Choose an action to see feedback.");
   const [stops, setStops] = useState([]);
   return h(ThemeProvider, { storageKey },
@@ -229,6 +230,9 @@ function Showcase() {
     h(Dialog, { open: dialog, onClose: () => setDialog(false), title: "Stop details" },
       h("div", { className: "react-demo-stack" }, h("p", null, "Focus stays inside this dialog. Escape returns to the opener."),
         h(FieldGroup, { label: "Stop notes" }, h(Input)),
+        h(Button, { onClick: () => setNestedDialog(true) }, "Open note details"),
+        h(Dialog, { open: nestedDialog, onClose: () => setNestedDialog(false), title: "Note details" },
+          h("p", null, "Escape closes only these note details and returns focus to the button inside Stop details.")),
         h(Button, { onClick: () => setDialog(false) }, "Done"))));
 }
 

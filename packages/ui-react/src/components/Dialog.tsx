@@ -58,12 +58,14 @@ export function Dialog({ open, onClose, title, titleId, closeAction, children, c
     tabIndex={props.tabIndex ?? -1} onKeyDown={trapFocus}
     className={cx("wm-dialog", className)}
     onCancel={event => {
+      if (event.target !== event.currentTarget) return;
       props.onCancel?.(event);
       const cancelled = event.defaultPrevented;
       event.preventDefault();
       if (!cancelled) onClose();
     }}
-    onClose={() => {
+    onClose={event => {
+      if (event.target !== event.currentTarget) return;
       if (internalCloses.current > 0) internalCloses.current -= 1;
       else if (open) onClose();
     }}>

@@ -4,10 +4,11 @@ import { readFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { engines, launchEngine } from "./helpers/engines.js";
 import { createServer } from "vite";
 
-test("Popover native focus, nested dismissal, Dialog containment, viewport placement and scoped styles", { timeout: 90000 }, async () => {
+for (const engine of engines) {
+test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containment, viewport placement and scoped styles`, { timeout: 120000 }, async t => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0 },
@@ -15,7 +16,7 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
   let browser;
   try {
     await server.listen();
-    browser = await chromium.launch();
+    browser = await launchEngine(engine, t);
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -45,9 +46,10 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
     assert.equal(await page.getByRole("button", { name: "Next action" }).evaluate(node => node === document.activeElement), true);
     await panel.waitFor({ state: "hidden" });
     await edit.click();
-    await page.getByRole("button", { name: "Next action" }).click();
+    await page.mouse.click(4, 4);
     await panel.waitFor({ state: "hidden" });
-    assert.equal(await page.getByRole("button", { name: "Next action" }).evaluate(node => node === document.activeElement), true);
+    assert.equal(await edit.evaluate(node => node === document.activeElement), false,
+      "Outside pointer dismissal must not restore trigger focus");
 
     await page.getByRole("button", { name: "Open tools" }).click();
     const tools = page.getByRole("group", { name: "Open tools", exact: true });
@@ -95,7 +97,7 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
           runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
         })).violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })));
         assert.deepEqual(violations, [], `${theme} ${width} open contextual form`);
-        if (artifacts) await page.screenshot({ path: join(artifacts, `popover-${theme}-${width}.png`) });
+        if (artifacts) await page.screenshot({ path: join(artifacts, `popover-${engine.name()}-${theme}-${width}.png`) });
         await page.keyboard.press("Escape");
       }
     }
@@ -142,6 +144,38 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
       const trigger = document.querySelector('[aria-controls="' + panel.id + '"]');
       const rect = trigger.getBoundingClientRect();
       return Math.abs(panel.getBoundingClientRect().top - rect.bottom - 8) < 1;
+    });
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      const scroller = document.getElementById("scroll-scope");
+      scroller.style.height = "400px";
+      scroller.style.overflow = "auto";
+      const anchor = document.getElementById("anchor-scope");
+      anchor.style.marginTop = "200px";
+      anchor.style.paddingBottom = "600px";
+      scroller.scrollTop = 100;
+    });
+    await page.waitForFunction(() => {
+      const panel = document.querySelector(".wm-popover:popover-open");
+      const trigger = document.querySelector('[aria-controls="' + panel.id + '"]');
+      return Math.abs(panel.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom - 8) < 1;
+    });
+    const nestedBefore = await fixturePanel.boundingBox();
+    await page.locator("#scroll-scope").evaluate(node => { node.scrollTop = 150; });
+    await page.waitForFunction(() => {
+      const scroller = document.getElementById("scroll-scope");
+      const panel = document.querySelector(".wm-popover:popover-open");
+      const trigger = document.querySelector('[aria-controls="' + panel.id + '"]');
+      return scroller.scrollTop === 150
+        && Math.abs(panel.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom - 8) < 1;
+    });
+    assert.ok(Math.abs((await fixturePanel.boundingBox()).y - nestedBefore.y + 50) < 1,
+      "Nested native scroll moves the panel with its anchor");
+    await page.evaluate(() => {
+      const scroller = document.getElementById("scroll-scope");
+      scroller.style.height = "";
+      scroller.style.overflow = "";
+      document.getElementById("anchor-scope").style.paddingBottom = "";
     });
     await fixturePanel.getByRole("textbox", { name: "Handled Escape" }).focus();
     await page.keyboard.press("Escape");
@@ -194,3 +228,4 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
     await server.close();
   }
 });
+}

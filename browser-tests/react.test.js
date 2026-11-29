@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { engines, launchEngine } from "./helpers/engines.js";
 import { createServer } from "vite";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
@@ -134,7 +135,8 @@ test("static layouts work without JavaScript and enhance navigation without dupl
   }
 });
 
-test("native modal focus containment, keyboard interactions, themes and responsive showcase", { timeout: 90000 }, async () => {
+for (const engine of engines) {
+test(`${engine.name()}: native modal focus containment, keyboard interactions, themes and responsive showcase`, { timeout: 120000 }, async t => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0 }
@@ -147,7 +149,7 @@ test("native modal focus containment, keyboard interactions, themes and responsi
       const response = await fetch(`http://127.0.0.1:${address.port}/showcase/${file}`);
       assert.ok(response.ok, `Missing showcase page: ${file}`);
     }
-    browser = await chromium.launch();
+    browser = await launchEngine(engine, t);
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, colorScheme: "dark" });
     const page = await context.newPage();
     const failures = [];
@@ -172,7 +174,8 @@ test("native modal focus containment, keyboard interactions, themes and responsi
     assert.equal(await appearance.inputValue(), "light");
 
     const opener = page.getByRole("button", { name: "Open dialog", exact: true });
-    await opener.click();
+    await opener.focus();
+    await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Stop details" });
     await dialog.waitFor();
     assert.ok(await dialog.evaluate(node => node.matches(":modal")));
@@ -185,8 +188,9 @@ test("native modal focus containment, keyboard interactions, themes and responsi
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     assert.ok(await opener.evaluate(node => node === document.activeElement));
-    await opener.click();
-    await page.getByRole("button", { name: "Done", exact: true }).click();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "Done", exact: true }).focus();
+    await page.keyboard.press("Enter");
     await dialog.waitFor({ state: "hidden" });
     assert.ok(await opener.evaluate(node => node === document.activeElement));
 
@@ -210,14 +214,14 @@ test("native modal focus containment, keyboard interactions, themes and responsi
     const screenshotDir = process.env.WM_SCREENSHOT_DIR;
     if (screenshotDir) {
       await mkdir(screenshotDir, { recursive: true });
-      await page.screenshot({ path: join(screenshotDir, "react-desktop-light.png"), fullPage: true, animations: "disabled" });
+      await page.screenshot({ path: join(screenshotDir, `react-${engine.name()}-desktop-light.png`), fullPage: true, animations: "disabled" });
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await appearance.selectOption("system");
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     if (screenshotDir) {
-      await page.screenshot({ path: join(screenshotDir, "react-mobile-dark.png"), fullPage: true, animations: "disabled" });
+      await page.screenshot({ path: join(screenshotDir, `react-${engine.name()}-mobile-dark.png`), fullPage: true, animations: "disabled" });
     }
     assert.deepEqual(failures, []);
     await context.close();
@@ -226,3 +230,4 @@ test("native modal focus containment, keyboard interactions, themes and responsi
     await server.close();
   }
 });
+}
