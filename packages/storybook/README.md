@@ -312,7 +312,7 @@ not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 
-`npm run test:visual` compares **86 Chromium viewport screenshots** of canonical
+`npm run test:visual` compares **134 Chromium viewport screenshots** of canonical
 local Canvas states in light/dark themes at 390 x 844 and 1280 x 900.
 The original 32 screenshots remain unchanged:
 Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
@@ -344,10 +344,10 @@ project/case combinations are explicitly skipped). The free-size controls,
 density presets and recipes run in all four projects. Recipe recovery/empty
 states, FilterPanel breakpoint/dismissal behavior, axe, and replayable CSF plays
 remain independent behavioral gates. Screenshots do not replace those checks.
-SearchableList's wide captures include FacetFilter count badges. Integrating
-the independent count-contrast correction requires reviewing those affected
-recipe candidates as an intentional appearance change; these baselines record
-the current-main theme, not that unfinished correction.
+SearchableList's wide captures include FacetFilter count badges. Main already
+contains the count-contrast correction from #81; its implementation is preserved.
+Any resulting wide-recipe differences require intentional image review rather
+than blanket baseline regeneration.
 
 The 54 additions were individually image-reviewed on 2026-11-29 from
 [candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
@@ -377,6 +377,17 @@ direction selectors to language guesses, which breaks `dir="rtl"` with English
 content (notably Slider fill) despite correct computed direction. The pinned
 visual browser supports these selectors; this is a documentation build setting,
 not a change to the published theme's plain CSS.
+
+Together, the core and environment sets contain **80 PNGs**. The 48 environment
+baselines were generated in [candidate run 46320749330](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320749330)
+at source `c99e732c90dc026bef5d6d3f0c8f30d2a01f40cf`, including the cross-browser
+Popover resize fix. The implementing agent inspected every added PNG: all 44
+non-Slider candidates were byte-identical to the first inspected set, and the
+four ordinary RTL Slider images were reinspected after correcting the CSS target.
+All 32 pre-existing baselines remained byte-identical. Candidate generation,
+immediate comparison and the three failure probes passed. This implementing-agent
+review is **not independent human approval**; normal comparison without the
+update input remains the acceptance gate for committed PNGs.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
