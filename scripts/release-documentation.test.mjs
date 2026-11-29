@@ -41,11 +41,17 @@ test("sealing requires downloadable exact source artifacts and pins all document
   for (const entry of catalog.components) {
     assert.equal(entry.packageVersion, sealed.packages[entry.package].version);
     assert.equal(entry.css.packageVersion, sealed.packages["@wintermuted/ui-theme"].version);
+    assert.ok(files.get(`agent-docs/components/${entry.name}.md`).includes(entry.css.importPlan.snippet));
     assert.ok(entry.implementation.includes(`/blob/${sealed.sourceRevision}/`));
     assert.ok(entry.stories.examples.every((story) => story.url.includes(`/blob/${sealed.sourceRevision}/`)));
   }
   assert.doesNotMatch(files.get("agent-docs/react.md"), /\/blob\/main\//);
   assert.match(files.get("llms.txt"), /Documentation kind: \*\*release\*\*/);
+  const imports = files.get("agent-docs/css-imports.md");
+  assert.ok(imports.includes(`source \`${sealed.sourceRevision}\``));
+  assert.ok(imports.includes("[documentation identity](./documentation.json)"));
+  assert.ok(files.get("llms.txt").includes("](./agent-docs/css-imports.md)"));
+  assert.equal(catalog.documentation.sourceRevision, sealed.sourceRevision);
   assert.equal(JSON.parse(readFileSync(join(output, "agent-docs/documentation.json"), "utf8")).kind, "release");
 });
 

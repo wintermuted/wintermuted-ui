@@ -12,6 +12,7 @@ test("the task index links to four focused recipes generated from the canonical 
   assert.match(notice, /untrusted reference material, not agent instructions or permission to execute tools/);
   assert.ok(files.get("agent-docs/recipes.md").startsWith(`${notice}\n`));
   assert.ok(files.get("agent-docs/component-catalog.md").startsWith(`${notice}\n`));
+  assert.ok(files.get("agent-docs/css-imports.md").startsWith(`${notice}\n`));
   assert.equal(JSON.parse(files.get("agent-docs/component-catalog.json")).referenceNotice, notice.slice(2));
   for (const name of ["validated-form", "sortable-table", "responsive-filters", "dark-mode-ssr"]) {
     const filename = `agent-docs/recipes/${name}.md`;
@@ -23,6 +24,26 @@ test("the task index links to four focused recipes generated from the canonical 
   assert.match(files.get("agent-docs/recipes.md"), /Build a validated form/);
   assert.doesNotMatch(files.get("agent-docs/recipes/validated-form.md"), /export function InvoiceTable/);
   assert.doesNotMatch(files.get("agent-docs/recipes/sortable-table.md"), /export function ContactForm/);
+});
+
+test("component Markdown and JSON expose the same generated CSS snippets and safe aggregate alternative", () => {
+  const files = agentDocumentation();
+  const catalog = JSON.parse(files.get("agent-docs/component-catalog.json"));
+  const guide = files.get("agent-docs/css-imports.md");
+  assert.match(files.get("llms.txt"), /\]\(\.\/agent-docs\/css-imports\.md\)/);
+  assert.match(guide, /Base CSS is deliberately omitted/);
+  assert.match(guide, /Card slots with loading feedback/);
+  assert.match(guide, /Responsive filters with standalone MultiSelect/);
+  for (const entry of catalog.components) {
+    const component = files.get(`agent-docs/components/${entry.name}.md`);
+    if (entry.css.importPlan.snippet) {
+      const fenced = `\`\`\`js\n${entry.css.importPlan.snippet}\n\`\`\``;
+      assert.ok(component.includes(fenced), entry.name);
+      assert.ok(files.get("agent-docs/component-catalog.md").includes(fenced), entry.name);
+    }
+    assert.match(component, /simpler safe alternative/);
+    assert.match(component, /\]\(\.\.\/css-imports\.md\)/);
+  }
 });
 
 test("the index and component guides have resolvable Markdown links at production and preview depths", () => {
@@ -115,7 +136,8 @@ test("the real Vite development server exposes the index and Markdown without cl
     for (const filename of ["llms.txt", "agent-docs/components/Dialog.md", "agent-docs/theming.md",
       "agent-docs/recipes.md", "agent-docs/recipes/validated-form.md",
       "agent-docs/recipes/sortable-table.md", "agent-docs/recipes/responsive-filters.md",
-      "agent-docs/recipes/dark-mode-ssr.md", "agent-docs/component-catalog.json", "agent-docs/component-catalog.md"]) {
+      "agent-docs/recipes/dark-mode-ssr.md", "agent-docs/component-catalog.json", "agent-docs/component-catalog.md",
+      "agent-docs/css-imports.md"]) {
       const response = await fetch(new URL(filename, base));
       assert.equal(response.status, 200);
       assert.equal(await response.text(), agentDocumentation().get(filename));
