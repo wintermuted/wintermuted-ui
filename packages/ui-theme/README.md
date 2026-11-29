@@ -62,6 +62,12 @@ aggregate theme. Load tokens and button CSS when importing these sheets individu
 base CSS is optional for document defaults. `load-status.css` imports `spinner.css`,
 which owns `.wm-sr-only`, so help-mode announcements stay visually hidden with modular imports.
 RefreshAction uses button CSS alone.
+`popover.css` owns the non-modal `.wm-popover` top-layer surface and its
+`.wm-popover-anchor`. Load tokens and button CSS for a default React trigger,
+plus each composed control's stylesheet. The aggregate and modular exports
+include this sheet; application/React code owns opening, positioning and focus.
+The panel retains DOM ancestry for scoped tokens and density, uses a bounded
+scrollable surface, and has a visible keyboard focus outline.
 The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
 themes without changing the existing warning color or Button/Accordion defaults.
 

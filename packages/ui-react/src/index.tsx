@@ -29,6 +29,8 @@ export { Accordion } from "./components/Accordion.js";
 export { Tabs } from "./components/Tabs.js";
 export { Menu } from "./components/Menu.js";
 export { Tooltip } from "./components/Tooltip.js";
+export { Popover } from "./components/Popover.js";
+export type { PopoverProps, PopoverTriggerProps, PopoverChangeReason } from "./interfaces.js";
 export { Dialog } from "./components/Dialog.js";
 export { ThemeProvider } from "./components/ThemeProvider.js";
 export { ThemeSelect } from "./components/ThemeSelect.js";

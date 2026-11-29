@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/react.css" />
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main" style="min-width: 0">
+      <header class="page-header">
+        <h1 class="page-title">Popover</h1>
+        <p>Interactive contextual content without modality, menu semantics, or a focus trap.</p>
+      </header>
+      <p>Open a contextual form, edit a draft, then Save or Cancel. Escape restores the trigger;
+        clicking or tabbing outside dismisses without stealing the destination's focus.
+        Draft fields stay mounted when the panel closes.</p>
+      <div id="popover-examples" class="react-demo-stack"></div>
+      <h2>Composition and placement</h2>
+      <p>The panel uses the native Popover API top layer while retaining its real DOM ancestry,
+        so scoped tokens, density, RTL and Dialog containment are preserved. Above/below placement
+        flips when the opposite side has more room, aligns to logical start/end, and clamps to
+        the visible viewport. Scrolling, resizing and content-size changes reposition it.</p>
+      <p>Native Popover API and ResizeObserver support are required; there is no silent fallback.
+        Nested Popovers dismiss one level at a time. Child controls can prevent Escape;
+        Tooltip remains a description and Menu remains an action menu.</p>
+      <div class="code-sample" data-lang="tsx">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block"><code>import { Popover, FieldGroup, Input } from "@wintermuted/ui-react";
+
+&lt;Popover label="Edit note"&gt;
+  &lt;FieldGroup label="Note"&gt;&lt;Input /&gt;&lt;/FieldGroup&gt;
+&lt;/Popover&gt;</code></pre>
+      </div>
+      <p>For controlled forms use <code>open</code> and <code>onOpenChange</code>.
+        Read the <a href="./agent-docs/components/Popover.md">public component contract</a>
+        for focus, trigger composition and browser constraints.</p>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/popover.tsx"></script>
+    <!-- site:vendors -->
+  </body>
+</html>
