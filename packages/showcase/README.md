@@ -19,6 +19,8 @@ source; its settings/confirmation source markers expand to full TSX modules in
 generated Markdown. Update those modules, not emitted code. Focused source
 checks verify table/list snippet parity and application-owned behavior; Storybook
 checks cover keyboard interactions and accessibility in both themes.
+The settings save button applies the theme's neutral modifier through `className`;
+CSS-only modifiers are not additional React `Button` variant values.
 
 The production [release index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) and structured `releases/index.json` list sealed snapshots at `releases/showcase-X.Y.Z/showcase/llms.txt`. Match the complete installed Wintermuted package combination. An adapter-only consumer can match its adapter/theme versions without requiring core; a consumer using all three must match all three. A missing match is not permission to treat latest source docs as release guidance.
 

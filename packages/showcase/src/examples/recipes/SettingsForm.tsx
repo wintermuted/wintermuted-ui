@@ -74,7 +74,7 @@ export function SettingsForm({ onSave = async () => {} }: {
         </Select>
       </FieldGroup>
       <div className="react-demo-actions">
-        <Button type="submit" variant="primary-neutral" disabled={!dirty}>{saving ? "Saving settings..." : "Save settings"}</Button>
+        <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>{saving ? "Saving settings..." : "Save settings"}</Button>
         <Button variant="secondary" disabled={!dirty} onClick={() => {
           setDraft(saved); setSubmitted(false); setNotice(null);
         }}>Discard changes</Button>
