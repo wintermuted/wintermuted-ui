@@ -151,6 +151,11 @@
     outline-color: Highlight;
   }
 
+  .wm-toggle-input[aria-invalid="true"] ~ .wm-toggle-track {
+    border-color: ButtonText;
+    border-style: dashed;
+  }
+
   .wm-toggle:has(.wm-toggle-input:disabled) {
     opacity: 1;
   }

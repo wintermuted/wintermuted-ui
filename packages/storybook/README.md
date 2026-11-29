@@ -61,7 +61,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Checkbox | Controlled native checked state and uncontrolled form reset |
 | RadioGroup | Native options, group-label associations, disabled and invalid states |
 | Switch | Controlled native switch and FieldGroup validation |
-| Slider | Controlled range/readout and uncontrolled native reset |
+| Slider | Controlled range/readout, RTL progress fill and keys, forced-colors focus, and uncontrolled native reset |
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |

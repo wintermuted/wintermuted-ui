@@ -139,6 +139,26 @@ const checks = [
       }
     },
   })),
+  {
+    id: "components-slider--right-to-left",
+    async run(page) {
+      const control = page.getByRole("slider", { name: "Volume" });
+      await control.waitFor();
+      await control.focus();
+      await page.keyboard.press("ArrowLeft");
+      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "30");
+      assert.equal(await control.inputValue(), "30");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      await accessible(page, "native RTL slider");
+      await page.emulateMedia({ forcedColors: "active" });
+      assert.equal(await control.evaluate(node => getComputedStyle(node).appearance), "auto");
+      await page.keyboard.press("Home");
+      assert.equal(await control.inputValue(), "0");
+      await page.keyboard.press("ArrowLeft");
+      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "5");
+      await focused(control);
+    },
+  },
   ...["compact", "comfortable"].map(density => ({
     id: `components-table--${density}-density`,
     async run(page) {

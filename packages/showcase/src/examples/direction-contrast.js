@@ -2,7 +2,7 @@ import React, { createElement as h, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Button, Tabs, ToggleGroup, FieldGroup, Input, Select, Menu, LanguageSelector,
-  Dialog, ColorPicker, Card, CardBody, StatCard,
+  Dialog, ColorPicker, Card, CardBody, StatCard, Checkbox, Switch, RadioGroup, Slider, Textarea,
 } from "@wintermuted/ui-react";
 
 const items = prefix => [
@@ -41,10 +41,14 @@ function DirectionContrast() {
         h("div", { className: "wm-btn-group" },
           h(Button, { variant: "secondary" }, "First action"),
           h(Button, { variant: "secondary" }, "Last action")),
-        h("label", { className: "wm-toggle" },
-          h("input", { type: "checkbox", className: "wm-toggle-input" }),
-          h("span", { className: "wm-toggle-track", "aria-hidden": true }, h("span", { className: "wm-toggle-thumb" })),
-          h("span", { className: "wm-toggle-label" }, "Show archived records")),
+        h(Switch, { label: "Show archived records" }),
+        h(FieldGroup, { label: "Accept record terms" }, h(Checkbox, { defaultChecked: true })),
+        h(RadioGroup, { name: "record-contact", label: "Record contact", defaultValue: "email", options: [
+          { value: "email", label: "Email" }, { value: "disabled", label: "Unavailable", disabled: true },
+          { value: "sms", label: "SMS" },
+        ] }),
+        h(FieldGroup, { label: "Record volume" }, h(Slider, { defaultValue: 25, min: 0, max: 100, step: 5 })),
+        h(FieldGroup, { label: "Record notes" }, h(Textarea, { defaultValue: "Native multiline notes" })),
         h(FieldGroup, { label: "Record title", hint: "Content stays mounted between tabs.", error: "Enter a longer title." },
           h(Input, { defaultValue: "A" })),
         h(FieldGroup, { label: "Unavailable field" }, h(Input, { disabled: true, value: "Read only" })),

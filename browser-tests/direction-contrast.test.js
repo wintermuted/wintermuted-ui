@@ -94,7 +94,7 @@ test("direction-aware controls retain native behavior and visible forced-colors 
               assert.equal(aside[direction === "rtl" ? "borderLeftWidth" : "borderRightWidth"], "1px");
               assert.equal(aside.paddingInlineEnd, "16px");
             }
-            const checkbox = region.getByRole("checkbox", { name: "Show archived records" });
+            const checkbox = region.getByRole("switch", { name: "Show archived records" });
             await checkbox.focus();
             if (await checkbox.isChecked()) await page.keyboard.press("Space");
             await page.waitForFunction(() =>
@@ -125,6 +125,92 @@ test("direction-aware controls retain native behavior and visible forced-colors 
             }
           }
         }
+      }
+    }
+
+    for (const direction of ["ltr", "rtl"]) {
+      await page.getByLabel("Demo direction", { exact: true }).selectOption(direction);
+      for (const forcedColors of ["none", "active"]) {
+        await page.emulateMedia({ forcedColors });
+        const terms = region.getByRole("checkbox", { name: "Accept record terms" });
+        await terms.focus();
+        await page.keyboard.press("Space");
+        assert.equal(await terms.isChecked(), false);
+        await page.keyboard.press("Space");
+        assert.equal(await terms.isChecked(), true);
+        const contact = region.getByRole("radiogroup", { name: "Record contact" });
+        await contact.getByRole("radio", { name: "Email" }).focus();
+        await page.keyboard.press("ArrowDown");
+        const sms = contact.getByRole("radio", { name: "SMS" });
+        await focused(sms);
+        assert.equal(await sms.isChecked(), true);
+        await page.keyboard.press("ArrowUp");
+        assert.equal(await contact.getByRole("radio", { name: "Email" }).isChecked(), true);
+        const slider = region.getByRole("slider", { name: "Record volume" });
+        await slider.focus();
+        await page.keyboard.press("Home");
+        await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
+        assert.equal(await slider.inputValue(), "5");
+        assert.equal(await slider.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "5%");
+        if (forcedColors === "active") {
+          assert.equal((await styles(slider, ["appearance", "outlineStyle"])).appearance, "auto");
+          assert.equal((await styles(slider, ["outlineStyle"])).outlineStyle, "solid");
+          for (const control of [terms, sms]) {
+            await control.evaluate(node => node.setAttribute("aria-invalid", "true"));
+            assert.equal((await styles(control, ["outlineStyle"])).outlineStyle, "dashed");
+            await control.evaluate(node => node.removeAttribute("aria-invalid"));
+          }
+          assert.equal((await styles(contact.getByRole("radio", { name: "Unavailable" }), ["opacity"])).opacity, "1");
+          const toggle = region.getByRole("switch", { name: "Show archived records" });
+          await toggle.evaluate(node => node.setAttribute("aria-invalid", "true"));
+          assert.equal((await styles(region.locator(".wm-toggle-track"), ["borderTopStyle"])).borderTopStyle, "dashed");
+          await toggle.evaluate(node => node.removeAttribute("aria-invalid"));
+        } else {
+          assert.equal((await styles(slider, ["appearance"])).appearance, "none");
+          for (let i = 0; i < 9; i++) await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
+          assert.equal(await slider.inputValue(), "50");
+          const image = (await slider.screenshot()).toString("base64");
+          const pixels = await slider.evaluate(async (node, image) => {
+            // Chromium does not expose native range pseudo-element computed styles.
+            const picture = new Image();
+            picture.src = `data:image/png;base64,${image}`;
+            await picture.decode();
+            const canvas = document.createElement("canvas");
+            canvas.width = picture.width;
+            canvas.height = picture.height;
+            const context = canvas.getContext("2d");
+            context.drawImage(picture, 0, 0);
+            const sample = fraction => [...context.getImageData(Math.floor(canvas.width * fraction), Math.floor(canvas.height / 2), 1, 1).data];
+            const left = sample(0.25), right = sample(0.75);
+            const color = token => {
+              context.fillStyle = getComputedStyle(node).getPropertyValue(token);
+              context.fillRect(0, 0, 1, 1);
+              return [...context.getImageData(0, 0, 1, 1).data];
+            };
+            return { left, right, on: color("--wm-control-on"), off: color("--wm-control-off") };
+          }, image);
+          assert.deepEqual(pixels.left, direction === "rtl" ? pixels.off : pixels.on);
+          assert.deepEqual(pixels.right, direction === "rtl" ? pixels.on : pixels.off);
+          await slider.focus();
+          await page.keyboard.press("Home");
+          await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
+        }
+        const notes = region.getByRole("textbox", { name: "Record notes" });
+        await notes.fill("Retained multiline\nnotes");
+        for (const [density, height, padding, gap] of [
+          ["compact", "36px", "4px", "4px"],
+          ["comfortable", "48px", "10px", "12px"],
+          ["default", "44px", "8px", "8px"],
+        ]) {
+          await region.evaluate((node, density) => node.dataset.density = density, density);
+          const dimensions = await styles(notes, ["minHeight", "paddingTop"]);
+          assert.equal(dimensions.minHeight, height);
+          assert.equal(dimensions.paddingTop, padding);
+          assert.equal((await styles(contact, ["gap"])).gap, gap);
+          assert.equal(await notes.inputValue(), "Retained multiline\nnotes");
+          assert.equal(await slider.inputValue(), "5");
+        }
+        await region.evaluate(node => node.removeAttribute("data-density"));
       }
     }
 

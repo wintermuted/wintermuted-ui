@@ -169,7 +169,9 @@ tooltip and floating-nav placements remain physical. Charts, images, code and
 application-supplied icons are not indiscriminately mirrored.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
-tab/toggle selection, switch tracks/thumbs, menu focus and native dialog boundaries.
+tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,
+menu focus and native dialog boundaries. Range inputs use native forced-colors
+appearance; ordinary RTL range fill follows the native thumb direction.
 These treatments live in the owning component sheets, so modular imports work
 without base CSS. Base CSS additionally restores native-field focus and text
 selection colors. Invalid fields use a dashed border; retain descriptive error

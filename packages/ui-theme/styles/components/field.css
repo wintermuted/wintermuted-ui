@@ -92,7 +92,7 @@
 }
 
 @media (forced-colors: active) {
-  :is(.wm-input, .wm-select):focus-visible {
+  :is(.wm-input, .wm-select, .wm-checkbox, .wm-radio):focus-visible {
     outline-color: Highlight;
   }
 
@@ -100,7 +100,12 @@
     border-style: dashed;
   }
 
-  :is(.wm-input, .wm-select):disabled {
+  :is(.wm-checkbox, .wm-radio)[aria-invalid="true"] {
+    outline-color: CanvasText;
+    outline-style: dashed;
+  }
+
+  :is(.wm-input, .wm-select, .wm-checkbox, .wm-radio):disabled {
     color: GrayText;
     opacity: 1;
   }

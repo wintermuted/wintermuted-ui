@@ -45,6 +45,15 @@
   );
 }
 
+.wm-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--wm-control-on) 0%,
+    var(--wm-control-on) var(--wm-slider-progress, 50%),
+    var(--wm-control-off) var(--wm-slider-progress, 50%)
+  );
+}
+
 /* ── Thumb (WebKit) ──────────────────────────────────────────────────────── */
 
 .wm-slider::-webkit-slider-thumb {
@@ -148,7 +157,7 @@
   font-weight: 600;
   color: var(--wm-control-on);
   min-width: 1.5rem;
-  text-align: right;
+  text-align: end;
 }
 
 /* ── Tick marks below slider ─────────────────────────────────────────────── */
@@ -163,4 +172,33 @@
 .wm-slider-tick {
   font-size: 0.68rem;
   color: var(--wm-color-text-faint);
+}
+
+@media (forced-colors: active) {
+  .wm-slider {
+    appearance: auto;
+    background: Canvas;
+  }
+
+  .wm-slider::-webkit-slider-runnable-track,
+  .wm-slider:dir(rtl)::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  .wm-slider::-webkit-slider-thumb {
+    appearance: auto;
+  }
+
+  .wm-slider[aria-invalid="true"] {
+    outline-color: CanvasText;
+    outline-style: dashed;
+  }
+
+  .wm-slider:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .wm-slider:disabled {
+    opacity: 1;
+  }
 }
