@@ -74,7 +74,7 @@
 /* ── Accent border variants ──────────────────────────────────────────────── */
 
 /**
- * Left-border accent variants. Communicate semantic tone at a glance.
+ * Inline-start accent variants. Communicate semantic tone at a glance.
  * Apply to .card in addition to the base class.
  *
  *   <div class="card card-accent-success">…</div>
@@ -82,20 +82,20 @@
 
 .card-accent-info,
 .wm-card-accent-info {
-  border-left: 4px solid var(--wm-color-accent);
+  border-inline-start: 4px solid var(--wm-color-accent);
 }
 
 .card-accent-success,
 .wm-card-accent-success {
-  border-left: 4px solid var(--wm-color-success);
+  border-inline-start: 4px solid var(--wm-color-success);
 }
 
 .card-accent-warning,
 .wm-card-accent-warning {
-  border-left: 4px solid var(--wm-color-warning);
+  border-inline-start: 4px solid var(--wm-color-warning);
 }
 
 .card-accent-danger,
 .wm-card-accent-danger {
-  border-left: 4px solid var(--wm-color-danger);
+  border-inline-start: 4px solid var(--wm-color-danger);
 }

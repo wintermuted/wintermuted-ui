@@ -66,11 +66,11 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
 | Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
-| Tabs | Controlled selection, keyboard navigation, and a disabled item |
+| Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
-| ToggleGroup | Segmented, outline, vertical, swatch, and disabled states |
+| ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
 | StatCard, RankedBarList | Compact metrics, zero values, ranked sample data, and empty state |
 | Toast | Dismissal, reopening, hidden state, and optional action |
@@ -163,6 +163,10 @@ and removable zero counts, numeric sorting, destructive cancellation/focus retur
 surviving result focus, persistence failures, and empty states. Scans wait for finite
 CSS transitions to settle so re-enabled controls are checked at their steady-state
 opacity; infinite animations do not block the scanner.
+
+RTL and nested LTR Tabs stories also run direction-aware controlled keyboard checks
+in each theme, followed by forced-colors emulation assertions for selected underline
+and focus. Emulation does not replace manual Windows contrast-theme checks.
 
 axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
 

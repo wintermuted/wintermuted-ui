@@ -242,21 +242,23 @@
 .btn-group > .wm-btn:first-child,
 .wm-btn-group > .btn:first-child,
 .wm-btn-group > .wm-btn:first-child {
-  border-radius: var(--wm-radius-xs) 0 0 var(--wm-radius-xs);
+  border-start-start-radius: var(--wm-radius-xs);
+  border-end-start-radius: var(--wm-radius-xs);
 }
 
 .btn-group > .btn:last-child,
 .btn-group > .wm-btn:last-child,
 .wm-btn-group > .btn:last-child,
 .wm-btn-group > .wm-btn:last-child {
-  border-radius: 0 var(--wm-radius-xs) var(--wm-radius-xs) 0;
+  border-start-end-radius: var(--wm-radius-xs);
+  border-end-end-radius: var(--wm-radius-xs);
 }
 
 .btn-group > .btn:not(:first-child),
 .btn-group > .wm-btn:not(:first-child),
 .wm-btn-group > .btn:not(:first-child),
 .wm-btn-group > .wm-btn:not(:first-child) {
-  margin-left: -1px;
+  margin-inline-start: -1px;
 }
 
 .btn-group > .btn:hover,
@@ -317,4 +319,29 @@
 .wm-btn-expand:disabled {
   color: var(--wm-color-text-muted);
   opacity: 0.5;
+}
+
+:is(.btn-expand, .wm-btn-expand):dir(rtl)::before {
+  transform: rotate(180deg);
+}
+
+:is(.btn-expand, .wm-btn-expand):dir(rtl)[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+@media (forced-colors: active) {
+  :is(.btn, .wm-btn) {
+    border-color: ButtonText;
+  }
+
+  :is(.btn, .wm-btn):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :is(.btn, .wm-btn):disabled {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
 }

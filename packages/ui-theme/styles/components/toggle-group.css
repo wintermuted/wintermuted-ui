@@ -50,7 +50,7 @@
   min-height: var(--wm-menu-item-height, 0);
   padding: var(--wm-control-padding-block, 0.5rem) var(--wm-control-padding-inline, 0.9rem);
   border: none;
-  border-right: 1px solid var(--wm-color-border);
+  border-inline-end: 1px solid var(--wm-color-border);
   background: var(--wm-color-surface);
   color: var(--wm-color-text-secondary);
   font-size: 0.82rem;
@@ -61,7 +61,7 @@
 }
 
 .wm-toggle-group-btn:last-child {
-  border-right: none;
+  border-inline-end: none;
 }
 
 .wm-toggle-group-btn:hover {
@@ -97,9 +97,9 @@
   border-radius: var(--wm-radius-xs);
 }
 
-/* In vertical layout replace right border with bottom border */
+/* In vertical layout replace inline border with bottom border */
 .wm-toggle-group-vertical .wm-toggle-group-btn {
-  border-right: none;
+  border-inline-end: none;
   border-bottom: 1px solid var(--wm-color-border);
 }
 
@@ -119,7 +119,7 @@
 .wm-toggle-group-btn[data-active="true"] {
   background: var(--wm-color-accent-soft);
   color: var(--wm-color-accent);
-  border-right-color: var(--wm-color-accent-border);
+  border-inline-end-color: var(--wm-color-accent-border);
 }
 
 .wm-toggle-group-btn-active:hover,
@@ -168,4 +168,28 @@
 
 .wm-toggle-group-swatches .wm-toggle-group-btn[aria-pressed="true"] {
   border-color: var(--wm-color-accent-border);
+}
+
+@media (forced-colors: active) {
+  .wm-toggle-group-btn:is(.wm-toggle-group-btn-active, [aria-pressed="true"], [data-active="true"]) {
+    outline: 2px solid Highlight;
+    outline-offset: -5px;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .wm-toggle-group-btn:focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .wm-toggle-group-btn:disabled {
+    color: GrayText;
+    opacity: 1;
+  }
+
+  .wm-toggle-group-swatch {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
 }

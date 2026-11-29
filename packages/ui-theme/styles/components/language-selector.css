@@ -23,7 +23,7 @@
 
 .wm-language-menu {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: calc(100% + 0.35rem);
   min-width: 100%;
   border: 1px solid var(--wm-color-border);
@@ -40,7 +40,7 @@
   border: none;
   background: transparent;
   color: var(--wm-color-text-secondary);
-  text-align: left;
+  text-align: start;
   padding: 0.35rem 0.45rem;
   border-radius: calc(var(--wm-radius-sm) - 2px);
   cursor: pointer;
@@ -64,4 +64,25 @@
 .wm-language-trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .wm-language-trigger {
+    outline: 1px solid ButtonText;
+  }
+
+  .wm-language-option.is-active {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  :is(.wm-language-trigger, .wm-language-option):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :is(.wm-language-trigger, .wm-language-option):disabled {
+    color: GrayText;
+    opacity: 1;
+  }
 }

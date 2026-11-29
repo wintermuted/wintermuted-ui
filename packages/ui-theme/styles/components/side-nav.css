@@ -19,8 +19,9 @@
   letter-spacing: 0.06em;
   color: var(--wm-color-text-muted);
   text-decoration: none;
-  border-left: 2px solid transparent;
-  border-radius: 0 var(--wm-radius-xs) var(--wm-radius-xs) 0;
+  border-inline-start: 2px solid transparent;
+  border-start-end-radius: var(--wm-radius-xs);
+  border-end-end-radius: var(--wm-radius-xs);
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -32,7 +33,7 @@
 .wm-side-nav a.active,
 .wm-side-nav a[aria-current] {
   color: var(--wm-color-text);
-  border-left-color: var(--wm-color-text);
+  border-inline-start-color: var(--wm-color-text);
   background: var(--wm-color-surface-muted);
 }
 
@@ -53,4 +54,16 @@
 .wm-floating-nav-left {
   left: 1.25rem;
   right: auto;
+}
+
+@media (forced-colors: active) {
+  .wm-side-nav a:is(.active, [aria-current]) {
+    border-inline-start-color: Highlight;
+    text-decoration: underline;
+  }
+
+  .wm-side-nav a:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

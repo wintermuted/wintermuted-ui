@@ -158,6 +158,31 @@ package or initialization dependency. Its curated token set follows current
 source CSS, which may differ from an installed version. Contrast warnings are
 limited guidance, not comprehensive accessibility certification.
 
+## Direction and forced colors
+
+Set `dir="rtl"` on the document or a containing element; nested `dir="ltr"`
+regions remain independent. Tabs, segmented/toggle/button groups, side navigation,
+sidebar dividers, card accents, compact metrics, list markers, switch thumbs and
+language dropups use logical alignment. Default LTR geometry is unchanged.
+ColorPicker's default popup follows inline-start; explicitly named `right` popup,
+tooltip and floating-nav placements remain physical. Charts, images, code and
+application-supplied icons are not indiscriminately mirrored.
+
+Windows forced-colors mode retains visible button boundaries, field focus,
+tab/toggle selection, switch tracks/thumbs, menu focus and native dialog boundaries.
+These treatments live in the owning component sheets, so modular imports work
+without base CSS. Base CSS additionally restores native-field focus and text
+selection colors. Invalid fields use a dashed border; retain descriptive error
+text instead of relying on color. Native controls retain browser semantics.
+Color-picker samples and toggle-group color chips alone retain their actual colors;
+their boundaries and focus use system colors. No document-wide opt-out or data
+palette/token rewrite is applied. Applications must provide labels and textual
+data equivalents; arbitrary charts and third-party adapters still need review.
+
+See the showcase's **Direction and contrast** scenarios. Chromium forced-colors
+emulation is a regression check, not proof of all Windows contrast themes,
+screen-reader behavior or comprehensive accessibility conformance.
+
 ## Migrating to 1.0
 
 Version 1.0.0 removes the legacy `react`, `react/select`, and `theme` entry points, their TypeScript mappings, and all React-related peer dependencies. CSS imports and `--wm-*` tokens are unchanged. CSS-only consumers need no React packages.

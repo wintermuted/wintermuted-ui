@@ -121,7 +121,7 @@ table {
 
 th,
 td {
-  text-align: left;
+  text-align: start;
   padding: 0.8rem 0.9rem;
   border-bottom: 1px solid var(--wm-color-border);
 }
@@ -142,4 +142,16 @@ th {
   padding: 0.15em 0.4em;
   border-radius: var(--wm-radius-xs);
   border: 1px solid var(--wm-color-border);
+}
+
+@media (forced-colors: active) {
+  ::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  :is(input, select, textarea):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }

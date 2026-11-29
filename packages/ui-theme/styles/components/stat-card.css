@@ -69,22 +69,22 @@
   color: var(--wm-color-danger);
 }
 
-/* Accent-left-border variants (used on card rows) */
+/* Accent-inline-start-border variants (used on card rows) */
 
 .card-accent-success,
 .wm-card-accent-success {
-  border-left: 4px solid var(--wm-color-success);
+  border-inline-start: 4px solid var(--wm-color-success);
 }
 
 .card-accent-warning,
 .wm-card-accent-warning {
-  border-left: 4px solid var(--wm-color-warning);
+  border-inline-start: 4px solid var(--wm-color-warning);
 }
 
 .wm-stat-card-compact {
   margin: 0;
   padding: var(--wm-space-3);
-  text-align: left;
+  text-align: start;
   border-radius: var(--wm-radius-sm);
   background: var(--wm-color-surface-solid);
   border-color: var(--wm-color-border);

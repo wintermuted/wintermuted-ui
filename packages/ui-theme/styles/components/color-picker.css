@@ -32,7 +32,7 @@
 .wm-color-picker-panel {
   position: absolute;
   bottom: calc(100% + 0.3rem);
-  left: 0;
+  inset-inline-start: 0;
   min-width: 12rem;
   padding: 0.4rem;
   border: 1px solid var(--wm-color-border);
@@ -125,6 +125,7 @@
 .wm-color-picker-right .wm-color-picker-panel {
   top: 50%;
   bottom: auto;
+  inset-inline-start: auto;
   left: calc(100% + 0.35rem);
   transform: translateY(-50%);
 }
@@ -154,7 +155,32 @@
   .wm-color-picker-right .wm-color-picker-panel {
     top: auto;
     bottom: calc(100% + 0.3rem);
-    left: 0;
+    left: auto;
+    inset-inline-start: 0;
     transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Only the actual color samples retain author colors, not their controls. */
+  :is(.wm-color-swatch, .wm-color-picker-dot) {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .wm-color-swatch-active {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :is(.wm-color-picker-trigger, .wm-color-swatch, .wm-color-hex-input, .wm-color-native-input):focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 4px;
+  }
+
+  .wm-color-swatch:disabled {
+    border-color: GrayText;
+    border-style: dashed;
+    opacity: 1;
   }
 }

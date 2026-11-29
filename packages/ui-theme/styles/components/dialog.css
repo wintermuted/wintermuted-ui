@@ -22,3 +22,9 @@
 }
 
 .wm-dialog-body { padding: var(--wm-space-4); }
+
+@media (forced-colors: active) {
+  .wm-dialog {
+    border: 2px solid CanvasText;
+  }
+}

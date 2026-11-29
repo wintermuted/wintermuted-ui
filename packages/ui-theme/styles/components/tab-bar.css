@@ -17,7 +17,7 @@
   gap: 0.35rem;
   padding: 0.4rem 0.8rem;
   border: none;
-  border-right: 1px solid var(--wm-color-border);
+  border-inline-end: 1px solid var(--wm-color-border);
   background: var(--wm-color-surface);
   color: var(--wm-color-text-secondary);
   font-size: 0.8rem;
@@ -28,7 +28,7 @@
 
 .tab-btn:last-child,
 .wm-tab-btn:last-child {
-  border-right: none;
+  border-inline-end: none;
 }
 
 .tab-btn:hover,
@@ -40,7 +40,7 @@
 .wm-tab-btn-active {
   background: var(--wm-color-accent-soft);
   color: var(--wm-color-accent);
-  border-right-color: var(--wm-color-accent-border);
+  border-inline-end-color: var(--wm-color-accent-border);
 }
 
 .tab-btn-active:hover,
@@ -189,4 +189,23 @@
 .status-toggle-btn-muted:hover,
 .wm-status-toggle-btn-muted:hover {
   background: var(--wm-color-surface-strong);
+}
+
+@media (forced-colors: active) {
+  :is(.tab-btn-active, .wm-tab-btn-active, .status-toggle-btn-active, .wm-status-toggle-btn-active) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  :is(.tab-btn, .wm-tab-btn, .status-toggle-btn, .wm-status-toggle-btn):focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .wm-tabs .wm-tab-btn:disabled {
+    color: GrayText;
+    opacity: 1;
+  }
 }
