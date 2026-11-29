@@ -35,6 +35,75 @@ async function accessible(page, state) {
 
 const checks = [
   {
+    id: "components-textarea--playground",
+    async run(page) {
+      const control = page.getByRole("textbox", { name: "Project notes" });
+      await control.waitFor();
+      await control.fill("A multiline\nproject note");
+      await page.waitForFunction(() => document.querySelector("textarea")?.value === "A multiline\nproject note");
+      assert.equal(await control.inputValue(), "A multiline\nproject note");
+      await accessible(page, "controlled textarea");
+    },
+  },
+  {
+    id: "components-checkbox--playground",
+    async run(page) {
+      const control = page.getByRole("checkbox", { name: "Accept terms" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("Space");
+      await page.getByRole("checkbox", { name: "Accept terms", checked: true }).waitFor();
+      assert.equal(await control.isChecked(), true);
+      await accessible(page, "controlled checkbox");
+    },
+  },
+  {
+    id: "components-switch--playground",
+    async run(page) {
+      const control = page.getByRole("switch", { name: "Email notifications" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("Space");
+      await page.getByRole("switch", { name: "Email notifications", checked: true }).waitFor();
+      assert.equal(await control.isChecked(), true);
+      await accessible(page, "controlled switch");
+    },
+  },
+  {
+    id: "components-slider--playground",
+    async run(page) {
+      const control = page.getByRole("slider", { name: "Volume" });
+      await control.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(control);
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "30");
+      assert.equal(await control.inputValue(), "30");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      assert.equal(await page.getByText("Current volume: 30%").count(), 1);
+      await accessible(page, "controlled slider");
+    },
+  },
+  {
+    id: "components-radio-group--playground",
+    async run(page) {
+      const group = page.getByRole("radiogroup", { name: "Contact method" });
+      const email = group.getByRole("radio", { name: "Email" });
+      const sms = group.getByRole("radio", { name: "SMS" });
+      await email.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(email);
+      await page.keyboard.press("ArrowRight");
+      await group.getByRole("radio", { name: "SMS", checked: true }).waitFor();
+      await focused(sms);
+      assert.equal(await sms.isChecked(), true);
+      assert.equal(await email.isChecked(), false);
+      await accessible(page, "controlled radio group");
+    },
+  },
+  {
     id: "components-tabs--playground",
     async run(page) {
       const tabs = page.getByRole("tablist", { name: "Project details" });

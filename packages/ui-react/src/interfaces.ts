@@ -73,9 +73,29 @@ export interface ProgressBarProps extends React.ProgressHTMLAttributes<HTMLProgr
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> { responsive?: boolean }
 
 export interface ControlProps extends React.AriaAttributes { id?: string; inputId?: string }
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {}
+export interface SwitchProps extends Omit<CheckboxProps, "role"> {
+  label?: React.ReactNode;
+}
+export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {}
+export interface RadioOption extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "name" | "checked" | "defaultChecked" | "value" | "children"> {
+  value: string;
+  label: React.ReactNode;
+}
+export interface RadioGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children" | "defaultValue"> {
+  name: string;
+  options: readonly RadioOption[];
+  label?: React.ReactNode;
+  value?: string;
+  defaultValue?: string;
+  required?: boolean;
+  onValueChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+}
 export interface FieldGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   label: React.ReactNode; htmlFor?: string; hint?: React.ReactNode; error?: React.ReactNode;
   hintId?: string; errorId?: string;
+  labelMode?: "control" | "group";
   children: React.ReactElement;
 }
 export interface AccordionProps extends Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, "title"> {

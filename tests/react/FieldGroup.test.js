@@ -53,3 +53,15 @@ test("FieldGroup honors htmlFor and synchronizes custom inputId controls", () =>
   view.rerender(h(FieldGroup, { label: "Native" }, h("input", { id: "native-id" })));
   assert.equal(screen.getByLabelText("Native").id, "native-id");
 });
+
+test("FieldGroup group mode merges accessible names without a label-for on a non-labelable group", () => {
+  render(h(FieldGroup, { label: "Contact method", labelMode: "group", error: "Choose a method" },
+    h("div", { role: "radiogroup", "aria-labelledby": "external-label" })));
+  const group = screen.getByRole("radiogroup", { name: "Contact method" });
+  const label = screen.getByText("Contact method");
+  assert.equal(label.tagName, "DIV");
+  assert.equal(group.getAttribute("aria-labelledby"), `external-label ${label.id}`);
+  assert.equal(group.getAttribute("aria-invalid"), "true");
+  assert.equal(group.parentElement.hasAttribute("labelMode"), false);
+  assert.equal(group.parentElement.querySelector("label"), null);
+});

@@ -16,6 +16,7 @@
 
 .wm-toggle {
   display: inline-flex;
+  flex-direction: row;
   align-items: flex-start;
   gap: 0.65rem;
   cursor: pointer;
@@ -80,6 +81,15 @@
 .wm-toggle-input:focus-visible ~ .wm-toggle-track {
   outline: 2px solid var(--wm-control-on);
   outline-offset: 2px;
+}
+
+.wm-toggle-input[aria-invalid="true"] ~ .wm-toggle-track {
+  border-color: var(--wm-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-toggle-track,
+  .wm-toggle-thumb { transition: none; }
 }
 
 /* ── Label text ──────────────────────────────────────────────────────────── */

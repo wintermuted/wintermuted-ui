@@ -7,6 +7,7 @@ import {
   StatCard, RankedBarList, Toast, ColorPicker, NumberStepper, LanguageSelector,
   PageHeader, Breadcrumbs, PreviewImage, FilterPanel,
   ActionDisclosure, LoadStatus, RefreshAction,
+  Textarea, Checkbox, RadioGroup, Switch, Slider,
 } from "@wintermuted/ui-react";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
@@ -14,6 +15,46 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 const storageKey = "wintermuted:react-showcase:theme";
 initTheme({ storageKey });
 const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h3", null, title), ...children);
+
+function FormToolkit() {
+  const [volume, setVolume] = useState(25);
+  const [saved, setSaved] = useState("");
+  return h("section", { className: "react-doc-section", id: "form-toolkit" },
+    h("h3", null, "Form toolkit"),
+    h("p", null, "Native fields keep keyboard behavior, form values and reset. Your application owns validation and controlled state."),
+    h("form", {
+      onSubmit: event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setSaved(`Saved ${data.get("contact")} preferences at ${data.get("volume")}% volume.`);
+      },
+      onReset: () => { setVolume(25); setSaved(""); },
+    },
+    h("div", { className: "react-demo-fields" },
+      h(FieldGroup, { label: "Project notes", hint: "Add context for your team." },
+        h(Textarea, { name: "notes", rows: 4, defaultValue: "A short project note." })),
+      h(FieldGroup, { label: "Accept terms", hint: "Required before saving." },
+        h(Checkbox, { name: "terms", value: "accepted", required: true })),
+      h(FieldGroup, { label: "Contact method", labelMode: "group", hint: "Choose one available method." },
+        h(RadioGroup, { name: "contact", defaultValue: "email", options: [
+          { value: "email", label: "Email" }, { value: "fax", label: "Fax", disabled: true }, { value: "sms", label: "SMS" },
+        ] })),
+      h(FieldGroup, { label: "Email notifications", hint: "This preference is independent of contact method." },
+        h(Switch, { name: "notify", defaultChecked: true })),
+      h(FieldGroup, { label: "Volume", hint: `Current volume: ${volume}%` },
+        h(Slider, { name: "volume", min: 0, max: 100, step: 5, defaultValue: 25,
+          onChange: event => setVolume(event.currentTarget.valueAsNumber) })),
+      h(FieldGroup, { label: "Disabled notifications" }, h(Switch, { disabled: true, defaultChecked: true }))),
+    h("div", { className: "react-demo-actions" },
+      h(Button, { type: "submit" }, "Save preferences"),
+      h(Button, { type: "reset", variant: "secondary" }, "Reset preferences")),
+    h("p", { role: "status" }, saved)),
+    h(FieldGroup, { label: "Required contact method", labelMode: "group",
+      hint: "Select Email or SMS.", error: "A contact method is required." },
+      h(RadioGroup, { name: "required-contact", required: true, options: [
+        { value: "email", label: "Email" }, { value: "sms", label: "SMS" },
+      ] })));
+}
 
 function DocumentPrimitives() {
   const [cover, setCover] = useState(null);
@@ -136,6 +177,7 @@ function Showcase() {
     section("Appearance", h(ThemeSelect)),
     h(DocumentPrimitives),
     h(ResourceControls),
+    h(FormToolkit),
     h(ReusableControls),
     section("Actions and feedback",
       h("div", { className: "react-demo-actions" },
