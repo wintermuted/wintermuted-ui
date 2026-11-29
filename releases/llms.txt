@@ -1,3 +1,7 @@
 # Released Wintermuted UI documentation
 
-No sealed release snapshots have been published yet. Historical archives are not reconstructed. [Latest source documentation](../showcase/llms.txt)
+Immutable snapshots from sealed showcase GitHub release archives. Match the complete installed package combination below. Versions are independent; no exact match means no archived guidance for that combination. Historical archives without verified identity are omitted, not reconstructed. Storybook is not included in snapshots.
+
+[Structured index](./index.json) | [Latest source documentation](../showcase/llms.txt)
+
+- [showcase@0.6.0](./showcase-0.6.0/showcase/llms.txt): @wintermuted/ui-theme@2.0.2, @wintermuted/ui-react@2.0.2, @wintermuted/ui-react-select@0.1.2, @wintermuted/showcase@0.6.0; source 75541df0644e48afad2107c62630a21a61dbdc9b; [release](https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.6.0) | [original archive](https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.6.0/showcase-0.6.0.tar.gz)

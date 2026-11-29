@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "release",
+  "sourceRevision": "75541df0644e48afad2107c62630a21a61dbdc9b",
+  "sourceDirty": false,
+  "packages": {
+    "@wintermuted/ui-theme": {
+      "version": "2.0.2",
+      "registry": "https://registry.npmjs.org",
+      "shasum": "972d7d9c1c9c2c8e87d799e38d7cb31aee235377",
+      "integrity": "sha512-pdyLPSkn6p3pI7PVUofn59vVotC2yvtdC72OsCkZ9x/af8VZpNWB/SGWhN6Lc2Arn7+aT0lxIfXrDS3sTokSQw=="
+    },
+    "@wintermuted/ui-react": {
+      "version": "2.0.2",
+      "registry": "https://registry.npmjs.org",
+      "shasum": "c7f02aba9ede918fb520623da18929bd69197a9c",
+      "integrity": "sha512-XbYkDOUKiUmRakaO6zwjLBTgqedvh/ZwhEkV5ASq9UurB7TFfipZrreg5Dl8wTX4nLrniHLd36IBGM2QL4murg=="
+    },
+    "@wintermuted/ui-react-select": {
+      "version": "0.1.2",
+      "registry": "https://registry.npmjs.org",
+      "shasum": "98969d6f4ef2e799b020b22007795288b240638f",
+      "integrity": "sha512-iXvf/lk9LAeFI2hChFgUZI57ufcSNavcg8A6XVevTlJLsyZCCSRPNjdQ5kSSbj0XFhPEy5/JNScuJng/Oy1tBg=="
+    },
+    "@wintermuted/showcase": {
+      "version": "0.6.0"
+    }
+  },
+  "releaseTag": "showcase@0.6.0"
+}
