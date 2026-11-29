@@ -291,6 +291,15 @@ the independent count-contrast correction requires reviewing those affected
 recipe candidates as an intentional appearance change; these baselines record
 the current-main theme, not that unfinished correction.
 
+The 54 additions were individually image-reviewed on 2026-11-29 from
+[candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
+source `1e4d5b9960891c00d8d71e4b3c90888c47000848`. Review checked density/reset
+spacing, selected/disabled/error/focus states, responsive fields/scrims, populated
+and filtered recipes, numeric sort order, and native confirmation/backdrops in
+each theme and viewport. All original 32 PNGs were byte-identical; only the 54
+reviewed additions were copied. Candidate generation and immediate comparison
+both passed 86 captures, with all three expected-negative failure probes passing.
+
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
 run in both React lanes; visual snapshots do not replace their assertions.
