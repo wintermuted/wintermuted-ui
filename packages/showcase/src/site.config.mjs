@@ -50,6 +50,7 @@ export const site = {
     { file: "gallery.html", source: "data/gallery.html", label: "Gallery" },
     { file: "feedback.html", source: "feedback/feedback.html", label: "Feedback" },
     { file: "loading-actions.html", source: "feedback/loading-actions.html", label: "Loading and Actions" },
+    { file: "loading-continuity.html", source: "feedback/loading-continuity.html", label: "Loading Continuity" },
     { file: "toast.html", source: "feedback/toast.html", label: "Toast" },
     { file: "icons.html", source: "utilities/icons.html", label: "Icons", profile: "icons" },
     { file: "components.html", source: "foundations/components.html", label: "Components Overview" },
@@ -69,7 +70,7 @@ export const site = {
       ] },
     ] },
     { label: "Visual Data", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
-    { label: "Status and Messaging", items: ["feedback.html", "loading-actions.html", "toast.html"] },
+    { label: "Status and Messaging", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
     { label: "Utilities", items: ["icons.html"] },
   ],
 };

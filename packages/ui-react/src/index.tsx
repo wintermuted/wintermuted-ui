@@ -22,6 +22,7 @@ export { ActionDisclosure } from "./components/ActionDisclosure.js";
 export { Badge } from "./components/Badge.js";
 export { Alert } from "./components/Alert.js";
 export { Spinner } from "./components/Spinner.js";
+export { Skeleton } from "./components/Skeleton.js";
 export { ProgressBar } from "./components/ProgressBar.js";
 export { Table } from "./components/Table.js";
 export { FieldGroup } from "./components/FieldGroup.js";
@@ -38,7 +39,7 @@ export { useTheme } from "./useTheme.js";
 export type {
   Tone, ButtonProps, BadgeProps, AlertProps, FieldGroupProps, TabItem,
   TabsProps, MenuItem, ThemeContextValue,
-  RefreshActionProps, LoadIssue, LoadStatusHelp, LoadStatusProps, ActionDisclosureAction, ActionDisclosureProps,
+  RefreshActionProps, LoadIssue, LoadStatusHelp, LoadStatusProps, ActionDisclosureAction, ActionDisclosureProps, SkeletonProps,
 } from "./interfaces.js";
 export type { ThemePreference, ResolvedTheme } from "./theme.js";
 export { ToggleGroup } from "./components/ToggleGroup.js";

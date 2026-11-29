@@ -67,6 +67,16 @@ export interface ActionDisclosureProps {
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone }
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: Tone }
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { label?: string }
+export interface SkeletonProps {
+  id?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  title?: string;
+  width: NonNullable<React.CSSProperties["width"]>;
+  height: NonNullable<React.CSSProperties["height"]>;
+  shape?: "rectangle" | "circle";
+  animated?: boolean;
+}
 export interface ProgressBarProps extends React.ProgressHTMLAttributes<HTMLProgressElement> {
   value?: number; max?: number; label?: string;
 }

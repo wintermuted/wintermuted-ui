@@ -23,6 +23,7 @@ export const componentGuidance = {
   Badge: ["Show a compact tonal status label.", "Include readable status text rather than conveying meaning only through color.", ["badge"], ["Alert", "Toast"]],
   Alert: ["Present inline status or urgent feedback.", "Default role=status is nonurgent; use role=alert only for urgent messages.", ["alert"], ["LoadStatus", "Toast"]],
   Spinner: ["Show a named loading indicator.", "Supply a context-specific label when Loading is insufficient.", ["spinner"], ["LoadStatus", "ProgressBar"]],
+  Skeleton: ["Reserve a known content footprint during initial loading.", "Decorative and always hidden from assistive technology. Supply width/height and one separate status; use equal dimensions for circles. Retain useful content during refresh.", ["skeleton"], ["LoadStatus", "Spinner"]],
   ProgressBar: ["Present bounded numeric progress.", "Supply label or a native label/ARIA association; use finite values and a positive maximum.", ["progress"], ["Spinner"]],
   Table: ["Present tabular data, optionally in a responsive overflow region.", "Provide a caption or aria-label and native thead/tbody/th scope markup.", ["table"], ["ListGroup", "RankedBarList"]],
   FieldGroup: ["Associate one control with a label, hint, and validation error.", "Custom controls must forward input ID and ARIA props; provide error live-region semantics when needed.", ["field"], []],

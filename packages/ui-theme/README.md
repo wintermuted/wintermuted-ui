@@ -81,6 +81,25 @@ toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
+## Skeleton placeholders
+
+Load tokens and `@wintermuted/ui-theme/styles/components/skeleton.css`, or the
+complete theme. `.wm-skeleton` is a block with a token-derived neutral background
+and small radius. Set explicit width/height in application CSS; it does not
+infer content size. `.wm-skeleton-circle` uses a 50% radius (equal dimensions make
+a circle). `.wm-skeleton-animated` adds a pulse; reduced motion removes animation
+without removing the static placeholder.
+
+```html
+<span class="wm-skeleton" aria-hidden="true" style="width: 100%; height: 8rem"></span>
+```
+
+Keep placeholders empty, noninteractive and hidden from assistive technology.
+Announce loading once outside the placeholder group. Retain useful content
+during background refresh instead of replacing it. Explicit dimensions can
+reserve layout space, but do not guarantee zero layout shift. See the
+[loading continuity recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html).
+
 ## Scoped density
 
 Set `data-density="compact"` or `data-density="comfortable"` on a container,
