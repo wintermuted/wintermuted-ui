@@ -163,6 +163,54 @@ const checks = [
       await focused(control);
     },
   },
+  {
+    id: "components-skeleton--playground",
+    async run(page) {
+      const placeholder = page.locator("#storybook-root .wm-skeleton");
+      await placeholder.waitFor();
+      assert.equal(await placeholder.getAttribute("aria-hidden"), "true");
+      assert.equal(await page.getByRole("status").count(), 0);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      assert.equal(await placeholder.evaluate(node => getComputedStyle(node).animationName), "wm-skeleton-pulse");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      assert.equal(await placeholder.evaluate(node => getComputedStyle(node).animationName), "none");
+      assert.equal(await placeholder.evaluate(node => node.getBoundingClientRect().height), 24);
+      assert.equal(await placeholder.isVisible(), true);
+      await accessible(page, "static reduced-motion skeleton");
+    },
+  },
+  ...["initial-load", "background-refresh"].map(scenario => ({
+    id: `recipes-loading-continuity--${scenario}`,
+    async run(page) {
+      const example = page.getByRole("region", { name: "Loading continuity example" });
+      await example.waitFor();
+      if (scenario === "initial-load") {
+        assert.equal(await example.locator(".wm-skeleton").count(), 1);
+        assert.equal(await example.getByRole("status").count(), 1);
+        await example.getByRole("button", { name: "Complete request" }).click();
+      }
+      const note = example.getByRole("textbox", { name: "Record note" });
+      await note.fill("Retained draft");
+      await example.getByRole("button", { name: "Refresh records" }).focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await example.locator(".wm-skeleton").count(), 0);
+      assert.equal(await example.getByRole("status").count(), 1);
+      assert.equal(await example.getByRole("table").isVisible(), true);
+      await example.getByRole("button", { name: "Fail request" }).click();
+      assert.match(await example.getByRole("alert").textContent(), /last successful snapshot/);
+      assert.equal(await note.inputValue(), "Retained draft");
+      const retry = example.getByRole("button", { name: "Retry records" });
+      await page.waitForFunction(() => [...document.querySelectorAll("#storybook-root button:not(:disabled)")]
+        .every(node => getComputedStyle(node).opacity === "1"));
+      await accessible(page, "retained snapshot after failure");
+      await retry.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await example.getByRole("alert").count(), 0);
+      await example.getByRole("button", { name: "Complete request" }).click();
+      assert.equal(await note.inputValue(), "Retained draft");
+      assert.match(await example.locator("[data-retained-content]").textContent(), /snapshot 2/);
+    },
+  })),
   ...["compact", "comfortable"].map(density => ({
     id: `components-table--${density}-density`,
     async run(page) {

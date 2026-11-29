@@ -94,6 +94,7 @@ All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitive
 | `FieldGroup` | Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`, `labelMode` (control by default). Control mode associates a native label with the input. Group mode renders a noninteractive label and merges its ID into the child's aria-labelledby; use for RadioGroup, not label-for on a fieldset. Hint and error render independently and simultaneously; both rendered IDs merge with existing aria-describedby. Omitted IDs are generated. Errors set aria-invalid; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props. Error content can supply alert semantics; no live region is imposed. |
 | `Table` | Native table attributes/ref, optional `responsive` overflow region. Provide a caption or `aria-label`, and native thead/tbody/th scope markup. |
 | `Spinner` | `label` defaults to Loading; status text stays available with reduced motion. |
+| `Skeleton` | Decorative native span with forwarded ref. Required `width` and `height` accept CSS sizes (numeric values are pixels); `shape` is `"rectangle"` (default) or `"circle"` (use equal dimensions), `animated` defaults true. Supports `id`, `title`, `className`, `style`; explicit dimensions override width/height in style. Always `aria-hidden`, empty and noninteractive: no children, role, live region or focus props. Reduced motion disables the pulse without hiding the static footprint. |
 | `ProgressBar` | Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw. |
 | `Accordion` | Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior. |
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
@@ -254,6 +255,43 @@ Optional help can compose the existing Tooltip and Button with a supplied access
 Interactive or map-positioned help remains host-owned. In either case, the help renderer gets
 `LoadStatusHelp` with the exact combined message and tone. CSS is explicitly loaded from the theme;
 no CSS imports, ambient Vite types, or handwritten CSS declarations enter the React package.
+
+## Loading continuity
+
+Use Skeleton only when useful content is not available yet. Choose dimensions
+from the actual layout (including responsive constraints), not random widths.
+Equal width/height makes a circle; unequal dimensions produce an ellipse.
+Skeleton can reserve space, but cannot guarantee zero layout shift when the
+eventual content, fonts or viewport differ.
+
+```tsx
+import { Skeleton, LoadStatus } from "@wintermuted/ui-react";
+
+<LoadStatus issues={[]} loading labels={{ loading: "Loading records", retry: "Retry records" }} />;
+<Skeleton width="100%" height="8rem" />;
+<Skeleton width="3rem" height="3rem" shape="circle" animated={false} />;
+```
+
+Load `styles/components/skeleton.css` plus tokens for modular placeholder CSS.
+LoadStatus needs its own documented styles. Skeleton never announces anything:
+use one named LoadStatus for the group, without an enclosing live region or an
+announcing Spinner icon.
+
+During background refresh, keep the last successful snapshot mounted and readable.
+Do not replace it with Skeleton, dim it, hide it, or put the whole useful region
+inside a busy live region. Use RefreshAction for the request action and LoadStatus
+for the request state. To avoid duplicate recovery controls/announcements, supply
+an error message without `retry` callbacks when RefreshAction owns retry; clear
+the previous error when retry starts. Commit new content on success; on failure
+retain the previous snapshot and explicitly say that it may be stale.
+
+The runnable [showcase recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html)
+and Storybook `Recipes/Loading continuity` share one private example using public
+components. Demo controls settle simulated requests manually, without timers.
+Loading and failures are announced once; completion updates the visible snapshot
+without adding another live region. Applications own fetching, cancellation,
+race protection, snapshot retention, timers, completion announcements and domain
+state. The recipe is not a new public data-loading hook or cache.
 CI generates and checks all public declarations and packed React 18/19 consumers.
 
 ## Searchable select

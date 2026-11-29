@@ -66,6 +66,7 @@
     "./styles/components/code-block.css": "./styles/components/code-block.css",
     "./styles/components/alert.css": "./styles/components/alert.css",
     "./styles/components/spinner.css": "./styles/components/spinner.css",
+    "./styles/components/skeleton.css": "./styles/components/skeleton.css",
     "./styles/components/progress.css": "./styles/components/progress.css",
     "./styles/components/field.css": "./styles/components/field.css",
     "./styles/components/list-group.css": "./styles/components/list-group.css",

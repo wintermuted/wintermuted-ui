@@ -1,0 +1,26 @@
+.wm-skeleton {
+  display: block;
+  flex: none;
+  background: var(--wm-color-border-strong);
+  border-radius: var(--wm-radius-xs);
+}
+
+.wm-skeleton-circle {
+  border-radius: 50%;
+}
+
+.wm-skeleton-animated {
+  animation: wm-skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wm-skeleton-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-skeleton-animated {
+    animation: none;
+  }
+}

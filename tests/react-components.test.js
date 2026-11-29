@@ -21,6 +21,7 @@ import "./react/ActionDisclosure.test.js";
 import "./react/Badge.test.js";
 import "./react/Alert.test.js";
 import "./react/Spinner.test.js";
+import "./react/Skeleton.test.js";
 import "./react/ProgressBar.test.js";
 import "./react/Table.test.js";
 import "./react/FieldGroup.test.js";

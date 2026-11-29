@@ -91,6 +91,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
+| Skeleton | Explicit rectangle/circle sizing, decorative semantics, animated and static placeholders; reduced motion keeps the static footprint |
 | Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
 | Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
@@ -153,6 +154,21 @@ It runs with `npm run test:storybook` using the same CI output or
 This complements the existing screenshot gate without modifying its story
 matrix or regenerating reviewed PNGs. Adding responsive stories to that matrix
 requires the explicit pinned-container baseline review described below.
+
+## Loading continuity recipe
+
+`Recipes/Loading continuity` has stable `recipes-loading-continuity--initial-load`
+and `recipes-loading-continuity--background-refresh` IDs. Both render the same
+private showcase example through canonical public components. Complete/fail demo
+requests manually; refresh/retry keep the last successful snapshot and editable
+note mounted. Skeleton is initial-load-only; LoadStatus is the sole request live
+region, and RefreshAction owns retry. Requests, cancellation, race handling,
+timers and snapshot policy remain application-owned. No whole-content busy region
+or second announcement is added. Native checks run with
+`node --test browser-tests/loading-continuity.test.js` without a local build.
+The existing Storybook interaction gate also exercises both real recipe stories
+and Skeleton's motion preference in light/dark themes, including keyboard retry
+and retained draft values.
 
 ## Adding stories
 
