@@ -5,10 +5,10 @@
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/374e6623e4bd2e41e4e8550890d9b4378553799c/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/834487285c75be8b6bf2e21f631841f01f9a0a7c/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/374e6623e4bd2e41e4e8550890d9b4378553799c/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/834487285c75be8b6bf2e21f631841f01f9a0a7c/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## CSS-only applications
 
@@ -63,7 +63,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/374e6623e4bd2e41e4e8550890d9b4378553799c/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/834487285c75be8b6bf2e21f631841f01f9a0a7c/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.

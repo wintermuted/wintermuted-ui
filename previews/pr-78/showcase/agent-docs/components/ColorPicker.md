@@ -11,7 +11,7 @@ Controlled six-digit hex `value`, labeled `groups`/choices, `onSelect(value,grou
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/374e6623e4bd2e41e4e8550890d9b4378553799c/packages/ui-react/src/components/ColorPicker.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/834487285c75be8b6bf2e21f631841f01f9a0a7c/packages/ui-react/src/components/ColorPicker.tsx)
 
 ## Selection and dependencies
 
