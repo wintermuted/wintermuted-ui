@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
 import { expect, fn, waitFor } from "storybook/test";
@@ -30,6 +30,21 @@ function CustomCloseExample(args: DialogProps) {
   </>;
 }
 
+function NestedExample(args: DialogProps) {
+  const [, updateArgs] = useArgs<DialogProps>();
+  const [nested, setNested] = useState(false);
+  return <>
+    <Button onClick={() => updateArgs({ open: true })}>Open workspace</Button>
+    <Dialog {...args} onClose={() => { updateArgs({ open: false }); args.onClose(); }}>
+      <p>Dismiss the child with Escape first; the workspace remains open.</p>
+      <Button onClick={() => setNested(true)}>Open note details</Button>
+      <Dialog open={nested} title="Note details" onClose={() => setNested(false)}>
+        <p>Closing returns focus to Open note details inside the workspace.</p>
+      </Dialog>
+    </Dialog>
+  </>;
+}
+
 const meta = {
   title: "Components/Overlays/Dialog",
   id: "components-dialog",
@@ -55,6 +70,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+export const NestedDialogs: Story = {
+  render: NestedExample,
+  args: { title: "Workspace" },
+  parameters: { docs: { description: { story: "Each controlled native dialog owns its cancel/close requests. Keyboard Escape closes only the topmost dialog, restores its opener, and leaves the parent modal active." } } },
+};
 export const CustomCloseAction: Story = {
   render: CustomCloseExample,
   args: { title: "Preferences", titleId: "storybook-preferences-title" },
