@@ -23,6 +23,11 @@ own scroll width rather than treating a narrow wrapper as a viewport. Native
 inputs and textareas may scroll their editable contents internally; their outer
 boxes must still fit. Vertical document scrolling is allowed and tested through
 keyboard focus. These fixtures do not claim table reflow or all-component coverage.
+The enlarged-text keyboard path also runs with a controlled fractional layout
+offset and Arial fallback to exercise native scroll rounding independently of
+host font metrics. Focused-action bounds use the same 1px tolerance: browser
+scroll offsets can be integral while bounding rectangles retain fractional edges.
+No test scrolls the action manually or permits substantive clipping.
 
 The copy is deliberately illustrative, not a product translation, locale support
 promise or exhaustive language sample. The 200-record list renders every record;

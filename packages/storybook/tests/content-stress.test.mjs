@@ -86,10 +86,13 @@ async function editLongCopy(page) {
   assert.equal(await input.inputValue(), "Beibehaltene Beispielaenderung");
   assert.equal(await notes.inputValue(), "Mehrzeilige Notiz\nBleibt erhalten");
   assert.equal(await checkbox.isChecked(), false);
-  assert.ok(await save.evaluate(node => {
+  const saveBounds = await save.evaluate(node => {
     const rect = node.getBoundingClientRect();
-    return rect.top >= 0 && rect.bottom <= window.innerHeight;
-  }), "Keyboard must scroll the save action into view");
+    return { top: rect.top, bottom: rect.bottom, viewport: window.innerHeight };
+  });
+  // Native scrolling rounds scroll offsets while layout rectangles retain subpixel edges.
+  assert.ok(saveBounds.top >= -1 && saveBounds.bottom <= saveBounds.viewport + 1,
+    `Keyboard must scroll the save action into view: ${JSON.stringify(saveBounds)}`);
   await fits(page);
   await accessible(page);
 }
@@ -147,6 +150,13 @@ test("content stress retains reflow, enlarged text and bounded dataset usability
             assert.ok(Math.abs(scaled[selector] / original[selector] - 2) < 0.01,
               `${selector} must actually double: ${original[selector]}px -> ${scaled[selector]}px`);
           }
+          await editLongCopy(page);
+          await open(enlarged);
+          // Exercise a fractional edge independently of host font metrics.
+          await page.addStyleTag({ content: `
+            :root { --wm-font-sans: Arial, sans-serif; }
+            .wm-storybook-preview { padding-block-start: calc(var(--wm-space-4) + 0.4px); }
+          ` });
           await editLongCopy(page);
           // Switch within the same document: navigation/reload would hide a leaked root-font override.
           await page.evaluate(({ event, storyId }) =>
