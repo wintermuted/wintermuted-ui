@@ -2,7 +2,7 @@
 
 .wm-list {
   list-style: none;
-  padding-left: 0;
+  padding-inline-start: 0;
   margin: 0;
   font-size: 0.88rem;
   color: var(--wm-color-text-secondary);
@@ -11,14 +11,14 @@
 
 .wm-list li {
   position: relative;
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
   margin-bottom: 0.35rem;
 }
 
 .wm-list li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.6em;
   width: 4px;
   height: 4px;

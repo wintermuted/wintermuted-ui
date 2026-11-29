@@ -23,6 +23,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
+export const RightToLeft: Story = {
+  decorators: [Story => <div dir="rtl"><Story /></div>],
+  parameters: { docs: { description: { story: "Native RTL range keys and thumb direction are retained; the progress fill follows the thumb. Windows forced-colors uses native range appearance with visible focus." } } },
+};
 export const Uncontrolled: Story = {
   render: () => <form><FieldGroup label="Volume" hint="Reset restores 25%.">
     <Slider defaultValue={25} min={0} max={100} step={5} />

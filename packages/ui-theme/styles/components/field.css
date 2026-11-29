@@ -90,3 +90,23 @@
   outline: 2px solid var(--wm-color-accent);
   outline-offset: 2px;
 }
+
+@media (forced-colors: active) {
+  :is(.wm-input, .wm-select, .wm-checkbox, .wm-radio):focus-visible {
+    outline-color: Highlight;
+  }
+
+  :is(.wm-input, .wm-select)[aria-invalid="true"] {
+    border-style: dashed;
+  }
+
+  :is(.wm-checkbox, .wm-radio)[aria-invalid="true"] {
+    outline-color: CanvasText;
+    outline-style: dashed;
+  }
+
+  :is(.wm-input, .wm-select, .wm-checkbox, .wm-radio):disabled {
+    color: GrayText;
+    opacity: 1;
+  }
+}

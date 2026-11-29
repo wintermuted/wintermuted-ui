@@ -12,7 +12,7 @@
           <span class="page-kicker">Patterns</span>
           <h2 class="page-title">Navigation</h2>
           <p class="page-lead">
-            Side navigation and in-page anchor patterns. Left-bar active indicators, compact uppercase labels,
+            Side navigation and in-page anchor patterns. Inline-start active indicators, compact uppercase labels,
             and scroll-linked highlighting.
           </p>
           <p class="component-source">
@@ -23,11 +23,11 @@
 
           <h3>Side Navigation — <code>.wm-side-nav</code></h3>
           <p style="margin-bottom:1rem;">
-            Sticky sidebar nav with left-bar active indicator. Use <code>.active</code> or
+            Sticky sidebar nav with inline-start active indicator. Use <code>.active</code> or
             <code>aria-current</code> to mark the current item.
           </p>
           <div style="display:flex;gap:2rem;align-items:flex-start;">
-            <div style="width:160px;border-right:1px solid var(--wm-color-border);padding-right:1rem;">
+            <div style="width:160px;border-inline-end:1px solid var(--wm-color-border);padding-inline-end:1rem;">
               <ul class="wm-side-nav">
                 <li><a href="#" class="active">Summary</a></li>
                 <li><a href="#">Experience</a></li>
@@ -38,7 +38,7 @@
             </div>
             <div style="flex:1;">
               <p style="font-size:0.85rem;">
-                The active link gets a 2 px left border in <code>--wm-color-text</code> and a muted surface
+                The active link gets a 2 px inline-start border in <code>--wm-color-text</code> and a muted surface
                 background. Hover reveals the same background without the border.
               </p>
             </div>

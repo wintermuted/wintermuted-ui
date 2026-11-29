@@ -75,3 +75,14 @@ export const ControlledInteraction: Story = {
     });
   },
 };
+
+export const RightToLeft: Story = {
+  args: { dir: "rtl" },
+  parameters: { docs: { description: { story: "Inherited RTL: Left moves forward in source order, Right moves backward. Home/End are unchanged. Enable a Windows contrast theme to inspect selected underline and keyboard focus." } } },
+};
+
+export const NestedDirection: Story = {
+  decorators: [Story => <div dir="rtl"><p>RTL parent with an independent LTR tablist.</p><Story /></div>],
+  args: { dir: "ltr" },
+  parameters: { docs: { description: { story: "A nested native dir override wins over the parent's RTL layout. Selection and retained panels keep their ordinary controlled contract." } } },
+};

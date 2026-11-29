@@ -139,6 +139,30 @@ const checks = [
       }
     },
   })),
+  {
+    id: "components-slider--right-to-left",
+    async run(page) {
+      const control = page.getByRole("slider", { name: "Volume" });
+      await control.waitFor();
+      await control.focus();
+      await page.keyboard.press("ArrowLeft");
+      await page.getByText("Current volume: 30%", { exact: true }).waitFor();
+      assert.equal(await control.inputValue(), "30");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      await accessible(page, "native RTL slider");
+      await page.emulateMedia({ forcedColors: "active" });
+      assert.equal(await control.evaluate(node => getComputedStyle(node).appearance), "auto");
+      await page.keyboard.press("Home");
+      await page.getByText("Current volume: 0%", { exact: true }).waitFor();
+      assert.equal(await control.inputValue(), "0");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "0%");
+      await page.keyboard.press("ArrowLeft");
+      await page.getByText("Current volume: 5%", { exact: true }).waitFor();
+      assert.equal(await control.inputValue(), "5");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "5%");
+      await focused(control);
+    },
+  },
   ...["compact", "comfortable"].map(density => ({
     id: `components-table--${density}-density`,
     async run(page) {
@@ -238,6 +262,37 @@ const checks = [
       await accessible(page, "controlled radio group");
     },
   },
+  ...[
+    ["components-tabs--right-to-left", "ArrowLeft"],
+    ["components-tabs--nested-direction", "ArrowRight"],
+  ].map(([id, forward]) => ({
+    id,
+    async run(page) {
+      const tabs = page.getByRole("tablist", { name: "Project details" });
+      const overview = tabs.getByRole("tab", { name: "Overview" });
+      const settings = tabs.getByRole("tab", { name: "Settings" });
+      await overview.waitFor();
+      await overview.focus();
+      await page.keyboard.press(forward);
+      await tabs.getByRole("tab", { name: "Settings", selected: true }).waitFor();
+      await focused(settings);
+      await page.keyboard.press("Home");
+      await tabs.getByRole("tab", { name: "Overview", selected: true }).waitFor();
+      await focused(overview);
+      await accessible(page, "direction-aware controlled tabs");
+      await page.emulateMedia({ forcedColors: "active" });
+      assert.equal(await page.evaluate(() => matchMedia("(forced-colors: active)").matches), true);
+      const style = await overview.evaluate(node => {
+        const style = getComputedStyle(node);
+        return { outline: style.outlineStyle, underline: style.textDecorationLine };
+      });
+      assert.equal(style.outline, "solid");
+      assert.equal(style.underline, "underline");
+      await page.keyboard.press("End");
+      await tabs.getByRole("tab", { name: "Settings", selected: true }).waitFor();
+      await focused(settings);
+    },
+  })),
   {
     id: "recipes-composition--settings",
     async run(page) {

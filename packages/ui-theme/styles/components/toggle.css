@@ -55,14 +55,14 @@
 .wm-toggle-thumb {
   position: absolute;
   top: 50%;
-  left: 0.125rem;
+  inset-inline-start: 0.125rem;
   transform: translateY(-50%);
   width: 0.875rem;
   height: 0.875rem;
   border-radius: 50%;
   background: var(--wm-control-thumb);
   box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
-  transition: left 0.18s ease;
+  transition: inset-inline-start 0.18s ease;
 }
 
 /* ── Checked state ───────────────────────────────────────────────────────── */
@@ -73,7 +73,7 @@
 }
 
 .wm-toggle-input:checked ~ .wm-toggle-track .wm-toggle-thumb {
-  left: calc(100% - 0.125rem - 0.875rem);
+  inset-inline-start: calc(100% - 0.125rem - 0.875rem);
 }
 
 /* ── Focus ring ──────────────────────────────────────────────────────────── */
@@ -104,7 +104,8 @@
 /* ── Description text ────────────────────────────────────────────────────── */
 
 .wm-toggle-description {
-  margin: 0.2rem 0 0 calc(2.25rem + 0.65rem);
+  margin: 0.2rem 0 0;
+  margin-inline-start: calc(2.25rem + 0.65rem);
   font-size: 0.8rem;
   color: var(--wm-color-text-muted);
   line-height: 1.5;
@@ -123,4 +124,47 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+@media (forced-colors: active) {
+  .wm-toggle-track {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: ButtonText;
+  }
+
+  .wm-toggle-thumb {
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  .wm-toggle-input:checked ~ .wm-toggle-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .wm-toggle-input:checked ~ .wm-toggle-track .wm-toggle-thumb {
+    background: HighlightText;
+  }
+
+  .wm-toggle-input:focus-visible ~ .wm-toggle-track {
+    outline-color: Highlight;
+  }
+
+  .wm-toggle-input[aria-invalid="true"] ~ .wm-toggle-track {
+    border-color: ButtonText;
+    border-style: dashed;
+  }
+
+  .wm-toggle:has(.wm-toggle-input:disabled) {
+    opacity: 1;
+  }
+
+  .wm-toggle-input:disabled ~ .wm-toggle-track {
+    border-color: GrayText;
+  }
+
+  .wm-toggle-input:disabled ~ .wm-toggle-track .wm-toggle-thumb {
+    background: GrayText;
+  }
 }

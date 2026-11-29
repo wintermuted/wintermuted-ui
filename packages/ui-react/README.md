@@ -96,7 +96,7 @@ All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitive
 | `Spinner` | `label` defaults to Loading; status text stays available with reduced motion. |
 | `ProgressBar` | Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw. |
 | `Accordion` | Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior. |
-| `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right, Home/End skip disabled tabs. Inactive panels stay mounted and hidden. |
+| `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
@@ -121,6 +121,24 @@ They are transferred from the tested staging contracts in
 [Game of Life revision eef23c2](https://github.com/wintermuted/game-of-life/commit/eef23c2f3d68a52b3afadb6524c1e8b5aab212b2);
 game-specific adapters were not transferred. Existing Tabs, Dialog and Menu APIs are unchanged.
 Public option/props interfaces are exported from the main barrel and emitted as declarations by CI.
+
+### Direction and contrast
+
+Use native `dir` on Tabs or a containing element (including the document).
+Tabs reads computed tablist direction at each horizontal keypress, honoring
+inherited direction, nested LTR/RTL overrides, CSS direction and live changes.
+A label's own direction does not reverse the surrounding tablist's navigation.
+Menu and LanguageSelector retain vertical Up/Down behavior; ToggleGroup retains
+native button Tab/Enter/Space semantics rather than adding a new arrow-key API.
+Native inputs/selects and dialogs keep their existing browser behavior.
+
+The theme supplies logical directional layout and scoped forced-colors focus/
+selection treatments; see its README for coverage and modular imports. Custom
+palettes remain application-owned. Explicit `placement="right"` remains physical.
+The **Direction and contrast** showcase and Tabs Storybook scenarios demonstrate
+both directions and nested overrides. Browser emulation does not replace manual
+Windows contrast-theme and assistive-technology checks; this is not a full
+accessibility certification.
 
 CI runs source behavior, generated declarations, native browser interactions and packed consumers
 against React 18.3 and 19, with TypeScript bundler/NodeNext resolution and no required react-select.

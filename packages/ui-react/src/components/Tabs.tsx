@@ -18,8 +18,12 @@ export function Tabs({ items, value, defaultValue, onValueChange, label, classNa
     const enabled = items.map((item, i) => item.disabled ? -1 : i).filter(i => i !== -1);
     const position = enabled.indexOf(index);
     let target: number | undefined;
-    if (event.key === "ArrowRight") target = enabled[(position + 1) % enabled.length];
-    if (event.key === "ArrowLeft") target = enabled[(position - 1 + enabled.length) % enabled.length];
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      const tablist = event.currentTarget.parentElement!;
+      const rtl = tablist.ownerDocument.defaultView!.getComputedStyle(tablist).direction === "rtl";
+      const step = (event.key === "ArrowRight") !== rtl ? 1 : -1;
+      target = enabled[(position + step + enabled.length) % enabled.length];
+    }
     if (event.key === "Home") target = enabled[0];
     if (event.key === "End") target = enabled[enabled.length - 1];
     if (target === undefined) return;

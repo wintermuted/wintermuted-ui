@@ -46,3 +46,13 @@
   color: var(--wm-color-text-muted);
   cursor: not-allowed;
 }
+
+@media (forced-colors: active) {
+  .wm-menu-items [role="menuitem"]:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .wm-menu-items [aria-disabled="true"] {
+    color: GrayText;
+  }
+}

@@ -48,3 +48,8 @@ export const Swatches: Story = {
     ],
   },
 };
+
+export const RightToLeft: Story = {
+  decorators: [Story => <div dir="rtl"><Story /></div>],
+  parameters: { docs: { description: { story: "Segment dividers follow inherited direction. Tab moves between enabled native buttons; Space/Enter selects. Windows forced-colors keeps selected underline, focus and disabled text visible." } } },
+};

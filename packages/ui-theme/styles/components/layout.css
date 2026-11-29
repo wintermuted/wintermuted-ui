@@ -253,7 +253,7 @@
  */
 .docs-topbar-actions,
 .wm-docs-topbar-actions {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -297,7 +297,8 @@
   font-size: 0.72rem;
   font-weight: 500;
   font-family: inherit;
-  padding: 0.28rem 1.6rem 0.28rem 0.6rem;
+  padding-block: 0.28rem;
+  padding-inline: 0.6rem 1.6rem;
   border-radius: var(--wm-radius-xs, 4px);
   border: none;
   background: transparent
@@ -308,6 +309,10 @@
   appearance: none;
   outline: none;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+:is(.docs-topbar-version, .wm-docs-topbar-version):dir(rtl) {
+  background-position: left 0.45rem center;
 }
 
 .docs-topbar-version:hover,
@@ -363,7 +368,7 @@
 
 /**
  * .sidebar-layout / .wm-sidebar-layout
- * Flex row: narrow fixed sidebar on left, flex-1 main panel on right.
+ * Flex row: narrow sidebar at inline-start, flex-1 main panel at inline-end.
  * Collapses to a vertical stack at ≤768 px.
  */
 .sidebar-layout,
@@ -385,7 +390,7 @@
 
 /**
  * .sidebar-layout-aside / .wm-sidebar-layout-aside
- * Fixed-width left column. Right border acts as a divider.
+ * Fixed-width inline-start column. Inline-end border acts as a divider.
  */
 .sidebar-layout-aside,
 .wm-sidebar-layout-aside {
@@ -393,8 +398,8 @@
   width: var(--wm-sidebar-aside-width, 220px);
   min-width: var(--wm-sidebar-aside-min-width, var(--wm-sidebar-aside-width, 220px));
   max-width: var(--wm-sidebar-aside-max-width, var(--wm-sidebar-aside-width, 220px));
-  border-right: 1px solid var(--wm-color-border);
-  padding-right: 1rem;
+  border-inline-end: 1px solid var(--wm-color-border);
+  padding-inline-end: 1rem;
 }
 
 /**
@@ -403,8 +408,8 @@
  */
 .sidebar-layout-aside-no-divider,
 .wm-sidebar-layout-aside-no-divider {
-  border-right: none;
-  padding-right: 0;
+  border-inline-end: none;
+  padding-inline-end: 0;
 }
 
 /**
@@ -517,9 +522,22 @@
   .wm-sidebar-layout-aside {
     flex: none;
     width: 100%;
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 1px solid var(--wm-color-border);
-    padding-right: 0;
+    padding-inline-end: 0;
     padding-bottom: 0.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.docs-topbar-version, .wm-docs-topbar-version) {
+    appearance: auto;
+    background-image: none;
+    border: 1px solid ButtonText;
+  }
+
+  :is(.docs-topbar-version, .wm-docs-topbar-version):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

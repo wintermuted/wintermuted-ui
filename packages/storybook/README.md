@@ -61,16 +61,16 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Checkbox | Controlled native checked state and uncontrolled form reset |
 | RadioGroup | Native options, group-label associations, disabled and invalid states |
 | Switch | Controlled native switch and FieldGroup validation |
-| Slider | Controlled range/readout and uncontrolled native reset |
+| Slider | Controlled range/readout, RTL progress fill and keys, forced-colors focus, and uncontrolled native reset |
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
 | Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
-| Tabs | Controlled selection, keyboard navigation, and a disabled item |
+| Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
-| ToggleGroup | Segmented, outline, vertical, swatch, and disabled states |
+| ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
 | StatCard, RankedBarList | Compact metrics, zero values, ranked sample data, and empty state |
 | Toast | Dismissal, reopening, hidden state, and optional action |
@@ -164,6 +164,10 @@ surviving result focus, persistence failures, and empty states. Scans wait for f
 CSS transitions to settle so re-enabled controls are checked at their steady-state
 opacity; infinite animations do not block the scanner.
 
+RTL and nested LTR Tabs stories also run direction-aware controlled keyboard checks
+in each theme, followed by forced-colors emulation assertions for selected underline
+and focus. Emulation does not replace manual Windows contrast-theme checks.
+
 axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
 
 For permitted local behavioral verification, start the development server using the command above, then in a separate PowerShell terminal run:
@@ -175,6 +179,10 @@ $env:STORYBOOK_TEST_URL = "http://127.0.0.1:6006/"; npm run test:storybook
 The override must include the Storybook base path and trailing slash. Without it, the command requires CI-built output under `dist/packages/storybook`; do not build locally just to run these checks. Chromium must already be installed (otherwise run `npx playwright install chromium`). No browser window opens and no saved consumer preferences are touched.
 
 To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
+
+Controlled `useArgs` updates settle asynchronously. Wait for the story's rendered
+readout before asserting its input value and progress; a keypress completing does
+not guarantee that the controlled render has committed.
 
 ### Replayable CSF interaction pilot
 
