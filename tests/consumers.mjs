@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { JSDOM } from "jsdom";
+import { checkStarters } from "../scripts/check-starters.mjs";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -188,6 +189,10 @@ assert.match(html, /aria-label="Edit records"/);
 assert.doesNotMatch(html, /wm-staged|ui-staging|@overworld/);
 `], { cwd: css, stdio: "inherit" });
   if (!packageOnly) {
+    await checkStarters({
+      root, temp, runNpm, themeTarball: tarball,
+      reactTarball: join(temp, reactPacked.filename), reactVersion,
+    });
     writeFileSync(join(css, "without-select.tsx"), `
 import * as React from "react";
 import {Button, Card, ThemeProvider, ToggleGroup, FacetFilter, SortableTableHeader, StatCard, LoadStatus, RefreshAction, ActionDisclosure,
