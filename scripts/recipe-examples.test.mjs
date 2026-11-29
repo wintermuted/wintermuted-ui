@@ -1,13 +1,52 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { parseSync } from "oxc-parser";
 import { transformWithOxc } from "vite";
 import { act, dom, fireEvent, h, render, screen } from "../tests/react/setup.js";
 
 const markdown = readFileSync(new URL("../docs/recipes.md", import.meta.url), "utf8");
 const blocks = [...markdown.matchAll(/```(?:tsx|ts)\r?\n([\s\S]*?)```/g)].map(match => match[1]);
+const allowedImports = new Set([
+  "react", "react-dom/server", "react-dom/client",
+  "@wintermuted/ui-react", "@wintermuted/ui-react/theme",
+  "@wintermuted/ui-theme/index.css", "./App", "./theme-config",
+]);
+const forbiddenNames = new Set([
+  "require", "process", "globalThis", "global", "Function", "eval",
+  "fetch", "XMLHttpRequest", "WebSocket", "Worker", "SharedWorker",
+  "constructor", "__proto__", "prototype",
+]);
+
+function validateExample(source, filename) {
+  const parsed = parseSync(filename, source);
+  assert.equal(parsed.errors.length, 0, `Invalid recipe syntax in ${filename}`);
+  function visit(node) {
+    if (!node || typeof node !== "object") return;
+    if (node.type === "ImportDeclaration") {
+      assert.ok(allowedImports.has(node.source.value), `Disallowed recipe import: ${node.source.value}`);
+    }
+    assert.ok(!["ImportExpression", "TSImportEqualsDeclaration", "MetaProperty"].includes(node.type),
+      `Disallowed recipe syntax: ${node.type}`);
+    if (node.type === "ExportAllDeclaration" || node.type === "ExportNamedDeclaration") {
+      assert.ok(!node.source, "Recipe re-exports are not allowed");
+    }
+    if (node.type === "Identifier" || node.type === "JSXIdentifier") {
+      assert.ok(!forbiddenNames.has(node.name), `Disallowed recipe identifier: ${node.name}`);
+    }
+    if (node.type === "MemberExpression") {
+      assert.ok(!node.computed, "Computed recipe property access is not allowed");
+    }
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) value.forEach(visit);
+      else if (value && typeof value === "object") visit(value);
+    }
+  }
+  visit(parsed.program);
+}
 
 async function example(source, filename, modules = {}) {
+  validateExample(source, filename);
   // Execute the documented code against real source exports; CSS is checked by asset tests.
   const { code } = await transformWithOxc(source.replace(/^import "@wintermuted\/ui-theme\/index.css";\r?\n/m, ""), filename, {
     jsx: { runtime: "automatic" },
@@ -17,6 +56,39 @@ async function example(source, filename, modules = {}) {
   const url = `data:text/javascript;base64,${Buffer.from(resolved).toString("base64")}`;
   return { url, exports: await import(url) };
 }
+
+test("recipe validation rejects unsafe source before transforming or executing it", async () => {
+  for (const source of [
+    'import fs from "node:fs";',
+    'import "node:fs";',
+    'import helper from "./unreviewed";',
+    'import helper from "@wintermuted/ui-react/internal";',
+    'export * from "node:fs";',
+    'export { readFile } from "node:fs";',
+    'import("node:fs");',
+    'import /* comment */ ("node:fs");',
+    'import fs = require("node:fs");',
+    'require("fs");',
+    'process.env;',
+    'pr\\u006fcess.env;',
+    'globalThis.secret = true;',
+    'global.secret = true;',
+    'Function("return this")();',
+    'eval("process.env");',
+    'fetch("https://example.test");',
+    'new XMLHttpRequest();',
+    'new WebSocket("https://example.test");',
+    'window["fetch"]("https://example.test");',
+    'const run = (() => {}).constructor;',
+    'import.meta;',
+    'export function {',
+  ]) {
+    await assert.rejects(example(source, "unsafe.tsx"), /recipe/i, source);
+  }
+  for (const [index, source] of blocks.entries()) {
+    assert.doesNotThrow(() => validateExample(source, `recipe-${index}.tsx`));
+  }
+});
 
 test("the documented form validates, submits trimmed values, and preserves drafts on failure", async () => {
   const { exports: { ContactForm } } = await example(blocks[0], "ContactForm.tsx");
