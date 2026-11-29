@@ -1,6 +1,6 @@
 .wm-field {
   display: grid;
-  gap: var(--wm-space-2);
+  gap: var(--wm-density-gap, var(--wm-space-2));
 }
 
 .wm-field > label {
@@ -21,7 +21,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: var(--wm-control-height);
-  padding: var(--wm-space-2) var(--wm-space-3);
+  padding: var(--wm-control-padding-block, var(--wm-space-2)) var(--wm-control-padding-inline, var(--wm-space-3));
   font: inherit;
   color: var(--wm-color-text);
   background: var(--wm-color-bg);

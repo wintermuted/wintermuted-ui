@@ -11,7 +11,7 @@
   min-width: min(12rem, 90vw);
   max-width: min(24rem, 90vw);
   margin: var(--wm-space-1) 0;
-  padding: var(--wm-space-1);
+  padding: var(--wm-menu-padding, var(--wm-space-1));
   list-style: none;
   border: 1px solid var(--wm-color-border);
   border-radius: var(--wm-radius-xs);
@@ -23,7 +23,8 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding: var(--wm-space-2) var(--wm-space-3);
+  min-height: var(--wm-menu-item-height, 0);
+  padding: var(--wm-control-padding-block, var(--wm-space-2)) var(--wm-control-padding-inline, var(--wm-space-3));
   border: 0;
   background: transparent;
   color: var(--wm-color-text);

@@ -76,7 +76,10 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
-The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, and packed-consumer tests remain complementary regression coverage. Visual regression services and CSS-only examples are deferred.
+The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, and packed-consumer tests remain complementary regression coverage. Visual regression services and standalone CSS-only component examples are deferred;
+Table's density stories demonstrate default, compact desktop, comfortable
+touch-oriented spacing, and nested preset/reset scopes using canonical controls
+and menus. They preserve typography, explicit small sizes, and focus indicators.
 
 ## Adding stories
 

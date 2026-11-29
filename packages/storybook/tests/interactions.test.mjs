@@ -34,6 +34,36 @@ async function accessible(page, state) {
 }
 
 const checks = [
+  ...["compact", "comfortable"].map(density => ({
+    id: `components-table--${density}-density`,
+    async run(page) {
+      const input = page.getByRole("textbox", { name: "Project name" });
+      await input.waitFor();
+      await input.fill("Retained project");
+      const trigger = page.getByRole("button", { name: "Project actions" });
+      await trigger.focus();
+      await page.keyboard.press("ArrowDown");
+      const menu = page.getByRole("menu", { name: "Project actions" });
+      await menu.waitFor();
+      await focused(menu.getByRole("menuitem", { name: "Duplicate project" }));
+      await page.keyboard.press("ArrowDown");
+      await focused(menu.getByRole("menuitem", { name: "Export project" }));
+      if (density === "comfortable") {
+        assert.ok(await input.evaluate(node => node.getBoundingClientRect().height >= 48));
+        assert.ok(await menu.getByRole("menuitem", { name: "Export project" })
+          .evaluate(node => node.getBoundingClientRect().height >= 44));
+      } else {
+        assert.equal(await input.evaluate(node => getComputedStyle(node).minHeight), "36px");
+      }
+      await accessible(page, `open ${density} density menu`);
+      await page.keyboard.press("Escape");
+      await menu.waitFor({ state: "hidden" });
+      await focused(trigger);
+      assert.equal(await input.inputValue(), "Retained project");
+      await page.getByRole("button", { name: "Board", exact: true }).click();
+      assert.equal(await page.getByRole("button", { name: "Board", exact: true }).getAttribute("aria-pressed"), "true");
+    },
+  })),
   {
     id: "components-tabs--playground",
     async run(page) {

@@ -52,6 +52,17 @@ Consumers can override custom properties through the cascade. Override values af
 
 ### Base styles
 
+Density presets are also token-only selectors in `tokens.css`: `data-density`
+accepts `compact`, `comfortable`, and `default`. Components consume semantic
+control/button padding, table-cell padding, menu heights/padding, and density
+gap tokens with their existing values as fallbacks. The default reset uses
+`initial` for optional custom properties to invoke those component fallbacks;
+it explicitly restores `--wm-control-height`. Keep presets orthogonal to color,
+typography, and the general spacing scale. New controls should consume the
+control height/padding tokens instead of adding descendant override selectors.
+See the [public density contract](../README.md#scoped-density) for values,
+coverage, size-variant exclusions, and DOM/portal inheritance.
+
 `styles/base.css` intentionally affects the document and native elements: box sizing, typography, page background, links, form controls, and headings.
 
 The package being React-free does **not** mean the complete stylesheet is free of global CSS effects. A consumer that wants tokens and selected component styles without the document defaults can choose modular imports and omit `base.css`.

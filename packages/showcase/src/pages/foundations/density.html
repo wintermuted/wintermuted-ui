@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/component-demos.css" />
+    <style>
+      .density-demo { display: grid; gap: var(--wm-density-gap, var(--wm-space-2)); }
+      .density-actions { display: flex; flex-wrap: wrap; gap: var(--wm-density-gap, var(--wm-space-2)); align-items: start; }
+      .density-demo .wm-table { min-width: 20rem; }
+      .density-nested { display: grid; gap: var(--wm-space-3); margin-block: var(--wm-space-4); }
+    </style>
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <header class="page-header">
+        <h1 class="page-title">Density presets</h1>
+        <p>Adjust control heights, table cells, menu targets, and spacing within a subtree.
+          Typography, color themes, and surrounding page layout stay unchanged.</p>
+      </header>
+      <h3>Try a workspace density</h3>
+      <div class="wm-field">
+        <label for="density-choice">Example density</label>
+        <select id="density-choice" class="wm-select">
+          <option value="default">Default: original spacing</option>
+          <option value="compact" selected>Compact: desktop pointer use</option>
+          <option value="comfortable">Comfortable: more room for touch</option>
+        </select>
+      </div>
+      <section id="density-workspace" class="density-demo component-demo" data-density="compact" aria-label="Density workspace">
+        <div class="wm-field">
+          <label for="density-project">Project name</label>
+          <input id="density-project" class="wm-input" value="Component library">
+          <span class="wm-field-hint">Editing this value does not change when density changes.</span>
+        </div>
+        <div class="wm-field">
+          <label for="density-status">Project status</label>
+          <select id="density-status" class="wm-select"><option>In review</option><option>Published</option></select>
+        </div>
+        <div class="density-actions">
+          <button class="wm-btn wm-btn-primary" type="button">Save project</button>
+          <button class="wm-btn" type="button" disabled>Unavailable</button>
+          <button class="wm-btn wm-btn-sm" type="button">Explicit small size</button>
+        </div>
+        <div class="wm-table-responsive" tabindex="0" role="region" aria-label="Scrollable example projects">
+          <table class="wm-table">
+            <caption>Example projects</caption>
+            <thead><tr><th scope="col">Project</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Component library</th><td>In review</td></tr>
+              <tr><th scope="row">Documentation with a longer descriptive name</th><td>Published</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="density-menu-example" data-demo="menu">
+          <div class="wm-menu">
+            <button class="wm-btn wm-btn-secondary" type="button" aria-haspopup="menu"
+              aria-expanded="false" aria-controls="density-actions">Project actions</button>
+            <ul id="density-actions" class="wm-menu-items" role="menu" aria-label="Project actions" hidden>
+              <li role="none"><button type="button" role="menuitem" tabindex="-1">Duplicate</button></li>
+              <li role="none"><button type="button" role="menuitem" tabindex="-1" aria-disabled="true">Archive (unavailable)</button></li>
+              <li role="none"><a role="menuitem" tabindex="-1" href="./menu.html">Menu documentation</a></li>
+            </ul>
+          </div>
+          <output aria-live="polite">No action selected</output>
+        </div>
+        <div class="density-nested">
+          <div data-density="comfortable"><button class="wm-btn" type="button">Always comfortable</button></div>
+          <div data-density="default"><button class="wm-btn" type="button">Always original spacing</button></div>
+        </div>
+      </section>
+      <h3>Scope, not scale</h3>
+      <p>Set <code>data-density="compact"</code> or <code>data-density="comfortable"</code> on any container.
+        A nested preset wins; <code>data-density="default"</code> resets to original component fallbacks.
+        The selector above remains outside the scope. Presets work without JavaScript;
+        only this demo's chooser and menu interactions use it.</p>
+      <pre class="code-block"><code class="language-html">&lt;section data-density="compact"&gt;
+  &lt;input class="wm-input" aria-label="Project name"&gt;
+  &lt;button class="wm-btn"&gt;Save project&lt;/button&gt;
+  &lt;div data-density="comfortable"&gt;Touch-oriented controls&lt;/div&gt;
+  &lt;div data-density="default"&gt;Original spacing&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      <p>Use <code>gap: var(--wm-density-gap, var(--wm-space-2))</code> to opt application layouts into density.
+        General spacing tokens, fonts, and focus styles are unchanged. Portals need a density attribute
+        at their actual DOM mount point. Unclassed native controls and other components are unchanged.</p>
+      <h3>Choose for the input method</h3>
+      <p>Compact is for pointer-driven desktop work. Comfortable provides standard controls at least 48px high,
+        and menu/toggle/sort actions at least 44px high, at a 16px root font size.
+        Explicit small, pill, link, and disclosure variants keep their existing sizes; avoid those for touch-only actions.
+        Check target widths, neighboring targets, zoom, keyboard operation, and real devices.
+        These presets are not accessibility certification.</p>
+      <p>Covered components include standard buttons and legacy aliases, Input, Select, FieldGroup,
+        Table and sort controls, Menu, and ToggleGroup.
+        <a href="../storybook/?path=/story/components-table--compact-density">Explore the React density story</a>
+        or see <a href="./menu.html">menu keyboard behavior</a>.</p>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script src="/component-demos.js"></script>
+    <script>
+      document.getElementById("density-choice").addEventListener("change", event => {
+        document.getElementById("density-workspace").dataset.density = event.target.value;
+      });
+    </script>
+  </body>
+</html>

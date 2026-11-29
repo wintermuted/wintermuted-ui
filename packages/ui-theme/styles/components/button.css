@@ -5,9 +5,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.7rem 1rem;
+  gap: var(--wm-density-gap, 0.5rem);
+  min-height: var(--wm-control-height, 2.75rem);
+  padding: var(--wm-button-padding-block, 0.7rem) var(--wm-button-padding-inline, 1rem);
   border: 1px solid transparent;
   border-radius: var(--wm-radius-xs);
   background: var(--wm-color-surface-strong);
@@ -132,6 +132,7 @@
 .btn-sm,
 .wm-btn-sm {
   min-height: unset;
+  gap: 0.5rem;
   padding: 0.3rem 0.7rem;
   font-size: 0.7rem;
 }

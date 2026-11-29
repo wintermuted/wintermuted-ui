@@ -52,6 +52,47 @@
   --wm-radius-pill: 999px;
 }
 
+/* Density is inherited independently of color theme; no initialization is needed. */
+[data-density="compact"] {
+  --wm-control-height: 2.25rem;
+  --wm-control-padding-block: 0.25rem;
+  --wm-control-padding-inline: 0.5rem;
+  --wm-button-padding-block: 0.35rem;
+  --wm-button-padding-inline: 0.75rem;
+  --wm-table-cell-padding-block: 0.5rem;
+  --wm-table-cell-padding-inline: 0.75rem;
+  --wm-menu-item-height: 2rem;
+  --wm-menu-padding: 0.25rem;
+  --wm-density-gap: 0.25rem;
+}
+
+[data-density="comfortable"] {
+  --wm-control-height: 3rem;
+  --wm-control-padding-block: 0.625rem;
+  --wm-control-padding-inline: 1rem;
+  --wm-button-padding-block: 0.85rem;
+  --wm-button-padding-inline: 1.25rem;
+  --wm-table-cell-padding-block: 1rem;
+  --wm-table-cell-padding-inline: 1.25rem;
+  --wm-menu-item-height: 2.75rem;
+  --wm-menu-padding: 0.5rem;
+  --wm-density-gap: 0.75rem;
+}
+
+/* Invalid custom-property values deliberately restore each component's fallback. */
+[data-density="default"] {
+  --wm-control-height: 2.75rem;
+  --wm-control-padding-block: initial;
+  --wm-control-padding-inline: initial;
+  --wm-button-padding-block: initial;
+  --wm-button-padding-inline: initial;
+  --wm-table-cell-padding-block: initial;
+  --wm-table-cell-padding-inline: initial;
+  --wm-menu-item-height: initial;
+  --wm-menu-padding: initial;
+  --wm-density-gap: initial;
+}
+
 [data-theme="dark"] {
   --wm-color-text: #e0e0e0;
   --wm-color-bg: #141414;
