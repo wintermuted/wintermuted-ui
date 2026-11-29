@@ -43,6 +43,7 @@ describe("Popover", () => {
     assert.equal(trigger.hasAttribute("aria-haspopup"), false);
     fireEvent.click(trigger);
     const panel = screen.getByRole("group", { name: "Edit" });
+    assert.equal(panel.getAttribute("popover"), "manual");
     assert.equal(document.activeElement, panel);
     fireEvent.change(screen.getByLabelText("Draft"), { target: { value: "Retained" } });
     fireEvent.keyDown(panel, { key: "Escape" });

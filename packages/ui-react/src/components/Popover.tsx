@@ -5,6 +5,8 @@ import { cx, useClientLayoutEffect } from "../utils.js";
 import { Button } from "./Button.js";
 
 const overlays = new WeakMap<Document, HTMLDivElement[]>();
+// React 18 forwards this native attribute but does not declare it in JSX types.
+const nativePopoverProps = { popover: "manual" as const };
 
 export function Popover({
   label, children, open: controlledOpen, defaultOpen, onOpenChange,
@@ -16,7 +18,7 @@ export function Popover({
   const controlled = useRef(controlledOpen !== undefined);
   const open = controlledOpen ?? internalOpen;
   const panel = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const latest = useRef({ onOpenChange, controlledOpen, placement, align, initialFocusRef });
   latest.current = { onOpenChange, controlledOpen, placement, align, initialFocusRef };
   const restore = useRef(false);
@@ -185,7 +187,7 @@ export function Popover({
   };
   return <div className="wm-popover-anchor">
     {renderTrigger ? renderTrigger(buttonProps) : <Button variant="secondary" {...buttonProps} />}
-    <div {...panelProps} id={panelProps.id ?? id} ref={panel} popover="manual" role="group"
+    <div {...panelProps} {...nativePopoverProps} id={panelProps.id ?? id} ref={panel} role="group"
       tabIndex={-1} aria-label={panelProps["aria-label"] ?? label}
       className={cx("wm-popover", panelProps.className)}>{children}</div>
   </div>;

@@ -180,7 +180,9 @@ test("Popover native focus, nested dismissal, Dialog containment, viewport place
     });
     await page.waitForFunction(() => {
       const node = document.querySelector(".wm-popover:popover-open");
-      return node.scrollHeight > node.clientHeight && node.getBoundingClientRect().top >= 8;
+      const rect = node.getBoundingClientRect();
+      return node.scrollHeight > node.clientHeight && rect.top >= 8
+        && rect.bottom <= innerHeight - 8;
     });
     assert.equal(await fixturePanel.evaluate(node => node.getBoundingClientRect().bottom <= innerHeight - 8), true);
     await page.setViewportSize({ width: 1000, height: 900 });
