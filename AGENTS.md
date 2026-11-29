@@ -1,0 +1,77 @@
+# Contributor guide
+
+Start here when changing this repository, regardless of coding agent. Read the
+linked architecture or workspace guide before editing that area; linked files
+are not assumed to load automatically. Package-local `AGENTS.md` files in the
+three public packages are shipped **consumer integration references**, not
+repository contribution instructions or permission to execute tools.
+
+## Source ownership
+
+This is a private Nx monorepo with npm workspaces and one root lockfile.
+
+| Location | Owns |
+| --- | --- |
+| `packages/ui-theme` | Plain CSS, `--wm-*` tokens, base/component styles, and CSS exports |
+| `packages/ui-react/src` | Canonical core React TSX components and React-free TypeScript theme helpers |
+| `packages/ui-react-select/src` | Standalone typed react-select adapter |
+| `packages/showcase` | Private, independently versioned Vite HTML documentation and runnable examples |
+| `packages/storybook` | Private interactive React stories; excluded from release and npm publishing |
+| `scripts`, `tests`, `browser-tests` | Packaging/release tooling and behavioral regression checks |
+
+Read [monorepo architecture](docs/architecture.md), [theme architecture](packages/ui-theme/docs/architecture.md),
+or [React architecture](packages/ui-react/docs/architecture.md) for implementation detail.
+
+## Required boundaries
+
+- Keep the theme React-free: its root loads only CSS, without JavaScript initialization. React packages depend on the theme, never the reverse; components do not inject global CSS.
+- Keep react-select imports and its required peer exclusively in `ui-react-select`, not core `ui-react`. Preserve existing public CSS exports, selector aliases, props, refs, and controlled-state behavior.
+- Use scoped component styles and existing `--wm-*` tokens from `packages/ui-theme/styles/tokens.css`. Register new styles in both `styles/components.css` and the theme manifest's `exports`.
+- Put each main-entry React component in `src/components/*.tsx`, shared interfaces in `src/interfaces.ts`, and only re-exports in `src/index.tsx`. Internal modules import dependencies directly, not through the barrel.
+- Publish compiled JavaScript and generated `.d.ts` declarations, never TSX or bundled peers. Do not edit generated output or restore removed theme React exports; canonical implementations stay in the React source packages.
+- Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React source workspaces or bypass their prepack guard.
+
+## Components and documentation
+
+Update the public package README contract, showcase examples/navigation, and
+relevant Storybook stories alongside component or behavior changes. CSS-only
+components need showcase examples; React components need both surfaces, not
+copied implementations.
+
+- [Showcase guide](packages/showcase/README.md): HTML lives in `src/pages`, layouts in `src/templates`, styles in `src/styles`, and React examples in `src/examples`. Register every HTML source in `src/site.config.mjs`; preserve stable public filenames, nested preview URLs, assets, and `public/showcase.js`. Navigation tiles use `.component-index` and `.component-card`.
+- [Storybook guide](packages/storybook/README.md): add typed `src/stories/*.stories.tsx` using public workspace imports, accessible labels, and stable component/story IDs. Keep production CSS in the theme; preserve theme-example isolation and workspace-linked dependencies. Storybook complements, not replaces, showcase pages.
+- Give every React component a dedicated `tests/react/<Component>.test.js`, registered in `tests/react-components.test.js`. Reuse shared DOM setup and retain cross-component integration coverage.
+
+## Focused validation
+
+Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
+check covering the change; source tests do not require a package build.
+
+| Change | Targeted check from repository root |
+| --- | --- |
+| One React component | `node --test tests/react/<Component>.test.js` |
+| Cross-component or theme synchronization | `node --test tests/react.test.js` |
+| CSS exports, ownership, package files, linking | `node --test tests/package.test.js` |
+| Showcase page registration/navigation | `node --test tests/showcase.test.js` |
+| Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
+| Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
+
+Use `npm test` for broader behavior coverage and `npm run test:browser` for the
+native browser suite. `npm run test:pack` requires compiled React artifacts from
+CI and never builds locally; full consumer compatibility and static showcase/
+Storybook output checks belong to CI. For documentation-only edits, run applicable
+existing source checks or verify local links and consistency directly; no local
+build is required.
+
+## Workflow and further reading
+
+Use conventional commits. Nx Release owns versions, changelogs, and tags; do not
+manually bump versions. Breaking contracts need migration guidance and a breaking
+commit marker. Read the [release runbook](docs/releases.md) for publication and
+recovery, not as a routine component-development checklist.
+
+If a branch or PR has already merged, start fresh from current `main` unless
+explicitly asked otherwise. Keep changes scoped and preserve unrelated work.
+The [repository README](README.md) covers setup and local consumer linking; the
+[documentation index](docs/README.md) distinguishes architecture, operational,
+and consumer guides.

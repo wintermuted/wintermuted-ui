@@ -157,6 +157,6 @@ Leave lint, typecheck, and builds to CI. For implementation work, run the smalle
 
 ## Contribution checklist
 
-Choose the owning package before editing. Add CSS, registration, exports, and showcase examples together for styling changes. Add JavaScript, declarations, and focused behavior tests together for React API changes. Keep imports framework-independent on the theme side and isolate optional adapters.
+Start with the portable [contributor guide](../AGENTS.md) and choose the owning package before editing. Add CSS, registration, exports, and showcase examples together for styling changes. Add JavaScript, generated declarations, focused behavior tests, public contracts, showcase examples, and relevant [Storybook stories](../packages/storybook/README.md#adding-stories) together for React API changes. Keep imports framework-independent on the theme side and isolate optional adapters.
 
 Breaking public paths or contracts require a migration guide and a conventional-commit breaking marker. Package versions, release tags, and publication follow the [release runbook](releases.md).

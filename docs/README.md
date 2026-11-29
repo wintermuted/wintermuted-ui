@@ -6,6 +6,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 
 | Your goal | Read |
 | --- | --- |
+| Contribute changes with any coding agent | [Contributor guide](../AGENTS.md) |
 | Integrate components through agent chat | [Agent usage and documentation](agent-usage.md) |
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
@@ -30,6 +31,6 @@ The React package depends on the theme, never the reverse. Theme 1.0 removes the
 
 ## Documentation boundaries
 
-The package READMEs describe public APIs. The central architecture guide explains workspace relationships; nested package architecture guides explain implementation and contribution boundaries. The release runbook describes the checked-in automation and its failure modes. The migration guide describes the intentional 1.0 break and consumer upgrade sequence.
+The root `AGENTS.md` is the portable contributor entry point. Package-local `AGENTS.md` files ship with the public packages as consumer integration references; they do not replace repository contributor guidance. The package READMEs describe public APIs. The central architecture guide explains workspace relationships; nested package architecture guides explain implementation and contribution boundaries. The release runbook describes the checked-in automation and its failure modes. The migration guide describes the intentional 1.0 break and consumer upgrade sequence.
 
 The `docs` directory is rendered on GitHub, not built into the HTML showcase. The showcase links to the migration guide; production and PR preview deployments remain separate from npm publication. Documentation describes the changes in this branch, not proof that those versions have already been published.
