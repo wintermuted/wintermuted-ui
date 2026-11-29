@@ -46,8 +46,9 @@
 .wm-toggle-group-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.9rem;
+  gap: var(--wm-density-gap, 0.5rem);
+  min-height: var(--wm-menu-item-height, 0);
+  padding: var(--wm-control-padding-block, 0.5rem) var(--wm-control-padding-inline, 0.9rem);
   border: none;
   border-right: 1px solid var(--wm-color-border);
   background: var(--wm-color-surface);
@@ -153,7 +154,7 @@
 }
 
 .wm-toggle-group-swatches {
-  gap: 0.5rem;
+  gap: var(--wm-density-gap, 0.5rem);
   flex-wrap: wrap;
   border: none;
   overflow: visible;
