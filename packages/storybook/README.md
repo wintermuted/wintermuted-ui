@@ -147,6 +147,47 @@ The override must include the Storybook base path and trailing slash. Without it
 
 To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
 
+### Replayable CSF interaction pilot
+
+Two dedicated Canvas stories expose named `play` steps and awaited assertions in
+the **Interactions** panel, which is built into Storybook 10.6.7:
+
+| Story | Replayable scenario |
+| --- | --- |
+| Tabs / ControlledInteraction (`components-tabs--controlled-interaction`) | Select Settings, assert its panel and callback, skip disabled Billing with ArrowRight, and restore Overview and focus |
+| Dialog / OpenAndClose (`components-dialog--open-and-close`) | Open the native modal, assert `:modal` and close-button focus, close through the controlled callback, verify trigger focus, then reopen and close again |
+
+Open Interactions before using **Rerun**; avoid moving focus or changing Controls
+while the play is running. Each story restores its initial controlled state.
+The existing Playground and snapshot story IDs retain their manual behavior.
+No addon, Vitest runner, component copy, or visual baseline change is needed.
+
+These stories deliberately reuse their existing `useArgs` render functions.
+Ordinary plays allow arg-driven rerenders; do **not** destructure `mount` here:
+Storybook remounts mount-driven plays when args change. Its default mock-restoring
+loader also runs on arg rerenders, which erased callback history in the pilot's
+initial compatibility check. Only these two stories set `test.restoreMocks: false`,
+use dedicated `fn` callbacks, and clear those spies at each play start. This keeps
+callback assertions meaningful on initial execution and replay without changing
+other stories' mock policy or controlled-state contracts. Wait for observable DOM
+updates rather than assuming the play context's `args` is a live value snapshot.
+
+The existing `test:storybook` gate runs both plays and a forced-remount replay in
+light/dark, observes controlled arg updates, and scans their completed states.
+It subscribes before render to Storybook's channel, requires the `played` phase
+before accepting successful completion, and rejects caught play exceptions,
+unhandled errors, and failed reporting. An intermediate `useArgs` render finishing
+is **not** proof that the play completed. A bounded intentional failure probe
+verifies caught errors fail this observer, restores the original play, and checks
+successful replay afterward. These channel/runtime integration points are tied
+to the pinned Storybook version and must be rechecked on upgrade.
+
+Play's `userEvent` keyboard simulation does not trigger native dialog Escape
+cancellation; this was checked against the real modal. The existing Playwright
+cases still use browser-native Escape, Tab/Shift+Tab containment, disabled-item
+navigation, and axe scans of open overlays. The pilot complements those checks,
+not replaces them or duplicates the full keyboard suite.
+
 ## Visual regression checks
 
 `npm run test:visual` compares **32 Chromium viewport screenshots** of eight canonical
