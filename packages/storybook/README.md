@@ -349,6 +349,17 @@ contains the count-contrast correction from #81; its implementation is preserved
 Any resulting wide-recipe differences require intentional image review rather
 than blanket baseline regeneration.
 
+Integrated review of source `115177c6a237a0dc9eeb81060cdd3e8ee8cebef9` used
+[comparison run 46323052172](https://github.com/wintermuted/wintermuted-ui/actions/runs/46323052172).
+It passed 133 comparisons and exposed only the light-wide SearchableList image:
+96 changed pixels, all within count glyphs at `(1223, 93)` to `(1229, 170)`,
+with one pixel exceeding the existing threshold. The expected, actual and diff
+images and enlarged count crops were inspected against #81's canonical
+muted-to-secondary foreground change. Only that actual pinned-container image
+was adopted; no generation command, tolerance change or broad replacement was
+used. The other 133 PNGs, including all original 32, remained byte-identical.
+This records implementing-agent inspection, not independent human approval.
+
 The 54 additions were individually image-reviewed on 2026-11-29 from
 [candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
 source `1e4d5b9960891c00d8d71e4b3c90888c47000848`. Review checked density/reset
