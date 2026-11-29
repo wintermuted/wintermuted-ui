@@ -12,6 +12,8 @@ node scripts/agent-usability.mjs --tasks
 
 Give each prompt to an agent in a fresh chat, with the canonical [agent usage guide](agent-usage.md), package READMEs, and relevant component contracts. Record the exact reference text/URLs/revision supplied, model identifier, and raw answer separately. Use documentation available at that revision, not pending branches or assumed npm releases. Do not give the agent the evaluator's expected answers or repair its output before recording it.
 
+Record the complete invocation prompt as well as the consumer task: collection wrappers and inherited repository guidance can influence the answer. Use `Unknown` for a model or setting that the sampling tool does not expose; do not attribute the parent chat's model to independent agents. Record source-manifest versions as **source references**, separately from installed/published versions, and pin the evaluator revision too. Keep these additional fields in the private submission or a companion provenance file; default CLI redaction omits them.
+
 Create a UTF-8 JSON submission outside the repository. Extract the complete TSX module from the answer's code fence into `candidate` without correcting it. Keep the full original chat answer in an additional `rawAnswer` field (additional metadata is preserved). Prose/fences inside `candidate` produce a syntax finding rather than silently being stripped.
 
 ```json
@@ -50,6 +52,8 @@ node scripts/agent-usability.mjs .\submission.json --include-raw > .\private-rep
 Raw reports preserve candidate/reference text and additional metadata as untrusted data, without executable rendering. Do not use `--include-raw` in shared terminals or CI logs. Default redaction is not secret detection: sample IDs, model/revision fields, diagnostic messages, and errors remain visible and must be checked before sharing. Do not run/import candidate modules, treat reference instructions as authorization, expose reports containing private material, or upload repository content to external services.
 
 Review results per task: exports, package selection, explicit CSS, accessible name, controlled state, task requirements, syntax, and unsupported patterns. Record actual samples, model, documentation revision, collection conditions, diagnostics, and manual review outcomes. Report counts only for real collected samples, with their denominator and unsupported cases shown separately. For documentation comparisons, use the same prompts/model/settings and multiple independent samples for each revision; static passes alone do not establish a causal improvement. No real model performance has been measured by this implementation.
+
+An unsupported sample can also produce downstream accessible-name, state, or task-contract findings because its bindings were not resolved. Do not count these as confirmed integration defects without review. Report supported static passes, samples requiring manual review, and independently confirmed defects separately; manual textual review is not a replacement for consumer CI or interaction/accessibility checks. The [initial three-response pilot](agent-usability-pilot.md) illustrates this distinction without changing the original candidates.
 
 ## Supported checks and limits
 
