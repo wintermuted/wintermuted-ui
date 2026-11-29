@@ -39,8 +39,8 @@ export function checkShowcase(output) {
       if (!reference || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference)) continue;
       assert.ok(!reference.startsWith("/"), `${page} has a root-relative asset/link that breaks previews: ${reference}`);
       // Storybook is a separate artifact validated by stage-pages.mjs before deployment.
-      if (element.tagName === "A" && reference === "../storybook/") continue;
       const local = decodeURIComponent(reference.split(/[?#]/)[0]);
+      if (element.tagName === "A" && local === "../storybook/") continue;
       assert.ok(existsSync(resolve(output, local)), `${page} references missing output: ${reference}`);
     }
     dom.window.close();
