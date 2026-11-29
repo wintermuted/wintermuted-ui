@@ -41,6 +41,12 @@ export const Nested: Story = {
     <Popover label="Edit nested note"><FieldGroup label="Note"><Input /></FieldGroup></Popover>
   </Popover>,
 };
+export const EdgePlacement: Story = {
+  ...ContextualForm,
+  args: { label: "Edit project", placement: "below", align: "end" },
+  decorators: [Story => <div style={{ position: "fixed", insetBlockEnd: "1rem", insetInlineEnd: "1rem" }}><Story /></div>],
+  parameters: { docs: { description: { story: "The contextual form near the lower inline-end viewport edge flips above its trigger and remains within the viewport. Inspect both narrow and wide canvases." } } },
+};
 export const InsideDialog: Story = {
   render: function InDialog(args) {
     const [open, setOpen] = useState(false);
