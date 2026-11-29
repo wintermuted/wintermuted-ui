@@ -4,14 +4,14 @@ Import `FieldGroup` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/in
 
 ## Contract
 
-Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`. Hint and error render independently and simultaneously; both rendered IDs merge with the control's existing `aria-describedby`. Omitted IDs are generated. Errors set `aria-invalid`; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props to their input. Error content can supply its own alert semantics; no live region is imposed.
+Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`, `labelMode` (control by default). Control mode associates a native label with the input. Group mode renders a noninteractive label and merges its ID into the child's aria-labelledby; use for RadioGroup, not label-for on a fieldset. Hint and error render independently and simultaneously; both rendered IDs merge with existing aria-describedby. Omitted IDs are generated. Errors set aria-invalid; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props. Error content can supply alert semantics; no live region is imposed.
 
 ## References
 
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ad4c0b58112712fe812952a8e2d6adf4a42c3017/packages/ui-react/src/components/FieldGroup.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/9fe4ba4c0b767164e9d6aa9f89beaa7202f83e2b/packages/ui-react/src/components/FieldGroup.tsx)
 
 ## Selection and dependencies
 

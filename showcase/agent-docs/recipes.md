@@ -2,7 +2,7 @@
 
 # Task-oriented React recipes
 
-These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/ad4c0b58112712fe812952a8e2d6adf4a42c3017/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
+These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/9fe4ba4c0b767164e9d6aa9f89beaa7202f83e2b/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
