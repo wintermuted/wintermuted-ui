@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `4f64ca872bd51e8f62d359b8f558c12811986b3e`.
+Documentation kind: **source**. Source revision: `3243b89c0fca8bd018ee8bfa966842b3aa983e5d`.
 - `@wintermuted/ui-theme@2.0.2`
 - `@wintermuted/ui-react@2.0.2`
 - `@wintermuted/ui-react-select@0.1.2`
@@ -62,6 +62,7 @@ Start with the [component selection catalog](./agent-docs/component-catalog.md) 
 - [Nav](./agent-docs/components/Nav.md): Public React component contract.
 - [NumberStepper](./agent-docs/components/NumberStepper.md): Public React component contract.
 - [PageHeader](./agent-docs/components/PageHeader.md): Public React component contract.
+- [Popover](./agent-docs/components/Popover.md): Public React component contract.
 - [PreviewImage](./agent-docs/components/PreviewImage.md): Public React component contract.
 - [ProgressBar](./agent-docs/components/ProgressBar.md): Public React component contract.
 - [RadioGroup](./agent-docs/components/RadioGroup.md): Public React component contract.

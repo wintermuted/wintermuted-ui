@@ -1,0 +1,1 @@
+import{d as e,i as t,o as n,p as r,s as i}from"./Dialog-BgfipVmq.js";var a=r(e(),1),o=t(),s=(0,a.forwardRef)(function({className:e,...t},n){return(0,o.jsx)(`input`,{...t,ref:n,type:`checkbox`,className:i(`wm-checkbox`,e)})}),c=n(`select`,`wm-select`);export{s as n,c as t};
