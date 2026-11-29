@@ -1,0 +1,32 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+import { TokenCatalog } from "./TokenCatalog";
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Use the shared `--wm-space-*` scale for padding and gaps between related content.
+Declarations below are read from canonical `tokens.css`; bars use the same CSS
+custom properties, not independently calculated pixel lengths.
+Values are in rem and follow the root font size.
+
+<TokenCatalog kind="spacing" />
+
+<Source language="css" code={`.project-summary {
+  display: grid;
+  gap: var(--wm-space-2);
+  padding: var(--wm-space-4);
+}`} />
+
+Density does **not** change the general spacing scale or typography. A layout
+that should follow a density scope opts in explicitly:
+
+<Source language="css" code={`.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wm-density-gap, var(--wm-space-2));
+}`} />
+
+The fallback matters: the default density resets optional properties to
+`initial`, allowing each component or application to use its original spacing.
+See <a href="./?path=/docs/foundations-density--docs" target="_parent">density</a> for live scoped examples.

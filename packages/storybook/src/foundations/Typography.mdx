@@ -1,0 +1,35 @@
+import { Canvas, Meta, Source } from "@storybook/addon-docs/blocks";
+import * as Examples from "./FoundationExamples.stories";
+import { TokenCatalog, baseCss } from "./TokenCatalog";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+The font stack and small text token come from canonical `tokens.css`.
+Loading the theme does not download Inter, Sohne or any other font: applications
+own web-font assets and loading policy, and the stack falls back to system fonts.
+
+<TokenCatalog kind="typography" />
+
+Document typography lives in `base.css`, not in a separate heading-token scale.
+The example uses real native headings, paragraphs, links and inline code in an
+iframe so Storybook Docs styles cannot replace the theme's document rules.
+The two examples explicitly select light and dark with story globals.
+Their iframe appearance is fixed, independent of the Docs toolbar.
+
+<Canvas of={Examples.Typography} meta={Examples} story={{ inline: false, height: "400px" }} sourceState="shown" />
+<Canvas of={Examples.DarkTypography} meta={Examples} story={{ inline: false, height: "400px" }} />
+
+## Canonical document rules
+
+This source is imported directly from the theme's `base.css`. Heading sizes,
+weights, line heights and native element defaults are not copied into a catalog.
+The complete stylesheet intentionally changes document/native-element defaults;
+modular consumers can omit it and supply their own document typography.
+
+<Source code={baseCss} language="css" />
+
+See the <a href="../showcase/typography.html" target="_blank" rel="noreferrer">showcase typography page</a> for the
+plain-HTML documentation, and <a href="./?path=/docs/foundations-spacing--docs" target="_parent">spacing</a>
+for layout rhythm independent of font sizing.

@@ -39,6 +39,32 @@ theme toolbar and decorators do not apply to them. External hosting must allow
 the story index to be fetched and the preview to be framed; an unavailable remote
 catalog does not prevent local component development.
 
+## Foundations documentation
+
+The **Foundations** sidebar group contains standalone Docs pages for Semantic
+colors, Typography, Spacing, Density and Token usage. Stable links use
+`?path=/docs/foundations-semantic-colors--docs`, `foundations-typography--docs`,
+`foundations-spacing--docs`, `foundations-density--docs` and
+`foundations-token-usage--docs` (with the same `?path=/docs/` prefix).
+Existing component IDs, sidebar sections and composed catalogs are unchanged.
+
+Pages under `src/foundations/*.mdx` use native addon-docs blocks. Token tables
+read `tokens.css?raw` from the public theme export, including dark overrides and
+real density declarations; typography/source blocks read canonical `base.css`.
+They do not maintain a second value catalog. Colors show both source palettes
+regardless of toolbar selection; fixed light/dark typography iframes isolate
+native document rules from Docs styles. Inline density examples follow the
+toolbar and reuse existing Table stories. Documentation-only typography stories
+are hidden from the development sidebar with `!dev` and disable Autodocs;
+they remain available to their Docs Canvases. These stories live under
+`src/foundations`, outside the public-component catalog's `src/stories` scan.
+
+The [showcase theme playground](../showcase/README.md#theme-playground) is linked,
+not copied. Runtime links use `../showcase/theme-playground.html`, preserving
+the matching production or PR-preview tree. Run the focused source checks with
+`node --test tests/storybook-foundations.test.js`; browser rendering and MDX
+integration are also checked by the existing CI Storybook build.
+
 ## Component coverage
 
 All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
