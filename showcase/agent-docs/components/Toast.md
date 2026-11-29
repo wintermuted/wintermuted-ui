@@ -11,7 +11,7 @@ Controlled `open`, supplied `message`, optional action node, `tone` (success def
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/537aeb4cc62ebde8bd24db27c506a0cc87ac1fea/packages/ui-react/src/components/Toast.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/2a308eb9f16445d4e457d7af575c88705d913c74/packages/ui-react/src/components/Toast.tsx)
 
 ## Selection and dependencies
 
