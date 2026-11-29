@@ -28,6 +28,7 @@ import "./react/Accordion.test.js";
 import "./react/Tabs.test.js";
 import "./react/Menu.test.js";
 import "./react/Tooltip.test.js";
+import "./react/Popover.test.js";
 import "./react/Dialog.test.js";
 import "./react/ThemeProvider.test.js";
 import "./react/ThemeSelect.test.js";

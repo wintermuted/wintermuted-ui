@@ -94,6 +94,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
 | Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
+| Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
 | Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |

@@ -99,6 +99,7 @@ All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitive
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
+| `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
 | `ThemeProvider`, `useTheme`, `ThemeSelect` | See theme preferences below. |
 | `ToggleGroup<Value>` | Controlled `value`, `onChange(value)` and typed `options` with labels, icons, swatches and disabled flags. `appearance`: segmented (default), outline, swatches (separated buttons with round color chips); `orientation`: horizontal or vertical; optional `fullWidth`. Uses canonical toggle-group CSS. |
@@ -143,6 +144,77 @@ accessibility certification.
 CI runs source behavior, generated declarations, native browser interactions and packed consumers
 against React 18.3 and 19, with TypeScript bundler/NodeNext resolution and no required react-select.
 The React showcase includes all nine controls with neutral invoice/department data.
+
+## Popover
+
+Use Popover for a contextual form or richer interactive control, Tooltip for a
+noninteractive description, Menu for action items, and Dialog for modality.
+`label` names both the default trigger and panel (`role="group"`). Label all
+interactive children independently. `panelProps` forwards native div attributes,
+events, style and additive className; ID and ARIA naming can be supplied explicitly.
+The component owns role, tabIndex and native popover mode.
+
+```tsx
+const [open, setOpen] = useState(false);
+const input = useRef<HTMLInputElement>(null);
+<Popover label="Edit project" open={open} onOpenChange={setOpen} initialFocusRef={input}>
+  <form onSubmit={event => { event.preventDefault(); setOpen(false); }}>
+    <FieldGroup label="Project name"><Input ref={input} required /></FieldGroup>
+    <Button type="submit">Save project</Button>
+  </form>
+</Popover>;
+```
+
+Controlled requests do not hide the panel until the owner updates `open`.
+Exception: the browser hides nested top-layer content when its ancestor closes;
+`onOpenChange(false,"ancestor")` synchronizes this unavoidable native close.
+Controlled owners must accept that notification rather than leave stale open state.
+Switching between controlled and uncontrolled modes or combining `open` with
+`defaultOpen` throws. Children stay mounted while hidden, retaining drafts; application
+state owns saving, cancellation, validation, and resetting drafts.
+
+Opening focuses the panel unless `initialFocusRef` identifies a visible enabled focusable
+descendant; invalid targets throw. Tab/Shift+Tab follow ordinary DOM order and
+dismiss when focus leaves trigger/panel; there is no trap, scroll lock, or automatic
+first-control search. Escape and trigger dismissal restore the trigger. Outside
+pointer/focus dismissal does not steal destination focus. Programmatic close or
+unmount restores the trigger only when focus was inside; a removed/disabled/inert
+trigger is not focused. Handled child Escape is respected, and nested Popovers
+dismiss only the topmost panel. Native child popovers/modal dialogs retain their
+own dismissal. Unrelated native top-layer overlays suspend parent dismissal until
+they close; arbitrary portaled child content outside this DOM tree is not supported.
+
+`placement="below"` (default) or `"above"` is preferred, not guaranteed:
+the panel flips when it does not fit and the opposite side has more room.
+`align="start"` (default) or `"end"` follows computed RTL direction. A fixed
+top-layer panel is constrained to the visual viewport with an 8px edge/gap;
+long content scrolls inside. Document/nested scrolling, window/visual-viewport
+resizing and trigger/panel resizing reposition it. Movement caused solely by
+transforms/animations or unrelated layout shifts requires the host to avoid
+moving the anchor while open; no continuous animation-frame polling is installed.
+
+The panel stays a DOM descendant, not a body portal: inherited theme/density and
+native Dialog containment follow actual ancestry. Inside Dialog, keep Popover
+inside its children so its controls remain in the modal's focus scope.
+Native Popover API and ResizeObserver are required; missing support throws
+explicitly. Browser positioning styles require the theme's `popover.css`.
+Do not call showPopover/hidePopover directly or override managed position,
+max-size, display, role, tabIndex or popover mode.
+
+`triggerProps` forwards native button attributes/events, descriptions, classes
+and children. Caller onClick runs first; preventDefault cancels toggling.
+The library owns type=button, aria-expanded and aria-controls; it adds no
+misleading aria-haspopup. `triggerRef` receives the actual button. Optional
+`trigger(props)` renders a native button or ref-forwarding Button adapter;
+spread **all** supplied props/ref onto exactly one enabled-capable button.
+Pass existing handlers/ref via triggerProps/triggerRef rather than replacing
+supplied handlers in the renderer. Anchors, fragments, non-ref-forwarding
+components and interactive descendants inside the trigger are unsupported.
+
+For modular CSS load tokens, `popover.css`, `button.css`, and the styles required
+by composed controls (for example `field.css`). The aggregate theme includes them.
+Runnable examples: [showcase](https://wintermuted.github.io/wintermuted-ui/showcase/popover.html)
+and Storybook `components-popover` stories.
 
 ## Form toolkit
 
