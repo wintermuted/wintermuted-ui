@@ -20,7 +20,7 @@ execFileSync(process.execPath, [
   resolve(dirname(typescriptManifest), typescriptBin),
   "--project", fileURLToPath(new URL("tsconfig.json", source)),
 ], { stdio: "inherit" });
-for (const file of ["README.md", "LICENSE"]) {
+for (const file of ["README.md", "AGENTS.md", "LICENSE"]) {
   cpSync(new URL(file, source), new URL(file, target), { recursive: true });
 }
 const manifest = JSON.parse(readFileSync(new URL("package.json", source), "utf8"));

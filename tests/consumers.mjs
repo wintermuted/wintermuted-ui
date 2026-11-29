@@ -20,6 +20,13 @@ const packageOnly = process.argv.includes("--package-only");
 const reactMajor = process.argv.find(arg => arg.startsWith("--react-major="))?.split("=")[1] ?? "18";
 assert.ok(["18", "19"].includes(reactMajor), "React major must be 18 or 19.");
 const reactVersion = reactMajor === "18" ? "18.3.1" : "19";
+function checkConsumerGuidance(directory, packed) {
+  for (const file of ["README.md", "AGENTS.md"]) {
+    assert.ok(packed.files.some(entry => entry.path === file), `Missing packed consumer guidance: ${file}`);
+  }
+  assert.match(readFileSync(join(directory, "README.md"), "utf8"), /\[consumer agent guide\]\(\.\/AGENTS\.md\)/);
+  assert.ok(readFileSync(join(directory, "AGENTS.md"), "utf8").startsWith("# Consumer guide:"));
+}
 try {
   const reactDist = join(root, "dist", "packages", "ui-react");
   assert.ok(existsSync(join(reactDist, "package.json")), "Missing compiled React package; CI must build ui-react before consumer checks.");
@@ -28,6 +35,7 @@ try {
   assert.equal(reactManifest.peerDependencies["react-select"], undefined);
   assert.equal(reactManifest.scripts?.prepack, undefined, "The compiled package must not retain the source-only pack guard.");
   const reactPacked = JSON.parse(runNpm(["pack", reactDist, "--json", "--pack-destination", temp], root))[0];
+  checkConsumerGuidance(reactDist, reactPacked);
   assert.match(reactManifest.main, /\.js$/);
   assert.match(reactManifest.types, /\.d\.ts$/);
   for (const targets of Object.values(reactManifest.exports)) {
@@ -47,6 +55,7 @@ try {
   assert.equal(selectManifest.peerDependencies["react-select"], "^5.8.0");
   assert.equal(selectManifest.peerDependenciesMeta, undefined);
   const selectPacked = JSON.parse(runNpm(["pack", selectDist, "--json", "--pack-destination", temp], root))[0];
+  checkConsumerGuidance(selectDist, selectPacked);
   for (const targets of Object.values(selectManifest.exports)) {
     assert.match(targets.default, /\.js$/);
     assert.match(targets.types, /\.d\.ts$/);
@@ -67,6 +76,7 @@ try {
   for (const name of ["LoadIssue", "LoadStatusHelp", "LoadStatusProps", "RefreshActionProps",
     "ActionDisclosureAction", "ActionDisclosureProps"]) assert.ok(publicDeclarations.includes(name), name);
   const packed = JSON.parse(runNpm(["pack", "--workspace=@wintermuted/ui-theme", "--json", "--pack-destination", temp], root))[0];
+  checkConsumerGuidance(join(root, "packages", "ui-theme"), packed);
   const tarball = join(temp, packed.filename);
   const css = join(temp, "css-only");
   const typecheck = (file, moduleResolution) => {

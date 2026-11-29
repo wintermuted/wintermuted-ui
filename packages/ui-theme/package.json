@@ -19,6 +19,7 @@
     "index.css",
     "styles/**/*.css",
     "README.md",
+    "AGENTS.md",
     "LICENSE"
   ],
   "repository": {
