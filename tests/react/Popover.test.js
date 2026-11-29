@@ -17,6 +17,8 @@ describe("Popover", () => {
     HTMLElement.prototype.showPopover = function () { shown.add(this); this.style.display = "block"; };
     HTMLElement.prototype.hidePopover = function () { shown.delete(this); this.style.display = "none"; };
     window.ResizeObserver = class { observe() {} disconnect() {} };
+    window.requestAnimationFrame = () => 0;
+    window.cancelAnimationFrame = () => {};
   });
   afterEach(() => {
     cleanup();
@@ -24,6 +26,8 @@ describe("Popover", () => {
     delete HTMLElement.prototype.showPopover;
     delete HTMLElement.prototype.hidePopover;
     delete window.ResizeObserver;
+    delete window.requestAnimationFrame;
+    delete window.cancelAnimationFrame;
   });
 
   test("Popover retains children, labels its group and composes trigger events, descriptions and refs", async () => {
@@ -65,6 +69,32 @@ describe("Popover", () => {
       triggerProps: { onClick: event => event.preventDefault() } }, "Content"));
     fireEvent.click(screen.getByRole("button"));
     assert.equal(shown.has(panel), false);
+  });
+
+  test("Popover defers resize writes, coalesces notifications and cancels pending work on close", t => {
+    let notify;
+    let frame;
+    const schedule = t.mock.method(window, "requestAnimationFrame", callback => { frame = callback; return 42; });
+    const cancel = t.mock.method(window, "cancelAnimationFrame");
+    t.mock.method(window, "ResizeObserver", class {
+      constructor(callback) { notify = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    render(h(Popover, { label: "Resize" }, "Content"));
+    fireEvent.click(screen.getByRole("button", { name: "Resize" }));
+    const panel = screen.getByRole("group", { name: "Resize" });
+    const measure = t.mock.method(panel, "getBoundingClientRect");
+    notify();
+    notify();
+    assert.equal(measure.mock.callCount(), 0, "Resize delivery must not write size constraints synchronously");
+    assert.equal(schedule.mock.callCount(), 1);
+    frame();
+    assert.ok(measure.mock.callCount() > 0, "Next frame recomputes placement");
+    notify();
+    assert.equal(schedule.mock.callCount(), 2);
+    fireEvent.keyDown(panel, { key: "Escape" });
+    assert.deepEqual(cancel.mock.calls[0].arguments, [42]);
   });
 
   test("Popover respects child Escape and closes only the nested topmost panel", async () => {

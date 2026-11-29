@@ -54,6 +54,23 @@ test("Dialog lets a caller prevent its keyboard focus trap", t => {
   assert.equal(document.activeElement, last);
 });
 
+test("Dialog ignores nested native cancel and close events", async t => {
+  const parentClose = t.mock.fn();
+  const parentCancel = t.mock.fn();
+  const childClose = t.mock.fn();
+  render(h(Dialog, { open: true, title: "Parent", onClose: parentClose, onCancel: parentCancel },
+    h(Dialog, { open: true, title: "Child", onClose: childClose })));
+  const child = screen.getByRole("dialog", { name: "Child" });
+  fireEvent(child, new Event("cancel", { cancelable: true }));
+  assert.equal(childClose.mock.callCount(), 1);
+  assert.equal(parentCancel.mock.callCount(), 0);
+  assert.equal(parentClose.mock.callCount(), 0);
+  await act(() => child.close());
+  assert.equal(childClose.mock.callCount(), 2);
+  assert.equal(parentClose.mock.callCount(), 0);
+  assert.equal(screen.getByRole("dialog", { name: "Parent" }).open, true);
+});
+
 test("Dialog composes a named custom close action while preserving focus wrapping and restoration", async t => {
   const onClose = t.mock.fn();
   const dialogProps = {
