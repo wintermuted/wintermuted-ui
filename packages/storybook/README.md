@@ -270,7 +270,7 @@ not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 
-`npm run test:visual` compares **32 Chromium viewport screenshots** of eight canonical
+The core visual set covers **32 Chromium viewport screenshots** of eight canonical
 local Canvas stories, each in light/dark themes at 390 x 844 and 1280 x 900:
 Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
 ValidationError, Menu Playground opened with ArrowDown, Dialog Playground opened
@@ -298,6 +298,17 @@ direction selectors to language guesses, which breaks `dir="rtl"` with English
 content (notably Slider fill) despite correct computed direction. The pinned
 visual browser supports these selectors; this is a documentation build setting,
 not a change to the published theme's plain CSS.
+
+Together, the core and environment sets contain **80 PNGs**. The 48 environment
+baselines were generated in [candidate run 46320749330](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320749330)
+at source `c99e732c90dc026bef5d6d3f0c8f30d2a01f40cf`, including the cross-browser
+Popover resize fix. The implementing agent inspected every added PNG: all 44
+non-Slider candidates were byte-identical to the first inspected set, and the
+four ordinary RTL Slider images were reinspected after correcting the CSS target.
+All 32 pre-existing baselines remained byte-identical. Candidate generation,
+immediate comparison and the three failure probes passed. This implementing-agent
+review is **not independent human approval**; normal comparison without the
+update input remains the acceptance gate for committed PNGs.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
