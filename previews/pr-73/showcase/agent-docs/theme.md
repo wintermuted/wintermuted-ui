@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/10d40eaae9fda3536630a07a2d6380833647dedb/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/10d40eaae9fda3536630a07a2d6380833647dedb/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -153,7 +153,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/10d40eaae9fda3536630a07a2d6380833647dedb/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -171,9 +171,7 @@ tooltip and floating-nav placements remain physical. Charts, images, code and
 application-supplied icons are not indiscriminately mirrored.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
-tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,
-menu focus and native dialog boundaries. Range inputs use native forced-colors
-appearance; ordinary RTL range fill follows the native thumb direction.
+tab/toggle selection, switch tracks/thumbs, menu focus and native dialog boundaries.
 These treatments live in the owning component sheets, so modular imports work
 without base CSS. Base CSS additionally restores native-field focus and text
 selection colors. Invalid fields use a dashed border; retain descriptive error
@@ -200,4 +198,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/10d40eaae9fda3536630a07a2d6380833647dedb/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

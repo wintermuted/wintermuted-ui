@@ -2,9 +2,134 @@
 
 # Task-oriented React recipes
 
-These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/10d40eaae9fda3536630a07a2d6380833647dedb/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
+These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
+
+## Run the composition examples
+
+The [showcase composition page](https://wintermuted.github.io/wintermuted-ui/showcase/recipes.html)
+runs complete settings forms, searchable lists, sortable tables, and destructive
+confirmations. Storybook's **Recipes / Composition** group uses the same source
+modules, with empty and persistence-failure scenarios, not copied implementations.
+These source examples may precede published packages; check installed exports.
+
+The runnable modules live in `packages/showcase/src/examples/recipes`. Each uses
+public workspace imports; load `@wintermuted/ui-theme/index.css` once in your
+application entry (the showcase and Storybook load it centrally). Saving/deleting
+the demo changes only mounted application state. Remounting resets it.
+
+## Build a complete settings form
+
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
+form, fieldset, and legend. Copy the module into your application and
+provide `onSave(settings): Promise<void>` for real persistence.
+
+- Workspace name and notification email are controlled drafts; invalid submission
+  focuses the first invalid field and associates hints/errors with that input.
+- Digest frequency is disabled when notifications are off, but its value is
+  retained. Discard restores the last successful save, not the original defaults.
+- Unchanged drafts cannot be saved. Pending saves disable editing and repeated
+  submission; failures preserve the draft and announce a safe retry message.
+
+The default values and email policy are illustrative application choices.
+Replace them with authorized server data, validate on the server, and supply
+safe user-facing error handling. The demo callback is intentionally local.
+The existing validated contact form below remains a smaller callback-driven recipe.
+
+```tsx
+import "@wintermuted/ui-theme/index.css";
+import { useRef, useState, type FormEvent } from "react";
+import { Alert, Button, Checkbox, FieldGroup, Input, Select } from "@wintermuted/ui-react";
+
+export type Settings = { workspace: string; email: string; digest: string; notifications: boolean };
+const defaults: Settings = {
+  workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
+};
+
+export function SettingsForm({ onSave = async () => {} }: {
+  onSave?: (settings: Settings) => Promise<void>;
+}) {
+  const [saved, setSaved] = useState(defaults);
+  const [draft, setDraft] = useState(defaults);
+  const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState<{ error: boolean; text: string } | null>(null);
+  const workspaceRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const workspaceError = draft.workspace.trim() ? undefined : "Enter a workspace name.";
+  const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())
+    ? undefined : "Enter a valid notification email.";
+  const dirty = draft.workspace !== saved.workspace || draft.email !== saved.email
+    || draft.digest !== saved.digest || draft.notifications !== saved.notifications;
+
+  function update(change: Partial<Settings>) {
+    setDraft(current => ({ ...current, ...change }));
+    setNotice(null);
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving) return;
+    setSubmitted(true);
+    setNotice(null);
+    if (workspaceError || emailError) {
+      (workspaceError ? workspaceRef : emailRef).current?.focus();
+      return;
+    }
+    const values = { ...draft, workspace: draft.workspace.trim(), email: draft.email.trim() };
+    setSaving(true);
+    try {
+      await onSave(values);
+      setSaved(values);
+      setDraft(values);
+      setSubmitted(false);
+      setNotice({ error: false, text: "Settings saved for this demo session." });
+    } catch {
+      setNotice({ error: true, text: "Settings could not be saved. Your changes are retained; try again." });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return <form noValidate onSubmit={submit} aria-busy={saving}>
+    <fieldset disabled={saving}>
+      <legend>Workspace settings</legend>
+      <FieldGroup label="Workspace name" hint="Shown in the workspace header."
+        error={submitted ? workspaceError : undefined}>
+        <Input ref={workspaceRef} required name="workspace" value={draft.workspace}
+          onChange={event => update({ workspace: event.target.value })} />
+      </FieldGroup>
+      <FieldGroup label="Notification email" hint="Used only for the notifications you enable."
+        error={submitted ? emailError : undefined}>
+        <Input ref={emailRef} required type="email" name="email" autoComplete="email" value={draft.email}
+          onChange={event => update({ email: event.target.value })} />
+      </FieldGroup>
+      <label style={{ display: "flex", flexDirection: "row", alignItems: "center",
+        gap: "var(--wm-space-2)", marginBlock: "var(--wm-space-3)" }}>
+        <Checkbox name="notifications" checked={draft.notifications}
+        onChange={event => update({ notifications: event.target.checked })} /> Receive activity notifications</label>
+      <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
+        <Select name="digest" value={draft.digest} disabled={!draft.notifications}
+          onChange={event => update({ digest: event.target.value })}>
+          <option value="daily">Daily</option><option value="weekly">Weekly</option>
+        </Select>
+      </FieldGroup>
+      <div className="react-demo-actions">
+        <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>{saving ? "Saving settings..." : "Save settings"}</Button>
+        <Button variant="secondary" disabled={!dirty} onClick={() => {
+          setDraft(saved); setSubmitted(false); setNotice(null);
+        }}>Discard changes</Button>
+      </div>
+    </fieldset>
+    {submitted && (workspaceError || emailError)
+      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
+    {notice ? <Alert tone={notice.error ? "danger" : "success"}
+      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
+    <p>Demo data only. Saving updates local state, not a server or browser storage.</p>
+  </form>;
+}
+```
 
 ## Build a validated form
 
@@ -138,7 +263,7 @@ Save this as `DocumentFilters.tsx` and pass the current document records. Search
 ```tsx
 import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
-import { FacetFilter, FieldGroup, FilterPanel, Input } from "@wintermuted/ui-react";
+import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
 
 type Category = "guide" | "reference";
 type DocumentRecord = { id: string; title: string; category: Category };
@@ -166,20 +291,120 @@ export function DocumentFilters({ documents }: { documents: readonly DocumentRec
       search={<FieldGroup label="Search documents">
         <Input type="search" value={query} onChange={event => setQuery(event.target.value)} />
       </FieldGroup>}
-      summary={<p role="status">{results.length} documents found</p>}>
+      summary={<p role="status">{results.length} {results.length === 1 ? "document" : "documents"} found</p>}>
       <FacetFilter<Category> label="Category" options={options} selected={selected}
         onChange={setSelected} available={documents.length > 0} emptyLabel="No categories available."
         reset={{ label: "All categories", count: searchResults.length,
           selected: selected.length === 0, onSelect: () => setSelected([]) }}
         moreLabel="Show more categories" fewerLabel="Show fewer categories" />
     </FilterPanel>
-    {results.length ? <ul>{results.map(record =>
-      <li key={record.id}>{record.title}</li>)}</ul> : <p>No matching documents.</p>}
+    {results.length ? <ListGroup>{results.map(record =>
+      <ListItem key={record.id}>{record.title}</ListItem>)}</ListGroup> : <p>No matching documents.</p>}
+    <Button variant="secondary" disabled={!query && selected.length === 0}
+      onClick={() => { setQuery(""); setSelected([]); }}>Clear search and filters</Button>
   </section>;
 }
 ```
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
+
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+the documented snippets (apart from the entry's explicit CSS import).
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/src/examples/recipes/sample-data.ts)
+include duplicate customer names and numeric totals to make tie-breaking observable.
+Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
+and include a clear-all action and no-results state. Filtering remains synchronous
+and local; server search, pagination, loading, and failure policy belong to the application.
+
+## Confirm a destructive action
+
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/2194208ebaf3d306667a15fb7df0769ce03dad9e/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
+connect authorized deletion. The demo deletes a saved list, never its documents.
+
+The modal names its target and describes the irreversible consequence via
+`aria-describedby`. **Keep list** receives initial focus. Keep list or Escape
+cancels before submission; the application prevents dismissal and duplicate
+confirmation while deletion is pending. A failed callback leaves the list and
+dialog intact with an announced retry message. Success removes the trigger and
+focuses a surviving status message, rather than returning focus to a deleted node.
+Reset demo restores the local fixture.
+
+```tsx
+import "@wintermuted/ui-theme/index.css";
+import { useEffect, useId, useRef, useState } from "react";
+import { Alert, Button, Dialog } from "@wintermuted/ui-react";
+
+export function DestructiveConfirmation({ onDelete = async () => {} }: {
+  onDelete?: (id: string) => Promise<void>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleted, setDeleted] = useState(false);
+  const [error, setError] = useState(false);
+  const descriptionId = useId();
+  const resultRef = useRef<HTMLParagraphElement>(null);
+  const pending = useRef(false);
+
+  useEffect(() => {
+    // The trigger is removed on success; focus a surviving result after Dialog restores focus.
+    if (deleted) queueMicrotask(() => resultRef.current?.focus());
+  }, [deleted]);
+
+  function close() {
+    if (!pending.current) { setOpen(false); setError(false); }
+  }
+  async function confirm() {
+    if (pending.current) return;
+    pending.current = true;
+    setDeleting(true);
+    setError(false);
+    try {
+      await onDelete("draft-reading-list");
+      setOpen(false);
+      setDeleted(true);
+    } catch {
+      setError(true);
+    } finally {
+      pending.current = false;
+      setDeleting(false);
+    }
+  }
+
+  return <section aria-label="Delete a saved list">
+    <p>Draft reading list contains 3 saved document references. Deleting this list does not delete the documents.</p>
+    {deleted
+      ? <><p role="status" tabIndex={-1} ref={resultRef}>Draft reading list deleted for this demo session.</p>
+        <Button variant="secondary" onClick={() => setDeleted(false)}>Reset demo</Button></>
+      : <Button variant="danger" onClick={() => { setError(false); setOpen(true); }}>Delete draft reading list</Button>}
+    <Dialog open={open} onClose={close} title="Delete draft reading list?"
+      aria-describedby={descriptionId} aria-busy={deleting}
+      closeAction={<Button variant="secondary" autoFocus disabled={deleting} onClick={close}>Keep list</Button>}>
+      <p id={descriptionId}>This removes the saved list and its 3 references. This action cannot be undone.</p>
+      {error ? <Alert tone="danger" role="alert">The list could not be deleted. Try again or keep the list.</Alert> : null}
+      <Button variant="danger" disabled={deleting} onClick={confirm}>
+        {deleting ? "Deleting list..." : "Confirm delete"}
+      </Button>
+    </Dialog>
+    <p>Demo data only. The application owns authorization, deletion, retry, and persistence.</p>
+  </section>;
+}
+```
+
+Do not use the dialog as an authorization boundary. Enforce access and idempotency
+on the server, provide safe errors, and define how your application handles slow
+requests or navigation during a mutation. If the trigger survives your real
+workflow, use Dialog's existing focus restoration instead of the result-focus step.
+
+## Integration notes
+
+These recipes integrate the current default branch, including the canonical
+form-toolkit `Checkbox`; no sibling implementation was copied. They do not require
+a density preset, form framework, or router. Consumers can optionally apply
+documented density classes without changing the recipe's state logic. Showcase
+links use the existing sibling Storybook navigation without a deep-link query.
+Check installed package exports: merged source is not evidence of npm publication.
 
 ## Initialize dark mode with SSR
 
