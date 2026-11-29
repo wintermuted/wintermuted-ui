@@ -13,7 +13,7 @@ Related exports in this contract: [Input](./Input.md).
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/9d964e4e8edbeb72c6fb1fc300b5d4b4241f678a/packages/ui-react/src/components/Select.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/bcd3b908bfa3da1ff60df3810727290b5803bf56/packages/ui-react/src/components/Select.tsx)
 
 ## Selection and dependencies
 

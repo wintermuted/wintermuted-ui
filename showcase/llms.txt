@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `9d964e4e8edbeb72c6fb1fc300b5d4b4241f678a`.
+Documentation kind: **source**. Source revision: `bcd3b908bfa3da1ff60df3810727290b5803bf56`.
 - `@wintermuted/ui-theme@2.0.2`
 - `@wintermuted/ui-react@2.0.2`
 - `@wintermuted/ui-react-select@0.1.2`
@@ -85,7 +85,9 @@ Start with the [component selection catalog](./agent-docs/component-catalog.md) 
 
 ## Recipes
 
+- [Build a complete settings form](./agent-docs/recipes/settings-form.md): Complete imports and application-owned state.
 - [Build a validated form](./agent-docs/recipes/validated-form.md): Complete imports and application-owned state.
 - [Create a sortable table](./agent-docs/recipes/sortable-table.md): Complete imports and application-owned state.
 - [Add responsive filters](./agent-docs/recipes/responsive-filters.md): Complete imports and application-owned state.
+- [Confirm a destructive action](./agent-docs/recipes/destructive-confirmation.md): Complete imports and application-owned state.
 - [Initialize dark mode with SSR](./agent-docs/recipes/dark-mode-ssr.md): Complete imports and application-owned state.
