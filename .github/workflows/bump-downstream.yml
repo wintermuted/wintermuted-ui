@@ -32,6 +32,7 @@ jobs:
     if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'ui-theme@') || startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         repo:
           - wintermuted/cv

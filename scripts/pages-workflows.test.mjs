@@ -142,6 +142,7 @@ test("downstream theme notifications wait for successful release completion and 
 
 test("downstream dispatch preserves all consumers and sends the receiver contract without a live API call", async () => {
   const workflow = readWorkflow("bump-downstream");
+  assert.match(workflow, /^    strategy:\n      fail-fast: false\n      matrix:/m);
   const recipients = [...workflow.matchAll(/^          - (wintermuted\/[^\n]+)$/gm)].map((match) => match[1]);
   assert.deepEqual(recipients, [
     "wintermuted/cv",
