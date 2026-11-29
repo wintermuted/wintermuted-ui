@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -229,7 +229,7 @@ export async function measure(root, output) {
   checkCompiled(root);
   assert.ok(process.env.npm_execpath, "Run through npm run size:measure");
   const { build } = await import("vite");
-  const work = mkdtempSync(join(root, "node_modules", ".wm-size-"));
+  const work = join(root, "node_modules", ".wm-size-consumer");
   const require = createRequire(join(root, "package.json"));
   const version = name => JSON.parse(readFileSync(require.resolve(`${name}/package.json`), "utf8")).version;
   const report = {
@@ -242,6 +242,7 @@ export async function measure(root, output) {
     packages: {},
     cases: [],
   };
+  mkdirSync(work);
   try {
     writeFileSync(join(work, "package.json"), JSON.stringify({ private: true, type: "module" }));
     for (const name of packageNames) {
@@ -319,6 +320,11 @@ async function main() {
   rmSync(output, { recursive: true, force: true });
   mkdirSync(output, { recursive: true });
   const report = await measure(root, output);
+  const repeatedOutput = join(output, "repeated");
+  mkdirSync(repeatedOutput);
+  const repeated = await measure(root, repeatedOutput);
+  verifyArtifacts(repeated, repeatedOutput);
+  assert.deepEqual(repeated, report, "Measurements are not reproducible; inspect original/repeated outputs before changing budgets");
   const config = args[0] === "--collect" ? undefined
     : validateBudgets(JSON.parse(readFileSync(join(root, "scripts", "package-size-budgets.json"), "utf8")));
   if (config) writeFileSync(join(output, "budgets.json"), `${JSON.stringify(config, null, 2)}\n`);

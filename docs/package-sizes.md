@@ -16,6 +16,10 @@ root's unchanged `npm ci` lockfile. This deliberately reuses the locked tooling
 instead of installing floating peer versions in another consumer pipeline.
 Existing packed-consumer compatibility checks separately exercise installation
 with and without peers.
+The consumer uses a fixed, exclusively created scratch path because Vite's
+library output can include module-path comments. Each CI invocation measures
+twice and requires identical reports/hashes, retaining both output sets. A
+pre-existing scratch path fails instead of deleting another process's files.
 
 | Case | Public imports | Measurement |
 | --- | --- | --- |
