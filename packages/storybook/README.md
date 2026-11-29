@@ -121,7 +121,40 @@ registered explicitly in `.storybook/main.ts`; do not relax component coverage
 guards to treat private compositions as public exports. Build/typecheck inputs
 include the shared recipe modules.
 
-The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services and standalone CSS-only component examples are deferred.
+The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services remain deferred.
+
+## CSS-only examples
+
+The **CSS-only** group documents existing theme surfaces without public React
+counterparts: **Tags** (neutral/accent metadata and a native linked reference),
+**Empty state** (first use and no-results recovery), and **Code block** (plain
+code, language header, multiline content, and clipboard feedback). Stable Canvas
+IDs begin with `css-tags`, `css-empty-state`, and `css-code-block`.
+These complement the existing [tags](../showcase/src/pages/inputs/tags.html),
+[feedback](../showcase/src/pages/feedback/feedback.html), and
+[code block](../showcase/src/pages/data/code-block.html) showcase examples.
+
+Typed CSF lives in `src/css-only`, explicitly registered in `.storybook/main.ts`.
+Keep it outside `src/stories`' strict public React component inventory. JSX is
+only Storybook's renderer for semantic HTML; do not add production wrappers,
+copy React components, or change theme exports. The shared preview imports
+`@wintermuted/ui-theme/index.css`, so examples use actual production selectors
+and follow the light/dark toolbar without additional providers or palettes.
+Existing sidebar groups, Foundations, IDs, and composed catalogs are unchanged.
+
+CSS supplies presentation only. Native links navigate to the matching sibling
+showcase (run showcase separately on port 4174 during local development).
+The empty-state demo owns a local search/reset and result-count announcement;
+the code example owns asynchronous clipboard handling, explicit failure/manual
+copy guidance, and retry. CSS itself provides neither behavior, and these demos
+do not load `showcase.js`, Prism, or saved consumer preferences.
+
+Run `node --test tests/storybook-css.test.js` for rendered semantic HTML,
+canonical selectors/imports and dedicated-registration checks.
+`packages/storybook/tests/css-only.test.mjs` checks resolved production CSS,
+native keyboard recovery/link semantics, clipboard success/failure/retry and
+automated accessibility in both themes. It runs with `npm run test:storybook`
+against CI-built output or `STORYBOOK_TEST_URL`, never building locally.
 
 Table's density stories demonstrate default, compact desktop, comfortable
 touch-oriented spacing, and nested preset/reset scopes using canonical controls
