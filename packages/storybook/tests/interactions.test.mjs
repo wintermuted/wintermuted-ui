@@ -146,16 +146,20 @@ const checks = [
       await control.waitFor();
       await control.focus();
       await page.keyboard.press("ArrowLeft");
-      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "30");
+      await page.getByText("Current volume: 30%", { exact: true }).waitFor();
       assert.equal(await control.inputValue(), "30");
       assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
       await accessible(page, "native RTL slider");
       await page.emulateMedia({ forcedColors: "active" });
       assert.equal(await control.evaluate(node => getComputedStyle(node).appearance), "auto");
       await page.keyboard.press("Home");
+      await page.getByText("Current volume: 0%", { exact: true }).waitFor();
       assert.equal(await control.inputValue(), "0");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "0%");
       await page.keyboard.press("ArrowLeft");
-      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "5");
+      await page.getByText("Current volume: 5%", { exact: true }).waitFor();
+      assert.equal(await control.inputValue(), "5");
+      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "5%");
       await focused(control);
     },
   },

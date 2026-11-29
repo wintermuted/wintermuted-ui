@@ -180,6 +180,10 @@ The override must include the Storybook base path and trailing slash. Without it
 
 To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
 
+Controlled `useArgs` updates settle asynchronously. Wait for the story's rendered
+readout before asserting its input value and progress; a keypress completing does
+not guarantee that the controlled render has committed.
+
 ### Replayable CSF interaction pilot
 
 Two dedicated Canvas stories expose named `play` steps and awaited assertions in
