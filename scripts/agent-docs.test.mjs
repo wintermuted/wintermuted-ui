@@ -46,7 +46,8 @@ test("the index and component guides have resolvable Markdown links at productio
       }
     }
   }
-  assert.match(files.get("agent-docs/react.md"), /https:\/\/github\.com\/wintermuted\/wintermuted-ui\/blob\/main\/docs\/migration-to-v1\.md/);
+  const identity = JSON.parse(files.get("agent-docs/documentation.json"));
+  assert.ok(files.get("agent-docs/react.md").includes(`/blob/${identity.sourceRevision}/docs/migration-to-v1.md`));
 });
 
 test("new component exports without canonical contracts fail generation", (t) => {

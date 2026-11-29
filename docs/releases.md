@@ -28,6 +28,8 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
 | `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
+| `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
+| `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
 | `scripts/release-changelog.mjs` | Finalize each changed project's notes from its own pre-release baseline |
 | `scripts/release-baseline.mjs` | Temporary legacy/first-React baselines and first showcase/select release detection |
 | `scripts/stage-react.mjs` | Assemble either React package without bundling peers |
@@ -109,15 +111,16 @@ flowchart TD
     Changes -->|"No"| Stop["Finish without publication"]
     Changes -->|"Yes"| Stage["Stage public packages; build/check/archive released showcase"]
     Stage --> Public{"Public packages released?"}
-    Public -->|"No"| Push
+    Public -->|"No"| Seal
     Public -->|"Yes"| Trusted["Verify existing content; publish each missing prepared package with provenance / trusted publishing"]
     Trusted --> Result{"Publication succeeded?"}
     Result -->|"Confirmed pre-submission login rejection"| Token["Verify registry; retry only the failed package with NPM_TOKEN"]
     Result -->|"Uncertain failure and still invisible"| Block
     Token --> Retry{"Publication succeeded?"}
     Retry -->|"No"| Block["Fail: do not push release commit or tags"]
-    Result -->|"Yes"| Push["Atomically push release commit + package tags"]
-    Retry -->|"Yes"| Push
+    Result -->|"Yes"| Seal["Verify every snapshot package; seal/archive any showcase release"]
+    Retry -->|"Yes"| Seal
+    Seal --> Push["Atomically push release commit + package tags"]
     Push --> Finalize["Create GitHub package releases"]
     Finalize --> Assets["Attach verified npm package tarballs"]
     Assets --> Archive["Attach any showcase static archive"]
@@ -146,7 +149,13 @@ React is staged **after** version preparation so `dist/packages/ui-react/package
 
 After finalization, CI downloads each released public package directly from npm, verifies its exact metadata identity and SHA-1/SHA-512 checksums, and attaches those original bytes as `wintermuted-ui-theme-X.Y.Z.tgz` or `wintermuted-ui-react-X.Y.Z.tgz` to the matching GitHub release. It downloads the attached asset again and compares the bytes. An identical existing asset is accepted; a different asset fails without deletion or overwrite. Upload failures are not retried automatically. These are installable npm packages, not GitHub source archives.
 
-When showcase releases, CI builds it after version preparation, checks all built pages and relative assets, and creates `dist/showcase-X.Y.Z.tar.gz` from `dist/packages/showcase`. It extracts the archive into a fresh temporary directory and compares its complete contents with the built site before publication. The archive retains the `showcase/` directory for existing URLs. After finalization, `gh release upload --clobber` attaches it to the corresponding showcase release. Build/check/archive/upload errors fail the workflow. Showcase-only releases do not invoke npm publication or need npm publishing credentials.
+When showcase releases, CI builds it after version preparation and checks all built pages and relative assets. After any npm publication, sealing verifies downloadable npm SHA-1/SHA-512 content for **every** theme/core/adapter version in the snapshot, compares each prepared artifact's checksum, and checks the showcase tag points to the actual build commit. An unpublished unchanged package, mismatched artifact, dirty source, or stale build identity blocks sealing; manifest versions alone never establish publication.
+
+Sealing regenerates only agent assets with `release` identity, independent package versions and registry checksums, and pins repository references to the archived commit. The existing archive at `dist/showcase-X.Y.Z.tar.gz` retains `.nojekyll` and `showcase/` for current URLs. CI extracts it into a fresh temporary directory and compares its complete contents with the sealed site. After finalization, archive upload verifies any existing bytes without clobbering or automatic retries. Build/check/seal/archive/upload errors fail the workflow. Showcase-only releases do not invoke npm publication or need npm publishing credentials, but still require downloadable matching public packages.
+
+Successful Auto Release completion triggers Pages via `workflow_run`, restricted to this repository's main runs. Main and manual Pages deployments also reconcile GitHub release archives. Sealed archives are copied unchanged to `releases/showcase-X.Y.Z/showcase/`; `releases/llms.txt` and `releases/index.json` expose exact package combinations, source revisions, and original release/archive links. Imports validate the tag commit, reject links/special files/path traversal, and refuse changed snapshot content or identity. Production replacement and preview cleanup preserve `releases/`; PR deployments do not modify the index. Historical archives without sealed identity are skipped, not rebuilt from current source.
+
+If upload or Pages publication fails after npm/Git finalization, inspect the existing release/archive read-only before recovery. Never clobber an archive or move tags to make a retry pass. A manual Pages dispatch reconciles already-uploaded archives and the live Pages artifact; missing archives require the original sealed artifact, not reconstructed historical documentation. Before the first sealed release, the index explicitly reports no available snapshots. Live Storybook is not immutable release evidence: snapshot component links use pinned Storybook source instead.
 
 The release commit and all selected package tags are pushed together with `git push --atomic`. This protects Git references only. npm publication is a separate external operation and is not transactional across packages.
 

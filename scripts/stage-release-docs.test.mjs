@@ -1,0 +1,84 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { importReleaseDocumentation, stageReleaseSnapshot } from "./stage-release-docs.mjs";
+
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), "wm-release-docs-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const archiveDir = join(root, "archive");
+  const pagesDir = join(root, "pages");
+  const metadata = join(archiveDir, "showcase/agent-docs/documentation.json");
+  mkdirSync(join(archiveDir, "showcase/agent-docs"), { recursive: true });
+  writeFileSync(join(archiveDir, ".nojekyll"), "");
+  writeFileSync(join(archiveDir, "showcase/llms.txt"), "released guides");
+  const identity = { schemaVersion: 1, kind: "release", releaseTag: "showcase@0.6.0",
+    sourceRevision: "a".repeat(40), sourceDirty: false,
+    packages: { "@wintermuted/showcase": { version: "0.6.0" } } };
+  for (const [name, version] of [["ui-theme", "2.0.2"], ["ui-react", "2.1.0"], ["ui-react-select", "0.1.2"]]) {
+    identity.packages[`@wintermuted/${name}`] = { version, shasum: "b".repeat(40),
+      integrity: `sha512-${"c".repeat(86)}==`, registry: "https://registry.npmjs.org" };
+  }
+  writeFileSync(metadata, JSON.stringify(identity));
+  const options = { archiveDir, pagesDir, tag: identity.releaseTag, sourceRevision: identity.sourceRevision,
+    releaseUrl: "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.6.0",
+    archiveUrl: "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.6.0/showcase-0.6.0.tar.gz" };
+  return { options, metadata, identity };
+}
+
+test("snapshots preserve the exact independent package combination and reject later mutation", (t) => {
+  const { options } = fixture(t);
+  assert.equal(stageReleaseSnapshot(options), true);
+  assert.throws(() => stageReleaseSnapshot({ ...options, sourceRevision: "c".repeat(40) }), /differs from the GitHub release tag/);
+  assert.equal(stageReleaseSnapshot(options), true);
+  const index = JSON.parse(readFileSync(join(options.pagesDir, "releases/index.json"), "utf8"));
+  assert.equal(index.snapshots.length, 1);
+  assert.equal(index.snapshots[0].packages["@wintermuted/ui-react"].version, "2.1.0");
+  assert.equal(index.snapshots[0].packages["@wintermuted/ui-theme"].version, "2.0.2");
+  assert.match(readFileSync(join(options.pagesDir, "releases/llms.txt"), "utf8"), /no exact match means no archived guidance/);
+  const url = new URL(index.snapshots[0].path, "https://example.test/repo/releases/llms.txt");
+  assert.equal(url.pathname, "/repo/releases/showcase-0.6.0/showcase/llms.txt");
+  writeFileSync(join(options.archiveDir, "showcase/llms.txt"), "rewritten history");
+  assert.throws(() => stageReleaseSnapshot(options), /Immutable documentation changed/);
+  assert.equal(readFileSync(join(options.pagesDir, "releases/showcase-0.6.0/showcase/llms.txt"), "utf8"), "released guides");
+});
+
+test("legacy and source-only archives are omitted, while forged or incomplete release metadata fails", (t) => {
+  const { options, metadata, identity } = fixture(t);
+  rmSync(metadata);
+  assert.equal(stageReleaseSnapshot(options), false);
+  writeFileSync(metadata, JSON.stringify({ ...identity, kind: "source" }));
+  assert.equal(stageReleaseSnapshot(options), false);
+  writeFileSync(metadata, JSON.stringify({ ...identity, releaseTag: "showcase@0.7.0" }));
+  assert.throws(() => stageReleaseSnapshot(options), /showcase@0\.7\.0/);
+  delete identity.packages["@wintermuted/ui-react"].integrity;
+  writeFileSync(metadata, JSON.stringify(identity));
+  assert.throws(() => stageReleaseSnapshot(options));
+  assert.throws(() => stageReleaseSnapshot({ ...options, tag: "../production" }));
+});
+
+test("Pages imports the original compressed archive and rejects unsafe archive members before extraction", (t) => {
+  const { options } = fixture(t);
+  const name = "showcase-0.6.0.tar.gz";
+  const tarball = join(options.archiveDir, "..", name);
+  const archive = (extra = []) => execFileSync("tar", ["-czf", tarball, "-C", options.archiveDir, ".nojekyll", "showcase", ...extra]);
+  archive();
+  const gh = (args) => {
+    if (args.includes("--slurp")) return JSON.stringify([[{ tag_name: options.tag, draft: false, prerelease: false,
+      html_url: options.releaseUrl, assets: [{ name, browser_download_url: options.archiveUrl }] }]]);
+    if (args.includes("download")) {
+      cpSync(tarball, join(args[args.indexOf("--dir") + 1], name));
+      return "";
+    }
+    assert.ok(args.includes("--jq"));
+    return options.sourceRevision;
+  };
+  importReleaseDocumentation(options.pagesDir, "wintermuted/wintermuted-ui", gh);
+  assert.equal(readFileSync(join(options.pagesDir, "releases/showcase-0.6.0/showcase/llms.txt"), "utf8"), "released guides");
+  writeFileSync(join(options.archiveDir, "outside.txt"), "not showcase content");
+  archive(["outside.txt"]);
+  assert.throws(() => importReleaseDocumentation(options.pagesDir, "wintermuted/wintermuted-ui", gh), /Unsafe archive path/);
+});
