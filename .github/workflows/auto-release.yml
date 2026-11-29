@@ -55,22 +55,23 @@ jobs:
         run: |
           npm run showcase:build
           npm run test:showcase-output
-      - name: Archive the released static site
-        if: steps.release.outputs.showcase_released == 'true'
-        env:
-          SHOWCASE_VERSION: ${{ steps.release.outputs.showcase_version }}
-        run: |
-          touch dist/packages/showcase/.nojekyll
-          tar -czf "dist/showcase-$SHOWCASE_VERSION.tar.gz" -C dist/packages/showcase .nojekyll showcase
-          verify_dir="$(mktemp -d "$RUNNER_TEMP/showcase-archive.XXXXXX")"
-          tar -xzf "dist/showcase-$SHOWCASE_VERSION.tar.gz" -C "$verify_dir"
-          diff -qr dist/packages/showcase "$verify_dir"
       - name: Publish and verify each prepared package
         if: steps.release.outputs.projects != ''
         run: node scripts/release-publication.mjs
         env:
           RELEASE_PROJECTS: ${{ steps.release.outputs.projects }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Seal and archive the released static site
+        if: steps.release.outputs.showcase_released == 'true'
+        env:
+          SHOWCASE_VERSION: ${{ steps.release.outputs.showcase_version }}
+        run: |
+          node scripts/release-documentation.mjs
+          touch dist/packages/showcase/.nojekyll
+          tar -czf "dist/showcase-$SHOWCASE_VERSION.tar.gz" -C dist/packages/showcase .nojekyll showcase
+          verify_dir="$(mktemp -d "$RUNNER_TEMP/showcase-archive.XXXXXX")"
+          tar -xzf "dist/showcase-$SHOWCASE_VERSION.tar.gz" -C "$verify_dir"
+          diff -qr dist/packages/showcase "$verify_dir"
       - name: Push the release commit and package tags atomically
         if: steps.release.outputs.released == 'true'
         env:
@@ -96,7 +97,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           SHOWCASE_VERSION: ${{ steps.release.outputs.showcase_version }}
           SHOWCASE_TAG: ${{ steps.release.outputs.showcase_tag }}
-        run: gh release upload "$SHOWCASE_TAG" "dist/showcase-$SHOWCASE_VERSION.tar.gz" --clobber
+        run: node scripts/release-documentation.mjs --upload
 
   downstream:
     needs: release

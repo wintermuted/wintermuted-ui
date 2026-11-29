@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+function tree(directory, prefix = "") {
+  return readdirSync(directory).sort().flatMap((name) => {
+    const path = join(directory, name);
+    const relative = `${prefix}${name}`;
+    const stat = lstatSync(path);
+    assert.ok(!stat.isSymbolicLink(), `Snapshot contains a symlink: ${relative}`);
+    return stat.isDirectory() ? tree(path, `${relative}/`) :
+      [[relative, createHash("sha256").update(readFileSync(path)).digest("hex")]];
+  });
+}
+
+export function stageReleaseSnapshot({ archiveDir, pagesDir, tag, releaseUrl, archiveUrl, sourceRevision }) {
+  assert.match(tag, /^showcase@\d+\.\d+\.\d+$/);
+  const path = `showcase-${tag.slice("showcase@".length)}`;
+  const identityPath = join(archiveDir, "showcase/agent-docs/documentation.json");
+  // Legacy archives have no sealed identity; never reconstruct historical guidance from main.
+  if (!existsSync(identityPath)) return false;
+  const identity = JSON.parse(readFileSync(identityPath, "utf8"));
+  if (identity.kind !== "release") return false;
+  assert.equal(identity.schemaVersion, 1);
+  assert.equal(identity.releaseTag, tag);
+  assert.equal(identity.sourceDirty, false);
+  assert.match(identity.sourceRevision, /^[a-f0-9]{40,64}$/);
+  assert.equal(identity.sourceRevision, sourceRevision, "Archive revision differs from the GitHub release tag");
+  assert.equal(identity.packages["@wintermuted/showcase"].version, tag.slice("showcase@".length));
+  for (const project of ["ui-theme", "ui-react", "ui-react-select"]) {
+    const data = identity.packages[`@wintermuted/${project}`];
+    assert.match(data.version, /^\d+\.\d+\.\d+$/);
+    assert.match(data.shasum, /^[a-f0-9]{40}$/);
+    assert.match(data.integrity, /^sha512-[A-Za-z0-9+/]+=*$/);
+    assert.equal(data.registry, "https://registry.npmjs.org");
+  }
+  const files = tree(archiveDir);
+  assert.ok(files.some(([file]) => file === "showcase/llms.txt"), "Missing snapshot index");
+  const root = join(pagesDir, "releases");
+  const target = join(root, path);
+  const indexPath = join(root, "index.json");
+  const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : { schemaVersion: 1, snapshots: [] };
+  const entry = { ...identity, path: `./${path}/showcase/llms.txt`, releaseUrl, archiveUrl };
+  const previous = index.snapshots.find((item) => item.releaseTag === tag);
+  if (existsSync(target)) {
+    assert.deepEqual(tree(target), files, `Immutable documentation changed for ${tag}; refusing overwrite`);
+    assert.deepEqual(previous, entry, `Immutable release identity changed for ${tag}`);
+  } else {
+    assert.ok(!previous, `Missing previously indexed snapshot: ${tag}`);
+    mkdirSync(root, { recursive: true });
+    cpSync(archiveDir, target, { recursive: true });
+    index.snapshots.push(entry);
+  }
+  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`);
+  writeFileSync(join(root, "llms.txt"), `# Released Wintermuted UI documentation
+
+Immutable snapshots from sealed showcase GitHub release archives. Match the complete installed package combination below. Versions are independent; no exact match means no archived guidance for that combination. Historical archives without verified identity are omitted, not reconstructed. Storybook is not included in snapshots.
+
+[Structured index](./index.json) | [Latest source documentation](../showcase/llms.txt)
+
+${index.snapshots.map((item) => `- [${item.releaseTag}](${item.path}): ${Object.entries(item.packages).map(([name, data]) => `${name}@${data.version}`).join(", ")}; source ${item.sourceRevision}; [release](${item.releaseUrl}) | [original archive](${item.archiveUrl})`).join("\n")}
+`);
+  return true;
+}
+
+export function importReleaseDocumentation(pagesDir, repository, gh = (args) =>
+  execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 20 * 1024 * 1024 })) {
+  assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
+  const releases = JSON.parse(gh(["api", "--paginate", "--slurp", `repos/${repository}/releases?per_page=100`])).flat();
+  mkdirSync(join(pagesDir, "releases"), { recursive: true });
+  if (!existsSync(join(pagesDir, "releases/llms.txt"))) {
+    writeFileSync(join(pagesDir, "releases/llms.txt"), "# Released Wintermuted UI documentation\n\nNo sealed release snapshots have been published yet. Historical archives are not reconstructed. [Latest source documentation](../showcase/llms.txt)\n");
+    writeFileSync(join(pagesDir, "releases/index.json"), '{"schemaVersion":1,"snapshots":[]}\n');
+  }
+  for (const release of releases.reverse()) {
+    if (release.draft || release.prerelease || !/^showcase@\d+\.\d+\.\d+$/.test(release.tag_name)) continue;
+    const name = `showcase-${release.tag_name.slice("showcase@".length)}.tar.gz`;
+    const assets = release.assets.filter((asset) => asset.name === name);
+    assert.ok(assets.length <= 1, `Duplicate showcase archive: ${release.tag_name}`);
+    if (!assets.length) continue;
+    const temporary = mkdtempSync(join(tmpdir(), "wm-docs-release-"));
+    try {
+      gh(["release", "download", release.tag_name, "--repo", repository, "--pattern", name, "--dir", temporary]);
+      const archive = join(temporary, name);
+      const entries = execFileSync("tar", ["-tzf", archive], { encoding: "utf8" }).trim().split(/\r?\n/);
+      for (const entry of entries) {
+        assert.ok(entry === ".nojekyll" || (entry.startsWith("showcase/") &&
+          !/[\\:\0]/.test(entry) && !entry.split("/").includes("..")),
+          `Unsafe archive path: ${entry}`);
+      }
+      const listing = execFileSync("tar", ["-tvzf", archive], { encoding: "utf8" }).trim().split(/\r?\n/);
+      assert.ok(listing.every((entry) => /^[d-]/.test(entry) && !/ -> | link to /.test(entry)), "Archive contains links or special files");
+      const extracted = join(temporary, "extracted");
+      mkdirSync(extracted);
+      execFileSync("tar", ["-xzf", archive, "-C", extracted]);
+      const imported = stageReleaseSnapshot({ archiveDir: extracted, pagesDir, tag: release.tag_name,
+        releaseUrl: release.html_url, archiveUrl: assets[0].browser_download_url,
+        sourceRevision: gh(["api", `repos/${repository}/commits/${encodeURIComponent(release.tag_name)}`, "--jq", ".sha"]).trim() });
+      console.log(`${imported ? "Preserved" : "Skipped unsealed historical archive"}: ${release.tag_name}`);
+    } finally {
+      rmSync(temporary, { recursive: true, force: true });
+    }
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  importReleaseDocumentation(resolve("gh-pages-out"), process.env.GITHUB_REPOSITORY);
+}

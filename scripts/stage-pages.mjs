@@ -33,7 +33,7 @@ export function stagePages({ showcaseDir, storybookDir, pagesDir, previewNumber 
     rmSync(target, { recursive: true, force: true });
   } else if (existsSync(target)) {
     for (const name of readdirSync(target)) {
-      if (name !== ".git" && name !== "previews") rmSync(resolve(target, name), { recursive: true, force: true });
+      if (name !== ".git" && name !== "previews" && name !== "releases") rmSync(resolve(target, name), { recursive: true, force: true });
     }
   }
   mkdirSync(target, { recursive: true });
