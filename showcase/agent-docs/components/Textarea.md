@@ -11,7 +11,7 @@ Native textarea attributes and textarea ref, controlled `value`/`onChange` or un
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/05372989197e86c70a341c41895658db09e31b12/packages/ui-react/src/components/Textarea.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/858712ae350562d0d4505243e45290186b3deef9/packages/ui-react/src/components/Textarea.tsx)
 
 ## Selection and dependencies
 
