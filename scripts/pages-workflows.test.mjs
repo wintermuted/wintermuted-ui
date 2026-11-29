@@ -124,6 +124,50 @@ test("release archives are sealed after publication and refreshed without workfl
   assert.ok(deploy.includes('if [ "${{ github.event_name }}" != "pull_request" ]; then\n            node scripts/stage-release-docs.mjs'));
 });
 
+test("downstream theme notifications wait for successful release completion and exclude other package releases", () => {
+  const release = readWorkflow("auto-release");
+  const downstream = release.slice(release.indexOf("\n  downstream:\n"));
+  assert.match(downstream, /^    needs: release$/m);
+  assert.match(downstream, /^    if: needs.release.outputs.theme_released == 'true'$/m);
+  assert.doesNotMatch(downstream, /always\(\)/);
+  assert.match(downstream, /uses: \.\/\.github\/workflows\/bump-downstream.yml/);
+  assert.match(downstream, /version: \$\{\{ needs.release.outputs.version \}\}/);
+  assert.match(downstream, /release_tag: \$\{\{ needs.release.outputs.tag \}\}/);
+  assert.match(downstream, /^    secrets: inherit$/m);
+  const workflow = readWorkflow("bump-downstream");
+  assert.match(workflow, /release:\n    types: \[published\]/);
+  assert.match(workflow, /^    if: github.event_name != 'release' \|\| startsWith\(github.event.release.tag_name, 'ui-theme@'\) \|\| startsWith\(github.event.release.tag_name, 'v'\)$/m);
+  assert.match(workflow, /github-token: \$\{\{ secrets.DOWNSTREAM_PAT \}\}/);
+});
+
+test("downstream dispatch preserves all consumers and sends the receiver contract without a live API call", async () => {
+  const workflow = readWorkflow("bump-downstream");
+  const recipients = [...workflow.matchAll(/^          - (wintermuted\/[^\n]+)$/gm)].map((match) => match[1]);
+  assert.deepEqual(recipients, [
+    "wintermuted/cv",
+    "wintermuted/sub-killer",
+    "wintermuted/jsonresume-theme-wintermuted",
+  ]);
+  for (const recipient of recipients) {
+    for (const releaseTag of ["ui-theme@1.2.3", "v1.2.3"]) {
+      const rendered = workflow
+        .replaceAll("${{ matrix.repo }}", recipient)
+        .replaceAll("${{ steps.ver.outputs.version }}", "1.2.3")
+        .replaceAll("${{ steps.ver.outputs.release_tag }}", releaseTag);
+      const calls = [];
+      await githubScript(rendered)({
+        rest: { repos: { createDispatchEvent: async (payload) => calls.push(payload) } },
+      });
+      assert.deepEqual(calls, [{
+        owner: "wintermuted",
+        repo: recipient.split("/")[1],
+        event_type: "ui-theme-release",
+        client_payload: { version: "1.2.3", release_tag: releaseTag },
+      }]);
+    }
+  }
+});
+
 test("cleanup limits Pages and OIDC permissions to the publication job", () => {
   assert.match(cleanup, /^permissions: \{\}$/m);
   const publishStart = cleanup.indexOf("\n  publish:\n");

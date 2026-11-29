@@ -36,6 +36,7 @@ jobs:
         repo:
           - wintermuted/cv
           - wintermuted/sub-killer
+          - wintermuted/jsonresume-theme-wintermuted
 
     steps:
       - name: Resolve version
