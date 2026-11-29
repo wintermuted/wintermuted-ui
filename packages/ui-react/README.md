@@ -17,6 +17,12 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
+For complete settings forms, searchable lists, sortable tables, and destructive
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/recipes.md).
+Runnable showcase and Storybook examples use these public components; validation,
+drafts, filtering, sorting, authorization, and persistence remain application-owned.
+No form or router framework is required. Check examples against installed exports.
+
 Starting with 1.0.0, this is the standalone home for core Wintermuted React components and theme runtime helpers. It depends on `@wintermuted/ui-theme` 1.x; the CSS-only theme has no dependency on this package or React. Nx Release publishes the theme, core React, and react-select packages independently.
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.

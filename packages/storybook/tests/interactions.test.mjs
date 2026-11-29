@@ -35,6 +35,139 @@ async function accessible(page, state) {
 
 const checks = [
   {
+    id: "recipes-composition--settings",
+    async run(page) {
+      const name = page.getByRole("textbox", { name: "Workspace name" });
+      await name.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(name);
+      await accessible(page, "initial settings recipe");
+      await page.keyboard.press("ControlOrMeta+A");
+      await page.keyboard.press("Backspace");
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await focused(name);
+      assert.equal(await name.getAttribute("aria-invalid"), "true");
+      await accessible(page, "settings validation errors");
+      await page.keyboard.type("Shared reading room");
+      await page.getByRole("checkbox", { name: "Receive activity notifications" }).click();
+      assert.equal(await page.getByRole("combobox", { name: "Digest frequency" }).isDisabled(), true);
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await page.getByRole("status").filter({ hasText: "Settings saved" }).waitFor();
+      assert.equal(await page.getByRole("button", { name: "Save settings" }).isDisabled(), true);
+      await accessible(page, "saved settings recipe");
+      await name.fill("Discard this draft");
+      await page.getByRole("button", { name: "Discard changes" }).click();
+      assert.equal(await name.inputValue(), "Shared reading room");
+    },
+  },
+  {
+    id: "recipes-composition--searchable-list",
+    async run(page) {
+      await page.setViewportSize({ width: 375, height: 812 });
+      const search = page.getByRole("searchbox", { name: "Search documents" });
+      await search.waitFor();
+      await search.fill("reference");
+      assert.equal(await page.getByRole("status").textContent(), "2 documents found");
+      const trigger = page.getByRole("button", { name: "Show filters" });
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const references = page.getByRole("checkbox", { name: /References/ });
+      await references.check();
+      await accessible(page, "mobile open list filters");
+      await page.getByRole("button", { name: "Close filters" }).click();
+      await focused(trigger);
+      await search.fill("does not match");
+      await page.getByText("No matching documents.").waitFor();
+      await trigger.click();
+      assert.equal(await references.isChecked(), true);
+      assert.equal(await references.isDisabled(), false);
+      await accessible(page, "mobile no-results with retained selection");
+      await page.getByRole("button", { name: "Close filters" }).click();
+      await page.getByRole("button", { name: "Clear search and filters" }).click();
+      assert.equal(await search.inputValue(), "");
+      assert.equal(await page.getByRole("status").textContent(), "4 documents found");
+    },
+  },
+  {
+    id: "recipes-composition--sortable-table",
+    async run(page) {
+      const total = page.getByRole("button", { name: "Total", exact: true });
+      await total.waitFor();
+      await total.focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await page.getByRole("columnheader", { name: /Total/ }).getAttribute("aria-sort"), "ascending");
+      const values = () => page.getByRole("table", { name: "Invoices" }).locator("tbody td").allTextContents();
+      assert.deepEqual(await values(), ["$85.50", "$120.00", "$120.00", "$240.00"]);
+      await page.getByRole("button", { name: "Sort total descending" }).focus();
+      await page.keyboard.press("Enter");
+      assert.deepEqual(await values(), ["$240.00", "$120.00", "$120.00", "$85.50"]);
+      await accessible(page, "sorted recipe table");
+    },
+  },
+  {
+    id: "recipes-composition--destructive-confirmation-flow",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Delete draft reading list" });
+      await trigger.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(trigger);
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Delete draft reading list?" });
+      await dialog.waitFor();
+      await focused(dialog.getByRole("button", { name: "Keep list" }));
+      await accessible(page, "open destructive confirmation");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await page.keyboard.press("Enter");
+      await dialog.waitFor();
+      await page.keyboard.press("Tab");
+      await focused(dialog.getByRole("button", { name: "Confirm delete" }));
+      await page.keyboard.press("Tab");
+      await focused(dialog.getByRole("button", { name: "Keep list" }));
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Enter");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(page.getByRole("status"));
+      await accessible(page, "deleted list surviving focus target");
+    },
+  },
+  ...[
+    ["recipes-composition--settings-save-failure", "Save settings", "Settings could not be saved."],
+    ["recipes-composition--delete-failure", "Confirm delete", "The list could not be deleted."],
+  ].map(([id, action, error]) => ({
+    id,
+    async run(page) {
+      if (id.includes("settings")) {
+        const name = page.getByRole("textbox", { name: "Workspace name" });
+        await name.fill("Retained retry draft");
+      } else {
+        await page.getByRole("button", { name: "Delete draft reading list" }).click();
+      }
+      await page.getByRole("button", { name: action }).click();
+      await page.getByRole("alert").filter({ hasText: error }).waitFor();
+      await page.waitForFunction(() => [...document.querySelectorAll("#storybook-root button:not(:disabled)")]
+        .every(button => window.getComputedStyle(button).opacity === "1"));
+      if (id.includes("settings")) {
+        assert.equal(await page.getByRole("textbox", { name: "Workspace name" }).inputValue(), "Retained retry draft");
+      } else {
+        assert.equal(await page.getByRole("dialog").isVisible(), true);
+        assert.equal(await page.getByRole("button", { name: "Confirm delete" }).isEnabled(), true);
+      }
+      await accessible(page, `${id} recovery`);
+    },
+  })),
+  ...[
+    ["recipes-composition--empty-list", "No matching documents."],
+    ["recipes-composition--empty-table", "No invoices available."],
+  ].map(([id, text]) => ({
+    id,
+    async run(page) {
+      await page.getByText(text).waitFor();
+      await accessible(page, id);
+    },
+  })),
+  {
     id: "components-tabs--playground",
     async run(page) {
       const tabs = page.getByRole("tablist", { name: "Project details" });

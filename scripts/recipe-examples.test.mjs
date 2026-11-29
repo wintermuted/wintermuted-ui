@@ -7,6 +7,8 @@ import { act, dom, fireEvent, h, render, screen } from "../tests/react/setup.js"
 
 const markdown = readFileSync(new URL("../docs/recipes.md", import.meta.url), "utf8");
 const blocks = [...markdown.matchAll(/```(?:tsx|ts)\r?\n([\s\S]*?)```/g)].map(match => match[1]);
+const runnableSource = name => readFileSync(
+  new URL(`../packages/showcase/src/examples/recipes/${name}.tsx`, import.meta.url), "utf8");
 const allowedImports = new Set([
   "react", "react-dom/server", "react-dom/client",
   "@wintermuted/ui-react", "@wintermuted/ui-react/theme",
@@ -88,6 +90,99 @@ test("recipe validation rejects unsafe source before transforming or executing i
   for (const [index, source] of blocks.entries()) {
     assert.doesNotThrow(() => validateExample(source, `recipe-${index}.tsx`));
   }
+  for (const name of ["SettingsForm", "DestructiveConfirmation", "DocumentFilters", "InvoiceTable"]) {
+    assert.doesNotThrow(() => validateExample(runnableSource(name), `${name}.tsx`));
+  }
+});
+
+test("runnable table/list modules match the canonical copyable snippets without duplicate stylesheet loading", () => {
+  for (const [name, index] of [["InvoiceTable", 1], ["DocumentFilters", 2]]) {
+    assert.equal(runnableSource(name).trim(),
+      blocks[index].replace(/^import "@wintermuted\/ui-theme\/index.css";\r?\n/m, "").trim());
+  }
+});
+
+test("settings validate, retain disabled preferences, discard to last save, and preserve failed drafts", async () => {
+  const { exports: { SettingsForm } } = await example(runnableSource("SettingsForm"), "SettingsForm.tsx");
+  const saved = [];
+  let finish;
+  let fail = false;
+  render(h(SettingsForm, { onSave: async settings => {
+    saved.push(settings);
+    if (fail) throw new Error("Private server diagnostics");
+    await new Promise(resolve => { finish = resolve; });
+  } }));
+  assert.equal(screen.getByRole("button", { name: "Save settings" }).disabled, true);
+  fireEvent.change(screen.getByLabelText("Workspace name"), { target: { value: " " } });
+  fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+  assert.equal(saved.length, 0);
+  assert.equal(document.activeElement, screen.getByLabelText("Workspace name"));
+  assert.equal(screen.getByLabelText("Workspace name").getAttribute("aria-invalid"), "true");
+  fireEvent.change(screen.getByLabelText("Workspace name"), { target: { value: " Team library " } });
+  fireEvent.change(screen.getByLabelText("Notification email"), { target: { value: "invalid" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+  assert.equal(document.activeElement, screen.getByLabelText("Notification email"));
+  fireEvent.change(screen.getByLabelText("Notification email"), { target: { value: " team@example.test " } });
+  fireEvent.change(screen.getByLabelText("Digest frequency"), { target: { value: "daily" } });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Receive activity notifications" }));
+  assert.equal(screen.getByLabelText("Digest frequency").disabled, true);
+  assert.equal(screen.getByLabelText("Digest frequency").value, "daily");
+  fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+  fireEvent.submit(screen.getByLabelText("Workspace name").form);
+  assert.equal(saved.length, 1);
+  assert.equal(screen.getByLabelText("Workspace name").matches(":disabled"), true);
+  await act(async () => finish());
+  assert.deepEqual(saved[0], { workspace: "Team library", email: "team@example.test", digest: "daily", notifications: false });
+  assert.match(screen.getByRole("status").textContent, /Settings saved/);
+  fireEvent.change(screen.getByLabelText("Workspace name"), { target: { value: "Unsaved" } });
+  fireEvent.click(screen.getByRole("button", { name: "Discard changes" }));
+  assert.equal(screen.getByLabelText("Workspace name").value, "Team library");
+  fail = true;
+  fireEvent.change(screen.getByLabelText("Workspace name"), { target: { value: "Retry draft" } });
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save settings" })));
+  assert.equal(screen.getByLabelText("Workspace name").value, "Retry draft");
+  assert.match(screen.getByRole("alert").textContent, /changes are retained/);
+  assert.doesNotMatch(screen.getByRole("alert").textContent, /Private server/);
+});
+
+test("confirmation cancels, prevents repeated pending deletion, recovers failures, and focuses the surviving result", async () => {
+  const { exports: { DestructiveConfirmation } } = await example(runnableSource("DestructiveConfirmation"), "DestructiveConfirmation.tsx");
+  const deleted = [];
+  let finish;
+  let fail = true;
+  render(h(DestructiveConfirmation, { onDelete: async id => {
+    deleted.push(id);
+    if (fail) throw new Error("Private server diagnostics");
+    await new Promise(resolve => { finish = resolve; });
+  } }));
+  const trigger = screen.getByRole("button", { name: "Delete draft reading list" });
+  trigger.focus();
+  fireEvent.click(trigger);
+  const dialog = screen.getByRole("dialog", { name: "Delete draft reading list?" });
+  assert.match(document.getElementById(dialog.getAttribute("aria-describedby")).textContent, /cannot be undone/);
+  assert.equal(document.activeElement, screen.getByRole("button", { name: "Keep list" }));
+  fireEvent(dialog, new Event("cancel", { cancelable: true }));
+  await act(async () => {});
+  assert.equal(dialog.open, false);
+  assert.equal(document.activeElement, trigger);
+  assert.deepEqual(deleted, []);
+  fireEvent.click(trigger);
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Confirm delete" })));
+  assert.equal(dialog.open, true);
+  assert.match(screen.getByRole("alert").textContent, /Try again or keep/);
+  fail = false;
+  fireEvent.click(screen.getByRole("button", { name: "Confirm delete" }));
+  fireEvent.click(screen.getByRole("button", { name: "Deleting list..." }));
+  fireEvent(dialog, new Event("cancel", { cancelable: true }));
+  assert.equal(dialog.open, true);
+  assert.equal(screen.getByRole("button", { name: "Keep list" }).disabled, true);
+  assert.deepEqual(deleted, ["draft-reading-list", "draft-reading-list"]);
+  await act(async () => finish());
+  assert.equal(dialog.open, false);
+  assert.equal(screen.queryByRole("button", { name: "Delete draft reading list" }), null);
+  assert.equal(document.activeElement, screen.getByRole("status"));
+  fireEvent.click(screen.getByRole("button", { name: "Reset demo" }));
+  assert.ok(screen.getByRole("button", { name: "Delete draft reading list" }));
 });
 
 test("the documented form validates, submits trimmed values, and preserves drafts on failure", async () => {
@@ -121,34 +216,35 @@ test("the documented form validates, submits trimmed values, and preserves draft
 });
 
 test("the documented table sorts numbers, reverses direction, and does not mutate input", async () => {
-  const { exports: { InvoiceTable } } = await example(blocks[1], "InvoiceTable.tsx");
+  const { exports: { InvoiceTable } } = await example(runnableSource("InvoiceTable"), "InvoiceTable.tsx");
   const invoices = Object.freeze([
     Object.freeze({ id: "b", customer: "Zed", total: 2 }),
     Object.freeze({ id: "a", customer: "Ada", total: 10 }),
+    Object.freeze({ id: "c", customer: "Zed", total: 2 }),
   ]);
   const view = render(h(InvoiceTable, { invoices }));
   const customers = () => [...view.container.querySelectorAll("tbody th")].map(th => th.textContent);
-  assert.deepEqual(customers(), ["Ada", "Zed"]);
+  assert.deepEqual(customers(), ["Ada", "Zed", "Zed"]);
   fireEvent.click(screen.getByRole("button", { name: "Total" }));
-  assert.deepEqual(customers(), ["Zed", "Ada"]);
+  assert.deepEqual(customers(), ["Zed", "Zed", "Ada"]);
   assert.equal(screen.getByRole("columnheader", { name: /Total/ }).getAttribute("aria-sort"), "ascending");
   fireEvent.click(screen.getByRole("button", { name: "Sort total descending" }));
-  assert.deepEqual(customers(), ["Ada", "Zed"]);
+  assert.deepEqual(customers(), ["Ada", "Zed", "Zed"]);
   fireEvent.click(screen.getByRole("button", { name: "Sort customer descending" }));
-  assert.deepEqual(customers(), ["Zed", "Ada"]);
+  assert.deepEqual(customers(), ["Zed", "Zed", "Ada"]);
   assert.equal(view.container.querySelectorAll("th th").length, 0);
   view.rerender(h(InvoiceTable, { invoices: [] }));
   assert.ok(screen.getByText("No invoices available."));
 });
 
 test("the documented filters compose search, removable zero counts, reset, and mounted disclosure state", async () => {
-  const { exports: { DocumentFilters } } = await example(blocks[2], "DocumentFilters.tsx");
+  const { exports: { DocumentFilters } } = await example(runnableSource("DocumentFilters"), "DocumentFilters.tsx");
   render(h(DocumentFilters, { documents: [
     { id: "g", title: "Getting started", category: "guide" },
     { id: "r", title: "API reference", category: "reference" },
   ] }));
   fireEvent.click(screen.getByRole("checkbox", { name: /Guides/ }));
-  assert.equal(screen.getByRole("status").textContent, "1 documents found");
+  assert.equal(screen.getByRole("status").textContent, "1 document found");
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "API" } });
   const selected = screen.getByRole("checkbox", { name: /Guides/ });
   assert.equal(selected.checked, true);
@@ -159,10 +255,15 @@ test("the documented filters compose search, removable zero counts, reset, and m
   assert.equal(selected.checked, true);
   assert.equal(document.activeElement, screen.getByRole("button", { name: "Show filters" }));
   fireEvent.click(selected);
-  assert.equal(screen.getByRole("status").textContent, "1 documents found");
+  assert.equal(screen.getByRole("status").textContent, "1 document found");
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
   fireEvent.click(screen.getByRole("checkbox", { name: /References/ }));
   fireEvent.click(screen.getByRole("checkbox", { name: /All categories/ }));
+  assert.equal(screen.getByRole("status").textContent, "2 documents found");
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "  API  " } });
+  assert.equal(screen.getByRole("status").textContent, "1 document found");
+  fireEvent.click(screen.getByRole("button", { name: "Clear search and filters" }));
+  assert.equal(screen.getByRole("searchbox").value, "");
   assert.equal(screen.getByRole("status").textContent, "2 documents found");
 });
 

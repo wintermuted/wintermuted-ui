@@ -76,6 +76,18 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
+**Recipes / Composition** adds complete settings forms, searchable document
+lists, sortable invoice tables, and destructive confirmations. It imports shared
+showcase modules using public components, not copies. Empty-list/table and
+save/delete-failure stories expose recovery states. Demo state is application-owned
+and resets on remount; no network or persistent storage is used. See
+[`docs/recipes.md`](../../docs/recipes.md) for complete sources and integration limits.
+Recipe stories live in `src/recipes`, separate from `src/stories`' one-public-
+component-per-file catalog contract. They use stable `recipes-*` IDs and are
+registered explicitly in `.storybook/main.ts`; do not relax component coverage
+guards to treat private compositions as public exports. Build/typecheck inputs
+include the shared recipe modules.
+
 The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, and packed-consumer tests remain complementary regression coverage. Visual regression services and CSS-only examples are deferred.
 
 ## Adding stories

@@ -2,7 +2,7 @@ import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
-  stories: ["../src/stories/**/*.stories.tsx"],
+  stories: ["../src/stories/**/*.stories.tsx", "../src/recipes/**/*.stories.tsx"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   refs: {
     "game-of-life": {
