@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `3243b89c0fca8bd018ee8bfa966842b3aa983e5d`.
+Documentation kind: **source**. Source revision: `d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a`.
 - `@wintermuted/ui-theme@2.0.2`
 - `@wintermuted/ui-react@2.0.2`
 - `@wintermuted/ui-react-select@0.1.2`
@@ -69,6 +69,7 @@ Start with the [component selection catalog](./agent-docs/component-catalog.md) 
 - [RankedBarList](./agent-docs/components/RankedBarList.md): Public React component contract.
 - [RefreshAction](./agent-docs/components/RefreshAction.md): Public React component contract.
 - [Select](./agent-docs/components/Select.md): Public React component contract.
+- [Skeleton](./agent-docs/components/Skeleton.md): Public React component contract.
 - [Slider](./agent-docs/components/Slider.md): Public React component contract.
 - [SortableTableHeader](./agent-docs/components/SortableTableHeader.md): Public React component contract.
 - [Spinner](./agent-docs/components/Spinner.md): Public React component contract.

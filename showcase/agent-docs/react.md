@@ -4,11 +4,11 @@
 
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/3243b89c0fca8bd018ee8bfa966842b3aa983e5d/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/3243b89c0fca8bd018ee8bfa966842b3aa983e5d/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -20,7 +20,7 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/3243b89c0fca8bd018ee8bfa966842b3aa983e5d/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -29,7 +29,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/3243b89c0fca8bd018ee8bfa966842b3aa983e5d/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -96,6 +96,7 @@ All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitive
 | `FieldGroup` | Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`, `labelMode` (control by default). Control mode associates a native label with the input. Group mode renders a noninteractive label and merges its ID into the child's aria-labelledby; use for RadioGroup, not label-for on a fieldset. Hint and error render independently and simultaneously; both rendered IDs merge with existing aria-describedby. Omitted IDs are generated. Errors set aria-invalid; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props. Error content can supply alert semantics; no live region is imposed. |
 | `Table` | Native table attributes/ref, optional `responsive` overflow region. Provide a caption or `aria-label`, and native thead/tbody/th scope markup. |
 | `Spinner` | `label` defaults to Loading; status text stays available with reduced motion. |
+| `Skeleton` | Decorative native span with forwarded ref. Required `width` and `height` accept CSS sizes (numeric values are pixels); `shape` is `"rectangle"` (default) or `"circle"` (use equal dimensions), `animated` defaults true. Supports `id`, `title`, `className`, `style`; explicit dimensions override width/height in style. Always `aria-hidden`, empty and noninteractive: no children, role, live region or focus props. Reduced motion disables the pulse without hiding the static footprint. |
 | `ProgressBar` | Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw. |
 | `Accordion` | Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior. |
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
@@ -328,11 +329,48 @@ Optional help can compose the existing Tooltip and Button with a supplied access
 Interactive or map-positioned help remains host-owned. In either case, the help renderer gets
 `LoadStatusHelp` with the exact combined message and tone. CSS is explicitly loaded from the theme;
 no CSS imports, ambient Vite types, or handwritten CSS declarations enter the React package.
+
+## Loading continuity
+
+Use Skeleton only when useful content is not available yet. Choose dimensions
+from the actual layout (including responsive constraints), not random widths.
+Equal width/height makes a circle; unequal dimensions produce an ellipse.
+Skeleton can reserve space, but cannot guarantee zero layout shift when the
+eventual content, fonts or viewport differ.
+
+```tsx
+import { Skeleton, LoadStatus } from "@wintermuted/ui-react";
+
+<LoadStatus issues={[]} loading labels={{ loading: "Loading records", retry: "Retry records" }} />;
+<Skeleton width="100%" height="8rem" />;
+<Skeleton width="3rem" height="3rem" shape="circle" animated={false} />;
+```
+
+Load `styles/components/skeleton.css` plus tokens for modular placeholder CSS.
+LoadStatus needs its own documented styles. Skeleton never announces anything:
+use one named LoadStatus for the group, without an enclosing live region or an
+announcing Spinner icon.
+
+During background refresh, keep the last successful snapshot mounted and readable.
+Do not replace it with Skeleton, dim it, hide it, or put the whole useful region
+inside a busy live region. Use RefreshAction for the request action and LoadStatus
+for the request state. To avoid duplicate recovery controls/announcements, supply
+an error message without `retry` callbacks when RefreshAction owns retry; clear
+the previous error when retry starts. Commit new content on success; on failure
+retain the previous snapshot and explicitly say that it may be stale.
+
+The runnable [showcase recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html)
+and Storybook `Recipes/Loading continuity` share one private example using public
+components. Demo controls settle simulated requests manually, without timers.
+Loading and failures are announced once; completion updates the visible snapshot
+without adding another live region. Applications own fetching, cancellation,
+race protection, snapshot retention, timers, completion announcements and domain
+state. The recipe is not a new public data-loading hook or cache.
 CI generates and checks all public declarations and packed React 18/19 consumers.
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/3243b89c0fca8bd018ee8bfa966842b3aa983e5d/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/d3298bdf42ccc5041c4473ceffaf0b1b9d097d1a/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";
