@@ -11,7 +11,7 @@ Required string `title` rendered as h1; optional `eyebrow`, `description`, decor
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/75541df0644e48afad2107c62630a21a61dbdc9b/packages/ui-react/src/components/PageHeader.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/537aeb4cc62ebde8bd24db27c506a0cc87ac1fea/packages/ui-react/src/components/PageHeader.tsx)
 
 ## Selection and dependencies
 
