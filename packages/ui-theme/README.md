@@ -36,6 +36,9 @@ Context-free React controls reuse the existing `toggle-group.css`, `stat-card.cs
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 `.wm-tooltip-right`; existing defaults and legacy aliases remain intact.
+Checkbox-filter count badges use `--wm-color-text-secondary` against their
+translucent background in both themes; unavailable option labels remain muted.
+Check text contrast again when overriding foreground or surface tokens.
 New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.

@@ -61,7 +61,7 @@
 .wm-checkbox-filter-count {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--wm-color-text-muted);
+  color: var(--wm-color-text-secondary);
   background: rgb(0 0 0 / 7%);
   padding: 0.05rem 0.35rem;
   border-radius: var(--wm-radius-base, 8px);
