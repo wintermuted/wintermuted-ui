@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "sourceRevision": "eeb3618468fb3abe667bab76e17a6d6aed066631",
+  "sourceDirty": false,
+  "packages": {
+    "@wintermuted/ui-theme": {
+      "version": "2.0.2"
+    },
+    "@wintermuted/ui-react": {
+      "version": "2.0.2"
+    },
+    "@wintermuted/ui-react-select": {
+      "version": "0.1.2"
+    },
+    "@wintermuted/showcase": {
+      "version": "0.8.0"
+    }
+  }
+}
