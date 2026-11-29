@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t}from"./iframe-Co_-svUa.js";import{n,t as r}from"./Checkbox-Cvt_HY32.js";import{n as i,t as a}from"./FieldGroup-Co_3Jwbv.js";function o(e){let[,t]=c();return(0,s.jsx)(a,{label:`Accept terms`,hint:`Required before saving.`,children:(0,s.jsx)(r,{...e,onChange:n=>{t({checked:n.currentTarget.checked}),e.onChange?.(n)}})})}var s,c,l,u,d,f,p,m;function h(){return(h=e((()=>{n(),i(),s=t(),{useArgs:c}=__STORYBOOK_MODULE_PREVIEW_API__,{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Components/Forms/Checkbox`,id:`components-checkbox`,component:r,render:o,args:{checked:!1,disabled:!1,required:!0,name:`terms`,value:`accepted`,onChange:l()},argTypes:{checked:{control:`boolean`},disabled:{control:`boolean`},required:{control:`boolean`}}},d={},f={args:{checked:!0,disabled:!0}},p={render:()=>(0,s.jsxs)(`form`,{children:[(0,s.jsx)(a,{label:`Accept terms`,children:(0,s.jsx)(r,{name:`terms`,defaultChecked:!0})}),(0,s.jsx)(`button`,{type:`reset`,children:`Reset preference`})]})},m=[`Playground`,`Disabled`,`Uncontrolled`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: {
+    checked: true,
+    disabled: true
+  }
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  render: () => <form><FieldGroup label="Accept terms"><Checkbox name="terms" defaultChecked /></FieldGroup>
+    <button type="reset">Reset preference</button></form>
+}`,...p.parameters?.docs?.source}}}})))()}h();export{f as Disabled,d as Playground,p as Uncontrolled,m as __namedExportsOrder,u as default};
