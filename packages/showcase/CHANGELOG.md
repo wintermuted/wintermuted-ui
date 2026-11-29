@@ -1,3 +1,13 @@
+## 0.4.0 (2026-11-29)
+
+### 🚀 Features
+
+- **showcase:** add task-oriented agent recipes ([#56](https://github.com/wintermuted/wintermuted-ui/pull/56))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.3.2 (2026-11-28)
 
 ### 🚀 Features
