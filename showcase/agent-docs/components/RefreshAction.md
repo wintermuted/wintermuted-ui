@@ -12,3 +12,7 @@ Required `loading`, `error`, `onRefresh(event)` and `labels: {idle,loading,retry
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/RefreshAction.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#refreshaction) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

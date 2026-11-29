@@ -12,3 +12,7 @@ Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, 
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/LoadStatus.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#loadstatus) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

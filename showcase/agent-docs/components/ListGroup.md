@@ -14,3 +14,7 @@ Related exports in this contract: [ListItem](./ListItem.md), [Nav](./Nav.md).
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/ListGroup.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#listgroup) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

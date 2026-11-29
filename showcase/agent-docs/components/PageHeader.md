@@ -12,3 +12,7 @@ Required string `title` rendered as h1; optional `eyebrow`, `description`, decor
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/PageHeader.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#pageheader) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

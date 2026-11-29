@@ -14,3 +14,7 @@ Related exports in this contract: [CardHeader](./CardHeader.md), [CardBody](./Ca
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/Card.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#card) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

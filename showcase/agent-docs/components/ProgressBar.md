@@ -12,3 +12,7 @@ Native progress element, numeric `value`/`max` (defaults 0/100), accessible `lab
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/ProgressBar.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#progressbar) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

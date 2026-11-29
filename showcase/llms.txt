@@ -20,6 +20,8 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Components
 
+Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
+
 - [Accordion](./agent-docs/components/Accordion.md): Public React component contract.
 - [ActionDisclosure](./agent-docs/components/ActionDisclosure.md): Public React component contract.
 - [Alert](./agent-docs/components/Alert.md): Public React component contract.

@@ -12,3 +12,7 @@ Required `title` and children; optional `headingLevel` 2-6 (default 3), `heading
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/ActionDisclosure.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#actiondisclosure) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

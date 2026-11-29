@@ -12,3 +12,7 @@ Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/src/components/PreviewImage.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#previewimage) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.

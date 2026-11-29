@@ -50,3 +50,7 @@ re-export-only barrel. Nx compiles JavaScript and generated declarations into
 compiled package. Nx Release publishes independent `ui-react-select@X.Y.Z`
 releases, starting at 0.1.0. Configure npm trusted publishing for this package on
 the Auto Release workflow, or authorize the existing `NPM_TOKEN` fallback.
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#multiselect) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
