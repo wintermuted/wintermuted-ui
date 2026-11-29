@@ -1,0 +1,33 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,y as n}from"./iframe-CWj51ENl.js";import{n as r,t as i}from"./Input-D0nGsNXu.js";import{n as a,t as o}from"./Select-ZHvoa5yz.js";import{n as s,t as c}from"./Button-B0tIHLL2.js";import{n as l,t as u}from"./Table-OKlpCMfj.js";import{n as d,t as f}from"./Menu-C52-XA44.js";import{n as p,t as m}from"./ToggleGroup-BWXRbLdr.js";function h({density:e}){let t=(0,g.useId)(),[n,r]=(0,g.useState)(`list`);return(0,_.jsxs)(`section`,{"data-density":e,"aria-label":`${e} workspace`,style:{display:`grid`,gap:`var(--wm-density-gap, var(--wm-space-2))`,maxWidth:`40rem`,paddingBottom:`10rem`},children:[(0,_.jsxs)(`div`,{className:`wm-field`,children:[(0,_.jsx)(`label`,{htmlFor:`${t}-name`,children:`Project name`}),(0,_.jsx)(i,{id:`${t}-name`,defaultValue:`Component library`}),(0,_.jsx)(`span`,{className:`wm-field-hint`,children:`Value and focus are retained when density changes.`})]}),(0,_.jsxs)(`div`,{className:`wm-field`,children:[(0,_.jsx)(`label`,{htmlFor:`${t}-status`,children:`Status`}),(0,_.jsxs)(o,{id:`${t}-status`,defaultValue:`review`,children:[(0,_.jsx)(`option`,{value:`review`,children:`In review`}),(0,_.jsx)(`option`,{value:`published`,children:`Published`})]})]}),(0,_.jsxs)(`div`,{style:{display:`flex`,flexWrap:`wrap`,gap:`var(--wm-density-gap, var(--wm-space-2))`,alignItems:`start`},children:[(0,_.jsx)(c,{onClick:v(),children:`Save project`}),(0,_.jsx)(c,{disabled:!0,children:`Unavailable`}),(0,_.jsx)(c,{size:`sm`,children:`Explicit small size`})]}),(0,_.jsx)(m,{label:`Project view`,value:n,onChange:r,options:[{value:`list`,label:`List`},{value:`board`,label:`Board`}]}),(0,_.jsxs)(u,{"aria-label":`Project status`,children:[(0,_.jsx)(`caption`,{children:`Example projects`}),(0,_.jsx)(`thead`,{children:(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`col`,children:`Project`}),(0,_.jsx)(`th`,{scope:`col`,children:`Status`})]})}),(0,_.jsxs)(`tbody`,{children:[(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`row`,children:`Component library`}),(0,_.jsx)(`td`,{children:`In review`})]}),(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`row`,children:`Documentation with a longer descriptive name`}),(0,_.jsx)(`td`,{children:`Published`})]})]})]}),(0,_.jsx)(f,{label:`Project actions`,items:[{id:`duplicate`,label:`Duplicate project`,onSelect:v()},{id:`archive`,label:`Archive (unavailable)`,disabled:!0},{id:`export`,label:`Export project`,onSelect:v()}]}),(0,_.jsx)(`div`,{"data-density":`comfortable`,children:(0,_.jsx)(c,{children:`Always comfortable`})}),(0,_.jsx)(`div`,{"data-density":`default`,children:(0,_.jsx)(c,{children:`Always original spacing`})})]})}var g,_,v,y,b,x,S,C,w,T;function E(){return(E=e((()=>{g=n(),s(),r(),d(),a(),l(),p(),_=t(),{fn:v}=__STORYBOOK_MODULE_TEST__,y={title:`Components/Data display/Table`,id:`components-table`,component:u,args:{responsive:!0,"aria-label":`Example project status`},argTypes:{responsive:{control:`boolean`},children:{control:!1}},render:e=>(0,_.jsxs)(u,{...e,children:[(0,_.jsx)(`caption`,{children:`Example projects`}),(0,_.jsx)(`thead`,{children:(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`col`,children:`Project`}),(0,_.jsx)(`th`,{scope:`col`,children:`Owner`}),(0,_.jsx)(`th`,{scope:`col`,children:`Status`})]})}),(0,_.jsxs)(`tbody`,{children:[(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`row`,children:`Component library`}),(0,_.jsx)(`td`,{children:`Design systems`}),(0,_.jsx)(`td`,{children:`Published`})]}),(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`row`,children:`Documentation`}),(0,_.jsx)(`td`,{children:`Developer experience`}),(0,_.jsx)(`td`,{children:`In review`})]})]})]})},b={},x={render:e=>(0,_.jsxs)(u,{...e,children:[(0,_.jsx)(`caption`,{children:`Example projects`}),(0,_.jsx)(`thead`,{children:(0,_.jsxs)(`tr`,{children:[(0,_.jsx)(`th`,{scope:`col`,children:`Project`}),(0,_.jsx)(`th`,{scope:`col`,children:`Status`})]})}),(0,_.jsx)(`tbody`,{children:(0,_.jsx)(`tr`,{children:(0,_.jsx)(`td`,{colSpan:2,children:`No projects match your filters.`})})})]})},S={render:()=>(0,_.jsx)(h,{density:`default`}),parameters:{docs:{description:{story:`Original component spacing with nested comfortable and default scopes. Density is CSS-only and independent of the theme toolbar.`}}}},C={render:()=>(0,_.jsx)(h,{density:`compact`}),parameters:{docs:{description:{story:`Scoped compact control heights, table cells, menus and spacing for desktop pointer use. Fonts and focus indicators are unchanged.`}}}},w={render:()=>(0,_.jsx)(h,{density:`comfortable`}),parameters:{docs:{description:{story:`Scoped comfortable spacing for touch-oriented use. Explicit small variants retain their sizes; target widths, neighboring targets and real-device accessibility still need review.`}}}},T=[`Playground`,`Empty`,`DefaultDensity`,`CompactDensity`,`ComfortableDensity`],b.parameters={...b.parameters,docs:{...b.parameters?.docs,source:{originalSource:`{}`,...b.parameters?.docs?.source}}},x.parameters={...x.parameters,docs:{...x.parameters?.docs,source:{originalSource:`{
+  render: args => <Table {...args}><caption>Example projects</caption>
+    <thead><tr><th scope="col">Project</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><td colSpan={2}>No projects match your filters.</td></tr></tbody>
+  </Table>
+}`,...x.parameters?.docs?.source}}},S.parameters={...S.parameters,docs:{...S.parameters?.docs,source:{originalSource:`{
+  render: () => <DensityExample density="default" />,
+  parameters: {
+    docs: {
+      description: {
+        story: "Original component spacing with nested comfortable and default scopes. Density is CSS-only and independent of the theme toolbar."
+      }
+    }
+  }
+}`,...S.parameters?.docs?.source}}},C.parameters={...C.parameters,docs:{...C.parameters?.docs,source:{originalSource:`{
+  render: () => <DensityExample density="compact" />,
+  parameters: {
+    docs: {
+      description: {
+        story: "Scoped compact control heights, table cells, menus and spacing for desktop pointer use. Fonts and focus indicators are unchanged."
+      }
+    }
+  }
+}`,...C.parameters?.docs?.source}}},w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+  render: () => <DensityExample density="comfortable" />,
+  parameters: {
+    docs: {
+      description: {
+        story: "Scoped comfortable spacing for touch-oriented use. Explicit small variants retain their sizes; target widths, neighboring targets and real-device accessibility still need review."
+      }
+    }
+  }
+}`,...w.parameters?.docs?.source}}}})))()}E();export{w as ComfortableDensity,C as CompactDensity,S as DefaultDensity,x as Empty,b as Playground,T as __namedExportsOrder,y as default};
