@@ -101,10 +101,22 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   const workflow = readWorkflow("deploy-showcase-pages");
   const deployJob = workflow.slice(workflow.indexOf("\n  deploy:\n"), workflow.indexOf("\n  publish:\n"));
   const jobSettings = deployJob.slice(0, deployJob.indexOf("\n    steps:\n"));
-  assert.match(jobSettings, /^    if: github\.event_name == 'pull_request' \|\| github\.ref == 'refs\/heads\/main'$/m);
+  assert.match(jobSettings, /github\.event_name != 'workflow_run'.*github\.ref == 'refs\/heads\/main'/);
+  assert.match(jobSettings, /github\.event\.workflow_run\.conclusion == 'success'.*head_repository\.full_name == github\.repository/);
   const publishJob = workflow.slice(workflow.indexOf("\n  publish:\n"));
   assert.match(publishJob, /^    needs: deploy$/m);
   assert.doesNotMatch(publishJob, /always\(\)/);
+});
+
+test("release archives are sealed after publication and refreshed without workflow-token release events", () => {
+  const release = readWorkflow("auto-release");
+  assert.ok(release.indexOf("node scripts/release-publication.mjs") < release.indexOf("node scripts/release-documentation.mjs"));
+  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf("git push --atomic"));
+  assert.ok(release.includes("node scripts/release-documentation.mjs --upload"));
+  assert.doesNotMatch(release, /--clobber/);
+  const deploy = readWorkflow("deploy-showcase-pages");
+  assert.match(deploy, /workflow_run:\n    workflows: \["Auto Release"\]\n    types: \[completed\]\n    branches: \[main\]/);
+  assert.ok(deploy.includes('if [ "${{ github.event_name }}" != "pull_request" ]; then\n            node scripts/stage-release-docs.mjs'));
 });
 
 test("cleanup limits Pages and OIDC permissions to the publication job", () => {

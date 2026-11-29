@@ -4,6 +4,7 @@ import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
+import { documentationIdentity } from "./documentation-identity.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -30,18 +31,18 @@ function section(markdown, heading) {
   return markdown.slice(start, end < 0 ? undefined : end).trim();
 }
 
-function resolveLinks(markdown, source) {
+function resolveLinks(markdown, source, repositoryUrl) {
   return markdown.replace(/(\]\()([^)]+)(\))/g, (match, before, target, after) => {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) return match;
     return `${before}${repositoryUrl}${posix.normalize(posix.join(posix.dirname(source), target))}${after}`;
   });
 }
 
-export function agentDocumentation(root = repositoryRoot) {
+export function agentDocumentation(root = repositoryRoot, identity) {
   const read = (source) => readFileSync(resolve(root, ...source.split("/")), "utf8").replace(/\r\n/g, "\n");
   const files = new Map();
   for (const [name, source] of guides) {
-    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(read(source), source).trim()}\n`);
+    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(read(source), source, repositoryUrl).trim()}\n`);
   }
   const react = read("packages/ui-react/README.md");
   const theming = `${section(react, "Theme preferences and SSR")}\n`;
@@ -105,6 +106,14 @@ ${related.length ? `\nRelated exports in this contract: ${related.map((other) =>
   files.set("agent-docs/components/MultiSelect.md", files.get("agent-docs/select.md"));
   componentLinks.push("- [MultiSelect](./agent-docs/components/MultiSelect.md): Searchable select from @wintermuted/ui-react-select; requires react-select.");
   const catalog = componentCatalog(root, contracts);
+  identity ??= documentationIdentity(root);
+  catalog.documentation = identity;
+  if (identity.kind === "release") {
+    catalog.description = "Component selection catalog for a sealed release snapshot. Package versions and verified npm checksums are in documentation. Relative URLs resolve from this catalog under agent-docs/.";
+    for (const entry of catalog.components) {
+      for (const story of entry.stories.examples) story.url = entry.stories.source;
+    }
+  }
   catalog.referenceNotice = referenceNotice.slice(2);
   files.set("agent-docs/component-catalog.json", `${JSON.stringify(catalog, null, 2)}\n`);
   files.set("agent-docs/component-catalog.md", `${referenceNotice}\n\n${catalogMarkdown(catalog)}`);
@@ -128,7 +137,16 @@ ${css.importPlan.snippet ? `\`\`\`js\n${css.importPlan.snippet}\n\`\`\`\n` : ""}
 
 React components do not inject CSS. Native Select belongs to @wintermuted/ui-react; MultiSelect belongs to @wintermuted/ui-react-select and requires react-select. Applications own routing, data fetching, and domain state.
 
-These documents describe this deployment's source revision, not confirmation that an API is available in a published npm version. Check the installed package's exports and declarations before using an API.
+${identity.kind === "release" ? "These documents are a sealed release snapshot whose package artifacts matched downloadable npm publications." : "These documents describe this deployment's source revision, not confirmation that an API is available in a published npm version."} Check the installed package's exports and declarations before using an API.
+
+## Version identity
+
+Documentation kind: **${identity.kind}**. Source revision: \`${identity.sourceRevision}\`${identity.sourceDirty ? " (working tree modified; links identify the base commit, not uncommitted edits)" : ""}.
+${Object.entries(identity.packages).map(([name, data]) => `- \`${name}@${data.version}\``).join("\n")}
+
+[Machine-readable identity](./agent-docs/documentation.json) records the complete independently versioned combination${identity.kind === "release" ? " and verified npm content checksums" : "; manifest versions are not npm publication evidence"}.
+
+[Released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) lists preserved snapshots. Match every installed Wintermuted package version, not just the showcase version; if no exact combination exists, do not substitute latest documentation as a version match.
 
 ## Guides
 
@@ -146,6 +164,16 @@ ${componentLinks.join("\n")}
 
 ${recipes.map(([name, heading]) => `- [${heading}](./agent-docs/recipes/${name}.md): Complete imports and application-owned state.`).join("\n")}
 `);
+  files.set("agent-docs/documentation.json", `${JSON.stringify(identity, null, 2)}\n`);
+  const pinnedUrl = repositoryUrl.replace("/main/", `/${identity.sourceRevision}/`);
+  for (const [filename, content] of files) {
+    files.set(filename, content.replaceAll(repositoryUrl, pinnedUrl));
+  }
+  if (identity.kind === "release") {
+    for (const [filename, content] of files) {
+      if (filename.endsWith(".md")) files.set(filename, `${content}\n> Release snapshot: \`${identity.releaseTag}\`, source \`${identity.sourceRevision}\`. Package versions and registry checksums are recorded in [documentation identity](${filename.includes("/components/") || filename.includes("/recipes/") ? "../" : "./"}documentation.json). Storybook is not archived here; use pinned source links instead of assuming a live Storybook example matches this release.\n`);
+    }
+  }
   return files;
 }
 

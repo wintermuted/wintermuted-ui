@@ -32,12 +32,14 @@ function fixture(t) {
 test("production publishes both validated sites and preserves PR previews", (t) => {
   const options = fixture(t);
   options.write(resolve(options.pagesDir, "previews/pr-7/storybook/index.html"));
+  options.write(resolve(options.pagesDir, "releases/showcase-1.0.0/showcase/llms.txt"), "immutable");
   options.write(resolve(options.pagesDir, "obsolete.html"));
   stagePages(options);
   assert.equal(readFileSync(resolve(options.pagesDir, "showcase/index.html"), "utf8"), "showcase");
   assert.ok(existsSync(resolve(options.pagesDir, "storybook/iframe.html")));
   assert.ok(existsSync(resolve(options.pagesDir, "storybook/index.json")));
   assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/storybook/index.html")));
+  assert.equal(readFileSync(resolve(options.pagesDir, "releases/showcase-1.0.0/showcase/llms.txt"), "utf8"), "immutable");
   assert.equal(readFileSync(resolve(options.pagesDir, ".git"), "utf8"), "gitdir: preserved");
   assert.ok(existsSync(resolve(options.pagesDir, ".nojekyll")));
   assert.ok(!existsSync(resolve(options.pagesDir, "obsolete.html")));

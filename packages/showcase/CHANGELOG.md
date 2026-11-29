@@ -1,3 +1,13 @@
+## 0.6.0 (2026-11-29)
+
+### 🚀 Features
+
+- **showcase:** preserve verified versioned agent documentation ([#63](https://github.com/wintermuted/wintermuted-ui/pull/63))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.5.1 (2026-11-29)
 
 This was a version bump only for showcase to align it with other projects, there were no code changes.

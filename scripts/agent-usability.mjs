@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "@babel/parser";
+import { syntax, walk } from "./source-inspection.mjs";
 
 export const tasks = [
   {
@@ -27,7 +27,6 @@ export const tasks = [
   },
 ];
 
-const syntax = source => parse(source, { sourceType: "module", plugins: ["jsx", "typescript"] }).program;
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const manifests = new Map(["ui-theme", "ui-react", "ui-react-select"].map(name => {
   const manifest = JSON.parse(read(`packages/${name}/package.json`));
@@ -54,15 +53,6 @@ for (const [name, manifest] of manifests) {
       }
     }
     exportsByPath.set(path, names);
-  }
-}
-
-function walk(node, visit) {
-  if (!node || typeof node !== "object") return;
-  if (Array.isArray(node)) return node.forEach(child => walk(child, visit));
-  if (node.type) visit(node);
-  for (const [key, value] of Object.entries(node)) {
-    if (!["loc", "start", "end", "extra"].includes(key)) walk(value, visit);
   }
 }
 

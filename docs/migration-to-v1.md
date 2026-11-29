@@ -4,6 +4,11 @@
 
 For the package boundaries behind this change, see [Architecture](architecture.md). Maintainers should follow the [release runbook](releases.md) before announcing availability.
 
+For actionable read-only import/peer diagnostics, use [consumer migration
+diagnostics](consumer-diagnostics.md). Historical version examples below describe
+the original split, not current installed compatibility or npm availability;
+the diagnostic reports distinguish source references from submitted installed manifests.
+
 **Release ordering:** wait until both 1.0.0 packages are published before upgrading a React application. Do not upgrade only the theme while retaining its old React imports. Until then, keep the existing 0.x theme version.
 
 ## CSS-only applications

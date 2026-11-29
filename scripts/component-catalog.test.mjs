@@ -7,9 +7,10 @@ import { test } from "node:test";
 import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
+import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
-const catalog = (root) => JSON.parse(agentDocumentation(root).get("agent-docs/component-catalog.json"));
+const catalog = (root) => JSON.parse(agentDocumentation(root, root ? documentationIdentity(repositoryRoot) : undefined).get("agent-docs/component-catalog.json"));
 const component = (data, name) => data.components.find((entry) => entry.name === name);
 const required = (data, name) => component(data, name).props.required.map((prop) => prop.name);
 
@@ -73,7 +74,7 @@ test("story links match the official CSF index and retain the deployment at prod
   const data = catalog();
   const indexed = new Map();
   for (const entry of data.components) {
-    const source = entry.stories.source.split("/blob/main/")[1];
+    const source = entry.stories.source.split(`/blob/${data.documentation.sourceRevision}/`)[1];
     if (!indexed.has(source)) {
       const csf = loadCsf(readFileSync(resolve(repositoryRoot, source), "utf8"), { makeTitle: (title) => title }).parse();
       indexed.set(source, new Set(csf.stories.map((story) => story.id)));

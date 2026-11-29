@@ -168,8 +168,8 @@ export function componentCatalog(root, contracts) {
         contract = contracts.get(name);
         props = propsFor(name, source, interfaces, interfaceSource);
       }
-      entries.push({ name, package: manifest.name, importPath: manifest.name, purpose, props,
-        css: { aggregate: `${theme.name}/index.css`,
+      entries.push({ name, package: manifest.name, packageVersion: manifest.version, importPath: manifest.name, purpose, props,
+        css: { package: theme.name, packageVersion: theme.version, aggregate: `${theme.name}/index.css`,
           modular: modular.length ? [`${theme.name}/styles/tokens.css`, ...modular] : [],
           transitive: [...transitive],
           importPlan: stylesheetImports(css, modular),
@@ -206,7 +206,7 @@ ${catalog.components.map((entry) => `## ${entry.name}
 
 ${entry.purpose}
 
-Import \`${entry.name}\` from \`${entry.importPath}\`.
+Import \`${entry.name}\` from \`${entry.importPath}\` (version \`${entry.packageVersion}\`); CSS package version: \`${entry.css.packageVersion}\`.
 
 **Required library props:** ${entry.props.required.length ? entry.props.required.map((prop) => `\`${prop.name}: ${prop.type}\``).join("; ") : "None."}
 
