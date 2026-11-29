@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/aa0ee43db3d8c78585790fc306cc49c22da00f4b/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/ee34948e4917db2b27e77de8f045a3a9cc453a3b/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/aa0ee43db3d8c78585790fc306cc49c22da00f4b/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/ee34948e4917db2b27e77de8f045a3a9cc453a3b/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -64,6 +64,12 @@ aggregate theme. Load tokens and button CSS when importing these sheets individu
 base CSS is optional for document defaults. `load-status.css` imports `spinner.css`,
 which owns `.wm-sr-only`, so help-mode announcements stay visually hidden with modular imports.
 RefreshAction uses button CSS alone.
+`popover.css` owns the non-modal `.wm-popover` top-layer surface and its
+`.wm-popover-anchor`. Load tokens and button CSS for a default React trigger,
+plus each composed control's stylesheet. The aggregate and modular exports
+include this sheet; application/React code owns opening, positioning and focus.
+The panel retains DOM ancestry for scoped tokens and density, uses a bounded
+scrollable surface, and has a visible keyboard focus outline.
 The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
 themes without changing the existing warning color or Button/Accordion defaults.
 
@@ -76,6 +82,25 @@ Controls retain native semantics and visible focus/invalid/disabled states;
 toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
+
+## Skeleton placeholders
+
+Load tokens and `@wintermuted/ui-theme/styles/components/skeleton.css`, or the
+complete theme. `.wm-skeleton` is a block with a token-derived neutral background
+and small radius. Set explicit width/height in application CSS; it does not
+infer content size. `.wm-skeleton-circle` uses a 50% radius (equal dimensions make
+a circle). `.wm-skeleton-animated` adds a pulse; reduced motion removes animation
+without removing the static placeholder.
+
+```html
+<span class="wm-skeleton" aria-hidden="true" style="width: 100%; height: 8rem"></span>
+```
+
+Keep placeholders empty, noninteractive and hidden from assistive technology.
+Announce loading once outside the placeholder group. Retain useful content
+during background refresh instead of replacing it. Explicit dimensions can
+reserve layout space, but do not guarantee zero layout shift. See the
+[loading continuity recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html).
 
 ## Scoped density
 
@@ -153,7 +178,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/aa0ee43db3d8c78585790fc306cc49c22da00f4b/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/ee34948e4917db2b27e77de8f045a3a9cc453a3b/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -200,4 +225,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/aa0ee43db3d8c78585790fc306cc49c22da00f4b/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/ee34948e4917db2b27e77de8f045a3a9cc453a3b/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

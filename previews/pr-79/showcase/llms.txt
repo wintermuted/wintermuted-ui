@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `aa0ee43db3d8c78585790fc306cc49c22da00f4b`.
+Documentation kind: **source**. Source revision: `ee34948e4917db2b27e77de8f045a3a9cc453a3b`.
 - `@wintermuted/ui-theme@2.0.2`
 - `@wintermuted/ui-react@2.0.2`
 - `@wintermuted/ui-react-select@0.1.2`
@@ -62,12 +62,14 @@ Start with the [component selection catalog](./agent-docs/component-catalog.md) 
 - [Nav](./agent-docs/components/Nav.md): Public React component contract.
 - [NumberStepper](./agent-docs/components/NumberStepper.md): Public React component contract.
 - [PageHeader](./agent-docs/components/PageHeader.md): Public React component contract.
+- [Popover](./agent-docs/components/Popover.md): Public React component contract.
 - [PreviewImage](./agent-docs/components/PreviewImage.md): Public React component contract.
 - [ProgressBar](./agent-docs/components/ProgressBar.md): Public React component contract.
 - [RadioGroup](./agent-docs/components/RadioGroup.md): Public React component contract.
 - [RankedBarList](./agent-docs/components/RankedBarList.md): Public React component contract.
 - [RefreshAction](./agent-docs/components/RefreshAction.md): Public React component contract.
 - [Select](./agent-docs/components/Select.md): Public React component contract.
+- [Skeleton](./agent-docs/components/Skeleton.md): Public React component contract.
 - [Slider](./agent-docs/components/Slider.md): Public React component contract.
 - [SortableTableHeader](./agent-docs/components/SortableTableHeader.md): Public React component contract.
 - [Spinner](./agent-docs/components/Spinner.md): Public React component contract.
