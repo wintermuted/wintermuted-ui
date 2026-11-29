@@ -32,7 +32,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        order: ["Components", ["Actions", "Forms", "Layout", "Navigation", "Data display", "Feedback", "Overlays", "Theming"]],
+        order: ["Foundations", ["Semantic colors", "Typography", "Spacing", "Density", "Token usage"], "Components", ["Actions", "Forms", "Layout", "Navigation", "Data display", "Feedback", "Overlays", "Theming"]],
       },
     },
   },
