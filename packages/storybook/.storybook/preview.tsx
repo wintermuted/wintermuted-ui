@@ -1,6 +1,7 @@
 import { useLayoutEffect, type ReactNode } from "react";
 import type { Preview } from "@storybook/react-vite";
 import { applyTheme, type ResolvedTheme } from "@wintermuted/ui-react/theme";
+import { viewports } from "../src/viewports";
 import "@wintermuted/ui-theme/index.css";
 import "./preview.css";
 
@@ -29,6 +30,7 @@ const preview: Preview = {
     layout: "padded",
     controls: { expanded: true },
     backgrounds: { disable: true },
+    viewport: { options: viewports },
     options: {
       storySort: {
         method: "alphabetical",

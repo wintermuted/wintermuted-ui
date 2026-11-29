@@ -15,3 +15,13 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const TitleOnly: Story = { args: { description: undefined, action: undefined } };
 export const LongTitle: Story = { args: { title: "Shared documents and reference materials for the entire organization" } };
+export const Narrow: Story = {
+  args: LongTitle.args,
+  globals: { viewport: { value: "narrow", isRotated: false } },
+  parameters: { docs: { description: { story: "390px Canvas: the long title wraps and the action remains reachable without horizontal scrolling." } } },
+};
+export const Wide: Story = {
+  args: LongTitle.args,
+  globals: { viewport: { value: "wide", isRotated: false } },
+  parameters: { docs: { description: { story: "1280px Canvas: the same title, description and action use the available horizontal space." } } },
+};
