@@ -55,6 +55,7 @@ check covering the change; source tests do not require a package build.
 | Showcase page registration/navigation | `node --test tests/showcase.test.js` |
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
+| Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 
 Use `npm test` for broader behavior coverage and `npm run test:browser` for the
 native browser suite. `npm run test:pack` requires compiled React artifacts from

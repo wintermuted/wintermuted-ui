@@ -37,6 +37,8 @@ jobs:
       - name: Preview Nx Release without publishing
         run: npm run release -- --dry-run
       - run: npx playwright install --with-deps chromium
+      - name: Check Storybook keyboard interactions and accessibility
+        run: npm run test:storybook
       - run: npm run test:browser
       - name: Verify packed packages, copied starter builds and SSR hydration, and bundler/NodeNext consumers
         run: npm run test:consumers -- --react-major=${{ matrix.react }}

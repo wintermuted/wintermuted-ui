@@ -76,7 +76,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
-The Accessibility panel provides manual inspection, not an automated accessibility gate. Existing unit, native browser, and packed-consumer tests remain the regression suite. Automated story interaction tests, visual regression services, and CSS-only examples are deferred.
+The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, and packed-consumer tests remain complementary regression coverage. Visual regression services and CSS-only examples are deferred.
 
 ## Adding stories
 
@@ -101,6 +101,24 @@ npm run storybook:build
 ```
 
 Output is written to `dist/packages/storybook`. Leave builds, lint, and typechecks to CI. Storybook is private, excluded from Nx Release, and is not published to npm or attached to package releases.
+
+## Automated interaction and accessibility checks
+
+The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
+
+`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+
+axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
+
+For permitted local behavioral verification, start the development server using the command above, then in a separate PowerShell terminal run:
+
+```powershell
+$env:STORYBOOK_TEST_URL = "http://127.0.0.1:6006/"; npm run test:storybook
+```
+
+The override must include the Storybook base path and trailing slash. Without it, the command requires CI-built output under `dist/packages/storybook`; do not build locally just to run these checks. Chromium must already be installed (otherwise run `npx playwright install chromium`). No browser window opens and no saved consumer preferences are touched.
+
+To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
 
 ## GitHub Pages publishing
 
