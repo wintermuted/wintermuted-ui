@@ -156,6 +156,14 @@ requires the explicit pinned-container baseline review described below.
 
 ## Adding stories
 
+**Recipes / Content stress** supplies long illustrative copy, a measured 200%
+rem-based text enlargement fixture, and a bounded 200-record document library.
+It reuses Composition / EmptyList. See the [content-stress guide](content-stress.md)
+for exact 320px reflow conditions, browser assertions, count-contrast regression,
+axe manual-review findings, and the distinction from real page/text-only zoom.
+The checks run with `npm run test:storybook`; existing IDs and visual matrices
+remain unchanged.
+
 Add a typed `*.stories.tsx` file under `src/stories` with a `Components/<section>/<Component>` title and stable `components-<component>` ID. Reuse an existing sidebar section when it fits. Import components from `@wintermuted/ui-react`, MultiSelect from `@wintermuted/ui-react-select`, and theme helpers from `@wintermuted/ui-react/theme`.
 
 Use typed CSF metadata (`satisfies Meta<...>`) and `StoryObj`, supply accessible labels, and add explicit controls for props that docgen cannot infer from primitive wrappers or generic components. Use `useArgs` from `storybook/preview-api` in rendered examples when interaction must update Controls, and `fn` from `storybook/test` for observable callbacks. Theme CSS and preview spacing are shared centrally; keep production styling in the theme package.
