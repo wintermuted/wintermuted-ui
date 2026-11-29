@@ -18,9 +18,11 @@ const guides = [
   ["recipes", "docs/recipes.md", "Task-oriented recipes with complete imports and application-owned state"],
 ];
 const recipes = [
+  ["settings-form", "Build a complete settings form"],
   ["validated-form", "Build a validated form"],
   ["sortable-table", "Create a sortable table"],
   ["responsive-filters", "Add responsive filters"],
+  ["destructive-confirmation", "Confirm a destructive action"],
   ["dark-mode-ssr", "Initialize dark mode with SSR"],
 ];
 
@@ -40,14 +42,18 @@ function resolveLinks(markdown, source, repositoryUrl) {
 
 export function agentDocumentation(root = repositoryRoot, identity) {
   const read = (source) => readFileSync(resolve(root, ...source.split("/")), "utf8").replace(/\r\n/g, "\n");
+  const recipeSource = read("docs/recipes.md").replace(/<!-- recipe-source: (\w+) -->/g, (_, name) => {
+    assert.ok(["SettingsForm", "DestructiveConfirmation"].includes(name), `Unknown runnable recipe: ${name}`);
+    const source = read(`packages/showcase/src/examples/recipes/${name}.tsx`).trim();
+    return `\`\`\`tsx\nimport "@wintermuted/ui-theme/index.css";\n${source}\n\`\`\``;
+  });
   const files = new Map();
   for (const [name, source] of guides) {
-    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(read(source), source, repositoryUrl).trim()}\n`);
+    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(name === "recipes" ? recipeSource : read(source), source, repositoryUrl).trim()}\n`);
   }
   const react = read("packages/ui-react/README.md");
   const theming = `${section(react, "Theme preferences and SSR")}\n`;
   files.set("agent-docs/theming.md", theming);
-  const recipeSource = read("docs/recipes.md");
   for (const [name, heading] of recipes) {
     files.set(`agent-docs/recipes/${name}.md`, `# ${heading}
 
@@ -55,7 +61,7 @@ ${referenceNotice}
 
 Install \`@wintermuted/ui-react\`, \`@wintermuted/ui-theme\`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-${section(recipeSource, heading).replace(/^## .+\n/, "").trim()}
+${resolveLinks(section(recipeSource, heading).replace(/^## .+\n/, "").trim(), "docs/recipes.md", repositoryUrl)}
 
 ## References
 

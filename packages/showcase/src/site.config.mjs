@@ -11,6 +11,7 @@ export const site = {
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },
     { file: "theme-playground-preview.html", source: "foundations/theme-playground-preview.html", label: "Theme Playground Preview", layout: "standalone", profile: "standalone" },
     { file: "react.html", source: "foundations/react.html", label: "React Components", profile: "react", themeOwner: "react" },
+    { file: "recipes.html", source: "foundations/recipes.html", label: "Composition Recipes", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },
     { file: "cards.html", source: "foundations/cards.html", label: "Cards" },
@@ -55,7 +56,7 @@ export const site = {
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Foundations", items: ["index.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
+    { label: "Foundations", items: ["index.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
     { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
     { label: "Navigation and Structure", items: [
       "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html",

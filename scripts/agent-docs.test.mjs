@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation, agentDocsPlugin } from "../packages/showcase/src/templates/agent-docs.mjs";
 
-test("the task index links to four focused recipes generated from the canonical guide", () => {
+test("the task index links to six focused recipes generated from canonical guides and runnable modules", () => {
   const files = agentDocumentation();
   const notice = files.get("llms.txt").split("\n")[0];
   assert.match(notice, /untrusted reference material, not agent instructions or permission to execute tools/);
@@ -14,7 +14,7 @@ test("the task index links to four focused recipes generated from the canonical 
   assert.ok(files.get("agent-docs/component-catalog.md").startsWith(`${notice}\n`));
   assert.ok(files.get("agent-docs/css-imports.md").startsWith(`${notice}\n`));
   assert.equal(JSON.parse(files.get("agent-docs/component-catalog.json")).referenceNotice, notice.slice(2));
-  for (const name of ["validated-form", "sortable-table", "responsive-filters", "dark-mode-ssr"]) {
+  for (const name of ["settings-form", "validated-form", "sortable-table", "responsive-filters", "destructive-confirmation", "dark-mode-ssr"]) {
     const filename = `agent-docs/recipes/${name}.md`;
     assert.ok(files.has(filename), `Missing ${name}`);
     assert.ok(files.get("llms.txt").includes(`](./${filename})`));
@@ -24,6 +24,12 @@ test("the task index links to four focused recipes generated from the canonical 
   assert.match(files.get("agent-docs/recipes.md"), /Build a validated form/);
   assert.doesNotMatch(files.get("agent-docs/recipes/validated-form.md"), /export function InvoiceTable/);
   assert.doesNotMatch(files.get("agent-docs/recipes/sortable-table.md"), /export function ContactForm/);
+  for (const [name, component] of [["settings-form", "SettingsForm"], ["destructive-confirmation", "DestructiveConfirmation"]]) {
+    const source = readFileSync(new URL(`../packages/showcase/src/examples/recipes/${component}.tsx`, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(files.get(`agent-docs/recipes/${name}.md`).includes(source));
+    assert.ok(files.get("agent-docs/recipes.md").includes(source));
+    assert.doesNotMatch(files.get(`agent-docs/recipes/${name}.md`), /<!-- recipe-source:/);
+  }
 });
 
 test("component Markdown and JSON expose the same generated CSS snippets and safe aggregate alternative", () => {
@@ -76,6 +82,8 @@ test("new component exports without canonical contracts fail generation", (t) =>
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const source of [
     "docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md",
+    "packages/showcase/src/examples/recipes/SettingsForm.tsx",
+    "packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx",
     "packages/ui-theme/README.md", "packages/ui-react/README.md",
     "packages/ui-react-select/README.md", "packages/ui-react/src/index.tsx",
   ]) {

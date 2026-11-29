@@ -1,0 +1,13 @@
+export const documents = [
+  { id: "getting-started", title: "Getting started with your workspace", category: "guide" },
+  { id: "sharing", title: "Sharing a reading list", category: "guide" },
+  { id: "shortcuts", title: "Keyboard shortcuts reference", category: "reference" },
+  { id: "preferences", title: "Notification preferences reference", category: "reference" },
+] as const;
+
+export const invoices = [
+  { id: "inv-104", customer: "Willow Studio", total: 240 },
+  { id: "inv-102", customer: "Cedar Workshop", total: 85.5 },
+  { id: "inv-103", customer: "Maple Collective", total: 120 },
+  { id: "inv-101", customer: "Cedar Workshop", total: 120 },
+] as const;

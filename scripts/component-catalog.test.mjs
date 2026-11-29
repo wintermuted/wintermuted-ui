@@ -18,6 +18,7 @@ function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of ["docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md",
+    "packages/showcase/src/examples/recipes",
     "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",
     "packages/ui-react-select/src", "packages/ui-react-select/package.json", "packages/ui-react-select/README.md",
     "packages/ui-theme/styles", "packages/ui-theme/index.css", "packages/ui-theme/package.json", "packages/ui-theme/README.md",

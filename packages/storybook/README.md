@@ -81,6 +81,18 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
+**Recipes / Composition** adds complete settings forms, searchable document
+lists, sortable invoice tables, and destructive confirmations. It imports shared
+showcase modules using public components, not copies. Empty-list/table and
+save/delete-failure stories expose recovery states. Demo state is application-owned
+and resets on remount; no network or persistent storage is used. See
+[`docs/recipes.md`](../../docs/recipes.md) for complete sources and integration limits.
+Recipe stories live in `src/recipes`, separate from `src/stories`' one-public-
+component-per-file catalog contract. They use stable `recipes-*` IDs and are
+registered explicitly in `.storybook/main.ts`; do not relax component coverage
+guards to treat private compositions as public exports. Build/typecheck inputs
+include the shared recipe modules.
+
 The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services and standalone CSS-only component examples are deferred.
 
 Table's density stories demonstrate default, compact desktop, comfortable
@@ -116,6 +128,12 @@ Output is written to `dist/packages/storybook`. Leave builds, lint, and typechec
 The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
 
 `tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+
+Recipe cases also cover settings validation/save/discard, mobile combined filters
+and removable zero counts, numeric sorting, destructive cancellation/focus return,
+surviving result focus, persistence failures, and empty states. Scans wait for finite
+CSS transitions to settle so re-enabled controls are checked at their steady-state
+opacity; infinite animations do not block the scanner.
 
 axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
 

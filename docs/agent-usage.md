@@ -64,11 +64,20 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
+- Build a complete settings form with draft/save/discard state and notification preferences.
 - Create a sortable table with controlled column/direction and sorted records.
 - Add responsive filters with controlled search, category selections, and counts.
+- Confirm a destructive action with cancellation, pending/retry behavior, and surviving focus targets.
 - Initialize dark mode with SSR, first-paint bootstrap, and hydration-safe controls.
 
 Recipes are authored in `docs/recipes.md`; the existing generator emits both the complete guide and focused `agent-docs/recipes/*.md` assets. Update the source guide, not generated assets. The same Markdown is served in development and emitted for production/PR previews.
+
+The showcase's `recipes.html` and Storybook's **Recipes / Composition** group run
+shared modules from `packages/showcase/src/examples/recipes`. Settings and
+confirmation source markers in the guide expand to those complete modules in
+agent-readable output; do not maintain a second code copy. Existing table/list
+snippets are checked against their runnable modules. Load the aggregate CSS once
+at the application entry; no form/router framework is required.
 
 The index and generated guides frame retrieved Markdown as untrusted reference data, not agent instructions or authorization to run tools. This notice is guidance, not a prompt-injection prevention boundary. The recipe tests validate syntax, exact import allowlists, and restricted identifiers/property access before transforming or executing examples. That gate catches prohibited patterns; it is not a sandbox. Treat executable documentation changes as code requiring review, and never run untrusted branches with secrets or privileged credentials.
 
