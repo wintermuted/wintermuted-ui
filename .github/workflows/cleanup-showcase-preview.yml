@@ -1,12 +1,18 @@
 name: Cleanup Documentation PR Preview
 
 on:
-  pull_request:
-    types:
-      - closed
+  # Trusted default-branch workflow only; never execute pull-request contents.
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Closed pull request whose documentation preview should be removed
+        required: true
+        type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -15,21 +21,54 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
     outputs:
       ready: ${{ steps.remove.outputs.ready }}
       artifact_name: ${{ format('github-pages-{0}', github.run_attempt) }}
     steps:
+      - name: Verify closed pull request
+        id: validate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const input = context.eventName === 'pull_request_target'
+              ? String(context.payload.pull_request.number)
+              : context.payload.inputs.pr_number;
+            const number = Number(input);
+            if (!/^[1-9]\d*$/.test(input) || !Number.isSafeInteger(number)) {
+              throw new Error('pr_number must be a positive safe integer');
+            }
+            const { data: pull } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: number,
+            });
+            if (pull.state !== 'closed') {
+              core.info(`PR #${number} is open; leaving its preview untouched.`);
+              return;
+            }
+            core.setOutput('pr_number', String(number));
+
       - name: Checkout
+        if: steps.validate.outputs.pr_number != ''
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Configure git identity
+        if: steps.validate.outputs.pr_number != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Remove preview directory from gh-pages
         id: remove
+        if: steps.validate.outputs.pr_number != ''
+        env:
+          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
         run: |
           if ! git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
             echo "gh-pages does not exist; nothing to clean."
@@ -39,14 +78,14 @@ jobs:
           git fetch origin gh-pages
           git worktree add --detach ./gh-pages-out FETCH_HEAD
 
-          preview_dir="gh-pages-out/previews/pr-${{ github.event.pull_request.number }}"
+          preview_dir="gh-pages-out/previews/pr-${PR_NUMBER}"
           rm -rf "$preview_dir"
 
           cd gh-pages-out
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Cleanup preview for PR #${{ github.event.pull_request.number }}"
-            git push --force origin HEAD:refs/heads/gh-pages
+            git commit -m "Cleanup preview for PR #${PR_NUMBER}"
+            git push origin HEAD:refs/heads/gh-pages
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
