@@ -1,3 +1,13 @@
+## 0.5.0 (2026-11-29)
+
+### 🚀 Features
+
+- **showcase:** generate agent component selection catalog ([#57](https://github.com/wintermuted/wintermuted-ui/pull/57))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.4.0 (2026-11-29)
 
 ### 🚀 Features

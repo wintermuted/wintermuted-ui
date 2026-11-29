@@ -1,3 +1,13 @@
+## 0.1.2 (2026-11-29)
+
+### 🚀 Features
+
+- **packages:** ship consumer agent guidance ([#58](https://github.com/wintermuted/wintermuted-ui/pull/58))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.1.1 (2026-11-29)
 
 This was a version bump only for ui-react-select to align it with other projects, there were no code changes.
