@@ -11,6 +11,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Copy a complete CSS-only, React, or SSR application | [Minimal consumer starters](../starters/README.md) |
 | Check integration code produced by agent chat | [Agent usability evaluation](agent-usability.md) |
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
+| Diagnose removed imports, peers, and package combinations | [Consumer migration diagnostics](consumer-diagnostics.md) |
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
 | Evaluate shared-component migrations across consumer projects | [Component consolidation plan](component-consolidation-plan.md) |
 | Extend tokens, CSS layers, or component styles | [Theme architecture](../packages/ui-theme/docs/architecture.md) |
