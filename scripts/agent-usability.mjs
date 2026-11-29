@@ -13,14 +13,14 @@ export const tasks = [
   },
   {
     id: "native-select",
-    prompt: "Write a complete React TSX module using Wintermuted UI for a controlled native single-choice select named Status. Offer Open and Closed, initially Open, and update the selection when changed. Include the stylesheet import.",
+    prompt: "Write a complete React TSX module using Wintermuted UI for a controlled native single-choice select named Status. Offer Open with value open and Closed with value closed, initially select Open with state value open, and update the selection when changed. Include the stylesheet import.",
     component: "Select",
     package: "@wintermuted/ui-react",
     label: "Status",
   },
   {
     id: "searchable-multi-select",
-    prompt: "Write a complete React TSX module using Wintermuted UI for a controlled searchable multiple-choice picker named Departments. Offer Engineering and Design, start with no selections, and update the selections when changed. Include the stylesheet import.",
+    prompt: "Write a complete React TSX module using Wintermuted UI for a controlled searchable multiple-choice picker named Departments. Offer Engineering with value engineering and Design with value design, start with no selections, and update the selections when changed. Include the stylesheet import.",
     component: "MultiSelect",
     package: "@wintermuted/ui-react-select",
     label: "Departments",
@@ -113,7 +113,8 @@ export function evaluate(taskId, candidate) {
         }
       }
       if (node.specifiers.length === 0 && ["@wintermuted/ui-theme", "@wintermuted/ui-theme/index.css"].includes(path)) css = true;
-    } else if (path !== "react" && !(path === "react-select" && node.importKind === "type")) {
+    } else if (path !== "react" && !(path === "react-select" && (node.importKind === "type" ||
+        (node.specifiers.length > 0 && node.specifiers.every(specifier => specifier.importKind === "type"))))) {
       fail("unsupported", `External/local import is not evaluated: ${path}`);
     }
     for (const specifier of node.specifiers) {
@@ -274,14 +275,38 @@ export function evaluateSubmission(submission) {
   };
 }
 
+export function redactReport(report) {
+  return {
+    ...report,
+    submission: {
+      kind: report.submission.kind,
+      documentationRevision: report.submission.documentationRevision,
+      model: report.submission.model,
+      samples: report.submission.samples.map(sample => ({
+        id: sample.id,
+        taskId: sample.taskId,
+        candidate: "[REDACTED]",
+        referenceText: "[REDACTED]",
+        ...(Object.hasOwn(sample, "rawAnswer") ? { rawAnswer: "[REDACTED]" } : {}),
+      })),
+    },
+  };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    if (process.argv.length !== 3) throw new Error("Usage: node scripts/agent-usability.mjs <submission.json|--tasks>");
-    if (process.argv[2] === "--tasks") {
+    const args = process.argv.slice(2);
+    const includeRaw = args.includes("--include-raw");
+    const inputs = args.filter(argument => argument !== "--include-raw");
+    if (inputs.length !== 1 || args.length !== (includeRaw ? 2 : 1) ||
+        (inputs[0].startsWith("--") && inputs[0] !== "--tasks") || (inputs[0] === "--tasks" && includeRaw)) {
+      throw new Error("Usage: node scripts/agent-usability.mjs <submission.json> [--include-raw] | --tasks");
+    }
+    if (inputs[0] === "--tasks") {
       console.log(JSON.stringify(tasks.map(({ id, prompt }) => ({ id, prompt })), null, 2));
     } else {
-      const report = evaluateSubmission(JSON.parse(readFileSync(process.argv[2], "utf8")));
-      console.log(JSON.stringify(report, null, 2));
+      const report = evaluateSubmission(JSON.parse(readFileSync(inputs[0], "utf8")));
+      console.log(JSON.stringify(includeRaw ? report : redactReport(report), null, 2));
       if (report.results.some(result => !result.staticChecksPassed)) process.exitCode = 1;
     }
   } catch (error) {
