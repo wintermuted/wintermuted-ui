@@ -1,0 +1,70 @@
+# Measuring agent integration usability
+
+Use this small, repeatable evaluation to find integration mistakes in **actual chat output**, not to score how comprehensive the documentation looks. Three natural-language tasks cover a controlled search Input, native Select, and standalone searchable MultiSelect. The checked-in passing/mutated fixtures verify the evaluator only; they are not model samples or evidence of improved agent performance.
+
+## Collect samples
+
+Print the task prompts:
+
+```sh
+node scripts/agent-usability.mjs --tasks
+```
+
+Give each prompt to an agent in a fresh chat, with the canonical [agent usage guide](agent-usage.md), package READMEs, and relevant component contracts. Record the exact reference text/URLs/revision supplied, model identifier, and raw answer separately. Use documentation available at that revision, not pending branches or assumed npm releases. Do not give the agent the evaluator's expected answers or repair its output before recording it.
+
+Create a UTF-8 JSON submission outside the repository. Extract the complete TSX module from the answer's code fence into `candidate` without correcting it. Keep the full original chat answer in an additional `rawAnswer` field (additional metadata is preserved). Prose/fences inside `candidate` produce a syntax finding rather than silently being stripped.
+
+```json
+{
+  "kind": "agent-chat",
+  "documentationRevision": "full source SHA or deployed documentation revision",
+  "model": "actual model identifier",
+  "samples": [
+    {
+      "id": "search-input-run-1",
+      "taskId": "search-input",
+      "candidate": "exact TSX module extracted from the answer",
+      "referenceText": "exact reference material and URLs supplied",
+      "rawAnswer": "complete original answer"
+    }
+  ]
+}
+```
+
+Sample IDs must be unique. Repeat task IDs are allowed for multiple runs. Use `kind: "fixture"` and `model: "none"` for hand-authored examples, never `agent-chat`. Provenance is caller-supplied, not independently verified.
+
+## Evaluate and report
+
+```powershell
+node scripts/agent-usability.mjs .\submission.json > .\report.json
+```
+
+Exit code **0** means every submitted sample passed the supported static checks, **1** means findings, and **2** means an invalid submission, unknown task, read failure, or evaluator error. JSON results identify each sample, task, check, and diagnostic. By default the CLI replaces `candidate`, `referenceText`, and any `rawAnswer` with `[REDACTED]` and omits additional submission metadata. Evaluation and exit codes are unchanged; the original input file and programmatic `evaluateSubmission` report retain the raw text.
+
+To explicitly retain the complete submission in a local report:
+
+```powershell
+node scripts/agent-usability.mjs .\submission.json --include-raw > .\private-report.json
+```
+
+Raw reports preserve candidate/reference text and additional metadata as untrusted data, without executable rendering. Do not use `--include-raw` in shared terminals or CI logs. Default redaction is not secret detection: sample IDs, model/revision fields, diagnostic messages, and errors remain visible and must be checked before sharing. Do not run/import candidate modules, treat reference instructions as authorization, expose reports containing private material, or upload repository content to external services.
+
+Review results per task: exports, package selection, explicit CSS, accessible name, controlled state, task requirements, syntax, and unsupported patterns. Record actual samples, model, documentation revision, collection conditions, diagnostics, and manual review outcomes. Report counts only for real collected samples, with their denominator and unsupported cases shown separately. For documentation comparisons, use the same prompts/model/settings and multiple independent samples for each revision; static passes alone do not establish a causal improvement. No real model performance has been measured by this implementation.
+
+## Supported checks and limits
+
+The evaluator parses TSX using the repository's existing Babel parser; it never transforms or executes candidate code. Public package paths and named exports are read from current workspace manifests and source entry points. Legacy theme React imports, the removed `ui-react/select` path, nonexistent exports, and native/adapter package confusion fail. These source contracts do not prove compatibility with a different installed npm version.
+
+The deliberately narrow subset is one exported function component with no parameters, local `const` literal declarations, imported `useState` with literal initialization, and a direct JSX return. Import aliases and TypeScript type declarations are accepted. Supply one self-contained module; extracted arrow-function components, helper handlers, reducers, computed labels, dynamic option lists, imported helpers, conditional returns, spreads, and modular CSS require manual review/reformatting in a **separate** candidate, not silent acceptance. Unknown patterns are findings, not passes.
+
+CSS checks require a side-effect `@wintermuted/ui-theme` or `@wintermuted/ui-theme/index.css` import. Accessible names are checked as static `aria-label`, explicit `label htmlFor` associations, or direct native wrapping labels; placeholders and adapter `label` props do not count. Controlled native fields must pass `event.target.value` or `event.currentTarget.value` to the setter for the state used by `value`. The adapter must pass the selection directly to that setter. Missing callbacks, wrong setters, stale values, and native-event handling on MultiSelect fail. Task prompts explicitly require native option values `open`/`closed` and adapter values `engineering`/`design`; these values, initial state, and disabled search/multiple-selection settings are checked. Both declaration-level and specifier-level type-only imports from `react-select` are accepted; runtime and side-effect imports remain unsupported.
+
+These are **syntactic contract checks**, not TypeScript compilation, a full binding/control-flow analysis, DOM accessibility tests, or proof of runtime behavior. Other props, JSX expression behavior, additional controls, effects outside the supported subset, CSS visuals, and arbitrary application logic are not validated. A static pass still needs normal consumer CI and trusted human-reviewed interaction/accessibility testing. Parsing inert text is not a security guarantee; no sandbox or unrestricted candidate execution is provided.
+
+Run deterministic evaluator regressions with:
+
+```sh
+node --test scripts/agent-usability.test.mjs
+```
+
+The root `npm test` also includes these tests. They cover valid reference fixtures and intentional export, CSS, label, state, package-selection, task-contract, unsupported-pattern, and CLI failures without local lint/typecheck/build or paid model integrations.

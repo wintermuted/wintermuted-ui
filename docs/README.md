@@ -8,6 +8,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | --- | --- |
 | Contribute changes with any coding agent | [Contributor guide](../AGENTS.md) |
 | Integrate components through agent chat | [Agent usage and documentation](agent-usage.md) |
+| Check integration code produced by agent chat | [Agent usability evaluation](agent-usability.md) |
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
 | Evaluate shared-component migrations across consumer projects | [Component consolidation plan](component-consolidation-plan.md) |

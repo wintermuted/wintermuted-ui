@@ -2,6 +2,8 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+
 ## CSS-only applications
 
 ```sh
