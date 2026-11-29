@@ -53,7 +53,8 @@ Machine-readable JSON stores exact integer bytes; summaries use KB (1024 bytes)
 or MB (1024 KB). A limit is inclusive; even one byte above fails.
 
 Boundary guards inspect raw resolution requests before externalization and
-resolved modules during bundling. CSS/helper entries reject React; all non-select
+resolved modules during bundling. CSS/helper entries reject React, and CSS
+rejects the React package even through its React-free helper; all non-select
 entries reject react-select and the adapter; the adapter rejects core; React and
 helper entries reject implicit CSS. Unresolved imports fail normally. Button and
 interactive library bundles must be smaller than the full barrel, and Button
@@ -71,7 +72,7 @@ URL, lockfile SHA-256, package versions and packed-tarball SHA-256 hashes.
 `scripts/package-size-budgets.json` holds explicit limits and the reviewed
 baseline totals/provenance. CI never edits it. Every run retains `report.json`, `summary.md`,
 and emitted files in the `package-sizes-<full revision>` artifact for 30 days.
-Failures also retain `failure.txt`; absent compiled exports, invalid config,
+Measurement failures also retain `failure.txt`; absent compiled exports, invalid config,
 missing/tampered output, and excess size fail instead of skipping. Job summaries
 show actual/budget sizes and deltas from the baseline. Artifacts can be downloaded
 to compare code and module lists before approval. This is comparison with a fixed
@@ -81,9 +82,10 @@ Enforcing runs also retain the exact `budgets.json` used and `comparison.json`
 
 ## Deliberate review/update process
 
-Initial limits came from [production collection run 46320997236](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320997236)
-at `9d5d322fb83d83da2fdebb3a1996efae295f33e7`; downloaded file hashes and
-raw/compressed sizes were verified. Library contributions and the small helper
+Initial limits came from [reproducible production run 46321494942](https://github.com/wintermuted/wintermuted-ui/actions/runs/46321494942)
+at `90a8e32a7479f9d38d1047561b7e95aaace6a430`; both downloaded output sets,
+file hashes and raw/compressed sizes were verified identical. This superseded
+the preliminary collection's random scratch-path comments. Library contributions and the small helper
 receive 15% headroom for focused implementation changes. CSS and peer-inclusive
 cases receive 10% to flag transfer/dependency growth earlier. Each metric rounds
 up to the next 64-byte boundary (less than 0.0625 KB additional allowance).

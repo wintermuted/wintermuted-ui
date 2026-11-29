@@ -143,6 +143,7 @@ test("boundary guards run on raw external imports and resolved modules, includin
     }
   }
   assert.throws(() => checkBoundary(find("select-library"), "@wintermuted/ui-react"), /must not depend on core/);
+  assert.throws(() => checkBoundary(find("theme-aggregate"), "@wintermuted/ui-react/theme"), /theme must not depend/);
   assert.throws(() => checkBoundary(find("core-button-library"), "./styles.css"), /inject CSS/);
   checkBoundary(find("select-library"), "react-select");
   checkBoundary(find("core-button-library"), "react/jsx-runtime");

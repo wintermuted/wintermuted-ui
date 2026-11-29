@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "baseline": {
-    "revision": "9d5d322fb83d83da2fdebb3a1996efae295f33e7",
-    "runUrl": "https://github.com/wintermuted/wintermuted-ui/actions/runs/46320997236",
+    "revision": "90a8e32a7479f9d38d1047561b7e95aaace6a430",
+    "runUrl": "https://github.com/wintermuted/wintermuted-ui/actions/runs/46321494942",
     "environment": {
       "node": "v22.23.5",
       "platform": "linux",
@@ -30,14 +30,14 @@
     "cases": [
       { "id": "theme-aggregate", "totals": { "raw": 99235, "gzip": 12875, "brotli": 11193 } },
       { "id": "theme-modular", "totals": { "raw": 22687, "gzip": 3072, "brotli": 2660 } },
-      { "id": "core-button-library", "totals": { "raw": 597, "gzip": 381, "brotli": 330 } },
+      { "id": "core-button-library", "totals": { "raw": 599, "gzip": 379, "brotli": 326 } },
       { "id": "core-button-consumer", "totals": { "raw": 2253, "gzip": 966, "brotli": 834 } },
-      { "id": "core-interactive-library", "totals": { "raw": 7458, "gzip": 2664, "brotli": 2356 } },
-      { "id": "core-interactive-consumer", "totals": { "raw": 9733, "gzip": 3326, "brotli": 2939 } },
-      { "id": "theme-helper", "totals": { "raw": 1307, "gzip": 582, "brotli": 489 } },
-      { "id": "select-library", "totals": { "raw": 2083, "gzip": 714, "brotli": 609 } },
+      { "id": "core-interactive-library", "totals": { "raw": 7466, "gzip": 2661, "brotli": 2354 } },
+      { "id": "core-interactive-consumer", "totals": { "raw": 9739, "gzip": 3324, "brotli": 2926 } },
+      { "id": "theme-helper", "totals": { "raw": 1309, "gzip": 580, "brotli": 482 } },
+      { "id": "select-library", "totals": { "raw": 2085, "gzip": 712, "brotli": 605 } },
       { "id": "select-consumer", "totals": { "raw": 128093, "gzip": 37431, "brotli": 31984 } },
-      { "id": "core-all-library", "totals": { "raw": 46865, "gzip": 12658, "brotli": 11169 } }
+      { "id": "core-all-library", "totals": { "raw": 46939, "gzip": 12659, "brotli": 11164 } }
     ]
   },
   "rationale": "Observed production CI output at the recorded revision/run, verified against retained file hashes. Library contributions and the small React-free helper receive 15% headroom for focused implementation changes; aggregate/modular CSS and peer-inclusive consumers receive 10% to catch dependency and transfer growth earlier. Each metric is rounded up to the next 64-byte boundary, adding less than 0.0625 KB beyond the percentage. All limits are explicit and finite; these initial limits are not automatic approval for future increases.",
@@ -51,6 +51,6 @@
     "theme-helper": { "raw": 1536, "gzip": 704, "brotli": 576 },
     "select-library": { "raw": 2432, "gzip": 832, "brotli": 704 },
     "select-consumer": { "raw": 140928, "gzip": 41216, "brotli": 35200 },
-    "core-all-library": { "raw": 53952, "gzip": 14592, "brotli": 12864 }
+    "core-all-library": { "raw": 54016, "gzip": 14592, "brotli": 12864 }
   }
 }

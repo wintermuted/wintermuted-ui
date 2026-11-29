@@ -197,6 +197,9 @@ export function checkBoundary(definition, id, importer = "") {
   if (definition.kind === "select" && has("@wintermuted/ui-react")) {
     throw new Error(`${definition.id}: adapter must not depend on core: ${id} from ${importer}`);
   }
+  if (definition.kind === "css" && has("@wintermuted/ui-react")) {
+    throw new Error(`${definition.id}: theme must not depend on the React package: ${id} from ${importer}`);
+  }
   if (["css", "helper"].includes(definition.kind) && (has("react") || has("react-dom"))) {
     throw new Error(`${definition.id}: React-free entry imports React: ${id} from ${importer}`);
   }
