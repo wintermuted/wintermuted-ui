@@ -65,15 +65,25 @@ The report records the actual Node/Vite/peer versions, source revision, CI run
 URL, lockfile SHA-256, package versions and packed-tarball SHA-256 hashes.
 
 `scripts/package-size-budgets.json` holds explicit limits and the reviewed
-baseline report. CI never edits it. Every run retains `report.json`, `summary.md`,
+baseline totals/provenance. CI never edits it. Every run retains `report.json`, `summary.md`,
 and emitted files in the `package-sizes-<full revision>` artifact for 30 days.
 Failures also retain `failure.txt`; absent compiled exports, invalid config,
 missing/tampered output, and excess size fail instead of skipping. Job summaries
 show actual/budget sizes and deltas from the baseline. Artifacts can be downloaded
 to compare code and module lists before approval. This is comparison with a fixed
 reviewed baseline, not an automatically fetched previous green run.
+Enforcing runs also retain the exact `budgets.json` used and `comparison.json`
+(schema version, current/baseline revisions, pass status, and failure list).
 
 ## Deliberate review/update process
+
+Initial limits came from [production collection run 46320997236](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320997236)
+at `9d5d322fb83d83da2fdebb3a1996efae295f33e7`; downloaded file hashes and
+raw/compressed sizes were verified. Library contributions and the small helper
+receive 15% headroom for focused implementation changes. CSS and peer-inclusive
+cases receive 10% to flag transfer/dependency growth earlier. Each metric rounds
+up to the next 64-byte boundary (less than 0.0625 KB additional allowance).
+These are finite initial allowances, not permission to expand limits later.
 
 1. Inspect the failed case's raw/gzip/Brotli delta, emitted code, module list,
    dependency/lockfile changes and the existing packed-consumer boundary checks.

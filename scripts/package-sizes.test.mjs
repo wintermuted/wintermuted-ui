@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -36,7 +36,12 @@ function fixture(directory) {
     }),
   };
   const config = {
-    schemaVersion: 1, baseline: structuredClone(report), rationale: "Reviewed finite headroom",
+    schemaVersion: 1, baseline: {
+      revision: report.revision, runUrl: report.runUrl,
+      environment: { ...report.environment }, lockSha256: report.lockSha256,
+      packages: structuredClone(report.packages),
+      cases: report.cases.map(row => ({ id: row.id, totals: { ...row.totals } })),
+    }, rationale: "Reviewed finite headroom",
     limits: Object.fromEntries(report.cases.map(row => [row.id, { ...row.totals }])),
   };
   return { report, config };
@@ -54,6 +59,7 @@ test("exact complete report and inclusive budget boundaries, one byte over fails
     assert.match(failure, new RegExp(`theme-aggregate ${metric}:`));
     assert.match(failure, /KB budget/);
     assert.match(failure, /require review/);
+    assert.match(failure, /\+0\.001 KB/);
   }
 });
 
@@ -160,6 +166,14 @@ test("a button bundle retaining unrelated implementations fails even if total si
   assert.throws(() => compare(report, config), /unrelated core components/);
 });
 
+test("a changed measurement tool or peer environment requires explicit baseline review", () => {
+  const { report, config } = fixture();
+  report.environment.vite = "next";
+  report.lockSha256 = "d".repeat(64);
+  assert.match(compare(report, config)[0], /Measurement environment vite changed/);
+  assert.match(summary(report, config), /Lockfile changed/);
+});
+
 test("transfer sizes and human-readable comparison shape are explicit", () => {
   assert.deepEqual(transferSizes(""), { raw: 0, gzip: 0, brotli: 0 });
   assert.equal(transferSizes("test").raw, 4);
@@ -171,4 +185,13 @@ test("transfer sizes and human-readable comparison shape are explicit", () => {
   assert.equal(markdown.split("\n").filter(line => /^\| (theme|core|select)/.test(line)).length, cases.length);
   assert.match(markdown, /0\.02 KB \/ 0\.02 KB \(\+0\.00 KB\)/);
   assert.match(markdown, /actions\/runs\/1/);
+});
+
+test("checked-in budgets validate and ordinary PR/push checks cannot choose collection-only mode", () => {
+  validateBudgets(JSON.parse(readFileSync(new URL("./package-size-budgets.json", import.meta.url), "utf8")));
+  const workflow = readFileSync(new URL("../.github/workflows/package-sizes.yml", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.match(workflow, /name: Enforce reviewed package size budgets\n\s+if: github\.event_name != 'workflow_dispatch' \|\| inputs\.collect_only != true\n\s+run: npm run size:measure\n/);
+  assert.match(workflow, /name: Collect non-gating evidence for manual review\n\s+if: github\.event_name == 'workflow_dispatch' && inputs\.collect_only == true\n\s+run: npm run size:measure -- --collect/);
+  assert.match(workflow, /if: always\(\)/);
+  assert.match(workflow, /if-no-files-found: error/);
 });

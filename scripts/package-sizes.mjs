@@ -48,12 +48,11 @@ export function transferSizes(content) {
 }
 
 export function formatSize(bytes) {
-  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(2)} MB` : `${(bytes / 1024).toFixed(2)} KB`;
+  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+    : `${(bytes / 1024).toFixed(bytes > 0 && bytes < 10 ? 3 : 2)} KB`;
 }
 
-export function validateReport(report) {
-  keys(report, ["schemaVersion", "revision", "runUrl", "environment", "lockSha256", "packages", "cases"], "report");
-  assert.equal(report.schemaVersion, 1);
+function validateEvidence(report) {
   assert.match(report.revision, /^[a-f0-9]{40,64}$/);
   assert.match(report.runUrl, /^https:\/\/github\.com\/wintermuted\/wintermuted-ui\/actions\/runs\/\d+$/);
   keys(report.environment, ["node", "platform", "arch", "vite", "react", "reactDom", "reactSelect"], "environment");
@@ -65,6 +64,12 @@ export function validateReport(report) {
     assert.ok(typeof value.version === "string" && value.version.length > 0);
     digest(value.tarballSha256, "tarballSha256");
   }
+}
+
+export function validateReport(report) {
+  keys(report, ["schemaVersion", "revision", "runUrl", "environment", "lockSha256", "packages", "cases"], "report");
+  assert.equal(report.schemaVersion, 1);
+  validateEvidence(report);
   assert.equal(report.cases.length, cases.length, "Report must contain the complete import matrix");
   for (const [index, definition] of cases.entries()) {
     const row = report.cases[index];
@@ -100,7 +105,16 @@ export function validateReport(report) {
 export function validateBudgets(config) {
   keys(config, ["schemaVersion", "baseline", "rationale", "limits"], "budgets");
   assert.equal(config.schemaVersion, 1);
-  validateReport(config.baseline);
+  keys(config.baseline, ["revision", "runUrl", "environment", "lockSha256", "packages", "cases"], "baseline");
+  validateEvidence(config.baseline);
+  assert.equal(config.baseline.cases.length, cases.length);
+  for (const [index, definition] of cases.entries()) {
+    const row = config.baseline.cases[index];
+    keys(row, ["id", "totals"], "baseline case");
+    assert.equal(row.id, definition.id);
+    sizes(row.totals, `baseline ${row.id}`);
+    assert.ok(row.totals.raw > 0, "Baseline output must be nonempty");
+  }
   assert.ok(typeof config.rationale === "string" && config.rationale.length > 0);
   keys(config.limits, cases.map(row => row.id), "limits");
   for (const row of config.baseline.cases) {
@@ -128,6 +142,11 @@ export function compare(report, config) {
   validateReport(report);
   validateBudgets(config);
   const failures = [];
+  for (const key of Object.keys(report.environment)) {
+    if (report.environment[key] !== config.baseline.environment[key]) {
+      failures.push(`Measurement environment ${key} changed from ${config.baseline.environment[key]} to ${report.environment[key]}; collect and review new evidence before updating the baseline.`);
+    }
+  }
   for (const row of report.cases) for (const metric of metrics) {
     const limit = config.limits[row.id][metric];
     if (row.totals[metric] > limit) failures.push(`${row.id} ${metric}: ${formatSize(row.totals[metric])} > ${formatSize(limit)} budget (+${formatSize(row.totals[metric] - limit)}). Inspect emitted files/modules; budget increases require review.`);
@@ -148,6 +167,10 @@ export function summary(report, config) {
   const lines = ["# Package import sizes", "", `Revision: \`${report.revision}\``, "", `[CI evidence](${report.runUrl})`, "",
     "KB = 1024 bytes. Each cell is current / budget (delta from reviewed baseline).", "",
     "| Import | Mode | Raw KB | Gzip KB | Brotli KB |", "| --- | --- | --- | --- | --- |"];
+  if (config && report.lockSha256 !== config.baseline.lockSha256) {
+    lines.splice(6, 0, "**Lockfile changed**: inspect dependency changes alongside these sizes.", "");
+  }
+  if (!config) lines.splice(6, 0, "**Collection-only evidence: budgets were not enforced.**", "");
   for (const row of report.cases) {
     const baseline = config?.baseline.cases.find(value => value.id === row.id);
     lines.push(`| ${row.id} | ${row.mode} | ${metrics.map(metric => {
@@ -298,6 +321,7 @@ async function main() {
   const report = await measure(root, output);
   const config = args[0] === "--collect" ? undefined
     : validateBudgets(JSON.parse(readFileSync(join(root, "scripts", "package-size-budgets.json"), "utf8")));
+  if (config) writeFileSync(join(output, "budgets.json"), `${JSON.stringify(config, null, 2)}\n`);
   verifyArtifacts(report, output);
   const markdown = summary(report, config);
   writeFileSync(join(output, "summary.md"), markdown);
@@ -308,6 +332,10 @@ async function main() {
   }
   if (config) {
     const failures = compare(report, config);
+    writeFileSync(join(output, "comparison.json"), `${JSON.stringify({
+      schemaVersion: 1, revision: report.revision, baselineRevision: config.baseline.revision,
+      passed: failures.length === 0, failures,
+    }, null, 2)}\n`);
     assert.equal(failures.length, 0, failures.join("\n"));
   }
 }

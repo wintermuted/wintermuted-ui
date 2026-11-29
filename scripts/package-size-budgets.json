@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "revision": "9d5d322fb83d83da2fdebb3a1996efae295f33e7",
+    "runUrl": "https://github.com/wintermuted/wintermuted-ui/actions/runs/46320997236",
+    "environment": {
+      "node": "v22.23.5",
+      "platform": "linux",
+      "arch": "x64",
+      "vite": "8.3.8",
+      "react": "19.3.1",
+      "reactDom": "19.3.1",
+      "reactSelect": "5.10.2"
+    },
+    "lockSha256": "6214aaddbb535264a4cc1e3943b6d6ca2c8d866363f7bde845003408c7438be8",
+    "packages": {
+      "ui-theme": {
+        "version": "2.0.2",
+        "tarballSha256": "6b3d8c3bcd2aed9019ccb31ddd10898cdf4893f0709dff917bf1ea198a25cf4f"
+      },
+      "ui-react": {
+        "version": "2.0.2",
+        "tarballSha256": "76d6b5cc91e94833015754209a2cbdc932a6f851c5de554ccf516cece99fa5b7"
+      },
+      "ui-react-select": {
+        "version": "0.1.2",
+        "tarballSha256": "228ecd601aacbc2915ece88ba1a79b13a50c63a95de08a49e20c6dacb5c03782"
+      }
+    },
+    "cases": [
+      { "id": "theme-aggregate", "totals": { "raw": 99235, "gzip": 12875, "brotli": 11193 } },
+      { "id": "theme-modular", "totals": { "raw": 22687, "gzip": 3072, "brotli": 2660 } },
+      { "id": "core-button-library", "totals": { "raw": 597, "gzip": 381, "brotli": 330 } },
+      { "id": "core-button-consumer", "totals": { "raw": 2253, "gzip": 966, "brotli": 834 } },
+      { "id": "core-interactive-library", "totals": { "raw": 7458, "gzip": 2664, "brotli": 2356 } },
+      { "id": "core-interactive-consumer", "totals": { "raw": 9733, "gzip": 3326, "brotli": 2939 } },
+      { "id": "theme-helper", "totals": { "raw": 1307, "gzip": 582, "brotli": 489 } },
+      { "id": "select-library", "totals": { "raw": 2083, "gzip": 714, "brotli": 609 } },
+      { "id": "select-consumer", "totals": { "raw": 128093, "gzip": 37431, "brotli": 31984 } },
+      { "id": "core-all-library", "totals": { "raw": 46865, "gzip": 12658, "brotli": 11169 } }
+    ]
+  },
+  "rationale": "Observed production CI output at the recorded revision/run, verified against retained file hashes. Library contributions and the small React-free helper receive 15% headroom for focused implementation changes; aggregate/modular CSS and peer-inclusive consumers receive 10% to catch dependency and transfer growth earlier. Each metric is rounded up to the next 64-byte boundary, adding less than 0.0625 KB beyond the percentage. All limits are explicit and finite; these initial limits are not automatic approval for future increases.",
+  "limits": {
+    "theme-aggregate": { "raw": 109184, "gzip": 14208, "brotli": 12352 },
+    "theme-modular": { "raw": 24960, "gzip": 3392, "brotli": 2944 },
+    "core-button-library": { "raw": 704, "gzip": 448, "brotli": 384 },
+    "core-button-consumer": { "raw": 2496, "gzip": 1088, "brotli": 960 },
+    "core-interactive-library": { "raw": 8640, "gzip": 3072, "brotli": 2752 },
+    "core-interactive-consumer": { "raw": 10752, "gzip": 3712, "brotli": 3264 },
+    "theme-helper": { "raw": 1536, "gzip": 704, "brotli": 576 },
+    "select-library": { "raw": 2432, "gzip": 832, "brotli": 704 },
+    "select-consumer": { "raw": 140928, "gzip": 41216, "brotli": 35200 },
+    "core-all-library": { "raw": 53952, "gzip": 14592, "brotli": 12864 }
+  }
+}
