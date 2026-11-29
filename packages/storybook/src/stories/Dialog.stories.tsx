@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
-import { fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Button, Dialog } from "@wintermuted/ui-react";
 
 type DialogProps = ComponentProps<typeof Dialog>;
@@ -59,4 +59,34 @@ export const CustomCloseAction: Story = {
   render: CustomCloseExample,
   args: { title: "Preferences", titleId: "storybook-preferences-title" },
   parameters: { docs: { description: { story: "titleId labels the native dialog through its heading. closeAction replaces the default button; supply an accessible name and wire its handler to the same controlled close callback." } } },
+};
+
+const interactionClose = fn<() => void>();
+
+export const OpenAndClose: Story = {
+  args: { onClose: interactionClose },
+  parameters: {
+    test: { restoreMocks: false },
+    docs: { description: { story: "Replay opening, closing, and reopening the controlled native modal in Interactions. Escape and native Tab containment remain covered by the separate Playwright keyboard checks; simulated Escape does not trigger the browser's native dialog cancel behavior." } },
+  },
+  play: async ({ args, canvas, userEvent, step }) => {
+    interactionClose.mockClear();
+    const trigger = canvas.getByRole("button", { name: "Open dialog" });
+    for (const [index, label] of ["Open and close the modal", "Reopen after the controlled close"].entries()) {
+      await step(label, async () => {
+        await userEvent.click(trigger);
+        const dialog = await canvas.findByRole("dialog", { name: "Project details" });
+        await expect(dialog).toBeVisible();
+        await expect(dialog.matches(":modal")).toBe(true);
+        const close = canvas.getByRole("button", { name: "Close dialog" });
+        await expect(close).toHaveFocus();
+        await userEvent.click(close);
+        await waitFor(async () => {
+          await expect(canvas.queryByRole("dialog")).not.toBeInTheDocument();
+          await expect(trigger).toHaveFocus();
+        });
+        await expect(args.onClose).toHaveBeenCalledTimes(index + 1);
+      });
+    }
+  },
 };

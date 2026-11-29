@@ -5,10 +5,71 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import {
+  FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, UPDATE_STORY_ARGS,
+  STORY_FINISHED, STORY_RENDER_PHASE_CHANGED, UNHANDLED_ERRORS_WHILE_PLAYING,
+} from "storybook/internal/core-events";
 
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
+
+async function observePlay(page, storyId) {
+  await page.addInitScript(({ storyId, events }) => {
+    const state = () => ({ played: false, result: null, errors: [], updates: [] });
+    window.wmStorybookPlay = state();
+    // Attach before the first render so fast plays and caught assertion errors cannot be missed.
+    Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+      configurable: true,
+      set(channel) {
+        Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+          configurable: true, writable: true, value: channel,
+        });
+        channel.on(events.phase, ({ storyId: id, newPhase }) => {
+          if (id === storyId && newPhase === "played") window.wmStorybookPlay.played = true;
+        });
+        channel.on(events.finished, result => {
+          // useArgs rerenders can finish while the outer play is still running.
+          if (result.storyId === storyId && (window.wmStorybookPlay.played || result.status === "error")) {
+            window.wmStorybookPlay.result = result;
+          }
+        });
+        for (const event of [events.exception, events.unhandled]) {
+          channel.on(event, error => {
+            window.wmStorybookPlay.errors.push(error);
+            window.wmStorybookPlay.result = { status: "error" };
+          });
+        }
+        channel.on(events.args, ({ storyId: id, updatedArgs }) => {
+          if (id === storyId) window.wmStorybookPlay.updates.push({ value: updatedArgs.value, open: updatedArgs.open });
+        });
+      },
+    });
+  }, {
+    storyId,
+    events: {
+      phase: STORY_RENDER_PHASE_CHANGED, finished: STORY_FINISHED,
+      exception: PLAY_FUNCTION_THREW_EXCEPTION, unhandled: UNHANDLED_ERRORS_WHILE_PLAYING,
+      args: UPDATE_STORY_ARGS,
+    },
+  });
+}
+
+async function completedPlay(page) {
+  await page.waitForFunction(() => window.wmStorybookPlay?.result != null);
+  const state = await page.evaluate(() => window.wmStorybookPlay);
+  assert.deepEqual(state.errors, [], `Storybook play failed: ${JSON.stringify(state.errors)}`);
+  assert.equal(state.result.status, "success", `Storybook play result: ${JSON.stringify(state.result)}`);
+  assert.equal(state.played, true, "Storybook must execute the complete play, not just render");
+  return state;
+}
+
+async function replay(page, storyId) {
+  await page.evaluate(({ event, storyId }) => {
+    window.wmStorybookPlay = { played: false, result: null, errors: [], updates: [] };
+    window.__STORYBOOK_ADDONS_CHANNEL__.emit(event, { storyId });
+  }, { event: FORCE_REMOUNT, storyId });
+}
 
 async function focused(locator) {
   assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
@@ -34,6 +95,44 @@ async function accessible(page, state) {
 }
 
 const checks = [
+  ...[
+    ["components-tabs--controlled-interaction", "value", "overview", "settings"],
+    ["components-dialog--open-and-close", "open", false, true],
+  ].map(([id, arg, initial, changed]) => ({
+    id,
+    play: true,
+    async run(page, theme) {
+      for (const attempt of ["initial play", "replay"]) {
+        if (attempt === "replay") await replay(page, id);
+        const state = await completedPlay(page);
+        assert.ok(state.updates.some(update => update[arg] === changed), `${attempt}: controlled arg changed`);
+        assert.equal(state.updates.at(-1)?.[arg], initial, `${attempt}: controlled arg restored`);
+        await accessible(page, `${id} ${attempt}`);
+      }
+      if (arg === "value" && theme === "light") {
+        // Exercise Storybook's caught-play-error path, not only uncaught pageerror events.
+        await page.evaluate(() => {
+          const story = window.__STORYBOOK_PREVIEW__.currentRender.story;
+          window.wmOriginalPlay = story.playFunction;
+          story.playFunction = async context => {
+            await window.wmOriginalPlay(context);
+            throw new Error("Intentional play failure probe");
+          };
+        });
+        try {
+          await replay(page, id);
+          await assert.rejects(completedPlay(page), /Intentional play failure probe/);
+        } finally {
+          await page.evaluate(() => {
+            window.__STORYBOOK_PREVIEW__.currentRender.story.playFunction = window.wmOriginalPlay;
+            delete window.wmOriginalPlay;
+          });
+        }
+        await replay(page, id);
+        await completedPlay(page);
+      }
+    },
+  })),
   ...["compact", "comfortable"].map(density => ({
     id: `components-table--${density}-density`,
     async run(page) {
@@ -291,6 +390,7 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
             page.setDefaultTimeout(5000);
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
+            if (check.play) await observePlay(page, check.id);
             const url = new URL("iframe.html", base);
             url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
             await page.goto(url.href);
@@ -302,7 +402,7 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
               window.wmStorybookTestAxe = window.axe;
               window.axe = previous;
             })();` });
-            await check.run(page);
+            await check.run(page, theme);
             assert.deepEqual(errors, [], "Storybook canvas runtime errors");
           } finally {
             await context.close();
