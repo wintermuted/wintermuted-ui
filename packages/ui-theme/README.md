@@ -140,6 +140,72 @@ text, with visible focus, reduced-motion and forced-colors treatments.
 See the [navigation examples](https://wintermuted.github.io/wintermuted-ui/showcase/navigation.html#nested-navigation).
 This additive source contract requires an upstream release before consumer adoption.
 
+## Gallery media viewer (opt-in)
+
+Load tokens and `styles/components/gallery.css`, or the complete theme. Add
+`.wm-gallery-lightbox-viewer` to `.wm-gallery-lightbox-overlay` for a bounded
+header/media/status grid. Existing image-only lightboxes and legacy aliases
+retain their defaults; new slots use only the `wm-` namespace.
+
+```html
+<div class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
+     role="dialog" aria-modal="true" aria-labelledby="preview-title"
+     aria-hidden="true">
+  <header class="wm-gallery-lightbox-header">
+    <h2 class="wm-gallery-lightbox-title" id="preview-title">Architecture</h2>
+    <span class="wm-gallery-lightbox-meta">2026</span>
+  </header>
+  <button class="wm-gallery-lightbox-close" type="button" aria-label="Close preview">&times;</button>
+  <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-prev"
+          type="button" aria-label="Previous media" disabled>
+    <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
+  </button>
+  <div class="wm-gallery-lightbox-content">
+    <img class="wm-gallery-lightbox-img" src="preview.png" alt="Architecture overview" />
+    <div class="wm-gallery-lightbox-svg" hidden>
+      <svg viewBox="0 0 800 500" role="img" aria-label="Architecture diagram">
+        <!-- Application-supplied SVG content -->
+      </svg>
+    </div>
+  </div>
+  <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-next"
+          type="button" aria-label="Next media">
+    <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
+  </button>
+  <div class="wm-gallery-lightbox-status" aria-live="polite" aria-atomic="true">
+    <p class="wm-gallery-lightbox-caption">Service dependencies</p>
+    <span class="wm-gallery-lightbox-counter">1 / 2</span>
+  </div>
+</div>
+```
+
+Toggle `.wm-active` on the overlay and synchronize `aria-hidden`. Set `hidden`
+on the inactive direct child of `.wm-gallery-lightbox-content`; exactly one
+image or SVG wrapper should be visible. The SVG wrapper fills the available
+stage with a token-colored surface; supply a `viewBox` and preserve its aspect
+ratio. Generated inline dimensions/max-width styles may require normalization
+by the application. This is a contain-to-stage preview, not SVG zoom/pan.
+
+Navigation reuses existing `-nav`, `-nav-prev` and `-nav-next` classes. Empty
+decorative `-nav-icon` spans draw chevrons from the parent's direction. Prefer
+native button `disabled` at collection boundaries. `aria-disabled="true"` has
+the same visual treatment but **does not prevent activation**; applications
+must guard click and keyboard handlers. Hide unused controls with `hidden`.
+Header title/metadata wrap, captions break long text, and narrow layouts put
+navigation beside status below the media rather than over it.
+
+CSS supplies no controller or dialog semantics: applications own accessible
+names/alt text, item discovery, index/counter updates, focus entry/trapping/return,
+Escape/arrow keys, background inertness, scroll locking, content safety, Mermaid
+generation/theme refresh, and project data. Do not mark an overlay modal until
+that behavior exists. Avoid excessively long metadata on very short viewports;
+the container can scroll but media space is finite.
+
+The viewer intentionally uses brighter metadata and focus rings than the resume
+source, responsive non-overlapping controls, and a full-stage SVG surface, not
+pixel-identical resume styling. Consumer adoption requires a published release;
+source documentation does not imply availability in an installed version.
+
 ## Skeleton placeholders
 
 Load tokens and `@wintermuted/ui-theme/styles/components/skeleton.css`, or the

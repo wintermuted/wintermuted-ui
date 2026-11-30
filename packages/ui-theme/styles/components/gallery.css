@@ -303,3 +303,199 @@
   font-size: 0.74rem;
   letter-spacing: 0.03em;
 }
+
+/* Opt-in media layout; legacy image-only lightboxes keep their positioning. */
+.wm-gallery-lightbox-overlay.wm-gallery-lightbox-viewer {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--wm-space-3);
+  overflow: auto;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-header {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--wm-space-1) var(--wm-space-3);
+  min-width: 0;
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wm-gallery-lightbox-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.wm-gallery-lightbox-meta {
+  font-size: 0.8rem;
+  color: #ddd;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-close {
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-content {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-img {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.wm-gallery-lightbox-svg {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--wm-space-6);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-base);
+  background: var(--wm-color-surface-muted);
+  box-shadow: 0 8px 40px rgb(0 0 0 / 48%);
+}
+
+.wm-gallery-lightbox-svg > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wm-gallery-lightbox-viewer > [hidden],
+.wm-gallery-lightbox-content > [hidden] {
+  display: none;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav {
+  position: static;
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  transform: none;
+  box-sizing: border-box;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-color: rgb(255 255 255 / 50%);
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav-prev {
+  grid-column: 1;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav-next {
+  grid-column: 3;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgb(255 255 255 / 25%);
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.wm-gallery-lightbox-viewer :is(.wm-gallery-lightbox-nav, .wm-gallery-lightbox-close):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wm-gallery-lightbox-nav-icon {
+  box-sizing: border-box;
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.wm-gallery-lightbox-nav-prev .wm-gallery-lightbox-nav-icon {
+  transform: translateX(0.15rem) rotate(-135deg);
+}
+
+.wm-gallery-lightbox-nav-next .wm-gallery-lightbox-nav-icon {
+  transform: translateX(-0.15rem) rotate(45deg);
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-status {
+  position: static;
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: center;
+  min-width: 0;
+  max-width: 60ch;
+  transform: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-caption {
+  margin: 0;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.wm-gallery-lightbox-counter {
+  display: block;
+  margin-top: var(--wm-space-1);
+  color: #ddd;
+  font-size: 0.75rem;
+}
+
+@media (width <= 40rem) {
+  .wm-gallery-lightbox-overlay.wm-gallery-lightbox-viewer {
+    padding: var(--wm-space-3);
+  }
+
+  .wm-gallery-lightbox-viewer .wm-gallery-lightbox-header {
+    grid-column: 1 / 3;
+  }
+
+  .wm-gallery-lightbox-viewer .wm-gallery-lightbox-content {
+    grid-column: 1 / -1;
+  }
+
+  .wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav {
+    grid-row: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-gallery-lightbox-overlay.wm-gallery-lightbox-viewer,
+  .wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav,
+  .wm-gallery-lightbox-viewer .wm-gallery-lightbox-close {
+    transition: none;
+  }
+}
