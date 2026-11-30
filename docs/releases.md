@@ -222,6 +222,20 @@ retained the original sealed showcase archive. Package/Git recovery must not
 rebuild or invent that historical documentation snapshot; the missing archive
 remains an explicitly reported limitation.
 
+On November 30, the read-only preview
+[46499856385](https://github.com/wintermuted/wintermuted-ui/actions/runs/46499856385)
+reproduced that exact original commit and all three original npm SHA-1/SHA-512
+identities. Recovery
+[46500100122](https://github.com/wintermuted/wintermuted-ui/actions/runs/46500100122)
+then restored all four original tags to
+`22983b60a115b28d22db5d5aed2a26d8ec531bb7`, finalized their GitHub releases,
+and attached the three verified original npm tarballs without republication.
+Integration commit `3e20ea0aea1667de486df3f470780101d4e05846` preserved
+the then-current main `b990ea0f4de9f492d49a3ae3414a4a7a02a9aba5` as its
+first parent and the original prepared release as its second parent.
+The recovered bundle/state and staged packages are retained in that run's
+`verified-original-release` artifact; showcase `0.9.0` has no historical archive.
+
 ## Publication prerequisites
 
 All three public packages publish to npm. The release runner installs npm 11.5.1, enables provenance, and grants `id-token: write` for trusted publishing.

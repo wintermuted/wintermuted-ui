@@ -118,7 +118,7 @@ jobs:
       - name: Report unavailable historical documentation archive
         run: |
           echo "::warning::The original run retained no sealed showcase archive. Recovery does not rebuild or invent historical documentation."
-          echo "Verified original package recovery; historical showcase archive remains unavailable." >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified original package bytes. Git/GitHub mutation is gated by reconcile_apply. Historical showcase archive remains unavailable." >> "$GITHUB_STEP_SUMMARY"
   assets:
     if: inputs.reconcile_run == '' && inputs.assets_only
     runs-on: ubuntu-latest
