@@ -36,6 +36,9 @@ Context-free React controls reuse the existing `toggle-group.css`, `stat-card.cs
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 `.wm-tooltip-right`; existing defaults and legacy aliases remain intact.
+Checkbox-filter count badges use `--wm-color-text-secondary` against their
+translucent background in both themes; unavailable option labels remain muted.
+Check text contrast again when overriding foreground or surface tokens.
 New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.
@@ -62,6 +65,12 @@ aggregate theme. Load tokens and button CSS when importing these sheets individu
 base CSS is optional for document defaults. `load-status.css` imports `spinner.css`,
 which owns `.wm-sr-only`, so help-mode announcements stay visually hidden with modular imports.
 RefreshAction uses button CSS alone.
+`popover.css` owns the non-modal `.wm-popover` top-layer surface and its
+`.wm-popover-anchor`. Load tokens and button CSS for a default React trigger,
+plus each composed control's stylesheet. The aggregate and modular exports
+include this sheet; application/React code owns opening, positioning and focus.
+The panel retains DOM ancestry for scoped tokens and density, uses a bounded
+scrollable surface, and has a visible keyboard focus outline.
 The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
 themes without changing the existing warning color or Button/Accordion defaults.
 
@@ -74,6 +83,25 @@ Controls retain native semantics and visible focus/invalid/disabled states;
 toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
+
+## Skeleton placeholders
+
+Load tokens and `@wintermuted/ui-theme/styles/components/skeleton.css`, or the
+complete theme. `.wm-skeleton` is a block with a token-derived neutral background
+and small radius. Set explicit width/height in application CSS; it does not
+infer content size. `.wm-skeleton-circle` uses a 50% radius (equal dimensions make
+a circle). `.wm-skeleton-animated` adds a pulse; reduced motion removes animation
+without removing the static placeholder.
+
+```html
+<span class="wm-skeleton" aria-hidden="true" style="width: 100%; height: 8rem"></span>
+```
+
+Keep placeholders empty, noninteractive and hidden from assistive technology.
+Announce loading once outside the placeholder group. Retain useful content
+during background refresh instead of replacing it. Explicit dimensions can
+reserve layout space, but do not guarantee zero layout shift. See the
+[loading continuity recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html).
 
 ## Scoped density
 

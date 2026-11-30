@@ -32,6 +32,7 @@ export const site = {
     { file: "accordion.html", source: "navigation/accordion.html", label: "Accordion" },
     { file: "menu.html", source: "navigation/menu.html", label: "Menu" },
     { file: "tooltip.html", source: "navigation/tooltip.html", label: "Tooltip" },
+    { file: "popover.html", source: "navigation/popover.html", label: "Popover" },
     { file: "layout.html", source: "layouts/docs/layout.html", label: "Layout" },
     { file: "layout-topnav.html", source: "layouts/docs/layout-topnav.html", label: "Top Nav", title: "Top Nav Layout | Wintermuted UI Library Docs" },
     { file: "layout-app-shell.html", source: "layouts/docs/layout-app-shell.html", label: "App Shell", title: "App Shell Layout | Wintermuted UI Library Docs" },
@@ -49,6 +50,7 @@ export const site = {
     { file: "gallery.html", source: "data/gallery.html", label: "Gallery" },
     { file: "feedback.html", source: "feedback/feedback.html", label: "Feedback" },
     { file: "loading-actions.html", source: "feedback/loading-actions.html", label: "Loading and Actions" },
+    { file: "loading-continuity.html", source: "feedback/loading-continuity.html", label: "Loading Continuity" },
     { file: "toast.html", source: "feedback/toast.html", label: "Toast" },
     { file: "icons.html", source: "utilities/icons.html", label: "Icons", profile: "icons" },
     { file: "components.html", source: "foundations/components.html", label: "Components Overview" },
@@ -60,7 +62,7 @@ export const site = {
     { label: "Foundations", items: ["index.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
     { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
     { label: "Navigation and Structure", items: [
-      "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html",
+      "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html",
       { label: "Layout", items: [
         { page: "layout.html", label: "Overview" },
         "layout-topnav.html", "layout-app-shell.html", "layout-sidebar.html",
@@ -68,7 +70,7 @@ export const site = {
       ] },
     ] },
     { label: "Visual Data", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
-    { label: "Status and Messaging", items: ["feedback.html", "loading-actions.html", "toast.html"] },
+    { label: "Status and Messaging", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
     { label: "Utilities", items: ["icons.html"] },
   ],
 };

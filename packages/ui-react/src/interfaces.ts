@@ -67,6 +67,16 @@ export interface ActionDisclosureProps {
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone }
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: Tone }
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { label?: string }
+export interface SkeletonProps {
+  id?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  title?: string;
+  width: NonNullable<React.CSSProperties["width"]>;
+  height: NonNullable<React.CSSProperties["height"]>;
+  shape?: "rectangle" | "circle";
+  animated?: boolean;
+}
 export interface ProgressBarProps extends React.ProgressHTMLAttributes<HTMLProgressElement> {
   value?: number; max?: number; label?: string;
 }
@@ -116,6 +126,24 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "c
   label: React.ReactNode; items: MenuItem[];
 }
 export interface TooltipProps { text: string; children: React.ReactElement; placement?: "above" | "right" }
+export type PopoverChangeReason = "trigger" | "escape" | "outside" | "focus-out" | "ancestor";
+export interface PopoverTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  ref: React.Ref<HTMLButtonElement>;
+}
+export interface PopoverProps {
+  label: string;
+  children: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean, reason: PopoverChangeReason) => void;
+  placement?: "above" | "below";
+  align?: "start" | "end";
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  triggerRef?: React.Ref<HTMLButtonElement>;
+  triggerProps?: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-expanded" | "aria-controls" | "aria-haspopup" | "type">;
+  trigger?: (props: PopoverTriggerProps) => React.ReactElement;
+  panelProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "popover">;
+}
 export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "title"> {
   open: boolean; onClose: () => void; title: React.ReactNode;
   titleId?: string; closeAction?: React.ReactNode;

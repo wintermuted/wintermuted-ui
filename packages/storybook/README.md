@@ -91,9 +91,11 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Select | Controlled native selection, disabled control, and unavailable option |
 | FieldGroup | Associated label, hint, validation error, and disabled input |
 | Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
+| Skeleton | Explicit rectangle/circle sizing, decorative semantics, animated and static placeholders; reduced motion keeps the static footprint |
 | Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
 | Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
+| Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
 | Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
@@ -119,7 +121,40 @@ registered explicitly in `.storybook/main.ts`; do not relax component coverage
 guards to treat private compositions as public exports. Build/typecheck inputs
 include the shared recipe modules.
 
-The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services and standalone CSS-only component examples are deferred.
+The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services remain deferred.
+
+## CSS-only examples
+
+The **CSS-only** group documents existing theme surfaces without public React
+counterparts: **Tags** (neutral/accent metadata and a native linked reference),
+**Empty state** (first use and no-results recovery), and **Code block** (plain
+code, language header, multiline content, and clipboard feedback). Stable Canvas
+IDs begin with `css-tags`, `css-empty-state`, and `css-code-block`.
+These complement the existing [tags](../showcase/src/pages/inputs/tags.html),
+[feedback](../showcase/src/pages/feedback/feedback.html), and
+[code block](../showcase/src/pages/data/code-block.html) showcase examples.
+
+Typed CSF lives in `src/css-only`, explicitly registered in `.storybook/main.ts`.
+Keep it outside `src/stories`' strict public React component inventory. JSX is
+only Storybook's renderer for semantic HTML; do not add production wrappers,
+copy React components, or change theme exports. The shared preview imports
+`@wintermuted/ui-theme/index.css`, so examples use actual production selectors
+and follow the light/dark toolbar without additional providers or palettes.
+Existing sidebar groups, Foundations, IDs, and composed catalogs are unchanged.
+
+CSS supplies presentation only. Native links navigate to the matching sibling
+showcase (run showcase separately on port 4174 during local development).
+The empty-state demo owns a local search/reset and result-count announcement;
+the code example owns asynchronous clipboard handling, explicit failure/manual
+copy guidance, and retry. CSS itself provides neither behavior, and these demos
+do not load `showcase.js`, Prism, or saved consumer preferences.
+
+Run `node --test tests/storybook-css.test.js` for rendered semantic HTML,
+canonical selectors/imports and dedicated-registration checks.
+`packages/storybook/tests/css-only.test.mjs` checks resolved production CSS,
+native keyboard recovery/link semantics, clipboard success/failure/retry and
+automated accessibility in both themes. It runs with `npm run test:storybook`
+against CI-built output or `STORYBOOK_TEST_URL`, never building locally.
 
 Table's density stories demonstrate default, compact desktop, comfortable
 touch-oriented spacing, and nested preset/reset scopes using canonical controls
@@ -155,7 +190,30 @@ FilterPanel states. The 768/769px breakpoint assertions remain behavioral
 coverage, not extra screenshot projects. Changes to the screenshot matrix
 require the explicit pinned-container baseline review described below.
 
+## Loading continuity recipe
+
+`Recipes/Loading continuity` has stable `recipes-loading-continuity--initial-load`
+and `recipes-loading-continuity--background-refresh` IDs. Both render the same
+private showcase example through canonical public components. Complete/fail demo
+requests manually; refresh/retry keep the last successful snapshot and editable
+note mounted. Skeleton is initial-load-only; LoadStatus is the sole request live
+region, and RefreshAction owns retry. Requests, cancellation, race handling,
+timers and snapshot policy remain application-owned. No whole-content busy region
+or second announcement is added. Native checks run with
+`node --test browser-tests/loading-continuity.test.js` without a local build.
+The existing Storybook interaction gate also exercises both real recipe stories
+and Skeleton's motion preference in light/dark themes, including keyboard retry
+and retained draft values.
+
 ## Adding stories
+
+**Recipes / Content stress** supplies long illustrative copy, a measured 200%
+rem-based text enlargement fixture, and a bounded 200-record document library.
+It reuses Composition / EmptyList. See the [content-stress guide](content-stress.md)
+for exact 320px reflow conditions, browser assertions, count-contrast regression,
+axe manual-review findings, and the distinction from real page/text-only zoom.
+The checks run with `npm run test:storybook`; existing IDs and visual matrices
+remain unchanged.
 
 Add a typed `*.stories.tsx` file under `src/stories` with a `Components/<section>/<Component>` title and stable `components-<component>` ID. Reuse an existing sidebar section when it fits. Import components from `@wintermuted/ui-react`, MultiSelect from `@wintermuted/ui-react-select`, and theme helpers from `@wintermuted/ui-react/theme`.
 

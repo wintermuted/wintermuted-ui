@@ -201,7 +201,9 @@ npm view @wintermuted/ui-theme@1.0.0 version
 npm view @wintermuted/ui-react@1.0.0 version dependencies peerDependencies
 ```
 
-The automatic downstream matrix currently includes `wintermuted/cv` and `wintermuted/sub-killer`, not Overworld or every discovered theme consumer. Their repository dispatch handlers control what happens next; a successful dispatch is not a completed consumer migration.
+The automatic downstream matrix includes `wintermuted/cv`, `wintermuted/sub-killer`, and `wintermuted/jsonresume-theme-wintermuted`, not Overworld or every discovered theme consumer. Matrix fail-fast is disabled so one recipient's access or API failure does not cancel notification attempts for the others; failed dispatch jobs still report failure. After successful Auto Release publication and finalization, only `theme_released == 'true'` calls the dispatch workflow; React-only and showcase-only releases do not notify consumers. External published releases are accepted only for `ui-theme@X.Y.Z` or legacy `vX.Y.Z` tags.
+
+Each recipient receives the repository dispatch event `ui-theme-release` with `client_payload.version` (the stable `X.Y.Z` version without a prefix) and `client_payload.release_tag` (the matching `ui-theme@X.Y.Z` or legacy `vX.Y.Z` tag). Manual calls default an omitted tag to `ui-theme@<version>` and reject mismatched or non-stable versions/tags. The existing `DOWNSTREAM_PAT` must have repository-dispatch access to all three recipients, including the resume theme; secret metadata cannot confirm its repository selection. If dispatch reports missing access, have the credential owner authorize that repository rather than replacing credentials. Their repository dispatch handlers control what happens next; a successful dispatch is not a completed consumer migration.
 
 ## Recovery
 

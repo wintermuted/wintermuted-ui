@@ -25,6 +25,7 @@
 @import url("./components/code-block.css");
 @import url("./components/alert.css");
 @import url("./components/spinner.css");
+@import url("./components/skeleton.css");
 @import url("./components/progress.css");
 @import url("./components/field.css");
 @import url("./components/list-group.css");
@@ -33,6 +34,7 @@
 @import url("./components/accordion.css");
 @import url("./components/menu.css");
 @import url("./components/tooltip.css");
+@import url("./components/popover.css");
 @import url("./components/dialog.css");
 @import url("./components/search-select.css");
 @import url("./components/color-picker.css");

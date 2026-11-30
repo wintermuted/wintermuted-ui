@@ -22,6 +22,7 @@ export { ActionDisclosure } from "./components/ActionDisclosure.js";
 export { Badge } from "./components/Badge.js";
 export { Alert } from "./components/Alert.js";
 export { Spinner } from "./components/Spinner.js";
+export { Skeleton } from "./components/Skeleton.js";
 export { ProgressBar } from "./components/ProgressBar.js";
 export { Table } from "./components/Table.js";
 export { FieldGroup } from "./components/FieldGroup.js";
@@ -29,6 +30,8 @@ export { Accordion } from "./components/Accordion.js";
 export { Tabs } from "./components/Tabs.js";
 export { Menu } from "./components/Menu.js";
 export { Tooltip } from "./components/Tooltip.js";
+export { Popover } from "./components/Popover.js";
+export type { PopoverProps, PopoverTriggerProps, PopoverChangeReason } from "./interfaces.js";
 export { Dialog } from "./components/Dialog.js";
 export { ThemeProvider } from "./components/ThemeProvider.js";
 export { ThemeSelect } from "./components/ThemeSelect.js";
@@ -36,7 +39,7 @@ export { useTheme } from "./useTheme.js";
 export type {
   Tone, ButtonProps, BadgeProps, AlertProps, FieldGroupProps, TabItem,
   TabsProps, MenuItem, ThemeContextValue,
-  RefreshActionProps, LoadIssue, LoadStatusHelp, LoadStatusProps, ActionDisclosureAction, ActionDisclosureProps,
+  RefreshActionProps, LoadIssue, LoadStatusHelp, LoadStatusProps, ActionDisclosureAction, ActionDisclosureProps, SkeletonProps,
 } from "./interfaces.js";
 export type { ThemePreference, ResolvedTheme } from "./theme.js";
 export { ToggleGroup } from "./components/ToggleGroup.js";
