@@ -118,6 +118,27 @@ npm run test:browser
 
 `test:pack` requires compiled output for both React packages from CI; it never builds locally. `test:consumers` additionally runs TypeScript 7 bundler/NodeNext, Vite 8, and Webpack 5 consumer checks in CI, including core React usage without react-select or the standalone adapter package. Node behavior tests transform TSX source directly, and Vite resolves workspace source during showcase development.
 
+Native overlay checks run headlessly in Chromium, Firefox, and WebKit in both
+React compatibility lanes, alongside the existing Chromium Storybook keyboard/axe
+and pinned visual gates. Run the focused source checks without a local build:
+
+```powershell
+node --test browser-tests/popover.test.js browser-tests/overlays.test.js browser-tests/react.test.js
+```
+
+The tests print each engine's actual version. Missing browsers, native Popover
+API/ResizeObserver support, runtime errors, and failed interactions fail the
+check rather than skip coverage. If a run reports missing binaries, install the
+lockfile's browsers with `npx playwright install chromium firefox webkit` (CI also
+uses `--with-deps`). These Playwright engines are regression coverage, not
+certification of every Firefox/Safari/Chrome release or OS accessibility mode.
+Popover checks cover focus, controlled dismissal, nested overlays, scrolling,
+viewport resizing, flipping/clamping, and light/dark responsive axe checks.
+Dialog/menu checks cover native keyboard opening, focus containment/restoration,
+disabled-item navigation, selection, outside dismissal, owner-vetoed cancellation,
+programmatic closure, and unmount. They use public components through Vite source
+resolution; no copied implementation or visual baseline is involved.
+
 ## Local consumer linking
 
 ```sh

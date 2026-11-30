@@ -97,7 +97,15 @@ export function Popover({
       node.hidePopover();
       throw new Error("Popover initialFocusRef must reference a focusable panel descendant.");
     }
-    const observer = new win.ResizeObserver(position);
+    let resizeFrame: number | null = null;
+    // Size constraints can resize the observed panel; defer writes out of delivery.
+    const observer = new win.ResizeObserver(() => {
+      if (resizeFrame !== null) return;
+      resizeFrame = win.requestAnimationFrame(() => {
+        resizeFrame = null;
+        position();
+      });
+    });
     observer.observe(anchor);
     observer.observe(node);
     win.addEventListener("resize", position);
@@ -143,6 +151,7 @@ export function Popover({
       const index = stack.indexOf(node);
       if (index >= 0) stack.splice(index, 1);
       observer.disconnect();
+      if (resizeFrame !== null) win.cancelAnimationFrame(resizeFrame);
       reposition.current = null;
       win.removeEventListener("resize", position);
       doc.removeEventListener("scroll", position, true);

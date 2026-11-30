@@ -12,7 +12,7 @@ function Fixture() {
   const [reason, setReason] = useState("");
   const input = useRef<HTMLInputElement>(null);
   return <>
-    <div id="anchor-scope" style={{ marginTop: 450, marginInlineStart: 160 }}>
+    <div id="scroll-scope"><div id="anchor-scope" style={{ marginTop: 450, marginInlineStart: 160 }}>
       {mounted && <Popover label="Fixture editor" open={open} placement={placement} align={align}
         initialFocusRef={input} triggerProps={{ disabled }}
         onOpenChange={(next, why) => { setReason(why); if (!deny) setOpen(next); }}>
@@ -28,7 +28,7 @@ function Fixture() {
           if (event.key === "Escape") event.preventDefault();
         }} />
       </Popover>}
-    </div>
+    </div></div>
     <Button>Outside fixture</Button>
     <output aria-label="Dismissal reason">{reason}</output>
   </>;
