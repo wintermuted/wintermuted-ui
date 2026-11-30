@@ -4,14 +4,14 @@ Import `Dialog` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index.
 
 ## Contract
 
-Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
+Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
 
 ## References
 
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/954732f7dafe84f85514a06856d15f652d5b503b/packages/ui-react/src/components/Dialog.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/bfc9e3c5f5b97048c2a93253b65830578b0a9eaa/packages/ui-react/src/components/Dialog.tsx)
 
 ## Selection and dependencies
 
