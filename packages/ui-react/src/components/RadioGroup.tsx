@@ -18,6 +18,7 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(funct
           checked={value === undefined ? undefined : value === optionValue}
           defaultChecked={value === undefined ? defaultValue === optionValue : undefined}
           aria-describedby={cx(props["aria-describedby"], inputProps["aria-describedby"]) || undefined}
+          /* oxlint-disable-next-line jsx-a11y/role-supports-aria-props -- ARIA 1.2 deprecated radio invalid state remains a public error-forwarding contract; RadioGroup.test.js covers group and option state. */
           aria-invalid={props["aria-invalid"] ?? inputProps["aria-invalid"]}
           onChange={event => {
             onChange?.(event);

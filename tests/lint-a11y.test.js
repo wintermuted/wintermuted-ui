@@ -114,9 +114,23 @@ test("dynamic names, native labels, polymorphic primitives and public forwarding
     const tab = <button role="tab" aria-selected={active} tabIndex={active ? 0 : -1}>{label}</button>;
     const modalAction = <Button autoFocus>Keep document</Button>;
     const color = <Input type="color" aria-label={label} />;
+    const radios = <fieldset role="radiogroup" aria-invalid={invalid} aria-label={label}>
+      <label>{option.label}<input type="radio" name="choice" aria-describedby={description}
+        /* oxlint-disable-next-line jsx-a11y/role-supports-aria-props -- Preserve the deprecated ARIA 1.2 radio error-forwarding contract. */
+        aria-invalid={invalid} /></label>
+    </fieldset>;
   `);
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.deepEqual(report.diagnostics, []);
+});
+
+test("pinned radio-role metadata limitation is isolated to the deprecated invalid attribute", async () => {
+  const { result, report } = await check("radio-invalid", `
+    const radio = <input type="radio" name="choice" aria-label="Email" aria-invalid={invalid} />;
+  `);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.ok(report.diagnostics.some(diagnostic =>
+    diagnostic.code === "jsx-a11y(role-supports-aria-props)" && diagnostic.message.includes("aria-invalid")));
 });
 
 test("polymorphic element semantics are checked, not ignored as unknown components", async () => {
@@ -154,6 +168,11 @@ test("all JSX-owning workspaces and CI use the same uncircumvented config", asyn
   }
   const nx = JSON.parse(await readFile(join(root, "nx.json"), "utf8"));
   assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes("{workspaceRoot}/.oxlintrc.json"));
+  for (const [name, tag] of Object.entries(config.settings["jsx-a11y"].components)) {
+    const source = await readFile(join(root, "packages", "ui-react", "src", "components", `${name}.tsx`), "utf8");
+    const primitive = source.match(/primitive\("(\w+)"/);
+    if (primitive) assert.equal(tag, primitive[1], `${name} must use its canonical default element`);
+  }
   const workflow = await readFile(join(root, ".github", "workflows", "lint.yml"), "utf8");
   assert.match(workflow, /run: npm run lint\r?\n/);
   assert.match(workflow, /run: npm run test:lint-a11y/);

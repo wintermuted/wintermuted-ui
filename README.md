@@ -189,13 +189,23 @@ values that break uncontrolled state or blanket-disable rules to silence
 inference limitations. Narrow exceptions must explain their dynamic/native
 contract and runtime evidence; unused disable directives are errors.
 
+RadioGroup retains its documented group/option error forwarding. ARIA 1.2
+[inherits but deprecates `aria-invalid` on radio](https://www.w3.org/TR/wai-aria-1.2/#radio);
+the pinned role-support table rejects it. A second single-attribute
+`role-supports-aria-props` suppression preserves this existing public contract,
+with `tests/react/RadioGroup.test.js` checking group/option error state, cleared
+validation, names and native behavior. Group-level invalid state and per-option
+error descriptions remain the preferred validation semantics; compatibility
+forwarding does not endorse new use of deprecated radio properties. Removing
+that contract would require a separately reviewed migration, not a lint-only fix.
+
 Leave repository lint to CI. The permitted focused configuration check runs
 only temporary JSX fixtures, verifies the installed CLI version/rule metadata
 and effective config, rejects a defect for every selected rule, tests wrapper/
 polymorphic/dynamic patterns and stale suppressions, and cleans up its fixtures:
 
 ```powershell
-node --test tests/lint-a11y.test.js tests/react/Switch.test.js
+node --test tests/lint-a11y.test.js tests/react/Switch.test.js tests/react/RadioGroup.test.js
 ```
 
 Rule/config behavior was checked against the

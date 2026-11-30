@@ -15,7 +15,7 @@
         "Slider": "input",
         "Table": "table",
         "Nav": "nav",
-        "Card": "div",
+        "Card": "section",
         "CardHeader": "header",
         "CardBody": "div",
         "CardFooter": "footer",

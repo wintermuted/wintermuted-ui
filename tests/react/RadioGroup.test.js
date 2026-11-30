@@ -40,13 +40,28 @@ test("RadioGroup integrates group labels/descriptions, controlled values and dis
   assert.equal(group.getAttribute("aria-invalid"), "true");
   const sms = screen.getByRole("radio", { name: "SMS" });
   assert.equal(sms.getAttribute("aria-describedby"), description);
+  assert.equal(sms.getAttribute("aria-invalid"), "true");
   await user.click(sms);
   assert.deepEqual(values, ["sms"]);
   assert.equal(sms.checked, false);
   view.rerender(h(RadioGroup, { label: "Contact method", name: "contact", options, value: "sms", disabled: true, onValueChange: value => values.push(value) }));
   assert.equal(screen.getByRole("radio", { name: "SMS" }).checked, true);
+  assert.equal(screen.getByRole("radio", { name: "SMS" }).hasAttribute("aria-invalid"), false);
   await user.click(screen.getByRole("radio", { name: "Email" }));
   assert.deepEqual(values, ["sms"]);
+});
+
+test("RadioGroup preserves option invalid state unless group validation overrides it", () => {
+  const view = render(h(RadioGroup, { label: "Contact method", name: "contact", options: [
+    { value: "email", label: "Email", "aria-invalid": "grammar" },
+  ] }));
+  const option = screen.getByRole("radio", { name: "Email" });
+  assert.equal(option.getAttribute("aria-invalid"), "grammar");
+  view.rerender(h(RadioGroup, { label: "Contact method", name: "contact", "aria-invalid": false, options: [
+    { value: "email", label: "Email", "aria-invalid": "grammar" },
+  ] }));
+  assert.equal(screen.getByRole("radiogroup").getAttribute("aria-invalid"), "false");
+  assert.equal(option.getAttribute("aria-invalid"), "false");
 });
 
 test("RadioGroup rejects ambiguous duplicate option values", () => {
