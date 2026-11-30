@@ -344,10 +344,14 @@ project/case combinations are explicitly skipped). The free-size controls,
 density presets and recipes run in all four projects. Recipe recovery/empty
 states, FilterPanel breakpoint/dismissal behavior, axe, and replayable CSF plays
 remain independent behavioral gates. Screenshots do not replace those checks.
-SearchableList's wide captures include FacetFilter count badges. Integrating
-the independent count-contrast correction requires reviewing those affected
-recipe candidates as an intentional appearance change; these baselines record
-the current-main theme, not that unfinished correction.
+SearchableList's wide captures include FacetFilter count badges. After the
+count-contrast correction merged in #81, the two wide recipe baselines were
+individually reviewed and updated from
+[candidate run 46329530663](https://github.com/wintermuted/wintermuted-ui/actions/runs/46329530663),
+source `1a46513c2dc472127c31971a1e5d857e3257eb3b`. Pixel changes were confined
+to the three count numerals in each theme; all other 84 PNGs were byte-identical.
+The pinned-container generation and immediate comparison passed all 86 captures
+and all three failure probes. Zero-pixel comparison tolerance remains unchanged.
 
 The 54 additions were individually image-reviewed on 2026-11-29 from
 [candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
@@ -425,8 +429,8 @@ exact open/selected/error state before taking the screenshot. Generate and revie
 environment; copy only reviewed additions or intentional changes, leaving
 unchanged committed PNGs intact. A genuinely missing documented state belongs
 in a typed Storybook story, not a test fixture. Only add IDs that exist on the
-candidate source revision; this matrix does not depend on unfinished CSS-only
-or content-stress stories.
+candidate source revision; this matrix remains independent of the separate
+CSS-only and content-stress story catalogs.
 
 ## GitHub Pages publishing
 
