@@ -13,7 +13,7 @@ Related exports in this contract: [Badge](./Badge.md).
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/b990ea0f4de9f492d49a3ae3414a4a7a02a9aba5/packages/ui-react/src/components/Alert.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/4af31d33ecfebb981b654819f1658a6748355504/packages/ui-react/src/components/Alert.tsx)
 
 ## Selection and dependencies
 

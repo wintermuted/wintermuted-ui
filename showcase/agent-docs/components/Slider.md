@@ -11,7 +11,7 @@ Native range input and input ref; controlled value/onChange or uncontrolled defa
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/b990ea0f4de9f492d49a3ae3414a4a7a02a9aba5/packages/ui-react/src/components/Slider.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/4af31d33ecfebb981b654819f1658a6748355504/packages/ui-react/src/components/Slider.tsx)
 
 ## Selection and dependencies
 
