@@ -11,7 +11,7 @@ Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `l
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/36757ec6046c3da65cf46f85d2820bd9a1369a43/packages/ui-react/src/components/LanguageSelector.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/fad8fe85087664b2e40f3a1f0adb5d2ea48d161c/packages/ui-react/src/components/LanguageSelector.tsx)
 
 ## Selection and dependencies
 
