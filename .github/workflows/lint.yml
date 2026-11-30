@@ -5,6 +5,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 jobs:
   lint:
@@ -25,3 +26,9 @@ jobs:
 
       - name: Lint CSS
         run: npm run lint
+
+      - name: Verify static accessibility gate
+        run: npm run test:lint-a11y
+
+      - name: Lint React accessibility
+        run: npm run lint:a11y

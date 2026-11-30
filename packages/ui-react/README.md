@@ -76,6 +76,12 @@ Published entry points are distributable ES modules, not TSX source. Conditional
 
 All components come from `@wintermuted/ui-react` except `MultiSelect`. Primitives preserve native attributes, `className`, `style`, children, and refs.
 
+RadioGroup preserves existing error forwarding to native options for compatibility.
+For validation semantics, prefer `aria-invalid` on the radiogroup and associated
+error descriptions: [ARIA 1.2 deprecates per-radio invalid state](https://www.w3.org/TR/wai-aria-1.2/#radio).
+Switch uses native checkbox checked state, not a separately maintained
+`aria-checked`, so keyboard toggling and native form reset stay synchronized.
+
 | Export | Contract |
 | --- | --- |
 | `Button` | Native button; defaults to `type="button"`. `variant`: primary, secondary, ghost, danger, success, warning, link. Optional `size="sm"` and decorative `icon`. Supply an accessible name for icon-only buttons. |

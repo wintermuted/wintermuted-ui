@@ -37,6 +37,9 @@
     "name": "ui-react",
     "tags": ["type:library"],
     "targets": {
+      "lint:a11y": {
+        "command": "oxlint -c .oxlintrc.json packages/ui-react/src"
+      },
       "build": {
         "command": "node scripts/stage-react.mjs",
         "outputs": ["{workspaceRoot}/dist/packages/ui-react"]
