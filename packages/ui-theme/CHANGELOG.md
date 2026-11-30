@@ -1,3 +1,16 @@
+## 2.1.0 (2026-11-29)
+
+### 🚀 Features
+
+- support RTL controls and forced colors ([#73](https://github.com/wintermuted/wintermuted-ui/pull/73))
+- **showcase:** add isolated theme playground ([#70](https://github.com/wintermuted/wintermuted-ui/pull/70))
+- **react:** complete native form toolkit ([#69](https://github.com/wintermuted/wintermuted-ui/pull/69))
+- **theme:** add scoped compact and comfortable density presets ([#67](https://github.com/wintermuted/wintermuted-ui/pull/67))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 2.0.2 (2026-11-29)
 
 ### 🚀 Features
