@@ -96,7 +96,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
-| Dialog | Native modal with an opening trigger, close/Escape handling, and focus restoration |
+| Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
@@ -243,6 +243,12 @@ The React compatibility workflow runs `npm run test:storybook` against its exist
 
 `tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
 
+The nested Dialog story is exercised through opening/reopening the child,
+Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
+Escape returning to the outer opener. Its render uses Storybook's `useState`
+alongside `useArgs`: mixing React state hooks into that preview-hook render
+crashes on local state updates. This is story wiring, not a public Dialog change.
+
 Recipe cases also cover settings validation/save/discard, mobile combined filters
 and removable zero counts, numeric sorting, destructive cancellation/focus return,
 surviving result focus, persistence failures, and empty states. Scans wait for finite
@@ -312,7 +318,7 @@ not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 
-`npm run test:visual` compares **86 Chromium viewport screenshots** of canonical
+`npm run test:visual` compares **134 Chromium viewport screenshots** of canonical
 local Canvas states in light/dark themes at 390 x 844 and 1280 x 900.
 The original 32 screenshots remain unchanged:
 Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
@@ -344,14 +350,32 @@ project/case combinations are explicitly skipped). The free-size controls,
 density presets and recipes run in all four projects. Recipe recovery/empty
 states, FilterPanel breakpoint/dismissal behavior, axe, and replayable CSF plays
 remain independent behavioral gates. Screenshots do not replace those checks.
-SearchableList's wide captures include FacetFilter count badges. After the
-count-contrast correction merged in #81, the two wide recipe baselines were
+SearchableList's wide captures include FacetFilter count badges. Main already
+contains the count-contrast correction from #81; its implementation is preserved.
+Any resulting wide-recipe differences require intentional image review rather
+than blanket baseline regeneration.
+
+Integrated review of source `115177c6a237a0dc9eeb81060cdd3e8ee8cebef9` used
+[comparison run 46323052172](https://github.com/wintermuted/wintermuted-ui/actions/runs/46323052172).
+It passed 133 comparisons and exposed only the light-wide SearchableList image:
+96 changed pixels, all within count glyphs at `(1223, 93)` to `(1229, 170)`,
+with one pixel exceeding the existing threshold. The expected, actual and diff
+images and enlarged count crops were inspected against #81's canonical
+muted-to-secondary foreground change. Only that actual pinned-container image
+was adopted; no generation command, tolerance change or broad replacement was
+used. The other 133 PNGs, including all original 32, remained byte-identical.
+This records implementing-agent inspection, not independent human approval.
+
+The subsequent main integration retained #83's individually reviewed wide
+recipe baseline updates after the count-contrast correction merged in #81, from
 individually reviewed and updated from
 [candidate run 46329530663](https://github.com/wintermuted/wintermuted-ui/actions/runs/46329530663),
 source `1a46513c2dc472127c31971a1e5d857e3257eb3b`. Pixel changes were confined
 to the three count numerals in each theme; all other 84 PNGs were byte-identical.
 The pinned-container generation and immediate comparison passed all 86 captures
 and all three failure probes. Zero-pixel comparison tolerance remains unchanged.
+The light-wide image matched the integration's reviewed image; the dark-wide
+image adopted main's reviewed count-glyph update. No other baseline changed.
 
 The 54 additions were individually image-reviewed on 2026-11-29 from
 [candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
@@ -361,6 +385,38 @@ and filtered recipes, numeric sort order, and native confirmation/backdrops in
 each theme and viewport. All original 32 PNGs were byte-identical; only the 54
 reviewed additions were copied. Candidate generation and immediate comparison
 both passed 86 captures, with all three expected-negative failure probes passing.
+The additive environment cases in `visual/environment-cases.mjs` contribute
+**48 more screenshots** across those same four projects: canonical RTL Tabs,
+Slider and ToggleGroup with selected keyboard focus, each repeated under Chromium
+`forced-colors: active`; rectangular and circular Skeletons with reduced motion
+and no animation; and the open, input-focused Popover contextual form in ordinary,
+document RTL and forced-colors environments, plus its lower-edge placement story.
+The edge case asserts native top-layer visibility, viewport containment and
+flipping above the trigger. RTL cases assert computed direction; forced-colors
+cases assert the media query is active. Emulation does not change OS accessibility
+settings or replace a real Windows contrast-theme/manual assistive-technology review.
+Both source themes are retained under forced colors even when system-color output
+looks alike. These environment PNGs remain independent of expanded forms,
+density, responsive FilterPanel and recipe coverage.
+
+Storybook's CSS build targets Chromium 120, Firefox 120 and Safari 17.4 or newer
+to preserve native `:dir()` matching. The default older CSS target can lower
+direction selectors to language guesses, which breaks `dir="rtl"` with English
+content (notably Slider fill) despite correct computed direction. The pinned
+visual browser supports these selectors; this is a documentation build setting,
+not a change to the published theme's plain CSS.
+
+The original core/environment slice contained **80 PNGs**; with the 54 expanded
+states, the integrated matrix contains **134 PNGs**. The 48 environment
+baselines were generated in [candidate run 46320749330](https://github.com/wintermuted/wintermuted-ui/actions/runs/46320749330)
+at source `c99e732c90dc026bef5d6d3f0c8f30d2a01f40cf`, including the cross-browser
+Popover resize fix. The implementing agent inspected every added PNG: all 44
+non-Slider candidates were byte-identical to the first inspected set, and the
+four ordinary RTL Slider images were reinspected after correcting the CSS target.
+All 32 pre-existing baselines remained byte-identical. Candidate generation,
+immediate comparison and the three failure probes passed. This implementing-agent
+review is **not independent human approval**; normal comparison without the
+update input remains the acceptance gate for committed PNGs.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
@@ -429,8 +485,8 @@ exact open/selected/error state before taking the screenshot. Generate and revie
 environment; copy only reviewed additions or intentional changes, leaving
 unchanged committed PNGs intact. A genuinely missing documented state belongs
 in a typed Storybook story, not a test fixture. Only add IDs that exist on the
-candidate source revision; this matrix remains independent of the separate
-CSS-only and content-stress story catalogs.
+candidate source revision; CSS-only and content-stress stories retain separate
+behavioral checks and are not included in this screenshot matrix.
 
 ## GitHub Pages publishing
 

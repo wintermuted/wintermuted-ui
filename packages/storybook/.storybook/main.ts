@@ -22,6 +22,8 @@ const config: StorybookConfig = {
   core: { disableTelemetry: true },
   viteFinal(config) {
     config.base = "./";
+    // Preserve native :dir() instead of lowering it to language-based guesses.
+    config.build = { ...config.build, cssTarget: ["chrome120", "firefox120", "safari17.4"] };
     return config;
   },
 };

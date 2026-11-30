@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { environmentCases } from "./environment-cases.mjs";
 
 const cases = [
   { id: "components-button--playground", role: "button", name: "Save changes" },
@@ -155,6 +156,7 @@ const cases = [
       await expect(dialog.getByRole("button", { name: "Confirm delete" })).toBeEnabled();
     },
   },
+  ...environmentCases,
 ];
 
 for (const state of cases) {
@@ -176,11 +178,17 @@ for (const state of cases) {
     });
     const url = new URL("iframe.html", baseURL);
     url.search = new URLSearchParams({ id: state.id, viewMode: "story", globals: `theme:${theme}` }).toString();
+    if (state.forcedColors) await page.emulateMedia({ forcedColors: "active" });
     const response = await page.goto(url.href);
     expect(response?.ok(), "Storybook canvas must exist").toBe(true);
+    if (state.documentDirection) {
+      await page.evaluate(direction => { document.documentElement.dir = direction; }, state.documentDirection);
+    }
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-    const control = page.getByRole(state.role, { name: state.name, exact: true });
+    const control = state.selector ? page.locator(state.selector) : page.getByRole(state.role, { name: state.name, exact: true });
     await expect(control).toBeVisible();
+    if (state.direction) await expect(control).toHaveCSS("direction", state.direction);
+    if (state.forcedColors) expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
     if (state.disabled) await expect(control).toBeDisabled();
     if (state.invalid) {
       await expect(control).toHaveAttribute("aria-invalid", "true");
