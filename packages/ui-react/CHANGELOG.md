@@ -1,3 +1,15 @@
+## 2.1.0 (2026-11-29)
+
+### 🚀 Features
+
+- support RTL controls and forced colors ([#73](https://github.com/wintermuted/wintermuted-ui/pull/73))
+- **showcase:** add runnable composition recipes ([#72](https://github.com/wintermuted/wintermuted-ui/pull/72))
+- **react:** complete native form toolkit ([#69](https://github.com/wintermuted/wintermuted-ui/pull/69))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 2.0.2 (2026-11-29)
 
 ### 🚀 Features
