@@ -27,6 +27,8 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `packages/*/package.json` | Public exports, package files, dependencies, pack/publish targets |
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
 | `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
+| `scripts/release-push.mjs` | Conflict-checked integration of a prepared release with newer main commits, preserving original tag identity |
+| `scripts/release-recovery.mjs` | Exact original-commit reconstruction and read-only npm verification for interrupted releases |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
 | `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
 | `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
@@ -172,7 +174,53 @@ archives, and other previews, and shares the Pages deployment queue. If the
 preview already returns 404 and production is healthy, no immediate redeployment
 is required solely to remove it; historical failed runs remain historical.
 
-The release commit and all selected package tags are pushed together with `git push --atomic`. This protects Git references only. npm publication is a separate external operation and is not transactional across packages.
+Before preparing, the runner fast-forwards to current `main` after waiting for
+compatibility and the release queue. Before npm publication it retains
+`prepared-release` for 90 days: the original commit/tag Git bundle, release
+state, and staged React artifacts. After sealing it separately retains the
+original `sealed-showcase` archive before attempting any Git push.
+
+The release commit and all selected package tags are pushed together with
+`git push --atomic`. If main advanced during publication, `release-push.mjs`
+creates a conflict-checked integration commit containing both histories, without
+changing the prepared checkout or package tags. Finalization and archive identity
+continue to use the original prepared commit. Conflicts and mismatched existing
+tags stop without overwrites or force pushes; repeated main advancement is bounded
+to three push attempts. Git atomicity does not make npm publication transactional.
+
+### Recovering a publication followed by a rejected Git push
+
+Do not rerun preparation at newer source, skip checksum differences, or bump
+versions around an already-published artifact. Prefer the retained original
+prepared bundle/state and sealed archive when available.
+
+For older failed runs with no retained state, the recovery workflow accepts
+`reconcile_run` with the original Auto Release run ID. Leave `dry_run=true`.
+It checks the failed main-run identity and its successful sealing log, prepares
+from the original source with its lockfile/toolchain in CI, restores only the
+new changelog heading dates, and requires the reconstructed commit SHA to equal
+the **original SHA recorded in the sealing log**. A mismatch stops recovery.
+It then stages React in CI and compares all three downloadable npm packages to
+both the original logged checksums and the reconstructed package checksums.
+No npm publishing command or npm token is available in this recovery job.
+
+Preview first with `reconcile_apply=false`. Only after exact verification, set
+`reconcile_apply=true` to reconcile the original Git tags/main integration and
+finalize the GitHub releases and verified npm assets. Both modes retain the
+verified original bundle, state, and React packages. Do not select `verify_only`
+or `assets_only` together with this mode.
+
+The November 29, 2026 run
+[46317235105](https://github.com/wintermuted/wintermuted-ui/actions/runs/46317235105)
+published theme/core `2.1.0` and adapter `0.2.0`, but its atomic Git push lost a
+race with newer main commits. Its sealing log identifies original prepared
+commit `22983b60a115b28d22db5d5aed2a26d8ec531bb7` and showcase `0.9.0`.
+Later run
+[46336851968](https://github.com/wintermuted/wintermuted-ui/actions/runs/46336851968)
+correctly refused different content for the same theme version. Neither run
+retained the original sealed showcase archive. Package/Git recovery must not
+rebuild or invent that historical documentation snapshot; the missing archive
+remains an explicitly reported limitation.
 
 ## Publication prerequisites
 

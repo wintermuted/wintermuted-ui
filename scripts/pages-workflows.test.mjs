@@ -116,12 +116,26 @@ test("Pages restricts deployment to main or pull-request previews before any sta
 test("release archives are sealed after publication and refreshed without workflow-token release events", () => {
   const release = readWorkflow("auto-release");
   assert.ok(release.indexOf("node scripts/release-publication.mjs") < release.indexOf("node scripts/release-documentation.mjs"));
-  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf("git push --atomic"));
+  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf("node scripts/release-push.mjs"));
   assert.ok(release.includes("node scripts/release-documentation.mjs --upload"));
   assert.doesNotMatch(release, /--clobber/);
   const deploy = readWorkflow("deploy-showcase-pages");
   assert.match(deploy, /workflow_run:\n    workflows: \["Auto Release"\]\n    types: \[completed\]\n    branches: \[main\]/);
   assert.ok(deploy.includes('if [ "${{ github.event_name }}" != "pull_request" ]; then\n            node scripts/stage-release-docs.mjs'));
+});
+
+test("release preparation is refreshed and retained before publication, and sealed archives survive push failures", () => {
+  const release = readWorkflow("auto-release");
+  assert.ok(release.indexOf("git merge --ff-only origin/main") < release.indexOf("npm run release -- --prepare"));
+  assert.ok(release.indexOf("name: prepared-release") < release.indexOf("node scripts/release-publication.mjs"));
+  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf("name: sealed-showcase"));
+  assert.ok(release.indexOf("name: sealed-showcase") < release.indexOf("node scripts/release-push.mjs"));
+  assert.match(release, /include-hidden-files: true/);
+  const recovery = readWorkflow("publish-package");
+  const reconcile = recovery.slice(recovery.indexOf("\n  reconcile:\n"), recovery.indexOf("\n  assets:\n"));
+  assert.doesNotMatch(reconcile, /NPM_TOKEN|NODE_AUTH_TOKEN|release:publish|release-publication\.mjs/);
+  assert.ok(reconcile.indexOf("release-recovery.mjs verify") < reconcile.indexOf("release-push.mjs"));
+  assert.match(reconcile, /if: inputs\.reconcile_apply/);
 });
 
 test("downstream theme notifications wait for successful release completion and exclude other package releases", () => {
