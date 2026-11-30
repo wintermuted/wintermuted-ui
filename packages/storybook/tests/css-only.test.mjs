@@ -123,6 +123,7 @@ const checks = [
       await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }); });
       await page.keyboard.press("Enter");
       await page.getByRole("status").filter({ hasText: "Clipboard unavailable." }).waitFor();
+      await accessible(page, "clipboard unavailable with manual-copy guidance");
     },
   })),
 ];
