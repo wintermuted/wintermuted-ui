@@ -11,7 +11,7 @@ Import `Tooltip` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/5876d4dd63de566037e09dc0071a179b7fa43826/packages/ui-react/src/components/Tooltip.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/6858272c987de3c756875f61c7b38f9c2a1ad54d/packages/ui-react/src/components/Tooltip.tsx)
 
 ## Selection and dependencies
 
