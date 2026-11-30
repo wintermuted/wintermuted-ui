@@ -6,6 +6,7 @@ const meta = {
   title: "Components/Actions/Button",
   id: "components-button",
   component: Button,
+  parameters: { docs: { description: { component: "Primary hover blends the accent-soft surface toward the current theme background, preserving readable accent text in light and dark. Hover or keyboard-focus Playground to inspect interaction states; custom color tokens need their own contrast review." } } },
   args: { children: "Save changes", variant: "primary", disabled: false, onClick: fn() },
   argTypes: {
     children: { control: "text" },

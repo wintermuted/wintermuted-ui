@@ -148,6 +148,10 @@ The empty-state demo owns a local search/reset and result-count announcement;
 the code example owns asynchronous clipboard handling, explicit failure/manual
 copy guidance, and retry. CSS itself provides neither behavior, and these demos
 do not load `showcase.js`, Prism, or saved consumer preferences.
+During copying, the button keeps focus and exposes `aria-disabled`/`aria-busy`;
+its accessible name changes from **Copy code** to **Copying code** to include
+the visible label. The gate scans pending, copied, failed, retried and
+clipboard-unavailable feedback, plus no-results and recovered-list states.
 
 Run `node --test tests/storybook-css.test.js` for rendered semantic HTML,
 canonical selectors/imports and dedicated-registration checks.
@@ -259,7 +263,71 @@ RTL and nested LTR Tabs stories also run direction-aware controlled keyboard che
 in each theme, followed by forced-colors emulation assertions for selected underline
 and focus. Emulation does not replace manual Windows contrast-theme checks.
 
-axe-core is pinned to the version already used by the Accessibility addon. The gate uses its own scanner instance to avoid racing the addon's scans. Scans target `#storybook-root`, not Storybook's manager or composed remote catalogs, and run the WCAG 2 A/AA and WCAG 2.1 A/AA tagged rules, including contrast. Violations report rule IDs, affected selectors, and help links. Incomplete results are printed for manual review, not classified as passes or violations. These are automated regression findings, **not comprehensive accessibility certification**: screen-reader use, usability, other stories, remote catalogs, and rules beyond the selected tags still need manual review.
+### Expanded axe coverage
+
+`tests/accessibility-cases.mjs` adds **12 canonical Canvas IDs (24 executions
+across light/dark)** to the existing interaction matrix. It does not replace
+any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual check:
+
+| Stable Canvas ID | Additional scanned states |
+| --- | --- |
+| `components-button--playground` | Focused primary button and settled pointer hover, with actual foreground/background diagnostics |
+| `components-popover--contextual-form` | Closed trigger, open edited form, saved result, reopened saved value with Escape focus return |
+| `components-popover--nested` | Outer open, both popovers open with edited note, surviving outer after inner Escape |
+| `components-popover--inside-dialog` | Native modal before opening its popover, edited popover inside modal, surviving modal after inner Escape |
+| `components-tooltip--playground` | Keyboard-visible associated description, dismissed tooltip with focus retained |
+| `components-colorpicker--playground` | Open picker, invalid hex with associated error, committed custom color, selected preset |
+| `components-toast--with-action` | Visible notification with focused action, dismissed notification, reopened notification |
+| `components-actiondisclosure--with-icon-action` | Collapsed sibling icon action, expanded edited field, collapsed draft, reopened retained draft |
+| `components-numberstepper--at-maximum` | Disabled upper-bound action, stepped value with action re-enabled |
+| `components-textarea--invalid` | Focused read-only invalid field with hint/error associations |
+| `components-loadstatus--recovering` | Retained error and disabled retry, without a duplicate loading announcement |
+| `components-loadstatus--with-help` | Warning/help action, keyboard-visible help tooltip |
+
+The reopened contextual form also verifies its saved value and native Escape
+focus return. Native ColorPicker `summary` is selected by its accessible-label attribute
+because not every browser accessibility tree exposes it as a button. Other
+controls use accessible role/name waits and actual browser input, not synthesized
+DOM events. Every selected ID must exist as a local story in `index.json`.
+
+All three axe suites (`interactions`, `css-only`, `content-stress`) share
+`tests/accessibility.mjs`. It installs **one independent axe instance per preview
+document**, reuses it for settled-state scans, and restores the addon's instance
+without modifying its manual settings. Scans target `#storybook-root`, including
+the canonical overlays within it, never the manager or composed remote catalogs.
+The pinned **axe-core 4.14.1** policy selects `wcag2a`, `wcag2aa`, `wcag21a`,
+`wcag21aa`, and `wcag22aa`, retaining contrast. Installed metadata has no
+`wcag22a` rules; adding that unsupported tag would not add A-level checks.
+The actual additional WCAG 2.2 AA rule is **`target-size` (2.5.8)**, which checks
+24px targets or qualifying spacing/exceptions. It is disabled by default in this
+axe version and is **explicitly enabled**, not merely selected by tag.
+Metadata checks fail if that rule/tag or existing contrast enforcement disappears.
+No blanket disables or size/contrast tolerance changes are used.
+The reopened Popover scan exposed a canonical dark primary-button hover defect:
+fixed-white mixing produced `#7aa0e8` text on `#63697d` (2.08:1).
+`button.css` now mixes toward `--wm-color-bg`, preserving default light hover
+and both selector aliases. The direct Button case guards settled normal/hover
+contrast in each theme. No screenshot baseline was regenerated or approved;
+any hover-state visual differences still require the pinned-container review.
+
+Violations and scanner/runtime errors fail the gate. Diagnostics include the
+story URL/theme, state, rule ID, selectors, help URL and check messages/related
+targets. Incompletes remain explicitly **manual review (not a pass)** in CI logs;
+they do not become false violations or certification. For example, open mobile
+filters can obstruct underlying list text and leave contrast incomplete, and
+react-select can leave placeholder contrast incomplete. Those selectors need
+manual review even when the automated violation count is zero.
+`tests/storybook-accessibility.test.js` guards metadata, opt-in enforcement and
+diagnostics; `tests/accessibility.test.mjs` proves real undersized adjacent
+targets fail, corrected targets pass, the addon instance is preserved and scan
+exceptions propagate. Neither probe disables rules in real stories.
+
+This is bounded automated regression coverage, **not comprehensive WCAG 2.2
+certification**. Other stories, screen-reader speech, actual Windows contrast
+themes, usability, zoom and criteria without applicable axe rules still require
+manual review, including focus obscuration, dragging alternatives, redundant
+entry and accessible authentication. Existing native focus/keyboard, RTL,
+reflow, reduced-motion, cross-browser and screenshot gates remain complementary.
 
 For permitted local behavioral verification, start the development server using the command above, then in a separate PowerShell terminal run:
 
@@ -269,7 +337,16 @@ $env:STORYBOOK_TEST_URL = "http://127.0.0.1:6006/"; npm run test:storybook
 
 The override must include the Storybook base path and trailing slash. Without it, the command requires CI-built output under `dist/packages/storybook`; do not build locally just to run these checks. Chromium must already be installed (otherwise run `npx playwright install chromium`). No browser window opens and no saved consumer preferences are touched.
 
-To extend coverage, add a case to the existing `checks` array with an existing stable story ID. Wait for an accessible role/name, enter through real keyboard events, assert focus and observable controlled outcomes, and call `accessible` in relevant initial/open/changed states. Keep each case independent and use the shared light/dark loop. Do not copy component examples into test fixtures, substitute DOM event dispatch for native keyboard behavior, blanket-disable axe rules, or rename IDs. Add a story only when the documented scenario is genuinely missing.
+To extend coverage, add a case to the existing `checks` array or its additive
+`accessibilityChecks` module with an existing stable story ID, and update the
+coverage table. Wait for an accessible role/name, enter through real keyboard
+events, assert focus and observable controlled outcomes, and call the shared
+`accessible` helper in relevant initial/open/changed states. Keep each case
+independent and use the shared light/dark loop. Do not copy component examples
+into test fixtures, substitute DOM event dispatch for native keyboard behavior,
+blanket-disable axe rules, or rename IDs. Add a story only when the documented
+scenario is genuinely missing. Recheck installed rule metadata and opt-in
+defaults when upgrading axe; a selected tag alone does not prove enforcement.
 
 Controlled `useArgs` updates settle asynchronously. Wait for the story's rendered
 readout before asserting its input value and progress; a keypress completing does

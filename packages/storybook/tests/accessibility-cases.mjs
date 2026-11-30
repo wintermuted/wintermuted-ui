@@ -1,0 +1,255 @@
+import assert from "node:assert/strict";
+import { accessible } from "./accessibility.mjs";
+
+async function focused(locator) {
+  assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
+}
+
+export const accessibilityChecks = [
+  {
+    id: "components-button--playground",
+    async run(page, theme) {
+      const button = page.getByRole("button", { name: "Save changes", exact: true });
+      await button.waitFor();
+      await button.focus();
+      const initial = await button.evaluate(node => getComputedStyle(node).backgroundColor);
+      await accessible(page, "focused primary button");
+      await button.hover();
+      assert.equal(await button.evaluate(node => node.matches(":hover")), true);
+      await accessible(page, "hovered primary button");
+      const colors = await button.evaluate(node => ({
+        foreground: getComputedStyle(node).color, background: getComputedStyle(node).backgroundColor,
+      }));
+      assert.notEqual(colors.background, initial, "Primary hover remains a visible treatment");
+      console.log(`Primary button (${theme}): ${JSON.stringify({ initial, ...colors })}`);
+      await focused(button);
+    },
+  },
+  {
+    id: "components-popover--contextual-form",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Edit project", exact: true });
+      await trigger.waitFor();
+      await accessible(page, "closed contextual form");
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const input = page.getByRole("textbox", { name: "Project name", exact: true });
+      await input.waitFor();
+      await focused(input);
+      await input.fill("Retained accessible note");
+      await accessible(page, "open edited contextual form");
+      await page.getByRole("button", { name: "Save project", exact: true }).click();
+      await input.waitFor({ state: "hidden" });
+      await page.getByRole("status").filter({ hasText: "Saved name: Retained accessible note" }).waitFor();
+      await accessible(page, "saved contextual form");
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await input.waitFor();
+      assert.equal(await input.inputValue(), "Retained accessible note");
+      await accessible(page, "reopened saved contextual form");
+      await page.keyboard.press("Escape");
+      await input.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await accessible(page, "dismissed contextual form");
+    },
+  },
+  {
+    id: "components-popover--nested",
+    async run(page) {
+      const outer = page.getByRole("button", { name: "Edit note", exact: true });
+      await outer.waitFor();
+      await outer.focus();
+      await page.keyboard.press("Enter");
+      const inner = page.getByRole("button", { name: "Edit nested note", exact: true });
+      await inner.waitFor();
+      await accessible(page, "open outer popover");
+      await inner.focus();
+      await page.keyboard.press("Enter");
+      const input = page.getByRole("textbox", { name: "Note", exact: true });
+      await input.waitFor();
+      await input.fill("Nested draft");
+      await accessible(page, "open nested popover");
+      await page.keyboard.press("Escape");
+      await input.waitFor({ state: "hidden" });
+      await focused(inner);
+      await accessible(page, "surviving outer popover");
+      await page.keyboard.press("Escape");
+      await inner.waitFor({ state: "hidden" });
+      await focused(outer);
+    },
+  },
+  {
+    id: "components-popover--inside-dialog",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Open workspace", exact: true });
+      await trigger.waitFor();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Workspace", exact: true });
+      await dialog.waitFor();
+      assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+      await accessible(page, "modal before popover");
+      const inner = dialog.getByRole("button", { name: "Edit note", exact: true });
+      await inner.focus();
+      await page.keyboard.press("Enter");
+      const input = dialog.getByRole("textbox", { name: "Workspace note", exact: true });
+      await input.waitFor();
+      await input.fill("Workspace draft");
+      await accessible(page, "popover in modal");
+      await page.keyboard.press("Escape");
+      await input.waitFor({ state: "hidden" });
+      await focused(inner);
+      assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+      await accessible(page, "surviving modal");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      await focused(trigger);
+    },
+  },
+  {
+    id: "components-tooltip--playground",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Save project", exact: true });
+      await trigger.waitFor();
+      await trigger.focus();
+      const tooltip = page.getByRole("tooltip", { name: "Save the current project", exact: true });
+      await tooltip.waitFor();
+      const id = await tooltip.getAttribute("id");
+      assert.ok((await trigger.getAttribute("aria-describedby"))?.split(/\s+/).includes(id));
+      await accessible(page, "keyboard-visible tooltip");
+      await page.keyboard.press("Escape");
+      await tooltip.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await accessible(page, "dismissed tooltip");
+    },
+  },
+  {
+    id: "components-colorpicker--playground",
+    async run(page) {
+      // Native summary is not mapped to button by every browser accessibility tree.
+      const trigger = page.locator('summary[aria-label="Project accent"]');
+      await trigger.waitFor();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const hex = page.getByRole("textbox", { name: "Hex color", exact: true });
+      await hex.waitFor();
+      await accessible(page, "open color picker");
+      await hex.fill("invalid");
+      await page.keyboard.press("Enter");
+      await page.getByRole("alert").filter({ hasText: "Enter a six-digit hex color" }).waitFor();
+      assert.equal(await hex.getAttribute("aria-invalid"), "true");
+      await accessible(page, "invalid hex draft");
+      await hex.fill("#1d7249");
+      await page.keyboard.press("Enter");
+      await hex.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await page.keyboard.press("Enter");
+      await hex.waitFor();
+      assert.equal(await hex.inputValue(), "#1d7249");
+      await page.getByRole("button", { name: "Green ink", pressed: true }).waitFor();
+      await accessible(page, "committed custom color");
+      await page.getByRole("button", { name: "Blue ink", exact: true }).click();
+      await hex.waitFor({ state: "hidden" });
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await page.getByRole("button", { name: "Blue ink", pressed: true }).waitFor();
+      await accessible(page, "selected preset");
+    },
+  },
+  {
+    id: "components-toast--with-action",
+    async run(page) {
+      const status = page.getByRole("status").filter({ hasText: "Project archived." });
+      await status.waitFor();
+      const action = status.getByRole("button", { name: "Undo archive", exact: true });
+      await action.focus();
+      await focused(action);
+      await accessible(page, "action notification");
+      await page.getByRole("button", { name: "Dismiss notification", exact: true }).click();
+      await status.waitFor({ state: "hidden" });
+      await accessible(page, "dismissed notification");
+      const trigger = page.getByRole("button", { name: "Show notification", exact: true });
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      await status.waitFor();
+      await accessible(page, "reopened action notification");
+    },
+  },
+  {
+    id: "components-actiondisclosure--with-icon-action",
+    async run(page) {
+      const toggle = page.getByRole("button", { name: "Record options", exact: true });
+      await toggle.waitFor();
+      assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+      await accessible(page, "collapsed icon-action disclosure");
+      const action = page.getByRole("button", { name: "Edit records", exact: true });
+      await action.focus();
+      await page.keyboard.press("Enter");
+      const input = page.getByRole("textbox", { name: "Record name", exact: true });
+      await input.waitFor();
+      await input.fill("Retained record");
+      await accessible(page, "expanded icon-action disclosure");
+      await toggle.focus();
+      await page.keyboard.press("Enter");
+      await input.waitFor({ state: "hidden" });
+      await focused(toggle);
+      await accessible(page, "collapsed retained draft");
+      await page.keyboard.press("Enter");
+      await input.waitFor();
+      assert.equal(await input.inputValue(), "Retained record");
+      await accessible(page, "reopened retained draft");
+    },
+  },
+  {
+    id: "components-numberstepper--at-maximum",
+    async run(page) {
+      const decrease = page.getByRole("button", { name: "Decrease estimate", exact: true });
+      const increase = page.getByRole("button", { name: "Increase estimate", exact: true });
+      await decrease.waitFor();
+      assert.equal(await increase.isDisabled(), true);
+      await accessible(page, "maximum boundary");
+      await decrease.focus();
+      await page.keyboard.press("Enter");
+      await page.getByText("9", { exact: true }).waitFor();
+      assert.equal(await increase.isEnabled(), true);
+      await accessible(page, "stepped below maximum");
+    },
+  },
+  {
+    id: "components-textarea--invalid",
+    async run(page) {
+      const input = page.getByRole("textbox", { name: "Project notes", exact: true });
+      await input.waitFor();
+      await input.focus();
+      assert.equal(await input.getAttribute("aria-invalid"), "true");
+      const descriptions = await input.evaluate(node => node.getAttribute("aria-describedby")
+        .split(/\s+/).map(id => document.getElementById(id)?.textContent));
+      assert.deepEqual(descriptions, ["Up to 200 characters.", "Shorten these notes."]);
+      await accessible(page, "invalid read-only textarea with hint and error");
+    },
+  },
+  {
+    id: "components-loadstatus--recovering",
+    async run(page) {
+      await page.getByRole("alert").filter({ hasText: "Records could not be loaded." }).waitFor();
+      assert.equal(await page.getByRole("status").count(), 0, "Recovery retains the error, not a duplicate loading announcement");
+      assert.equal(await page.getByRole("button", { name: "Retry records", exact: true }).isDisabled(), true);
+      await accessible(page, "recovering error with disabled retry");
+    },
+  },
+  {
+    id: "components-loadstatus--with-help",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "About excluded records", exact: true });
+      await trigger.waitFor();
+      await accessible(page, "warning with help action");
+      await trigger.focus();
+      const tooltip = page.getByRole("tooltip", { name: "Archived records are excluded.", exact: true });
+      await tooltip.waitFor();
+      await accessible(page, "warning help tooltip");
+      await page.keyboard.press("Escape");
+      await tooltip.waitFor({ state: "hidden" });
+      await focused(trigger);
+    },
+  },
+];

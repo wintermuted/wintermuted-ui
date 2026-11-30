@@ -32,6 +32,12 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
 
+Primary buttons (`.wm-btn.wm-btn-primary` and legacy `.btn.btn-primary`) use
+accent text on the accent-soft surface. Hover blends that surface toward
+`--wm-color-bg`, rather than fixed white, to keep accent text readable in dark
+mode while preserving the default light treatment. Review normal, hover and
+focus contrast in both appearances when overriding these color tokens.
+
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and

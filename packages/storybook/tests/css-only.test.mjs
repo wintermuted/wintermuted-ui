@@ -1,28 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { accessible as scanAccessibility } from "./accessibility.mjs";
 
-const require = createRequire(import.meta.url);
-const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
 
-async function accessible(page) {
-  await page.addScriptTag({ content: `(() => {
-    const previous = window.axe;
-    ${axeSource}
-    window.wmCssStoryAxe = window.axe;
-    window.axe = previous;
-  })();` });
-  const results = await page.evaluate(() => window.wmCssStoryAxe.run("#storybook-root", {
-    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-  }));
-  const describe = items => items.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }));
-  if (results.incomplete.length) console.log(`CSS story manual accessibility review: ${JSON.stringify(describe(results.incomplete))}`);
-  assert.deepEqual(describe(results.violations), [], "CSS story automated accessibility");
+async function accessible(page, state = "completed CSS-only example") {
+  await scanAccessibility(page, state);
 }
 
 async function canonicalColor(locator, property, token) {
@@ -73,7 +60,7 @@ const checks = [
       const input = page.getByRole("searchbox", { name: "Document search" });
       const reset = page.getByRole("button", { name: "Clear search" });
       await page.getByRole("region", { name: "No matching documents" }).waitFor();
-      await accessible(page);
+      await accessible(page, "no-results empty state");
       await page.keyboard.press("Tab");
       assert.ok(await input.evaluate(node => node === document.activeElement));
       await page.keyboard.press("Tab");
@@ -83,6 +70,7 @@ const checks = [
       await page.getByRole("list", { name: "Documents" }).waitFor();
       assert.equal(await page.getByRole("status").textContent(), "1 document found");
       assert.ok(await reset.evaluate(node => node === document.activeElement));
+      await accessible(page, "recovered document list");
       await input.fill("Unmatched");
       await page.getByRole("region", { name: "No matching documents" }).waitFor();
       assert.equal(await page.getByRole("status").textContent(), "0 documents found");
@@ -108,25 +96,30 @@ const checks = [
           } },
         });
       });
-      const copy = page.getByRole("button", { name: "Copy code" });
+      await page.getByRole("button", { name: "Copy code", exact: true }).waitFor();
+      const copy = page.locator("button.code-copy-btn");
       await page.keyboard.press("Tab");
       assert.ok(await copy.evaluate(node => node === document.activeElement));
       await page.keyboard.press("Enter");
       await page.locator('.code-copy-btn[aria-disabled="true"]').waitFor();
+      await page.getByRole("button", { name: "Copying code", exact: true }).waitFor();
       assert.ok(await copy.evaluate(node => node === document.activeElement), "Pending copy retains keyboard focus");
+      await accessible(page, "pending copy with retained focus");
       await page.keyboard.press("Enter");
       assert.equal(await page.evaluate(() => window.wmCopyCalls), 1, "Pending copy rejects duplicate activation");
       await page.evaluate(() => window.wmFinishCopy());
       await page.getByRole("status").filter({ hasText: "Code copied." }).waitFor();
+      await accessible(page, "copied code feedback");
       assert.equal(await page.evaluate(() => window.wmCopiedCode), source);
       await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error("Permission denied"); }; });
       await page.keyboard.press("Enter");
       await page.getByRole("status").filter({ hasText: "Copy failed." }).waitFor();
       assert.ok(await copy.isEnabled(), "Failed copies must permit retry");
-      await accessible(page);
+      await accessible(page, "failed copy with retry available");
       await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.wmCopiedCode = text; }; });
       await page.keyboard.press("Enter");
       await page.getByRole("status").filter({ hasText: "Code copied." }).waitFor();
+      await accessible(page, "successful copy retry");
       await page.evaluate(() => { Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }); });
       await page.keyboard.press("Enter");
       await page.getByRole("status").filter({ hasText: "Clipboard unavailable." }).waitFor();

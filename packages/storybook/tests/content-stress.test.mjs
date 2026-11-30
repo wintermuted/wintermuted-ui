@@ -1,14 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import { SET_CURRENT_STORY } from "storybook/internal/core-events";
+import { accessible as scanAccessibility } from "./accessibility.mjs";
 
-const require = createRequire(import.meta.url);
-const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
 const longCopy = "recipes-content-stress--long-copy";
 const enlarged = "recipes-content-stress--enlarged-rem-text";
@@ -18,24 +16,7 @@ const nameLabel = "Ausfuehrlicher Name der gemeinsam genutzten Dokumentensammlun
 const saveLabel = "Aenderungen an der Dokumentensammlung lokal speichern";
 
 async function accessible(page) {
-  await page.locator("#storybook-root").evaluate(async root => {
-    const finite = root.getAnimations({ subtree: true })
-      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
-    await Promise.allSettled(finite.map(animation => animation.finished));
-  });
-  await page.addScriptTag({ content: `(() => {
-    const previous = window.axe;
-    ${axeSource}
-    window.wmContentStressAxe = window.axe;
-    window.axe = previous;
-  })();` });
-  const { violations, incomplete } = await page.evaluate(async () =>
-    window.wmContentStressAxe.run("#storybook-root", {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-    }));
-  const describe = result => ({ rule: result.id, help: result.helpUrl, targets: result.nodes.map(node => node.target) });
-  if (incomplete.length) console.log(`Content stress manual axe review: ${JSON.stringify(incomplete.map(describe))}`);
-  assert.deepEqual(violations.map(describe), [], "Content stress axe violations");
+  await scanAccessibility(page, "content stress observable state");
 }
 
 async function fits(page) {
