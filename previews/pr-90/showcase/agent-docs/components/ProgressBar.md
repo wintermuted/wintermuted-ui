@@ -11,7 +11,7 @@ Native progress element, numeric `value`/`max` (defaults 0/100), accessible `lab
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ef2a7c2d71473f1fc74c41c3ad789e84dbb71f92/packages/ui-react/src/components/ProgressBar.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/dde2f0241821afef1a8d153c5d031ff8c14bb625/packages/ui-react/src/components/ProgressBar.tsx)
 
 ## Selection and dependencies
 

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,t as n}from"./primitive-BOKsgBdp.js";var r;function i(){return(i=e((()=>{n(),r=t(`ul`,`wm-list-group`)})))()}var a;function o(){return(o=e((()=>{n(),a=t(`li`,`wm-list-item`)})))()}export{i,o as n,r,a as t};
