@@ -14,6 +14,10 @@ Nx-powered design-system monorepo using npm workspaces and one root lockfile.
 
 Size badges show each latest npm release's unpacked package size, not a minified browser bundle or its dependencies. Coverage badges measure runtime-transformed React library code exercised by component and integration unit tests, excluding tests, tooling, and CSS. The Pages workflow publishes coverage from successful `main` deployments (available after the first deployment with coverage enabled); PR previews cannot replace production coverage. Download the `react-unit-coverage` artifact from a workflow run for the per-file report.
 
+[Package size budgets](docs/package-sizes.md) separately gate real packed CSS and
+JavaScript import costs in CI, with explicit peer-exclusive and peer-inclusive
+cases, compressed transfer sizes, and reviewed finite headroom.
+
 | Workspace | Nx project | Purpose |
 | --- | --- | --- |
 | `packages/ui-theme` | `ui-theme` | Published `@wintermuted/ui-theme` CSS/JS package |
