@@ -98,6 +98,10 @@
   color: var(--wm-color-text-secondary);
 }
 
+.wm-side-nav-end .wm-side-nav-subgroup-label {
+  text-align: end;
+}
+
 .wm-side-nav-nested .wm-side-nav-subgroup-label:first-child {
   margin-top: 0.02rem;
 }
@@ -140,10 +144,6 @@
 
 .wm-side-nav-end .wm-side-nav-sublist::before {
   inset-inline: auto 0.32rem;
-}
-
-.wm-side-nav-end .wm-side-nav-subgroup-label {
-  text-align: end;
 }
 
 .wm-side-nav-end a[aria-expanded] {
