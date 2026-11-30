@@ -126,6 +126,12 @@
   background: var(--wm-color-surface-muted);
 }
 
+.wm-gallery-lightbox-svg > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .gallery-item-diagram .mermaid svg,
 .wm-gallery-item-diagram .wm-mermaid svg {
   max-width: 100%;
@@ -343,8 +349,7 @@
   position: static;
   grid-column: 3;
   grid-row: 1;
-  justify-self: center;
-  align-self: start;
+  place-self: start center;
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0;
@@ -383,12 +388,6 @@
   box-shadow: 0 8px 40px rgb(0 0 0 / 48%);
 }
 
-.wm-gallery-lightbox-svg > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .wm-gallery-lightbox-viewer > [hidden],
 .wm-gallery-lightbox-content > [hidden] {
   display: none;
@@ -397,8 +396,7 @@
 .wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav {
   position: static;
   grid-row: 2;
-  align-self: center;
-  justify-self: center;
+  place-self: center;
   transform: none;
   box-sizing: border-box;
   width: 3rem;
@@ -417,13 +415,13 @@
   grid-column: 3;
 }
 
-.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav:hover:not(:disabled, [aria-disabled="true"]) {
-  background: rgb(255 255 255 / 25%);
-}
-
 .wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.3;
   cursor: default;
+}
+
+.wm-gallery-lightbox-viewer .wm-gallery-lightbox-nav:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgb(255 255 255 / 25%);
 }
 
 .wm-gallery-lightbox-viewer :is(.wm-gallery-lightbox-nav, .wm-gallery-lightbox-close):focus-visible {
@@ -436,8 +434,8 @@
   display: block;
   width: 0.95rem;
   height: 0.95rem;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
 }
 
 .wm-gallery-lightbox-nav-prev .wm-gallery-lightbox-nav-icon {
