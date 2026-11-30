@@ -11,7 +11,7 @@ Native fieldset with role=radiogroup and fieldset ref; required name and readonl
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/029f8145fb2d78435dc6da321d62ac09ad6dad30/packages/ui-react/src/components/RadioGroup.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/954732f7dafe84f85514a06856d15f652d5b503b/packages/ui-react/src/components/RadioGroup.tsx)
 
 ## Selection and dependencies
 
