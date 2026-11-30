@@ -66,6 +66,13 @@ test("nested side navigation is opt-in, directional, keyboard-safe and modular",
           assert.equal(active[end ? "end" : "start"], "2px");
           assert.equal(active[end ? "endColor" : "startColor"], active.color);
           assert.equal(active[end ? "start" : "end"], "0px");
+          await current.hover();
+          assert.equal((await state(current))[end ? "endColor" : "startColor"], active.color,
+            "Hover preserves the current indicator at either edge");
+          const earlier = page.locator('a[href="#earlier"]');
+          await earlier.hover();
+          assert.equal(await earlier.evaluate(node => getComputedStyle(node).color), active.color);
+          await page.mouse.move(0, 0);
           const geometry = await sublist.evaluate(node => {
             const style = getComputedStyle(node), connector = getComputedStyle(node, "::before");
             return { start: style.paddingInlineStart, end: style.paddingInlineEnd,
