@@ -6,7 +6,7 @@ import { Tabs, type TabsProps } from "@wintermuted/ui-react";
 function TabsExample(args: TabsProps) {
   const [, updateArgs] = useArgs<TabsProps>();
   return <Tabs {...args} onValueChange={value => {
-    updateArgs({ value });
+    if (value !== args.value) updateArgs({ value });
     args.onValueChange?.(value);
   }} />;
 }
@@ -56,6 +56,7 @@ export const ControlledInteraction: Story = {
     const settings = canvas.getByRole("tab", { name: "Settings" });
     await step("Select Settings through the controlled callback", async () => {
       await userEvent.click(overview);
+      await expect(args.onValueChange).toHaveBeenLastCalledWith("overview");
       await userEvent.click(settings);
       await waitFor(async () => {
         await expect(settings).toHaveAttribute("aria-selected", "true");
