@@ -23,8 +23,8 @@
 
           <h3>Side Navigation — <code>.wm-side-nav</code></h3>
           <p style="margin-bottom:1rem;">
-            Sticky sidebar nav with inline-start active indicator. Use <code>.active</code> or
-            <code>aria-current</code> to mark the current item.
+            Sidebar links with an inline-start active indicator. Applications supply sticky positioning
+            and scroll tracking. Use <code>.active</code> or <code>aria-current</code> to mark the current item.
           </p>
           <div style="display:flex;gap:2rem;align-items:flex-start;">
             <div style="width:160px;border-inline-end:1px solid var(--wm-color-border);padding-inline-end:1rem;">
@@ -54,6 +54,88 @@
 
 &lt;!-- Or use aria-current for screen reader support --&gt;
 &lt;li&gt;&lt;a href="#summary" aria-current="true"&gt;Summary&lt;/a&gt;&lt;/li&gt;</code></pre>
+          </div>
+        <hr>
+
+          <h3 id="nested-navigation">Nested section navigation</h3>
+          <p>
+            Add <code>.wm-side-nav-nested</code> for groups, connectors, subsection labels and
+            chevrons. Activate Experience to expand or collapse these examples. The links remain
+            ordinary in-page navigation, not a tree widget.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start;">
+            <nav aria-label="Nested inline-start example" style="width:12rem;max-width:100%;">
+              <ul class="wm-side-nav wm-side-nav-nested" data-nested-nav-demo>
+                <li><a href="#nested-navigation">Summary</a></li>
+                <li class="wm-side-nav-group">
+                  <a href="#nested-contract" aria-expanded="true" aria-controls="nested-start-links">Experience</a>
+                  <ul class="wm-side-nav-sublist" id="nested-start-links">
+                    <li class="wm-side-nav-subgroup-label">Recent roles</li>
+                    <li class="wm-side-nav-subitem"><a class="wm-side-nav-sublink" href="#nested-contract" aria-current="location">Current role and responsibilities</a></li>
+                    <li class="wm-side-nav-subitem"><a class="wm-side-nav-sublink" href="#nested-layout">Earlier work</a></li>
+                  </ul>
+                </li>
+                <li><a href="#tabs">Projects</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="Nested inline-end example" style="width:12rem;max-width:100%;">
+              <ul class="wm-side-nav wm-side-nav-nested wm-side-nav-end" data-nested-nav-demo>
+                <li><a href="#nested-navigation">Summary</a></li>
+                <li class="wm-side-nav-group">
+                  <a href="#nested-contract" aria-expanded="true" aria-controls="nested-end-links">Experience</a>
+                  <ul class="wm-side-nav-sublist" id="nested-end-links">
+                    <li class="wm-side-nav-subgroup-label">Recent roles</li>
+                    <li class="wm-side-nav-subitem"><a class="wm-side-nav-sublink" href="#nested-contract" aria-current="location">Current role and responsibilities</a></li>
+                    <li class="wm-side-nav-subitem"><a class="wm-side-nav-sublink" href="#nested-layout">Earlier work</a></li>
+                  </ul>
+                </li>
+                <li><a href="#tabs">Projects</a></li>
+              </ul>
+            </nav>
+          </div>
+          <h4 id="nested-contract">Markup and state</h4>
+          <p>
+            Place a <code>.wm-side-nav-group</code> anchor immediately before its
+            <code>.wm-side-nav-sublist</code>. Set <code>aria-expanded="true"</code> to show
+            children and rotate its chevron, or <code>"false"</code> to hide them from layout
+            and keyboard navigation. Explicit <code>hidden</code> still wins.
+            Keep <code>aria-controls</code> IDs unique; omit expansion attributes on leaves.
+            Use <code>.wm-side-nav-subitem</code>, <code>.wm-side-nav-sublink</code> and
+            noninteractive <code>.wm-side-nav-subgroup-label</code> for child presentation.
+          </p>
+          <div class="code-sample" data-lang="html">
+            <button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block"><code class="language-html">&lt;nav aria-label="On this page"&gt;
+  &lt;ul class="wm-side-nav wm-side-nav-nested"&gt;
+    &lt;li class="wm-side-nav-group"&gt;
+      &lt;a href="#experience" aria-expanded="true" aria-controls="experience-links"&gt;Experience&lt;/a&gt;
+      &lt;ul class="wm-side-nav-sublist" id="experience-links"&gt;
+        &lt;li class="wm-side-nav-subgroup-label"&gt;Recent roles&lt;/li&gt;
+        &lt;li class="wm-side-nav-subitem"&gt;
+          &lt;a class="wm-side-nav-sublink" href="#current-role" aria-current="location"&gt;Current role&lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+          <h4 id="nested-layout">Placement and application ownership</h4>
+          <p>
+            Add <code>.wm-side-nav-end</code> on the root list for the opposite-edge
+            presentation (right in LTR, left in RTL). It also supports flat lists.
+            It does not reposition the sidebar. Applications own responsive layout, sticky offsets,
+            section discovery, heading synchronization, current-location tracking, expansion and
+            focus recovery before programmatic collapse. Existing flat navigation is unchanged.
+            Import tokens and <code>styles/components/side-nav.css</code>, or the complete theme.
+          </p>
+          <div class="code-sample" data-lang="javascript">
+            <button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block"><code class="language-javascript">// Example application behavior, not initialized by the theme:
+document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(link =&gt; {
+  link.addEventListener("click", () =&gt; {
+    link.setAttribute("aria-expanded", String(link.getAttribute("aria-expanded") !== "true"));
+  });
+});</code></pre>
           </div>
         <hr>
 
@@ -258,5 +340,12 @@
     <!-- site:vendors -->
     <!-- site:scripts -->
     <script src="/component-demos.js"></script>
+    <script>
+      document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(link => {
+        link.addEventListener("click", () => {
+          link.setAttribute("aria-expanded", String(link.getAttribute("aria-expanded") !== "true"));
+        });
+      });
+    </script>
   </body>
 </html>
