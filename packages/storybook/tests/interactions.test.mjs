@@ -113,6 +113,10 @@ const checks = [
         const state = await completedPlay(page);
         assert.ok(state.updates.some(update => update[arg] === changed), `${attempt}: controlled arg changed`);
         assert.equal(state.updates.at(-1)?.[arg], initial, `${attempt}: controlled arg restored`);
+        if (arg === "value") {
+          assert.deepEqual(state.updates.map(update => update.value), [changed, initial],
+            `${attempt}: selecting the active tab must not schedule a redundant arg rerender`);
+        }
         await accessible(page, `${id} ${attempt}`);
       }
       if (arg === "value" && theme === "light") {

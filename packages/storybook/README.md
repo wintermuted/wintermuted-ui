@@ -307,6 +307,15 @@ callback assertions meaningful on initial execution and replay without changing
 other stories' mock policy or controlled-state contracts. Wait for observable DOM
 updates rather than assuming the play context's `args` is a live value snapshot.
 
+Tabs' render forwards every selection callback but updates Controls only when
+the value changes. Clicking the already-selected Overview tab must not schedule
+a no-op `useArgs` rerender: Storybook can queue the next Settings update behind
+that render's accessibility `afterEach` hook. On Windows this caused the exact
+Settings selection assertion to fail before its queued render committed.
+The gate checks the changed-value sequence on initial play and replay, while
+the play still asserts the unchanged Overview callback, selection, panel,
+disabled-item skipping and focus. No timeout, retry or focus tolerance is added.
+
 The existing `test:storybook` gate runs both plays and a forced-remount replay in
 light/dark, observes controlled arg updates, and scans their completed states.
 It subscribes before render to Storybook's channel, requires the `played` phase
@@ -316,6 +325,16 @@ is **not** proof that the play completed. A bounded intentional failure probe
 verifies caught errors fail this observer, restores the original play, and checks
 successful replay afterward. These channel/runtime integration points are tied
 to the pinned Storybook version and must be rechecked on upgrade.
+
+Windows static-output verification has also intermittently failed FilterPanel's
+retained-search assertion in dark inline layouts and PageHeader's immediate
+action-focus assertion in dark responsive canvases. These failures reproduced
+against the CI artifact for main revision
+`05d072ff27ecb14222f757b7dfb6baba80647554`, but the same unchanged responsive
+assertions passed on the source preview and a separate bounded static run.
+Their cause remains unclassified; neither a component defect nor a platform
+timing explanation has been established. Keep the exact assertions active and
+retain failing evidence rather than treating a passing rerun as resolution.
 
 Play's `userEvent` keyboard simulation does not trigger native dialog Escape
 cancellation; this was checked against the real modal. The existing Playwright
