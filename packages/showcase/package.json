@@ -13,6 +13,9 @@
     "name": "showcase",
     "tags": ["type:docs"],
     "targets": {
+      "lint:a11y": {
+        "command": "oxlint -c .oxlintrc.json packages/showcase/src/examples"
+      },
       "build": {
         "cache": false,
         "inputs": [

@@ -11,13 +11,17 @@ test("Switch supports native keyboard, form reset, ref and standalone/internal l
   const control = screen.getByRole("switch", { name: "Notifications" });
   assert.equal(ref.current, control);
   assert.equal(control.type, "checkbox");
+  assert.equal(screen.getByRole("switch", { name: "Notifications", checked: true }), control);
+  assert.equal(control.hasAttribute("aria-checked"), false, "Native state must not be shadowed by stale ARIA");
   assert.equal(new window.FormData(control.form).get("notify"), "yes");
   await user.tab();
   assert.equal(document.activeElement, control);
   await user.keyboard(" ");
   assert.equal(control.checked, false);
+  assert.equal(screen.getByRole("switch", { name: "Notifications", checked: false }), control);
   await user.click(screen.getByText("Reset"));
   assert.equal(control.checked, true);
+  assert.equal(screen.getByRole("switch", { name: "Notifications", checked: true }), control);
 });
 
 test("Switch accepts FieldGroup labeling/error and caller-controlled updates", async () => {

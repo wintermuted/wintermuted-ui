@@ -161,7 +161,7 @@ Markdown architecture/release documentation stays in `docs` on GitHub; it is not
 | `npm run test:browser` | Native browser interactions |
 | CI consumer checks | TypeScript declarations, React 18 compatibility, Vite and Webpack integration |
 | CI showcase output checks | All HTML pages and nested deployment asset paths |
-| CI lint/typecheck/build | CSS quality, declaration correctness, and distributable application output |
+| CI lint/typecheck/build | CSS quality, static JSX accessibility, declaration correctness, and distributable application output |
 
 Leave lint, typecheck, and builds to CI. For implementation work, run the smallest existing behavioral or packaging check that covers the change. Pure documentation changes do not require a local build.
 

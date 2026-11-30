@@ -47,6 +47,19 @@ copied implementations.
 Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
 check covering the change; source tests do not require a package build.
 
+CI's Lint workflow preserves Stylelint and separately runs the pinned native
+Oxlint `jsx-a11y` gate through `npm run lint:a11y`. Keep the explicit error rule
+set and semantic wrapper mappings in `.oxlintrc.json`; do not enable unrelated
+default categories, add ESLint, or map compound controls to fictitious DOM
+elements. Core React, the select adapter, showcase React examples, and Storybook
+TSX (including preview/decorators) are covered by cache-aware Nx targets.
+Static inference cannot prove spread props, caller-supplied labels, FieldGroup
+associations, dynamic `as`, native checked state, focus, or contrast. Preserve
+behavioral/browser/axe/visual checks and public contracts. Any suppression must
+be one rule at the smallest location, explain the limitation and reference its
+runtime coverage; unused suppressions fail CI. See the root
+[static accessibility guide](README.md#static-accessibility).
+
 | Change | Targeted check from repository root |
 | --- | --- |
 | One React component | `node --test tests/react/<Component>.test.js` |
@@ -54,6 +67,7 @@ check covering the change; source tests do not require a package build.
 | CSS exports, ownership, package files, linking | `node --test tests/package.test.js` |
 | Showcase page registration/navigation | `node --test tests/showcase.test.js` |
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
+| Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js` (isolated fixtures only, not repository lint) |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
 | Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 | Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |

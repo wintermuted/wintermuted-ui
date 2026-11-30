@@ -1,7 +1,7 @@
 # Wintermuted UI
 
 [![Build and compatibility](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml?query=branch%3Amain)
-[![CSS lint](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain)
+[![CSS and JSX accessibility lint](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain)
 
 [![ui-theme unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=ui-theme%20unpacked)](https://www.npmjs.com/package/@wintermuted/ui-theme)
 [![ui-react unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react?label=ui-react%20unpacked)](https://www.npmjs.com/package/@wintermuted/ui-react)
@@ -138,6 +138,73 @@ Dialog/menu checks cover native keyboard opening, focus containment/restoration,
 disabled-item navigation, selection, outside dismissal, owner-vetoed cancellation,
 programmatic closure, and unmount. They use public components through Vite source
 resolution; no copied implementation or visual baseline is involved.
+
+## Static accessibility
+
+The Lint workflow runs existing CSS Stylelint unchanged, then the isolated gate
+regression and `npm run lint:a11y` on every PR and push to `main`. It also supports
+manual dispatch for branch validation without opening a PR. The root pins
+**Oxlint 1.94.0**; Nx targets cover `ui-react/src`, `ui-react-select/src`,
+`showcase/src/examples`, and Storybook's complete `src` and `.storybook` trees.
+These are JSX syntax checks (including TSX), not HTML/MDX, generated output,
+CSS, consumer code, typechecking, or a replacement for runtime accessibility.
+Nx cache inputs include the config and root dependency lockfile.
+
+`.oxlintrc.json` enables only the native `jsx-a11y` plugin and these **27 error
+rules**; Oxlint's default correctness category is off so unrelated lint behavior
+does not change:
+
+| Area | Rules (all prefixed `jsx-a11y/`) |
+| --- | --- |
+| Names and semantics | `alt-text`, `anchor-has-content`, `anchor-is-valid`, `control-has-associated-label`, `heading-has-content`, `html-has-lang`, `iframe-has-title`, `img-redundant-alt`, `label-has-associated-control`, `lang`, `scope` |
+| ARIA | `aria-activedescendant-has-tabindex`, `aria-props`, `aria-proptypes`, `aria-role`, `aria-unsupported-elements`, `no-aria-hidden-on-focusable`, `role-has-required-aria-props`, `role-supports-aria-props` |
+| Interaction and media | `autocomplete-valid`, `click-events-have-key-events`, `interactive-supports-focus`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-distracting-elements`, `tabindex-no-positive` |
+
+Mappings identify Button and native-forwarding primitives by their JSX names,
+including Card slots, lists, Nav, Table and form controls. Literal `as` overrides
+use the rendered element's semantics. The pinned release has no polymorphic
+allowlist: `as` is a global semantic hint, not type validation; variable element
+types and aliased imports are not resolved. Map new wrappers only after checking
+their actual DOM contract. Compound Switch, FieldGroup and react-select are not
+pretended to be single native inputs. The label rule explicitly recognizes
+native-forwarding controls and MultiSelect for nested label associations.
+
+Spreads, expression labels and forwarded `children` are accepted where supported
+by the pinned rules, not proved accessible. The control-name rule intentionally
+retains upstream defaults that exclude inputs/textareas: external labels and
+FieldGroup's cloned ID/ARIA relationships require runtime checks. Options inside
+Select are not evidence of its name. `autoFocus` is intentionally allowed for
+native modal initial focus; the role-conversion/redundancy, noninteractive
+container/tabindex and static-container heuristics are not selected, preserving
+native summary, scrollable regions and delegated keyboard patterns. This is an
+explicit adoption set, not a complete accessibility certification.
+
+Switch has a one-line `role-has-required-aria-props` suppression: a native
+`input[type=checkbox][role=switch]` exposes its checked state without redundant
+`aria-checked`, as specified by the [WAI-ARIA switch pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch/).
+`tests/react/Switch.test.js` verifies names, keyboard toggling, controlled updates
+and native form reset without stale ARIA. The existing Storybook/browser axe and
+interaction checks remain complementary gates. Do not add static-only ARIA
+values that break uncontrolled state or blanket-disable rules to silence
+inference limitations. Narrow exceptions must explain their dynamic/native
+contract and runtime evidence; unused disable directives are errors.
+
+Leave repository lint to CI. The permitted focused configuration check runs
+only temporary JSX fixtures, verifies the installed CLI version/rule metadata
+and effective config, rejects a defect for every selected rule, tests wrapper/
+polymorphic/dynamic patterns and stale suppressions, and cleans up its fixtures:
+
+```powershell
+node --test tests/lint-a11y.test.js tests/react/Switch.test.js
+```
+
+Rule/config behavior was checked against the
+[official Oxlint configuration reference](https://oxc.rs/docs/guide/usage/linter/config.html),
+[native rule reference](https://oxc.rs/docs/guide/usage/linter/rules.html),
+the installed release's schema/CLI metadata, and its
+[release-tagged JSX settings](https://github.com/oxc-project/oxc/blob/oxlint_v1.94.0/crates/oxc_linter/src/config/settings/jsx_a11y.rs).
+When upgrading the pin, run the fixture check and review CI diagnostics before
+changing mappings, exceptions or the explicit rule set.
 
 ## Local consumer linking
 

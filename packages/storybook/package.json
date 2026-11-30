@@ -27,6 +27,9 @@
     "name": "storybook",
     "tags": ["type:docs"],
     "targets": {
+      "lint:a11y": {
+        "command": "oxlint -c .oxlintrc.json packages/storybook/src packages/storybook/.storybook"
+      },
       "serve": {
         "command": "storybook dev --host 127.0.0.1 --port 6006 --exact-port --no-open --disable-telemetry",
         "options": { "cwd": "packages/storybook" },
