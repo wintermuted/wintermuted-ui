@@ -15,6 +15,7 @@
     "test:visual:update": "npm run test:visual -- --update-snapshots=all",
     "test:pack": "node tests/consumers.mjs --package-only",
     "test:consumers": "node tests/consumers.mjs",
+    "size:measure": "node scripts/package-sizes.mjs",
     "test:showcase-output": "node scripts/check-showcase.mjs",
     "showcase:serve": "nx serve showcase",
     "showcase:build": "nx build showcase",

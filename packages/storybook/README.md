@@ -366,6 +366,17 @@ was adopted; no generation command, tolerance change or broad replacement was
 used. The other 133 PNGs, including all original 32, remained byte-identical.
 This records implementing-agent inspection, not independent human approval.
 
+The subsequent main integration retained #83's individually reviewed wide
+recipe baseline updates after the count-contrast correction merged in #81, from
+individually reviewed and updated from
+[candidate run 46329530663](https://github.com/wintermuted/wintermuted-ui/actions/runs/46329530663),
+source `1a46513c2dc472127c31971a1e5d857e3257eb3b`. Pixel changes were confined
+to the three count numerals in each theme; all other 84 PNGs were byte-identical.
+The pinned-container generation and immediate comparison passed all 86 captures
+and all three failure probes. Zero-pixel comparison tolerance remains unchanged.
+The light-wide image matched the integration's reviewed image; the dark-wide
+image adopted main's reviewed count-glyph update. No other baseline changed.
+
 The 54 additions were individually image-reviewed on 2026-11-29 from
 [candidate run 46319405748](https://github.com/wintermuted/wintermuted-ui/actions/runs/46319405748),
 source `1e4d5b9960891c00d8d71e4b3c90888c47000848`. Review checked density/reset
