@@ -46,7 +46,7 @@ const meta = {
           <button
             className="code-copy-btn"
             type="button"
-            aria-label="Copy code"
+            aria-label={copying ? "Copying code" : "Copy code"}
             aria-describedby={statusId}
             aria-disabled={copying}
             aria-busy={copying}

@@ -1,17 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { accessible } from "./accessibility.mjs";
+import { accessibilityChecks } from "./accessibility-cases.mjs";
 import {
   FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, UPDATE_STORY_ARGS,
   STORY_FINISHED, STORY_RENDER_PHASE_CHANGED, UNHANDLED_ERRORS_WHILE_PLAYING,
 } from "storybook/internal/core-events";
 
-const require = createRequire(import.meta.url);
-const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
 
 async function observePlay(page, storyId) {
@@ -75,32 +74,8 @@ async function focused(locator) {
   assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
 }
 
-async function accessible(page, state) {
-  // Scan settled states, not transient opacity while a mutation re-enables controls.
-  await page.locator("#storybook-root").evaluate(async root => {
-    const finite = root.getAnimations({ subtree: true })
-      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
-    await Promise.allSettled(finite.map(animation => animation.finished));
-  });
-  const results = await page.evaluate(async () => {
-    const { violations, incomplete } = await window.wmStorybookTestAxe.run("#storybook-root", {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-    });
-    return { violations, incomplete };
-  });
-  const describe = result => ({
-    rule: result.id,
-    impact: result.impact,
-    help: result.helpUrl,
-    nodes: result.nodes.map(node => ({ target: node.target, summary: node.failureSummary })),
-  });
-  if (results.incomplete.length) {
-    console.log(`${state}: axe requires manual review: ${JSON.stringify(results.incomplete.map(describe))}`);
-  }
-  assert.deepEqual(results.violations.map(describe), [], `${state}: automated axe violations`);
-}
-
 const checks = [
+  ...accessibilityChecks,
   ...[
     ["components-tabs--controlled-interaction", "value", "overview", "settings"],
     ["components-dialog--open-and-close", "open", false, true],
@@ -659,6 +634,17 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
     }
     assert.ok(base.endsWith("/"), "STORYBOOK_TEST_URL must include the base path and trailing slash");
     browser = await chromium.launch();
+    const indexResponse = await browser.newContext();
+    try {
+      const response = await indexResponse.request.get(new URL("index.json", base).href);
+      assert.ok(response.ok(), "Local Storybook index must exist");
+      const index = await response.json();
+      for (const check of checks) {
+        assert.equal(index.entries[check.id]?.type, "story", `Missing canonical story ${check.id}`);
+      }
+    } finally {
+      await indexResponse.close();
+    }
     for (const theme of ["light", "dark"]) {
       for (const check of checks) {
         await t.test(`${check.id} (${theme})`, { timeout: 25000 }, async () => {
@@ -673,13 +659,6 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
             url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
             await page.goto(url.href);
             await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
-            // Keep the gate's scanner independent of the addon's concurrent manual scans.
-            await page.addScriptTag({ content: `(() => {
-              const previous = window.axe;
-              ${axeSource}
-              window.wmStorybookTestAxe = window.axe;
-              window.axe = previous;
-            })();` });
             await check.run(page, theme);
             assert.deepEqual(errors, [], "Storybook canvas runtime errors");
           } finally {

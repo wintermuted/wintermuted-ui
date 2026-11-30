@@ -46,7 +46,7 @@
 
 .btn-primary:hover,
 .wm-btn-primary:hover {
-  background: color-mix(in srgb, var(--wm-color-accent-soft) 68%, white);
+  background: color-mix(in srgb, var(--wm-color-accent-soft) 68%, var(--wm-color-bg));
 }
 
 .btn-secondary,
