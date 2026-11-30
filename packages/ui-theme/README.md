@@ -90,6 +90,56 @@ toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
+## Nested section navigation
+
+Load tokens and `styles/components/side-nav.css`, or the complete theme.
+Existing `.wm-side-nav` appearance and `.active` / `[aria-current]` selectors
+are unchanged. Add `.wm-side-nav-nested` on the same list to opt into groups,
+chevrons, indented sublinks, connector lines and subsection labels:
+
+```html
+<nav aria-label="On this page">
+  <ul class="wm-side-nav wm-side-nav-nested">
+    <li class="wm-side-nav-group">
+      <a href="#experience" aria-expanded="true" aria-controls="experience-links">Experience</a>
+      <ul class="wm-side-nav-sublist" id="experience-links">
+        <li class="wm-side-nav-subgroup-label">Recent roles</li>
+        <li class="wm-side-nav-subitem">
+          <a class="wm-side-nav-sublink" href="#current-role" aria-current="location">Current role</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+```
+
+The group's anchor must immediately precede its sublist. `aria-expanded="true"`
+both opens that list and rotates the chevron; `"false"` collapses it, removing
+descendant links from keyboard navigation. Explicit `hidden` still wins.
+Use unique `aria-controls`/list IDs. Parent anchors remain real links, not
+buttons or tree items: an application may expand the current section during
+scroll tracking or on link activation. CSS attaches no event handlers.
+Do not use consumer-local `has-children`/`is-expanded` classes as
+library state. Omit `aria-expanded` on leaf links. Subsection labels are plain
+list items, not interactive controls or replacements for semantic subgroups.
+
+Add `.wm-side-nav-end` on the same root list for inline-end indicators, text
+alignment, mirrored indentation/connectors and opposite-edge chevrons. It works
+with flat lists too. Inline-end is right in LTR and left in RTL; `dir` remains
+the language direction, not a positioning switch. This modifier does **not**
+move the sidebar or reverse an application layout.
+
+Applications own section discovery, current-link state/ARIA, expansion,
+keyboard activation, focus recovery before programmatic collapse, scrolling,
+sticky offsets, sidebar dimensions, heading synchronization and responsive
+placement. No React tree widget or JavaScript initialization is supplied.
+Keep real `href` targets, a named `nav`, and one semantic current location;
+use `.active` alone only for supplemental visual highlighting.
+New sublinks/labels use secondary-text tokens rather than the resume's faint
+text, with visible focus, reduced-motion and forced-colors treatments.
+See the [navigation examples](https://wintermuted.github.io/wintermuted-ui/showcase/navigation.html#nested-navigation).
+This additive source contract requires an upstream release before consumer adoption.
+
 ## Skeleton placeholders
 
 Load tokens and `@wintermuted/ui-theme/styles/components/skeleton.css`, or the

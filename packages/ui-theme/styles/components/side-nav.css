@@ -37,6 +37,166 @@
   background: var(--wm-color-surface-muted);
 }
 
+/* Opt-in nested section navigation; applications own expanded/current state. */
+
+.wm-side-nav-nested .wm-side-nav-group {
+  margin-bottom: 0.18rem;
+}
+
+.wm-side-nav-nested .wm-side-nav-group > a[aria-expanded] {
+  position: relative;
+  padding-inline-end: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.wm-side-nav-nested .wm-side-nav-group > a[aria-expanded]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.45rem;
+  top: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
+  border: solid currentcolor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-50%) rotate(-45deg);
+  color: currentcolor;
+  transition: transform 0.16s ease;
+}
+
+.wm-side-nav-nested:dir(rtl) .wm-side-nav-group > a[aria-expanded]::after {
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.wm-side-nav-nested .wm-side-nav-group > a[aria-expanded="true"]::after,
+.wm-side-nav-nested:dir(rtl) .wm-side-nav-group > a[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.wm-side-nav-nested .wm-side-nav-sublist {
+  display: none;
+  position: relative;
+  list-style: none;
+  margin: 0.08rem 0 0.45rem;
+  padding: 0;
+  padding-inline-start: 0.9rem;
+}
+
+.wm-side-nav-nested .wm-side-nav-sublist::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.32rem;
+  top: 0.18rem;
+  bottom: 0.18rem;
+  width: 1px;
+  background: var(--wm-color-border);
+}
+
+.wm-side-nav-nested .wm-side-nav-group > a[aria-expanded="true"] + .wm-side-nav-sublist:not([hidden]) {
+  display: block;
+}
+
+.wm-side-nav-nested .wm-side-nav-subitem {
+  margin-bottom: 0.08rem;
+}
+
+.wm-side-nav-nested .wm-side-nav-subgroup-label {
+  margin: 0.4rem 0 0.15rem;
+  padding: 0.08rem 0.6rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wm-color-text-secondary);
+}
+
+.wm-side-nav-nested .wm-side-nav-subgroup-label:first-child {
+  margin-top: 0.02rem;
+}
+
+.wm-side-nav-nested a.wm-side-nav-sublink {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  color: var(--wm-color-text-secondary);
+  border-inline-start-color: var(--wm-color-border);
+}
+
+.wm-side-nav-nested a.wm-side-nav-sublink:hover {
+  color: var(--wm-color-text);
+  border-inline-start-color: var(--wm-color-text-muted);
+}
+
+.wm-side-nav-nested a.wm-side-nav-sublink:is(.active, [aria-current]) {
+  color: var(--wm-color-text);
+  border-inline-start-color: var(--wm-color-text);
+}
+
+.wm-side-nav-end a {
+  border-inline-start: 0;
+  border-inline-end: 2px solid transparent;
+  border-radius: 0;
+  border-start-start-radius: var(--wm-radius-xs);
+  border-end-start-radius: var(--wm-radius-xs);
+  text-align: end;
+}
+
+.wm-side-nav-end a:is(.active, [aria-current]) {
+  border-inline-end-color: var(--wm-color-text);
+}
+
+.wm-side-nav-nested.wm-side-nav-end .wm-side-nav-sublist {
+  padding-inline-start: 0;
+  padding-inline-end: 0.9rem;
+}
+
+.wm-side-nav-nested.wm-side-nav-end .wm-side-nav-sublist::before {
+  inset-inline-start: auto;
+  inset-inline-end: 0.32rem;
+}
+
+.wm-side-nav-nested.wm-side-nav-end .wm-side-nav-subgroup-label {
+  text-align: end;
+}
+
+.wm-side-nav-nested.wm-side-nav-end a.wm-side-nav-sublink {
+  border-inline-end-color: var(--wm-color-border);
+}
+
+.wm-side-nav-nested.wm-side-nav-end a.wm-side-nav-sublink:hover {
+  border-inline-end-color: var(--wm-color-text-muted);
+}
+
+.wm-side-nav-nested.wm-side-nav-end a.wm-side-nav-sublink:is(.active, [aria-current]) {
+  border-inline-end-color: var(--wm-color-text);
+}
+
+.wm-side-nav-nested.wm-side-nav-end .wm-side-nav-group > a[aria-expanded] {
+  padding-inline-start: 1.4rem;
+  padding-inline-end: 0.6rem;
+}
+
+.wm-side-nav-nested.wm-side-nav-end .wm-side-nav-group > a[aria-expanded]::after {
+  inset-inline-end: auto;
+  inset-inline-start: 0.45rem;
+}
+
+.wm-side-nav-nested a:focus-visible,
+.wm-side-nav-end a:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-side-nav-nested a,
+  .wm-side-nav-end a,
+  .wm-side-nav-nested .wm-side-nav-group > a[aria-expanded]::after {
+    transition: none;
+  }
+}
+
 /* Viewport-fixed controls nav (CV-style utility control cluster). */
 
 .floating-nav,
@@ -65,5 +225,19 @@
   .wm-side-nav a:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+
+  .wm-side-nav-nested a.wm-side-nav-sublink:is(.active, [aria-current]) {
+    border-inline-start-color: Highlight;
+  }
+
+  .wm-side-nav-nested.wm-side-nav-end a.wm-side-nav-sublink:is(.active, [aria-current]),
+  .wm-side-nav-end a:is(.active, [aria-current]) {
+    border-inline-end-color: Highlight;
+  }
+
+  .wm-side-nav-nested a:focus-visible,
+  .wm-side-nav-end a:focus-visible {
+    outline-color: Highlight;
   }
 }
