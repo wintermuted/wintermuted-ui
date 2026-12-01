@@ -138,6 +138,8 @@ theme CSS side-effect import while retaining unchecked-side-effect checking.
 Webpack's JavaScript entry is emitted through the TypeScript CLI with explicit
 ESNext/bundler and emission overrides, not the unavailable TypeScript 7 JavaScript
 compiler API. These use the existing tooling, not a second testing platform.
+The CLI path comes from the installed TypeScript package's `bin.tsc` metadata,
+not an unexported package subpath.
 The fixture intentionally uses React 18; the original packed/source matrix
 continues covering React 18 and 19 separately.
 

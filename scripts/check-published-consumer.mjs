@@ -251,8 +251,13 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
   console.log(JSON.stringify(report, null, 2));
 }
 
-export function preparePublishedJavaScript(app, compile = args =>
-  execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), ...args], { cwd: app, stdio: "inherit" })) {
+export function runPublishedCompiler(app, args, execute = execFileSync) {
+  const manifestPath = require.resolve("typescript/package.json");
+  const compiler = resolve(dirname(manifestPath), readJson(manifestPath).bin.tsc);
+  return execute(process.execPath, [compiler, ...args], { cwd: app, stdio: "inherit" });
+}
+
+export function preparePublishedJavaScript(app, compile = args => runPublishedCompiler(app, args)) {
   writeFileSync(join(app, "styles.d.ts"), 'declare module "@wintermuted/ui-theme/index.css";\n');
   for (const moduleResolution of ["bundler", "NodeNext"]) {
     writeFileSync(join(app, "tsconfig.json"), JSON.stringify({
