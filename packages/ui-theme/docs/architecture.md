@@ -21,6 +21,22 @@ ui-theme/
 
 There is no CSS compilation stage. Published CSS comes from these source files, and `index.js` has only a stylesheet import.
 
+The optional design-tool interchange layer is generated separately:
+`scripts/export-design-tokens.mjs` reads `styles/tokens.css` and writes the five
+public `tokens/*.tokens.json` files in DTCG 2025.10 format. These checked-in
+artifacts are shipped alongside source CSS, not imported by the CSS root.
+They introduce no runtime dependency or CSS build step. The exporter is
+deliberately limited to the canonical token syntax and fails on unsupported
+input; it is not a general CSS parser.
+
+Light and dark are complete snapshots; density files are independent overlays.
+Default-density `initial` declarations are preserved as explicit extension
+metadata, never converted into invented dimensions. CSS source names and values
+remain attached to each typed token. See the [public interchange contract](../README.md#design-tool-token-exports)
+for import limitations and reset handling. The focused check is
+`node --test scripts/export-design-tokens.test.mjs tests/package.test.js`;
+the existing CI `npm test` command also checks generated-file parity.
+
 ```mermaid
 flowchart TD
     Consumer["Consumer chooses imports"] --> Root["index.js / index.css"]
