@@ -11,7 +11,7 @@ Native table attributes/ref, optional `responsive` overflow region. Provide a ca
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/313a462b3a25690fdb15a62b9ce3cd2f20ce8fa9/packages/ui-react/src/components/Table.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ccf421fefd816ed9a6bb6bb32eac6a6a148c17d5/packages/ui-react/src/components/Table.tsx)
 
 ## Selection and dependencies
 
