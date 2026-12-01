@@ -217,6 +217,29 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
     assert.equal(await accent.inputValue(), originalLight);
     await appearance.selectOption("dark");
     assert.equal(await accent.inputValue(), originalDark);
+    for (const value of ["0.0000001px", "0.0000001rem"]) {
+      for (const theme of ["light", "dark"]) {
+        await appearance.selectOption(theme);
+        await length.fill(value);
+      }
+      const event = page.waitForEvent("download");
+      await page.getByRole("button", { name: "Download preset", exact: true }).click();
+      const file = await readFile(await (await event).path());
+      assert.equal(JSON.parse(file).themes.dark["--wm-space-4"], value);
+      await page.getByRole("button", { name: "Reset selected appearance" }).click();
+      await page.getByLabel("Choose a preset JSON file").setInputFiles({
+        name: "fractional-theme.json", mimeType: "application/json", buffer: file,
+      });
+      await page.waitForFunction(value => document.getElementById("token-space-4").value === value, value);
+      await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+      const fractionalShared = await context.newPage();
+      await fractionalShared.goto(await shareLink.inputValue());
+      await fractionalShared.getByText(/Preset imported for light and dark/).waitFor();
+      assert.equal(await fractionalShared.getByLabel("Content padding", { exact: true }).inputValue(), value);
+      await fractionalShared.getByLabel("Preview appearance").selectOption("dark");
+      assert.equal(await fractionalShared.getByLabel("Content padding", { exact: true }).inputValue(), value);
+      await fractionalShared.close();
+    }
     await starter.selectOption("oat");
     await page.getByRole("button", { name: "Apply starter preset", exact: true }).click();
     for (const theme of ["light", "dark"]) {

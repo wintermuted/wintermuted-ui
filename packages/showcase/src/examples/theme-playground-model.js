@@ -38,7 +38,11 @@ export function validateValue(token, draft) {
   if (number > (match[2] === "rem" ? 4 : 64)) {
     return { error: "Use at most 64px or 4rem to keep the preview usable." };
   }
-  return { value: number === 0 ? "0" : `${number}${match[2]}` };
+  const decimal = value.replace(/(?:px|rem)$/, "")
+    .replace(/^0+(?=\d)/, "")
+    .replace(/(\.\d*?)0+$/, "$1")
+    .replace(/\.$/, "");
+  return { value: !decimal || decimal === "0" ? "0" : `${decimal.startsWith(".") ? "0" : ""}${decimal}${match[2]}` };
 }
 
 export function validateScope(scope) {

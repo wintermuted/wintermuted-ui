@@ -92,6 +92,8 @@ not a second palette. Each appearance retains independent in-memory drafts.
 The curated editor supports opaque 3/6-digit hex colors and nonnegative px/rem
 spacing/radii up to 64px/4rem. Invalid drafts remain visible with associated
 errors; the preview retains the last valid value and CSS export is blocked.
+Lengths normalize as plain decimals, including tiny fractions, so CSS, preset
+JSON and share links retain values accepted by the same importer.
 Reset affects only the selected appearance. Copy errors are reported, with a
 selectable read-only CSS field for manual copying.
 

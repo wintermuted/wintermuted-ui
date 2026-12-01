@@ -92,6 +92,29 @@ test("presets round-trip both complete appearances while retaining local reset b
   assert.throws(() => exportPreset(local), /invalid dark token drafts/);
 });
 
+test("small fractional lengths stay decimal through JSON and shared-preset round trips", () => {
+  const token = tokens.find(item => item.name === "--wm-space-4");
+  for (const [draft, normalized] of [
+    ["0.0000001px", "0.0000001px"],
+    [".00000010rem", "0.0000001rem"],
+    ["000.00000000000000000000000100px", "0.000000000000000000000001px"],
+    ["0.0000001234567890123456789rem", "0.0000001234567890123456789rem"],
+    [".000rem", "0"],
+    ["000.000px", "0"],
+  ]) {
+    const state = createState(defaults());
+    for (const theme of ["light", "dark"]) {
+      editToken(state, theme, token, draft);
+      assert.equal(state[theme][token.name].error, null);
+      assert.equal(state[theme][token.name].value, normalized);
+    }
+    const json = exportPreset(state);
+    assert.equal(exportPreset(importPreset(createState(defaults()), json)), json);
+    const url = new URL(presetShareUrl(state, "https://example.test/showcase/theme-playground.html"));
+    assert.equal(exportPreset(importPreset(createState(defaults()), presetFromHash(url.hash))), json);
+  }
+});
+
 test("invalid and incompatible presets are rejected atomically without dropping unknown data", () => {
   const state = createState(defaults()), original = exportPreset(state);
   for (const change of [
