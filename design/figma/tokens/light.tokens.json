@@ -1,0 +1,651 @@
+{
+  "$description": "Generated pilot subset from canonical CSS by npm run figma:export. Do not edit.",
+  "$extensions": {
+    "io.github.wintermuted": {
+      "source": "packages/ui-theme/styles/tokens.css",
+      "selectors": [
+        ":root"
+      ],
+      "appearance": "light",
+      "cssResets": {}
+    }
+  },
+  "wm": {
+    "space-2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-space-2",
+          "cssValue": "0.5rem"
+        }
+      }
+    },
+    "space-3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-space-3",
+          "cssValue": "0.75rem"
+        }
+      }
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-space-4",
+          "cssValue": "1rem"
+        }
+      }
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-space-6",
+          "cssValue": "1.5rem"
+        }
+      }
+    },
+    "text-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-text-sm",
+          "cssValue": "0.875rem"
+        }
+      }
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-height",
+          "cssValue": "2.75rem"
+        }
+      }
+    },
+    "dialog-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-dialog-width",
+          "cssValue": "36rem"
+        }
+      }
+    },
+    "dialog-backdrop": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.55
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-dialog-backdrop",
+          "cssValue": "rgb(0 0 0 / 55%)"
+        }
+      }
+    },
+    "font-sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "Sohne",
+        "Söhne",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "helvetica",
+        "arial",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-font-sans",
+          "cssValue": "\"Inter\", \"Sohne\", \"Söhne\", system-ui, -apple-system, \"Segoe UI\",\n    helvetica, arial, sans-serif"
+        }
+      }
+    },
+    "color-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.050980392156862744,
+          0.050980392156862744,
+          0.050980392156862744
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-text",
+          "cssValue": "#0d0d0d"
+        }
+      }
+    },
+    "color-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-bg",
+          "cssValue": "#fff"
+        }
+      }
+    },
+    "color-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.86
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-surface",
+          "cssValue": "rgb(255 255 255 / 86%)"
+        }
+      }
+    },
+    "color-surface-solid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.984313725490196,
+          0.984313725490196,
+          0.984313725490196
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-surface-solid",
+          "cssValue": "#fbfbfb"
+        }
+      }
+    },
+    "color-surface-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686274509803922,
+          0.9686274509803922,
+          0.9686274509803922
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-surface-muted",
+          "cssValue": "#f7f7f7"
+        }
+      }
+    },
+    "color-surface-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9372549019607843,
+          0.9372549019607843,
+          0.9372549019607843
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-surface-strong",
+          "cssValue": "#efefef"
+        }
+      }
+    },
+    "color-text-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.20784313725490197,
+          0.20784313725490197,
+          0.20784313725490197
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-text-secondary",
+          "cssValue": "#353535"
+        }
+      }
+    },
+    "color-text-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.43137254901960786,
+          0.43137254901960786,
+          0.43137254901960786
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-text-muted",
+          "cssValue": "#6e6e6e"
+        }
+      }
+    },
+    "color-text-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5568627450980392,
+          0.5568627450980392,
+          0.5568627450980392
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-text-faint",
+          "cssValue": "#8e8e8e"
+        }
+      }
+    },
+    "color-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8980392156862745,
+          0.8980392156862745,
+          0.8980392156862745
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-border",
+          "cssValue": "#e5e5e5"
+        }
+      }
+    },
+    "color-border-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8470588235294118,
+          0.8470588235294118,
+          0.8470588235294118
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-border-strong",
+          "cssValue": "#d8d8d8"
+        }
+      }
+    },
+    "color-link-underline": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196078431372549,
+          0.8196078431372549,
+          0.8196078431372549
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-link-underline",
+          "cssValue": "#d1d1d1"
+        }
+      }
+    },
+    "color-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.16470588235294117,
+          0.2901960784313726,
+          0.5411764705882353
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-accent",
+          "cssValue": "#2a4a8a"
+        }
+      }
+    },
+    "color-accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9411764705882353,
+          0.9568627450980393,
+          1
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-accent-soft",
+          "cssValue": "#f0f4ff"
+        }
+      }
+    },
+    "color-accent-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8470588235294118,
+          0.8784313725490196,
+          0.9411764705882353
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-accent-border",
+          "cssValue": "#d8e0f0"
+        }
+      }
+    },
+    "color-success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.07450980392156863,
+          0.45098039215686275,
+          0.2
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-success",
+          "cssValue": "#137333"
+        }
+      }
+    },
+    "color-success-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9019607843137255,
+          0.9568627450980393,
+          0.9176470588235294
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-success-soft",
+          "cssValue": "#e6f4ea"
+        }
+      }
+    },
+    "color-success-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8117647058823529,
+          0.9019607843137255,
+          0.8313725490196079
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-success-border",
+          "cssValue": "#cfe6d4"
+        }
+      }
+    },
+    "color-warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9176470588235294,
+          0.5254901960784314,
+          0
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-warning",
+          "cssValue": "#ea8600"
+        }
+      }
+    },
+    "color-warning-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9686274509803922,
+          0.8784313725490196
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-warning-soft",
+          "cssValue": "#fff7e0"
+        }
+      }
+    },
+    "color-warning-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647058823529412,
+          0.8235294117647058,
+          0.5450980392156862
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-warning-border",
+          "cssValue": "#f6d28b"
+        }
+      }
+    },
+    "color-danger": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7725490196078432,
+          0.13333333333333333,
+          0.12156862745098039
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-danger",
+          "cssValue": "#c5221f"
+        }
+      }
+    },
+    "color-danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882352941176471,
+          0.9098039215686274,
+          0.9019607843137255
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-danger-soft",
+          "cssValue": "#fce8e6"
+        }
+      }
+    },
+    "color-danger-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9568627450980393,
+          0.7647058823529411,
+          0.7568627450980392
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-color-danger-border",
+          "cssValue": "#f4c3c1"
+        }
+      }
+    },
+    "shadow-soft": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.050980392156862744,
+            0.050980392156862744,
+            0.050980392156862744
+          ],
+          "alpha": 0.28
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 18,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 40,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -30,
+          "unit": "px"
+        }
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-shadow-soft",
+          "cssValue": "0 18px 40px -30px rgb(13 13 13 / 28%)"
+        }
+      }
+    },
+    "radius-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-radius-xs",
+          "cssValue": "4px"
+        }
+      }
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-radius-md",
+          "cssValue": "16px"
+        }
+      }
+    },
+    "radius-pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-radius-pill",
+          "cssValue": "999px"
+        }
+      }
+    }
+  }
+}

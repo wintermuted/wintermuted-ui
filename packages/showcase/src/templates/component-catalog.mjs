@@ -12,6 +12,22 @@ const syntax = (source) => parse(source, { sourceType: "module", plugins: ["type
 const unwrap = (node) => ["TSSatisfiesExpression", "TSAsExpression"].includes(node?.type) ? unwrap(node.expression) : node;
 const code = (node, source) => source.slice(node.start, node.end);
 
+export function componentContracts(markdown) {
+  const start = markdown.indexOf("## Component contracts\n");
+  assert.ok(start >= 0, "Missing documentation section: Component contracts");
+  const end = markdown.indexOf("\n## ", start + 1);
+  const contracts = new Map();
+  for (const row of markdown.slice(start, end < 0 ? undefined : end).split("\n")) {
+    const cells = row.match(/^\| (.+?) \| (.+) \|$/);
+    if (!cells) continue;
+    for (const name of cells[1].matchAll(/`([A-Za-z]+)(?:<[^`]+>)?`/g)) {
+      assert.ok(!contracts.has(name[1]), `Duplicate component contract: ${name[1]}`);
+      contracts.set(name[1], cells[2]);
+    }
+  }
+  return contracts;
+}
+
 function declarations(program) {
   return program.body.map((node) => node.type === "ExportNamedDeclaration" ? node.declaration : node).filter(Boolean);
 }

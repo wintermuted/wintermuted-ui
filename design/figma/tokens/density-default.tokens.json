@@ -1,0 +1,34 @@
+{
+  "$description": "Generated pilot subset from canonical CSS by npm run figma:export. Do not edit.",
+  "$extensions": {
+    "io.github.wintermuted": {
+      "source": "packages/ui-theme/styles/tokens.css",
+      "selectors": [
+        "[data-density=\"default\"]"
+      ],
+      "density": "default",
+      "cssResets": {
+        "--wm-control-padding-block": "initial",
+        "--wm-control-padding-inline": "initial",
+        "--wm-button-padding-block": "initial",
+        "--wm-button-padding-inline": "initial",
+        "--wm-density-gap": "initial"
+      }
+    }
+  },
+  "wm": {
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-height",
+          "cssValue": "2.75rem"
+        }
+      }
+    }
+  }
+}

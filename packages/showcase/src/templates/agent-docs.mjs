@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
+import { catalogMarkdown, componentCatalog, componentContracts } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
 
@@ -73,15 +73,7 @@ ${resolveLinks(section(recipeSource, heading).replace(/^## .+\n/, "").trim(), "d
 `);
   }
 
-  const contracts = new Map();
-  for (const row of section(react, "Component contracts").split("\n")) {
-    const cells = row.match(/^\| (.+?) \| (.+) \|$/);
-    if (!cells) continue;
-    for (const name of cells[1].matchAll(/`([A-Za-z]+)(?:<[^`]+>)?`/g)) {
-      assert.ok(!contracts.has(name[1]), `Duplicate component contract: ${name[1]}`);
-      contracts.set(name[1], cells[2]);
-    }
-  }
+  const contracts = componentContracts(react);
   const barrel = read("packages/ui-react/src/index.tsx");
   const components = [...barrel.matchAll(/export \{ (\w+) \} from "\.\/components\/\w+\.js";/g)]
     .map((match) => match[1]).sort();

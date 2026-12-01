@@ -22,6 +22,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Use React components, searchable selects, or SSR theme helpers | [React package](../packages/ui-react/README.md) |
 | Set up the monorepo and run the showcase | [Repository guide](../README.md) |
 | Explore the visual components | [Interactive showcase](https://wintermuted.github.io/wintermuted-ui/showcase/) |
+| Prepare the pilot Figma component library from source | [Figma specifications and token import assets](../design/figma/README.md) |
 
 ## Package selection
 
