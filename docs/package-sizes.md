@@ -106,6 +106,24 @@ These are finite initial allowances, not permission to expand limits later.
    require remeasurement and explicit review too; never silently normalize them.
    A collection-only success is not proof of passing the enforcing gate.
 
+### Reviewed gallery/navigation aggregate growth
+
+PR #90 combined opt-in gallery media-viewer CSS with the merged nested-navigation
+styles. The enforcing [run 46545593879](https://github.com/wintermuted/wintermuted-ui/actions/runs/46545593879)
+reported 109.41 KB raw aggregate CSS against the initial 106.63 KB limit.
+The [collection run 46546098524](https://github.com/wintermuted/wintermuted-ui/actions/runs/46546098524)
+at `0577b25d1dd222579e98c174187915d61a3fae88` reproduced 109.41 KB raw,
+13.78 KB gzip and 11.92 KB Brotli. Both retained output sets, file hashes and
+per-file compression sizes were verified identical. The aggregate contains
+only CSS and an empty JavaScript entry; inspected output includes the intended
+gallery styles and nested-navigation direction/logical-property compatibility
+selectors, not a new runtime dependency.
+
+The maintainer explicitly approved raising **only the aggregate raw limit to
+110 KB**, leaving 0.59 KB of finite headroom. The original baseline/provenance
+and all other limits remain unchanged, including the 13.88 KB gzip and
+12.06 KB Brotli limits. This approval does not authorize further increases.
+
 Do not manufacture compiled artifacts locally. Run focused behavior checks
 without compilation:
 
