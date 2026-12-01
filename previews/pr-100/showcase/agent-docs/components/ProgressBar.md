@@ -1,0 +1,28 @@
+# ProgressBar
+
+Import `ProgressBar` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index.css` explicitly; React components do not inject CSS.
+
+## Contract
+
+Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw.
+
+## References
+
+- [React usage and examples](../react.md)
+- [CSS and modular imports](../theme.md)
+- [Theme preferences and SSR](../theming.md)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/55d560414da6f6d320ddadbfa5952d24a07bc04c/packages/ui-react/src/components/ProgressBar.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#progressbar) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+```js
+import "@wintermuted/ui-theme/styles/tokens.css";
+import "@wintermuted/ui-theme/styles/components/progress.css";
+```
+Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets.
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load `@wintermuted/ui-theme/index.css` once instead.
