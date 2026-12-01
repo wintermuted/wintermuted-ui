@@ -1,0 +1,28 @@
+# ThemeProvider
+
+Import `ThemeProvider` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index.css` explicitly; React components do not inject CSS.
+
+## Contract
+
+See theme preferences below.
+
+Related exports in this contract: [ThemeSelect](./ThemeSelect.md).
+
+## References
+
+- [React usage and examples](../react.md)
+- [CSS and modular imports](../theme.md)
+- [Theme preferences and SSR](../theming.md)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/8dec848d654d5b216ad55cd2dddb12777174a261/packages/ui-react/src/components/ThemeProvider.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#themeprovider) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+Context-only; no own CSS. Styled descendants still require their styles.
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load `@wintermuted/ui-theme/index.css` once instead.
+
+> Release snapshot: `showcase@0.10.1`, source `8dec848d654d5b216ad55cd2dddb12777174a261`. Package versions and registry checksums are recorded in [documentation identity](../documentation.json). Storybook is not archived here; use pinned source links instead of assuming a live Storybook example matches this release.
