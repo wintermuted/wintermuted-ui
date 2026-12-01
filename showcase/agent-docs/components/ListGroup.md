@@ -13,7 +13,7 @@ Related exports in this contract: [ListItem](./ListItem.md), [Nav](./Nav.md).
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/950f1e8384a144e452b1a433bc763515d8b8682a/packages/ui-react/src/components/ListGroup.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ad7593434dc8a634ba6c6b345462affe201e25c7/packages/ui-react/src/components/ListGroup.tsx)
 
 ## Selection and dependencies
 
