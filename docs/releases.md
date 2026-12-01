@@ -222,6 +222,36 @@ Identify the failed stage and inspect npm and GitHub before retrying. Never infe
 
 If main advanced after a failed run, do not blindly rerun an older preparation and publish different content under an existing npm version. Compare the release logs, manifests, tags, and registry first. A published npm version is immutable.
 
+### Recovering a partial release before its tags were pushed
+
+Auto Release accepts a manual `recovery_run` input identifying a failed main
+Auto Release run. After correcting npm authorization, use the run that originally
+published the package, not a later run that failed with different content:
+
+```powershell
+gh workflow run auto-release.yml --repo wintermuted/wintermuted-ui --ref <recovery-workflow-branch> -f recovery_run=46539159213
+```
+
+Recovery validates the run identity and checks out its exact source revision.
+Its original compatibility gate already passed; recovery does not substitute newer
+source. It reconstructs preparation with that revision's lockfile and verifies
+existing npm content before skipping publication. Any content mismatch stops
+recovery; never bypass it or move an existing tag. Reconstruction is suitable only
+when the original prepared artifacts were not retained and the original release
+baselines are still available. Once tags exist, use the original saved state
+and artifact recovery instead of re-preparing.
+
+The workflow saves a Git bundle, prepared state, staged React packages, and built
+showcase before npm publication, plus the sealed showcase archive before the Git
+push. Artifacts are retained for 90 days. The push helper preserves the prepared
+checkout and immutable tags, integrating their commit with newer main changes
+without force-pushing. Conflicts stop recovery. Leaving `recovery_run` empty
+selects current main and runs the normal compatibility gate.
+
+This adds recovery evidence and safe Git reconciliation, not an automatic
+partial-release lock. Resolve incomplete publication before starting a newer
+release; a conflicting existing npm version still fails closed.
+
 ### Complementary publication successes and staged conflicts
 
 Run `45313138618` prepared `1.0.1` from source commit `a8308b4e69c0f40b494baae1f0464004547f4b4e`. Its trusted attempt accepted theme `1.0.1` (SHA-1 `8c2bbaea765c35abaa76c2406972f1a431b23594`) but React required login. The blanket token retry accepted React `1.0.1` (SHA-1 `f403e5810f1825f843da249f0f04e251b6116467`) and failed on the previously accepted theme with `409 Cannot publish over previously staged version`. The failed aggregate status therefore does not mean either submission failed, and “staged” alone does not establish public availability or a required npm approval.
