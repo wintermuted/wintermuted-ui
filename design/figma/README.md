@@ -97,5 +97,8 @@ owned by React/browser tests; a drawing is not proof of that behavior.
 
 Still required: destination file and permissions, compatible importer and its
 conversion/reset policy, native component construction, visual review and
-publication ownership. Figma file creation, Code Connect, a custom MCP server,
-and a design-to-code skill are intentionally outside this slice.
+publication ownership. [Code Connect preparation](code-connect/README.md) now
+provides separate inactive templates for these families; it does not create
+connections or remove these library prerequisites. Figma file creation, Code
+Connect activation/publication, a custom MCP server, and a design-to-code skill
+remain outside this library handoff.
