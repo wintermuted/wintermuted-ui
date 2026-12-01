@@ -113,6 +113,16 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   assert.doesNotMatch(publishJob, /always\(\)/);
 });
 
+test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
+  const release = readWorkflow("auto-release");
+  const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
+    release.indexOf("      - uses: actions/setup-node@v4"));
+  assert.ok(selection.includes('source="$(node scripts/release-source.mjs)"'));
+  assert.ok(selection.indexOf("node scripts/release-source.mjs") < selection.indexOf('git checkout --detach "$source"'));
+  assert.ok(selection.includes('git merge-base --is-ancestor "$source" origin/main'));
+  assert.doesNotMatch(release, /git checkout --detach origin\/main/);
+});
+
 test("release archives are sealed after publication and refreshed without workflow-token release events", () => {
   const release = readWorkflow("auto-release");
   assert.ok(release.indexOf("node scripts/release-publication.mjs") < release.indexOf("node scripts/release-documentation.mjs"));

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       recovery_run:
-        description: "Failed Auto Release run to reconstruct and recover; leave empty for a current-main release"
+        description: "Failed Auto Release run to reconstruct and recover; leave empty to release the triggering main SHA"
         required: false
         type: string
 
@@ -44,33 +44,17 @@ jobs:
           fetch-depth: 0
       - name: Check and preserve the release reconciliation helper
         run: |
-          node --test scripts/release-push.test.mjs
+          node --test scripts/release-push.test.mjs scripts/release-source.test.mjs
           cp scripts/release-push.mjs "$RUNNER_TEMP/release-push.mjs"
-      - name: Select the original failed source or current main
+      - name: Select the compatibility-verified release source
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RECOVERY_RUN: ${{ inputs.recovery_run }}
         run: |
           git fetch origin main
-          if [ -n "$RECOVERY_RUN" ]; then
-            [[ "$RECOVERY_RUN" =~ ^[0-9]+$ ]]
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RECOVERY_RUN" > "$RUNNER_TEMP/recovery-run.json"
-            source="$(node --input-type=module -e '
-              import assert from "node:assert/strict";
-              import { readFileSync } from "node:fs";
-              const run = JSON.parse(readFileSync(process.env.RUNNER_TEMP + "/recovery-run.json", "utf8"));
-              assert.equal(run.path, ".github/workflows/auto-release.yml");
-              assert.equal(run.head_repository.full_name, process.env.GITHUB_REPOSITORY);
-              assert.equal(run.head_branch, "main");
-              assert.equal(run.conclusion, "failure");
-              assert.match(run.head_sha, /^[a-f0-9]{40}$/);
-              console.log(run.head_sha);
-            ')"
-            git merge-base --is-ancestor "$source" origin/main
-            git checkout --detach "$source"
-          else
-            git checkout --detach origin/main
-          fi
+          source="$(node scripts/release-source.mjs)"
+          git merge-base --is-ancestor "$source" origin/main
+          git checkout --detach "$source"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

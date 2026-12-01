@@ -28,6 +28,7 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
 | `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
 | `scripts/release-push.mjs` | Atomic release tag/main reconciliation without changing prepared source identity |
+| `scripts/release-source.mjs` | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
 | `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
 | `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
@@ -233,8 +234,12 @@ published the package, not a later run that failed with different content:
 gh workflow run auto-release.yml --repo wintermuted/wintermuted-ui --ref <recovery-workflow-branch> -f recovery_run=46539159213
 ```
 
-Recovery validates the run identity and checks out its exact source revision.
-Its original compatibility gate already passed; recovery does not substitute newer
+Recovery validates the run identity and fetches every page of jobs from its
+specific attempt. It requires completed, successful React 18, React 19, and
+visual compatibility jobs, plus success for any additional compatibility jobs,
+all belonging to that same run, attempt, and source SHA. Missing, skipped,
+failed, cancelled, or mismatched evidence blocks recovery before checkout.
+Recovery then checks out that exact source revision; it does not substitute newer
 source. It reconstructs preparation with that revision's lockfile and verifies
 existing npm content before skipping publication. Any content mismatch stops
 recovery; never bypass it or move an existing tag. Reconstruction is suitable only
@@ -247,7 +252,10 @@ showcase before npm publication, plus the sealed showcase archive before the Git
 push. Artifacts are retained for 90 days. The push helper preserves the prepared
 checkout and immutable tags, integrating their commit with newer main changes
 without force-pushing. Conflicts stop recovery. Leaving `recovery_run` empty
-selects current main and runs the normal compatibility gate.
+requires a main-branch dispatch and runs the normal compatibility gate. Normal
+releases stay pinned to the triggering `GITHUB_SHA` that compatibility checked,
+even if main advances while checks run; newer main changes are integrated only
+during the safe Git push.
 
 This adds recovery evidence and safe Git reconciliation, not an automatic
 partial-release lock. Resolve incomplete publication before starting a newer
