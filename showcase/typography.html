@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin />
     <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
 <link rel="apple-touch-icon" href="./logo.png" />
-    <link rel="stylesheet" crossorigin href="./assets/showcase-CXAJnirT.css">
+    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="./assets/docs-versions-_6-bHWJ-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BT5vg5qx.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -19,10 +21,19 @@
         <a class="docs-topbar-brand" href="./index.html"><img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI Docs</span></a>
         <span class="docs-topbar-page-title">Typography</span>
         <div class="docs-topbar-actions">
-          <select class="docs-topbar-version" aria-label="Select version"><option value="https://github.com/wintermuted/wintermuted-ui/releases/tag/v0.1.1" selected>v0.1.1</option><option value="https://github.com/wintermuted/wintermuted-ui/releases/tag/v0.1.0">v0.1.0</option></select>
+          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
           <button class="docs-topbar-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Toggle Dark</button>
         </div>
+      </div>
+      <div class="docs-version-details">
+        <details>
+          <summary id="docs-version-kind">Documentation identity</summary>
+          <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+        </details>
+        <span id="docs-version-status" role="status"></span>
+        <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+        <a id="docs-version-fallback" hidden>Open selected documentation home</a>
       </div>
     </header>
     <div class="docs-shell">

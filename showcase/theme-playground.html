@@ -10,11 +10,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin />
     <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
 <link rel="apple-touch-icon" href="./logo.png" />
-    <script type="module" crossorigin src="./assets/theme-playground-CcIOe17v.js"></script>
+    <script type="module" crossorigin src="./assets/theme-playground-BCjzXaQt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/theme-playground-model-DV4aBQZK.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-playground-B2GsBfiG.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-CXAJnirT.css">
+    <link rel="modulepreload" crossorigin href="./assets/docs-versions-_6-bHWJ-.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-playground-model-9lRffOYa.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-playground-DcQTfQat.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BT5vg5qx.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -23,10 +24,19 @@
         <a class="docs-topbar-brand" href="./index.html"><img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI Docs</span></a>
         <span class="docs-topbar-page-title">Theme Playground</span>
         <div class="docs-topbar-actions">
-          <select class="docs-topbar-version" aria-label="Select version"><option value="https://github.com/wintermuted/wintermuted-ui/releases/tag/v0.1.1" selected>v0.1.1</option><option value="https://github.com/wintermuted/wintermuted-ui/releases/tag/v0.1.0">v0.1.0</option></select>
+          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
           <button class="docs-topbar-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Toggle Dark</button>
         </div>
+      </div>
+      <div class="docs-version-details">
+        <details>
+          <summary id="docs-version-kind">Documentation identity</summary>
+          <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+        </details>
+        <span id="docs-version-status" role="status"></span>
+        <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+        <a id="docs-version-fallback" hidden>Open selected documentation home</a>
       </div>
     </header>
     <div class="docs-shell">
@@ -44,6 +54,14 @@
       <noscript>This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain CSS customization examples.</noscript>
       <p id="playground-status" role="status">Loading the isolated preview...</p>
       <div class="playground-toolbar">
+        <label for="starter-preset">Starter preset
+          <select id="starter-preset" aria-describedby="starter-contract" disabled></select>
+        </label>
+        <button id="apply-starter" class="wm-btn wm-btn-secondary" type="button" disabled>Apply starter preset</button>
+      </div>
+      <p id="starter-contract"><span id="starter-description"></span> Applying replaces both drafts. Edit, export or share below; the site's theme stays unchanged.</p>
+      <p id="starter-status" role="status"></p>
+      <div class="playground-toolbar">
         <label for="preview-theme">Preview appearance
           <select id="preview-theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
         </label>
@@ -54,7 +72,8 @@
         <a href="#preview-heading">Jump to preview</a> &middot;
         <a href="#token-heading">Token controls</a> &middot;
         <a href="#contrast-heading">Contrast guidance</a> &middot;
-        <a href="#export-heading">CSS overrides</a>
+        <a href="#export-heading">CSS overrides</a> &middot;
+        <a href="#preset-heading">Portable presets</a>
       </nav>
       <div class="playground-workbench">
         <section aria-labelledby="token-heading">
@@ -91,6 +110,26 @@
         <textarea id="css-output" readonly rows="10" aria-describedby="export-contract" spellcheck="false"></textarea>
         <button id="copy-css" type="button" class="wm-btn wm-btn-primary" disabled>Copy CSS</button>
         <p id="copy-status" role="status"></p>
+      </section>
+      <section aria-labelledby="preset-heading">
+        <h3 id="preset-heading">Portable presets</h3>
+        <p id="preset-contract">Save all curated token values for both light and dark. Import replaces both appearances, including unfinished drafts, only after the whole preset validates. Reset still restores this page's original theme values. Presets do not change your site's theme or save browser preferences.</p>
+        <div class="playground-toolbar">
+          <button id="download-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Download preset</button>
+          <label for="preset-file">Choose a preset JSON file
+            <input id="preset-file" type="file" accept=".json,application/json" aria-describedby="preset-contract" disabled>
+          </label>
+        </div>
+        <label for="preset-json">Preset JSON</label>
+        <textarea id="preset-json" rows="8" maxlength="16384" spellcheck="false" aria-describedby="preset-contract preset-status" placeholder="Paste an exported Wintermuted theme preset." disabled></textarea>
+        <div class="playground-toolbar">
+          <button id="import-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Import preset JSON</button>
+          <button id="share-preset" type="button" class="wm-btn wm-btn-primary" disabled>Copy share link</button>
+        </div>
+        <p>The share link includes the preset in its URL fragment; no upload service is used. It opens against the linked documentation's theme. Share only values you intend to disclose. Contrast guidance is recalculated, not an accessibility certificate.</p>
+        <label for="preset-link">Copyable share link</label>
+        <input id="preset-link" type="text" readonly spellcheck="false">
+        <p id="preset-status" role="status"></p>
       </section>
     </main>
     </div>
