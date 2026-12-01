@@ -90,6 +90,48 @@ toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
+## Editorial labels (opt-in)
+
+Load tokens and `styles/components/editorial-label.css`, or the complete theme.
+`.wm-editorial-label` supplies compact uppercase editorial text independently
+of heading level: the existing `--wm-text-sm` size (0.875rem), weight 500,
+unitless line-height 1.6, tracking 0.06em, and `--wm-color-text-secondary`.
+It wraps normally, including long unbroken labels. It does not set display,
+margins, padding, borders, positioning, backgrounds, or print rules.
+
+```html
+<h3 class="wm-editorial-label">Open source projects</h3>
+<span class="wm-editorial-label">Relevant positions</span>
+```
+
+Choose the element for its meaning, not its visual size. Preserve heading order;
+a `span` is not a heading or form label. Use short, sentence-case source text:
+uppercase is visual only, and long passages should remain ordinary body text.
+Do not use this class to restyle controls, navigation, or whole metadata rows.
+Existing heading defaults, PageHeader slots and component-specific labels are
+unchanged. Base CSS is optional; modular consumers supply document defaults.
+
+The source pattern is repeated in the resume's
+[`work.hbs`](https://github.com/wintermuted/jsonresume-theme-wintermuted/blob/b99e11e8d76b2774e4e05e3fe1f826f611b6abd3/partials/work.hbs)
+("Key Projects", "Skills") and
+[`projects.hbs`](https://github.com/wintermuted/jsonresume-theme-wintermuted/blob/b99e11e8d76b2774e4e05e3fe1f826f611b6abd3/partials/projects.hbs)
+("Relevant Positions", category subheadings). After a verified published package
+is retrievable, these `.role-projects-label` and `.projects-subheading` elements
+can add `.wm-editorial-label`, removing only their local typography declarations.
+Section `h2` elements can opt in without changing their level. Keep section
+borders, sticky behavior, category spacing and all print overrides local.
+
+Intentional differences from the resume's `style.css`: 0.875rem rather than
+0.7/0.72rem, secondary text rather than muted text, consistent weight/tracking,
+and wrapping instead of `nowrap`. Test contrast again on custom surfaces or
+after token overrides. Dates, positions and the header's professional label are
+ordinary mixed-case metadata, not editorial labels: reuse `--wm-text-sm` and
+`--wm-color-text-muted` (or secondary text for stronger contrast) in application
+CSS rather than introducing another utility. Their formatting and layout remain
+local. Navigation and media-viewer labels retain their existing component APIs.
+Source documentation is not proof of publication; consumer adoption remains
+gated on a retrievable release containing this stylesheet and class.
+
 ## Nested section navigation
 
 Load tokens and `styles/components/side-nav.css`, or the complete theme.

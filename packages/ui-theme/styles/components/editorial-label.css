@@ -1,0 +1,13 @@
+/* Opt-in editorial typography; semantics and surrounding layout stay with the caller. */
+.wm-editorial-label {
+  font-family: var(--wm-font-sans);
+  font-size: var(--wm-text-sm);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wm-color-text-secondary);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
