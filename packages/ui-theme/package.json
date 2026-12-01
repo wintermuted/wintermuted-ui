@@ -91,7 +91,8 @@
     "./styles/components/language-selector.css": "./styles/components/language-selector.css",
     "./styles/components/filter-panel.css": "./styles/components/filter-panel.css",
     "./styles/components/load-status.css": "./styles/components/load-status.css",
-    "./styles/components/action-disclosure.css": "./styles/components/action-disclosure.css"
+    "./styles/components/action-disclosure.css": "./styles/components/action-disclosure.css",
+    "./styles/components/editorial-label.css": "./styles/components/editorial-label.css"
   },
   "scripts": {
     "lint": "stylelint \"styles/**/*.css\" \"index.css\""

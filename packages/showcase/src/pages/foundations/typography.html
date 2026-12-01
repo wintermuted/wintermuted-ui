@@ -60,6 +60,42 @@
           </div>
         <hr>
 
+        <section id="editorial-labels" aria-labelledby="editorial-labels-title">
+          <h3 id="editorial-labels-title">Editorial labels (opt-in)</h3>
+          <p>
+            Use <code>.wm-editorial-label</code> for short section or supporting labels,
+            on the element that carries the right meaning. It uses the small-text and
+            secondary-text tokens, with uppercase tracking and wrapping. Heading order,
+            spacing, borders and print behavior remain yours.
+          </p>
+          <div data-editorial-specimen style="display: grid; gap: 1rem; margin-block: 1rem; max-width: min(32rem, calc(100vw - 2rem));">
+            <h4 class="wm-editorial-label">Open source projects</h4>
+            <div>
+              <span class="wm-editorial-label">Relevant positions</span>
+              <p>Design systems engineer, documentation maintainer</p>
+            </div>
+            <div>
+              <span class="wm-editorial-label">Skills and cross-disciplinary contributions across distributed teams</span>
+              <p style="font-size: var(--wm-text-sm); color: var(--wm-color-text-muted);">
+                Updated <time datetime="2026-11">November 2026</time>
+              </p>
+            </div>
+          </div>
+          <p>
+            Ordinary dates and metadata stay mixed case using existing text tokens.
+            Labels are deliberately larger and brighter than the resume source;
+            they do not borrow its nowrap, sticky sections or tiny navigation text.
+            Load tokens and <code>styles/components/editorial-label.css</code> for modular
+            use; the complete theme includes it. Adoption requires a verified published package.
+          </p>
+          <div class="code-sample" data-lang="html">
+            <button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block"><code class="language-html">&lt;h3 class="wm-editorial-label"&gt;Open source projects&lt;/h3&gt;
+&lt;span class="wm-editorial-label"&gt;Relevant positions&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+        <hr>
+
         <!-- Page Title Override -->
           <h3>Page Title Class</h3>
           <p>
