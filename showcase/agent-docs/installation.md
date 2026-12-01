@@ -5,20 +5,20 @@
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/30f1789647886662c6ca0a7befe285d8fc82c1e7/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/ec7f74739e099097554b8197d5c1734e7f908699/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/30f1789647886662c6ca0a7befe285d8fc82c1e7/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/ec7f74739e099097554b8197d5c1734e7f908699/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/30f1789647886662c6ca0a7befe285d8fc82c1e7/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/ec7f74739e099097554b8197d5c1734e7f908699/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
 
-Open this checkout in a skill-capable Copilot host. The standard
+In this repository, open the checkout in a skill-capable Copilot host. The standard
 `.github/skills/wintermuted-design-to-code/SKILL.md` location supports repository
 skill discovery; no package install, build, Figma connection, or MCP setup is
 needed just to load the instructions. Ask explicitly, for example:
@@ -36,13 +36,50 @@ to the existing CSS-only application. Preserve native keyboard behavior.
 
 Natural-language requests can also trigger it through its description; host
 support and discovery behavior vary. If it is not discovered, explicitly ask the
-agent to read the linked `SKILL.md`. This is a repository skill, not an npm export
-or globally installed skill. Its relative source links require the checkout:
-do not copy the file alone into another application and assume they still resolve.
-When using it to guide an external consumer, keep this checkout available as
-reference and identify the consumer's actual target path and installed versions.
+agent to read the linked `SKILL.md`. This is a standard directory skill, not an
+npm export; automatic discovery and triggering depend on the host.
 See GitHub's [skill setup documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
 for compatible hosts and the standard format.
+
+### Install in a consuming repository
+
+Consumers need **no Wintermuted checkout**. Download the
+`wintermuted-design-to-code` artifact from a successful **React package
+compatibility** workflow on the desired trusted revision and extract it. It
+contains `skills/wintermuted-design-to-code/` and the published-consumer report.
+Copy the complete skill directory (including `LICENSE` and `provenance.json`)
+into the consuming repository's `.github/skills/`:
+
+```powershell
+New-Item -ItemType Directory -Force .github\skills | Out-Null; Copy-Item -Recurse .\skills\wintermuted-design-to-code .github\skills\
+```
+
+Use the explicit prompt above in a compatible host, naming the **consumer's**
+route/files and installed versions. If discovery is unavailable, ask the agent to
+read `.github/skills/wintermuted-design-to-code/SKILL.md` explicitly. Copying is
+not proof that any particular host discovers or automatically triggers it.
+
+Maintainers can produce the same directory without a build or publication:
+
+```powershell
+npm run skill:export
+```
+
+Output: `dist/skills/wintermuted-design-to-code/`. The exporter rewrites every
+relative source link to an HTTPS link pinned to the actual Git revision, retaining
+the standard skill frontmatter and workflow. It copies no component catalog or
+palette. `provenance.json` records that revision, source dirtiness and the
+generated skill's SHA-256; it is provenance, not a signature or npm compatibility
+claim. Distribute clean committed exports, not dirty working snapshots. Regenerate
+and replace the directory to update it; do not merge old and new skill files.
+
+Pinned source references remain **source**, even when a skill artifact passed
+consumer checks. Prefer the sealed released combination index matching all
+installed Wintermuted versions, resolve its assets against the snapshot URL, and
+check `agent-docs/documentation.json`. Otherwise inspect installed package
+README/consumer guidance, exports, declarations and CSS, and disclose the missing
+release match. Do not silently substitute latest source. Network access is needed
+for remote documentation; unavailable references must be reported honestly.
 
 Supply a readable reference and target route/files. A Figma URL is useful only
 if available tools can read it; screenshot/specification tasks do not require a
@@ -61,6 +98,78 @@ automatic host discovery, or design fidelity:
 ```sh
 node --test scripts/design-to-code-skill.test.mjs
 ```
+
+### Clean published-consumer validation
+
+The existing `tests/consumers.mjs` runner has a separate `--published` mode.
+It preserves the source/packed checks and instead creates an application in a
+fresh OS temporary directory, outside the monorepo. The fixture
+`tests/fixtures/published-consumer/packages.json` pins independently published
+theme **2.2.1**, core React **2.2.1** and select adapter **0.3.1**, including
+their npm SHA-1/SHA-512 checksums; peers are React/React DOM **18.3.1** and
+react-select **5.10.2**. Update pins deliberately after verifying publication,
+not by copying source manifest versions.
+
+```powershell
+npm run test:consumer:published
+```
+
+This local command does **not** build or typecheck. It downloads/verifies npm
+content, installs the exported skill at the standard app-local path and exact
+packages with lifecycle scripts disabled, rejects links
+and dependency entries outside the isolated app, verifies lockfile integrity and
+all export targets, and rejects duplicate/nested Wintermuted packages. Vite's
+unconfigured development server resolves the app's own `node_modules`, with its
+cache inside that app, not workspace aliases or source imports.
+
+Headless Chromium exercises public core, theme-helper and standalone adapter
+imports; explicit aggregate CSS loading; FieldGroup label/hint/error associations;
+controlled input and native switch keyboard state; native Select and searchable
+MultiSelect; controlled modal dismissal, Tab wrapping and focus restoration; and
+light/dark styles at 1280px and 390px plus stored appearance on reload.
+An unstyled negative-control page blocks the explicit theme import and confirms
+that workspace/global CSS cannot mask its absence.
+The app owns validation and its in-memory confirmation state; nothing is saved
+to a service. Set `WM_CONSUMER_REPORT` to retain JSON origin/identity/outcome
+evidence before the temporary app is cleaned up.
+
+CI runs the same mode through `npm run test:consumers -- --published`, adding
+strict declaration checks under bundler/NodeNext resolution and Vite/Webpack
+production builds. The isolated app includes an explicit declaration for its
+theme CSS side-effect import while retaining unchecked-side-effect checking.
+Webpack's JavaScript entry is emitted through the TypeScript CLI with explicit
+ESNext/bundler and emission overrides, not the unavailable TypeScript 7 JavaScript
+compiler API. These use the existing tooling, not a second testing platform.
+The CLI path comes from the installed TypeScript package's `bin.tsc` metadata,
+not an unexported package subpath.
+The fixture intentionally uses React 18; the original packed/source matrix
+continues covering React 18 and 19 separately.
+
+When direct npm access is unavailable, `--release-assets` is an explicit alternate
+transport, **never an automatic fallback**:
+
+```powershell
+npm run test:consumer:published -- --release-assets
+```
+
+This uses the terminal's authorized `gh` account for official package release
+assets and requires a matching sealed documentation snapshot. Each original
+tarball must match both recorded npm checksums before installation; application
+dependencies still install through npm. Use the repository owner's authorized
+credentials, never a Copilot token. No publication or account connection occurs.
+
+The initial Windows run on 2026-12-01 passed the rendered checks using this
+asset transport. All three entry points resolved inside the isolated app's
+`node_modules/@wintermuted/`, not symlinks, with lockfile `file:../...tgz` origins
+pointing only to downloaded verified tarballs. Its matching sealed reference was
+`showcase@0.10.2`, source `bc586a6984dfd0bb569af98d662d0475a49d4598`.
+Direct npm TLS failed and the configured proxy lacked this package combination;
+direct registry installation, declaration checks and production builds were
+**not exercised locally**. CI runs the default npm path without asset fallback.
+No matching snapshot is reported explicitly rather than relabeling source docs.
+This fixture does not establish external-host discovery, automatic skill
+triggering, model effectiveness, design fidelity, native Figma integration or
+accessibility certification. No reference screenshot or Figma file was supplied.
 
 ## CSS-only applications
 
@@ -115,7 +224,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/30f1789647886662c6ca0a7befe285d8fc82c1e7/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/ec7f74739e099097554b8197d5c1734e7f908699/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.

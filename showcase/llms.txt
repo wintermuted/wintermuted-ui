@@ -10,11 +10,11 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `30f1789647886662c6ca0a7befe285d8fc82c1e7`.
-- `@wintermuted/ui-theme@2.2.1`
-- `@wintermuted/ui-react@2.2.1`
-- `@wintermuted/ui-react-select@0.3.1`
-- `@wintermuted/showcase@0.10.2`
+Documentation kind: **source**. Source revision: `ec7f74739e099097554b8197d5c1734e7f908699`.
+- `@wintermuted/ui-theme@2.3.0`
+- `@wintermuted/ui-react@2.3.0`
+- `@wintermuted/ui-react-select@0.4.0`
+- `@wintermuted/showcase@0.11.0`
 
 [Machine-readable identity](./agent-docs/documentation.json) records the complete independently versioned combination; manifest versions are not npm publication evidence.
 

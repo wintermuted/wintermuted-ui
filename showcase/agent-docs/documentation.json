@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "kind": "source",
-  "sourceRevision": "30f1789647886662c6ca0a7befe285d8fc82c1e7",
+  "sourceRevision": "ec7f74739e099097554b8197d5c1734e7f908699",
   "sourceDirty": false,
   "packages": {
     "@wintermuted/ui-theme": {
-      "version": "2.2.1"
+      "version": "2.3.0"
     },
     "@wintermuted/ui-react": {
-      "version": "2.2.1"
+      "version": "2.3.0"
     },
     "@wintermuted/ui-react-select": {
-      "version": "0.3.1"
+      "version": "0.4.0"
     },
     "@wintermuted/showcase": {
-      "version": "0.10.2"
+      "version": "0.11.0"
     }
   }
 }
