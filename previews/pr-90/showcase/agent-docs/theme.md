@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/615fc2fc5eff887bbdd66c3207a029f0f6bbb56e/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/3ebcf6b21d593b571c9e27aed674826c506638b5/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/615fc2fc5eff887bbdd66c3207a029f0f6bbb56e/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/3ebcf6b21d593b571c9e27aed674826c506638b5/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -303,7 +303,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/615fc2fc5eff887bbdd66c3207a029f0f6bbb56e/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/3ebcf6b21d593b571c9e27aed674826c506638b5/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -350,4 +350,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/615fc2fc5eff887bbdd66c3207a029f0f6bbb56e/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/3ebcf6b21d593b571c9e27aed674826c506638b5/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

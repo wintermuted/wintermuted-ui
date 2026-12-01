@@ -13,7 +13,7 @@ Related exports in this contract: [Card](./Card.md), [CardHeader](./CardHeader.m
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/615fc2fc5eff887bbdd66c3207a029f0f6bbb56e/packages/ui-react/src/components/CardTitle.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/3ebcf6b21d593b571c9e27aed674826c506638b5/packages/ui-react/src/components/CardTitle.tsx)
 
 ## Selection and dependencies
 
