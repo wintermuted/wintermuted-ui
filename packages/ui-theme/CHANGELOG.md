@@ -1,3 +1,14 @@
+## 2.3.0 (2026-12-01)
+
+### 🚀 Features
+
+- **theme:** add opt-in editorial label typography ([#96](https://github.com/wintermuted/wintermuted-ui/pull/96))
+- **theme:** add opt-in heading permalinks ([#97](https://github.com/wintermuted/wintermuted-ui/pull/97))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 2.2.1 (2026-12-01)
 
 ### 🚀 Features
