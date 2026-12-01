@@ -33,11 +33,16 @@ It requires no Figma tool, account installation, MCP service, or publishing step
 ## 2. Select version-matched reference data
 
 Read [agent usage](../../../docs/agent-usage.md) for documentation discovery.
+No Wintermuted source checkout is required in a consuming application.
+Start with the [released combination index](https://wintermuted.github.io/wintermuted-ui/releases/index.json)
+and [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt).
 In an installed consumer, inspect each installed package's exports, README,
 consumer guide, peer ranges, and generated declarations. Prefer a sealed snapshot
 from the released documentation index matching every Wintermuted package used.
 The theme, core, and adapter versions are independent; the showcase version is
-not their shared version.
+not their shared version. Resolve snapshot-relative asset paths against that
+snapshot's `llms.txt` URL, never against the consuming repository or this skill.
+Check the snapshot's sealed identity against the selected index entry before use.
 
 At the chosen documentation base, read `agent-docs/documentation.json` and
 `llms.txt`. Record documentation kind, source revision, and package versions.
@@ -47,7 +52,10 @@ exports/declarations; do not label latest source as a release match. Live
 Storybook is not release-archived; follow pinned source links in snapshots.
 
 For work in this repository, first read the [contributor guide](../../../AGENTS.md)
-and the owning architecture/workspace guides before edits. Source references are:
+and the owning architecture/workspace guides before edits. The following are
+source references, not proof of matching installed releases. In the portable
+distribution they are pinned HTTPS links; do not treat their transitive `main`
+links as release contracts. Prefer snapshot assets or installed package files:
 
 | Need | Canonical source |
 | --- | --- |
