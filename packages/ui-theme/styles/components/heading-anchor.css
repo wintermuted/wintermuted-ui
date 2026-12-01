@@ -1,0 +1,48 @@
+/* Opt-in permalink gutter; applications own targets and navigation. */
+
+.wm-heading {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 1.5rem;
+  padding-inline-start: max(1.75em, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.wm-heading > .wm-heading-anchor {
+  position: absolute;
+  inset-inline-start: var(--wm-space-1);
+  inset-block-start: 0;
+  inline-size: max(1.25em, 1.5rem);
+  min-block-size: 1.5rem;
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--wm-color-text-secondary);
+  text-decoration: none;
+  transition: none;
+}
+
+.wm-heading:hover > .wm-heading-anchor,
+.wm-heading:focus-within > .wm-heading-anchor {
+  color: var(--wm-color-accent);
+  text-decoration: underline;
+  text-decoration-color: currentcolor;
+  text-underline-offset: 0.15em;
+}
+
+.wm-heading > .wm-heading-anchor:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
+  border-radius: var(--wm-radius-xs);
+}
+
+@media (forced-colors: active) {
+  .wm-heading > .wm-heading-anchor {
+    color: LinkText;
+  }
+
+  .wm-heading > .wm-heading-anchor:focus-visible {
+    outline-color: Highlight;
+  }
+}

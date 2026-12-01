@@ -40,9 +40,9 @@
       { "id": "core-all-library", "totals": { "raw": 46939, "gzip": 12659, "brotli": 11164 } }
     ]
   },
-  "rationale": "Observed production CI output at the recorded revision/run, verified against retained file hashes. Library contributions and the small React-free helper receive 15% headroom for focused implementation changes; aggregate/modular CSS and peer-inclusive consumers receive 10% to catch dependency and transfer growth earlier. Each metric is rounded up to the next 64-byte boundary, adding less than 0.0625 KB beyond the percentage. All limits are explicit and finite; these initial limits are not automatic approval for future increases.",
+  "rationale": "Observed production CI output at the recorded revision/run, verified against retained file hashes. Library contributions and the small React-free helper receive 15% headroom for focused implementation changes; aggregate/modular CSS and peer-inclusive consumers receive 10% to catch dependency and transfer growth earlier. Each metric is rounded up to the next 64-byte boundary, adding less than 0.0625 KB beyond the percentage. All limits are explicit and finite; these initial limits are not automatic approval for future increases. On 2026-12-01 the maintainer explicitly approved aggregate-only limits of 112 KB raw, 14.0625 KB gzip and 12.1875 KB Brotli for heading permalinks in PR #97 after collection run 46709155436 at 22e5143b14cea11bb3c6104d03278924e41d4756. Verified repeated artifact hashes and compression sizes match the enforcing failure: 111.26 KB raw, 13.98 KB gzip and 12.07 KB Brotli. Only intended permalink CSS and generated logical-property compatibility selectors were added; other import cases match main. Original baseline and all other limits remain unchanged; this approval does not authorize further increases.",
   "limits": {
-    "theme-aggregate": { "raw": 112640, "gzip": 14208, "brotli": 12352 },
+    "theme-aggregate": { "raw": 114688, "gzip": 14400, "brotli": 12480 },
     "theme-modular": { "raw": 24960, "gzip": 3392, "brotli": 2944 },
     "core-button-library": { "raw": 704, "gzip": 448, "brotli": 384 },
     "core-button-consumer": { "raw": 2496, "gzip": 1088, "brotli": 960 },

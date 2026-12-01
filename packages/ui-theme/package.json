@@ -52,6 +52,7 @@
     "./styles/components/badge.css": "./styles/components/badge.css",
     "./styles/components/tag.css": "./styles/components/tag.css",
     "./styles/components/list.css": "./styles/components/list.css",
+    "./styles/components/heading-anchor.css": "./styles/components/heading-anchor.css",
     "./styles/components/separator.css": "./styles/components/separator.css",
     "./styles/components/side-nav.css": "./styles/components/side-nav.css",
     "./styles/components/stat-card.css": "./styles/components/stat-card.css",

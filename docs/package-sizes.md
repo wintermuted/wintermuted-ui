@@ -124,6 +124,30 @@ The maintainer explicitly approved raising **only the aggregate raw limit to
 and all other limits remain unchanged, including the 13.88 KB gzip and
 12.06 KB Brotli limits. This approval does not authorize further increases.
 
+### Reviewed heading-permalink aggregate growth
+
+PR #97's enforcing [run 46708506160](https://github.com/wintermuted/wintermuted-ui/actions/runs/46708506160)
+exceeded the aggregate limits after adding opt-in heading-permalink styling.
+The deliberate [collection run 46709155436](https://github.com/wintermuted/wintermuted-ui/actions/runs/46709155436)
+at `22e5143b14cea11bb3c6104d03278924e41d4756` reproduced 111.26 KB raw,
+13.98 KB gzip and 12.07 KB Brotli. Both retained output sets, file hashes and
+per-file compression sizes were verified identical, including agreement with
+the failed enforcing run.
+
+Compared with successful main run 46699429235, only the aggregate changed:
++1.84 KB raw, +0.20 KB gzip and +0.15 KB Brotli. Inspection of the emitted CSS
+showed only the intended permalink rules and generated logical-property/RTL
+compatibility selectors; the JavaScript entry stayed empty. All other import
+cases and the measurement environment were unchanged. No dependency or
+lockfile changes were introduced by this feature.
+
+On 2026-12-01 the maintainer explicitly approved raising only the aggregate
+limits to **112 KB raw, 14.0625 KB gzip and 12.1875 KB Brotli**. These leave
+approximately 0.74 KB, 0.09 KB and 0.11 KB of finite headroom respectively.
+The original baseline/provenance and every other limit remain unchanged.
+This approval does not authorize further increases. The normal enforcing
+workflow must still pass; collection-only success is not a substitute.
+
 Do not manufacture compiled artifacts locally. Run focused behavior checks
 without compilation:
 
