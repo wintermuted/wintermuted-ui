@@ -11,7 +11,7 @@ Required search node, children and `labels: {toggle,panel,title,dismiss,close}`;
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/55d560414da6f6d320ddadbfa5952d24a07bc04c/packages/ui-react/src/components/FilterPanel.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/aed826ce009915c4bdc300ab4e8c1924c8373248/packages/ui-react/src/components/FilterPanel.tsx)
 
 ## Selection and dependencies
 
