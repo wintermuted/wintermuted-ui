@@ -132,6 +132,65 @@ local. Navigation and media-viewer labels retain their existing component APIs.
 Source documentation is not proof of publication; consumer adoption remains
 gated on a retrievable release containing this stylesheet and class.
 
+## Design-tool token exports
+
+The package includes generated JSON in the
+[DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/).
+CSS remains the source of truth; these files do not change runtime styling or
+load JavaScript. The following public paths are available under
+`@wintermuted/ui-theme/`:
+
+| Export | Contents |
+| --- | --- |
+| `tokens/light.tokens.json` | Complete `:root` snapshot |
+| `tokens/dark.tokens.json` | Complete snapshot with dark overrides applied |
+| `tokens/density-compact.tokens.json` | Compact density declarations only |
+| `tokens/density-comfortable.tokens.json` | Comfortable density declarations only |
+| `tokens/density-default.tokens.json` | Default density declarations and CSS reset metadata |
+
+Open the JSON files from an installed package's `tokens` directory, or from
+`packages/ui-theme/tokens` in a source checkout, in a DTCG-compatible tool or
+import adapter. In Figma, use an importer that explicitly supports DTCG 2025.10;
+these files are not a native Figma library or automatic variable sync.
+Import one appearance snapshot and, optionally, one density overlay. Map the
+appearances and density presets to separate collections/modes when supported;
+do not combine light and dark as competing token sets.
+
+Tokens use a `wm` group with unchanged name suffixes: `wm.color-text` corresponds
+to `--wm-color-text`. Each token's `$extensions["io.github.wintermuted"]` records
+the original `cssProperty` and `cssValue`. Document-level extensions record the
+source selectors and appearance or density. Source line endings are normalized
+to LF, including multiline `cssValue` metadata, so LF and CRLF checkouts produce
+identical exports. Dimensions preserve `px`/`rem`;
+tools requiring pixels must choose an explicit root font size rather than
+silently assuming that rem values are pixels. Colors use structured sRGB values
+with alpha, shadows use structured shadow values, layer indices are numbers,
+and font families retain the ordered fallback stack. A tool may require
+adapters for composite shadows, font stacks, or CSS generic font families.
+The export does not download fonts.
+
+CSS `initial` is not a DTCG dimension. Default density therefore records those
+declarations in document-level
+`$extensions["io.github.wintermuted"].cssResets`, not as fake numeric tokens.
+They restore component-specific CSS fallbacks, not a single shared design value.
+When changing from another density to default, remove the previous density
+overlay before applying default; a plain merge would retain stale padding and
+gap values. An importer that ignores extensions cannot execute these resets.
+The snapshots do not resolve component-local fallback values or application
+overrides, and there is no reverse import into CSS.
+
+After editing canonical `styles/tokens.css`, contributors regenerate and commit
+the JSON with this command from the repository root:
+
+```sh
+npm run tokens:export
+```
+
+The exporter rejects unsupported selectors, declarations, and values rather
+than silently dropping tokens. Existing CI unit checks compare all five files
+against fresh generation and fail on drift. These new package paths require a
+release before installed consumers can use them.
+
 ## Nested section navigation
 
 Load tokens and `styles/components/side-nav.css`, or the complete theme.

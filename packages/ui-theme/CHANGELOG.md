@@ -1,3 +1,14 @@
+## 2.2.1 (2026-12-01)
+
+### 🚀 Features
+
+- **theme:** export portable DTCG design tokens ([#91](https://github.com/wintermuted/wintermuted-ui/pull/91))
+- **theme:** add opt-in gallery media viewer styles ([#90](https://github.com/wintermuted/wintermuted-ui/pull/90))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 2.2.0 (2026-12-01)
 
 ### 🚀 Features

@@ -1,0 +1,145 @@
+{
+  "$description": "Generated from styles/tokens.css by npm run tokens:export. Do not edit; CSS is authoritative.",
+  "$extensions": {
+    "io.github.wintermuted": {
+      "source": "styles/tokens.css",
+      "selectors": [
+        "[data-density=\"comfortable\"]"
+      ],
+      "density": "comfortable",
+      "cssResets": {}
+    }
+  },
+  "wm": {
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-height",
+          "cssValue": "3rem"
+        }
+      }
+    },
+    "control-padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-padding-block",
+          "cssValue": "0.625rem"
+        }
+      }
+    },
+    "control-padding-inline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-padding-inline",
+          "cssValue": "1rem"
+        }
+      }
+    },
+    "button-padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.85,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-button-padding-block",
+          "cssValue": "0.85rem"
+        }
+      }
+    },
+    "button-padding-inline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-button-padding-inline",
+          "cssValue": "1.25rem"
+        }
+      }
+    },
+    "table-cell-padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-table-cell-padding-block",
+          "cssValue": "1rem"
+        }
+      }
+    },
+    "table-cell-padding-inline": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-table-cell-padding-inline",
+          "cssValue": "1.25rem"
+        }
+      }
+    },
+    "menu-item-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-menu-item-height",
+          "cssValue": "2.75rem"
+        }
+      }
+    },
+    "menu-padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-menu-padding",
+          "cssValue": "0.5rem"
+        }
+      }
+    },
+    "density-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-density-gap",
+          "cssValue": "0.75rem"
+        }
+      }
+    }
+  }
+}

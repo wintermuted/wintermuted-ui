@@ -1,3 +1,17 @@
+## 0.10.2 (2026-12-01)
+
+This was a version bump only for showcase to align it with other projects, there were no code changes.
+
+## 0.10.1 (2026-12-01)
+
+### 🚀 Features
+
+- **theme:** add opt-in gallery media viewer styles ([#90](https://github.com/wintermuted/wintermuted-ui/pull/90))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.10.0 (2026-12-01)
 
 ### 🚀 Features

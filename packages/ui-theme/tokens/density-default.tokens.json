@@ -1,0 +1,38 @@
+{
+  "$description": "Generated from styles/tokens.css by npm run tokens:export. Do not edit; CSS is authoritative.",
+  "$extensions": {
+    "io.github.wintermuted": {
+      "source": "styles/tokens.css",
+      "selectors": [
+        "[data-density=\"default\"]"
+      ],
+      "density": "default",
+      "cssResets": {
+        "--wm-control-padding-block": "initial",
+        "--wm-control-padding-inline": "initial",
+        "--wm-button-padding-block": "initial",
+        "--wm-button-padding-inline": "initial",
+        "--wm-table-cell-padding-block": "initial",
+        "--wm-table-cell-padding-inline": "initial",
+        "--wm-menu-item-height": "initial",
+        "--wm-menu-padding": "initial",
+        "--wm-density-gap": "initial"
+      }
+    }
+  },
+  "wm": {
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-height",
+          "cssValue": "2.75rem"
+        }
+      }
+    }
+  }
+}
