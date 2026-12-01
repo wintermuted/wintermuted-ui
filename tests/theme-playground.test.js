@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
+import { applyStarterPreset, starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
 
 function defaults() {
   const css = readFileSync(new URL("../packages/ui-theme/styles/tokens.css", import.meta.url), "utf8");
@@ -131,6 +132,40 @@ test("share URLs carry the same validated preset in a bounded fragment, preservi
   assert.throws(() => presetFromHash(`#preset=${"x".repeat(presetLimit * 3 + 1)}`), /too long/);
   editToken(state, "light", tokens[0], "invalid");
   assert.throws(() => presetShareUrl(state, "https://example.test/showcase/"), /invalid light/);
+});
+
+test("starter palettes produce portable light/dark presets meeting every named preview contrast threshold", () => {
+  const original = createState(defaults());
+  for (const preset of starterPresets.filter(item => item.id !== "original")) {
+    const state = applyStarterPreset(original, preset.id);
+    for (const theme of ["light", "dark"]) {
+      assert.notEqual(state[theme]["--wm-color-bg"].value, original[theme]["--wm-color-bg"].value);
+      for (const pair of contrastPairs) {
+        const assessment = assessPair(pair, state[theme]);
+        assert.ok(assessment.passes, `${preset.label} ${theme}: ${pair.label} ${assessment.ratio.toFixed(2)} < ${assessment.threshold}`);
+      }
+    }
+    const exported = exportPreset(state);
+    assert.equal(exportPreset(importPreset(original, exported)), exported);
+    assert.equal(exportPreset(importPreset(original, presetFromHash(new URL(presetShareUrl(state, "https://example.test/showcase/theme-playground.html")).hash))), exported);
+  }
+});
+
+test("starter application replaces both drafts without stacking edits or changing reset baselines", () => {
+  const state = createState(defaults()), original = exportPreset(state);
+  editToken(state, "light", tokens[0], "invalid");
+  editToken(state, "dark", tokens.find(token => token.name === "--wm-space-4"), "2rem");
+  const herb = applyStarterPreset(state, "herb");
+  assert.equal(herb.light[tokens[0].name].error, null);
+  assert.equal(state.light[tokens[0].name].draft, "invalid", "Applying a starter must not mutate previous state");
+  assert.equal(herb.dark["--wm-space-4"].value, herb.dark["--wm-space-4"].original);
+  const oat = applyStarterPreset(herb, "oat");
+  assert.equal(exportPreset(oat), exportPreset(applyStarterPreset(createState(defaults()), "oat")));
+  resetTheme(oat, "light");
+  assert.equal(oat.light[tokens[0].name].value, state.light[tokens[0].name].original);
+  assert.equal(oat.dark[tokens[0].name].value, starterPresets.find(item => item.id === "oat").themes.dark[tokens[0].name]);
+  assert.equal(exportPreset(applyStarterPreset(oat, "original")), original);
+  assert.throws(() => applyStarterPreset(oat, "unknown"), /available starter/);
 });
 
 test("WCAG ratios and distinct AA thresholds use unrounded sRGB luminance", () => {

@@ -120,6 +120,18 @@ values fail without changing existing drafts. Reset still uses the receiving
 page's computed originals, and contrast guidance is recalculated from imported
 values. CSS export remains changed-only for the selected appearance.
 
+The **Starter preset** selector offers Wintermuted defaults plus Inventory-inspired
+**Herb**, **Citrus**, **Tomato**, and **Oat** palettes. Selection describes the palette;
+**Apply starter preset** explicitly replaces both appearances, including unfinished
+drafts. Each application starts from this page's original values, not the previous
+preset or edits. Success/danger colors, spacing and radii retain those originals.
+Control-boundary colors are adapted for the playground's named 3:1 contrast pairs;
+all named text/boundary checks are covered for both appearances of each alternative.
+This limited check is not full accessibility certification or a pixel-identical
+Inventory theme. The preview remains isolated, Reset keeps its original meaning,
+and every starter can be edited, exported, imported and shared in the same format.
+These are private showcase examples, not new public package themes or token modes.
+
 The version 1 format is
 `{ "schemaVersion": 1, "format": "wintermuted-theme-preset", "themes": { "light": { ... }, "dark": { ... } } }`,
 with exactly the curated CSS-property names in each appearance. JSON text is

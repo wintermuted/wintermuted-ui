@@ -1,4 +1,5 @@
 import { assessPair, contrastPairs, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope } from "./theme-playground-model.js";
+import { applyStarterPreset, starterPresets } from "./theme-playground-presets.js";
 
 const frame = document.getElementById("theme-preview");
 const appearance = document.getElementById("preview-theme");
@@ -11,6 +12,8 @@ const status = document.getElementById("playground-status");
 const presetJson = document.getElementById("preset-json");
 const presetStatus = document.getElementById("preset-status");
 const presetLink = document.getElementById("preset-link");
+const starter = document.getElementById("starter-preset");
+const starterStatus = document.getElementById("starter-status");
 const controls = new Map();
 let state;
 const loadTimeout = window.setTimeout(() => {
@@ -105,6 +108,7 @@ function initializeControls() {
     groups.get(token.group).append(row);
     controls.set(token.name, { input, error, original, swatch });
     input.addEventListener("input", () => {
+      starterStatus.textContent = "";
       presetStatus.textContent = "";
       editToken(state, appearance.value, token, input.value);
       render();
@@ -127,10 +131,12 @@ window.addEventListener("message", event => {
       return;
     }
     initializeControls();
+    starter.replaceChildren(...starterPresets.map(preset => new Option(preset.label, preset.id)));
+    describeStarter();
     window.clearTimeout(loadTimeout);
     appearance.disabled = false;
     document.getElementById("reset-theme").disabled = false;
-    for (const id of ["download-preset", "preset-file", "preset-json", "import-preset", "share-preset"]) {
+    for (const id of ["starter-preset", "apply-starter", "download-preset", "preset-file", "preset-json", "import-preset", "share-preset"]) {
       document.getElementById(id).disabled = false;
     }
     loadSharedPreset();
@@ -141,6 +147,7 @@ frame.addEventListener("load", () => frame.contentWindow.postMessage({ type: "wm
 frame.addEventListener("error", () => { status.textContent = "Could not load the preview. Reload this page to retry."; });
 appearance.addEventListener("change", () => { if (state) render(); });
 document.getElementById("reset-theme").addEventListener("click", () => {
+  starterStatus.textContent = "";
   presetStatus.textContent = "";
   resetTheme(state, appearance.value);
   render();
@@ -159,13 +166,33 @@ copy.addEventListener("click", async () => {
   }
 });
 
-function applyPreset(text) {
-  state = importPreset(state, text);
+function showPreset(next, message, result = presetStatus) {
+  state = next;
   presetJson.value = exportPreset(state);
   presetJson.setAttribute("aria-invalid", "false");
   render();
-  presetStatus.textContent = "Preset imported for light and dark. Review contrast guidance in both appearances.";
+  starterStatus.textContent = "";
+  presetStatus.textContent = "";
+  result.textContent = message;
 }
+
+function applyPreset(text) {
+  showPreset(importPreset(state, text), "Preset imported for light and dark. Review contrast guidance in both appearances.");
+}
+
+function describeStarter() {
+  document.getElementById("starter-description").textContent = starterPresets.find(preset => preset.id === starter.value).description;
+}
+
+starter.addEventListener("change", describeStarter);
+document.getElementById("apply-starter").addEventListener("click", () => {
+  try {
+    const preset = starterPresets.find(item => item.id === starter.value);
+    showPreset(applyStarterPreset(state, starter.value), `${preset.label} applied to light and dark. Review contrast guidance in both appearances.`, starterStatus);
+  } catch (failure) {
+    starterStatus.textContent = `Starter preset not applied: ${failure.message} Existing drafts are unchanged.`;
+  }
+});
 
 function presetFailure(failure) {
   presetJson.setAttribute("aria-invalid", "true");

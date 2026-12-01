@@ -39,7 +39,7 @@ test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containme
     await panel.getByRole("button", { name: "Save project" }).click();
     await panel.waitFor({ state: "hidden" });
     assert.equal(await edit.evaluate(node => node === document.activeElement), true);
-    assert.match(await page.getByRole("status").textContent(), /Native draft/);
+    assert.match(await page.locator("#popover-examples").getByRole("status").textContent(), /Native draft/);
     await edit.click();
     await panel.getByRole("button", { name: "Cancel edit" }).focus();
     await page.keyboard.press("Tab");

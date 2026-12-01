@@ -171,6 +171,54 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
 
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
+    const starter = page.getByRole("combobox", { name: "Starter preset", exact: true });
+    assert.deepEqual(await starter.locator("option").allTextContents(), ["Wintermuted defaults", "Herb", "Citrus", "Tomato", "Oat"]);
+    for (const id of ["herb", "citrus", "tomato", "oat"]) {
+      const before = await accent.inputValue();
+      await starter.selectOption(id);
+      assert.equal(await accent.inputValue(), before, "Selection alone must not replace drafts");
+      await page.getByRole("button", { name: "Apply starter preset", exact: true }).focus();
+      await page.keyboard.press("Enter");
+      await page.locator("#starter-status").getByText(/applied to light and dark/).waitFor();
+      const palette = JSON.parse(await json.inputValue());
+      assert.equal(await length.inputValue(), localPadding, "Starter palettes must not carry previous spacing edits");
+      for (const theme of ["light", "dark"]) {
+        await appearance.selectOption(theme);
+        assert.equal(await accent.inputValue(), palette.themes[theme]["--wm-color-accent"]);
+        await page.waitForFunction(({ theme, color }) => {
+          const root = document.querySelector("iframe").contentDocument.documentElement;
+          return root.dataset.theme === theme && getComputedStyle(root).getPropertyValue("--wm-color-bg").trim() === color;
+        }, { theme, color: palette.themes[theme]["--wm-color-bg"] });
+        assert.doesNotMatch(await page.locator("#contrast-results").textContent(), /Warning: below/);
+        if (artifacts) {
+          await page.setViewportSize({ width: 1440, height: 1000 });
+          await page.locator("#theme-preview").screenshot({ animations: "disabled", path: join(artifacts, `starter-${id}-${theme}.png`) });
+        }
+      }
+    }
+    await accent.fill("#123456");
+    const starterDownloadEvent = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download preset", exact: true }).click();
+    const starterDownload = JSON.parse(await readFile(await (await starterDownloadEvent).path(), "utf8"));
+    assert.equal(starterDownload.themes.dark["--wm-color-accent"], "#123456", "Starter palettes stay editable and export current values");
+    await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+    const starterShared = await context.newPage();
+    await starterShared.goto(await shareLink.inputValue());
+    await starterShared.getByText(/Preset imported for light and dark/).waitFor();
+    await starterShared.getByLabel("Preview appearance").selectOption("dark");
+    assert.equal(await starterShared.getByLabel("Accent text and focus", { exact: true }).inputValue(), "#123456");
+    await starterShared.close();
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    assert.equal(await accent.inputValue(), originalDark);
+    await appearance.selectOption("light");
+    assert.equal(await accent.inputValue(), starterDownload.themes.light["--wm-color-accent"], "Reset must leave the other preset appearance intact");
+    await starter.selectOption("original");
+    await page.getByRole("button", { name: "Apply starter preset", exact: true }).click();
+    assert.equal(await accent.inputValue(), originalLight);
+    await appearance.selectOption("dark");
+    assert.equal(await accent.inputValue(), originalDark);
+    await starter.selectOption("oat");
+    await page.getByRole("button", { name: "Apply starter preset", exact: true }).click();
     for (const theme of ["light", "dark"]) {
       await appearance.selectOption(theme);
       for (const width of [1440, 390]) {
@@ -185,7 +233,7 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
         assert.equal(await frame.getByLabel("Project status").evaluate(node => node === document.activeElement), true);
         if (artifacts) {
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
+          await page.screenshot({ animations: "disabled", path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
           await page.locator('section[aria-labelledby="preset-heading"]').screenshot({ path: join(artifacts, `theme-presets-${theme}-${width}.png`) });
         }
       }

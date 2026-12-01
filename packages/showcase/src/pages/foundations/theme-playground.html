@@ -19,6 +19,14 @@
       <noscript>This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain CSS customization examples.</noscript>
       <p id="playground-status" role="status">Loading the isolated preview...</p>
       <div class="playground-toolbar">
+        <label for="starter-preset">Starter preset
+          <select id="starter-preset" aria-describedby="starter-contract" disabled></select>
+        </label>
+        <button id="apply-starter" class="wm-btn wm-btn-secondary" type="button" disabled>Apply starter preset</button>
+      </div>
+      <p id="starter-contract"><span id="starter-description"></span> Applying replaces both drafts. Edit, export or share below; the site's theme stays unchanged.</p>
+      <p id="starter-status" role="status"></p>
+      <div class="playground-toolbar">
         <label for="preview-theme">Preview appearance
           <select id="preview-theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
         </label>

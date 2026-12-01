@@ -213,7 +213,7 @@ test("non-React showcase counterparts render, copy independently and retain thei
       await page.getByRole("button", { name: "Close document filters" }).click();
       assert.ok(await trigger.evaluate(node => node === document.activeElement));
       await trigger.click();
-      await page.getByRole("button", { name: "Dismiss document filters" }).click({ position: { x: 5, y: 150 } });
+      await page.getByRole("button", { name: "Dismiss document filters" }).click({ position: { x: 5, y: page.viewportSize().height / 2 } });
       assert.equal(await trigger.getAttribute("aria-expanded"), "false");
       await page.setViewportSize({ width: 1440, height: 1000 });
       assert.ok(await panel.isVisible());
