@@ -1,3 +1,21 @@
+## 0.10.0 (2026-12-01)
+
+### 🚀 Features
+
+- **theme:** add opt-in nested side navigation ([#89](https://github.com/wintermuted/wintermuted-ui/pull/89))
+- **storybook:** expand WCAG accessibility state coverage ([#87](https://github.com/wintermuted/wintermuted-ui/pull/87))
+- **storybook:** add content stress and reflow scenarios ([#81](https://github.com/wintermuted/wintermuted-ui/pull/81))
+- add Skeleton and loading continuity recipes ([#77](https://github.com/wintermuted/wintermuted-ui/pull/77))
+- **react:** add accessible interactive Popover ([#78](https://github.com/wintermuted/wintermuted-ui/pull/78))
+
+### 🩹 Fixes
+
+- **react:** verify native overlays across browser engines ([#82](https://github.com/wintermuted/wintermuted-ui/pull/82))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.9.0 (2026-11-29)
 
 ### 🚀 Features

@@ -1,3 +1,18 @@
+## 2.2.0 (2026-12-01)
+
+### 🚀 Features
+
+- add Skeleton and loading continuity recipes ([#77](https://github.com/wintermuted/wintermuted-ui/pull/77))
+- **react:** add accessible interactive Popover ([#78](https://github.com/wintermuted/wintermuted-ui/pull/78))
+
+### 🩹 Fixes
+
+- **react:** verify native overlays across browser engines ([#82](https://github.com/wintermuted/wintermuted-ui/pull/82))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 2.1.0 (2026-11-29)
 
 ### 🚀 Features
