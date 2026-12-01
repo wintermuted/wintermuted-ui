@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/bc586a6984dfd0bb569af98d662d0475a49d4598/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/950f1e8384a144e452b1a433bc763515d8b8682a/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/bc586a6984dfd0bb569af98d662d0475a49d4598/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/950f1e8384a144e452b1a433bc763515d8b8682a/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -150,6 +150,42 @@ The exporter rejects unsupported selectors, declarations, and values rather
 than silently dropping tokens. Existing CI unit checks compare all five files
 against fresh generation and fail on drift. These new package paths require a
 release before installed consumers can use them.
+
+## Heading permalinks (opt-in)
+
+Load tokens and `styles/components/heading-anchor.css`, or the complete theme.
+Base CSS is optional; the component inherits the application's heading typography.
+Add `.wm-heading` to a heading and a direct child `.wm-heading-anchor` real link:
+
+```html
+<h3 class="wm-heading" id="experience">
+  <a class="wm-heading-anchor" href="#experience" aria-label="Link to Experience">#</a>
+  Experience
+</h3>
+```
+
+The target may instead be an application-owned containing section ID. Supply a
+unique target and a localized accessible link name; use a short marker such as
+`#`, not visible prose. The heading hook reserves an inline-start gutter, wraps
+long words, and positions the marker inside its bounds, including in RTL.
+Use a block heading with room for the gutter; do not constrain it below 2rem.
+The hook establishes `position: relative`; applications using sticky headings
+must override that with their own `position: sticky` rule after this sheet.
+No other heading is repositioned or restyled.
+
+Markers remain visible in secondary-text color at rest, including on touch
+devices. Heading hover or focus within changes the marker to accent color with
+an underline; keyboard focus adds a visible outline. Markers stay in the native
+tab order and `hidden` is respected. There is no animation, including with
+reduced motion. Forced colors use system link/focus colors.
+
+This intentionally differs from the resume's invisible/half-opacity markers
+and negative outside gutter: no hover-only discovery, faded focus or horizontal
+overflow is required. Applications own ID/duplicate-ID policy, permalink URL
+construction/insertion, history updates, scrolling and sticky offsets. CSS
+adds no controller, generated content, or React API.
+See the [typography example](https://wintermuted.github.io/wintermuted-ui/showcase/typography.html#heading-permalinks).
+This source contract requires a verified published package before consumer adoption.
 
 ## Nested section navigation
 
@@ -362,7 +398,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/bc586a6984dfd0bb569af98d662d0475a49d4598/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/950f1e8384a144e452b1a433bc763515d8b8682a/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -409,4 +445,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/bc586a6984dfd0bb569af98d662d0475a49d4598/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/950f1e8384a144e452b1a433bc763515d8b8682a/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

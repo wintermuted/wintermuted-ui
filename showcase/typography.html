@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin />
     <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
 <link rel="apple-touch-icon" href="./logo.png" />
-    <link rel="stylesheet" crossorigin href="./assets/showcase-DIe4Evgz.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BPWYWSRE.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -143,6 +143,47 @@
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
             <pre class="code-block"><code class="language-html">&lt;a href="/path"&gt;Link text&lt;/a&gt;</code></pre>
           </div>
+        <hr>
+
+        <section class="docs-section">
+          <h3 class="section-title" id="heading-permalinks">Heading permalinks</h3>
+          <p>
+            Opt in with <code>.wm-heading</code> and a direct child
+            <code>.wm-heading-anchor</code>. The marker stays visible; hover the heading or
+            Tab to its link for emphasis. The inline-start gutter keeps wrapping text and
+            RTL markers inside the heading. No other heading styles change.
+          </p>
+          <div data-heading-permalink-demo style="margin-block: 1rem; max-inline-size: min(32rem, calc(100vw - 2rem));">
+            <h2 class="wm-heading" id="permalink-overview">
+              <a class="wm-heading-anchor" href="#permalink-overview" aria-label="Link to Section overview">#</a>
+              Section overview
+            </h2>
+            <h3 class="wm-heading" id="permalink-details" style="margin-block-start: 1rem;">
+              <a class="wm-heading-anchor" href="#permalink-details" aria-label="Link to Implementation details">#</a>
+              Implementation details that remain readable when the heading wraps onto several lines
+            </h3>
+            <h4 class="wm-heading" id="permalink-rtl" dir="rtl" lang="ar" style="margin-block-start: 1rem;">
+              <a class="wm-heading-anchor" href="#permalink-rtl" aria-label="رابط إلى تفاصيل المشروع">#</a>
+              تفاصيل المشروع
+            </h4>
+          </div>
+          <div class="code-sample" data-lang="html">
+            <button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block"><code class="language-html">&lt;h3 class="wm-heading" id="experience"&gt;
+  &lt;a class="wm-heading-anchor" href="#experience" aria-label="Link to Experience"&gt;#&lt;/a&gt;
+  Experience
+&lt;/h3&gt;</code></pre>
+          </div>
+          <p>
+            Modular imports need tokens and <code>styles/components/heading-anchor.css</code>;
+            base CSS is optional. Supply a short marker and a localized accessible link name.
+            Applications own unique IDs, link insertion, URLs, history, scrolling and sticky offsets.
+            Sticky headings must override the hook's <code>position: relative</code> after component CSS.
+            Unlike the resume source, markers are never faded or placed outside the container.
+            No motion is added; forced colors retain system link colors and a focus outline.
+            Consumer adoption must wait for a verified published package.
+          </p>
+        </section>
         <hr>
 
         <!-- Inline Code -->
