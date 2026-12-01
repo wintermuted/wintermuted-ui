@@ -130,6 +130,14 @@ test("typography showcase ships the real permalink CSS in both themes and narrow
     const page = await browser.newPage();
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/typography.html`);
+    const outlineLink = page.getByRole("navigation", { name: "Page outline" })
+      .getByRole("link", { name: "Heading permalinks", exact: true });
+    assert.equal(await outlineLink.count(), 1, "The permalink example is discoverable in the page outline");
+    assert.equal(await outlineLink.getAttribute("href"), "#heading-permalinks");
+    await outlineLink.click();
+    assert.equal(await page.evaluate(() => location.hash), "#heading-permalinks");
+    assert.equal(await page.locator("#heading-permalinks").evaluate(node => node.tagName), "H3",
+      "The documented fragment identifies the section title");
     const demo = page.locator("[data-heading-permalink-demo]");
     assert.equal(await demo.locator(".wm-heading-anchor").count(), 3);
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
