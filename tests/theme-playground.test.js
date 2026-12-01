@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
+import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
+import { applyStarterPreset, starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
 
 function defaults() {
   const css = readFileSync(new URL("../packages/ui-theme/styles/tokens.css", import.meta.url), "utf8");
@@ -70,6 +71,124 @@ test("reset clears invalid drafts for only the selected appearance", () => {
   assert.equal(state.light[tokens[1].name].error, null);
   assert.equal(state.light[tokens[1].name].draft, state.light[tokens[1].name].original);
   assert.equal(state.dark[tokens[0].name].value, "#abcdef");
+});
+
+test("presets round-trip both complete appearances while retaining local reset baselines", () => {
+  const state = createState(defaults());
+  editToken(state, "light", tokens[0], "#abc");
+  editToken(state, "dark", tokens[1], "#123456");
+  const json = exportPreset(state);
+  const local = createState(defaults());
+  editToken(local, "dark", tokens[0], "invalid");
+  const imported = importPreset(local, json);
+  assert.equal(exportPreset(imported), json);
+  assert.equal(imported.light[tokens[0].name].draft, "#aabbcc");
+  assert.equal(imported.dark[tokens[0].name].error, null);
+  assert.equal(local.dark[tokens[0].name].draft, "invalid", "Import must not mutate the existing state");
+  resetTheme(imported, "light");
+  assert.equal(imported.light[tokens[0].name].value, local.light[tokens[0].name].original);
+  assert.equal(imported.dark[tokens[1].name].value, "#123456");
+  assert.deepEqual(Object.keys(JSON.parse(json).themes.light), tokens.map(token => token.name));
+  assert.throws(() => exportPreset(local), /invalid dark token drafts/);
+});
+
+test("small fractional lengths stay decimal through JSON and shared-preset round trips", () => {
+  const token = tokens.find(item => item.name === "--wm-space-4");
+  for (const [draft, normalized] of [
+    ["0.0000001px", "0.0000001px"],
+    [".00000010rem", "0.0000001rem"],
+    ["000.00000000000000000000000100px", "0.000000000000000000000001px"],
+    ["0.0000001234567890123456789rem", "0.0000001234567890123456789rem"],
+    [".000rem", "0"],
+    ["000.000px", "0"],
+  ]) {
+    const state = createState(defaults());
+    for (const theme of ["light", "dark"]) {
+      editToken(state, theme, token, draft);
+      assert.equal(state[theme][token.name].error, null);
+      assert.equal(state[theme][token.name].value, normalized);
+    }
+    const json = exportPreset(state);
+    assert.equal(exportPreset(importPreset(createState(defaults()), json)), json);
+    const url = new URL(presetShareUrl(state, "https://example.test/showcase/theme-playground.html"));
+    assert.equal(exportPreset(importPreset(createState(defaults()), presetFromHash(url.hash))), json);
+  }
+});
+
+test("invalid and incompatible presets are rejected atomically without dropping unknown data", () => {
+  const state = createState(defaults()), original = exportPreset(state);
+  for (const change of [
+    preset => preset.schemaVersion = 2,
+    preset => preset.format = "other",
+    preset => preset.extra = true,
+    preset => delete preset.themes.dark,
+    preset => preset.themes.light = [],
+    preset => delete preset.themes.dark[tokens[0].name],
+    preset => preset.themes.dark["--wm-unknown"] = "#fff",
+    preset => preset.themes.dark[tokens[0].name] = "#fff; } body { display:none",
+    preset => preset.themes.dark[tokens[0].name] = 123,
+    preset => preset.themes.dark["--wm-space-4"] = "65px",
+  ]) {
+    const preset = JSON.parse(original);
+    preset.themes.light[tokens[0].name] = "#abc";
+    change(preset);
+    assert.throws(() => importPreset(state, JSON.stringify(preset)));
+    assert.equal(exportPreset(state), original);
+  }
+  for (const text of ["{", "null", "[]", " ".repeat(presetLimit + 1)]) {
+    assert.throws(() => importPreset(state, text));
+  }
+});
+
+test("share URLs carry the same validated preset in a bounded fragment, preserving deployment paths", () => {
+  const state = createState(defaults());
+  editToken(state, "dark", tokens[0], "#123");
+  for (const path of ["/showcase/", "/repo/previews/pr-7/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+    const href = `https://example.test${path}theme-playground.html#contrast-heading`;
+    const url = new URL(presetShareUrl(state, href));
+    assert.equal(url.pathname, `${path}theme-playground.html`);
+    const imported = importPreset(createState(defaults()), presetFromHash(url.hash));
+    assert.equal(exportPreset(imported), exportPreset(state));
+  }
+  assert.equal(presetFromHash("#contrast-heading"), null);
+  assert.throws(() => presetFromHash("#preset=%E0%A4%A"), /invalid URL encoding/);
+  assert.throws(() => presetFromHash(`#preset=${"x".repeat(presetLimit * 3 + 1)}`), /too long/);
+  editToken(state, "light", tokens[0], "invalid");
+  assert.throws(() => presetShareUrl(state, "https://example.test/showcase/"), /invalid light/);
+});
+
+test("starter palettes produce portable light/dark presets meeting every named preview contrast threshold", () => {
+  const original = createState(defaults());
+  for (const preset of starterPresets.filter(item => item.id !== "original")) {
+    const state = applyStarterPreset(original, preset.id);
+    for (const theme of ["light", "dark"]) {
+      assert.notEqual(state[theme]["--wm-color-bg"].value, original[theme]["--wm-color-bg"].value);
+      for (const pair of contrastPairs) {
+        const assessment = assessPair(pair, state[theme]);
+        assert.ok(assessment.passes, `${preset.label} ${theme}: ${pair.label} ${assessment.ratio.toFixed(2)} < ${assessment.threshold}`);
+      }
+    }
+    const exported = exportPreset(state);
+    assert.equal(exportPreset(importPreset(original, exported)), exported);
+    assert.equal(exportPreset(importPreset(original, presetFromHash(new URL(presetShareUrl(state, "https://example.test/showcase/theme-playground.html")).hash))), exported);
+  }
+});
+
+test("starter application replaces both drafts without stacking edits or changing reset baselines", () => {
+  const state = createState(defaults()), original = exportPreset(state);
+  editToken(state, "light", tokens[0], "invalid");
+  editToken(state, "dark", tokens.find(token => token.name === "--wm-space-4"), "2rem");
+  const herb = applyStarterPreset(state, "herb");
+  assert.equal(herb.light[tokens[0].name].error, null);
+  assert.equal(state.light[tokens[0].name].draft, "invalid", "Applying a starter must not mutate previous state");
+  assert.equal(herb.dark["--wm-space-4"].value, herb.dark["--wm-space-4"].original);
+  const oat = applyStarterPreset(herb, "oat");
+  assert.equal(exportPreset(oat), exportPreset(applyStarterPreset(createState(defaults()), "oat")));
+  resetTheme(oat, "light");
+  assert.equal(oat.light[tokens[0].name].value, state.light[tokens[0].name].original);
+  assert.equal(oat.dark[tokens[0].name].value, starterPresets.find(item => item.id === "oat").themes.dark[tokens[0].name]);
+  assert.equal(exportPreset(applyStarterPreset(oat, "original")), original);
+  assert.throws(() => applyStarterPreset(oat, "unknown"), /available starter/);
 });
 
 test("WCAG ratios and distinct AA thresholds use unrounded sRGB luminance", () => {

@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+
+test("documentation navigation uses sealed snapshots, retains pages and recovers from missing pages and offline indexes", { timeout: 90000 }, async () => {
+  const server = await createServer({
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await server.listen();
+    const origin = `http://127.0.0.1:${server.httpServer.address().port}`, base = `${origin}/showcase/`;
+    const archived = `${origin}/releases/showcase-1.0.0/showcase/`;
+    const html = await (await fetch(`${base}cards.html`)).text();
+    const source = await (await fetch(`${base}agent-docs/documentation.json`)).json();
+    const release = {
+      ...source, kind: "release", sourceDirty: false, releaseTag: "showcase@1.0.0",
+      packages: Object.fromEntries(Object.entries(source.packages).map(([name, data]) => [name, {
+        ...data, ...(name === "@wintermuted/showcase" ? { version: "1.0.0" } : {
+          registry: "https://registry.npmjs.org", shasum: "b".repeat(40), integrity: "sha512-YQ==",
+        }),
+      }])),
+    };
+    const index = { schemaVersion: 1, snapshots: [{ ...release, path: "./showcase-1.0.0/showcase/llms.txt" }] };
+    browser = await chromium.launch();
+    const context = await browser.newContext();
+    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    let offline = false, missing = false;
+    await context.route("**/releases/index.json", route => route.fulfill(offline ?
+      { status: 503, body: "Offline" } : { json: index }));
+    await context.route("**/releases/showcase-1.0.0/showcase/**", route => {
+      if (route.request().url().endsWith("documentation.json")) return route.fulfill({ json: release });
+      return route.fulfill({ status: missing ? 404 : 200, contentType: "text/html", body: html });
+    });
+    const page = await context.newPage(), failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    await page.goto(`${base}cards.html#example`);
+    const select = page.getByLabel("Select documentation version", { exact: true });
+    await page.getByText("Documentation versions ready.", { exact: true }).waitFor();
+    assert.match(await page.locator("#docs-version-identity").textContent(), /Source documentation \(not a published package combination\)/);
+    await select.focus();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await page.waitForURL(`${archived}cards.html#example`);
+    await page.getByText("Released docs: showcase@1.0.0", { exact: true }).waitFor();
+    assert.equal(await select.inputValue(), archived);
+    await select.selectOption(base);
+    await page.waitForURL(`${base}cards.html#example`);
+    await page.getByText("Source docs (not a release)", { exact: true }).waitFor();
+
+    missing = true;
+    await select.selectOption(archived);
+    await page.getByText("This page is not available in showcase@1.0.0. Open its documentation home instead.", { exact: true }).waitFor();
+    const fallback = page.getByRole("link", { name: "Open showcase@1.0.0 documentation home" });
+    assert.equal(await fallback.getAttribute("href"), `${archived}index.html`);
+    assert.equal(page.url(), `${base}cards.html#example`);
+    offline = true;
+    await page.reload();
+    await page.getByRole("button", { name: "Retry documentation versions" }).waitFor();
+    assert.equal(await select.isDisabled(), true);
+    assert.match(await page.locator("#docs-version-status").textContent(), /503/);
+    offline = false;
+    await page.getByRole("button", { name: "Retry documentation versions" }).click();
+    await page.getByText("Documentation versions ready.", { exact: true }).waitFor();
+    assert.equal(await select.isEnabled(), true);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await select.isVisible(), true);
+    await page.getByText("Source docs (not a release)", { exact: true }).click();
+    await page.getByText(/^Source documentation \(not a published package combination\)/).waitFor();
+    assert.deepEqual(failures, []);
+    await context.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});

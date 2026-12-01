@@ -109,7 +109,7 @@
   margin-bottom: 0.5rem;
 }
 
-.theme-playground #css-output {
+.theme-playground :is(#css-output, #preset-json) {
   display: block;
   font-family: monospace;
   min-height: 12rem;

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -122,8 +122,126 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
     await length.fill("2rem");
     await page.waitForFunction(() => getComputedStyle(document.querySelector("iframe").contentDocument.querySelector(".wm-card-body")).paddingTop === "32px");
 
+    const downloadEvent = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download preset", exact: true }).click();
+    const download = await downloadEvent;
+    assert.equal(download.suggestedFilename(), "wintermuted-theme-preset.json");
+    const preset = await readFile(await download.path(), "utf8");
+    assert.equal(preset, await page.getByLabel("Preset JSON", { exact: true }).inputValue());
+    const data = JSON.parse(preset);
+    assert.equal(data.themes.light["--wm-space-4"], "2rem");
+    assert.equal(data.themes.dark["--wm-color-accent"], "#ffffff");
+    await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+    await page.getByText(/Select and copy the share link manually/).waitFor();
+    const shareLink = page.getByLabel("Copyable share link", { exact: true });
+    assert.equal(await shareLink.evaluate(node => node === document.activeElement), true);
+    const shared = await context.newPage();
+    await shared.goto(await shareLink.inputValue());
+    await shared.getByText(/Preset imported for light and dark/).waitFor();
+    assert.equal(await shared.getByLabel("Content padding", { exact: true }).inputValue(), "2rem");
+    await shared.getByLabel("Preview appearance").selectOption("dark");
+    assert.equal(await shared.getByLabel("Accent text and focus", { exact: true }).inputValue(), "#ffffff");
+    await shared.close();
+
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    const localPadding = await length.inputValue();
+    const json = page.getByLabel("Preset JSON", { exact: true });
+    await json.fill('{"schemaVersion":2}');
+    await page.getByRole("button", { name: "Import preset JSON", exact: true }).click();
+    await page.getByText(/Preset not imported:.*Existing drafts are unchanged/).waitFor();
+    assert.equal(await length.inputValue(), localPadding);
+    assert.equal(await json.getAttribute("aria-invalid"), "true");
+    await json.fill(preset);
+    await page.getByRole("button", { name: "Import preset JSON", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await page.getByText(/Preset imported for light and dark/).waitFor();
+    assert.equal(await length.inputValue(), "2rem");
+    assert.equal(await json.getAttribute("aria-invalid"), "false");
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    await page.getByLabel("Choose a preset JSON file").setInputFiles({
+      name: "theme.json", mimeType: "application/json", buffer: Buffer.from(preset),
+    });
+    await page.waitForFunction(() => document.getElementById("token-space-4").value === "2rem");
+    assert.equal(await page.getByLabel("Choose a preset JSON file").inputValue(), "");
+    await page.getByLabel("Choose a preset JSON file").setInputFiles({
+      name: "oversized.json", mimeType: "application/json", buffer: Buffer.alloc(16385, " "),
+    });
+    await page.getByText(/no larger than 16 KB/).waitFor();
+    assert.equal(await length.inputValue(), "2rem");
+
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
+    const starter = page.getByRole("combobox", { name: "Starter preset", exact: true });
+    assert.deepEqual(await starter.locator("option").allTextContents(), ["Wintermuted defaults", "Herb", "Citrus", "Tomato", "Oat"]);
+    for (const id of ["herb", "citrus", "tomato", "oat"]) {
+      const before = await accent.inputValue();
+      await starter.selectOption(id);
+      assert.equal(await accent.inputValue(), before, "Selection alone must not replace drafts");
+      await page.getByRole("button", { name: "Apply starter preset", exact: true }).focus();
+      await page.keyboard.press("Enter");
+      await page.locator("#starter-status").getByText(/applied to light and dark/).waitFor();
+      const palette = JSON.parse(await json.inputValue());
+      assert.equal(await length.inputValue(), localPadding, "Starter palettes must not carry previous spacing edits");
+      for (const theme of ["light", "dark"]) {
+        await appearance.selectOption(theme);
+        assert.equal(await accent.inputValue(), palette.themes[theme]["--wm-color-accent"]);
+        await page.waitForFunction(({ theme, color }) => {
+          const root = document.querySelector("iframe").contentDocument.documentElement;
+          return root.dataset.theme === theme && getComputedStyle(root).getPropertyValue("--wm-color-bg").trim() === color;
+        }, { theme, color: palette.themes[theme]["--wm-color-bg"] });
+        assert.doesNotMatch(await page.locator("#contrast-results").textContent(), /Warning: below/);
+        if (artifacts) {
+          await page.setViewportSize({ width: 1440, height: 1000 });
+          await page.locator("#theme-preview").screenshot({ animations: "disabled", path: join(artifacts, `starter-${id}-${theme}.png`) });
+        }
+      }
+    }
+    await accent.fill("#123456");
+    const starterDownloadEvent = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download preset", exact: true }).click();
+    const starterDownload = JSON.parse(await readFile(await (await starterDownloadEvent).path(), "utf8"));
+    assert.equal(starterDownload.themes.dark["--wm-color-accent"], "#123456", "Starter palettes stay editable and export current values");
+    await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+    const starterShared = await context.newPage();
+    await starterShared.goto(await shareLink.inputValue());
+    await starterShared.getByText(/Preset imported for light and dark/).waitFor();
+    await starterShared.getByLabel("Preview appearance").selectOption("dark");
+    assert.equal(await starterShared.getByLabel("Accent text and focus", { exact: true }).inputValue(), "#123456");
+    await starterShared.close();
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    assert.equal(await accent.inputValue(), originalDark);
+    await appearance.selectOption("light");
+    assert.equal(await accent.inputValue(), starterDownload.themes.light["--wm-color-accent"], "Reset must leave the other preset appearance intact");
+    await starter.selectOption("original");
+    await page.getByRole("button", { name: "Apply starter preset", exact: true }).click();
+    assert.equal(await accent.inputValue(), originalLight);
+    await appearance.selectOption("dark");
+    assert.equal(await accent.inputValue(), originalDark);
+    for (const value of ["0.0000001px", "0.0000001rem"]) {
+      for (const theme of ["light", "dark"]) {
+        await appearance.selectOption(theme);
+        await length.fill(value);
+      }
+      const event = page.waitForEvent("download");
+      await page.getByRole("button", { name: "Download preset", exact: true }).click();
+      const file = await readFile(await (await event).path());
+      assert.equal(JSON.parse(file).themes.dark["--wm-space-4"], value);
+      await page.getByRole("button", { name: "Reset selected appearance" }).click();
+      await page.getByLabel("Choose a preset JSON file").setInputFiles({
+        name: "fractional-theme.json", mimeType: "application/json", buffer: file,
+      });
+      await page.waitForFunction(value => document.getElementById("token-space-4").value === value, value);
+      await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+      const fractionalShared = await context.newPage();
+      await fractionalShared.goto(await shareLink.inputValue());
+      await fractionalShared.getByText(/Preset imported for light and dark/).waitFor();
+      assert.equal(await fractionalShared.getByLabel("Content padding", { exact: true }).inputValue(), value);
+      await fractionalShared.getByLabel("Preview appearance").selectOption("dark");
+      assert.equal(await fractionalShared.getByLabel("Content padding", { exact: true }).inputValue(), value);
+      await fractionalShared.close();
+    }
+    await starter.selectOption("oat");
+    await page.getByRole("button", { name: "Apply starter preset", exact: true }).click();
     for (const theme of ["light", "dark"]) {
       await appearance.selectOption(theme);
       for (const width of [1440, 390]) {
@@ -138,7 +256,8 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
         assert.equal(await frame.getByLabel("Project status").evaluate(node => node === document.activeElement), true);
         if (artifacts) {
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
+          await page.screenshot({ animations: "disabled", path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
+          await page.locator('section[aria-labelledby="preset-heading"]').screenshot({ path: join(artifacts, `theme-presets-${theme}-${width}.png`) });
         }
       }
     }
