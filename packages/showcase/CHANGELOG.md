@@ -1,3 +1,13 @@
+## 0.12.0 (2026-12-01)
+
+### 🚀 Features
+
+- **showcase:** add portable theme presets and documentation version switching ([#100](https://github.com/wintermuted/wintermuted-ui/pull/100))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.11.0 (2026-12-01)
 
 ### 🚀 Features
