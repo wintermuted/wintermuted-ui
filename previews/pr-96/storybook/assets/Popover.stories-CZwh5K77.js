@@ -1,0 +1,71 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t,y as n}from"./iframe-_lk0MOmr.js";import{n as r,r as i,t as a}from"./utils-eYfBz4-y.js";import{n as o,t as s}from"./Input-C-cmjFtD.js";import{n as c,t as l}from"./Button-J1JIVMNP.js";import{n as u,t as d}from"./FieldGroup-YXPDA9EW.js";import{n as f,t as p}from"./Dialog-DS36Loy8.js";function m({label:e,children:t,open:n,defaultOpen:r,onOpenChange:o,placement:s=`below`,align:c=`start`,initialFocusRef:u,triggerRef:d,triggerProps:f={},trigger:p,panelProps:m={}}){let y=(0,h.useId)(),[b,x]=(0,h.useState)(r??!1),S=(0,h.useRef)(n!==void 0),C=n??b,w=(0,h.useRef)(null),T=(0,h.useRef)(null),E=(0,h.useRef)({onOpenChange:o,controlledOpen:n,placement:s,align:c,initialFocusRef:u});E.current={onOpenChange:o,controlledOpen:n,placement:s,align:c,initialFocusRef:u};let D=(0,h.useRef)(!1),O=(0,h.useRef)(null),k=(0,h.useRef)(null);if(n!==void 0&&!o)throw Error(`Popover controlled open requires onOpenChange.`);if(S.current!==(n!==void 0)||n!==void 0&&r!==void 0)throw Error(`Popover must keep one state mode; do not combine open and defaultOpen.`);function A(e,t){O.current=e?null:t,D.current=!e&&(t===`escape`||t===`trigger`),E.current.controlledOpen===void 0&&x(e),E.current.onOpenChange?.(e,t)}i(()=>{let e=w.current,t=T.current;if(!C||!e)return;if(!t||t.tagName!==`BUTTON`)throw Error(`Popover trigger must forward its ref to a native button.`);let n=e.ownerDocument,r=n.defaultView;if(typeof e.showPopover!=`function`||typeof e.hidePopover!=`function`||typeof r.ResizeObserver!=`function`)throw Error(`Popover requires native Popover API and ResizeObserver support.`);let i=E.current.initialFocusRef?.current;if(i&&(!e.contains(i)||i.matches(`:disabled`)||i.closest(`[inert]`)))throw Error(`Popover initialFocusRef must reference an enabled panel descendant.`);O.current=null,e.showPopover();function a(){let n=t.getBoundingClientRect(),i=r.visualViewport,a=(i?.offsetLeft??0)+8,o=(i?.offsetTop??0)+8,s=a+(i?.width??r.innerWidth)-16,c=o+(i?.height??r.innerHeight)-16;e.style.maxWidth=`${Math.max(0,s-a)}px`,e.style.maxHeight=`${Math.max(0,c-o)}px`;let l=e.getBoundingClientRect().height,u=Math.max(0,n.top-o-8),d=Math.max(0,c-n.bottom-8),f=E.current.placement;l>(f===`above`?u:d)&&(f===`above`?d>u:u>d)&&(f=f===`above`?`below`:`above`),e.style.maxHeight=`${f===`above`?u:d}px`;let p=e.getBoundingClientRect(),m=r.getComputedStyle(t).direction===`rtl`,h=E.current.align===`end`===m?n.left:n.right-p.width,g=f===`above`?n.top-p.height-8:n.bottom+8;e.style.left=`${Math.min(Math.max(a,h),Math.max(a,s-p.width))}px`,e.style.top=`${Math.min(Math.max(o,g),Math.max(o,c-p.height))}px`,e.dataset.placement=f}if(a(),i&&(i.getClientRects().length===0||r.getComputedStyle(i).visibility!==`visible`))throw e.hidePopover(),Error(`Popover initialFocusRef must reference a visible enabled panel descendant.`);let o=_.get(n)??[];if(_.set(n,o),o.push(e),k.current=a,(i??e).focus({preventScroll:!0}),i&&n.activeElement!==i)throw o.pop(),k.current=null,e.hidePopover(),Error(`Popover initialFocusRef must reference a focusable panel descendant.`);let s=null,c=new r.ResizeObserver(()=>{s===null&&(s=r.requestAnimationFrame(()=>{s=null,a()}))});c.observe(t),c.observe(e),r.addEventListener(`resize`,a),n.addEventListener(`scroll`,a,!0),r.visualViewport?.addEventListener(`resize`,a),r.visualViewport?.addEventListener(`scroll`,a);let l=()=>o.at(-1)===e,u=()=>Array.from(n.querySelectorAll(`:modal, :popover-open`)).some(t=>t!==e&&!t.contains(e)&&!o.some(e=>e===t)),d=n=>n.composedPath().some(n=>n===e||n===t),f=new WeakSet;function p(e){e.key===`Escape`&&e.composedPath().some(e=>e instanceof r.HTMLElement&&e.getAttribute(`aria-describedby`)?.split(/\s+/).some(e=>n.getElementById(e)?.getAttribute(`role`)===`tooltip`))&&f.add(e)}function m(e){!e.defaultPrevented&&l()&&!u()&&!d(e)&&A(!1,`outside`)}function h(e){e.key!==`Escape`||e.defaultPrevented||f.has(e)||!l()||u()||(e.preventDefault(),e.stopPropagation(),A(!1,`escape`))}function g(e){l()&&!u()&&!d(e)&&A(!1,`focus-out`)}function v(){e.matches(`:popover-open`)||A(!1,`ancestor`)}return e.addEventListener(`toggle`,v),n.addEventListener(`pointerdown`,m),n.addEventListener(`keydown`,p,!0),n.addEventListener(`keydown`,h),n.addEventListener(`focusin`,g),()=>{let i=o.indexOf(e);i>=0&&o.splice(i,1),c.disconnect(),s!==null&&r.cancelAnimationFrame(s),k.current=null,r.removeEventListener(`resize`,a),n.removeEventListener(`scroll`,a,!0),r.visualViewport?.removeEventListener(`resize`,a),r.visualViewport?.removeEventListener(`scroll`,a),n.removeEventListener(`pointerdown`,m),n.removeEventListener(`keydown`,p,!0),n.removeEventListener(`keydown`,h),n.removeEventListener(`focusin`,g),e.removeEventListener(`toggle`,v);let l=n.activeElement,u=D.current||O.current===null&&e.contains(l);e.hidePopover(),queueMicrotask(()=>{if(!e.matches(`:popover-open`)&&u&&t.isConnected&&!t.disabled&&!t.closest(`[inert]`)&&t.getClientRects().length){let r=n.activeElement;(r===n.body||r===l||e.contains(r))&&t.focus({preventScroll:!0})}D.current=!1})}},[C]),i(()=>{C&&k.current?.()},[s,c]);let j={...f,type:`button`,"aria-expanded":C,"aria-controls":m.id??y,ref:e=>{if(T.current=e,typeof d==`function`)return d(e);d&&(d.current=e)},onClick:e=>{f.onClick?.(e),e.defaultPrevented||A(!C,`trigger`)},children:f.children??e};return(0,g.jsxs)(`div`,{className:`wm-popover-anchor`,children:[p?p(j):(0,g.jsx)(l,{variant:`secondary`,...j}),(0,g.jsx)(`div`,{...m,...v,id:m.id??y,ref:w,role:`group`,tabIndex:-1,"aria-label":m[`aria-label`]??e,className:a(`wm-popover`,m.className),children:t})]})}var h,g,_,v;function y(){return(y=e((()=>{h=n(),r(),c(),g=t(),_=new WeakMap,v={popover:`manual`},m.__docgenInfo={description:``,methods:[],displayName:`Popover`,props:{label:{required:!0,tsType:{name:`string`},description:``},children:{required:!0,tsType:{name:`ReactReactNode`,raw:`React.ReactNode`},description:``},open:{required:!1,tsType:{name:`boolean`},description:``},defaultOpen:{required:!1,tsType:{name:`boolean`},description:``},onOpenChange:{required:!1,tsType:{name:`signature`,type:`function`,raw:`(open: boolean, reason: PopoverChangeReason) => void`,signature:{arguments:[{type:{name:`boolean`},name:`open`},{type:{name:`union`,raw:`"trigger" | "escape" | "outside" | "focus-out" | "ancestor"`,elements:[{name:`literal`,value:`"trigger"`},{name:`literal`,value:`"escape"`},{name:`literal`,value:`"outside"`},{name:`literal`,value:`"focus-out"`},{name:`literal`,value:`"ancestor"`}]},name:`reason`}],return:{name:`void`}}},description:``},placement:{required:!1,tsType:{name:`union`,raw:`"above" | "below"`,elements:[{name:`literal`,value:`"above"`},{name:`literal`,value:`"below"`}]},description:``,defaultValue:{value:`"below"`,computed:!1}},align:{required:!1,tsType:{name:`union`,raw:`"start" | "end"`,elements:[{name:`literal`,value:`"start"`},{name:`literal`,value:`"end"`}]},description:``,defaultValue:{value:`"start"`,computed:!1}},initialFocusRef:{required:!1,tsType:{name:`ReactRefObject`,raw:`React.RefObject<HTMLElement | null>`,elements:[{name:`union`,raw:`HTMLElement | null`,elements:[{name:`HTMLElement`},{name:`null`}]}]},description:``},triggerRef:{required:!1,tsType:{name:`ReactRef`,raw:`React.Ref<HTMLButtonElement>`,elements:[{name:`HTMLButtonElement`}]},description:``},triggerProps:{required:!1,tsType:{name:`Omit`,elements:[{name:`ReactButtonHTMLAttributes`,raw:`React.ButtonHTMLAttributes<HTMLButtonElement>`,elements:[{name:`HTMLButtonElement`}]},{name:`union`,raw:`"aria-expanded" | "aria-controls" | "aria-haspopup" | "type"`,elements:[{name:`literal`,value:`"aria-expanded"`},{name:`literal`,value:`"aria-controls"`},{name:`literal`,value:`"aria-haspopup"`},{name:`literal`,value:`"type"`}]}],raw:`Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-expanded" | "aria-controls" | "aria-haspopup" | "type">`},description:``,defaultValue:{value:`{}`,computed:!1}},trigger:{required:!1,tsType:{name:`signature`,type:`function`,raw:`(props: PopoverTriggerProps) => React.ReactElement`,signature:{arguments:[{type:{name:`PopoverTriggerProps`},name:`props`}],return:{name:`ReactReactElement`,raw:`React.ReactElement`}}},description:``},panelProps:{required:!1,tsType:{name:`Omit`,elements:[{name:`ReactHTMLAttributes`,raw:`React.HTMLAttributes<HTMLDivElement>`,elements:[{name:`HTMLDivElement`}]},{name:`union`,raw:`"children" | "role" | "tabIndex" | "popover"`,elements:[{name:`literal`,value:`"children"`},{name:`literal`,value:`"role"`},{name:`literal`,value:`"tabIndex"`},{name:`literal`,value:`"popover"`}]}],raw:`Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "popover">`},description:``,defaultValue:{value:`{}`,computed:!1}}}}})))()}var b,x,S,C,w,T,E,D,O,k;function A(){return(A=e((()=>{b=n(),c(),f(),u(),o(),y(),x=t(),{fn:S}=__STORYBOOK_MODULE_TEST__,C={title:`Components/Overlays/Popover`,id:`components-popover`,component:m,args:{label:`Edit note`,children:`Interactive anchored content.`,onOpenChange:S()},parameters:{docs:{description:{component:`Non-modal native top-layer content. Escape/trigger restore focus; outside pointer and focus leaving preserve the destination. Tab is never trapped. Requires native Popover API and ResizeObserver.`}}}},w={},T={render:function(e){let[t,n]=(0,b.useState)(!1),[r,i]=(0,b.useState)(`Project draft`),a=(0,b.useRef)(null);return(0,x.jsxs)(x.Fragment,{children:[(0,x.jsx)(m,{...e,open:t,initialFocusRef:a,onOpenChange:(t,r)=>{n(t),e.onOpenChange?.(t,r)},trigger:e=>(0,x.jsx)(l,{variant:`ghost`,...e}),children:(0,x.jsxs)(`form`,{style:{display:`grid`,gap:`var(--wm-space-3)`},onSubmit:e=>{e.preventDefault(),i(a.current.value),n(!1)},children:[(0,x.jsx)(`h3`,{children:`Project details`}),(0,x.jsx)(d,{label:`Project name`,children:(0,x.jsx)(s,{ref:a,defaultValue:r,required:!0})}),(0,x.jsxs)(`p`,{children:[(0,x.jsx)(l,{type:`submit`,children:`Save project`}),` `,(0,x.jsx)(l,{variant:`ghost`,onClick:()=>n(!1),children:`Cancel edit`})]})]})}),` `,(0,x.jsx)(l,{variant:`ghost`,children:`Next action`}),(0,x.jsxs)(`p`,{role:`status`,children:[`Saved name: `,r]})]})},args:{label:`Edit project`}},E={render:e=>(0,x.jsxs)(m,{...e,children:[(0,x.jsx)(`h3`,{children:`Context tools`}),(0,x.jsx)(m,{label:`Edit nested note`,children:(0,x.jsx)(d,{label:`Note`,children:(0,x.jsx)(s,{})})})]})},D={...T,args:{label:`Edit project`,placement:`below`,align:`end`},decorators:[e=>(0,x.jsx)(`div`,{style:{position:`fixed`,insetBlockEnd:`1rem`,insetInlineEnd:`1rem`},children:(0,x.jsx)(e,{})})],parameters:{docs:{description:{story:`The contextual form near the lower inline-end viewport edge flips above its trigger and remains within the viewport. Inspect both narrow and wide canvases.`}}}},O={render:function(e){let[t,n]=(0,b.useState)(!1);return(0,x.jsxs)(x.Fragment,{children:[(0,x.jsx)(l,{onClick:()=>n(!0),children:`Open workspace`}),(0,x.jsx)(p,{open:t,onClose:()=>n(!1),title:`Workspace`,children:(0,x.jsx)(m,{...e,children:(0,x.jsx)(d,{label:`Workspace note`,children:(0,x.jsx)(s,{})})})})]})},parameters:{docs:{story:{inline:!1,height:`400px`}}}},k=[`Playground`,`ContextualForm`,`Nested`,`EdgePlacement`,`InsideDialog`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+  render: function Form(args) {
+    const [open, setOpen] = useState(false);
+    const [name, setName] = useState("Project draft");
+    const input = useRef<HTMLInputElement>(null);
+    return <>
+      <Popover {...args} open={open} initialFocusRef={input} onOpenChange={(next, reason) => {
+        setOpen(next);
+        args.onOpenChange?.(next, reason);
+      }} trigger={props => <Button variant="ghost" {...props} />}>
+        <form style={{
+          display: "grid",
+          gap: "var(--wm-space-3)"
+        }} onSubmit={event => {
+          event.preventDefault();
+          setName(input.current!.value);
+          setOpen(false);
+        }}>
+          <h3>Project details</h3>
+          <FieldGroup label="Project name"><Input ref={input} defaultValue={name} required /></FieldGroup>
+          <p><Button type="submit">Save project</Button>{" "}
+            <Button variant="ghost" onClick={() => setOpen(false)}>Cancel edit</Button></p>
+        </form>
+      </Popover>{" "}<Button variant="ghost">Next action</Button>
+      <p role="status">Saved name: {name}</p>
+    </>;
+  },
+  args: {
+    label: "Edit project"
+  }
+}`,...T.parameters?.docs?.source}}},E.parameters={...E.parameters,docs:{...E.parameters?.docs,source:{originalSource:`{
+  render: args => <Popover {...args}><h3>Context tools</h3>
+    <Popover label="Edit nested note"><FieldGroup label="Note"><Input /></FieldGroup></Popover>
+  </Popover>
+}`,...E.parameters?.docs?.source}}},D.parameters={...D.parameters,docs:{...D.parameters?.docs,source:{originalSource:`{
+  ...ContextualForm,
+  args: {
+    label: "Edit project",
+    placement: "below",
+    align: "end"
+  },
+  decorators: [Story => <div style={{
+    position: "fixed",
+    insetBlockEnd: "1rem",
+    insetInlineEnd: "1rem"
+  }}><Story /></div>],
+  parameters: {
+    docs: {
+      description: {
+        story: "The contextual form near the lower inline-end viewport edge flips above its trigger and remains within the viewport. Inspect both narrow and wide canvases."
+      }
+    }
+  }
+}`,...D.parameters?.docs?.source}}},O.parameters={...O.parameters,docs:{...O.parameters?.docs,source:{originalSource:`{
+  render: function InDialog(args) {
+    const [open, setOpen] = useState(false);
+    return <><Button onClick={() => setOpen(true)}>Open workspace</Button>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Workspace">
+        <Popover {...args}><FieldGroup label="Workspace note"><Input /></FieldGroup></Popover>
+      </Dialog>
+    </>;
+  },
+  parameters: {
+    docs: {
+      story: {
+        inline: false,
+        height: "400px"
+      }
+    }
+  }
+}`,...O.parameters?.docs?.source}}}})))()}A();export{T as ContextualForm,D as EdgePlacement,O as InsideDialog,E as Nested,w as Playground,k as __namedExportsOrder,C as default};
