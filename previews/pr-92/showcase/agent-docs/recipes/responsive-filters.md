@@ -54,10 +54,10 @@ export function DocumentFilters({ documents }: { documents: readonly DocumentRec
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
 
-The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/b311bb2922252814b948c9c00619644a160f9b25/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
-and [table source](https://github.com/wintermuted/wintermuted-ui/blob/b311bb2922252814b948c9c00619644a160f9b25/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/8db3ca4ee45477d61d3cd92d0cecb330e4fb4dd6/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/8db3ca4ee45477d61d3cd92d0cecb330e4fb4dd6/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
 the documented snippets (apart from the entry's explicit CSS import).
-The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/b311bb2922252814b948c9c00619644a160f9b25/packages/showcase/src/examples/recipes/sample-data.ts)
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/8db3ca4ee45477d61d3cd92d0cecb330e4fb4dd6/packages/showcase/src/examples/recipes/sample-data.ts)
 include duplicate customer names and numeric totals to make tie-breaking observable.
 Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
 and include a clear-all action and no-results state. Filtering remains synchronous
