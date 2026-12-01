@@ -14,6 +14,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
 | Diagnose removed imports, peers, and package combinations | [Consumer migration diagnostics](consumer-diagnostics.md) |
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
+| Understand why major choices were made or propose a new one | [Architecture decision records](adr/README.md) |
 | Review consumer import growth and intentional budget updates | [Package size budgets](package-sizes.md) |
 | Evaluate shared-component migrations across consumer projects | [Component consolidation plan](component-consolidation-plan.md) |
 | Extend tokens, CSS layers, or component styles | [Theme architecture](../packages/ui-theme/docs/architecture.md) |
@@ -37,5 +38,9 @@ The React package depends on the theme, never the reverse. Theme 1.0 removes the
 ## Documentation boundaries
 
 The root `AGENTS.md` is the portable contributor entry point. Package-local `AGENTS.md` files ship with the public packages as consumer integration references; they do not replace repository contributor guidance. The package READMEs describe public APIs. The central architecture guide explains workspace relationships; nested package architecture guides explain implementation and contribution boundaries. The release runbook describes the checked-in automation and its failure modes. The migration guide describes the intentional 1.0 break and consumer upgrade sequence.
+
+The [ADRs](adr/README.md) preserve decision context, alternatives, consequences,
+and evidence. They explain why boundaries exist without replacing current
+architecture guides, public contracts, or operational instructions.
 
 The `docs` directory is rendered on GitHub, not built into the HTML showcase. The showcase links to the migration guide; production and PR preview deployments remain separate from npm publication. Documentation describes the changes in this branch, not proof that those versions have already been published.
