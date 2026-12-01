@@ -27,6 +27,7 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `packages/*/package.json` | Public exports, package files, dependencies, pack/publish targets |
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
 | `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
+| `scripts/release-push.mjs` | Atomic release tag/main reconciliation without changing prepared source identity |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
 | `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
 | `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
@@ -251,6 +252,24 @@ selects current main and runs the normal compatibility gate.
 This adds recovery evidence and safe Git reconciliation, not an automatic
 partial-release lock. Resolve incomplete publication before starting a newer
 release; a conflicting existing npm version still fails closed.
+
+On December 1, 2026, recovery run
+[46680369559](https://github.com/wintermuted/wintermuted-ui/actions/runs/46680369559)
+reconstructed original run `46539159213` from source
+`4af31d33ecfebb981b654819f1658a6748355504`. It verified and skipped the already
+published theme `2.2.0`, published and verified React `2.2.0` and adapter `0.3.0`
+using trusted publishing, and finalized all three package releases and showcase
+`0.10.0` with verified assets. Their tags identify prepared commit
+`be0b2cf44df393ca3e8e104f0abb75440e977cec`. Integration commit
+`6e2722a193cc82687cbfe847f648d3033ddaf8d8` preserved the newer gallery changes
+on main without adding them to the immutable `2.2.0` packages.
+Manual Pages reconciliation
+[46682303922](https://github.com/wintermuted/wintermuted-ui/actions/runs/46682303922)
+completed successfully. Downstream dispatch
+[46682344324](https://github.com/wintermuted/wintermuted-ui/actions/runs/46682344324)
+returned HTTP 401 `Bad credentials` for all three consumers; the owner must
+replace the invalid `DOWNSTREAM_PAT` before retrying notifications. This does
+not invalidate the recovered npm packages, tags, or release assets.
 
 ### Complementary publication successes and staged conflicts
 

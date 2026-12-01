@@ -158,7 +158,7 @@ jobs:
 
   downstream:
     needs: release
-    if: needs.release.outputs.theme_released == 'true'
+    if: ${{ !cancelled() && needs.release.result == 'success' && needs.release.outputs.theme_released == 'true' }}
     uses: ./.github/workflows/bump-downstream.yml
     with:
       version: ${{ needs.release.outputs.version }}
