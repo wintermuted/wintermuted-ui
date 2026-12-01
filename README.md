@@ -32,6 +32,10 @@ Contributors and coding agents should start with the portable [contributor guide
 
 Start with the [documentation index](docs/README.md) for package selection and upgrade paths. The [architecture guide](docs/architecture.md) explains source ownership, dependency direction, styling, React boundaries, SSR, and showcase deployment. The [release runbook](docs/releases.md) covers version selection, publication prerequisites, the 1.0 launch, and recovery.
 
+The [architecture decision records](docs/adr/README.md) preserve the rationale
+behind major choices and define how contributors propose or supersede decisions.
+Historical records distinguish implementation evidence from reconstructed rationale.
+
 For agent chat, use the [agent usage guide](docs/agent-usage.md) and [task-oriented recipes](docs/recipes.md) for settings/validated forms, searchable lists, sortable tables, destructive confirmations, and dark mode with SSR. The [composition showcase](https://wintermuted.github.io/wintermuted-ui/showcase/recipes.html) and Storybook Recipes group run shared application-owned examples. Showcase deployments include an [agent-readable index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) linking to plain Markdown guides, focused recipes, and individual component contracts, generated from the existing documentation.
 
 For supplied Figma context, screenshots, or written designs, use the repository's

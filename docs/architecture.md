@@ -2,6 +2,11 @@
 
 Wintermuted UI is an Nx monorepo with npm workspaces. It publishes a framework-independent CSS theme and an optional React integration, and uses a private, independently versioned Vite documentation package for both.
 
+This guide describes the current design. The
+[architecture decision records](adr/README.md) explain significant choices,
+their trade-offs, and the evidence behind the historical backfill. Follow that
+workflow when changing an established architectural boundary.
+
 ## Package boundaries
 
 ```mermaid

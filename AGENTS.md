@@ -82,6 +82,13 @@ build is required.
 
 ## Workflow and further reading
 
+Record significant changes to package boundaries, distribution, sources of truth,
+release/deployment trust, or validation/documentation strategy in an
+[architecture decision record](docs/adr/README.md) before or alongside the
+implementation. Follow the ADR template and index; supersede accepted decisions
+rather than rewriting their rationale. Routine changes within existing decisions
+do not need an ADR.
+
 Use conventional commits. Nx Release owns versions, changelogs, and tags; do not
 manually bump versions. Breaking contracts need migration guidance and a breaking
 commit marker. Read the [release runbook](docs/releases.md) for publication and
