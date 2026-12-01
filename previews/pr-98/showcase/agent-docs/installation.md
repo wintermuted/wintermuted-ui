@@ -5,15 +5,15 @@
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/99cef7099c38bdbb01ca8ecc0fc8a9e43857f51f/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/7e2804e3d5086623cfe263bd16169675b97d8574/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/99cef7099c38bdbb01ca8ecc0fc8a9e43857f51f/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/7e2804e3d5086623cfe263bd16169675b97d8574/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/99cef7099c38bdbb01ca8ecc0fc8a9e43857f51f/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/7e2804e3d5086623cfe263bd16169675b97d8574/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
@@ -135,7 +135,11 @@ evidence before the temporary app is cleaned up.
 
 CI runs the same mode through `npm run test:consumers -- --published`, adding
 strict declaration checks under bundler/NodeNext resolution and Vite/Webpack
-production builds. These use the existing tooling, not a second testing platform.
+production builds. The isolated app includes an explicit declaration for its
+theme CSS side-effect import while retaining unchecked-side-effect checking.
+Webpack's JavaScript entry is emitted through the TypeScript CLI with explicit
+ESNext/bundler and emission overrides, not the unavailable TypeScript 7 JavaScript
+compiler API. These use the existing tooling, not a second testing platform.
 The fixture intentionally uses React 18; the original packed/source matrix
 continues covering React 18 and 19 separately.
 
@@ -218,7 +222,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/99cef7099c38bdbb01ca8ecc0fc8a9e43857f51f/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/7e2804e3d5086623cfe263bd16169675b97d8574/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.
