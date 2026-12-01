@@ -27,6 +27,7 @@ or [React architecture](packages/ui-react/docs/architecture.md) for implementati
 - Keep the theme React-free: its root loads only CSS, without JavaScript initialization. React packages depend on the theme, never the reverse; components do not inject global CSS.
 - Keep react-select imports and its required peer exclusively in `ui-react-select`, not core `ui-react`. Preserve existing public CSS exports, selector aliases, props, refs, and controlled-state behavior.
 - Use scoped component styles and existing `--wm-*` tokens from `packages/ui-theme/styles/tokens.css`. Register new styles in both `styles/components.css` and the theme manifest's `exports`.
+- After changing canonical tokens, run `npm run tokens:export` and commit the generated `packages/ui-theme/tokens/*.tokens.json` files. CSS remains authoritative; never hand-edit the design-tool exports.
 - Put each main-entry React component in `src/components/*.tsx`, shared interfaces in `src/interfaces.ts`, and only re-exports in `src/index.tsx`. Internal modules import dependencies directly, not through the barrel.
 - Publish compiled JavaScript and generated `.d.ts` declarations, never TSX or bundled peers. Do not edit generated output or restore removed theme React exports; canonical implementations stay in the React source packages.
 - Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React source workspaces or bypass their prepack guard.
