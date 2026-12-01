@@ -1,62 +1,9 @@
 (function () {
   const topbar = document.querySelector(".docs-topbar-global");
   const key = topbar.dataset.siteThemeKey;
-  const repo = topbar.dataset.siteRepository;
-  const versionSelect = topbar.querySelector(".docs-topbar-version");
-  const releaseApiUrl = `https://api.github.com/repos/${repo}/releases?per_page=20`;
-  const fallbackTags = Array.from(versionSelect.options, (option) => option.textContent);
   const root = document.documentElement;
   const fontStatusNodes = document.querySelectorAll("[data-font-status]");
 
-  function releaseTagUrl(tag) {
-    return `https://github.com/${repo}/releases/tag/${tag}`;
-  }
-
-  function setVersionOptions(selectNode, tags) {
-    selectNode.innerHTML = "";
-
-    tags.forEach((tag, index) => {
-      const opt = document.createElement("option");
-      opt.value = releaseTagUrl(tag);
-      opt.textContent = tag;
-      if (index === 0) {
-        opt.selected = true;
-      }
-      selectNode.appendChild(opt);
-    });
-  }
-
-  async function loadReleaseTags() {
-    try {
-      const response = await fetch(releaseApiUrl, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-
-      if (!response.ok) {
-        throw new Error(`Failed to fetch releases (${response.status})`);
-      }
-
-      const releases = await response.json();
-      const tags = releases
-        .map((release) => release && release.tag_name)
-        .filter((tag) => typeof tag === "string" && /^(?:v|ui-theme@)\d+\.\d+\.\d+$/.test(tag));
-
-      return tags.length ? tags : fallbackTags;
-    } catch (_err) {
-      return fallbackTags;
-    }
-  }
-
-  function wireVersionSelect() {
-    versionSelect.addEventListener("change", () => {
-      window.open(versionSelect.value, "_blank", "noopener");
-      versionSelect.selectedIndex = 0;
-    });
-
-    loadReleaseTags().then((tags) => {
-      setVersionOptions(versionSelect, tags);
-    });
-  }
 
   function slugify(text) {
     return text
@@ -366,7 +313,6 @@
     }
   }
 
-  wireVersionSelect();
   buildPageOutline();
   wireSidebarToggle();
   wireThemeToggle();

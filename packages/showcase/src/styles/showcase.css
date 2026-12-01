@@ -21,6 +21,10 @@ body {
   border-bottom: 1px solid var(--docs-border);
 }
 
+.docs-topbar-global {
+  display: block;
+}
+
 .docs-topbar-inner {
   max-width: none;
   margin: 0 auto;
@@ -176,6 +180,7 @@ body {
 
 /* Version select */
 .docs-topbar-version {
+  max-width: 12rem;
   font-size: 0.72rem;
   font-weight: 500;
   font-family: inherit;
@@ -197,6 +202,43 @@ body {
 .docs-topbar-version:focus {
   background-color: var(--docs-surface-subtle);
   color: var(--wm-color-text);
+}
+
+.docs-topbar-version:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
+}
+
+.docs-version-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0 1.5rem 0.5rem;
+  font-size: 0.72rem;
+  color: var(--wm-color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.docs-version-details details {
+  min-width: 0;
+}
+
+.docs-version-details summary {
+  cursor: pointer;
+}
+
+.docs-version-details p {
+  margin: 0.25rem 0 0;
+}
+
+.docs-version-details button {
+  font: inherit;
+  color: var(--wm-color-text);
+  background: var(--docs-surface-subtle);
+  border: 1px solid var(--docs-border-strong);
+  border-radius: var(--wm-radius-xs);
+  cursor: pointer;
 }
 
 /* GitHub icon link */
@@ -1324,9 +1366,8 @@ pre[class*="language-"].code-block {
 }
 
 @media (max-width: 640px) {
-  /* Hide the version selector — reclaim topbar space on phones */
   .docs-topbar-version {
-    display: none;
+    max-width: 8rem;
   }
 
   /* Tighter shell vertical padding on small screens */

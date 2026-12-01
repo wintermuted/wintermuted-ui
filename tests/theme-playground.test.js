@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
+import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
 
 function defaults() {
   const css = readFileSync(new URL("../packages/ui-theme/styles/tokens.css", import.meta.url), "utf8");
@@ -70,6 +70,67 @@ test("reset clears invalid drafts for only the selected appearance", () => {
   assert.equal(state.light[tokens[1].name].error, null);
   assert.equal(state.light[tokens[1].name].draft, state.light[tokens[1].name].original);
   assert.equal(state.dark[tokens[0].name].value, "#abcdef");
+});
+
+test("presets round-trip both complete appearances while retaining local reset baselines", () => {
+  const state = createState(defaults());
+  editToken(state, "light", tokens[0], "#abc");
+  editToken(state, "dark", tokens[1], "#123456");
+  const json = exportPreset(state);
+  const local = createState(defaults());
+  editToken(local, "dark", tokens[0], "invalid");
+  const imported = importPreset(local, json);
+  assert.equal(exportPreset(imported), json);
+  assert.equal(imported.light[tokens[0].name].draft, "#aabbcc");
+  assert.equal(imported.dark[tokens[0].name].error, null);
+  assert.equal(local.dark[tokens[0].name].draft, "invalid", "Import must not mutate the existing state");
+  resetTheme(imported, "light");
+  assert.equal(imported.light[tokens[0].name].value, local.light[tokens[0].name].original);
+  assert.equal(imported.dark[tokens[1].name].value, "#123456");
+  assert.deepEqual(Object.keys(JSON.parse(json).themes.light), tokens.map(token => token.name));
+  assert.throws(() => exportPreset(local), /invalid dark token drafts/);
+});
+
+test("invalid and incompatible presets are rejected atomically without dropping unknown data", () => {
+  const state = createState(defaults()), original = exportPreset(state);
+  for (const change of [
+    preset => preset.schemaVersion = 2,
+    preset => preset.format = "other",
+    preset => preset.extra = true,
+    preset => delete preset.themes.dark,
+    preset => preset.themes.light = [],
+    preset => delete preset.themes.dark[tokens[0].name],
+    preset => preset.themes.dark["--wm-unknown"] = "#fff",
+    preset => preset.themes.dark[tokens[0].name] = "#fff; } body { display:none",
+    preset => preset.themes.dark[tokens[0].name] = 123,
+    preset => preset.themes.dark["--wm-space-4"] = "65px",
+  ]) {
+    const preset = JSON.parse(original);
+    preset.themes.light[tokens[0].name] = "#abc";
+    change(preset);
+    assert.throws(() => importPreset(state, JSON.stringify(preset)));
+    assert.equal(exportPreset(state), original);
+  }
+  for (const text of ["{", "null", "[]", " ".repeat(presetLimit + 1)]) {
+    assert.throws(() => importPreset(state, text));
+  }
+});
+
+test("share URLs carry the same validated preset in a bounded fragment, preserving deployment paths", () => {
+  const state = createState(defaults());
+  editToken(state, "dark", tokens[0], "#123");
+  for (const path of ["/showcase/", "/repo/previews/pr-7/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+    const href = `https://example.test${path}theme-playground.html#contrast-heading`;
+    const url = new URL(presetShareUrl(state, href));
+    assert.equal(url.pathname, `${path}theme-playground.html`);
+    const imported = importPreset(createState(defaults()), presetFromHash(url.hash));
+    assert.equal(exportPreset(imported), exportPreset(state));
+  }
+  assert.equal(presetFromHash("#contrast-heading"), null);
+  assert.throws(() => presetFromHash("#preset=%E0%A4%A"), /invalid URL encoding/);
+  assert.throws(() => presetFromHash(`#preset=${"x".repeat(presetLimit * 3 + 1)}`), /too long/);
+  editToken(state, "light", tokens[0], "invalid");
+  assert.throws(() => presetShareUrl(state, "https://example.test/showcase/"), /invalid light/);
 });
 
 test("WCAG ratios and distinct AA thresholds use unrounded sRGB luminance", () => {

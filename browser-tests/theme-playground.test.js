@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -122,6 +122,53 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
     await length.fill("2rem");
     await page.waitForFunction(() => getComputedStyle(document.querySelector("iframe").contentDocument.querySelector(".wm-card-body")).paddingTop === "32px");
 
+    const downloadEvent = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download preset", exact: true }).click();
+    const download = await downloadEvent;
+    assert.equal(download.suggestedFilename(), "wintermuted-theme-preset.json");
+    const preset = await readFile(await download.path(), "utf8");
+    assert.equal(preset, await page.getByLabel("Preset JSON", { exact: true }).inputValue());
+    const data = JSON.parse(preset);
+    assert.equal(data.themes.light["--wm-space-4"], "2rem");
+    assert.equal(data.themes.dark["--wm-color-accent"], "#ffffff");
+    await page.getByRole("button", { name: "Copy share link", exact: true }).click();
+    await page.getByText(/Select and copy the share link manually/).waitFor();
+    const shareLink = page.getByLabel("Copyable share link", { exact: true });
+    assert.equal(await shareLink.evaluate(node => node === document.activeElement), true);
+    const shared = await context.newPage();
+    await shared.goto(await shareLink.inputValue());
+    await shared.getByText(/Preset imported for light and dark/).waitFor();
+    assert.equal(await shared.getByLabel("Content padding", { exact: true }).inputValue(), "2rem");
+    await shared.getByLabel("Preview appearance").selectOption("dark");
+    assert.equal(await shared.getByLabel("Accent text and focus", { exact: true }).inputValue(), "#ffffff");
+    await shared.close();
+
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    const localPadding = await length.inputValue();
+    const json = page.getByLabel("Preset JSON", { exact: true });
+    await json.fill('{"schemaVersion":2}');
+    await page.getByRole("button", { name: "Import preset JSON", exact: true }).click();
+    await page.getByText(/Preset not imported:.*Existing drafts are unchanged/).waitFor();
+    assert.equal(await length.inputValue(), localPadding);
+    assert.equal(await json.getAttribute("aria-invalid"), "true");
+    await json.fill(preset);
+    await page.getByRole("button", { name: "Import preset JSON", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await page.getByText(/Preset imported for light and dark/).waitFor();
+    assert.equal(await length.inputValue(), "2rem");
+    assert.equal(await json.getAttribute("aria-invalid"), "false");
+    await page.getByRole("button", { name: "Reset selected appearance" }).click();
+    await page.getByLabel("Choose a preset JSON file").setInputFiles({
+      name: "theme.json", mimeType: "application/json", buffer: Buffer.from(preset),
+    });
+    await page.waitForFunction(() => document.getElementById("token-space-4").value === "2rem");
+    assert.equal(await page.getByLabel("Choose a preset JSON file").inputValue(), "");
+    await page.getByLabel("Choose a preset JSON file").setInputFiles({
+      name: "oversized.json", mimeType: "application/json", buffer: Buffer.alloc(16385, " "),
+    });
+    await page.getByText(/no larger than 16 KB/).waitFor();
+    assert.equal(await length.inputValue(), "2rem");
+
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
     for (const theme of ["light", "dark"]) {
@@ -139,6 +186,7 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
         if (artifacts) {
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({ path: join(artifacts, `theme-playground-${theme}-${width}.png`) });
+          await page.locator('section[aria-labelledby="preset-heading"]').screenshot({ path: join(artifacts, `theme-presets-${theme}-${width}.png`) });
         }
       }
     }

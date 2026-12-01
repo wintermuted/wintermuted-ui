@@ -38,6 +38,13 @@ For supplied Figma context, screenshots, or written designs, use the repository'
 [Wintermuted design-to-code skill](docs/agent-usage.md#design-to-code-skill).
 It reuses the existing catalog and tokens without requiring Figma connectivity.
 
+The [theme playground](https://wintermuted.github.io/wintermuted-ui/showcase/theme-playground.html)
+supports portable light/dark JSON presets and share links. The showcase header
+switches between source docs and sealed release snapshots, with independent
+package versions and an explicit fallback when a page did not exist in a release.
+See the [showcase guide](packages/showcase/README.md#documentation-version-navigation)
+for availability and preset-format limits.
+
 ## Setup
 
 Use Node.js 22.23.5 or newer and npm 10 or newer. Volta pins the development runtime.

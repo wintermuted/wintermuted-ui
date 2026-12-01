@@ -88,6 +88,71 @@ export function exportCss(state, theme, target, scope) {
   return `${selector}[data-theme="${theme}"] {\n${declarations.length ? declarations.join("\n") : "  /* No token overrides. */"}\n}\n`;
 }
 
+export const presetLimit = 16384;
+
+function exactKeys(value, keys, label) {
+  if (!value || typeof value !== "object" || Array.isArray(value) ||
+      Object.keys(value).length !== keys.length || keys.some(key => !Object.hasOwn(value, key))) {
+    throw new Error(`${label} must contain exactly: ${keys.join(", ")}.`);
+  }
+}
+
+export function exportPreset(state) {
+  const themes = {};
+  for (const theme of ["light", "dark"]) {
+    themes[theme] = Object.fromEntries(tokens.map(token => {
+      const entry = state[theme][token.name];
+      if (entry.error) throw new Error(`Fix invalid ${theme} token drafts before exporting a preset.`);
+      return [token.name, entry.value];
+    }));
+  }
+  return `${JSON.stringify({ schemaVersion: 1, format: "wintermuted-theme-preset", themes }, null, 2)}\n`;
+}
+
+export function importPreset(state, text) {
+  if (typeof text !== "string" || text.length > presetLimit) {
+    throw new Error("Preset must be JSON text no longer than 16,384 characters.");
+  }
+  let preset;
+  try {
+    preset = JSON.parse(text);
+  } catch {
+    throw new Error("Preset is not valid JSON. Paste or choose an exported preset.");
+  }
+  exactKeys(preset, ["schemaVersion", "format", "themes"], "Preset");
+  if (preset.schemaVersion !== 1 || preset.format !== "wintermuted-theme-preset") {
+    throw new Error("Unsupported preset format or schema version. Use a Wintermuted theme preset version 1.");
+  }
+  exactKeys(preset.themes, ["light", "dark"], "Preset appearances");
+  const next = {};
+  for (const theme of ["light", "dark"]) {
+    exactKeys(preset.themes[theme], tokens.map(token => token.name), `${theme} tokens`);
+    next[theme] = {};
+    for (const token of tokens) {
+      const result = validateValue(token, preset.themes[theme][token.name]);
+      if (result.error) throw new Error(`${theme} ${token.name}: ${result.error}`);
+      next[theme][token.name] = { ...state[theme][token.name], value: result.value, draft: result.value, error: null };
+    }
+  }
+  return next;
+}
+
+export function presetShareUrl(state, href) {
+  const url = new URL(href);
+  url.hash = `preset=${encodeURIComponent(exportPreset(state))}`;
+  return url.href;
+}
+
+export function presetFromHash(hash) {
+  if (!hash.startsWith("#preset=")) return null;
+  if (hash.length > presetLimit * 3 + 8) throw new Error("Shared preset is too long. Import a JSON file instead.");
+  try {
+    return decodeURIComponent(hash.slice(8));
+  } catch {
+    throw new Error("Shared preset has invalid URL encoding.");
+  }
+}
+
 export function contrastRatio(foreground, background) {
   function luminance(hex) {
     const result = validateValue({ kind: "color" }, hex);

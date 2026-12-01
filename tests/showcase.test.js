@@ -86,6 +86,9 @@ test("every registered source page expands its slots and retains its content", (
     const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
     assert.equal(output.window.document.querySelector(selector).innerHTML, source.window.document.querySelector(selector).innerHTML, page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
+    if (docs) {
+      assert.equal(output.window.document.querySelector(".docs-version-details").parentElement.className, "docs-topbar docs-topbar-global", page.file);
+    }
     assert.ok(!/<!--\s*site:/.test(output.serialize()), page.file);
     assert.ok(output.window.document.title.length > 0, page.file);
     source.window.close();
@@ -190,7 +193,8 @@ test("shared vendors stay before page dependencies and runtime, and local head c
   assert.ok(sources[2].includes("mermaid"));
   assert.ok(sources[3].includes("lucide"));
   assert.equal(sources[4], "/showcase.js?v=10");
-  assert.equal(sources[5], "inline");
+  assert.equal(sources[5], "/examples/docs-versions.js");
+  assert.equal(sources[6], "inline");
   gallery.window.close();
   const modal = render("modal.html");
   assert.ok(Array.from(modal.window.document.head.querySelectorAll("style")).some((style) => style.textContent.includes(".modal-demo-wrap")));

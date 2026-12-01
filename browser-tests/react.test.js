@@ -89,12 +89,13 @@ test("static layouts work without JavaScript and enhance navigation without dupl
 
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
-    await context.route("https://api.github.com/**", route => route.fulfill({ json: [{ tag_name: "ui-theme@1.0.0" }] }));
+    await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`${base}cards.html`);
-    await page.waitForFunction(() => document.querySelector(".docs-topbar-version").options[0].textContent === "ui-theme@1.0.0");
+    await page.getByText("No sealed release snapshots are available yet.", { exact: true }).waitFor();
+    assert.equal(await page.getByLabel("Select documentation version").inputValue(), base);
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     assert.equal(await page.locator(".docs-sidebar .docs-nav-group").count(), 1);
     assert.ok(await page.locator(".docs-outline-link").count() > 0);

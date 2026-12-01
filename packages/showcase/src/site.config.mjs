@@ -3,7 +3,6 @@ export const site = {
   brand: "Wintermuted UI Docs",
   repository: "wintermuted/wintermuted-ui",
   themeStorageKey: "wm-showcase-theme",
-  fallbackTags: ["v0.1.1", "v0.1.0"],
   pages: [
     { file: "index.html", source: "foundations/index.html", label: "Introduction", title: "Wintermuted UI Library Docs" },
     { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons" },

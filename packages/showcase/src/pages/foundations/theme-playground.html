@@ -29,7 +29,8 @@
         <a href="#preview-heading">Jump to preview</a> &middot;
         <a href="#token-heading">Token controls</a> &middot;
         <a href="#contrast-heading">Contrast guidance</a> &middot;
-        <a href="#export-heading">CSS overrides</a>
+        <a href="#export-heading">CSS overrides</a> &middot;
+        <a href="#preset-heading">Portable presets</a>
       </nav>
       <div class="playground-workbench">
         <section aria-labelledby="token-heading">
@@ -66,6 +67,26 @@
         <textarea id="css-output" readonly rows="10" aria-describedby="export-contract" spellcheck="false"></textarea>
         <button id="copy-css" type="button" class="wm-btn wm-btn-primary" disabled>Copy CSS</button>
         <p id="copy-status" role="status"></p>
+      </section>
+      <section aria-labelledby="preset-heading">
+        <h3 id="preset-heading">Portable presets</h3>
+        <p id="preset-contract">Save all curated token values for both light and dark. Import replaces both appearances, including unfinished drafts, only after the whole preset validates. Reset still restores this page's original theme values. Presets do not change your site's theme or save browser preferences.</p>
+        <div class="playground-toolbar">
+          <button id="download-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Download preset</button>
+          <label for="preset-file">Choose a preset JSON file
+            <input id="preset-file" type="file" accept=".json,application/json" aria-describedby="preset-contract" disabled>
+          </label>
+        </div>
+        <label for="preset-json">Preset JSON</label>
+        <textarea id="preset-json" rows="8" maxlength="16384" spellcheck="false" aria-describedby="preset-contract preset-status" placeholder="Paste an exported Wintermuted theme preset." disabled></textarea>
+        <div class="playground-toolbar">
+          <button id="import-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Import preset JSON</button>
+          <button id="share-preset" type="button" class="wm-btn wm-btn-primary" disabled>Copy share link</button>
+        </div>
+        <p>The share link includes the preset in its URL fragment; no upload service is used. It opens against the linked documentation's theme. Share only values you intend to disclose. Contrast guidance is recalculated, not an accessibility certificate.</p>
+        <label for="preset-link">Copyable share link</label>
+        <input id="preset-link" type="text" readonly spellcheck="false">
+        <p id="preset-status" role="status"></p>
       </section>
     </main>
     <!-- site:docs-close -->

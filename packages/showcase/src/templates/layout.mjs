@@ -24,9 +24,6 @@ export function validateSite(site, sourceFiles) {
   for (const field of ["title", "brand", "repository", "themeStorageKey"]) {
     if (typeof site[field] !== "string" || !site[field].trim()) fail(`Site requires a nonempty ${field}`);
   }
-  if (!Array.isArray(site.fallbackTags) || !site.fallbackTags.length || site.fallbackTags.some((tag) => typeof tag !== "string" || !tag)) {
-    fail("Site requires nonempty fallback release tags");
-  }
   const pages = new Map();
   const sources = new Set();
   for (const page of site.pages) {
@@ -116,9 +113,6 @@ function renderNavigation(site, page, pages) {
 function renderDocsOpen(site, page, pages) {
   const repositoryUrl = `https://github.com/${site.repository}`;
   const reactTheme = page.themeOwner === "react";
-  const options = site.fallbackTags.map((tag, index) =>
-    `<option value="${escapeHtml(`${repositoryUrl}/releases/tag/${tag}`)}"${index === 0 ? " selected" : ""}>${escapeHtml(tag)}</option>`
-  ).join("");
   const currentItem = site.navigation.flatMap((section) => section.items.flatMap((item) =>
     typeof item === "object" && item.items ? item.items : [item]
   )).find((item) => (typeof item === "string" ? item : item.page) === page.file);
@@ -129,10 +123,19 @@ function renderDocsOpen(site, page, pages) {
         <a class="docs-topbar-brand" href="./index.html"><img class="docs-topbar-brand-icon" src="/logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
         <span class="docs-topbar-page-title">${escapeHtml(currentLabel)}</span>
         <div class="docs-topbar-actions">
-          <select class="docs-topbar-version" aria-label="Select version">${options}</select>
+          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <a class="docs-topbar-github" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${reactTheme ? "GitHub" : '<i data-lucide="github" aria-hidden="true"></i>'}</a>
           ${reactTheme ? "" : '<button class="docs-topbar-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Toggle Dark</button>'}
         </div>
+      </div>
+      <div class="docs-version-details">
+        <details>
+          <summary id="docs-version-kind">Documentation identity</summary>
+          <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+        </details>
+        <span id="docs-version-status" role="status"></span>
+        <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+        <a id="docs-version-fallback" hidden>Open selected documentation home</a>
       </div>
     </header>
     <div class="docs-shell">
@@ -154,6 +157,7 @@ export function renderPage(html, file, site) {
     scripts: [
       profile.icons ? '<script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" crossorigin></script>' : "",
       profile.runtime ? '<script src="/showcase.js?v=10"></script>' : "",
+      profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
     ].filter(Boolean).join("\n    "),
     ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": "</div>" } : {}),
   };

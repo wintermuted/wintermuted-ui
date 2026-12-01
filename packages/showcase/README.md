@@ -52,6 +52,33 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+### Documentation version navigation
+
+The header selects documentation, not GitHub release pages. It reads this copy's
+`agent-docs/documentation.json` and the deployment's `releases/index.json`.
+**Source docs (not a release)** and **Released docs** remain distinct; expand the
+identity disclosure to inspect independent theme/core/adapter/showcase versions.
+Source previews retain their own selection and offer production source plus
+sealed release combinations. Releases sort newest first by showcase version,
+not by an assumed shared public-package version.
+
+The runtime resolves production, `previews/pr-N/`, and
+`releases/showcase-X.Y.Z/` beneath the same deployment prefix. Selection checks
+the current HTML filename in the destination and navigates in the same tab,
+retaining ordinary fragments. A missing page offers an explicit destination-home
+link rather than silently opening a different version or page. Query parameters
+and playground preset fragments are not transferred across versions.
+Network/index/identity errors are visible with a retry; an empty index does not
+invent historical releases. Normal navigation remains usable without JavaScript.
+
+The local Vite server and standalone extracted archives do not include the
+deployment-wide release index: an unavailable-index message there is expected.
+Existing sealed archives are immutable and are never retrofitted with this UI;
+an older destination retains the controls shipped in that archive. The selector
+does not validate arbitrary package combinations or archive Storybook.
+Source checks: `node --test tests/docs-versions.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/docs-versions.test.js`.
+
 ### Theme playground
 
 `theme-playground.html` is a private runnable documentation tool, linked from
@@ -83,6 +110,34 @@ normal text (4.5:1), large text (3:1) and meaningful input boundaries (3:1).
 The preview card deliberately uses the solid surface token rather than the
 default translucent card surface. Hover, disabled opacity, other components,
 focus-ring geometry and comprehensive accessibility certification are excluded.
+
+**Portable presets** download or import versioned JSON, or share both appearances
+in a `#preset=` URL fragment without an upload service. Export includes every
+curated token's validated value in canonical order, not invalid/unfinished drafts.
+Import validates the complete document before replacing either appearance;
+unknown/missing tokens, extra fields, unsupported versions and unsafe/out-of-range
+values fail without changing existing drafts. Reset still uses the receiving
+page's computed originals, and contrast guidance is recalculated from imported
+values. CSS export remains changed-only for the selected appearance.
+
+The version 1 format is
+`{ "schemaVersion": 1, "format": "wintermuted-theme-preset", "themes": { "light": { ... }, "dark": { ... } } }`,
+with exactly the curated CSS-property names in each appearance. JSON text is
+limited to 16,384 characters; uploaded JSON files are additionally limited to
+16 KB. Values use the same hex/length restrictions as the editor, never arbitrary
+CSS. Paste JSON as a manual alternative to file import; downloaded JSON and
+generated share links remain selectable when clipboard access fails.
+
+Shared fragments load after the preview initializes, and changing a preset
+fragment imports it again. Opening a share link replaces both in-memory drafts;
+it does not write storage or apply styles to the host. A preset reproduces only
+the curated values, not the complete theme, fonts, density, component CSS or
+package versions. The originating URL identifies the documentation copy:
+immutable release URLs are preferable for stable sharing. Source URLs can
+change; files imported into another version use that page's remaining defaults.
+These editor presets are not the public package's DTCG token exports or native
+Figma variables.
+
 Source checks: `node --test tests/theme-playground.test.js tests/showcase.test.js`.
 Browser checks: `node --test browser-tests/theme-playground.test.js`; these start
 an ephemeral Vite server and headless Chromium, never build locally.
