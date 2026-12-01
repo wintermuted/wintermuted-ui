@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "status": "inactive",
+  "description": "Generated preparation only. No native Figma property names, component nodes or publication access have been verified.",
+  "pilot": "design/figma/pilot.spec.json",
+  "components": [
+    {
+      "name": "Button",
+      "componentUrl": null,
+      "template": "templates/Button.figma.js.template",
+      "source": "packages/ui-react/src/components/Button.tsx",
+      "proposedProperties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "target": "Button.children"
+        },
+        {
+          "name": "Variant",
+          "type": "enum",
+          "target": "Button.variant",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost",
+            "danger",
+            "success",
+            "warning",
+            "link"
+          ]
+        },
+        {
+          "name": "Small",
+          "type": "boolean",
+          "target": "Button.size: true -> \"sm\"; false -> omitted"
+        },
+        {
+          "name": "Disabled",
+          "type": "boolean",
+          "target": "Button.disabled"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Button.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-button--playground"
+          },
+          {
+            "name": "Secondary",
+            "path": "?path=/story/components-button--secondary"
+          },
+          {
+            "name": "Small",
+            "path": "?path=/story/components-button--small"
+          },
+          {
+            "name": "Disabled",
+            "path": "?path=/story/components-button--disabled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Input",
+      "componentUrl": null,
+      "template": "templates/Input.figma.js.template",
+      "source": "packages/ui-react/src/components/Input.tsx",
+      "proposedProperties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "target": "aria-label (standalone) / FieldGroup.label"
+        },
+        {
+          "name": "Value",
+          "type": "string",
+          "target": "Input.defaultValue"
+        },
+        {
+          "name": "Placeholder",
+          "type": "string",
+          "target": "Input.placeholder"
+        },
+        {
+          "name": "Disabled",
+          "type": "boolean",
+          "target": "Input.disabled"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Input.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-input--playground"
+          },
+          {
+            "name": "Filled",
+            "path": "?path=/story/components-input--filled"
+          },
+          {
+            "name": "Disabled",
+            "path": "?path=/story/components-input--disabled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FieldGroup",
+      "componentUrl": null,
+      "template": "templates/FieldGroup.figma.js.template",
+      "source": "packages/ui-react/src/components/FieldGroup.tsx",
+      "proposedProperties": [
+        {
+          "name": "Label",
+          "type": "string",
+          "target": "aria-label (standalone) / FieldGroup.label"
+        },
+        {
+          "name": "Value",
+          "type": "string",
+          "target": "Input.defaultValue"
+        },
+        {
+          "name": "Placeholder",
+          "type": "string",
+          "target": "Input.placeholder"
+        },
+        {
+          "name": "Disabled",
+          "type": "boolean",
+          "target": "Input.disabled"
+        },
+        {
+          "name": "Hint",
+          "type": "string",
+          "target": "FieldGroup.hint"
+        },
+        {
+          "name": "Error",
+          "type": "string",
+          "target": "FieldGroup.error"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/FieldGroup.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-fieldgroup--playground"
+          },
+          {
+            "name": "ValidationError",
+            "path": "?path=/story/components-fieldgroup--validation-error"
+          },
+          {
+            "name": "ExplicitDescriptions",
+            "path": "?path=/story/components-fieldgroup--explicit-descriptions"
+          },
+          {
+            "name": "Disabled",
+            "path": "?path=/story/components-fieldgroup--disabled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Card",
+      "componentUrl": null,
+      "template": "templates/Card.figma.js.template",
+      "source": "packages/ui-react/src/components/Card.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "slot",
+          "target": "Card.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardHeader",
+      "componentUrl": null,
+      "template": "templates/CardHeader.figma.js.template",
+      "source": "packages/ui-react/src/components/CardHeader.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "slot",
+          "target": "CardHeader.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardBody",
+      "componentUrl": null,
+      "template": "templates/CardBody.figma.js.template",
+      "source": "packages/ui-react/src/components/CardBody.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "slot",
+          "target": "CardBody.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardTitle",
+      "componentUrl": null,
+      "template": "templates/CardTitle.figma.js.template",
+      "source": "packages/ui-react/src/components/CardTitle.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "string",
+          "target": "CardTitle.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardText",
+      "componentUrl": null,
+      "template": "templates/CardText.figma.js.template",
+      "source": "packages/ui-react/src/components/CardText.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "string",
+          "target": "CardText.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardFooter",
+      "componentUrl": null,
+      "template": "templates/CardFooter.figma.js.template",
+      "source": "packages/ui-react/src/components/CardFooter.tsx",
+      "proposedProperties": [
+        {
+          "name": "Content",
+          "type": "slot",
+          "target": "CardFooter.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Card.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-card--playground"
+          },
+          {
+            "name": "Header",
+            "path": "?path=/story/components-card--header"
+          },
+          {
+            "name": "Body",
+            "path": "?path=/story/components-card--body"
+          },
+          {
+            "name": "Title",
+            "path": "?path=/story/components-card--title"
+          },
+          {
+            "name": "Text",
+            "path": "?path=/story/components-card--text"
+          },
+          {
+            "name": "Footer",
+            "path": "?path=/story/components-card--footer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dialog",
+      "componentUrl": null,
+      "template": "templates/Dialog.figma.js.template",
+      "source": "packages/ui-react/src/components/Dialog.tsx",
+      "proposedProperties": [
+        {
+          "name": "Open",
+          "type": "boolean",
+          "target": "initial useState value; Dialog.open remains controlled"
+        },
+        {
+          "name": "Title",
+          "type": "string",
+          "target": "Dialog.title"
+        },
+        {
+          "name": "Content",
+          "type": "slot",
+          "target": "Dialog.children"
+        }
+      ],
+      "stories": {
+        "source": "packages/storybook/src/stories/Dialog.stories.tsx",
+        "examples": [
+          {
+            "name": "Playground",
+            "path": "?path=/story/components-dialog--playground"
+          },
+          {
+            "name": "NestedDialogs",
+            "path": "?path=/story/components-dialog--nested-dialogs"
+          },
+          {
+            "name": "CustomCloseAction",
+            "path": "?path=/story/components-dialog--custom-close-action"
+          },
+          {
+            "name": "OpenAndClose",
+            "path": "?path=/story/components-dialog--open-and-close"
+          }
+        ]
+      }
+    }
+  ]
+}

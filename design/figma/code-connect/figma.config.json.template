@@ -1,0 +1,12 @@
+{
+  "codeConnect": {
+    "include": [
+      "design/figma/code-connect/active/*.figma.js"
+    ],
+    "exclude": [
+      "design/figma/code-connect/templates/**"
+    ],
+    "label": "React",
+    "language": "jsx"
+  }
+}
