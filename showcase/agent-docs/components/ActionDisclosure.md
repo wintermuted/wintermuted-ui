@@ -11,7 +11,7 @@ Required `title` and children; optional `headingLevel` 2-6 (default 3), `heading
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/4af31d33ecfebb981b654819f1658a6748355504/packages/ui-react/src/components/ActionDisclosure.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/64c3541b160030e6f21735e274ba6ddc00f57f1a/packages/ui-react/src/components/ActionDisclosure.tsx)
 
 ## Selection and dependencies
 
