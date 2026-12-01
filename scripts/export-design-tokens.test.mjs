@@ -22,6 +22,15 @@ test("published token files are reproducible from CSS and exposed without changi
   assert.equal(readFileSync(new URL("index.js", theme), "utf8").trim(), 'import "./index.css";');
 });
 
+test("LF and CRLF CSS produce identical token files including multiline metadata", () => {
+  const lf = css.replace(/\r\n?/g, "\n");
+  const expected = designTokenFiles(lf);
+  const actual = designTokenFiles(lf.replace(/\n/g, "\r\n"));
+  for (const [name, content] of expected) {
+    assert.ok(actual.get(name) === content, `${name} varies with CSS line endings`);
+  }
+});
+
 test("light and dark are complete snapshots with inherited values, structured colors and original CSS names", () => {
   const files = documents(css);
   const light = files.get("light.tokens.json");
@@ -36,7 +45,7 @@ test("light and dark are complete snapshots with inherited values, structured co
   for (const document of [light, dark]) {
     for (const [name, token] of Object.entries(document.wm)) {
       assert.equal(metadata(token).cssProperty, `--wm-${name}`);
-      assert.ok(css.includes(metadata(token).cssValue), name);
+      assert.ok(css.replace(/\r\n?/g, "\n").includes(metadata(token).cssValue), name);
       assert.ok(token.$type && token.$value !== undefined, name);
     }
   }

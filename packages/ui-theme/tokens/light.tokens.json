@@ -182,7 +182,7 @@
       "$extensions": {
         "io.github.wintermuted": {
           "cssProperty": "--wm-font-sans",
-          "cssValue": "\"Inter\", \"Sohne\", \"Söhne\", system-ui, -apple-system, \"Segoe UI\",\r\n    helvetica, arial, sans-serif"
+          "cssValue": "\"Inter\", \"Sohne\", \"Söhne\", system-ui, -apple-system, \"Segoe UI\",\n    helvetica, arial, sans-serif"
         }
       }
     },

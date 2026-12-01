@@ -117,7 +117,9 @@ do not combine light and dark as competing token sets.
 Tokens use a `wm` group with unchanged name suffixes: `wm.color-text` corresponds
 to `--wm-color-text`. Each token's `$extensions["io.github.wintermuted"]` records
 the original `cssProperty` and `cssValue`. Document-level extensions record the
-source selectors and appearance or density. Dimensions preserve `px`/`rem`;
+source selectors and appearance or density. Source line endings are normalized
+to LF, including multiline `cssValue` metadata, so LF and CRLF checkouts produce
+identical exports. Dimensions preserve `px`/`rem`;
 tools requiring pixels must choose an explicit root font size rather than
 silently assuming that rem values are pixels. Colors use structured sRGB values
 with alpha, shadows use structured shadow values, layer indices are numbers,

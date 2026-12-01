@@ -14,6 +14,7 @@ const selectors = [
 ];
 
 function readRules(css) {
+  css = css.replace(/\r\n?/g, "\n");
   const rules = new Map();
   const remainder = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{([^{}]*)\}/g, (_, selector, body) => {
     selector = selector.trim();
