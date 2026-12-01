@@ -8,6 +8,58 @@ Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydratio
 
 To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
+## Design-to-code skill
+
+The repository-owned
+[`wintermuted-design-to-code` skill](../.github/skills/wintermuted-design-to-code/SKILL.md)
+maps supplied Figma context, screenshots, or written specifications onto existing
+Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
+the generated catalog below; it does not maintain a second component/value list.
+
+Open this checkout in a skill-capable Copilot host. The standard
+`.github/skills/wintermuted-design-to-code/SKILL.md` location supports repository
+skill discovery; no package install, build, Figma connection, or MCP setup is
+needed just to load the instructions. Ask explicitly, for example:
+
+```text
+Use wintermuted-design-to-code to implement the attached settings screenshot
+in the existing React settings route. Check installed package versions, reuse
+public components and tokens, and report unsupported variants and comparison limits.
+```
+
+```text
+Use wintermuted-design-to-code to map this written mobile filter specification
+to the existing CSS-only application. Preserve native keyboard behavior.
+```
+
+Natural-language requests can also trigger it through its description; host
+support and discovery behavior vary. If it is not discovered, explicitly ask the
+agent to read the linked `SKILL.md`. This is a repository skill, not an npm export
+or globally installed skill. Its relative source links require the checkout:
+do not copy the file alone into another application and assume they still resolve.
+When using it to guide an external consumer, keep this checkout available as
+reference and identify the consumer's actual target path and installed versions.
+See GitHub's [skill setup documentation](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
+for compatible hosts and the standard format.
+
+Supply a readable reference and target route/files. A Figma URL is useful only
+if available tools can read it; screenshot/specification tasks do not require a
+Figma integration. The workflow records provenance, distinguishes source docs
+from released APIs, flags missing variants rather than inventing props, and
+compares real implementation captures where possible. Missing design input
+blocks design-specific edits; missing browser/design access must be reported,
+not disguised as verified visual fidelity.
+
+This skill does not create native Figma libraries, publish Code Connect mappings,
+install tools/accounts, or provide a custom MCP service. Token JSON, screenshots,
+and specifications are not evidence of live Figma mappings. Focused source
+checks cover skill metadata and reference links/assets, not model quality,
+automatic host discovery, or design fidelity:
+
+```sh
+node --test scripts/design-to-code-skill.test.mjs
+```
+
 ## CSS-only applications
 
 ```sh
