@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/6e2722a193cc82687cbfe847f648d3033ddaf8d8/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/90b412e6dddf9d6215868673d7bdb9b10c4ef3b0/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/6e2722a193cc82687cbfe847f648d3033ddaf8d8/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/90b412e6dddf9d6215868673d7bdb9b10c4ef3b0/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -91,6 +91,65 @@ Controls retain native semantics and visible focus/invalid/disabled states;
 toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
+
+## Design-tool token exports
+
+The package includes generated JSON in the
+[DTCG 2025.10 format](https://www.designtokens.org/tr/2025.10/format/).
+CSS remains the source of truth; these files do not change runtime styling or
+load JavaScript. The following public paths are available under
+`@wintermuted/ui-theme/`:
+
+| Export | Contents |
+| --- | --- |
+| `tokens/light.tokens.json` | Complete `:root` snapshot |
+| `tokens/dark.tokens.json` | Complete snapshot with dark overrides applied |
+| `tokens/density-compact.tokens.json` | Compact density declarations only |
+| `tokens/density-comfortable.tokens.json` | Comfortable density declarations only |
+| `tokens/density-default.tokens.json` | Default density declarations and CSS reset metadata |
+
+Open the JSON files from an installed package's `tokens` directory, or from
+`packages/ui-theme/tokens` in a source checkout, in a DTCG-compatible tool or
+import adapter. In Figma, use an importer that explicitly supports DTCG 2025.10;
+these files are not a native Figma library or automatic variable sync.
+Import one appearance snapshot and, optionally, one density overlay. Map the
+appearances and density presets to separate collections/modes when supported;
+do not combine light and dark as competing token sets.
+
+Tokens use a `wm` group with unchanged name suffixes: `wm.color-text` corresponds
+to `--wm-color-text`. Each token's `$extensions["io.github.wintermuted"]` records
+the original `cssProperty` and `cssValue`. Document-level extensions record the
+source selectors and appearance or density. Source line endings are normalized
+to LF, including multiline `cssValue` metadata, so LF and CRLF checkouts produce
+identical exports. Dimensions preserve `px`/`rem`;
+tools requiring pixels must choose an explicit root font size rather than
+silently assuming that rem values are pixels. Colors use structured sRGB values
+with alpha, shadows use structured shadow values, layer indices are numbers,
+and font families retain the ordered fallback stack. A tool may require
+adapters for composite shadows, font stacks, or CSS generic font families.
+The export does not download fonts.
+
+CSS `initial` is not a DTCG dimension. Default density therefore records those
+declarations in document-level
+`$extensions["io.github.wintermuted"].cssResets`, not as fake numeric tokens.
+They restore component-specific CSS fallbacks, not a single shared design value.
+When changing from another density to default, remove the previous density
+overlay before applying default; a plain merge would retain stale padding and
+gap values. An importer that ignores extensions cannot execute these resets.
+The snapshots do not resolve component-local fallback values or application
+overrides, and there is no reverse import into CSS.
+
+After editing canonical `styles/tokens.css`, contributors regenerate and commit
+the JSON with this command from the repository root:
+
+```sh
+npm run tokens:export
+```
+
+The exporter rejects unsupported selectors, declarations, and values rather
+than silently dropping tokens. Existing CI unit checks compare all five files
+against fresh generation and fail on drift. These new package paths require a
+release before installed consumers can use them.
 
 ## Nested section navigation
 
@@ -303,7 +362,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/6e2722a193cc82687cbfe847f648d3033ddaf8d8/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/90b412e6dddf9d6215868673d7bdb9b10c4ef3b0/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -350,4 +409,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/6e2722a193cc82687cbfe847f648d3033ddaf8d8/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/90b412e6dddf9d6215868673d7bdb9b10c4ef3b0/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
