@@ -11,7 +11,7 @@ Native checkbox input and input ref; controlled `checked`/`onChange(event)` or u
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/1cbff9fef355b7e25eb10c88e8f45530ba9671b7/packages/ui-react/src/components/Checkbox.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/fdbe17b33b6a974c17f4ef612444c986f6ddb8a9/packages/ui-react/src/components/Checkbox.tsx)
 
 ## Selection and dependencies
 
