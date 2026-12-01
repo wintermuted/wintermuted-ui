@@ -133,7 +133,11 @@ evidence before the temporary app is cleaned up.
 
 CI runs the same mode through `npm run test:consumers -- --published`, adding
 strict declaration checks under bundler/NodeNext resolution and Vite/Webpack
-production builds. These use the existing tooling, not a second testing platform.
+production builds. The isolated app includes an explicit declaration for its
+theme CSS side-effect import while retaining unchecked-side-effect checking.
+Webpack's JavaScript entry is emitted through the TypeScript CLI with explicit
+ESNext/bundler and emission overrides, not the unavailable TypeScript 7 JavaScript
+compiler API. These use the existing tooling, not a second testing platform.
 The fixture intentionally uses React 18; the original packed/source matrix
 continues covering React 18 and 19 separately.
 

@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { matchingRelease, verifyInstalledOrigin, verifyPackageBytes } from "./check-published-consumer.mjs";
+import { matchingRelease, preparePublishedJavaScript, verifyInstalledOrigin, verifyPackageBytes } from "./check-published-consumer.mjs";
 
 const pins = JSON.parse(readFileSync(new URL("../tests/fixtures/published-consumer/packages.json", import.meta.url), "utf8"));
 const snapshot = () => ({ schemaVersion: 1, kind: "release", sourceDirty: false, sourceRevision: "a".repeat(40),
@@ -57,5 +57,30 @@ test("consumer origins reject workspace links and entries outside the installed 
     assert.throws(() => verifyInstalledOrigin(app, external, externalEntry), /outside isolated app/);
   } finally {
     rmSync(temp, { recursive: true, force: true });
+  }
+});
+
+test("isolated declaration checks include CSS guidance and CLI emission overrides noEmit/NodeNext", () => {
+  const app = mkdtempSync(join(tmpdir(), "wm-consumer-ts-"));
+  try {
+    const calls = [];
+    const entry = preparePublishedJavaScript(app, args => {
+      const config = JSON.parse(readFileSync(args[1], "utf8"));
+      assert.deepEqual(config.files, ["main.tsx", "styles.d.ts"]);
+      assert.equal(config.compilerOptions.noUncheckedSideEffectImports, true);
+      assert.equal(readFileSync(join(app, "styles.d.ts"), "utf8"),
+        'declare module "@wintermuted/ui-theme/index.css";\n');
+      calls.push({ args, options: config.compilerOptions });
+    });
+    assert.equal(calls.length, 3);
+    assert.deepEqual(calls.slice(0, 2).map(call => [call.options.moduleResolution, call.options.module, call.options.noEmit]),
+      [["bundler", "ESNext", true], ["NodeNext", "NodeNext", true]]);
+    assert.ok(calls.slice(0, 2).every(call => call.args.length === 2));
+    assert.deepEqual(calls[2].args.slice(2), ["--noEmit", "false", "--module", "ESNext",
+      "--moduleResolution", "bundler", "--outDir", join(app, "webpack-entry")]);
+    assert.equal(entry, "./webpack-entry/main.js");
+    assert.throws(() => preparePublishedJavaScript(app, () => { throw new Error("Compiler failed"); }), /Compiler failed/);
+  } finally {
+    rmSync(app, { recursive: true, force: true });
   }
 });

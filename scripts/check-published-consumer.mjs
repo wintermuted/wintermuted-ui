@@ -251,26 +251,31 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
   console.log(JSON.stringify(report, null, 2));
 }
 
-async function checkPublishedBuilds(app, runNpm) {
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-dev", "@types/react@18", "@types/react-dom@18"], app);
+export function preparePublishedJavaScript(app, compile = args =>
+  execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), ...args], { cwd: app, stdio: "inherit" })) {
+  writeFileSync(join(app, "styles.d.ts"), 'declare module "@wintermuted/ui-theme/index.css";\n');
   for (const moduleResolution of ["bundler", "NodeNext"]) {
     writeFileSync(join(app, "tsconfig.json"), JSON.stringify({
       compilerOptions: { strict: true, noEmit: true, moduleResolution,
         module: moduleResolution === "NodeNext" ? "NodeNext" : "ESNext",
-        target: "ES2020", jsx: "react-jsx", esModuleInterop: true, skipLibCheck: false },
-      files: ["main.tsx"],
+        target: "ES2020", jsx: "react-jsx", esModuleInterop: true, skipLibCheck: false,
+        noUncheckedSideEffectImports: true },
+      files: ["main.tsx", "styles.d.ts"],
     }));
-    execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "-p", join(app, "tsconfig.json")],
-      { cwd: app, stdio: "inherit" });
+    compile(["-p", join(app, "tsconfig.json")]);
   }
+  compile(["-p", join(app, "tsconfig.json"), "--noEmit", "false", "--module", "ESNext",
+    "--moduleResolution", "bundler", "--outDir", join(app, "webpack-entry")]);
+  return "./webpack-entry/main.js";
+}
+
+async function checkPublishedBuilds(app, runNpm) {
+  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-dev", "@types/react@18", "@types/react-dom@18"], app);
+  const entry = preparePublishedJavaScript(app);
   await build({ root: app, configFile: false, logLevel: "warn" });
-  const typescript = require("typescript");
-  writeFileSync(join(app, "main.js"), typescript.transpileModule(readFileSync(join(app, "main.tsx"), "utf8"), {
-    compilerOptions: { jsx: typescript.JsxEmit.ReactJSX, module: typescript.ModuleKind.ESNext },
-  }).outputText);
   const webpack = require("webpack");
   await new Promise((ok, fail) => {
-    const compiler = webpack({ mode: "production", context: app, entry: "./main.js",
+    const compiler = webpack({ mode: "production", context: app, entry,
       output: { path: join(app, "webpack-dist"), filename: "bundle.js" },
       module: { rules: [{ test: /\.css$/, use: [require.resolve("style-loader"), require.resolve("css-loader")] }] } });
     compiler.run((error, stats) => compiler.close(closeError => {
