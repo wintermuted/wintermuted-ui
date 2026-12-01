@@ -27,6 +27,8 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `packages/*/package.json` | Public exports, package files, dependencies, pack/publish targets |
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
 | `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
+| `scripts/release-push.mjs` | Atomic release tag/main reconciliation without changing prepared source identity |
+| `scripts/release-source.mjs` | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
 | `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
 | `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
@@ -221,6 +223,61 @@ Identify the failed stage and inspect npm and GitHub before retrying. Never infe
 | Downstream dispatch | Packages, tags, and GitHub releases exist | Retry the dispatch for the existing theme version; do not create another package release. |
 
 If main advanced after a failed run, do not blindly rerun an older preparation and publish different content under an existing npm version. Compare the release logs, manifests, tags, and registry first. A published npm version is immutable.
+
+### Recovering a partial release before its tags were pushed
+
+Auto Release accepts a manual `recovery_run` input identifying a failed main
+Auto Release run. After correcting npm authorization, use the run that originally
+published the package, not a later run that failed with different content:
+
+```powershell
+gh workflow run auto-release.yml --repo wintermuted/wintermuted-ui --ref <recovery-workflow-branch> -f recovery_run=46539159213
+```
+
+Recovery validates the run identity and fetches every page of jobs from its
+specific attempt. It requires completed, successful React 18, React 19, and
+visual compatibility jobs, plus success for any additional compatibility jobs,
+all belonging to that same run, attempt, and source SHA. Missing, skipped,
+failed, cancelled, or mismatched evidence blocks recovery before checkout.
+Recovery then checks out that exact source revision; it does not substitute newer
+source. It reconstructs preparation with that revision's lockfile and verifies
+existing npm content before skipping publication. Any content mismatch stops
+recovery; never bypass it or move an existing tag. Reconstruction is suitable only
+when the original prepared artifacts were not retained and the original release
+baselines are still available. Once tags exist, use the original saved state
+and artifact recovery instead of re-preparing.
+
+The workflow saves a Git bundle, prepared state, staged React packages, and built
+showcase before npm publication, plus the sealed showcase archive before the Git
+push. Artifacts are retained for 90 days. The push helper preserves the prepared
+checkout and immutable tags, integrating their commit with newer main changes
+without force-pushing. Conflicts stop recovery. Leaving `recovery_run` empty
+requires a main-branch dispatch and runs the normal compatibility gate. Normal
+releases stay pinned to the triggering `GITHUB_SHA` that compatibility checked,
+even if main advances while checks run; newer main changes are integrated only
+during the safe Git push.
+
+This adds recovery evidence and safe Git reconciliation, not an automatic
+partial-release lock. Resolve incomplete publication before starting a newer
+release; a conflicting existing npm version still fails closed.
+
+On December 1, 2026, recovery run
+[46680369559](https://github.com/wintermuted/wintermuted-ui/actions/runs/46680369559)
+reconstructed original run `46539159213` from source
+`4af31d33ecfebb981b654819f1658a6748355504`. It verified and skipped the already
+published theme `2.2.0`, published and verified React `2.2.0` and adapter `0.3.0`
+using trusted publishing, and finalized all three package releases and showcase
+`0.10.0` with verified assets. Their tags identify prepared commit
+`be0b2cf44df393ca3e8e104f0abb75440e977cec`. Integration commit
+`6e2722a193cc82687cbfe847f648d3033ddaf8d8` preserved the newer gallery changes
+on main without adding them to the immutable `2.2.0` packages.
+Manual Pages reconciliation
+[46682303922](https://github.com/wintermuted/wintermuted-ui/actions/runs/46682303922)
+completed successfully. Downstream dispatch
+[46682344324](https://github.com/wintermuted/wintermuted-ui/actions/runs/46682344324)
+returned HTTP 401 `Bad credentials` for all three consumers; the owner must
+replace the invalid `DOWNSTREAM_PAT` before retrying notifications. This does
+not invalidate the recovered npm packages, tags, or release assets.
 
 ### Complementary publication successes and staged conflicts
 

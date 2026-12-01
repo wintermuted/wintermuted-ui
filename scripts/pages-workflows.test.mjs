@@ -113,10 +113,20 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   assert.doesNotMatch(publishJob, /always\(\)/);
 });
 
+test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
+  const release = readWorkflow("auto-release");
+  const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
+    release.indexOf("      - uses: actions/setup-node@v4"));
+  assert.ok(selection.includes('source="$(node scripts/release-source.mjs)"'));
+  assert.ok(selection.indexOf("node scripts/release-source.mjs") < selection.indexOf('git checkout --detach "$source"'));
+  assert.ok(selection.includes('git merge-base --is-ancestor "$source" origin/main'));
+  assert.doesNotMatch(release, /git checkout --detach origin\/main/);
+});
+
 test("release archives are sealed after publication and refreshed without workflow-token release events", () => {
   const release = readWorkflow("auto-release");
   assert.ok(release.indexOf("node scripts/release-publication.mjs") < release.indexOf("node scripts/release-documentation.mjs"));
-  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf("git push --atomic"));
+  assert.ok(release.indexOf("node scripts/release-documentation.mjs") < release.indexOf('node "$RUNNER_TEMP/release-push.mjs"'));
   assert.ok(release.includes("node scripts/release-documentation.mjs --upload"));
   assert.doesNotMatch(release, /--clobber/);
   const deploy = readWorkflow("deploy-showcase-pages");
@@ -128,7 +138,7 @@ test("downstream theme notifications wait for successful release completion and 
   const release = readWorkflow("auto-release");
   const downstream = release.slice(release.indexOf("\n  downstream:\n"));
   assert.match(downstream, /^    needs: release$/m);
-  assert.match(downstream, /^    if: needs.release.outputs.theme_released == 'true'$/m);
+  assert.match(downstream, /^    if: \$\{\{ !cancelled\(\) && needs.release.result == 'success' && needs.release.outputs.theme_released == 'true' \}\}$/m);
   assert.doesNotMatch(downstream, /always\(\)/);
   assert.match(downstream, /uses: \.\/\.github\/workflows\/bump-downstream.yml/);
   assert.match(downstream, /version: \$\{\{ needs.release.outputs.version \}\}/);
