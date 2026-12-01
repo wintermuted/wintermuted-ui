@@ -15,6 +15,8 @@
     "test:visual:update": "npm run test:visual -- --update-snapshots=all",
     "test:pack": "node tests/consumers.mjs --package-only",
     "test:consumers": "node tests/consumers.mjs",
+    "test:consumer:published": "node tests/consumers.mjs --published --package-only",
+    "skill:export": "node scripts/export-design-skill.mjs",
     "size:measure": "node scripts/package-sizes.mjs",
     "tokens:export": "node scripts/export-design-tokens.mjs",
     "test:showcase-output": "node scripts/check-showcase.mjs",

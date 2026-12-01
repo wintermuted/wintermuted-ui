@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { JSDOM } from "jsdom";
 import { checkStarters } from "../scripts/check-starters.mjs";
+import { checkPublishedConsumer } from "../scripts/check-published-consumer.mjs";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -29,6 +30,11 @@ function checkConsumerGuidance(directory, packed) {
   assert.ok(readFileSync(join(directory, "AGENTS.md"), "utf8").startsWith("# Consumer guide:"));
 }
 try {
+  if (process.argv.includes("--published")) {
+    await checkPublishedConsumer({ root, temp, runNpm, packageOnly,
+      releaseAssets: process.argv.includes("--release-assets"),
+      reportPath: process.env.WM_CONSUMER_REPORT });
+  } else {
   const reactDist = join(root, "dist", "packages", "ui-react");
   assert.ok(existsSync(join(reactDist, "package.json")), "Missing compiled React package; CI must build ui-react before consumer checks.");
   const reactManifest = JSON.parse(readFileSync(join(reactDist, "package.json"), "utf8"));
@@ -339,6 +345,7 @@ React.createElement(MultiSelect, {options:[{label:"Main",value:1}]})));
   console.log(`Packed CSS-only, React ${reactMajor} with/without react-select, TypeScript 7 bundler/NodeNext, Vite 8 and Webpack 5 consumers passed.`);
   } else {
     console.log(`Packed CSS-only install, React ${reactMajor} SSR with/without react-select, and React-free theme imports passed.`);
+  }
   }
 } finally {
   rmSync(temp, { recursive: true, force: true });

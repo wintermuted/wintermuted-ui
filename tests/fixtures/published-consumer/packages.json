@@ -1,0 +1,26 @@
+{
+  "registry": "https://registry.npmjs.org",
+  "documentationIndex": "https://wintermuted.github.io/wintermuted-ui/releases/index.json",
+  "packages": {
+    "@wintermuted/ui-theme": {
+      "version": "2.2.1",
+      "shasum": "6131b578400fda3d3039bb7ec91fa5e28c615cc2",
+      "integrity": "sha512-qsfsOgjsht4/96eNXSATPfblpqNvIeYXwA5K/AxHCPJb68AjO9orNXZr/cm5Upmvw5CsYQFf2NJRDHk+CgGPjQ=="
+    },
+    "@wintermuted/ui-react": {
+      "version": "2.2.1",
+      "shasum": "fe5c0d02f7e088735ba9788658d6a71546d32dbe",
+      "integrity": "sha512-HEELW+cHf5eMOU434sxDS/++xei+LtByq+WVVgTwkpPKZ+nIaxPnAT+wEVOyOLO+KmOZvQz1vyKBCc2kGtRb+A=="
+    },
+    "@wintermuted/ui-react-select": {
+      "version": "0.3.1",
+      "shasum": "1deb30512d3b3aac93e06d730e7627d3ed8db0ae",
+      "integrity": "sha512-YS1jxIcAFwMgoFCCzfyGBofPHuiSix8Byu3QP+XZxNFeQZDuks9qL7qFNM6zTlI3TIuJH2sw9qU4yYZa7pg1Kw=="
+    }
+  },
+  "peers": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-select": "5.10.2"
+  }
+}

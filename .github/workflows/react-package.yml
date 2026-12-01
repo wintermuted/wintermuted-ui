@@ -47,6 +47,23 @@ jobs:
       - run: npm run test:browser
       - name: Verify packed packages, copied starter builds and SSR hydration, and bundler/NodeNext consumers
         run: npm run test:consumers -- --react-major=${{ matrix.react }}
+      - name: Verify pinned published packages in an isolated rendered, declaration and bundler consumer
+        if: matrix.react == 19
+        env:
+          WM_CONSUMER_REPORT: dist/published-consumer-results.json
+        run: npm run test:consumers -- --published
+      - name: Export portable design-to-code skill
+        if: matrix.react == 19
+        run: npm run skill:export
+      - name: Upload portable skill and published-consumer evidence
+        if: matrix.react == 19
+        uses: actions/upload-artifact@v4
+        with:
+          name: wintermuted-design-to-code
+          path: |
+            dist/skills
+            dist/published-consumer-results.json
+          if-no-files-found: error
       - name: Run complete unit and release integration suite
         run: npm test
       - name: Upload Storybook
