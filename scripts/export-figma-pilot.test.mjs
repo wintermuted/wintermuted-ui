@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { designTokenFiles } from "./export-design-tokens.mjs";
 import { figmaPilotFiles, pilotTokenFiles } from "./export-figma-pilot.mjs";
@@ -7,6 +10,30 @@ import { figmaPilotFiles, pilotTokenFiles } from "./export-figma-pilot.mjs";
 const output = new URL("../design/figma/", import.meta.url);
 const css = readFileSync(new URL("../packages/ui-theme/styles/tokens.css", import.meta.url), "utf8");
 const metadata = value => value.$extensions["io.github.wintermuted"];
+
+test("version-only release preparation does not change checkout-relative pilot assets", t => {
+  const root = mkdtempSync(resolve(tmpdir(), "wintermuted-figma-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const repository = fileURLToPath(new URL("../", import.meta.url));
+  for (const path of [
+    "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",
+    "packages/ui-react-select/src", "packages/ui-react-select/package.json", "packages/ui-react-select/README.md",
+    "packages/ui-theme/styles", "packages/ui-theme/index.css", "packages/ui-theme/package.json",
+    "packages/storybook/src/stories",
+  ]) {
+    const target = resolve(root, path);
+    mkdirSync(dirname(target), { recursive: true });
+    cpSync(resolve(repository, path), target, { recursive: true });
+  }
+  const before = figmaPilotFiles(root);
+  for (const workspace of ["ui-theme", "ui-react", "ui-react-select"]) {
+    const path = resolve(root, "packages", workspace, "package.json");
+    const manifest = JSON.parse(readFileSync(path, "utf8"));
+    manifest.version = "999.0.0";
+    writeFileSync(path, JSON.stringify(manifest));
+  }
+  assert.deepEqual(figmaPilotFiles(root), before);
+});
 
 test("pilot handoff is reproducible and CI detects stale specifications and import assets", () => {
   const files = figmaPilotFiles();

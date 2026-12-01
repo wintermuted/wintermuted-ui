@@ -200,7 +200,6 @@
       "accessibility": "Supply an accessible name for icon-only buttons; icons are decorative.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -262,7 +261,6 @@
       "accessibility": "Associate a visible label or accessible name; choose an appropriate input type.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -375,7 +373,6 @@
       "accessibility": "Custom controls must forward input ID and ARIA props; provide error live-region semantics when needed.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -437,7 +434,6 @@
       "accessibility": "Keep section headings meaningful.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -507,7 +503,6 @@
       "accessibility": "Preserve the surrounding heading hierarchy.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -577,7 +572,6 @@
       "accessibility": "Use semantic controls and text within the slot.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -647,7 +641,6 @@
       "accessibility": "Use as to match the document's heading hierarchy.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -717,7 +710,6 @@
       "accessibility": "Do not place block-level content inside the default paragraph.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -787,7 +779,6 @@
       "accessibility": "Name each action; load styles for composed controls separately.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",
@@ -897,7 +888,6 @@
       "accessibility": "Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.",
       "css": {
         "package": "@wintermuted/ui-theme",
-        "packageVersion": "2.1.0",
         "aggregate": "@wintermuted/ui-theme/index.css",
         "modular": [
           "@wintermuted/ui-theme/styles/tokens.css",

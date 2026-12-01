@@ -68,7 +68,8 @@ export function figmaPilotFiles(root = repositoryRoot) {
       name, package: entry.package, importPath: entry.importPath, purpose: entry.purpose,
       source: sourcePath(entry.implementation),
       props: { ...entry.props, source: sourcePath(entry.props.source), own: ownProps(interfaces, entry.props.type) },
-      contract: entry.contract, accessibility: entry.accessibility, css: entry.css,
+      contract: entry.contract, accessibility: entry.accessibility,
+      css: Object.fromEntries(Object.entries(entry.css).filter(([key]) => key !== "packageVersion")),
       stories: { source: sourcePath(entry.stories.source), examples: entry.stories.examples.map(story => ({
         name: story.name, path: story.url.slice(story.url.indexOf("?")),
       })) },

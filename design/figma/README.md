@@ -34,6 +34,8 @@ root. Story query strings must be appended to Storybook built from the **same
 checkout** (local, matching PR preview, or matching deployment); current
 production may not contain this branch. The JSON deliberately has no moving
 production story links or claimed npm/Figma publication identity.
+Package versions are deliberately omitted, including CSS package versions:
+version-only release preparation does not change this checkout-relative handoff.
 
 ## Import procedure and unresolved tool decisions
 
