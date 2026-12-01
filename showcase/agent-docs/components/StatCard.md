@@ -11,7 +11,7 @@ Import `StatCard` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/inde
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/ca36d7055ef4925c4b78f0c4691e065d61c1faad/packages/ui-react/src/components/StatCard.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/components/StatCard.tsx)
 
 ## Selection and dependencies
 
