@@ -154,7 +154,7 @@ function declarationIndex(contract) {
     if (item?.node) return item;
     if (item?.from) return resolveName(item.from, item.name, seen);
     if (item) return resolveName(file, item.name, seen, true);
-    const candidates = module.stars.map(from => resolveName(from, name, seen)).filter(Boolean);
+    const candidates = [...new Set(module.stars.map(from => resolveName(from, name, seen)).filter(Boolean))];
     if (candidates.length > 1) gaps.push(`${file}: ambiguous export-star ${name}`);
     return candidates.length === 1 ? candidates[0] : undefined;
   };
@@ -261,19 +261,20 @@ export function compareContracts(before, after, project) {
       const members = node => node.type === "TSInterfaceDeclaration" ? node.body.body
         : node.type === "TSTypeAliasDeclaration" && node.typeAnnotation.type === "TSTypeLiteral"
           ? node.typeAnnotation.members : [];
-      const properties = node => new Map(members(node).filter(member =>
-        member.type === "TSPropertySignature" && !member.computed).map(member => [
+      const directMembers = node => new Map(members(node).filter(member =>
+        ["TSPropertySignature", "TSMethodSignature"].includes(member.type) && !member.computed).map(member => [
         member.key.name ?? member.key.value, member,
       ]));
-      const oldProps = properties(a);
-      for (const [property, member] of properties(b)) {
-        const prior = oldProps.get(property);
+      const oldMembers = directMembers(a);
+      for (const [property, member] of directMembers(b)) {
+        const prior = oldMembers.get(property);
         const subject = `${file}: ${name}.${property}`;
         if (!member.optional && (!prior || prior.optional)) {
           add("direct-member-required", subject, prior ? previous.slice(prior.start, prior.end) : null,
             current.slice(member.start, member.end));
         }
-        if (prior && narrowed(prior.typeAnnotation?.typeAnnotation, member.typeAnnotation?.typeAnnotation)) {
+        if (prior?.type === "TSPropertySignature" && member.type === "TSPropertySignature" &&
+            narrowed(prior.typeAnnotation?.typeAnnotation, member.typeAnnotation?.typeAnnotation)) {
           add("literal-type-narrowed", subject, previous.slice(prior.start, prior.end),
             current.slice(member.start, member.end));
         }

@@ -68,7 +68,7 @@ export shape is an evidence failure, not a finding about compatibility.
 | --- | --- |
 | `package-export-removed/added/changed` | A manifest subpath or its declared targets/conditions changed; a target move is not necessarily a break |
 | `symbol-removed/added` | A named export disappeared/appeared in a resolved public declaration entry; local aliases and export-star are followed |
-| `direct-member-required` | A direct interface or object-type member was added without `?`, or lost `?`; inherited members are not resolved |
+| `direct-member-required` | A direct interface or object-type property or method was added without `?`, or lost `?`; inherited members are not resolved |
 | `literal-type-narrowed` | A direct property or type alias syntactically restricts a primitive/literal union to a strict subset |
 | `declaration-review` | A reachable declaration file changed beyond comments/formatting; inspect its full JSON text |
 | `token-removed/added/changed` | A canonical CSS custom property or effective value changed in a named appearance/density contract |
@@ -101,7 +101,8 @@ report replaces that review.
 node --test scripts/api-report.test.mjs scripts/release-baseline.test.mjs
 ```
 
-Fixtures cover declaration aliases/re-exports, required direct members, primitive
+Fixtures cover declaration aliases/re-exports (including shared-binding diamonds
+and distinct-binding ambiguity), required direct properties/methods, primitive
 and literal narrowing, raw complex-type evidence, formatting-only edits, CSS
 exports/tokens, source/escaping/missing declaration rejection, canonical density
 resets, release selection, missing tags/publications/builds, checksum-failure

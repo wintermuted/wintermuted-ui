@@ -53,6 +53,37 @@ test("follows imported local re-exports and preserves renamed internal implement
   assert.ok(result.findings.every(row => row.kind === "declaration-review"));
 });
 
+test("deduplicates diamond re-exports by binding while retaining genuinely ambiguous export-stars", () => {
+  const contract = different => reactContract({
+    "./index.d.ts": 'export * from "./a.js"; export * from "./b.js";',
+    "./a.d.ts": 'export { Value } from "./value.js";',
+    "./b.d.ts": different ? "export declare const Value: string;" : 'export { Value } from "./value.js";',
+    "./value.d.ts": "export declare const Value: string;",
+  });
+  const same = contract(false);
+  assert.deepEqual(compareContracts(same, same, "ui-react").gaps, []);
+  const different = contract(true);
+  assert.match(compareContracts(same, different, "ui-react").gaps.join("\n"), /ambiguous export-star Value/);
+  const removed = reactContract({ "./index.d.ts": "export {};" });
+  assert.ok(compareContracts(same, removed, "ui-react").findings.some(row =>
+    row.kind === "symbol-removed" && row.subject === ".: Value"));
+});
+
+test("flags newly required methods in interfaces and object aliases without calling return types narrowing", () => {
+  const before = reactContract({ "./index.d.ts": `
+    export interface Props { onDone?(): void; optional?(): void; tone(): "a" | "b"; }
+    export type Options = { run?(): void; };` });
+  const after = reactContract({ "./index.d.ts": `
+    export interface Props { onDone(): void; optional?(): void; tone(): "a"; added(): void; }
+    export type Options = { run(): void; added(): void; optional?(): void; };` });
+  const result = compareContracts(before, after, "ui-react");
+  assert.deepEqual(result.findings.filter(row => row.kind === "direct-member-required").map(row => row.subject), [
+    "./index.d.ts: Props.onDone", "./index.d.ts: Props.added",
+    "./index.d.ts: Options.run", "./index.d.ts: Options.added",
+  ]);
+  assert.ok(!result.findings.some(row => row.kind === "literal-type-narrowed"));
+});
+
 test("does not mistake formatting or comments for API changes or widening for narrowing", () => {
   const before = reactContract({ "./index.d.ts": 'export interface Props { x?: "a"; y: string; }' });
   const formatted = reactContract({ "./index.d.ts": '/* doc */\nexport interface Props {\n x?: "a";\n y: string;\n}' });
@@ -209,12 +240,13 @@ test("writes complete review reports without gating on detected breaks and escap
   const root = directory(t);
   const report = { schemaVersion: 1, revision: "a".repeat(40), packages: [{
     project: "ui-react", status: "reported", baseline: { tag: "ui-react@1.0.0", revision: "b".repeat(40) },
-    gaps: [], findings: [{ kind: "symbol-removed", subject: "<script>|`bad`\nline" }], declarationChanges: [],
+    gaps: [], findings: [{ kind: "symbol-removed", subject: "<script><SCRIPT>|`bad`\nline" }], declarationChanges: [],
   }] };
   assert.equal(writeReport(report, root, null), 0);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "report.json"), "utf8")), report);
   assert.match(markdown(report), /not a TypeScript compatibility proof/);
-  assert.doesNotMatch(markdown(report), /<script>/);
+  assert.doesNotMatch(markdown(report), /<script>/i);
+  assert.match(markdown(report), /&lt;script&gt;&lt;SCRIPT&gt;&#124;&#96;bad&#96;<br>line/);
 });
 
 test("loads verified tarballs without executing package scripts and rejects unsafe archive paths", async t => {
