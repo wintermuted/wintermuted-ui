@@ -4,7 +4,7 @@ import { createMermaidRenderer } from "@wintermuted/ui-mermaid";
 import { icons } from "lucide";
 import "@wintermuted/ui-prism/styles/prism.css";
 
-const profile = document.querySelector<HTMLScriptElement>("script[data-icons][data-prism]");
+const profile = document.querySelector<HTMLElement>("[data-runtime-integrations]");
 const renderer = createMermaidRenderer();
 const highlighter = profile?.dataset.prism === "true" ? initPrism() : undefined;
 let renderedTheme: string | undefined;

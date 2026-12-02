@@ -58,8 +58,9 @@ test("packed runtime adapters expose SSR-safe ESM, declarations and self-contain
       // @ts-expect-error Only the documented light/dark theme contract is accepted.
       createMermaidRenderer({ theme: "default" });
     `);
+    const typescriptManifest = createRequire(import.meta.url).resolve("typescript/package.json");
     execFileSync(process.execPath, [
-      createRequire(import.meta.url).resolve("typescript/bin/tsc"),
+      resolve(typescriptManifest, "..", JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc),
       "--noEmit", "--strict", "--target", "ES2022", "--module", "NodeNext",
       "--moduleResolution", "NodeNext", join(work, "consumer.mts"),
     ], { cwd: work, stdio: "inherit" });

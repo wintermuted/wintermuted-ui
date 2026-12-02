@@ -121,7 +121,9 @@ export async function stageRuntime(project) {
       },
     }],
   });
-  const typescript = require.resolve("typescript/bin/tsc");
+  const typescriptManifest = require.resolve("typescript/package.json");
+  const typescript = resolve(dirname(typescriptManifest),
+    JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc);
   execFileSync(process.execPath, [typescript, "--project", join(source, "tsconfig.json")], { stdio: "inherit" });
   for (const filename of runtimeDocuments(source)) {
     cpSync(join(source, filename), join(output, filename));

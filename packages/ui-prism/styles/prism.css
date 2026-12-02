@@ -1,6 +1,12 @@
 /* Syntax only: ui-theme owns code-block layout, spacing and typography. */
 .wm-prism .token {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: none;
+  font: inherit;
+  white-space: inherit;
   text-shadow: none;
 }
 

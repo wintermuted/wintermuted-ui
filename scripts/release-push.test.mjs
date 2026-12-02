@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { pushRelease } from "./release-push.mjs";
+import { runtimeProjects } from "./public-packages.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "wm-release-push-"));
@@ -57,6 +58,24 @@ test("release push preserves newer main changes and immutable prepared tags/chec
 test("release push fast-forwards when main has not moved", (t) => {
   const { cwd, git, state } = fixture(t);
   assert.equal(pushRelease(state, cwd), state.commit);
+  assert.equal(git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0], state.commit);
+});
+
+test("the standalone copied reconciliation helper atomically pushes all runtime tags", t => {
+  const { cwd, git, state } = fixture(t);
+  for (const project of runtimeProjects) {
+    git("tag", `${project}@0.1.0`);
+    state.projectsVersionData[project] = { newVersion: "0.1.0" };
+  }
+  mkdirSync(join(cwd, ".nx"));
+  writeFileSync(join(cwd, ".git", "info", "exclude"), ".nx/\n");
+  writeFileSync(join(cwd, ".nx", "release-state.json"), JSON.stringify(state));
+  const helper = join(cwd, "..", "release-push.mjs");
+  copyFileSync(new URL("./release-push.mjs", import.meta.url), helper);
+  execFileSync(process.execPath, [helper], { cwd, stdio: "pipe" });
+  for (const [project, data] of Object.entries(state.projectsVersionData)) {
+    assert.equal(git("ls-remote", "origin", `refs/tags/${project}@${data.newVersion}`).split(/\s/)[0], state.commit);
+  }
   assert.equal(git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0], state.commit);
 });
 

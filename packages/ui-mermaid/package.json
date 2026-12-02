@@ -30,7 +30,8 @@
   },
   "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
   "dependencies": {
-    "@wintermuted/ui-theme": "^2.3.0"
+    "@wintermuted/ui-theme": "^2.3.0",
+    "type-fest": "^4.41.0"
   },
   "peerDependencies": {
     "mermaid": "^11.0.0"

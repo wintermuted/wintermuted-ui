@@ -151,7 +151,8 @@ export function renderPage(html, file, site) {
     vendors: "",
     scripts: [
       profile.runtime ? '<script src="/showcase.js?v=10"></script>' : "",
-      profile.icons || profile.prism ? `<script type="module" src="/examples/runtime-integrations.ts" data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></script>` : "",
+      profile.icons || profile.prism ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
+    <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
     ].filter(Boolean).join("\n    "),
     ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": "</div>" } : {}),

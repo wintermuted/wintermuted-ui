@@ -40,6 +40,8 @@ renderer.destroy();
 ```
 
 Mermaid `^11.0.0` is a **required peer** in the npm ESM entry, not bundled there.
+The adapter declares `type-fest` as a dependency because Mermaid 11 exposes it
+through its public declarations without declaring it as a production dependency.
 The theme is a dependency but is never automatically imported.
 
 ## Self-contained classic script

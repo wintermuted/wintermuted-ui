@@ -191,8 +191,11 @@ test("local adapter initialization replaces vendor globals while classic page sc
   assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
-  assert.equal(adapters.dataset.icons, "true");
-  assert.equal(adapters.dataset.prism, "true");
+  assert.equal(adapters.hasAttribute("data-icons"), false);
+  const profile = gallery.window.document.querySelector("[data-runtime-integrations]");
+  assert.equal(profile.hidden, true);
+  assert.equal(profile.dataset.icons, "true");
+  assert.equal(profile.dataset.prism, "true");
   assert.ok(sources.every(source => !/^https?:/.test(source)), "Vendors must be local workspace dependencies");
   gallery.window.close();
   const modal = render("modal.html");

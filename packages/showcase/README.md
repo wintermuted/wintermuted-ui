@@ -6,6 +6,11 @@ Run `npm ci` from the repository root, then `npm run showcase:serve`. The site r
 
 CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs allow the same output to run under production `/showcase/` and nested PR previews without rebuilding.
 
+Runtime feature flags live on a persistent hidden HTML element, not on module
+script tags that Vite replaces during production builds. CI runs
+`browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
+against the existing compiled showcase to cover initialization and token styling.
+
 ## Agent-readable documentation
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.

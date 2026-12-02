@@ -1,3 +1,4 @@
+/// <reference path="./vendor.d.ts" />
 import type Prism from "prismjs";
 
 export type Grammar = Prism.Grammar;
@@ -24,6 +25,14 @@ function escapeSource(source: string): string {
   return source.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function elementLanguage(element: Element): string {
+  for (let current: Element | null = element; current; current = current.parentElement) {
+    const language = /\blang(?:uage)?-([\w-]+)\b/i.exec(current.getAttribute("class") ?? "");
+    if (language) return language[1].toLowerCase();
+  }
+  return "none";
+}
+
 function createHighlighter(prism: typeof Prism): PrismHighlighter {
   const highlight: PrismHighlighter["highlight"] = (source, language) => {
     const normalized = language.trim().toLowerCase();
@@ -39,7 +48,7 @@ function createHighlighter(prism: typeof Prism): PrismHighlighter {
 
   const highlightElement: PrismHighlighter["highlightElement"] = (element, language) => {
     const source = element.textContent ?? "";
-    const result = highlight(source, language ?? prism.util.getLanguage(element));
+    const result = highlight(source, language ?? elementLanguage(element));
     if (result.status === "highlighted") {
       element.innerHTML = result.html;
       element.classList.add("wm-prism");
@@ -54,7 +63,7 @@ function createHighlighter(prism: typeof Prism): PrismHighlighter {
     highlight,
     highlightElement,
     highlightAll(root) {
-      const elements = Array.from(root.querySelectorAll("code"));
+      const elements = Array.from(root.querySelectorAll<Element>("code"));
       if ("matches" in root && typeof root.matches === "function" && root.matches("code")) {
         elements.unshift(root as Element);
       }

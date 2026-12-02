@@ -53,6 +53,10 @@ jobs:
       - name: Preview Nx Release without publishing
         run: npm run release -- --dry-run
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify runtime adapters in the built showcase
+        run: node --test browser-tests/runtime-integrations.test.js
+        env:
+          WM_RUNTIME_BUILT_SITE: "true"
       - name: Check Storybook keyboard interactions and accessibility
         run: npm run test:storybook
       - run: npm run test:browser
