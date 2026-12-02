@@ -1,8 +1,37 @@
 # Release runbook
 
-Nx Release owns package versions, dependency-range updates, changelogs, npm publication, and GitHub releases. The checked-in workflow releases `ui-theme`, `ui-react`, `ui-react-select`, and `showcase` independently after compatibility checks. It publishes the three public packages to npm; the private root, Storybook, and showcase are never published to npm.
+Nx Release owns package versions, dependency-range updates, changelogs, npm publication, and GitHub releases. The checked-in workflow independently releases the six public packages below and `showcase` after compatibility checks. The private root, Storybook, and showcase are never published to npm.
 
 This guide includes the original 1.0 split and the later standalone select package. A manifest version or successful Pages deployment is not evidence that a package has been published.
+
+### Framework-neutral runtime packages
+
+The public release set also includes `ui-lucide`, `ui-prism`, and `ui-mermaid`,
+independently versioned from the theme, React packages, and each other.
+`scripts/public-packages.mjs` lists the shared publication identities and staged
+roots. Their initial release uses explicit Nx `firstRelease` at 0.1.0 and the
+parent of the package-introduction commit as changelog baseline, without
+fabricating historical release tags.
+
+CI stages them through `scripts/stage-runtime.mjs` after version preparation.
+Published content includes ESM/declarations, self-contained classic scripts,
+local runtime assets, and bundled upstream license notices. npm ESM keeps
+upstream vendors as peers. The runtime adapter build must not bundle peers into
+its ESM entry, inject CSS, or fetch remote grammars. Generic CSS remains in
+`ui-theme`.
+
+Configure npm trusted publishing separately for **each** new package on the Auto
+Release workflow/environment, or provision an authorized initial-publication
+token through the existing secret mechanism. Existing theme/React authorization
+does not grant these package names. Source implementation does not prove registry
+availability; do not migrate external applications until publication is verified.
+
+Publication inspection/recovery, API reports, npm tarball attachment, and sealed
+showcase identity include these packages. New snapshots verify every listed
+public artifact; existing sealed snapshots without these packages remain valid
+and immutable. Standalone bundle size evidence is collected separately from
+existing reviewed core budgets; establish reviewed adapter budgets from actual
+CI evidence rather than inventing baselines.
 
 ## Release identities and artifacts
 
@@ -11,6 +40,9 @@ This guide includes the original 1.0 split and the later standalone select packa
 | `@wintermuted/ui-theme` | `packages/ui-theme/package.json` | CSS, the CSS-loading root, README, and license | `ui-theme@X.Y.Z` |
 | `@wintermuted/ui-react` | `packages/ui-react/package.json` | Staged ESM, declarations, manifest, README, and license | `ui-react@X.Y.Z` |
 | `@wintermuted/ui-react-select` | `packages/ui-react-select/package.json` | Staged MultiSelect ESM, declarations, manifest, README, and license | `ui-react-select@X.Y.Z` |
+| `@wintermuted/ui-lucide` | `packages/ui-lucide/package.json` | Staged ESM, declarations, bundled classic script and notices | `ui-lucide@X.Y.Z` |
+| `@wintermuted/ui-prism` | `packages/ui-prism/package.json` | Staged ESM, declarations, scoped CSS, bundled classic script and notices | `ui-prism@X.Y.Z` |
+| `@wintermuted/ui-mermaid` | `packages/ui-mermaid/package.json` | Staged ESM, declarations, bundled classic script and notices | `ui-mermaid@X.Y.Z` |
 | `@wintermuted/showcase` (private) | `packages/showcase/package.json` | GitHub release archive `showcase-X.Y.Z.tar.gz` containing `.nojekyll` and the static `showcase/` site | `showcase@X.Y.Z` |
 
 Versions are independent: a React-only change need not bump the theme. When the theme changes, Nx may also update the dependent React package and its required theme range. `preserveMatchingDependencyRanges` is disabled so an out-of-range major dependency update can be written instead of blocking release preparation.

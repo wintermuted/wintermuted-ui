@@ -6,10 +6,17 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { finalizeChangelogs } from "./release-changelog.mjs";
+import { runtimeProjects, publicProjects, releaseProjects } from "./public-packages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const version = JSON.parse(readFileSync(join(root, "packages", "ui-theme", "package.json"), "utf8")).version;
 const [major, minor, patch] = version.split(".").map(Number);
+function tagRuntimePackages(git, cwd) {
+  for (const project of runtimeProjects) {
+    const manifest = JSON.parse(readFileSync(join(cwd, "packages", project, "package.json"), "utf8"));
+    git("tag", `${project}@${manifest.version}`);
+  }
+}
 
 for (const [type, expected] of [
   ["feat", `${major}.${minor + 1}.0`],
@@ -32,6 +39,7 @@ for (const [type, expected] of [
     git("remote", "add", "origin", "https://github.com/wintermuted/wintermuted-ui.git");
     git("add", ".");
     git("commit", "--quiet", "-m", "chore: release fixture baseline");
+    tagRuntimePackages(git, cwd);
     git("tag", `v${version}`);
     const reactVersion = JSON.parse(readFileSync(join(cwd, "packages", "ui-react", "package.json"), "utf8")).version;
     git("tag", `ui-react@${reactVersion}`);
@@ -62,7 +70,7 @@ for (const [type, expected] of [
   });
 }
 
-test("package-local release documentation triggers a patch for every package without publishing", { timeout: 90000 }, (t) => {
+test("package-local changes patch existing packages and bootstrap runtime packages without publishing", { timeout: 90000 }, (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "wm-all-package-patch-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]) {
@@ -77,11 +85,11 @@ test("package-local release documentation triggers a patch for every package wit
   git("add", ".");
   git("commit", "--quiet", "-m", "chore: package baseline");
   const expected = {};
-  for (const project of ["ui-theme", "ui-react", "ui-react-select", "showcase"]) {
+  for (const project of releaseProjects) {
     const manifest = JSON.parse(readFileSync(join(cwd, "packages", project, "package.json"), "utf8"));
-    git("tag", `${project}@${manifest.version}`);
+    if (!runtimeProjects.includes(project)) git("tag", `${project}@${manifest.version}`);
     const [major, minor, patch] = manifest.version.split(".").map(Number);
-    expected[project] = `${major}.${minor}.${patch + 1}`;
+    expected[project] = runtimeProjects.includes(project) ? "0.1.0" : `${major}.${minor}.${patch + 1}`;
     const readme = join(cwd, "packages", project, "README.md");
     writeFileSync(readme, `${readFileSync(readme, "utf8")}\nPatch release after typed TSX migration.\n`);
   }
@@ -104,7 +112,7 @@ test("package-local release documentation triggers a patch for every package wit
   assert.match(outputs, /^released=true$/m);
   assert.match(outputs, /^theme_released=true$/m);
   assert.match(outputs, /^showcase_released=true$/m);
-  assert.match(outputs, /^projects=ui-theme,ui-react,ui-react-select$/m);
+  assert.deepEqual(new Set(outputs.match(/^projects=(.*)$/m)[1].split(",")), new Set(publicProjects));
   assert.match(output, /Skipped publishing packages/);
 });
 
@@ -132,6 +140,7 @@ test("independent releases filter publication, advance changelog baselines, and 
   }
   git("add", ".");
   git("commit", "--quiet", "-m", "chore: monorepo baseline");
+  tagRuntimePackages(git, cwd);
   git("tag", "ui-theme@0.22.0");
   const initialBaseline = git("rev-parse", "HEAD");
   writeFileSync(themePath, currentTheme);
@@ -147,11 +156,11 @@ test("independent releases filter publication, advance changelog baselines, and 
   const state = JSON.parse(readFileSync(join(cwd, ".nx", "release-state.json"), "utf8"));
   assert.equal(state.projectsVersionData["ui-theme"].newVersion, "1.0.0");
   assert.equal(state.projectsVersionData["ui-react"].newVersion, "1.0.0");
-  assert.deepEqual(state.baselines, { "ui-theme": initialBaseline, "ui-react": initialBaseline, "ui-react-select": initialBaseline, showcase: initialBaseline });
+  assert.deepEqual(state.baselines, Object.fromEntries(releaseProjects.map(project => [project, initialBaseline])));
   assert.equal(state.projectsVersionData["ui-react-select"].newVersion, "0.1.0");
   const outputs = readFileSync(outputPath, "utf8");
   assert.match(outputs, /^theme_released=true$/m);
-  assert.match(outputs, /^projects=ui-theme,ui-react,ui-react-select$/m);
+  assert.deepEqual(new Set(outputs.match(/^projects=(.*)$/m)[1].split(",")), new Set(publicProjects));
   assert.match(outputs, /^tags=.*ui-theme@1\.0\.0.*ui-react@1\.0\.0.*ui-react-select@0\.1\.0.*showcase@0\.1\.0$/m);
   assert.equal(git("tag", "--list", "ui-react@0.0.0"), "");
   assert.equal(git("rev-list", "-n", "1", "ui-theme@1.0.0"), state.commit);
@@ -172,7 +181,7 @@ test("independent releases filter publication, advance changelog baselines, and 
   assert.match(reactOutputs, /^projects=ui-react$/m);
   assert.equal(JSON.parse(readFileSync(themePath, "utf8")).version, "1.0.0");
   const firstReactState = JSON.parse(readFileSync(join(cwd, ".nx", "release-state.json"), "utf8"));
-  assert.deepEqual(firstReactState.baselines, { "ui-theme": state.commit, "ui-react": state.commit, "ui-react-select": state.commit, showcase: state.commit });
+  assert.deepEqual(firstReactState.baselines, Object.fromEntries(releaseProjects.map(project => [project, state.commit])));
 
   writeFileSync(reactSource, `${readFileSync(reactSource, "utf8")}\n// Second React-only release fixture\n`);
   git("add", ".");
@@ -239,6 +248,7 @@ test("select bootstraps at 0.1.0 and releases independently with showcase depend
   git("remote", "add", "origin", "https://github.com/wintermuted/wintermuted-ui.git");
   git("add", ".");
   git("commit", "--quiet", "-m", "chore: package baseline");
+  tagRuntimePackages(git, cwd);
   for (const project of ["ui-theme", "ui-react", "showcase"]) {
     const manifest = JSON.parse(readFileSync(join(cwd, "packages", project, "package.json"), "utf8"));
     git("tag", `${project}@${manifest.version}`);
@@ -290,6 +300,7 @@ test("showcase bootstraps at 0.1.0, releases independently, and follows dependen
   writeFileSync(join(cwd, "packages", "showcase", "CHANGELOG.md"), "# Changelog\n");
   git("add", ".");
   git("commit", "--quiet", "-m", "chore: package baseline");
+  tagRuntimePackages(git, cwd);
   const baseline = git("rev-parse", "HEAD");
   const [reactMajor, reactMinor, reactPatch] = JSON.parse(
     readFileSync(join(cwd, "packages", "ui-react", "package.json"), "utf8")

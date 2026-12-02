@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
 import { inspectPublication } from "./release-publication.mjs";
+import { publicProjects } from "./public-packages.mjs";
 
 export async function sealDocumentation(root, {
   inspect = inspectPublication,
@@ -18,7 +19,7 @@ export async function sealDocumentation(root, {
   const tag = `showcase@${version}`;
   const revision = execFileSync("git", ["rev-parse", `${tag}^{commit}`], { cwd: root, encoding: "utf8" }).trim();
   assert.equal(revision, identity.sourceRevision, "Showcase tag must identify the archived source");
-  for (const project of ["ui-theme", "ui-react", "ui-react-select"]) {
+  for (const project of publicProjects.filter(project => identity.packages[`@wintermuted/${project}`])) {
     const name = `@wintermuted/${project}`;
     const data = identity.packages[name];
     const published = await inspect(name, data.version);

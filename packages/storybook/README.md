@@ -132,6 +132,14 @@ The Accessibility panel supports manual inspection. The [automated checks](#auto
 
 ## CSS-only examples
 
+The separate **Integrations / Runtime adapters** stories demonstrate the public
+framework-neutral Lucide, Prism, and Mermaid packages. These use explicit npm
+initialization and production adapter CSS, not showcase globals or production
+React wrappers. Examples live under `src/integrations`, outside the public React
+component catalog. The caller observes toolbar theme changes and requests diagram
+rerenders. Standalone script-tag usage is documented in each adapter README and
+the matching showcase pages.
+
 The **CSS-only** group documents existing theme surfaces without public React
 counterparts: **Tags** (neutral/accent metadata and a native linked reference),
 **Empty state** (first use and no-results recovery), and **Code block** (plain

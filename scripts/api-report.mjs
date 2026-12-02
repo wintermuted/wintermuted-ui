@@ -9,8 +9,9 @@ import { designTokenFiles } from "./export-design-tokens.mjs";
 import { latestPublicReleaseTag } from "./release-baseline.mjs";
 import { inspectPublication } from "./release-publication.mjs";
 import { walk } from "./source-inspection.mjs";
+import { publicProjects, runtimeProjects } from "./public-packages.mjs";
 
-export const projects = ["ui-theme", "ui-react", "ui-react-select"];
+export const projects = publicProjects;
 const json = text => JSON.parse(text);
 const normalized = node => JSON.stringify(node, (key, value) =>
   ["start", "end", "loc", "extra", "comments", "leadingComments", "trailingComments", "innerComments"].includes(key)
@@ -85,6 +86,7 @@ export function readContract(root, project) {
   };
   const entries = {};
   for (const [name, targets] of Object.entries(exports)) {
+    if (typeof targets === "string" && /\.(?:css|js)$/.test(targets)) continue;
     assert.ok(typeof targets?.types === "string", `Missing direct declaration export: ${name}`);
     entries[name] = targets.types;
     visit(targets.types);
@@ -341,12 +343,20 @@ export async function generateReport({ root = process.cwd(), baseline = publishe
   const report = { schemaVersion: 1, revision: git("rev-parse", "HEAD"),
     sourceDirty: Boolean(git("status", "--porcelain", "--untracked-files=no")), packages: [] };
   for (const project of projects) {
+    if (runtimeProjects.includes(project) && !existsSync(join(root, "packages", project, "package.json"))) continue;
     const result = { project, status: "inconclusive", baseline: null, findings: [], gaps: [], declarationChanges: [] };
     report.packages.push(result);
     // A package-level failure remains explicit evidence and does not erase the other package reports.
     try {
       const tag = latestPublicReleaseTag(project, root);
       if (!tag) {
+        if (runtimeProjects.includes(project)) {
+          const candidate = readContract(join(root, "dist/packages", project), project);
+          result.status = "reported";
+          result.candidateVersion = candidate.manifest.version;
+          result.findings.push({ kind: "new-package", subject: "Initial public package; no prior published API exists. Review the staged exports and declarations." });
+          continue;
+        }
         result.status = "baseline-missing";
         result.gaps.push("No reachable stable package release tag. Fetch full history/tags; no synthetic first-release baseline is used.");
         continue;

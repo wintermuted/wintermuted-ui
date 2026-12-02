@@ -22,6 +22,7 @@ function fixture(t) {
     "packages/showcase/src/examples/recipes",
     "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",
     "packages/ui-react-select/src", "packages/ui-react-select/package.json", "packages/ui-react-select/README.md",
+    "packages/ui-lucide/README.md", "packages/ui-prism/README.md", "packages/ui-mermaid/README.md",
     "packages/ui-theme/styles", "packages/ui-theme/index.css", "packages/ui-theme/package.json", "packages/ui-theme/README.md",
     "packages/storybook/src/stories"]) {
     const target = resolve(root, path);

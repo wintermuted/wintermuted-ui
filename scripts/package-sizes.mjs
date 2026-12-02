@@ -191,6 +191,9 @@ function peers(definition) {
 export function checkBoundary(definition, id, importer = "") {
   const normalized = `${importer}\n${id}`.replaceAll("\\", "/");
   const has = name => new RegExp(`(?:^|[\\n/])${name}(?:/|$)`).test(normalized);
+  for (const vendor of ["lucide", "prismjs", "mermaid", "@wintermuted/ui-lucide", "@wintermuted/ui-prism", "@wintermuted/ui-mermaid"]) {
+    if (has(vendor)) throw new Error(`${definition.id}: forbidden runtime adapter coupling: ${id} from ${importer}`);
+  }
   if (definition.kind !== "select" && (has("react-select") || has("@wintermuted/ui-react-select"))) {
     throw new Error(`${definition.id}: forbidden select coupling: ${id} from ${importer}`);
   }

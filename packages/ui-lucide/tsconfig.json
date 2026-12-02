@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "rootDir": "src",
+    "outDir": "../../dist/packages/ui-lucide/src",
+    "declaration": true,
+    "noEmitOnError": true,
+    "skipLibCheck": false,
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
+}

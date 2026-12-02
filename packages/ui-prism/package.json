@@ -1,0 +1,61 @@
+{
+  "name": "@wintermuted/ui-prism",
+  "version": "0.1.0",
+  "description": "Explicit, framework-neutral Prism syntax highlighting for Wintermuted UI.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": { "types": "./src/index.ts", "default": "./src/index.ts" },
+    "./standalone": { "types": "./src/standalone.ts", "default": "./src/standalone.ts" },
+    "./standalone/global.js": "./standalone/global.js",
+    "./styles/prism.css": "./styles/prism.css"
+  },
+  "files": ["src/**/*.js", "src/**/*.d.ts", "standalone/global.js", "standalone/licenses/NOTICES.txt", "styles", "README.md", "AGENTS.md", "LICENSE", "THIRD_PARTY_NOTICES"],
+  "scripts": {
+    "prepack": "node ../../scripts/block-react-source-pack.mjs"
+  },
+  "sideEffects": ["**/*.css", "./standalone/global.js"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
+    "directory": "packages/ui-prism"
+  },
+  "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
+  "dependencies": {
+    "@types/prismjs": "^1.26.5",
+    "@wintermuted/ui-theme": "^2.3.0"
+  },
+  "peerDependencies": {
+    "prismjs": "1.29.x"
+  },
+  "devDependencies": {
+    "prismjs": "~1.29.0"
+  },
+  "nx": {
+    "name": "ui-prism",
+    "tags": ["type:library"],
+    "release": {
+      "version": { "fallbackCurrentVersionResolver": "disk" }
+    },
+    "targets": {
+      "build": {
+        "command": "node scripts/stage-runtime.mjs ui-prism",
+        "outputs": ["{workspaceRoot}/dist/packages/ui-prism"]
+      },
+      "typecheck": {
+        "command": "tsc --project packages/ui-prism/tsconfig.json --noEmit"
+      },
+      "pack": {
+        "dependsOn": ["build"],
+        "command": "npm pack ./dist/packages/ui-prism"
+      },
+      "nx-release-publish": {
+        "executor": "@nx/js:release-publish",
+        "dependsOn": ["build"],
+        "options": { "packageRoot": "dist/packages/ui-prism" }
+      }
+    }
+  }
+}

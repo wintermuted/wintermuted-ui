@@ -58,6 +58,18 @@ jobs:
       - run: npm run test:browser
       - name: Verify packed packages, copied starter builds and SSR hydration, and bundler/NodeNext consumers
         run: npm run test:consumers -- --react-major=${{ matrix.react }}
+      - name: Verify packed runtime adapters and standalone browser scripts
+        run: node --test tests/runtime-packed.test.mjs
+      - name: Retain verified runtime distributions for review and local consumers
+        if: matrix.react == 19
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-adapter-packages-${{ github.sha }}
+          path: |
+            dist/packages/ui-lucide
+            dist/packages/ui-prism
+            dist/packages/ui-mermaid
+          if-no-files-found: error
       - name: Verify pinned published packages in an isolated rendered, declaration and bundler consumer
         if: matrix.react == 19
         env:

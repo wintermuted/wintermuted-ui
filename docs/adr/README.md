@@ -73,3 +73,4 @@ from local Git history, not inferred approval dates.
 | [0010](0010-css-authoritative-design-token-exports.md) | Accepted | 2026-12-01 | Generate one-way design-token exports from canonical CSS |
 | [0011](0011-portable-skill-and-isolated-published-consumers.md) | Accepted | 2026-12-01 | Distribute a portable skill and verify isolated published consumers |
 | [0012](0012-reviewable-public-api-change-reports.md) | Proposed | This change | Report bounded public API changes against published release contracts |
+| [0013](0013-framework-neutral-runtime-adapters.md) | Proposed | This change | Isolate framework-neutral runtime adapters with npm and standalone delivery |

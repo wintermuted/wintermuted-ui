@@ -17,7 +17,9 @@
       "{workspaceRoot}/package.json",
       "{workspaceRoot}/package-lock.json",
       "{workspaceRoot}/nx.json",
-      "{workspaceRoot}/scripts/stage-react.mjs"
+      "{workspaceRoot}/scripts/stage-react.mjs",
+      "{workspaceRoot}/scripts/stage-runtime.mjs",
+      "{workspaceRoot}/scripts/public-packages.mjs"
     ]
   },
   "targetDefaults": {
@@ -40,7 +42,7 @@
     }
   },
   "release": {
-    "projects": ["ui-theme", "ui-react", "ui-react-select", "showcase"],
+    "projects": ["ui-theme", "ui-react", "ui-react-select", "ui-lucide", "ui-prism", "ui-mermaid", "showcase"],
     "projectsRelationship": "independent",
     "releaseTag": {
       "pattern": "{projectName}@{version}"

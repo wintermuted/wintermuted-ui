@@ -185,16 +185,15 @@ test("project gallery exposes consumer sites and evidence without client-side re
   dom.window.close();
 });
 
-test("shared vendors stay before page dependencies and runtime, and local head content survives", () => {
+test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.ok(sources[0].includes("prism-core"));
-  assert.ok(sources[1].includes("prism-autoloader"));
-  assert.ok(sources[2].includes("mermaid"));
-  assert.ok(sources[3].includes("lucide"));
-  assert.equal(sources[4], "/showcase.js?v=10");
-  assert.equal(sources[5], "/examples/docs-versions.js");
-  assert.equal(sources[6], "inline");
+  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "inline"]);
+  const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
+  assert.equal(adapters.type, "module");
+  assert.equal(adapters.dataset.icons, "true");
+  assert.equal(adapters.dataset.prism, "true");
+  assert.ok(sources.every(source => !/^https?:/.test(source)), "Vendors must be local workspace dependencies");
   gallery.window.close();
   const modal = render("modal.html");
   assert.ok(Array.from(modal.window.document.head.querySelectorAll("style")).some((style) => style.textContent.includes(".modal-demo-wrap")));

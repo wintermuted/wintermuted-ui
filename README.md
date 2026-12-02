@@ -23,6 +23,9 @@ cases, compressed transfer sizes, and reviewed finite headroom.
 | `packages/ui-theme` | `ui-theme` | Published `@wintermuted/ui-theme` CSS/JS package |
 | `packages/ui-react` | `ui-react` | Existing React components and declarations, extracted into a separate package |
 | `packages/ui-react-select` | `ui-react-select` | Independently published react-select adapter and declarations |
+| `packages/ui-lucide` | `ui-lucide` | Optional framework-neutral icons, npm ESM and bundled classic scripts |
+| `packages/ui-prism` | `ui-prism` | Optional highlighting with local grammars and scoped syntax CSS |
+| `packages/ui-mermaid` | `ui-mermaid` | Optional explicit, strict diagram rendering |
 | `packages/showcase` | `showcase` | Private, versioned static documentation and React examples powered by Vite |
 | `packages/storybook` | `storybook` | Private React component playground and interactive documentation; not released |
 
@@ -71,6 +74,20 @@ npm run storybook:serve
 Open `http://127.0.0.1:6006`. [Storybook](packages/storybook/README.md) covers all exported React components with controls, generated docs, accessibility inspection, and light/dark switching. Compound Card and ListGroup primitives are documented together with dedicated slot examples. It complements the showcase without replacing its pages. The Pages workflow publishes Storybook alongside the showcase, and CI retains a downloadable `storybook-static` artifact. Storybook remains private and is not independently released or published to npm.
 
 ## Package usage
+
+The optional [Lucide](packages/ui-lucide/README.md),
+[Prism](packages/ui-prism/README.md), and [Mermaid](packages/ui-mermaid/README.md)
+adapters support npm and self-contained classic scripts without adding vendor
+dependencies to the theme or core React. Their source manifests are not proof
+of npm availability; verify publication before migrating external applications.
+Load CSS and initialize explicitly. See each package's consumer guide for peers,
+standalone globals, local assets, and failure handling.
+
+The existing local-link helper remains CSS-only. For runtime adapters, consume
+the compiled `dist/packages/ui-*` output downloaded from CI, never a link to the
+TypeScript source workspace. Link/install that staged directory and provide its
+declared upstream peer; copy its `standalone` directory intact for plain HTML.
+Local builds, lint and typechecks remain CI-owned.
 
 For complete external application baselines, copy a [minimal consumer starter](starters/README.md)
 for CSS-only, client React, or Node SSR. Each includes its own entry files and

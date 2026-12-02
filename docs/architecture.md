@@ -39,6 +39,25 @@ For implementation detail, use the nested [theme architecture](../packages/ui-th
 
 ## CSS theme
 
+### Optional third-party runtimes
+
+`@wintermuted/ui-lucide`, `@wintermuted/ui-prism`, and
+`@wintermuted/ui-mermaid` are framework-neutral adapters with direct theme
+dependencies and vendor peers. They are not dependencies or re-exports of the
+theme, core React, or each other. `ui-react-select` remains the separate React
+adapter. Charts currently use plain SVG/DOM, not an installed charting runtime.
+
+Each runtime adapter ships compiled ESM/declarations for npm and a self-contained
+`standalone/global.js` classic script with bundled vendor notices. Scripts expose
+`WintermutedLucide`, `WintermutedPrism`, and `WintermutedMermaid`, respectively.
+Initialization and stylesheet loading are explicit. Prism grammars are local;
+Mermaid defaults to strict security. See [ADR 0013](adr/0013-framework-neutral-runtime-adapters.md)
+and the owning package READMEs for contracts.
+
+`scripts/stage-runtime.mjs` stages these packages separately from the React
+compiler: it bundles the browser transport, compiles ESM/declarations, and retains
+vendor notices. Build/typecheck/lint remain CI-owned.
+
 The theme root is deliberately small:
 
 ```text

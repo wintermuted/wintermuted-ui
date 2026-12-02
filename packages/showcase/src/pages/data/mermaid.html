@@ -37,7 +37,9 @@
 
         <h3>Setup</h3>
         <p>
-          Include Mermaid from CDN and initialize it after the page loads.
+          Install <code>@wintermuted/ui-mermaid</code> and its Mermaid peer, or copy
+          the package's self-contained <code>standalone/global.js</code>.
+          Rendering is explicit and defaults to strict security, not loose mode.
           For bundlers, deployment options, and advanced configuration, see
           <a href="https://mermaid.js.org/config/usage.html" target="_blank" rel="noopener">Usage</a>
           and
@@ -45,16 +47,14 @@
         </p>
         <div class="code-sample" data-lang="html">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block"><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"&gt;&lt;/script&gt;
+          <pre class="code-block"><code class="language-html">&lt;script src="./assets/ui-mermaid/standalone/global.js"&gt;&lt;/script&gt;
 &lt;script&gt;
-  if (typeof mermaid !== "undefined") {
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: "loose",
-      theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default"
-    });
-  }
-&lt;/script&gt;</code></pre>
+  const renderer = WintermutedMermaid.createMermaidRenderer();
+  renderer.render(document.querySelector(".mermaid")).catch(error =&gt; {
+    console.error(error); // The target retains readable source and an error.
+  });
+&lt;/script&gt;
+&lt;!-- npm: import { createMermaidRenderer } from "@wintermuted/ui-mermaid"; --&gt;</code></pre>
         </div>
         <hr>
 
@@ -105,16 +105,6 @@
     <!-- site:docs-close -->
 
     <!-- site:vendors -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <!-- site:scripts -->
-    <script>
-      if (typeof mermaid !== "undefined") {
-        mermaid.initialize({
-          startOnLoad: true,
-          securityLevel: "loose",
-          theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default"
-        });
-      }
-    </script>
   </body>
 </html>

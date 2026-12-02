@@ -14,6 +14,7 @@ test("sealing requires downloadable exact source artifacts and pins all document
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const repository = fileURLToPath(new URL("..", import.meta.url));
   for (const path of ["packages/ui-theme", "packages/ui-react", "packages/ui-react-select",
+    "packages/ui-lucide", "packages/ui-prism", "packages/ui-mermaid",
     "packages/showcase/package.json", "packages/showcase/src/examples/recipes",
     "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });

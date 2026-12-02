@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { withThemeBaseline } from "./release-baseline.mjs";
+import { runtimeProjects } from "./public-packages.mjs";
 
 function fixture(t, includeShowcase = true, includeSelect = true) {
   const cwd = mkdtempSync(join(tmpdir(), "wm-release-"));
@@ -20,6 +21,7 @@ function fixture(t, includeShowcase = true, includeSelect = true) {
     mkdirSync(join(cwd, "packages", "ui-react-select"), { recursive: true });
     writeFileSync(join(cwd, "packages", "ui-react-select", "package.json"), '{"version":"0.1.0"}');
   }
+
   if (includeShowcase) {
     mkdirSync(join(cwd, "packages", "showcase"), { recursive: true });
     writeFileSync(join(cwd, "packages", "showcase", "package.json"), '{"version":"0.1.0","private":true}');
@@ -28,6 +30,32 @@ function fixture(t, includeShowcase = true, includeSelect = true) {
   git("commit", "--quiet", "-m", "chore: initialize");
   return { cwd, git };
 }
+
+test("runtime packages bootstrap from their introduction without fake tags and then use independent release baselines", async t => {
+  const { cwd, git } = fixture(t);
+  git("tag", "ui-theme@2.3.0");
+  const parent = git("rev-parse", "HEAD");
+  for (const project of runtimeProjects) {
+    mkdirSync(join(cwd, "packages", project), { recursive: true });
+    writeFileSync(join(cwd, "packages", project, "package.json"), '{"version":"0.1.0"}');
+  }
+  git("add", ".");
+  git("commit", "--quiet", "-m", "feat: add runtime integrations");
+  await withThemeBaseline(async ({ baselines, firstRuntimeReleases }) => {
+    assert.deepEqual(firstRuntimeReleases, runtimeProjects);
+    for (const project of runtimeProjects) {
+      assert.equal(baselines[project], parent);
+      assert.equal(git("tag", "--list", `${project}@*`), "");
+    }
+  }, cwd);
+  const released = git("rev-parse", "HEAD");
+  for (const project of runtimeProjects) git("tag", `${project}@0.1.0`);
+  git("commit", "--quiet", "--allow-empty", "-m", "fix: later change");
+  await withThemeBaseline(async ({ baselines, firstRuntimeReleases }) => {
+    assert.deepEqual(firstRuntimeReleases, []);
+    for (const project of runtimeProjects) assert.equal(baselines[project], released);
+  }, cwd);
+});
 
 test("legacy baseline uses the latest reachable semver release and is removed after dry-run", async (t) => {
   const { cwd, git } = fixture(t);

@@ -71,6 +71,26 @@ The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
 
+## Optional runtime integrations
+
+Icons, syntax highlighting, and diagrams consume `@wintermuted/ui-lucide`,
+`@wintermuted/ui-prism`, and `@wintermuted/ui-mermaid`. Their upstream runtime
+peers are declared directly here rather than supplied by CDN scripts or root
+hoisting. `src/examples/runtime-integrations.ts` owns page composition, theme
+rerender requests, and visible initialization errors; `public/showcase.js` remains
+the shared classic site runtime. It emits `wm-showcase-content` after dynamic
+content changes. Clipboard and gallery/lightbox behavior remain site-owned.
+
+The corresponding pages document npm and self-contained classic scripts.
+Prism-specific CSS belongs to its adapter; generic code-block/gallery CSS stays
+in the theme. Mermaid examples now use strict rendering rather than loose mode.
+Fonts/images remain application-owned external resources, not adapter dependencies.
+
+`browser-tests/runtime-integrations.test.js` runs the real workspace adapters
+without vendor CDN access. CI's packed-runtime suite additionally exercises
+classic scripts under nested hosting and records adapter/standalone transfer
+sizes. Build, lint and typecheck remain CI responsibilities.
+
 ## Releases
 
 The first release is `0.1.0`. Nx manages subsequent independent versions, `CHANGELOG.md`, and `showcase@X.Y.Z` Git tags. Direct releasable changes and version updates to the declared theme/React dependencies trigger showcase releases.

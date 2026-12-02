@@ -33,6 +33,13 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Plain HTML, server-rendered pages, or a non-React framework | `@wintermuted/ui-theme` | Load CSS and use theme tokens/classes. |
 | React application | `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM | Load CSS explicitly; import behavior from `ui-react`. |
 | React searchable-select consumer | `@wintermuted/ui-react-select`, `@wintermuted/ui-theme`, React, React DOM, and `react-select` | Import `MultiSelect` from `ui-react-select`; core ui-react is not required. |
+| Lucide icons in any framework | [`@wintermuted/ui-lucide`](../packages/ui-lucide/README.md), theme, and `lucide` | Supply an icon registry and enhance an explicit root; standalone bundles include the catalog. |
+| Syntax highlighting in any framework | [`@wintermuted/ui-prism`](../packages/ui-prism/README.md), theme, and `prismjs` | Initialize local grammars and load scoped syntax CSS explicitly. |
+| Mermaid diagrams in any framework | [`@wintermuted/ui-mermaid`](../packages/ui-mermaid/README.md), theme, and `mermaid` | Render explicitly with strict security; applications own theme rerenders. |
+
+The three runtime adapters also provide vendor-inclusive classic scripts for
+plain HTML. They do not require React or add vendors to core packages. Check
+their guides for delivery details and verify publication before installation.
 
 The React package depends on the theme, never the reverse. Theme 1.0 removes the old React subpaths rather than retaining forwarding shims; existing consumers must follow the migration guide.
 

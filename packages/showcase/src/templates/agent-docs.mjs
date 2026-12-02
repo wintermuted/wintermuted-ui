@@ -14,6 +14,9 @@ const guides = [
   ["theme", "packages/ui-theme/README.md", "CSS imports, tokens, and modular stylesheet dependencies"],
   ["react", "packages/ui-react/README.md", "React usage, component contracts, and examples"],
   ["select", "packages/ui-react-select/README.md", "MultiSelect installation and adapter contract"],
+  ["lucide", "packages/ui-lucide/README.md", "Framework-neutral icons: npm and standalone scripts"],
+  ["prism", "packages/ui-prism/README.md", "Explicit highlighting and local language grammars"],
+  ["mermaid", "packages/ui-mermaid/README.md", "Strict diagram rendering: npm and standalone scripts"],
   ["migration", "docs/migration-to-v1.md", "Removed exports and consumer migration"],
   ["recipes", "docs/recipes.md", "Task-oriented recipes with complete imports and application-owned state"],
 ];

@@ -7,7 +7,10 @@ function packageSummary(identity) {
       packageNames.some(name => !versionPattern.test(identity.packages?.[`@wintermuted/${name}`]?.version))) {
     throw new Error("Invalid documentation identity.");
   }
-  return packageNames.map(name => `${name} ${identity.packages[`@wintermuted/${name}`].version}`).join("; ");
+  const entries = Object.entries(identity.packages);
+  if (entries.some(([name, data]) => !/^@wintermuted\/(?:ui-[a-z-]+|showcase)$/.test(name) ||
+      !versionPattern.test(data?.version))) throw new Error("Invalid documentation package identity.");
+  return entries.map(([name, data]) => `${name.replace("@wintermuted/", "")} ${data.version}`).join("; ");
 }
 
 export function documentationPaths(href) {
@@ -29,8 +32,8 @@ export function releaseChoices(index, indexUrl) {
     if (snapshot.kind !== "release" || snapshot.sourceDirty !== false ||
         snapshot.releaseTag !== `showcase@${version}` ||
         snapshot.path !== `./showcase-${version}/showcase/llms.txt` || tags.has(snapshot.releaseTag) ||
-        packageNames.slice(0, 3).some(name => {
-          const entry = snapshot.packages[`@wintermuted/${name}`];
+        Object.entries(snapshot.packages).some(([name, entry]) => {
+          if (name === "@wintermuted/showcase") return false;
           return entry.registry !== "https://registry.npmjs.org" ||
             !/^[a-f0-9]{40}$/.test(entry.shasum) || !/^sha512-[A-Za-z0-9+/]+=*$/.test(entry.integrity);
         })) {
