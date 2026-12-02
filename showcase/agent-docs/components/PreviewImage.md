@@ -11,7 +11,7 @@ Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/packages/ui-react/src/components/PreviewImage.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/83fe64333cede034772ef7f51505838e2672e0f6/packages/ui-react/src/components/PreviewImage.tsx)
 
 ## Selection and dependencies
 
