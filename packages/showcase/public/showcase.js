@@ -324,6 +324,18 @@
 
     getThemeChoosers().forEach((chooser) => {
       chooser.disabled = false;
+      chooser.addEventListener("change", function () {
+        preference = normalize(chooser.value);
+        try {
+          if (preference === "system") localStorage.removeItem(key);
+          else localStorage.setItem(key, preference);
+        } catch (error) {
+          console.warn("Showcase theme preference could not be saved.", error);
+        }
+        update();
+      });
+      if (typeof HTMLElement.prototype.showPopover !== "function") return;
+      const labels = Array.from(chooser.labels ?? []);
       const wrapper = document.createElement("div");
       wrapper.className = "docs-theme-chooser";
       chooser.before(wrapper);
@@ -334,7 +346,7 @@
       trigger.id = `docs-theme-trigger-${menus.length}`;
       trigger.setAttribute("aria-haspopup", "menu");
       trigger.setAttribute("aria-expanded", "false");
-      const label = chooser.getAttribute("aria-label") || "Preview theme";
+      const label = labels.map(node => node.textContent.trim()).join(" ") || chooser.getAttribute("aria-label") || "Theme";
       const panel = document.createElement("div");
       panel.className = "docs-theme-menu";
       panel.id = `docs-theme-menu-${menus.length}`;
@@ -407,20 +419,10 @@
       const close = () => { if (panel.matches(":popover-open")) panel.hidePopover(); };
       window.addEventListener("resize", close);
       window.addEventListener("scroll", close, { capture: true, passive: true });
-      Array.from(chooser.labels ?? []).forEach((node) => { node.htmlFor = trigger.id; });
+      labels.forEach((node) => { node.htmlFor = trigger.id; });
       chooser.hidden = true;
       wrapper.append(trigger, panel);
       menus.push({ trigger, items, label });
-      chooser.addEventListener("change", function () {
-        preference = normalize(chooser.value);
-        try {
-          if (preference === "system") localStorage.removeItem(key);
-          else localStorage.setItem(key, preference);
-        } catch (error) {
-          console.warn("Showcase theme preference could not be saved.", error);
-        }
-        update();
-      });
     });
     update();
   }

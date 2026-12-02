@@ -95,7 +95,7 @@ test("vanilla demo pages retain scoped roots, copyable sample slots and standalo
       assert.equal(document.querySelectorAll('script[src="/component-demos.js"]').length, 1, page.file);
       assert.ok(document.querySelector('link[href="/styles/component-demos.css"]'), page.file);
       const scripts = [...document.scripts].map(script => script.getAttribute("src"));
-      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=15"), page.file);
+      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=16"), page.file);
       assert.equal(new Set(demos.map(demo => demo.id)).size, demos.length, page.file);
       for (const code of document.querySelectorAll("[data-demo-markup], [data-demo-script]")) {
         const id = code.dataset.demoMarkup ?? code.dataset.demoScript;
@@ -346,7 +346,7 @@ test("shared vendors stay before page dependencies and runtime, and local head c
   assert.ok(sources[1].includes("prism-autoloader"));
   assert.ok(sources[2].includes("mermaid"));
   assert.ok(sources[3].includes("lucide"));
-  assert.equal(sources[4], "/showcase.js?v=15");
+  assert.equal(sources[4], "/showcase.js?v=16");
   assert.equal(sources[5], "/examples/docs-versions.js");
   assert.equal(sources[6], "/examples/docs-search.js");
   assert.equal(sources[7], "inline");

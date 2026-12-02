@@ -241,7 +241,7 @@ export function renderPage(html, file, site) {
     ].join("\n    ") : "",
     scripts: [
       profile.icons ? '<script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" crossorigin></script>' : "",
-      profile.runtime ? '<script src="/showcase.js?v=15"></script>' : "",
+      profile.runtime ? '<script src="/showcase.js?v=16"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/docs-search.js"></script>' : "",
     ].filter(Boolean).join("\n    "),

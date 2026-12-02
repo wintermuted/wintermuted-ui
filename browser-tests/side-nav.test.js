@@ -246,9 +246,12 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
       await page.screenshot({ path: join(artifacts, "homepage-desktop-light.png"), fullPage: true, animations: "disabled" });
     }
     await page.getByLabel("Workspace name", { exact: true }).fill("A quieter workspace");
-    await page.getByRole("button", { name: "Preview theme: Auto", exact: true }).click();
+    const previewTheme = page.getByRole("button", { name: "Choose your appearance.: Auto", exact: true });
+    assert.deepEqual(await previewTheme.evaluate(node => [...node.labels].map(label => label.textContent)), ["Choose your appearance."]);
+    await previewTheme.click();
     await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
     assert.equal(await page.getByRole("button", { name: "Theme: Dark", exact: true }).isVisible(), true);
+    assert.equal(await page.getByRole("button", { name: "Choose your appearance.: Dark", exact: true }).isVisible(), true);
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.equal(await page.getByLabel("Workspace name", { exact: true }).inputValue(), "A quieter workspace");
     await page.setViewportSize({ width: 320, height: 800 });
@@ -299,6 +302,34 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
     assert.equal(await staticPage.locator(".docs-sidebar [aria-current=page]").textContent(), "Overview");
     assert.equal(await staticPage.locator(".docs-nav-filter").isVisible(), false);
     await plain.close();
+    const fallback = await browser.newContext({ colorScheme: "dark" });
+    await fallback.addInitScript(() => { delete HTMLElement.prototype.showPopover; });
+    await fallback.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    const fallbackPage = await fallback.newPage();
+    const fallbackErrors = [];
+    fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
+    await fallbackPage.goto(`${base}index.html`);
+    const nativeTheme = fallbackPage.getByRole("combobox", { name: "Theme", exact: true });
+    const nativePreview = fallbackPage.getByRole("combobox", { name: "Choose your appearance.", exact: true });
+    assert.equal(await nativeTheme.isVisible(), true);
+    assert.equal(await nativePreview.isVisible(), true);
+    assert.equal(await nativePreview.isEnabled(), true);
+    assert.equal(await fallbackPage.locator(".docs-theme-trigger, .docs-theme-menu").count(), 0);
+    assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark");
+    await nativePreview.selectOption("light");
+    assert.equal(await nativeTheme.inputValue(), "light");
+    assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "light");
+    assert.equal(await fallbackPage.evaluate(() => localStorage.getItem("wm-showcase-theme")), "light");
+    await fallbackPage.reload();
+    assert.equal(await nativePreview.inputValue(), "light");
+    await nativeTheme.selectOption("system");
+    assert.equal(await nativePreview.inputValue(), "system");
+    assert.equal(await fallbackPage.evaluate(() => localStorage.getItem("wm-showcase-theme")), null);
+    assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark");
+    await fallbackPage.emulateMedia({ colorScheme: "light" });
+    await fallbackPage.waitForFunction(() => document.documentElement.dataset.theme === "light");
+    assert.deepEqual(fallbackErrors, []);
+    await fallback.close();
   } finally {
     await browser?.close();
     await server.close();

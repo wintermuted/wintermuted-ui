@@ -123,6 +123,9 @@ Choosing Light or Dark saves that override; choosing Auto removes it and resumes
 live system appearance. The homepage preview chooser stays synchronized with
 the header chooser. JavaScript enhances both with an icon menu: a monitor for
 Auto, sun for Light, and moon for Dark appear in the trigger and every option.
+The enhanced trigger retains its associated visible label in its accessible
+name. Browsers without native Popover support retain enabled native selects,
+including preference persistence, synchronization and system appearance.
 The menu exposes its checked preference, supports arrow/Home/End navigation,
 letter navigation, Enter/Space selection, Escape dismissal and focus return,
 and uses the native popover top layer to avoid clipping in the header.
