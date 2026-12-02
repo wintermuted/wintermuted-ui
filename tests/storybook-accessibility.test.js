@@ -33,12 +33,12 @@ test("violations and malformed scans fail; incompletes retain actionable manual 
   assert.throws(() => reportAccessibility({ violations: [] }, "probe"), /invalid result/);
 });
 
-test("expanded coverage is bounded to unique canonical local component stories", () => {
+test("expanded coverage is bounded to unique canonical local component and integration stories", () => {
   const ids = accessibilityChecks.map(check => check.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(ids.length > 0 && ids.length <= 15, "Keep the additional matrix explicitly bounded");
   for (const check of accessibilityChecks) {
-    assert.match(check.id, /^components-[a-z]+--[a-z-]+$/);
+    assert.match(check.id, /^(?:components-[a-z]+--[a-z-]+|integrations-react-runtimes--editable)$/);
     assert.equal(typeof check.run, "function");
   }
 });

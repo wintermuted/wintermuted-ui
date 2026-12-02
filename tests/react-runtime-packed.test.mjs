@@ -92,6 +92,7 @@ for (const bundled of [false, true]) {
       writeFileSync(join(work, "index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><title>React runtimes</title>
         <div id="root">${markup}</div><script type="module" src="./entry.mjs"></script></html>`);
       writeFileSync(join(work, "entry.mjs"), `
+        import "@wintermuted/ui-react-prism/styles/prism.css";
         import {createElement} from "react";
         import {hydrateRoot} from "react-dom/client";
         import {App} from "./app.mjs";

@@ -160,7 +160,10 @@ test("independent releases filter publication, advance changelog baselines, and 
   assert.equal(state.projectsVersionData["ui-react-select"].newVersion, "0.1.0");
   const outputs = readFileSync(outputPath, "utf8");
   assert.match(outputs, /^theme_released=true$/m);
-  assert.deepEqual(new Set(outputs.match(/^projects=(.*)$/m)[1].split(",")), new Set(publicProjects));
+  assert.deepEqual(new Set(outputs.match(/^projects=(.*)$/m)[1].split(",")),
+    new Set(publicProjects.filter(project => project !== "ui-react-lucide")));
+  assert.equal(state.projectsVersionData["ui-react-lucide"].newVersion, null,
+    "React Lucide has no theme dependency and must not release for theme changes");
   assert.match(outputs, /^tags=.*ui-theme@1\.0\.0.*ui-react@1\.0\.0.*ui-react-select@0\.1\.0.*showcase@0\.1\.0$/m);
   assert.equal(git("tag", "--list", "ui-react@0.0.0"), "");
   assert.equal(git("rev-list", "-n", "1", "ui-theme@1.0.0"), state.commit);
@@ -181,7 +184,8 @@ test("independent releases filter publication, advance changelog baselines, and 
   assert.match(reactOutputs, /^projects=ui-react$/m);
   assert.equal(JSON.parse(readFileSync(themePath, "utf8")).version, "1.0.0");
   const firstReactState = JSON.parse(readFileSync(join(cwd, ".nx", "release-state.json"), "utf8"));
-  assert.deepEqual(firstReactState.baselines, Object.fromEntries(releaseProjects.map(project => [project, state.commit])));
+  assert.deepEqual(firstReactState.baselines, Object.fromEntries(releaseProjects.map(project =>
+    [project, project === "ui-react-lucide" ? initialBaseline : state.commit])));
 
   writeFileSync(reactSource, `${readFileSync(reactSource, "utf8")}\n// Second React-only release fixture\n`);
   git("add", ".");
