@@ -121,6 +121,12 @@ test("packed runtime adapters expose SSR-safe ESM, declarations and self-contain
       return route.continue();
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/preview/pr-123/index.html`);
+    assert.deepEqual(errors, [], "Standalone scripts must load without syntax or initialization errors");
+    assert.deepEqual(await page.evaluate(() => [
+      typeof globalThis.WintermutedLucide?.enhanceIcons,
+      typeof globalThis.WintermutedPrism?.initPrism,
+      typeof globalThis.WintermutedMermaid?.createMermaidRenderer,
+    ]), ["function", "function", "function"], "Each classic script must expose its documented global");
     assert.equal(await page.locator("svg, .token").count(), 0, "Loading a standalone script must not render");
     assert.deepEqual(await page.evaluate(() => globalThis.runtimeListeners), [], "Loading scripts must not register vendor listeners");
     await page.evaluate(() => { globalThis.lazyRenderer = WintermutedMermaid.createMermaidRenderer(); });

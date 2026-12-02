@@ -65,7 +65,7 @@ jobs:
       - name: Verify packed runtime adapters and standalone browser scripts
         run: node --test tests/runtime-packed.test.mjs
       - name: Retain verified runtime distributions for review and local consumers
-        if: matrix.react == 19
+        if: always() && matrix.react == 19
         uses: actions/upload-artifact@v4
         with:
           name: runtime-adapter-packages-${{ github.sha }}
