@@ -11,7 +11,7 @@ Native details attributes with `title` as summary; supports `open`, `onToggle` a
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/8737bcbdc9ecffb278fdc9b50f8f61cfc2171816/packages/ui-react/src/components/Accordion.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/cc93939dd27132fb3748934b8e35ab683d902056/packages/ui-react/src/components/Accordion.tsx)
 
 ## Selection and dependencies
 
