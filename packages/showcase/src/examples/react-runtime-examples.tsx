@@ -4,12 +4,13 @@ import { LucideIcon } from "@wintermuted/ui-react-lucide";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism";
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 import "@wintermuted/ui-prism/styles/prism.css";
+import "../styles/react-runtimes.css";
 
 export function ReactRuntimeExamples({ theme = "light" }: { theme?: "light" | "dark" }) {
   const id = useId();
   const [code, setCode] = useState("const answer: number = 42;");
   const [diagram, setDiagram] = useState("flowchart LR\n Source --> Package");
-  return <div>
+  return <div className="react-runtime-examples">
     <section aria-labelledby={`${id}-icons`}>
       <h2 id={`${id}-icons`}>Lucide icons</h2>
       <p><LucideIcon icon={Sun} aria-label="Daylight" /> Named icons render as React-owned SVG.</p>

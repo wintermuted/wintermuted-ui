@@ -51,7 +51,7 @@ mount and reruns on source/language changes. Obsolete async results are discarde
 Unknown languages remain plain text, not an error. Common local grammars are
 markup, CSS, clike, JavaScript, TypeScript, JSX, TSX, Bash, JSON, YAML.
 No CDN/autoloader, worker, or document-wide highlighting is used.
-The component owns only its code block. It uses generic `.code-block` theme CSS
+The component owns only its code block. It uses generic `.code-sample`/`.code-block` theme CSS
 and adapter-owned `.wm-prism` token CSS. Styling follows CSS variables.
 
 Do not pack the source workspace; Nx stages compiled ESM/declarations and the

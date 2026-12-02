@@ -13,8 +13,10 @@ export const accessibilityChecks = [
       await accessible(page, "optional React runtime components");
       const code = page.getByRole("textbox", { name: "Code source", exact: true });
       await code.fill("const updated: number = 7;");
-      await page.locator("code .token.keyword").waitFor();
-      assert.equal(await page.locator("pre code").textContent(), "const updated: number = 7;");
+      await page.waitForFunction(() => {
+        const code = document.querySelector(".code-block code");
+        return code?.textContent === "const updated: number = 7;" && code.querySelector(".token.keyword");
+      });
       const source = page.getByRole("textbox", { name: "Diagram source", exact: true });
       await source.fill("");
       await page.getByRole("alert").waitFor();

@@ -7,8 +7,9 @@ const { PrismCodeBlock } = await import("@wintermuted/ui-react-prism");
 
 test("PrismCodeBlock highlights locally and retains safe text when language changes", async () => {
   const source = "const message = '<script>alert(1)</script>';";
-  const { container, rerender } = render(h(PrismCodeBlock, { source, language: "javascript", "aria-label": "Example" }));
+  const { container, rerender } = render(h(PrismCodeBlock, { source, language: "javascript", className: "custom-sample", "aria-label": "Example" }));
   await waitFor(() => assert.ok(container.querySelector(".token.keyword")));
+  assert.ok(container.querySelector(".code-sample.custom-sample[data-lang='javascript']"));
   assert.equal(container.querySelector("code").textContent, source);
   assert.equal(container.querySelector("script"), null);
   rerender(h(PrismCodeBlock, { source: "<safe>", language: "missing-language" }));

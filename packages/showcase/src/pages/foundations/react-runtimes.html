@@ -2,10 +2,11 @@
 <html lang="en">
   <head>
     <!-- site:head -->
+    <link rel="stylesheet" href="/styles/react-runtimes.css" />
   </head>
   <body>
     <!-- site:docs-open -->
-    <main class="docs-main">
+    <main class="docs-main react-runtime-page">
       <header class="page-header">
         <h1>Optional React runtimes</h1>
         <p>Install icons, highlighting and diagrams independently. Core React includes none of these vendors.</p>
@@ -14,9 +15,9 @@
       <p>The default ESM entry uses separately installed peers, allowing shared runtimes and selected-icon tree shaking.
         Import from <code>/bundled</code> to include the vendor runtime without installing its peer.
         React stays external in both cases; these are module imports, not script-tag globals.</p>
-      <pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
+      <div class="code-sample" data-lang="tsx"><pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism/bundled";
-import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";</code></pre>
+import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";</code></pre></div>
       <p>Load styles explicitly. Bundled Prism includes a copy of the canonical token stylesheet at
         <code>@wintermuted/ui-react-prism/styles/prism.css</code>.
         Bundled icons include the full registry; prefer selected external imports for smaller applications.</p>

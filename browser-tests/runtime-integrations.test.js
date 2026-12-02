@@ -77,6 +77,11 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
       return svg && svg.id !== id && svg.closest("figure").getAttribute("aria-busy") === "false";
     }, diagramId);
     assert.equal(await page.getByRole("alert").count(), 0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload({ waitUntil: "networkidle" });
+    await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      "Optional React runtime documentation must fit a narrow viewport");
     assert.deepEqual(forbidden, []);
     assert.deepEqual(errors, []);
     await context.close();

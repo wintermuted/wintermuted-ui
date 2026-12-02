@@ -7,7 +7,7 @@ export interface PrismCodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>
   onError?: (error: Error) => void;
 }
 
-export function PrismCodeBlock({ source, language, onError, ...props }: PrismCodeBlockProps) {
+export function PrismCodeBlock({ source, language, onError, className, ...props }: PrismCodeBlockProps) {
   const [result, setResult] = useState<{ source: string; language: string; html?: string; error?: Error }>();
   const report = useRef(onError);
   useEffect(() => { report.current = onError; }, [onError]);
@@ -31,10 +31,10 @@ export function PrismCodeBlock({ source, language, onError, ...props }: PrismCod
     return () => { active = false; };
   }, [source, language]);
   const current = result?.source === source && result.language === language ? result : undefined;
-  const className = `language-${language.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")}`;
-  return <div {...props}>
+  const languageClassName = `language-${language.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")}`;
+  return <div {...props} className={["code-sample", className].filter(Boolean).join(" ")} data-lang={language}>
     <pre className="code-block"><code
-      className={`${className}${current?.html === undefined ? "" : " wm-prism"}`}
+      className={`${languageClassName}${current?.html === undefined ? "" : " wm-prism"}`}
       {...(current?.html === undefined ? { children: source } : { dangerouslySetInnerHTML: { __html: current.html } })}
     /></pre>
     {current?.error && <p role="alert">{current.error.message}</p>}
