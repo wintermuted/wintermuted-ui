@@ -11,7 +11,7 @@ Required `label` and `items: {id,label,content,disabled?}[]`; optional controlle
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/f7a9fb2f247e42ff0907d1d348cf309a7ea5c8f3/packages/ui-react/src/components/Tabs.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/a6620ef1b40ac09e4b0f299c9e10ceb2e18ce346/packages/ui-react/src/components/Tabs.tsx)
 
 ## Selection and dependencies
 
