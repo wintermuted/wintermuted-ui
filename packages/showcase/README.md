@@ -22,6 +22,16 @@ checks cover keyboard interactions and accessibility in both themes.
 The settings save button applies the theme's neutral modifier through `className`;
 CSS-only modifiers are not additional React `Button` variant values.
 
+`recipes.html#stress` mounts the same private `StressWorkspace` used by
+Storybook's Content stress narrow-container, dense-layout and nested-overlay
+scenarios. It combines 12 long-name invoices, compact search/sort actions and
+a native review Dialog with nested note/checklist Popovers. The 320px container
+wraps non-table content; the table's focusable responsive region intentionally
+scrolls horizontally. Drafts and local saves reset on remount. Long translations
+and isolated rem enlargement remain in the existing Storybook stories, not a
+document-wide font override in the showcase. See the
+[stress conditions and limits](../storybook/content-stress.md).
+
 The production [release index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) and structured `releases/index.json` list sealed snapshots at `releases/showcase-X.Y.Z/showcase/llms.txt`. Match the complete installed Wintermuted package combination. An adapter-only consumer can match its adapter/theme versions without requiring core; a consumer using all three must match all three. A missing match is not permission to treat latest source docs as release guidance.
 
 `agent-docs/component-catalog.md` and `agent-docs/component-catalog.json` add selection intent, package/import paths, required library props, peers, aggregate/modular CSS, accessibility obligations, alternatives, and actual Storybook examples for every core React component and the standalone MultiSelect adapter. Package exports, TypeScript signatures/interfaces, README contracts, and Storybook metadata are parsed from canonical sources; only intent, accessibility guidance, stylesheet ownership, alternatives, and optional showcase destinations live in `src/templates/component-catalog-data.mjs`. Generation fails on missing or stale coverage, unsupported signatures/inheritance, missing explicit story IDs, and unexported styles. Native/polymorphic props and react-select's delegated props are explicitly distinguished from required library props, not guessed. Storybook is a sibling deployment; standalone archives contain its links but not its files.

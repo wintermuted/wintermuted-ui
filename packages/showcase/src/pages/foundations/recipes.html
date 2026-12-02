@@ -13,7 +13,8 @@
       </header>
       <nav aria-label="Recipe workflows">
         <a href="#settings">Settings form</a> · <a href="#search">Searchable list</a> ·
-        <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a>
+        <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a> ·
+        <a href="#stress">Composition stress</a>
       </nav>
       <p>These examples use neutral demo data and do not contact a server. See the
         <a href="./agent-docs/recipes.md">canonical recipe guide and complete sources</a> for imports,
@@ -38,6 +39,15 @@
         <h3 id="confirmation-title">Destructive confirmation</h3>
         <p>Review the named target and consequences before deletion. Keep list or Escape cancels; successful deletion moves focus to the result.</p>
         <div id="confirmation-recipe"></div>
+      </section>
+      <section id="stress" class="react-doc-section" aria-labelledby="stress-title">
+        <h3 id="stress-title">Composition stress: narrow, dense and nested</h3>
+        <p>A 320px container combines long invoice names, compact controls and a modal with nested note/checklist popovers.
+          Search and sort records, then review a note using the keyboard. The table intentionally scrolls horizontally;
+          the page and toolbar should not. All drafts reset on remount.</p>
+        <p>Storybook's <strong>Recipes / Content stress</strong> also provides long illustrative translations
+          and measured rem-based text enlargement. The enlargement fixture is not browser text-only or page zoom.</p>
+        <div id="stress-recipe"></div>
       </section>
       <noscript>Enable JavaScript to run these React workflows. The recipe guide remains readable without JavaScript.</noscript>
     </main>

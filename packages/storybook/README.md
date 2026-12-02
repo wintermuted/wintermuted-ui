@@ -220,7 +220,14 @@ and retained draft values.
 
 **Recipes / Content stress** supplies long illustrative copy, a measured 200%
 rem-based text enlargement fixture, and a bounded 200-record document library.
-It reuses Composition / EmptyList. See the [content-stress guide](content-stress.md)
+It reuses Composition / EmptyList. **Narrow container / long records and actions**,
+**Dense layout / compact reconciliation**, and **Nested overlays / modal, note
+and checklist** share the showcase's 12-record review workspace. They exercise
+search/empty/reset, keyboard table scrolling and sorting, compact spacing without
+text reduction, retained drafts, modal focus containment and nested Popover
+dismissal/focus return. The combined overlay case runs at an actual 320px viewport;
+the separate container case measures 320px inside a wide Canvas.
+See the [content-stress guide](content-stress.md)
 for exact 320px reflow conditions, browser assertions, count-contrast regression,
 axe manual-review findings, and the distinction from real page/text-only zoom.
 The checks run with `npm run test:storybook`; existing IDs and visual matrices
@@ -297,7 +304,7 @@ because not every browser accessibility tree exposes it as a button. Other
 controls use accessible role/name waits and actual browser input, not synthesized
 DOM events. Every selected ID must exist as a local story in `index.json`.
 
-All three axe suites (`interactions`, `css-only`, `content-stress`) share
+The axe suites (`interactions`, `css-only`, `content-stress`, `composition-stress`) share
 `tests/accessibility.mjs`. It installs **one independent axe instance per preview
 document**, reuses it for settled-state scans, and restores the addon's instance
 without modifying its manual settings. Scans target `#storybook-root`, including

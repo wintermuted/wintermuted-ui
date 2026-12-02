@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useLayoutEffect, useState } from "react";
 import { Button, Checkbox, FieldGroup, Input, PageHeader, Textarea } from "@wintermuted/ui-react";
 import { DocumentFilters } from "../../../showcase/src/examples/recipes/DocumentFilters";
+import { StressWorkspace } from "../../../showcase/src/examples/recipes/StressWorkspace";
 
 function LongCopyExample({ enlarge = false }: { enlarge?: boolean }) {
   const [name, setName] = useState("Gemeinsame Dokumentation");
@@ -74,4 +75,22 @@ export const EnlargedRemText: Story = {
 export const LargeLibrary: Story = {
   render: () => <DocumentFilters documents={largeDocuments} />,
   parameters: { docs: { description: { story: "200 deterministic records (100 guides and 100 references), all rendered by the existing shared recipe. Search, category selection, zero results and clearing remain usable. This is a bounded DOM stress fixture, not virtualization, pagination or a performance benchmark. Empty data reuses Composition / EmptyList." } } },
+};
+
+export const NarrowContainer: Story = {
+  name: "Narrow container / long records and actions",
+  render: () => <StressWorkspace narrow />,
+  parameters: { docs: { description: { story: "A real 320px composition container inside a wide Canvas, capped by available width on smaller screens. This is container stress, not viewport media-query emulation. Search, reset, sorting and modal review stay usable; the named table region intentionally scrolls horizontally." } } },
+};
+
+export const DenseLayout: Story = {
+  name: "Dense layout / compact reconciliation",
+  render: () => <StressWorkspace compact />,
+  parameters: { docs: { description: { story: "12 long-name records, search/reset/review actions and separate sort controls inherit canonical compact density. No text reduction or small-size prop substitutes for density. Open the review dialog to inspect the inherited density in nested top-layer controls." } } },
+};
+
+export const NestedOverlays: Story = {
+  name: "Nested overlays / modal, note and checklist",
+  render: () => <StressWorkspace narrow compact />,
+  parameters: { docs: { description: { story: "Combined narrow/compact composition: Review workspace opens a native modal; Edit review note opens a non-modal popover; Review checklist opens its child popover. Edit drafts, check the review flag, dismiss each layer with native Escape, reopen and save. The browser gate checks top-layer bounds, dismissal order, retained state and focus return in both themes." } } },
 };
