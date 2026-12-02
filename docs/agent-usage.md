@@ -132,6 +132,8 @@ imports; explicit aggregate CSS loading; FieldGroup label/hint/error association
 controlled input and native switch keyboard state; native Select and searchable
 MultiSelect; controlled modal dismissal, Tab wrapping and focus restoration; and
 light/dark styles at 1280px and 390px plus stored appearance on reload.
+Appearance settling waits for finite CSS animations to complete or be cancelled;
+cancelled transitions are not runtime failures, and infinite animations are excluded.
 An unstyled negative-control page blocks the explicit theme import and confirms
 that workspace/global CSS cannot mask its absence.
 The app owns validation and its in-memory confirmation state; nothing is saved

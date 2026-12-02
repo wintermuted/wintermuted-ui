@@ -16,6 +16,13 @@ const within = (parent, child) => {
   return path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path);
 };
 
+export async function waitForFiniteAnimations() {
+  const finite = document.getAnimations().filter(animation =>
+    animation.effect?.getTiming().iterations !== Infinity);
+  // CSS transitions can be cancelled by theme/state changes; cancellation also settles the wait.
+  await Promise.allSettled(finite.map(animation => animation.finished));
+}
+
 export function matchingRelease(index, packages) {
   assert.equal(index.schemaVersion, 1);
   assert.ok(Array.isArray(index.snapshots));
@@ -197,10 +204,7 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     for (const theme of ["light", "dark"]) {
       await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
       await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
-      await page.evaluate(async () => {
-        await Promise.all(document.getAnimations().filter(animation =>
-          animation.effect.getTiming().iterations !== Infinity).map(animation => animation.finished));
-      });
+      await page.evaluate(waitForFiniteAnimations);
       assert.equal(await page.evaluate(() => localStorage.getItem("published-consumer:theme")), theme);
       for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 900 });

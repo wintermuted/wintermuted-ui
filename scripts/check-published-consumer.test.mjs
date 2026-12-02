@@ -5,11 +5,39 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { matchingRelease, preparePublishedJavaScript, runPublishedCompiler, verifyInstalledOrigin, verifyPackageBytes } from "./check-published-consumer.mjs";
+import { matchingRelease, preparePublishedJavaScript, runPublishedCompiler, verifyInstalledOrigin, verifyPackageBytes, waitForFiniteAnimations } from "./check-published-consumer.mjs";
 
 const pins = JSON.parse(readFileSync(new URL("../tests/fixtures/published-consumer/packages.json", import.meta.url), "utf8"));
 const snapshot = () => ({ schemaVersion: 1, kind: "release", sourceDirty: false, sourceRevision: "a".repeat(40),
   packages: Object.fromEntries(Object.entries(pins.packages).map(([name, data]) => [name, { ...data, registry: pins.registry }])) });
+
+test("appearance settling waits for finite completion or cancellation but never infinite animation", async t => {
+  let finish;
+  const completed = new Promise(resolve => { finish = resolve; });
+  const original = Object.getOwnPropertyDescriptor(globalThis, "document");
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, "document", original);
+    else delete globalThis.document;
+  });
+  Object.defineProperty(globalThis, "document", { configurable: true, value: {
+    getAnimations: () => [
+      { effect: { getTiming: () => ({ iterations: 1 }) }, finished: completed },
+      { effect: { getTiming: () => ({ iterations: 1 }) },
+        finished: Promise.reject(new DOMException("Transition cancelled", "AbortError")) },
+      { effect: { getTiming: () => ({ iterations: Infinity }) },
+        get finished() { assert.fail("Infinite animation must not be awaited"); } },
+    ],
+  } });
+  let settled = false;
+  const waiting = waitForFiniteAnimations().then(() => { settled = true; });
+  await Promise.resolve();
+  assert.equal(settled, false);
+  finish();
+  await waiting;
+  assert.equal(settled, true);
+  globalThis.document.getAnimations = () => { throw new Error("Cannot enumerate animations"); };
+  await assert.rejects(waitForFiniteAnimations(), /Cannot enumerate animations/);
+});
 
 test("release lookup requires the exact independent installed combination and sealed npm checksums", () => {
   const match = snapshot();
