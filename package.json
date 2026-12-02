@@ -18,6 +18,7 @@
     "test:consumer:published": "node tests/consumers.mjs --published --package-only",
     "skill:export": "node scripts/export-design-skill.mjs",
     "size:measure": "node scripts/package-sizes.mjs",
+    "api:report": "node scripts/api-report.mjs",
     "tokens:export": "node scripts/export-design-tokens.mjs",
     "test:showcase-output": "node scripts/check-showcase.mjs",
     "showcase:serve": "nx serve showcase",

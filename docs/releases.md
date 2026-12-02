@@ -93,6 +93,12 @@ Confirm the public package boundary, update directly related documentation, and 
 
 Check the CI results, including the separate CSS lint workflow. Auto Release directly waits for the reusable React/package compatibility job; it does not depend on the separate lint or Pages jobs. Branch protection should enforce the required checks before merge.
 
+Review the compatibility job's [public API change report](api-reports.md) for
+declaration, CSS export and token changes against each package's published
+release baseline. Findings are review evidence, not automatic compatibility or
+semver decisions. Missing/inconclusive evidence is explicit and fails the report
+step; its artifact is retained even on failure.
+
 Preview version selection without publication:
 
 ```sh

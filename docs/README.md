@@ -16,6 +16,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
 | Understand why major choices were made or propose a new one | [Architecture decision records](adr/README.md) |
 | Review consumer import growth and intentional budget updates | [Package size budgets](package-sizes.md) |
+| Review declaration, CSS export and token changes before release | [Public API change reports](api-reports.md) |
 | Evaluate shared-component migrations across consumer projects | [Component consolidation plan](component-consolidation-plan.md) |
 | Extend tokens, CSS layers, or component styles | [Theme architecture](../packages/ui-theme/docs/architecture.md) |
 | Extend React behavior, declarations, or theme synchronization | [React architecture](../packages/ui-react/docs/architecture.md) |

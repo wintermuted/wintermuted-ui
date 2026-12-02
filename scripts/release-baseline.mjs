@@ -1,10 +1,19 @@
 import { execFileSync } from "node:child_process";
 
+export function latestPublicReleaseTag(project, cwd = process.cwd()) {
+  if (!["ui-theme", "ui-react", "ui-react-select"].includes(project)) {
+    throw new Error(`Unknown public release project: ${project}`);
+  }
+  const tags = execFileSync("git", ["tag", "--merged", "HEAD", "--list", `${project}@*`,
+    "--sort=-version:refname"], { cwd, encoding: "utf8" }).trim().split("\n");
+  return tags.find(tag => new RegExp(`^${project}@\\d+\\.\\d+\\.\\d+$`).test(tag));
+}
+
 export async function withThemeBaseline(run, cwd = process.cwd()) {
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
   const tags = (pattern) => git("tag", "--merged", "HEAD", "--list", pattern, "--sort=-version:refname")
     .split("\n");
-  const current = tags("ui-theme@*").find((tag) => /^ui-theme@\d+\.\d+\.\d+$/.test(tag));
+  const current = latestPublicReleaseTag("ui-theme", cwd);
   const legacy = current ? undefined : tags("v*").find((tag) => /^v\d+\.\d+\.\d+$/.test(tag));
   if (!current && !legacy) {
     throw new Error("No reachable theme release tag exists. Fetch full release history before running Nx Release.");
@@ -18,7 +27,7 @@ export async function withThemeBaseline(run, cwd = process.cwd()) {
       git("tag", baseline, from);
       temporaryTags.push(baseline);
     }
-    const react = tags("ui-react@*").find((tag) => /^ui-react@\d+\.\d+\.\d+$/.test(tag));
+    const react = latestPublicReleaseTag("ui-react", cwd);
     if (react) {
       baselines["ui-react"] = git("rev-list", "-n", "1", react);
     } else {
@@ -41,7 +50,7 @@ export async function withThemeBaseline(run, cwd = process.cwd()) {
       if (!initial) throw new Error("No showcase package history exists. Fetch full release history before running Nx Release.");
       baselines.showcase = git("rev-list", "--parents", "-n", "1", initial).split(" ")[1] || initial;
     }
-    const select = tags("ui-react-select@*").find((tag) => /^ui-react-select@\d+\.\d+\.\d+$/.test(tag));
+    const select = latestPublicReleaseTag("ui-react-select", cwd);
     const firstSelectRelease = !select;
     if (select) {
       baselines["ui-react-select"] = git("rev-list", "-n", "1", select);

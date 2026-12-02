@@ -38,6 +38,17 @@ jobs:
         run: node --test tests/react-components.test.js tests/react.test.js tests/package.test.js tests/showcase.test.js tests/starters.test.js
       - name: Build and typecheck Nx projects
         run: npx nx run-many -t build typecheck
+      - name: Report public API changes against published release baselines
+        if: matrix.react == 19
+        run: npm run api:report
+      - name: Retain API review evidence even when a baseline is unavailable
+        if: always() && matrix.react == 19
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-api-report-${{ github.sha }}
+          path: test-results/api-report
+          if-no-files-found: error
+          retention-days: 30
       - run: npm run test:showcase-output
       - name: Preview Nx Release without publishing
         run: npm run release -- --dry-run
