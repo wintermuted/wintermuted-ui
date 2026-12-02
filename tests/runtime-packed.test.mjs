@@ -89,7 +89,7 @@ test("packed runtime adapters expose SSR-safe ESM, declarations and self-contain
         },
       }],
     });
-    writeFileSync(join(pageRoot, "index.html"), `<!doctype html><html lang="en"><title>Runtime adapters</title>
+    writeFileSync(join(pageRoot, "index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><title>Runtime adapters</title>
       <i data-lucide="sun" aria-label="Day"></i>
       <pre><code class="language-javascript">const answer = 42;</code></pre>
       <pre class="mermaid">flowchart LR\n A[Start] --> B[Done]</pre>
@@ -98,7 +98,7 @@ test("packed runtime adapters expose SSR-safe ESM, declarations and self-contain
     server = createServer((request, response) => {
       const path = resolve(work, `.${new URL(request.url, "http://localhost").pathname}`);
       if (!path.startsWith(`${work}${sep}`) || !existsSync(path)) { response.writeHead(404).end(); return; }
-      response.setHeader("Content-Type", path.endsWith(".js") ? "text/javascript" : path.endsWith(".css") ? "text/css" : "text/html");
+      response.setHeader("Content-Type", `${path.endsWith(".js") ? "text/javascript" : path.endsWith(".css") ? "text/css" : "text/html"}; charset=utf-8`);
       response.end(readFileSync(path));
     });
     await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
