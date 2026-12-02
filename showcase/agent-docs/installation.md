@@ -12,15 +12,15 @@ used by agent documentation. This is local keyword matching, not an AI service;
 the catalog's package versions still need to match your installed dependencies.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
@@ -134,6 +134,8 @@ imports; explicit aggregate CSS loading; FieldGroup label/hint/error association
 controlled input and native switch keyboard state; native Select and searchable
 MultiSelect; controlled modal dismissal, Tab wrapping and focus restoration; and
 light/dark styles at 1280px and 390px plus stored appearance on reload.
+Appearance settling waits for finite CSS animations to complete or be cancelled;
+cancelled transitions are not runtime failures, and infinite animations are excluded.
 An unstyled negative-control page blocks the explicit theme import and confirms
 that workspace/global CSS cannot mask its absence.
 The app owns validation and its in-memory confirmation state; nothing is saved
@@ -231,7 +233,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.

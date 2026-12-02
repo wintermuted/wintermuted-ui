@@ -11,7 +11,7 @@ Required navigation `label` and readonly `items: {id,label,href?}[]` with stable
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/components/Breadcrumbs.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/6c0665ac41a6b70a60ee57f4bd1e45e468ab2527/packages/ui-react/src/components/Breadcrumbs.tsx)
 
 ## Selection and dependencies
 
