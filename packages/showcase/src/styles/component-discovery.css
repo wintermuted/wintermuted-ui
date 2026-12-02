@@ -1,0 +1,48 @@
+.component-discovery {
+  margin-block: 2rem;
+}
+
+.component-discovery [hidden] {
+  display: none;
+}
+
+.component-discovery label {
+  font-weight: 600;
+}
+
+.component-discovery #component-search-hint {
+  margin-block: 0.5rem;
+}
+
+.component-search-controls,
+.component-result-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block: 0.75rem;
+}
+
+.component-search-controls input {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.component-discovery-results {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.component-discovery-results > li {
+  min-width: 0;
+}
+
+.component-discovery-results pre {
+  white-space: pre-wrap;
+}
+
+.component-discovery-results :is(p, a, code) {
+  overflow-wrap: anywhere;
+}

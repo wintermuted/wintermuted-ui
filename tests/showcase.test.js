@@ -101,12 +101,12 @@ test("navigation renders active links, disclosure state and unlisted pages witho
     const dom = render(file);
     const document = dom.window.document;
     const active = document.querySelectorAll(".docs-sidebar [aria-current=page]");
-    assert.equal(active.length, file === "components.html" ? 0 : 1);
+    assert.equal(active.length, 1);
     if (active.length) assert.equal(active[0].getAttribute("href"), `./${file}`);
     const disclosure = document.querySelector(".docs-nav-disclosure");
     assert.equal(disclosure.open, file === "layout-topnav.html");
     assert.equal(disclosure.classList.contains("has-active"), disclosure.open);
-    assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 0);
+    assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 1);
     assert.equal(document.querySelectorAll('[data-page^="layout-example-"]').length, 0);
     dom.window.close();
   }

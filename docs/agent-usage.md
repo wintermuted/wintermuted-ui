@@ -2,6 +2,13 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
+For interactive component selection, open **Find a Component** in the showcase's
+Foundations navigation. Search short intents such as "searchable selection",
+"destructive confirmation", or "loading recovery" to see imports, alternatives,
+accessibility obligations and runnable examples from the same generated catalog
+used by agent documentation. This is local keyword matching, not an AI service;
+the catalog's package versions still need to match your installed dependencies.
+
 For a complete copyable application rather than a composition snippet, use the
 [minimal consumer starters](../starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.

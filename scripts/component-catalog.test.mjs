@@ -8,6 +8,7 @@ import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 const catalog = (root) => JSON.parse(agentDocumentation(root, root ? documentationIdentity(repositoryRoot) : undefined).get("agent-docs/component-catalog.json"));
@@ -90,6 +91,21 @@ test("story links match the official CSF index and retain the deployment at prod
   }
   assert.equal(component(data, "CardTitle").stories.source, component(data, "Card").stories.source);
   assert.equal(component(data, "ListItem").stories.source, component(data, "ListGroup").stories.source);
+});
+
+test("catalog showcase destinations use registered runnable pages and existing anchors", () => {
+  for (const entry of catalog().components) {
+    const url = new URL(entry.showcase.url, "https://example.test/repo/showcase/agent-docs/component-catalog.json");
+    const page = site.pages.find(page => `/repo/showcase/${page.file}` === url.pathname);
+    assert.ok(page, `${entry.name}: ${entry.showcase.url}`);
+    assert.ok(entry.showcase.name);
+    if (url.hash) {
+      const source = readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", page.source), "utf8");
+      const react = page.file === "react.html" ? readFileSync(resolve(repositoryRoot, "packages/showcase/src/examples/react.js"), "utf8") : "";
+      assert.ok(source.includes(`id="${url.hash.slice(1)}"`) || react.includes(`id: "${url.hash.slice(1)}"`),
+        `${entry.name}: ${url.hash}`);
+    }
+  }
 });
 
 test("generated modular snippets cover every component with exported closure and optional document defaults", () => {

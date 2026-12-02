@@ -52,13 +52,13 @@ export const site = {
     { file: "loading-continuity.html", source: "feedback/loading-continuity.html", label: "Loading Continuity" },
     { file: "toast.html", source: "feedback/toast.html", label: "Toast" },
     { file: "icons.html", source: "utilities/icons.html", label: "Icons", profile: "icons" },
-    { file: "components.html", source: "foundations/components.html", label: "Components Overview" },
+    { file: "components.html", source: "foundations/components.html", label: "Find a Component" },
     { file: "layout-example-app-shell.html", source: "layouts/examples/layout-example-app-shell.html", label: "App Shell Mock Page", title: "App Shell Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
     { file: "layout-example-sidebar.html", source: "layouts/examples/layout-example-sidebar.html", label: "Sidebar Workspace Mock Page", title: "Sidebar Workspace Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Foundations", items: ["index.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
+    { label: "Foundations", items: ["index.html", "components.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
     { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
     { label: "Navigation and Structure", items: [
       "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html",
