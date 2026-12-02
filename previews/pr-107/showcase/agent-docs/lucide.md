@@ -5,7 +5,7 @@
 Framework-neutral Lucide enhancement. Core Wintermuted packages do not depend on
 Lucide. No React, implicit CSS, startup scan, or vendor download is required.
 
-See the [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a6620ef1b40ac09e4b0f299c9e10ceb2e18ce346/packages/ui-lucide/AGENTS.md) for integration boundaries.
+See the [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a7d23772f3b7d21927e9ac8bd4c56e79a1751f64/packages/ui-lucide/AGENTS.md) for integration boundaries.
 
 ## npm
 

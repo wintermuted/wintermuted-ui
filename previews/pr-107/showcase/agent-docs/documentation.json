@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "source",
-  "sourceRevision": "a6620ef1b40ac09e4b0f299c9e10ceb2e18ce346",
+  "sourceRevision": "a7d23772f3b7d21927e9ac8bd4c56e79a1751f64",
   "sourceDirty": false,
   "packages": {
     "@wintermuted/ui-theme": {
@@ -20,6 +20,15 @@
       "version": "0.1.0"
     },
     "@wintermuted/ui-mermaid": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-lucide": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-prism": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-mermaid": {
       "version": "0.1.0"
     },
     "@wintermuted/showcase": {
