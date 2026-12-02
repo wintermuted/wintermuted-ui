@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { publicProjects, runtimeProjects } from "./public-packages.mjs";
+import { publicProjects, optionalRuntimeProjects } from "./public-packages.mjs";
 
 export function latestPublicReleaseTag(project, cwd = process.cwd()) {
   if (!publicProjects.includes(project)) {
@@ -63,7 +63,7 @@ export async function withThemeBaseline(run, cwd = process.cwd()) {
       baselines["ui-react-select"] = git("rev-list", "--parents", "-n", "1", initial).split(" ")[1] || initial;
     }
     const firstRuntimeReleases = [];
-    for (const project of runtimeProjects) {
+    for (const project of optionalRuntimeProjects) {
       // Older history/fixtures may predate these packages entirely.
       if (!existsSync(join(cwd, "packages", project, "package.json"))) continue;
       const released = latestPublicReleaseTag(project, cwd);

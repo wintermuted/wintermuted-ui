@@ -74,6 +74,12 @@ integration are also checked by the existing CI Storybook build.
 
 ## Component coverage
 
+**Integrations / Optional React runtimes** demonstrates separately installed
+LucideIcon, PrismCodeBlock and MermaidDiagram, shared with the showcase.
+Its keyboard/axe case covers edits, visible diagram errors and recovery in both
+themes. The bundled ESM transport is exercised by isolated CI consumer checks;
+workspace `/bundled` resolution deliberately uses the same canonical source.
+
 All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.

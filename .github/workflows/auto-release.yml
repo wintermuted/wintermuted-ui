@@ -71,7 +71,7 @@ jobs:
         run: npm run release -- --prepare
       - name: Stage public packages with the prepared release versions
         if: steps.release.outputs.released == 'true'
-        run: npx nx run-many -t build --projects=ui-react,ui-react-select,ui-lucide,ui-prism,ui-mermaid
+        run: npx nx run-many -t build --projects=ui-react,ui-react-select,ui-lucide,ui-prism,ui-mermaid,ui-react-lucide,ui-react-prism,ui-react-mermaid
       - name: Build and check the released showcase
         if: steps.release.outputs.showcase_released == 'true'
         run: |
@@ -95,6 +95,9 @@ jobs:
             dist/packages/ui-lucide
             dist/packages/ui-prism
             dist/packages/ui-mermaid
+            dist/packages/ui-react-lucide
+            dist/packages/ui-react-prism
+            dist/packages/ui-react-mermaid
             dist/packages/showcase
       - name: Publish and verify each prepared package
         if: steps.release.outputs.projects != ''

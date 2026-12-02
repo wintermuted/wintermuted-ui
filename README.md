@@ -26,6 +26,9 @@ cases, compressed transfer sizes, and reviewed finite headroom.
 | `packages/ui-lucide` | `ui-lucide` | Optional framework-neutral icons, npm ESM and bundled classic scripts |
 | `packages/ui-prism` | `ui-prism` | Optional highlighting with local grammars and scoped syntax CSS |
 | `packages/ui-mermaid` | `ui-mermaid` | Optional explicit, strict diagram rendering |
+| `packages/ui-react-lucide` | `ui-react-lucide` | Optional React icons; external or bundled vendor ESM |
+| `packages/ui-react-prism` | `ui-react-prism` | Optional React highlighting; external or bundled vendor ESM |
+| `packages/ui-react-mermaid` | `ui-react-mermaid` | Optional React diagrams; external or bundled vendor ESM |
 | `packages/showcase` | `showcase` | Private, versioned static documentation and React examples powered by Vite |
 | `packages/storybook` | `storybook` | Private React component playground and interactive documentation; not released |
 

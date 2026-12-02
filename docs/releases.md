@@ -6,6 +6,14 @@ This guide includes the original 1.0 split and the later standalone select packa
 
 ### Framework-neutral runtime packages
 
+The independent release set additionally includes `ui-react-lucide`,
+`ui-react-prism` and `ui-react-mermaid`. `scripts/stage-react-runtime.mjs` emits
+external-peer ESM/declarations plus vendor-inclusive `/bundled` ESM with notices;
+React and JSX runtimes remain external. Each new name needs its own publication
+authorization. CI verifies both transports, including bundled-only installs with
+no vendor peers. They use the same initial-release and recovery discipline as
+the framework-neutral packages below.
+
 The public release set also includes `ui-lucide`, `ui-prism`, and `ui-mermaid`,
 independently versioned from the theme, React packages, and each other.
 `scripts/public-packages.mjs` lists the shared publication identities and staged

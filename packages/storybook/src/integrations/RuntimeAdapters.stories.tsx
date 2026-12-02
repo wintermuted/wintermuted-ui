@@ -53,7 +53,7 @@ const meta = {
   title: "Integrations/Runtime adapters",
   id: "integrations-runtime-adapters",
   component: Example,
-  parameters: { docs: { description: { component: "Framework-neutral packages consumed through public npm exports. React only hosts the demonstration; no production React wrapper is introduced. Initialization and CSS loading are explicit. Standalone script-tag examples live in the matching showcase pages and package READMEs." } } },
+  parameters: { docs: { description: { component: "Framework-neutral packages consumed directly through public npm exports. This demonstration manages their DOM lifecycle manually. For production React wrappers, see Integrations / Optional React runtimes and the separate ui-react-* packages. Initialization and CSS loading are explicit." } } },
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

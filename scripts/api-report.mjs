@@ -9,7 +9,7 @@ import { designTokenFiles } from "./export-design-tokens.mjs";
 import { latestPublicReleaseTag } from "./release-baseline.mjs";
 import { inspectPublication } from "./release-publication.mjs";
 import { walk } from "./source-inspection.mjs";
-import { publicProjects, runtimeProjects } from "./public-packages.mjs";
+import { publicProjects, optionalRuntimeProjects } from "./public-packages.mjs";
 
 export const projects = publicProjects;
 const json = text => JSON.parse(text);
@@ -343,14 +343,14 @@ export async function generateReport({ root = process.cwd(), baseline = publishe
   const report = { schemaVersion: 1, revision: git("rev-parse", "HEAD"),
     sourceDirty: Boolean(git("status", "--porcelain", "--untracked-files=no")), packages: [] };
   for (const project of projects) {
-    if (runtimeProjects.includes(project) && !existsSync(join(root, "packages", project, "package.json"))) continue;
+    if (optionalRuntimeProjects.includes(project) && !existsSync(join(root, "packages", project, "package.json"))) continue;
     const result = { project, status: "inconclusive", baseline: null, findings: [], gaps: [], declarationChanges: [] };
     report.packages.push(result);
     // A package-level failure remains explicit evidence and does not erase the other package reports.
     try {
       const tag = latestPublicReleaseTag(project, root);
       if (!tag) {
-        if (runtimeProjects.includes(project)) {
+        if (optionalRuntimeProjects.includes(project)) {
           const candidate = readContract(join(root, "dist/packages", project), project);
           result.status = "reported";
           result.candidateVersion = candidate.manifest.version;

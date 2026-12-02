@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { pushRelease } from "./release-push.mjs";
-import { runtimeProjects } from "./public-packages.mjs";
+import { optionalRuntimeProjects as runtimeProjects } from "./public-packages.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "wm-release-push-"));

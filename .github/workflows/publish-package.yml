@@ -9,7 +9,7 @@ on:
       project:
         description: "Package to republish"
         type: choice
-        options: [ui-theme, ui-react, ui-react-select, ui-lucide, ui-prism, ui-mermaid]
+        options: [ui-theme, ui-react, ui-react-select, ui-lucide, ui-prism, ui-mermaid, ui-react-lucide, ui-react-prism, ui-react-mermaid]
         default: ui-theme
       dry_run:
         description: "Preview publication without publishing"

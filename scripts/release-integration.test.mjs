@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { finalizeChangelogs } from "./release-changelog.mjs";
-import { runtimeProjects, publicProjects, releaseProjects } from "./public-packages.mjs";
+import { optionalRuntimeProjects as runtimeProjects, publicProjects, releaseProjects } from "./public-packages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const version = JSON.parse(readFileSync(join(root, "packages", "ui-theme", "package.json"), "utf8")).version;

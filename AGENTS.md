@@ -16,6 +16,7 @@ This is a private Nx monorepo with npm workspaces and one root lockfile.
 | `packages/ui-react/src` | Canonical core React TSX components and React-free TypeScript theme helpers |
 | `packages/ui-react-select/src` | Standalone typed react-select adapter |
 | `packages/ui-lucide`, `packages/ui-prism`, `packages/ui-mermaid` | Framework-neutral vendor adapters, explicit initialization, and standalone browser entries |
+| `packages/ui-react-lucide`, `packages/ui-react-prism`, `packages/ui-react-mermaid` | Optional React runtime components, external-vendor and vendor-inclusive ESM |
 | `packages/showcase` | Private, independently versioned Vite HTML documentation and runnable examples |
 | `packages/storybook` | Private interactive React stories; excluded from release and npm publishing |
 | `scripts`, `tests`, `browser-tests` | Packaging/release tooling and behavioral regression checks |
@@ -28,6 +29,7 @@ or [React architecture](packages/ui-react/docs/architecture.md) for implementati
 - Keep the theme React-free: its root loads only CSS, without JavaScript initialization. React packages depend on the theme, never the reverse; components do not inject global CSS.
 - Keep react-select imports and its required peer exclusively in `ui-react-select`, not core `ui-react`. Preserve existing public CSS exports, selector aliases, props, refs, and controlled-state behavior.
 - Keep Lucide, Prism, and Mermaid out of the theme/core React. Their adapters own vendor-specific styles and require explicit initialization and CSS loading; generic CSS stays in the theme.
+- Optional React runtime wrappers live only in their own packages. Their `/bundled` entries include vendors, never React/React DOM/JSX runtimes; keep public declarations free of optional vendor types. Read [their transport decision](docs/adr/0014-optional-react-runtime-transports.md) before changing this boundary.
 - Use scoped component styles and existing `--wm-*` tokens from `packages/ui-theme/styles/tokens.css`. Register new styles in both `styles/components.css` and the theme manifest's `exports`.
 - After changing canonical tokens, run `npm run tokens:export` and commit the generated `packages/ui-theme/tokens/*.tokens.json` files. CSS remains authoritative; never hand-edit the design-tool exports.
 - Put each main-entry React component in `src/components/*.tsx`, shared interfaces in `src/interfaces.ts`, and only re-exports in `src/index.tsx`. Internal modules import dependencies directly, not through the barrel.

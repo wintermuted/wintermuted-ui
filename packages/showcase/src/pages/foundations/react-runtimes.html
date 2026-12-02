@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <header class="page-header">
+        <h1>Optional React runtimes</h1>
+        <p>Install icons, highlighting and diagrams independently. Core React includes none of these vendors.</p>
+      </header>
+      <h2>Choose dependency ownership</h2>
+      <p>The default ESM entry uses separately installed peers, allowing shared runtimes and selected-icon tree shaking.
+        Import from <code>/bundled</code> to include the vendor runtime without installing its peer.
+        React stays external in both cases; these are module imports, not script-tag globals.</p>
+      <pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
+import { PrismCodeBlock } from "@wintermuted/ui-react-prism/bundled";
+import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";</code></pre>
+      <p>Load styles explicitly. Bundled Prism includes a copy of the canonical token stylesheet at
+        <code>@wintermuted/ui-react-prism/styles/prism.css</code>.
+        Bundled icons include the full registry; prefer selected external imports for smaller applications.</p>
+      <p>Package contracts:
+        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-lucide/README.md">Lucide</a>,
+        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">Prism</a>,
+        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-mermaid/README.md">Mermaid</a>.
+        These packages must be published before registry install commands are usable.</p>
+      <h2>Try the external-peer components</h2>
+      <p>Edit either source to exercise updates. Diagrams follow this page's appearance choice;
+        invalid diagrams retain source and display an error.</p>
+      <div id="react-runtimes"></div>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/react-runtimes.tsx"></script>
+  </body>
+</html>

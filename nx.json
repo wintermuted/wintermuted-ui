@@ -19,6 +19,8 @@
       "{workspaceRoot}/nx.json",
       "{workspaceRoot}/scripts/stage-react.mjs",
       "{workspaceRoot}/scripts/stage-runtime.mjs",
+      "{workspaceRoot}/scripts/stage-react-runtime.mjs",
+      "{workspaceRoot}/scripts/bundled-notices.mjs",
       "{workspaceRoot}/scripts/public-packages.mjs"
     ]
   },
@@ -42,7 +44,7 @@
     }
   },
   "release": {
-    "projects": ["ui-theme", "ui-react", "ui-react-select", "ui-lucide", "ui-prism", "ui-mermaid", "showcase"],
+    "projects": ["ui-theme", "ui-react", "ui-react-select", "ui-lucide", "ui-prism", "ui-mermaid", "ui-react-lucide", "ui-react-prism", "ui-react-mermaid", "showcase"],
     "projectsRelationship": "independent",
     "releaseTag": {
       "pattern": "{projectName}@{version}"

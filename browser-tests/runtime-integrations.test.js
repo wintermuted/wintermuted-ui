@@ -56,6 +56,27 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
     await page.locator("[data-theme-toggle]").first().click();
     await page.waitForFunction(previous => document.querySelector(".mermaid svg")?.id !== previous, first);
     assert.equal(await page.locator("[data-runtime-error]").count(), 0);
+    await page.goto(`${base}react-runtimes.html`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
+    assert.equal(await page.getByRole("img", { name: "Daylight", exact: true }).count(), 1);
+    await page.getByRole("textbox", { name: "Code source", exact: true }).fill("const changed: number = 7;");
+    await page.waitForFunction(() => document.querySelector("#react-runtimes code")?.textContent === "const changed: number = 7;" &&
+      document.querySelector("#react-runtimes code .token.keyword"));
+    const diagram = page.getByRole("textbox", { name: "Diagram source", exact: true });
+    await diagram.fill("");
+    await page.getByRole("alert").waitFor();
+    await diagram.fill("flowchart LR\n Updated --> Ready");
+    await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
+    assert.match(await page.getByRole("img", { name: "Package pipeline", exact: true }).textContent(), /Updated/);
+    const diagramId = await page.locator("#react-runtimes figure svg").getAttribute("id");
+    await page.evaluate(() => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    });
+    await page.waitForFunction(id => {
+      const svg = document.querySelector("#react-runtimes figure svg");
+      return svg && svg.id !== id && svg.closest("figure").getAttribute("aria-busy") === "false";
+    }, diagramId);
+    assert.equal(await page.getByRole("alert").count(), 0);
     assert.deepEqual(forbidden, []);
     assert.deepEqual(errors, []);
     await context.close();

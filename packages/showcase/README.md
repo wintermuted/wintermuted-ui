@@ -78,6 +78,12 @@ and unsupported import syntax rather than silently omitting dependencies.
 
 ## Optional runtime integrations
 
+`react-runtimes.html` demonstrates the public `ui-react-lucide`, `ui-react-prism`,
+and `ui-react-mermaid` components with editable source and appearance updates.
+`src/examples/react-runtime-examples.tsx` is shared with Storybook, not copied.
+Their default entries use external peers; `/bundled` embeds vendors, never
+React. The package README guides document both installs and explicit CSS.
+
 Icons, syntax highlighting, and diagrams consume `@wintermuted/ui-lucide`,
 `@wintermuted/ui-prism`, and `@wintermuted/ui-mermaid`. Their upstream runtime
 peers are declared directly here rather than supplied by CDN scripts or root

@@ -17,6 +17,9 @@ const guides = [
   ["lucide", "packages/ui-lucide/README.md", "Framework-neutral icons: npm and standalone scripts"],
   ["prism", "packages/ui-prism/README.md", "Explicit highlighting and local language grammars"],
   ["mermaid", "packages/ui-mermaid/README.md", "Strict diagram rendering: npm and standalone scripts"],
+  ["react-lucide", "packages/ui-react-lucide/README.md", "Optional React icons: external peers or bundled ESM"],
+  ["react-prism", "packages/ui-react-prism/README.md", "Optional React code blocks: external peers or bundled ESM"],
+  ["react-mermaid", "packages/ui-react-mermaid/README.md", "Optional React diagrams: external peers or bundled ESM"],
   ["migration", "docs/migration-to-v1.md", "Removed exports and consumer migration"],
   ["recipes", "docs/recipes.md", "Task-oriented recipes with complete imports and application-owned state"],
 ];
