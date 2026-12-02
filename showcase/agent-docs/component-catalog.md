@@ -16,7 +16,7 @@ Import `Accordion` from `@wintermuted/ui-react` (version `2.3.0`); CSS package v
 
 **Required library props:** `title: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/accordion.css`
 
@@ -31,7 +31,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [ActionDisclosure](./components/ActionDisclosure.md), [FilterPanel](./components/FilterPanel.md).
 
-[Contract](./components/Accordion.md) | [Playground](../../storybook/?path=/story/components-accordion--playground) | [Expanded](../../storybook/?path=/story/components-accordion--expanded)
+[Contract](./components/Accordion.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-accordion--playground) | [Expanded](../../storybook/?path=/story/components-accordion--expanded)
 
 ## ActionDisclosure
 
@@ -41,7 +41,7 @@ Import `ActionDisclosure` from `@wintermuted/ui-react` (version `2.3.0`); CSS pa
 
 **Required library props:** `title: React.ReactNode`; `children: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/action-disclosure.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -57,7 +57,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Accordion](./components/Accordion.md), [FilterPanel](./components/FilterPanel.md).
 
-[Contract](./components/ActionDisclosure.md) | [Playground](../../storybook/?path=/story/components-actiondisclosure--playground) | [InitiallyCollapsed](../../storybook/?path=/story/components-actiondisclosure--initially-collapsed) | [WithAction](../../storybook/?path=/story/components-actiondisclosure--with-action) | [WithIconAction](../../storybook/?path=/story/components-actiondisclosure--with-icon-action)
+[Contract](./components/ActionDisclosure.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-actiondisclosure--playground) | [InitiallyCollapsed](../../storybook/?path=/story/components-actiondisclosure--initially-collapsed) | [WithAction](../../storybook/?path=/story/components-actiondisclosure--with-action) | [WithIconAction](../../storybook/?path=/story/components-actiondisclosure--with-icon-action)
 
 ## Alert
 
@@ -67,7 +67,7 @@ Import `Alert` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/alert.css`
 
@@ -82,7 +82,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [LoadStatus](./components/LoadStatus.md), [Toast](./components/Toast.md).
 
-[Contract](./components/Alert.md) | [Playground](../../storybook/?path=/story/components-alert--playground) | [Success](../../storybook/?path=/story/components-alert--success) | [Warning](../../storybook/?path=/story/components-alert--warning) | [Error](../../storybook/?path=/story/components-alert--error) | [LoadingState](../../storybook/?path=/story/components-alert--loading-state) | [ErrorState](../../storybook/?path=/story/components-alert--error-state)
+[Contract](./components/Alert.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-alert--playground) | [Success](../../storybook/?path=/story/components-alert--success) | [Warning](../../storybook/?path=/story/components-alert--warning) | [Error](../../storybook/?path=/story/components-alert--error) | [LoadingState](../../storybook/?path=/story/components-alert--loading-state) | [ErrorState](../../storybook/?path=/story/components-alert--error-state)
 
 ## Badge
 
@@ -92,7 +92,7 @@ Import `Badge` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/badge.css`
 
@@ -107,7 +107,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Alert](./components/Alert.md), [Toast](./components/Toast.md).
 
-[Contract](./components/Badge.md) | [Playground](../../storybook/?path=/story/components-badge--playground) | [Published](../../storybook/?path=/story/components-badge--published) | [NeedsAttention](../../storybook/?path=/story/components-badge--needs-attention)
+[Contract](./components/Badge.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-badge--playground) | [Published](../../storybook/?path=/story/components-badge--published) | [NeedsAttention](../../storybook/?path=/story/components-badge--needs-attention)
 
 ## Breadcrumbs
 
@@ -117,7 +117,7 @@ Import `Breadcrumbs` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** `items: readonly BreadcrumbItem[]`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/nav.css`
 
@@ -132,7 +132,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Nav](./components/Nav.md).
 
-[Contract](./components/Breadcrumbs.md) | [Playground](../../storybook/?path=/story/components-breadcrumbs--playground) | [CustomLink](../../storybook/?path=/story/components-breadcrumbs--custom-link)
+[Contract](./components/Breadcrumbs.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-breadcrumbs--playground) | [CustomLink](../../storybook/?path=/story/components-breadcrumbs--custom-link)
 
 ## Button
 
@@ -142,7 +142,7 @@ Import `Button` from `@wintermuted/ui-react` (version `2.3.0`); CSS package vers
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -157,7 +157,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [RefreshAction](./components/RefreshAction.md), [Menu](./components/Menu.md).
 
-[Contract](./components/Button.md) | [Playground](../../storybook/?path=/story/components-button--playground) | [Secondary](../../storybook/?path=/story/components-button--secondary) | [Small](../../storybook/?path=/story/components-button--small) | [Disabled](../../storybook/?path=/story/components-button--disabled)
+[Contract](./components/Button.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-button--playground) | [Secondary](../../storybook/?path=/story/components-button--secondary) | [Small](../../storybook/?path=/story/components-button--small) | [Disabled](../../storybook/?path=/story/components-button--disabled)
 
 ## Card
 
@@ -167,7 +167,7 @@ Import `Card` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versio
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -182,7 +182,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [ListGroup](./components/ListGroup.md), [StatCard](./components/StatCard.md).
 
-[Contract](./components/Card.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/Card.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## CardBody
 
@@ -192,7 +192,7 @@ Import `CardBody` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -207,7 +207,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/CardBody.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/CardBody.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## CardFooter
 
@@ -217,7 +217,7 @@ Import `CardFooter` from `@wintermuted/ui-react` (version `2.3.0`); CSS package 
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -232,7 +232,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/CardFooter.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/CardFooter.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## CardHeader
 
@@ -242,7 +242,7 @@ Import `CardHeader` from `@wintermuted/ui-react` (version `2.3.0`); CSS package 
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -257,7 +257,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [PageHeader](./components/PageHeader.md).
 
-[Contract](./components/CardHeader.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/CardHeader.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## CardText
 
@@ -267,7 +267,7 @@ Import `CardText` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -282,7 +282,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/CardText.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/CardText.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## CardTitle
 
@@ -292,7 +292,7 @@ Import `CardTitle` from `@wintermuted/ui-react` (version `2.3.0`); CSS package v
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/card.css`
 
@@ -307,7 +307,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [PageHeader](./components/PageHeader.md).
 
-[Contract](./components/CardTitle.md) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
+[Contract](./components/CardTitle.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-card--playground) | [Header](../../storybook/?path=/story/components-card--header) | [Body](../../storybook/?path=/story/components-card--body) | [Title](../../storybook/?path=/story/components-card--title) | [Text](../../storybook/?path=/story/components-card--text) | [Footer](../../storybook/?path=/story/components-card--footer)
 
 ## Checkbox
 
@@ -317,7 +317,7 @@ Import `Checkbox` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -332,7 +332,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Switch](./components/Switch.md).
 
-[Contract](./components/Checkbox.md) | [Playground](../../storybook/?path=/story/components-checkbox--playground) | [Disabled](../../storybook/?path=/story/components-checkbox--disabled) | [Uncontrolled](../../storybook/?path=/story/components-checkbox--uncontrolled)
+[Contract](./components/Checkbox.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-checkbox--playground) | [Disabled](../../storybook/?path=/story/components-checkbox--disabled) | [Uncontrolled](../../storybook/?path=/story/components-checkbox--uncontrolled)
 
 ## ColorPicker
 
@@ -342,7 +342,7 @@ Import `ColorPicker` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** `value: string`; `groups: readonly ColorGroup[]`; `onSelect: (value: string, group: string, index: number) => void`; `onChange: (value: string) => void`; `label: string`; `inputLabel: string`; `hexLabel: string`; `invalidLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/color-picker.css`
 
@@ -357,17 +357,17 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [ToggleGroup](./components/ToggleGroup.md), [Input](./components/Input.md).
 
-[Contract](./components/ColorPicker.md) | [Playground](../../storybook/?path=/story/components-colorpicker--playground) | [Right](../../storybook/?path=/story/components-colorpicker--right) | [Disabled](../../storybook/?path=/story/components-colorpicker--disabled)
+[Contract](./components/ColorPicker.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-colorpicker--playground) | [Right](../../storybook/?path=/story/components-colorpicker--right) | [Disabled](../../storybook/?path=/story/components-colorpicker--disabled)
 
 ## Dialog
 
-Present a controlled native modal dialog.
+Present a controlled native modal dialog for destructive confirmation or focused tasks.
 
 Import `Dialog` from `@wintermuted/ui-react` (version `2.3.0`); CSS package version: `2.3.0`.
 
 **Required library props:** `open: boolean`; `onClose: () => void`; `title: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/dialog.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -383,7 +383,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [FilterPanel](./components/FilterPanel.md), [ActionDisclosure](./components/ActionDisclosure.md).
 
-[Contract](./components/Dialog.md) | [Playground](../../storybook/?path=/story/components-dialog--playground) | [NestedDialogs](../../storybook/?path=/story/components-dialog--nested-dialogs) | [CustomCloseAction](../../storybook/?path=/story/components-dialog--custom-close-action) | [OpenAndClose](../../storybook/?path=/story/components-dialog--open-and-close)
+[Contract](./components/Dialog.md) | [Destructive confirmation workflow](../recipes.html#confirmation) | [Playground](../../storybook/?path=/story/components-dialog--playground) | [NestedDialogs](../../storybook/?path=/story/components-dialog--nested-dialogs) | [CustomCloseAction](../../storybook/?path=/story/components-dialog--custom-close-action) | [OpenAndClose](../../storybook/?path=/story/components-dialog--open-and-close)
 
 ## FacetFilter
 
@@ -393,7 +393,7 @@ Import `FacetFilter` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** `label: string`; `options: readonly FacetOption<Value>[]`; `selected: readonly Value[]`; `onChange: (selected: Value[]) => void`; `available: boolean`; `emptyLabel: string`; `reset: { label: string; count: number; selected: boolean; onSelect: () => void }`; `moreLabel: string`; `fewerLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/checkbox-filter.css`
 
@@ -408,7 +408,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [MultiSelect](./components/MultiSelect.md), [FilterPanel](./components/FilterPanel.md).
 
-[Contract](./components/FacetFilter.md) | [Playground](../../storybook/?path=/story/components-facetfilter--playground) | [Unavailable](../../storybook/?path=/story/components-facetfilter--unavailable) | [AllTeams](../../storybook/?path=/story/components-facetfilter--all-teams)
+[Contract](./components/FacetFilter.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-facetfilter--playground) | [Unavailable](../../storybook/?path=/story/components-facetfilter--unavailable) | [AllTeams](../../storybook/?path=/story/components-facetfilter--all-teams)
 
 ## FieldGroup
 
@@ -418,7 +418,7 @@ Import `FieldGroup` from `@wintermuted/ui-react` (version `2.3.0`); CSS package 
 
 **Required library props:** `label: React.ReactNode`; `children: React.ReactElement`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -433,7 +433,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/FieldGroup.md) | [Playground](../../storybook/?path=/story/components-fieldgroup--playground) | [ValidationError](../../storybook/?path=/story/components-fieldgroup--validation-error) | [ExplicitDescriptions](../../storybook/?path=/story/components-fieldgroup--explicit-descriptions) | [Disabled](../../storybook/?path=/story/components-fieldgroup--disabled)
+[Contract](./components/FieldGroup.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-fieldgroup--playground) | [ValidationError](../../storybook/?path=/story/components-fieldgroup--validation-error) | [ExplicitDescriptions](../../storybook/?path=/story/components-fieldgroup--explicit-descriptions) | [Disabled](../../storybook/?path=/story/components-fieldgroup--disabled)
 
 ## FilterPanel
 
@@ -443,7 +443,7 @@ Import `FilterPanel` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** `children: React.ReactNode`; `search: React.ReactNode`; `labels: { toggle: string; panel: string; title: string; dismiss: string; close: string }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/filter-panel.css`, `@wintermuted/ui-theme/styles/components/view-header.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -460,7 +460,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Dialog](./components/Dialog.md), [Accordion](./components/Accordion.md), [FacetFilter](./components/FacetFilter.md).
 
-[Contract](./components/FilterPanel.md) | [Playground](../../storybook/?path=/story/components-filterpanel--playground) | [Narrow](../../storybook/?path=/story/components-filterpanel--narrow) | [Wide](../../storybook/?path=/story/components-filterpanel--wide) | [AtBreakpoint](../../storybook/?path=/story/components-filterpanel--at-breakpoint) | [AboveBreakpoint](../../storybook/?path=/story/components-filterpanel--above-breakpoint)
+[Contract](./components/FilterPanel.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-filterpanel--playground) | [Narrow](../../storybook/?path=/story/components-filterpanel--narrow) | [Wide](../../storybook/?path=/story/components-filterpanel--wide) | [AtBreakpoint](../../storybook/?path=/story/components-filterpanel--at-breakpoint) | [AboveBreakpoint](../../storybook/?path=/story/components-filterpanel--above-breakpoint)
 
 ## Input
 
@@ -470,7 +470,7 @@ Import `Input` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versi
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -485,7 +485,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [NumberStepper](./components/NumberStepper.md).
 
-[Contract](./components/Input.md) | [Playground](../../storybook/?path=/story/components-input--playground) | [Filled](../../storybook/?path=/story/components-input--filled) | [Disabled](../../storybook/?path=/story/components-input--disabled)
+[Contract](./components/Input.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-input--playground) | [Filled](../../storybook/?path=/story/components-input--filled) | [Disabled](../../storybook/?path=/story/components-input--disabled)
 
 ## LanguageSelector
 
@@ -495,7 +495,7 @@ Import `LanguageSelector` from `@wintermuted/ui-react` (version `2.3.0`); CSS pa
 
 **Required library props:** `options: readonly LanguageOption[]`; `value: string`; `onChange: (value: string) => void`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/language-selector.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -511,7 +511,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [Menu](./components/Menu.md).
 
-[Contract](./components/LanguageSelector.md) | [Playground](../../storybook/?path=/story/components-languageselector--playground) | [Dropup](../../storybook/?path=/story/components-languageselector--dropup) | [Empty](../../storybook/?path=/story/components-languageselector--empty) | [AllUnavailable](../../storybook/?path=/story/components-languageselector--all-unavailable)
+[Contract](./components/LanguageSelector.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-languageselector--playground) | [Dropup](../../storybook/?path=/story/components-languageselector--dropup) | [Empty](../../storybook/?path=/story/components-languageselector--empty) | [AllUnavailable](../../storybook/?path=/story/components-languageselector--all-unavailable)
 
 ## ListGroup
 
@@ -521,7 +521,7 @@ Import `ListGroup` from `@wintermuted/ui-react` (version `2.3.0`); CSS package v
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/list-group.css`
 
@@ -536,7 +536,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Table](./components/Table.md), [Card](./components/Card.md).
 
-[Contract](./components/ListGroup.md) | [Playground](../../storybook/?path=/story/components-listgroup--playground) | [ItemWithStatus](../../storybook/?path=/story/components-listgroup--item-with-status) | [Ordered](../../storybook/?path=/story/components-listgroup--ordered)
+[Contract](./components/ListGroup.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-listgroup--playground) | [ItemWithStatus](../../storybook/?path=/story/components-listgroup--item-with-status) | [Ordered](../../storybook/?path=/story/components-listgroup--ordered)
 
 ## ListItem
 
@@ -546,7 +546,7 @@ Import `ListItem` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/list-group.css`
 
@@ -561,17 +561,17 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Card](./components/Card.md).
 
-[Contract](./components/ListItem.md) | [Playground](../../storybook/?path=/story/components-listgroup--playground) | [ItemWithStatus](../../storybook/?path=/story/components-listgroup--item-with-status) | [Ordered](../../storybook/?path=/story/components-listgroup--ordered)
+[Contract](./components/ListItem.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-listgroup--playground) | [ItemWithStatus](../../storybook/?path=/story/components-listgroup--item-with-status) | [Ordered](../../storybook/?path=/story/components-listgroup--ordered)
 
 ## LoadStatus
 
-Present supplied errors, warnings, loading, and retry feedback.
+Present loading recovery, supplied errors, warnings, and retry feedback.
 
 Import `LoadStatus` from `@wintermuted/ui-react` (version `2.3.0`); CSS package version: `2.3.0`.
 
 **Required library props:** `issues: readonly LoadIssue[]`; `labels: { retry: string; loading: string }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/load-status.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -589,7 +589,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Alert](./components/Alert.md), [Spinner](./components/Spinner.md), [RefreshAction](./components/RefreshAction.md).
 
-[Contract](./components/LoadStatus.md) | [Idle](../../storybook/?path=/story/components-loadstatus--idle) | [Loading](../../storybook/?path=/story/components-loadstatus--loading) | [Warning](../../storybook/?path=/story/components-loadstatus--warning) | [LoadingWithWarning](../../storybook/?path=/story/components-loadstatus--loading-with-warning) | [ErrorWithRetry](../../storybook/?path=/story/components-loadstatus--error-with-retry) | [Recovering](../../storybook/?path=/story/components-loadstatus--recovering) | [WithHelp](../../storybook/?path=/story/components-loadstatus--with-help)
+[Contract](./components/LoadStatus.md) | [Loading and recovery workflow](../loading-continuity.html) | [Idle](../../storybook/?path=/story/components-loadstatus--idle) | [Loading](../../storybook/?path=/story/components-loadstatus--loading) | [Warning](../../storybook/?path=/story/components-loadstatus--warning) | [LoadingWithWarning](../../storybook/?path=/story/components-loadstatus--loading-with-warning) | [ErrorWithRetry](../../storybook/?path=/story/components-loadstatus--error-with-retry) | [Recovering](../../storybook/?path=/story/components-loadstatus--recovering) | [WithHelp](../../storybook/?path=/story/components-loadstatus--with-help)
 
 ## Menu
 
@@ -599,7 +599,7 @@ Import `Menu` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versio
 
 **Required library props:** `label: React.ReactNode`; `items: MenuItem[]`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/menu.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -615,7 +615,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Nav](./components/Nav.md), [Select](./components/Select.md).
 
-[Contract](./components/Menu.md) | [Playground](../../storybook/?path=/story/components-menu--playground) | [AllUnavailable](../../storybook/?path=/story/components-menu--all-unavailable)
+[Contract](./components/Menu.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-menu--playground) | [AllUnavailable](../../storybook/?path=/story/components-menu--all-unavailable)
 
 ## MultiSelect
 
@@ -625,7 +625,7 @@ Import `MultiSelect` from `@wintermuted/ui-react-select` (version `0.4.0`); CSS 
 
 **Required library props:** None.
 
-No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react-select/src/components/MultiSelect.tsx).
+No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react-select/src/components/MultiSelect.tsx).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/search-select.css`
 
@@ -640,7 +640,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [FacetFilter](./components/FacetFilter.md), [ToggleGroup](./components/ToggleGroup.md).
 
-[Contract](./components/MultiSelect.md) | [Playground](../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../storybook/?path=/story/components-multiselect--disabled)
+[Contract](./components/MultiSelect.md) | [Searchable selection example](../react.html#searchable-selection) | [Playground](../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../storybook/?path=/story/components-multiselect--disabled)
 
 ## Nav
 
@@ -650,7 +650,7 @@ Import `Nav` from `@wintermuted/ui-react` (version `2.3.0`); CSS package version
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/nav.css`
 
@@ -665,7 +665,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Breadcrumbs](./components/Breadcrumbs.md), [Menu](./components/Menu.md).
 
-[Contract](./components/Nav.md) | [Playground](../../storybook/?path=/story/components-nav--playground)
+[Contract](./components/Nav.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-nav--playground)
 
 ## NumberStepper
 
@@ -675,7 +675,7 @@ Import `NumberStepper` from `@wintermuted/ui-react` (version `2.3.0`); CSS packa
 
 **Required library props:** `value: number`; `min: number`; `max: number`; `step: number`; `onChange: (value: number) => void`; `label: string`; `decreaseLabel: string`; `increaseLabel: string`; `valueLabel: string`; `decreaseIcon: React.ReactNode`; `increaseIcon: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/number-stepper.css`, `@wintermuted/ui-theme/styles/components/button.css`, `@wintermuted/ui-theme/styles/components/tooltip.css`
 
@@ -692,7 +692,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Input](./components/Input.md).
 
-[Contract](./components/NumberStepper.md) | [Playground](../../storybook/?path=/story/components-numberstepper--playground) | [Fractional](../../storybook/?path=/story/components-numberstepper--fractional) | [AtMaximum](../../storybook/?path=/story/components-numberstepper--at-maximum) | [Disabled](../../storybook/?path=/story/components-numberstepper--disabled)
+[Contract](./components/NumberStepper.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-numberstepper--playground) | [Fractional](../../storybook/?path=/story/components-numberstepper--fractional) | [AtMaximum](../../storybook/?path=/story/components-numberstepper--at-maximum) | [Disabled](../../storybook/?path=/story/components-numberstepper--disabled)
 
 ## PageHeader
 
@@ -702,7 +702,7 @@ Import `PageHeader` from `@wintermuted/ui-react` (version `2.3.0`); CSS package 
 
 **Required library props:** `title: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/view-header.css`
 
@@ -717,7 +717,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [CardTitle](./components/CardTitle.md), [CardHeader](./components/CardHeader.md).
 
-[Contract](./components/PageHeader.md) | [Playground](../../storybook/?path=/story/components-pageheader--playground) | [TitleOnly](../../storybook/?path=/story/components-pageheader--title-only) | [LongTitle](../../storybook/?path=/story/components-pageheader--long-title) | [Narrow](../../storybook/?path=/story/components-pageheader--narrow) | [Wide](../../storybook/?path=/story/components-pageheader--wide)
+[Contract](./components/PageHeader.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-pageheader--playground) | [TitleOnly](../../storybook/?path=/story/components-pageheader--title-only) | [LongTitle](../../storybook/?path=/story/components-pageheader--long-title) | [Narrow](../../storybook/?path=/story/components-pageheader--narrow) | [Wide](../../storybook/?path=/story/components-pageheader--wide)
 
 ## Popover
 
@@ -727,7 +727,7 @@ Import `Popover` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ver
 
 **Required library props:** `label: string`; `children: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/popover.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -743,7 +743,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Tooltip](./components/Tooltip.md), [Menu](./components/Menu.md), [Dialog](./components/Dialog.md).
 
-[Contract](./components/Popover.md) | [Playground](../../storybook/?path=/story/components-popover--playground) | [ContextualForm](../../storybook/?path=/story/components-popover--contextual-form) | [Nested](../../storybook/?path=/story/components-popover--nested) | [EdgePlacement](../../storybook/?path=/story/components-popover--edge-placement) | [InsideDialog](../../storybook/?path=/story/components-popover--inside-dialog)
+[Contract](./components/Popover.md) | [Interactive popover example](../popover.html) | [Playground](../../storybook/?path=/story/components-popover--playground) | [ContextualForm](../../storybook/?path=/story/components-popover--contextual-form) | [Nested](../../storybook/?path=/story/components-popover--nested) | [EdgePlacement](../../storybook/?path=/story/components-popover--edge-placement) | [InsideDialog](../../storybook/?path=/story/components-popover--inside-dialog)
 
 ## PreviewImage
 
@@ -753,7 +753,7 @@ Import `PreviewImage` from `@wintermuted/ui-react` (version `2.3.0`); CSS packag
 
 **Required library props:** `src: string | null`; `alt: string`; `fallbackLabel: string`; `fallback: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/gallery.css`
 
@@ -768,7 +768,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Card](./components/Card.md).
 
-[Contract](./components/PreviewImage.md) | [Missing](../../storybook/?path=/story/components-previewimage--missing) | [Failed](../../storybook/?path=/story/components-previewimage--failed)
+[Contract](./components/PreviewImage.md) | [React examples](../react.html) | [Missing](../../storybook/?path=/story/components-previewimage--missing) | [Failed](../../storybook/?path=/story/components-previewimage--failed)
 
 ## ProgressBar
 
@@ -778,7 +778,7 @@ Import `ProgressBar` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/progress.css`
 
@@ -793,7 +793,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Spinner](./components/Spinner.md).
 
-[Contract](./components/ProgressBar.md) | [Playground](../../storybook/?path=/story/components-progressbar--playground) | [Empty](../../storybook/?path=/story/components-progressbar--empty) | [Complete](../../storybook/?path=/story/components-progressbar--complete)
+[Contract](./components/ProgressBar.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-progressbar--playground) | [Empty](../../storybook/?path=/story/components-progressbar--empty) | [Complete](../../storybook/?path=/story/components-progressbar--complete)
 
 ## RadioGroup
 
@@ -803,7 +803,7 @@ Import `RadioGroup` from `@wintermuted/ui-react` (version `2.3.0`); CSS package 
 
 **Required library props:** `name: string`; `options: readonly RadioOption[]`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -818,7 +818,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [ToggleGroup](./components/ToggleGroup.md).
 
-[Contract](./components/RadioGroup.md) | [Playground](../../storybook/?path=/story/components-radio-group--playground) | [Disabled](../../storybook/?path=/story/components-radio-group--disabled) | [Invalid](../../storybook/?path=/story/components-radio-group--invalid)
+[Contract](./components/RadioGroup.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-radio-group--playground) | [Disabled](../../storybook/?path=/story/components-radio-group--disabled) | [Invalid](../../storybook/?path=/story/components-radio-group--invalid)
 
 ## RankedBarList
 
@@ -828,7 +828,7 @@ Import `RankedBarList` from `@wintermuted/ui-react` (version `2.3.0`); CSS packa
 
 **Required library props:** `items: readonly RankedBarItem[]`; `label: string`; `empty: React.ReactNode`; `maximum: number`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/ranked-bar-list.css`
 
@@ -843,7 +843,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Table](./components/Table.md), [StatCard](./components/StatCard.md).
 
-[Contract](./components/RankedBarList.md) | [Playground](../../storybook/?path=/story/components-rankedbarlist--playground) | [Empty](../../storybook/?path=/story/components-rankedbarlist--empty) | [ZeroMaximum](../../storybook/?path=/story/components-rankedbarlist--zero-maximum)
+[Contract](./components/RankedBarList.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-rankedbarlist--playground) | [Empty](../../storybook/?path=/story/components-rankedbarlist--empty) | [ZeroMaximum](../../storybook/?path=/story/components-rankedbarlist--zero-maximum)
 
 ## RefreshAction
 
@@ -853,7 +853,7 @@ Import `RefreshAction` from `@wintermuted/ui-react` (version `2.3.0`); CSS packa
 
 **Required library props:** `loading: boolean`; `error: boolean`; `onRefresh: React.MouseEventHandler<HTMLButtonElement>`; `labels: { idle: React.ReactNode; loading: React.ReactNode; retry: React.ReactNode }`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/button.css`
 
@@ -868,7 +868,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Button](./components/Button.md), [LoadStatus](./components/LoadStatus.md).
 
-[Contract](./components/RefreshAction.md) | [Playground](../../storybook/?path=/story/components-refreshaction--playground) | [Retry](../../storybook/?path=/story/components-refreshaction--retry) | [Loading](../../storybook/?path=/story/components-refreshaction--loading) | [Disabled](../../storybook/?path=/story/components-refreshaction--disabled)
+[Contract](./components/RefreshAction.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-refreshaction--playground) | [Retry](../../storybook/?path=/story/components-refreshaction--retry) | [Loading](../../storybook/?path=/story/components-refreshaction--loading) | [Disabled](../../storybook/?path=/story/components-refreshaction--disabled)
 
 ## Select
 
@@ -878,7 +878,7 @@ Import `Select` from `@wintermuted/ui-react` (version `2.3.0`); CSS package vers
 
 **Required library props:** None.
 
-Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -893,7 +893,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [MultiSelect](./components/MultiSelect.md), [ToggleGroup](./components/ToggleGroup.md), [LanguageSelector](./components/LanguageSelector.md).
 
-[Contract](./components/Select.md) | [Playground](../../storybook/?path=/story/components-select--playground) | [Disabled](../../storybook/?path=/story/components-select--disabled)
+[Contract](./components/Select.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-select--playground) | [Disabled](../../storybook/?path=/story/components-select--disabled)
 
 ## Skeleton
 
@@ -903,7 +903,7 @@ Import `Skeleton` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** `width: NonNullable<React.CSSProperties["width"]>`; `height: NonNullable<React.CSSProperties["height"]>`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/skeleton.css`
 
@@ -918,7 +918,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [LoadStatus](./components/LoadStatus.md), [Spinner](./components/Spinner.md).
 
-[Contract](./components/Skeleton.md) | [Playground](../../storybook/?path=/story/components-skeleton--playground) | [Circle](../../storybook/?path=/story/components-skeleton--circle) | [Static](../../storybook/?path=/story/components-skeleton--static)
+[Contract](./components/Skeleton.md) | [Skeleton and loading continuity example](../loading-continuity.html) | [Playground](../../storybook/?path=/story/components-skeleton--playground) | [Circle](../../storybook/?path=/story/components-skeleton--circle) | [Static](../../storybook/?path=/story/components-skeleton--static)
 
 ## Slider
 
@@ -928,7 +928,7 @@ Import `Slider` from `@wintermuted/ui-react` (version `2.3.0`); CSS package vers
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/slider.css`
 
@@ -943,7 +943,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [NumberStepper](./components/NumberStepper.md), [Input](./components/Input.md).
 
-[Contract](./components/Slider.md) | [Playground](../../storybook/?path=/story/components-slider--playground) | [Disabled](../../storybook/?path=/story/components-slider--disabled) | [RightToLeft](../../storybook/?path=/story/components-slider--right-to-left) | [Uncontrolled](../../storybook/?path=/story/components-slider--uncontrolled)
+[Contract](./components/Slider.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-slider--playground) | [Disabled](../../storybook/?path=/story/components-slider--disabled) | [RightToLeft](../../storybook/?path=/story/components-slider--right-to-left) | [Uncontrolled](../../storybook/?path=/story/components-slider--uncontrolled)
 
 ## SortableTableHeader
 
@@ -953,7 +953,7 @@ Import `SortableTableHeader` from `@wintermuted/ui-react` (version `2.3.0`); CSS
 
 **Required library props:** `column: Key`; `label: string`; `active: boolean`; `direction: "asc" | "desc"`; `onSort: (column: Key) => void`; `onDirection: (column: Key) => void`; `directionLabel: string`; `directionIcon: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/table.css`
 
@@ -968,7 +968,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/SortableTableHeader.md) | [Playground](../../storybook/?path=/story/components-sortabletableheader--playground) | [Descending](../../storybook/?path=/story/components-sortabletableheader--descending) | [Inactive](../../storybook/?path=/story/components-sortabletableheader--inactive)
+[Contract](./components/SortableTableHeader.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-sortabletableheader--playground) | [Descending](../../storybook/?path=/story/components-sortabletableheader--descending) | [Inactive](../../storybook/?path=/story/components-sortabletableheader--inactive)
 
 ## Spinner
 
@@ -978,7 +978,7 @@ Import `Spinner` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ver
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/spinner.css`
 
@@ -993,7 +993,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [LoadStatus](./components/LoadStatus.md), [ProgressBar](./components/ProgressBar.md).
 
-[Contract](./components/Spinner.md) | [Playground](../../storybook/?path=/story/components-spinner--playground)
+[Contract](./components/Spinner.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-spinner--playground)
 
 ## StatCard
 
@@ -1003,7 +1003,7 @@ Import `StatCard` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** `label: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/stat-card.css`
 
@@ -1018,7 +1018,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Card](./components/Card.md), [RankedBarList](./components/RankedBarList.md).
 
-[Contract](./components/StatCard.md) | [Playground](../../storybook/?path=/story/components-statcard--playground) | [Compact](../../storybook/?path=/story/components-statcard--compact) | [ZeroValue](../../storybook/?path=/story/components-statcard--zero-value) | [WithDetail](../../storybook/?path=/story/components-statcard--with-detail)
+[Contract](./components/StatCard.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-statcard--playground) | [Compact](../../storybook/?path=/story/components-statcard--compact) | [ZeroValue](../../storybook/?path=/story/components-statcard--zero-value) | [WithDetail](../../storybook/?path=/story/components-statcard--with-detail)
 
 ## Switch
 
@@ -1028,7 +1028,7 @@ Import `Switch` from `@wintermuted/ui-react` (version `2.3.0`); CSS package vers
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/toggle.css`
 
@@ -1043,7 +1043,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Checkbox](./components/Checkbox.md).
 
-[Contract](./components/Switch.md) | [Playground](../../storybook/?path=/story/components-switch--playground) | [Disabled](../../storybook/?path=/story/components-switch--disabled) | [FieldValidation](../../storybook/?path=/story/components-switch--field-validation)
+[Contract](./components/Switch.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-switch--playground) | [Disabled](../../storybook/?path=/story/components-switch--disabled) | [FieldValidation](../../storybook/?path=/story/components-switch--field-validation)
 
 ## Table
 
@@ -1053,7 +1053,7 @@ Import `Table` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versi
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/table.css`
 
@@ -1068,7 +1068,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [ListGroup](./components/ListGroup.md), [RankedBarList](./components/RankedBarList.md).
 
-[Contract](./components/Table.md) | [Playground](../../storybook/?path=/story/components-table--playground) | [Empty](../../storybook/?path=/story/components-table--empty) | [DefaultDensity](../../storybook/?path=/story/components-table--default-density) | [CompactDensity](../../storybook/?path=/story/components-table--compact-density) | [ComfortableDensity](../../storybook/?path=/story/components-table--comfortable-density)
+[Contract](./components/Table.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-table--playground) | [Empty](../../storybook/?path=/story/components-table--empty) | [DefaultDensity](../../storybook/?path=/story/components-table--default-density) | [CompactDensity](../../storybook/?path=/story/components-table--compact-density) | [ComfortableDensity](../../storybook/?path=/story/components-table--comfortable-density)
 
 ## Tabs
 
@@ -1078,7 +1078,7 @@ Import `Tabs` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versio
 
 **Required library props:** `items: TabItem[]`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/tab-bar.css`
 
@@ -1093,7 +1093,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Nav](./components/Nav.md), [Accordion](./components/Accordion.md).
 
-[Contract](./components/Tabs.md) | [Playground](../../storybook/?path=/story/components-tabs--playground) | [SettingsSelected](../../storybook/?path=/story/components-tabs--settings-selected) | [ControlledInteraction](../../storybook/?path=/story/components-tabs--controlled-interaction) | [RightToLeft](../../storybook/?path=/story/components-tabs--right-to-left) | [NestedDirection](../../storybook/?path=/story/components-tabs--nested-direction)
+[Contract](./components/Tabs.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-tabs--playground) | [SettingsSelected](../../storybook/?path=/story/components-tabs--settings-selected) | [ControlledInteraction](../../storybook/?path=/story/components-tabs--controlled-interaction) | [RightToLeft](../../storybook/?path=/story/components-tabs--right-to-left) | [NestedDirection](../../storybook/?path=/story/components-tabs--nested-direction)
 
 ## Textarea
 
@@ -1103,7 +1103,7 @@ Import `Textarea` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ve
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -1118,7 +1118,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Input](./components/Input.md).
 
-[Contract](./components/Textarea.md) | [Playground](../../storybook/?path=/story/components-textarea--playground) | [Disabled](../../storybook/?path=/story/components-textarea--disabled) | [Invalid](../../storybook/?path=/story/components-textarea--invalid)
+[Contract](./components/Textarea.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-textarea--playground) | [Disabled](../../storybook/?path=/story/components-textarea--disabled) | [Invalid](../../storybook/?path=/story/components-textarea--invalid)
 
 ## ThemeProvider
 
@@ -1128,7 +1128,7 @@ Import `ThemeProvider` from `@wintermuted/ui-react` (version `2.3.0`); CSS packa
 
 **Required library props:** `children: React.ReactNode`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** None for this context-only component.
 
@@ -1139,7 +1139,7 @@ Context-only; no own CSS. Styled descendants still require their styles.
 
 **Alternatives:** No direct component alternative.
 
-[Contract](./components/ThemeProvider.md) | [Playground](../../storybook/?path=/story/components-themeprovider--playground)
+[Contract](./components/ThemeProvider.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-themeprovider--playground)
 
 ## ThemeSelect
 
@@ -1149,7 +1149,7 @@ Import `ThemeSelect` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** None.
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/field.css`
 
@@ -1164,7 +1164,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [LanguageSelector](./components/LanguageSelector.md).
 
-[Contract](./components/ThemeSelect.md) | [Playground](../../storybook/?path=/story/components-themeselect--playground) | [Disabled](../../storybook/?path=/story/components-themeselect--disabled)
+[Contract](./components/ThemeSelect.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-themeselect--playground) | [Disabled](../../storybook/?path=/story/components-themeselect--disabled)
 
 ## Toast
 
@@ -1174,7 +1174,7 @@ Import `Toast` from `@wintermuted/ui-react` (version `2.3.0`); CSS package versi
 
 **Required library props:** `open: boolean`; `message: React.ReactNode`; `onDismiss: () => void`; `dismissLabel: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/toast.css`
 
@@ -1189,7 +1189,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Alert](./components/Alert.md), [LoadStatus](./components/LoadStatus.md).
 
-[Contract](./components/Toast.md) | [Playground](../../storybook/?path=/story/components-toast--playground) | [Hidden](../../storybook/?path=/story/components-toast--hidden) | [WithAction](../../storybook/?path=/story/components-toast--with-action)
+[Contract](./components/Toast.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-toast--playground) | [Hidden](../../storybook/?path=/story/components-toast--hidden) | [WithAction](../../storybook/?path=/story/components-toast--with-action)
 
 ## ToggleGroup
 
@@ -1199,7 +1199,7 @@ Import `ToggleGroup` from `@wintermuted/ui-react` (version `2.3.0`); CSS package
 
 **Required library props:** `options: readonly ToggleOption<Value>[]`; `value: Value`; `onChange: (value: Value) => void`; `label: string`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/toggle-group.css`
 
@@ -1214,7 +1214,7 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [Select](./components/Select.md), [ColorPicker](./components/ColorPicker.md).
 
-[Contract](./components/ToggleGroup.md) | [Playground](../../storybook/?path=/story/components-togglegroup--playground) | [Outline](../../storybook/?path=/story/components-togglegroup--outline) | [Vertical](../../storybook/?path=/story/components-togglegroup--vertical) | [Disabled](../../storybook/?path=/story/components-togglegroup--disabled) | [Swatches](../../storybook/?path=/story/components-togglegroup--swatches) | [RightToLeft](../../storybook/?path=/story/components-togglegroup--right-to-left)
+[Contract](./components/ToggleGroup.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-togglegroup--playground) | [Outline](../../storybook/?path=/story/components-togglegroup--outline) | [Vertical](../../storybook/?path=/story/components-togglegroup--vertical) | [Disabled](../../storybook/?path=/story/components-togglegroup--disabled) | [Swatches](../../storybook/?path=/story/components-togglegroup--swatches) | [RightToLeft](../../storybook/?path=/story/components-togglegroup--right-to-left)
 
 ## Tooltip
 
@@ -1224,7 +1224,7 @@ Import `Tooltip` from `@wintermuted/ui-react` (version `2.3.0`); CSS package ver
 
 **Required library props:** `text: string`; `children: React.ReactElement`
 
-Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/266052b2af1cb60d5b97cc08a7a500e8683d2588/packages/ui-react/src/interfaces.ts).
+Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations. [Prop source](https://github.com/wintermuted/wintermuted-ui/blob/5c32a735ca49773e25fff49c664a9a77a7cd8aef/packages/ui-react/src/interfaces.ts).
 
 **Modular CSS:** `@wintermuted/ui-theme/styles/tokens.css`, `@wintermuted/ui-theme/styles/components/tooltip.css`
 
@@ -1239,4 +1239,4 @@ Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional 
 
 **Alternatives:** [FieldGroup](./components/FieldGroup.md), [Dialog](./components/Dialog.md).
 
-[Contract](./components/Tooltip.md) | [Playground](../../storybook/?path=/story/components-tooltip--playground) | [Right](../../storybook/?path=/story/components-tooltip--right)
+[Contract](./components/Tooltip.md) | [React examples](../react.html) | [Playground](../../storybook/?path=/story/components-tooltip--playground) | [Right](../../storybook/?path=/story/components-tooltip--right)
