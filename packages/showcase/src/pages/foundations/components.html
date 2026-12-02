@@ -2,19 +2,47 @@
 <html lang="en">
   <head>
     <!-- site:head -->
+    <link rel="stylesheet" href="/styles/component-discovery.css" />
   </head>
   <body>
     <!-- site:docs-open -->
 
       <main class="docs-main">
         <header class="page-header wm-card card">
-          <span class="page-kicker">Components</span>
-          <h2 class="page-title">Components Overview</h2>
+          <h1 class="page-title">Find a component</h1>
           <p class="page-lead">
-            Browse the individual component pages for detailed usage variations, code samples, and design
-            guidance. Each page covers one component category in depth.
+            Start with what you need to do, or browse the component pages below.
+            Find imports, alternatives, accessibility guidance, and working examples.
           </p>
         </header>
+
+        <section class="component-discovery" aria-labelledby="component-discovery-title">
+          <h2 id="component-discovery-title">Search by intent</h2>
+          <form id="component-search" role="search" aria-label="Component discovery" action="./components.html">
+            <label for="component-query">Component name or task</label>
+            <p id="component-search-hint">Try a few words such as searchable selection, destructive confirmation, or loading recovery. All words must match.</p>
+            <div class="component-search-controls">
+              <input class="wm-input" id="component-query" name="q" type="search" maxlength="160"
+                aria-describedby="component-search-hint" aria-controls="component-search-results" disabled />
+              <button class="wm-btn wm-btn-secondary" type="submit" disabled>Search</button>
+              <button class="wm-btn wm-btn-ghost" id="component-search-clear" type="button" disabled>Clear search</button>
+            </div>
+            <div class="component-search-controls" role="group" aria-label="Example searches">
+              <button class="wm-btn wm-btn-ghost" type="button" data-component-intent="searchable selection" disabled>Searchable selection</button>
+              <button class="wm-btn wm-btn-ghost" type="button" data-component-intent="destructive confirmation" disabled>Destructive confirmation</button>
+              <button class="wm-btn wm-btn-ghost" type="button" data-component-intent="loading recovery" disabled>Loading recovery</button>
+            </div>
+          </form>
+          <p>Recommendations come from this documentation copy's
+            <a href="./agent-docs/component-catalog.md">generated component catalog</a>, not an AI service.
+            Check installed package versions before using an import. Storybook is a separate site;
+            showcase examples also work in standalone archives with JavaScript enabled.</p>
+          <p id="component-search-status" role="status" aria-live="polite" aria-atomic="true">Loading component catalog...</p>
+          <button class="wm-btn wm-btn-secondary" id="component-search-retry" type="button" hidden>Retry component catalog</button>
+          <noscript>Enable JavaScript to search. The catalog and component pages below remain available without it.</noscript>
+          <ol id="component-search-results" class="component-discovery-results" aria-label="Matching components"></ol>
+        </section>
+        <hr>
 
           <h3>Component Pages</h3>
           <div class="component-index">
@@ -161,5 +189,6 @@
 
     <!-- site:vendors -->
     <!-- site:scripts -->
+    <script type="module" src="/examples/component-discovery.js"></script>
   </body>
 </html>

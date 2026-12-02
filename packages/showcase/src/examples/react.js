@@ -196,7 +196,7 @@ function Showcase() {
         h(Badge, { tone: "success" }, "Live"), h(Badge, { tone: "warning" }, "Delayed"),
         h(Badge, { tone: "danger" }, "Cancelled"), h(Spinner, { label: "Fetching arrivals" })),
       h(ProgressBar, { value: 65, label: "Refresh progress" })),
-    section("Fields",
+    h("section", { className: "react-doc-section", id: "searchable-selection" }, h("h3", null, "Fields"),
       h("div", { className: "react-demo-fields" },
         h(FieldGroup, { label: "Stop name", hint: "Enter part of a stop name." }, h(Input, { placeholder: "e.g. Main Street" })),
         h(FieldGroup, { label: "Direction" }, h(Select, null,

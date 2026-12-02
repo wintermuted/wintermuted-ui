@@ -1,4 +1,4 @@
-// Only selection intent, caller obligations, and stylesheet ownership are curated here.
+// Only selection intent, caller obligations, stylesheet ownership, and showcase destinations are curated here.
 export const componentGuidance = {
   Card: ["Group related content in a semantic section.", "Keep section headings meaningful.", ["card"], ["ListGroup", "StatCard"]],
   CardHeader: ["Provide a card's header slot.", "Preserve the surrounding heading hierarchy.", ["card"], ["PageHeader"]],
@@ -18,7 +18,7 @@ export const componentGuidance = {
   Select: ["Choose values with a native select and option children; no react-select peer.", "Associate a visible label or accessible name. Native multiple is available when search is unnecessary.", ["field"], ["MultiSelect", "ToggleGroup", "LanguageSelector"]],
   Button: ["Trigger an action with a native button.", "Supply an accessible name for icon-only buttons; icons are decorative.", ["button"], ["RefreshAction", "Menu"]],
   RefreshAction: ["Expose idle, loading, and retry states for a refresh action.", "Supply meaningful labels for all three states and an onRefresh handler.", ["button"], ["Button", "LoadStatus"]],
-  LoadStatus: ["Present supplied errors, warnings, loading, and retry feedback.", "Supply retry/loading labels. Errors announce as alerts; warnings as status. Name help controls independently.", ["load-status", "button"], ["Alert", "Spinner", "RefreshAction"]],
+  LoadStatus: ["Present loading recovery, supplied errors, warnings, and retry feedback.", "Supply retry/loading labels. Errors announce as alerts; warnings as status. Name help controls independently.", ["load-status", "button"], ["Alert", "Spinner", "RefreshAction"], ["../loading-continuity.html", "Loading and recovery workflow"]],
   ActionDisclosure: ["Toggle a mounted panel with an independent sibling header action.", "Keep title noninteractive, choose headingLevel, and put secondary controls in action or the panel. Host owns post-render focus.", ["action-disclosure", "button"], ["Accordion", "FilterPanel"]],
   Badge: ["Show a compact tonal status label.", "Include readable status text rather than conveying meaning only through color.", ["badge"], ["Alert", "Toast"]],
   Alert: ["Present inline status or urgent feedback.", "Default role=status is nonurgent; use role=alert only for urgent messages.", ["alert"], ["LoadStatus", "Toast"]],
@@ -32,7 +32,7 @@ export const componentGuidance = {
   Menu: ["Open a keyboard-operable action or link menu.", "Name the trigger and items. Use Nav for ordinary persistent navigation.", ["menu", "button"], ["Nav", "Select"]],
   Tooltip: ["Describe a focusable trigger on hover or focus.", "One child must forward ARIA props. Never use as the only accessible name or include interactive tooltip content.", ["tooltip"], ["FieldGroup", "Dialog"]],
   Popover: ["Edit interactive anchored content without modality.", "Supply a meaningful label and labeled children; controlled open requires onOpenChange. Custom triggers must forward the supplied native button props and ref. Native Popover API and ResizeObserver are required.", ["popover", "button"], ["Tooltip", "Menu", "Dialog"]],
-  Dialog: ["Present a controlled native modal dialog.", "Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.", ["dialog", "button"], ["FilterPanel", "ActionDisclosure"]],
+  Dialog: ["Present a controlled native modal dialog for destructive confirmation or focused tasks.", "Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.", ["dialog", "button"], ["FilterPanel", "ActionDisclosure"], ["../recipes.html#confirmation", "Destructive confirmation workflow"]],
   ThemeProvider: ["Synchronize React theme preference context.", "Keep storage keys aligned with initialization; this context-only component renders no landmark or controls.", [], []],
   ThemeSelect: ["Choose light, dark, or system through theme context.", "Use within ThemeProvider; supply a meaningful label when the default is insufficient.", ["field"], ["Select", "LanguageSelector"]],
   ToggleGroup: ["Choose one controlled value using segmented, outlined, or swatch buttons.", "Supply group and option labels; do not rely on swatch color alone.", ["toggle-group"], ["Select", "ColorPicker"]],
@@ -48,5 +48,5 @@ export const componentGuidance = {
   Breadcrumbs: ["Present an ordered navigation trail with optional router adaptation.", "Supply navigation label and unique stable IDs; custom link renderers own current-link ARIA.", ["nav"], ["Nav"]],
   PreviewImage: ["Show an image or a labeled fallback after a missing/failed source.", "Supply alt and fallbackLabel; caller owns meaningful descriptions and image sizing.", ["gallery"], ["Card"]],
   FilterPanel: ["Disclose responsive non-modal filters while retaining mounted controls.", "Supply all labels and labeled search/child controls. No focus trap, initial focus move, or scroll lock; use Dialog for modality.", ["filter-panel", "view-header", "button"], ["Dialog", "Accordion", "FacetFilter"]],
-  MultiSelect: ["Use searchable typed single/multiple selection through the standalone react-select adapter.", "Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.", ["search-select"], ["Select", "FacetFilter", "ToggleGroup"]],
+  MultiSelect: ["Use searchable typed single/multiple selection through the standalone react-select adapter.", "Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.", ["search-select"], ["Select", "FacetFilter", "ToggleGroup"], ["../react.html#searchable-selection", "Searchable selection example"]],
 };

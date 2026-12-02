@@ -5,6 +5,7 @@ import { dirname, posix, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation, agentDocsPlugin } from "../packages/showcase/src/templates/agent-docs.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
 
 test("the task index links to six focused recipes generated from canonical guides and runnable modules", () => {
   const files = agentDocumentation();
@@ -67,7 +68,7 @@ test("the index and component guides have resolvable Markdown links at productio
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) continue;
       if (target.startsWith("../../storybook/?path=/story/")) continue;
       const path = posix.normalize(posix.join(posix.dirname(filename), target.split("#")[0]));
-      assert.ok(files.has(path), `${filename} links to missing ${path}`);
+      assert.ok(files.has(path) || site.pages.some(page => page.file === path), `${filename} links to missing ${path}`);
       for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/"]) {
         assert.equal(new URL(target, new URL(filename, base)).pathname, new URL(path, base).pathname);
       }

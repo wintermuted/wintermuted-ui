@@ -140,7 +140,7 @@ export function componentCatalog(root, contracts) {
       assert.ok(storyMap.has(name), `Missing story coverage: ${name}`);
       const sourcePath = `packages/${directory}/src/${node.source.value.replace(/^\.\//, "").replace(/\.js$/, ".tsx")}`;
       const source = text(root, sourcePath);
-      const [purpose, accessibility, sheets, alternatives] = guidance;
+      const [purpose, accessibility, sheets, alternatives, showcase = ["../react.html", "React examples"]] = guidance;
       const transitive = new Set();
       const modular = sheets.map((sheet) => {
         const path = `styles/components/${sheet}.css`;
@@ -175,7 +175,7 @@ export function componentCatalog(root, contracts) {
           importPlan: stylesheetImports(css, modular),
           note: name === "ThemeProvider" ? "Context-only; no own CSS. Styled descendants still require their styles."
             : "Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets." },
-        accessibility, alternatives, contract,
+        accessibility, alternatives, contract, showcase: { url: showcase[0], name: showcase[1] },
         documentation: `./components/${name}.md`, implementation: `${repositoryUrl}${sourcePath}`,
         peers: manifest.peerDependencies, stories: storyMap.get(name) });
     }
@@ -221,6 +221,6 @@ ${entry.css.importPlan.snippet ? `\`\`\`js\n${entry.css.importPlan.snippet}\n\`\
 
 **Alternatives:** ${entry.alternatives.length ? entry.alternatives.map((name) => `[${name}](./components/${name}.md)`).join(", ") : "No direct component alternative"}.
 
-[Contract](${entry.documentation}) | ${entry.stories.examples.map((story) => `[${story.name}](${story.url})`).join(" | ")}
+[Contract](${entry.documentation}) | [${entry.showcase.name}](${entry.showcase.url}) | ${entry.stories.examples.map((story) => `[${story.name}](${story.url})`).join(" | ")}
 `).join("\n")}`;
 }
