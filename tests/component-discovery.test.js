@@ -66,6 +66,18 @@ test("intent controls expose generated imports, peer requirements, alternatives,
   assert.equal(new URL(ui.window.location.href).searchParams.has("q"), false);
 });
 
+test("components absent from the shared React page link to their dedicated runnable examples", async t => {
+  const ui = fixture(t);
+  await ready(ui);
+  for (const [name, file] of [["Popover", "popover.html"], ["Skeleton", "loading-continuity.html"]]) {
+    enter(ui, name);
+    const result = ui.results.querySelector("article");
+    assert.equal(result.querySelector("h3").textContent, name);
+    const example = [...result.querySelectorAll("a")].find(link => link.textContent.startsWith("Run example:"));
+    assert.equal(example.href, `https://example.test/repo/showcase/${file}`);
+  }
+});
+
 test("query links and references remain in their production, preview or released documentation copy", async t => {
   for (const prefix of ["/repo/", "/repo/previews/pr-9/", "/repo/releases/showcase-1.0.0/"]) {
     const ui = fixture(t, `${prefix}showcase/components.html?q=destructive+confirmation#usage`);
