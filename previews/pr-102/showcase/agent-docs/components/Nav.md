@@ -1,0 +1,30 @@
+# Nav
+
+Import `Nav` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index.css` explicitly; React components do not inject CSS.
+
+## Contract
+
+Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current="page"` on active links. Compose grid/flex layout in your application.
+
+Related exports in this contract: [ListGroup](./ListGroup.md), [ListItem](./ListItem.md).
+
+## References
+
+- [React usage and examples](../react.md)
+- [CSS and modular imports](../theme.md)
+- [Theme preferences and SSR](../theming.md)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/0e7fe1b81edfae8ec3ba3d78e0c4a9b869f8646e/packages/ui-react/src/components/Nav.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#nav) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+```js
+import "@wintermuted/ui-theme/styles/tokens.css";
+import "@wintermuted/ui-theme/styles/components/nav.css";
+```
+Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets.
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load `@wintermuted/ui-theme/index.css` once instead.
