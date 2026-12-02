@@ -1,3 +1,13 @@
+## 0.13.0 (2026-12-02)
+
+### 🚀 Features
+
+- **showcase:** add intent-based component discovery ([#103](https://github.com/wintermuted/wintermuted-ui/pull/103))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.12.0 (2026-12-01)
 
 ### 🚀 Features
