@@ -85,12 +85,123 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+### Global documentation search
+
+**Search docs** in every shared header searches all registered documentation,
+example, and blog articles by title, headings, and full article text. It ranks
+title matches first, supports prefixes and common typos (including transposed
+letters), and requires every query word to match. The sidebar filter still only
+filters navigation labels.
+Results reuse their owning sidebar section's icon, including the nested Layout
+group, with the section name available on hover. Matching words in titles and
+content excerpts are highlighted using the same accent-insensitive, prefix, and
+typo matching as ranking. Excerpts start near a content hit when available;
+highlights preserve the original text and never interpret it as HTML.
+
+The search index is generated from the registered HTML sources by
+`src/templates/docs-search.mjs`, served on demand during development and emitted
+as `search-index.json` in static builds. Home and standalone demo/preview pages
+are excluded. No search service or separately maintained article list is needed;
+relative index and result URLs stay within the current preview or release.
+
+Search opens a non-modal native popover with a labeled input, result summaries,
+polite loading/count/empty/error states, and retry. Tab or arrow keys navigate
+results; Enter follows a link; Escape or an outside click dismisses the popover.
+Without JavaScript or native popover support, search stays hidden and ordinary
+documentation navigation remains available.
+
+Source checks: `node --test tests/docs-search.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/docs-search.test.js`.
+
+### System appearance
+
+The homepage and classic showcase pages follow `prefers-color-scheme` by default,
+including live system changes. A valid saved `light` or `dark` choice under
+`wm-showcase-theme` takes precedence. The **Theme** chooser offers **Auto**,
+**Light**, and **Dark** and displays the saved preference, not the resolved color.
+Choosing Light or Dark saves that override; choosing Auto removes it and resumes
+live system appearance. The homepage preview chooser stays synchronized with
+the header chooser. JavaScript enhances both with an icon menu: a monitor for
+Auto, sun for Light, and moon for Dark appear in the trigger and every option.
+The menu exposes its checked preference, supports arrow/Home/End navigation,
+letter navigation, Enter/Space selection, Escape dismissal and focus return,
+and uses the native popover top layer to avoid clipping in the header.
+Missing, invalid, or `system` preferences follow the system. Cross-tab changes
+and removal of the stored override update the current page. Storage failures
+warn without disabling in-memory theme changes. The document's `color-scheme`
+matches its appearance so native controls use the same theme.
+The React component demonstration retains its existing ThemeProvider and
+independent preference key.
+
+### Site areas and homepage
+
+The brand links to `index.html`, a minimal homepage with a live CSS theme preview.
+The top navigation exposes **Docs**, **Examples**, and **Blog** on every shared
+page, including narrow screens. The former index documentation is preserved at
+`docs.html`; the homepage has no documentation sidebar or page outline.
+
+`examples.html`, `projects.html`, and `recipes.html` share a focused Examples
+sidebar, reusing the existing gallery and runnable recipes rather than copying
+them. The documentation sidebar remains the complete component reference.
+`blog.html` has its own article navigation and an explicit empty state; no
+articles are fabricated. Register future article sources in `src/site.config.mjs`
+with the Blog section and its shared navigation.
+
+All links remain relative to this source preview or release archive. Existing
+sealed archives retain their original index and navigation. The sidebar's
+position follows the actual header height so the mobile navigation row does not
+cover the drawer or selected item.
+
+### Sidebar navigation
+
+Nested articles include a breadcrumb trail above their content, using the
+existing `.wm-nav.wm-breadcrumbs` contract. The trail is rendered from the active
+area and sidebar hierarchy, with links to area roots, introduction section
+anchors, and a nested group's explicitly labeled Overview page. The current
+page's parent sections and groups display their matching sidebar icons beside
+the text; Docs uses the shared book icon. These decorative inline SVGs use the
+same registry and renderer as the sidebar and introduction headings. The current
+page is non-linked and marked `aria-current="page"`; area roots, Home, and
+standalone demos omit the trail. Links stay relative to previews and releases,
+and breadcrumbs work without JavaScript.
+Article anchor targets land below the measured sticky header. After a page load,
+the runtime realigns the current fragment once fonts and initial layout settle;
+same-page fragment changes use the same offset without changing history or focus.
+
+The introduction's section headings reuse the corresponding sidebar icons via
+`<!-- site:section-icon:Section label -->` slots. The shared renderer resolves
+them from the navigation registry as decorative inline SVGs, including without
+JavaScript; keep labels aligned with `src/site.config.mjs`.
+
+Every sidebar section, including Resources and the nested Layout group, uses a
+native keyboard-accessible disclosure. Foundations starts expanded; the current
+page's section and nested group also open automatically. On page load and when
+opening the mobile menu, only the sidebar scrolls to reveal the selected link.
+Section headings use distinct, content-specific outline icons, including Layout,
+Resources, Examples, and Blog. These decorative inline SVGs inherit the heading
+color, remain separate from disclosure chevrons, and work without JavaScript or
+an external icon service, including on React-profile pages.
+Child link text aligns with its section heading text, leaving the icon in a
+separate gutter. Nested Layout links repeat that indentation beneath their own
+heading.
+
+The search uses **Filter pages** as its placeholder and accessible name, without
+a separate visible label. It matches all query words against page,
+section, and nested group labels, ignoring case. Matching sections/groups open
+and nonmatching links disappear, with a polite result count or no-match message.
+Clearing the filter restores the disclosure states from before filtering.
+Filtering is local to the page; without JavaScript, disclosures and links remain
+usable and the unavailable filter is hidden.
+
 ### Documentation version navigation
 
 The header selects documentation, not GitHub release pages. It reads this copy's
 `agent-docs/documentation.json` and the deployment's `releases/index.json`.
-**Source docs (not a release)** and **Released docs** remain distinct; expand the
-identity disclosure to inspect independent theme/core/adapter/showcase versions.
+**Source docs (not a release)** and **Released docs** remain distinct; open the
+**Documentation version details** control beside the selector to inspect
+independent theme/core/adapter/showcase versions in its compact panel.
+The panel closes on Escape or an outside click, and opens automatically when
+version loading or destination checking fails so errors and recovery stay visible.
 Source previews retain their own selection and offer production source plus
 sealed release combinations. Releases sort newest first by showcase version,
 not by an assumed shared public-package version.

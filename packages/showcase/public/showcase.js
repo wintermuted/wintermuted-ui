@@ -18,7 +18,7 @@
     const docsShell = document.querySelector(".docs-shell");
     const main = document.querySelector(".docs-main");
 
-    if (!docsShell || !main || docsShell.querySelector(".docs-outline-rail")) {
+    if (!docsShell || !main || docsShell.classList.contains("docs-shell-home") || docsShell.querySelector(".docs-outline-rail")) {
       return;
     }
 
@@ -110,6 +110,93 @@
     updateActive();
   }
 
+  function wireContentAnchors() {
+    const alignTarget = () => {
+      if (!window.location.hash) return;
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        console.warn("Showcase anchor could not be decoded.", error);
+        return;
+      }
+      const target = document.getElementById(id);
+      if (!target?.closest(".docs-main")) return;
+      root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const scheduleAlignment = () => window.requestAnimationFrame(alignTarget);
+    const afterLoad = () => {
+      if (document.fonts) document.fonts.ready.then(scheduleAlignment);
+      else scheduleAlignment();
+    };
+    window.addEventListener("hashchange", scheduleAlignment);
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+  }
+
+  function wireSidebarNavigation() {
+    const sidebar = document.querySelector(".docs-sidebar");
+    if (!sidebar) return;
+    const filter = sidebar.querySelector(".docs-nav-filter");
+    const input = filter.querySelector("input");
+    const status = filter.querySelector("[role=status]");
+    const sections = Array.from(sidebar.querySelectorAll(".docs-nav-section"));
+    const disclosures = Array.from(sidebar.querySelectorAll("details"));
+    let unfilteredState;
+
+    input.addEventListener("input", () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (words.length && !unfilteredState) {
+        unfilteredState = new Map(disclosures.map((disclosure) => [disclosure, disclosure.open]));
+      }
+      let count = 0;
+      sections.forEach((section) => {
+        const sectionLabel = section.querySelector("summary").textContent;
+        const links = Array.from(section.querySelectorAll("a"));
+        links.forEach((link) => {
+          const group = link.closest(".docs-nav-disclosure");
+          const text = `${sectionLabel} ${group?.querySelector("summary").textContent ?? ""} ${link.textContent}`.toLowerCase();
+          link.hidden = !words.every((word) => text.includes(word));
+          if (!link.hidden) count += 1;
+        });
+        section.hidden = links.every((link) => link.hidden);
+        section.querySelectorAll(".docs-nav-disclosure").forEach((group) => {
+          group.hidden = Array.from(group.querySelectorAll("a")).every((link) => link.hidden);
+          if (words.length) group.open = !group.hidden;
+        });
+        if (words.length) section.open = !section.hidden;
+      });
+      if (!words.length && unfilteredState) {
+        unfilteredState.forEach((open, disclosure) => { disclosure.open = open; });
+        unfilteredState = undefined;
+      }
+      status.textContent = words.length
+        ? count ? `${count} matching ${count === 1 ? "page" : "pages"}.` : "No matching pages. Try another filter."
+        : "";
+    });
+    filter.hidden = false;
+    if (document.readyState === "complete") {
+      window.requestAnimationFrame(scrollSidebarToCurrent);
+    } else {
+      window.addEventListener("load", () => {
+        window.requestAnimationFrame(scrollSidebarToCurrent);
+      }, { once: true });
+    }
+  }
+
+  function scrollSidebarToCurrent() {
+    const sidebar = document.querySelector(".docs-sidebar");
+    const current = sidebar?.querySelector('[aria-current="page"]');
+    if (!current || current.hidden) return;
+    const bounds = sidebar.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    const top = bounds.top + sidebar.querySelector(".docs-nav-filter").offsetHeight + 8;
+    const bottom = Math.min(bounds.bottom, window.innerHeight) - 8;
+    if (item.bottom > bottom) sidebar.scrollTop += Math.ceil(item.bottom - bottom);
+    else if (item.top < top) sidebar.scrollTop -= top - item.top;
+  }
+
   function wireSidebarToggle() {
     const sidebar = document.querySelector(".docs-sidebar");
     const toggleButtons = Array.from(document.querySelectorAll("[data-docs-sidebar-toggle]"));
@@ -117,6 +204,13 @@
     if (!sidebar || !toggleButtons.length) {
       return;
     }
+
+    const updateTopbarHeight = () => {
+      root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
+      window.requestAnimationFrame(scrollSidebarToCurrent);
+    };
+    new ResizeObserver(updateTopbarHeight).observe(topbar);
+    updateTopbarHeight();
 
     const sidebarId = sidebar.id || "docs-sidebar";
     sidebar.id = sidebarId;
@@ -131,6 +225,7 @@
       toggleButtons.forEach((button) => {
         button.setAttribute("aria-expanded", open ? "true" : "false");
       });
+      if (open) window.requestAnimationFrame(scrollSidebarToCurrent);
     };
 
     toggleButtons.forEach((button) => {
@@ -170,45 +265,164 @@
     document.body.classList.add("docs-sidebar-enhanced");
   }
 
-  function getToggleButtons() {
-    return document.querySelectorAll("[data-theme-toggle]");
+  function getThemeChoosers() {
+    return document.querySelectorAll("[data-theme-select]");
   }
 
   function applyTheme(theme) {
     const dark = theme === "dark";
 
-    if (dark) {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
-
-    const iconName = dark ? "sun" : "moon";
-    const label = dark ? "Light" : "Dark";
-
-    getToggleButtons().forEach((button) => {
-      button.innerHTML = `<i data-lucide="${iconName}" aria-hidden="true"></i><span>${label}</span>`;
-      button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    });
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    root.style.colorScheme = dark ? "dark" : "light";
 
     if (typeof lucide !== "undefined") {
       lucide.createIcons();
     }
   }
 
-  function wireThemeToggle() {
+  function wireThemeChooser() {
     if (topbar.dataset.siteThemeOwner === "react") return;
-    const saved = localStorage.getItem(key);
-    const initial = saved === "dark" ? "dark" : "light";
-    applyTheme(initial);
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const normalize = (value) => value === "dark" || value === "light" ? value : "system";
+    let preference = "system";
+    try {
+      preference = normalize(localStorage.getItem(key));
+    } catch (error) {
+      console.warn("Showcase theme preference could not be read.", error);
+    }
+    const menus = [];
+    const choices = [
+      { value: "system", label: "Auto", path: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>' },
+      { value: "light", label: "Light", path: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' },
+      { value: "dark", label: "Dark", path: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>' },
+    ];
+    const icon = (choice) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${choice.path}</svg>`;
+    const update = () => {
+      applyTheme(preference === "system" ? system.matches ? "dark" : "light" : preference);
+      getThemeChoosers().forEach((chooser) => { chooser.value = preference; });
+      menus.forEach(({ trigger, items, label }) => {
+        const choice = choices.find((choice) => choice.value === preference);
+        trigger.innerHTML = `${icon(choice)}<span>${choice.label}</span><svg class="docs-theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+        trigger.setAttribute("aria-label", `${label}: ${choice.label}`);
+        items.forEach((item) => item.setAttribute("aria-checked", String(item.dataset.value === preference)));
+      });
+    };
+    update();
+    system.addEventListener("change", () => {
+      if (preference === "system") update();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key !== key && event.key !== null) return;
+      preference = normalize(event.newValue);
+      update();
+    });
+    window.addEventListener("wm-theme-preference-change", (event) => {
+      if (event.detail.storageKey !== key) return;
+      preference = normalize(event.detail.preference);
+      update();
+    });
 
-    getToggleButtons().forEach((button) => {
-      button.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem(key, next);
-        applyTheme(next);
+    getThemeChoosers().forEach((chooser) => {
+      chooser.disabled = false;
+      const wrapper = document.createElement("div");
+      wrapper.className = "docs-theme-chooser";
+      chooser.before(wrapper);
+      wrapper.append(chooser);
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "docs-topbar-toggle docs-theme-trigger";
+      trigger.id = `docs-theme-trigger-${menus.length}`;
+      trigger.setAttribute("aria-haspopup", "menu");
+      trigger.setAttribute("aria-expanded", "false");
+      const label = chooser.getAttribute("aria-label") || "Preview theme";
+      const panel = document.createElement("div");
+      panel.className = "docs-theme-menu";
+      panel.id = `docs-theme-menu-${menus.length}`;
+      panel.setAttribute("role", "menu");
+      panel.setAttribute("aria-label", label);
+      panel.setAttribute("popover", "auto");
+      trigger.setAttribute("aria-controls", panel.id);
+      const items = choices.map((choice) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.setAttribute("role", "menuitemradio");
+        item.tabIndex = -1;
+        item.dataset.value = choice.value;
+        item.innerHTML = `${icon(choice)}<span>${choice.label}</span>`;
+        item.addEventListener("click", () => {
+          chooser.value = choice.value;
+          chooser.dispatchEvent(new Event("change", { bubbles: true }));
+          panel.hidePopover();
+          trigger.focus();
+        });
+        panel.append(item);
+        return item;
+      });
+      const open = (last = false) => {
+        panel.showPopover();
+        const bounds = trigger.getBoundingClientRect();
+        panel.style.left = `${Math.max(8, Math.min(bounds.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8))}px`;
+        panel.style.top = `${bounds.bottom + panel.offsetHeight + 8 > window.innerHeight ? Math.max(8, bounds.top - panel.offsetHeight - 4) : bounds.bottom + 4}px`;
+        trigger.setAttribute("aria-expanded", "true");
+        (last ? items.at(-1) : items.find(item => item.dataset.value === preference)).focus();
+      };
+      trigger.addEventListener("click", () => {
+        if (panel.matches(":popover-open")) panel.hidePopover();
+        else open();
+      });
+      trigger.addEventListener("keydown", (event) => {
+        if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+        event.preventDefault();
+        open(event.key === "ArrowUp");
+      });
+      panel.addEventListener("keydown", (event) => {
+        const index = items.indexOf(document.activeElement);
+        const next = {
+          ArrowDown: items[(index + 1) % items.length],
+          ArrowUp: items[(index - 1 + items.length) % items.length],
+          Home: items[0], End: items.at(-1),
+        }[event.key];
+        if (next) {
+          event.preventDefault();
+          next.focus();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          panel.hidePopover();
+          trigger.focus();
+        } else if (event.key === "Tab") {
+          panel.hidePopover();
+          trigger.focus();
+        } else {
+          const match = items.find(item => item.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+          if (event.key.length === 1 && match && event.key !== " ") {
+            event.preventDefault();
+            match.focus();
+          }
+        }
+      });
+      panel.addEventListener("beforetoggle", (event) => {
+        trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+      });
+      const close = () => { if (panel.matches(":popover-open")) panel.hidePopover(); };
+      window.addEventListener("resize", close);
+      window.addEventListener("scroll", close, { capture: true, passive: true });
+      Array.from(chooser.labels ?? []).forEach((node) => { node.htmlFor = trigger.id; });
+      chooser.hidden = true;
+      wrapper.append(trigger, panel);
+      menus.push({ trigger, items, label });
+      chooser.addEventListener("change", function () {
+        preference = normalize(chooser.value);
+        try {
+          if (preference === "system") localStorage.removeItem(key);
+          else localStorage.setItem(key, preference);
+        } catch (error) {
+          console.warn("Showcase theme preference could not be saved.", error);
+        }
+        update();
       });
     });
+    update();
   }
 
   function updateFontStatus() {
@@ -314,8 +528,10 @@
   }
 
   buildPageOutline();
+  wireSidebarNavigation();
   wireSidebarToggle();
-  wireThemeToggle();
+  wireContentAnchors();
+  wireThemeChooser();
   updateFontStatus();
   renderSampleDataShowcase();
   wireCopyButtons();

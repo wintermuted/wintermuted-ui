@@ -18,9 +18,9 @@ function fixture(t) {
     writeFileSync(path, content);
   }
   for (const page of site.pages) {
-    const docs = (page.layout ?? "docs") === "docs";
+    const docs = (page.layout ?? "docs") !== "standalone";
     const html = `<!doctype html><html><head><!-- site:head --></head><body>
-      ${docs ? "<!-- site:docs-open -->" : ""}<main></main>${docs ? "<!-- site:docs-close -->" : ""}
+      ${docs ? "<!-- site:docs-open -->" : ""}<main${docs ? ' class="docs-main"' : ""}></main>${docs ? "<!-- site:docs-close -->" : ""}
       <!-- site:vendors --><!-- site:scripts --></body></html>`;
     const dom = new JSDOM(renderPage(html, page.file, site));
     for (const element of dom.window.document.querySelectorAll("a[href], link[href], script[src], img[src]")) {

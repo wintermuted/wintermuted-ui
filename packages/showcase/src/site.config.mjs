@@ -1,16 +1,26 @@
+const examplesNavigation = [
+  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html"] },
+];
+const blogNavigation = [
+  { label: "Blog", icon: "newspaper", items: [{ page: "blog.html", label: "All articles" }] },
+];
+
 export const site = {
   title: "Wintermuted UI Library Docs",
-  brand: "Wintermuted UI Docs",
+  brand: "Wintermuted UI",
   repository: "wintermuted/wintermuted-ui",
   themeStorageKey: "wm-showcase-theme",
   pages: [
-    { file: "index.html", source: "foundations/index.html", label: "Introduction", title: "Wintermuted UI Library Docs" },
-    { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons" },
+    { file: "index.html", source: "foundations/index.html", label: "Home", title: "Wintermuted UI", layout: "home" },
+    { file: "docs.html", source: "foundations/docs.html", label: "Introduction", title: "Documentation | Wintermuted UI" },
+    { file: "examples.html", source: "foundations/examples.html", label: "Overview", title: "Examples | Wintermuted UI", section: "examples", navigation: examplesNavigation },
+    { file: "blog.html", source: "foundations/blog.html", label: "Blog", title: "Blog | Wintermuted UI", section: "blog", navigation: blogNavigation },
+    { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons", section: "examples", navigation: examplesNavigation },
     { file: "installation.html", source: "foundations/installation.html", label: "Installation", title: "Installation & Usage | Wintermuted UI Library Docs" },
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },
     { file: "theme-playground-preview.html", source: "foundations/theme-playground-preview.html", label: "Theme Playground Preview", layout: "standalone", profile: "standalone" },
     { file: "react.html", source: "foundations/react.html", label: "React Components", profile: "react", themeOwner: "react" },
-    { file: "recipes.html", source: "foundations/recipes.html", label: "Composition Recipes", profile: "react" },
+    { file: "recipes.html", source: "foundations/recipes.html", label: "Composition Recipes", profile: "react", section: "examples", navigation: examplesNavigation },
     { file: "direction-contrast.html", source: "foundations/direction-contrast.html", label: "Direction and Contrast", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },
@@ -58,18 +68,18 @@ export const site = {
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Foundations", items: ["index.html", "components.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
-    { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
-    { label: "Navigation and Structure", items: [
+    { label: "Foundations", icon: "layers", items: ["docs.html", "components.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
+    { label: "Inputs and Actions", icon: "sliders", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
+    { label: "Navigation and Structure", icon: "compass", items: [
       "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html",
-      { label: "Layout", items: [
+      { label: "Layout", icon: "layout", items: [
         { page: "layout.html", label: "Overview" },
         "layout-topnav.html", "layout-app-shell.html", "layout-sidebar.html",
         "layout-utilities.html", "layout-entry-header.html", "layout-content-grid.html",
       ] },
     ] },
-    { label: "Visual Data", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
-    { label: "Status and Messaging", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
-    { label: "Utilities", items: ["icons.html"] },
+    { label: "Visual Data", icon: "chart", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
+    { label: "Status and Messaging", icon: "message", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
+    { label: "Utilities", icon: "wrench", items: ["icons.html"] },
   ],
 };

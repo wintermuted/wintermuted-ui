@@ -7,7 +7,7 @@ import { createServer } from "vite";
 test("documentation navigation uses sealed snapshots, retains pages and recovers from missing pages and offline indexes", { timeout: 90000 }, async () => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
-    server: { host: "127.0.0.1", port: 0 },
+    server: { host: "127.0.0.1", port: 0, open: false },
   });
   let browser;
   try {
@@ -39,16 +39,27 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`${base}cards.html#example`);
     const select = page.getByLabel("Select documentation version", { exact: true });
+    const detailsControl = page.getByLabel("Documentation version details", { exact: true });
+    await page.waitForFunction(() => document.getElementById("docs-version-status").textContent === "Documentation versions ready.");
+    assert.equal(await page.locator(".docs-version-details").evaluate(node => node.open), false);
+    assert.equal(await page.locator("#docs-version-kind").isVisible(), false);
+    await detailsControl.focus();
+    await page.keyboard.press("Enter");
     await page.getByText("Documentation versions ready.", { exact: true }).waitFor();
     assert.match(await page.locator("#docs-version-identity").textContent(), /Source documentation \(not a published package combination\)/);
+    await page.keyboard.press("Escape");
+    assert.equal(await detailsControl.evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.locator(".docs-version-details").evaluate(node => node.open), false);
     await select.focus();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
     await page.waitForURL(`${archived}cards.html#example`);
+    await detailsControl.click();
     await page.getByText("Released docs: showcase@1.0.0", { exact: true }).waitFor();
     assert.equal(await select.inputValue(), archived);
     await select.selectOption(base);
     await page.waitForURL(`${base}cards.html#example`);
+    await detailsControl.click();
     await page.getByText("Source docs (not a release)", { exact: true }).waitFor();
 
     missing = true;
@@ -69,8 +80,14 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.equal(await select.isVisible(), true);
-    await page.getByText("Source docs (not a release)", { exact: true }).click();
+    const panel = page.locator(".docs-version-panel");
+    assert.equal(await panel.evaluate(node => {
+      const bounds = node.getBoundingClientRect();
+      return bounds.left >= 0 && bounds.right <= innerWidth;
+    }), true);
     await page.getByText(/^Source documentation \(not a published package combination\)/).waitFor();
+    await select.click();
+    assert.equal(await page.locator(".docs-version-details").evaluate(node => node.open), false);
     assert.deepEqual(failures, []);
     await context.close();
   } finally {

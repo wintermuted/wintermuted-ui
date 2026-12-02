@@ -434,8 +434,7 @@
     let preference = readPreference();
     function apply() {
       const dark = preference === "dark" || (preference === "system" && media.matches);
-      document.documentElement.toggleAttribute("data-theme", dark);
-      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       document.documentElement.style.colorScheme = dark ? "dark" : "light";
       select.value = preference;
     }
@@ -443,6 +442,9 @@
       preference = select.value;
       localStorage.setItem(key, preference);
       apply();
+      window.dispatchEvent(new CustomEvent("wm-theme-preference-change", {
+        detail: { storageKey: key, preference },
+      }));
     });
     media.addEventListener("change", () => { if (preference === "system") apply(); });
     new MutationObserver(() => {
