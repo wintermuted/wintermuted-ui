@@ -15,7 +15,7 @@ test("search indexes every registered article's full text without shared navigat
   const expected = site.pages.filter(page => !["home", "standalone"].includes(page.layout));
   assert.deepEqual(index.map(article => article.url), expected.map(page => `./${page.file}`));
   const buttons = index.find(article => article.title === "Buttons");
-  assert.match(buttons.text, /Destructive red fill/);
+  assert.match(buttons.text, /Danger text on a soft danger surface/);
   assert.match(buttons.headings, /Variants/);
   assert.doesNotMatch(buttons.text, /Toggle page navigation|Filter pages|Source file:|Prism\.highlight/);
   assert.ok(index.every(article => article.text.length > 0));
@@ -46,7 +46,7 @@ test("fuzzy article search prioritizes titles and handles typos, prefixes and fu
     assert.equal(searchArticles(articles, query)[0].title, "Buttons", query);
   }
   assert.equal(searchArticles(articles, "instalation")[0].title, "Installation");
-  assert.equal(searchArticles(articles, "destructive red")[0].title, "Buttons");
+  assert.equal(searchArticles(articles, "soft danger surface")[0].title, "Buttons");
   assert.equal(searchArticles(articles, "destructive zzzxxyqq").length, 0);
   assert.equal(searchArticles(articles, "zzzxxyqq").length, 0);
   assert.deepEqual(searchArticles(articles, "  --  "), []);

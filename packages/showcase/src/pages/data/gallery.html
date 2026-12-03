@@ -413,17 +413,8 @@ overlay.querySelector('.gallery-lightbox-nav-next').addEventListener('click', ()
     <!-- site:docs-close -->
 
     <!-- site:vendors -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <!-- site:scripts -->
     <script>
-      if (typeof mermaid !== "undefined") {
-        mermaid.initialize({
-          startOnLoad: true,
-          securityLevel: "loose",
-          theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default"
-        });
-      }
-
       (function wireGalleryLightbox() {
         const overlay = document.querySelector("[data-gallery-lightbox]");
         if (!overlay) return;

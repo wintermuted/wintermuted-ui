@@ -1,0 +1,32 @@
+{
+  "name": "@wintermuted/ui-lucide",
+  "version": "0.1.0",
+  "description": "Explicit, framework-neutral Lucide icon enhancement for Wintermuted UI.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": { "types": "./src/index.ts", "default": "./src/index.ts" },
+    "./standalone/global.js": "./standalone/global.js"
+  },
+  "files": ["src/**/*.js", "src/**/*.d.ts", "standalone", "README.md", "AGENTS.md", "LICENSE", "THIRD_PARTY_NOTICES.md"],
+  "sideEffects": false,
+  "scripts": { "prepack": "node ../../scripts/block-react-source-pack.mjs" },
+  "repository": { "type": "git", "url": "git+https://github.com/wintermuted/wintermuted-ui.git", "directory": "packages/ui-lucide" },
+  "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
+  "dependencies": { "@wintermuted/ui-theme": "^2.3.0" },
+  "peerDependencies": { "lucide": "^0.475.0" },
+  "devDependencies": { "lucide": "0.475.0" },
+  "nx": {
+    "name": "ui-lucide",
+    "tags": ["type:library"],
+    "release": { "version": { "fallbackCurrentVersionResolver": "disk" } },
+    "targets": {
+      "build": { "command": "node scripts/stage-runtime.mjs ui-lucide", "outputs": ["{workspaceRoot}/dist/packages/ui-lucide"] },
+      "typecheck": { "command": "tsc --project packages/ui-lucide/tsconfig.json --noEmit" },
+      "pack": { "dependsOn": ["build"], "command": "npm pack ./dist/packages/ui-lucide" },
+      "nx-release-publish": { "executor": "@nx/js:release-publish", "dependsOn": ["build"], "options": { "packageRoot": "dist/packages/ui-lucide" } }
+    }
+  }
+}

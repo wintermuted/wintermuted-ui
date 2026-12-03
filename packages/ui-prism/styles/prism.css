@@ -1,0 +1,68 @@
+/* Syntax only: ui-theme owns code-block layout, spacing and typography. */
+.wm-prism .token {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  white-space: inherit;
+  text-shadow: none;
+}
+
+.wm-prism .token.comment,
+.wm-prism .token.prolog,
+.wm-prism .token.doctype,
+.wm-prism .token.cdata {
+  color: var(--wm-color-text-muted);
+}
+
+.wm-prism .token.punctuation,
+.wm-prism .token.operator {
+  color: var(--wm-color-text-secondary);
+}
+
+.wm-prism .token.tag,
+.wm-prism .token.keyword,
+.wm-prism .token.atrule {
+  color: var(--wm-color-accent);
+}
+
+.wm-prism .token.string,
+.wm-prism .token.attr-value,
+.wm-prism .token.char,
+.wm-prism .token.builtin {
+  color: var(--wm-color-success);
+}
+
+.wm-prism .token.number,
+.wm-prism .token.boolean,
+.wm-prism .token.constant,
+.wm-prism .token.regex {
+  color: var(--wm-color-warning-text);
+}
+
+.wm-prism .token.function,
+.wm-prism .token.class-name,
+.wm-prism .token.property,
+.wm-prism .token.attr-name,
+.wm-prism .token.selector {
+  color: var(--wm-color-accent);
+}
+
+.wm-prism .token.deleted {
+  color: var(--wm-color-danger);
+}
+
+.wm-prism .token.inserted {
+  color: var(--wm-color-success);
+}
+
+.wm-prism .token.important,
+.wm-prism .token.bold {
+  font-weight: bold;
+}
+
+.wm-prism .token.italic {
+  font-style: italic;
+}

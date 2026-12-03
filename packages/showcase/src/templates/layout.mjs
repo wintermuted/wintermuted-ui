@@ -3,7 +3,7 @@ import { navigationIcons } from "../navigation-icons.mjs";
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
   home: { fonts: true, icons: true, favicon: true, runtime: true },
-  icons: { fonts: true, prism: false, prismStyle: true, icons: true, favicon: true, runtime: true },
+  icons: { fonts: true, prism: false, icons: true, favicon: true, runtime: true },
   react: { runtime: true },
   standalone: { favicon: true },
 };
@@ -101,8 +101,6 @@ function renderHead(site, page, profile) {
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />',
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
-    profile.prism || profile.prismStyle
-      ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin />' : "",
     '<link rel="stylesheet" href="/styles/showcase.css?v=18" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
@@ -237,13 +235,11 @@ export function renderPage(html, file, site) {
   const docs = (page.layout ?? "docs") !== "standalone";
   const slots = {
     head: renderHead(site, page, profile),
-    vendors: profile.prism ? [
-      '<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js" crossorigin></script>',
-      '<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" crossorigin></script>',
-    ].join("\n    ") : "",
+    vendors: "",
     scripts: [
-      profile.icons ? '<script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" crossorigin></script>' : "",
-      profile.runtime ? '<script src="/showcase.js?v=16"></script>' : "",
+      profile.runtime ? '<script src="/showcase.js?v=17"></script>' : "",
+      profile.icons || profile.prism ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
+    <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/docs-search.js"></script>' : "",
     ].filter(Boolean).join("\n    "),

@@ -7,6 +7,26 @@ async function focused(locator) {
 
 export const accessibilityChecks = [
   {
+    id: "integrations-react-runtimes--editable",
+    async run(page) {
+      await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
+      await accessible(page, "optional React runtime components");
+      const code = page.getByRole("textbox", { name: "Code source", exact: true });
+      await code.fill("const updated: number = 7;");
+      await page.waitForFunction(() => {
+        const code = document.querySelector(".code-block code");
+        return code?.textContent === "const updated: number = 7;" && code.querySelector(".token.keyword");
+      });
+      const source = page.getByRole("textbox", { name: "Diagram source", exact: true });
+      await source.fill("");
+      await page.getByRole("alert").waitFor();
+      await accessible(page, "readable diagram error");
+      await source.fill("flowchart LR\n Restored --> Ready");
+      await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
+      assert.equal(await page.getByRole("alert").count(), 0);
+    },
+  },
+  {
     id: "components-button--playground",
     async run(page, theme) {
       const button = page.getByRole("button", { name: "Save changes", exact: true });

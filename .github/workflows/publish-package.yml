@@ -9,7 +9,7 @@ on:
       project:
         description: "Package to republish"
         type: choice
-        options: [ui-theme, ui-react, ui-react-select]
+        options: [ui-theme, ui-react, ui-react-select, ui-lucide, ui-prism, ui-mermaid, ui-react-lucide, ui-react-prism, ui-react-mermaid]
         default: ui-theme
       dry_run:
         description: "Preview publication without publishing"
@@ -101,7 +101,7 @@ jobs:
             echo "The requested tag does not match the package version."
             exit 1
           fi
-      - name: Stage the selected React package
+      - name: Stage the selected compiled package
         if: ${{ !inputs.verify_only && inputs.project != 'ui-theme' }}
         env:
           RELEASE_PROJECT: ${{ inputs.project }}

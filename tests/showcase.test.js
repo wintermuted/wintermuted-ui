@@ -15,6 +15,88 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("React selection guidance uses the standalone adapter while retaining migration warnings", () => {
+  const dom = render("react.html");
+  try {
+    const section = dom.window.document.getElementById("html-counterparts").parentElement;
+    assert.match(section.textContent, /MultiSelect\s+export from @wintermuted\/ui-react-select wraps react-select/);
+    assert.doesNotMatch(section.textContent, /ui-react\/select/);
+    assert.match(dom.window.document.querySelector(".docs-main").textContent,
+      /@wintermuted\/ui-react\/select.*entry point is removed/);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("button guidance distinguishes React props from CSS-only treatments without stale counts", () => {
+  const buttons = render("buttons.html"), discovery = render("components.html");
+  try {
+    const document = buttons.window.document;
+    const contract = document.getElementById("react-button-contract");
+    assert.ok(contract);
+    assert.match(contract.nextElementSibling.textContent, /size="sm".*omit it for the default size/s);
+    assert.match(contract.nextElementSibling.nextElementSibling.textContent,
+      /CSS choices, not additional React\s+variant or size values/);
+    const reference = contract.nextElementSibling.querySelector("a");
+    assert.equal(reference.getAttribute("href"),
+      "https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md#component-contracts");
+    assert.ok(document.querySelector('button.btn:not([class*="btn-"])'));
+    assert.doesNotMatch(document.querySelector(".docs-main").textContent, /\.btn-neutral|default pill radius/);
+    const overview = document.querySelector(".page-lead").textContent;
+    const card = discovery.window.document.querySelector('.docs-main a[href="./buttons.html"] p').textContent;
+    for (const text of [overview, card]) {
+      assert.match(text, /compact sizing/i);
+      assert.doesNotMatch(text, /five|two size/i);
+    }
+  } finally {
+    buttons.window.close();
+    discovery.window.close();
+  }
+});
+
+test("gallery discovery and installation links describe existing package content", () => {
+  const data = render("data-display.html"), installation = render("installation.html");
+  try {
+    const description = data.window.document.querySelector('.docs-main a[href="./gallery.html"] p').textContent;
+    assert.match(description, /Image grid, caption overlays, and lightbox/);
+    assert.doesNotMatch(description, /pagination/i);
+    const entryLink = installation.window.document.querySelector(".component-source a");
+    const prefix = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
+    assert.equal(entryLink.getAttribute("href"), `${prefix}packages/ui-theme/index.css`);
+    assert.ok(readFileSync(new URL("../packages/ui-theme/index.css", import.meta.url)).length > 0);
+  } finally {
+    data.window.close();
+    installation.window.close();
+  }
+});
+
+test("platform requirements are discoverable and retain copy-relative guide links", () => {
+  for (const file of ["installation.html", "react.html", "modal.html", "popover.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('.docs-main a[href="./supported-platforms.html"]'), file);
+    } finally {
+      dom.window.close();
+    }
+  }
+  const dom = render("supported-platforms.html");
+  try {
+    const document = dom.window.document;
+    assert.ok(document.querySelector('.docs-sidebar a[href="./supported-platforms.html"]'));
+    const guide = document.querySelector('.docs-main a[href="./agent-docs/supported-platforms.md"]');
+    assert.ok(guide);
+    for (const prefix of ["/showcase/", "/repo/previews/pr-7/showcase/",
+      "/repo/releases/showcase-1.0.0/showcase/"]) {
+      assert.equal(new URL(guide.getAttribute("href"), `https://example.test${prefix}supported-platforms.html`).pathname,
+        `${prefix}agent-docs/supported-platforms.md`);
+    }
+    assert.match(document.querySelector(".docs-main").textContent, /single reference/);
+    assert.equal(document.querySelectorAll(".docs-main table").length, 0, "Requirements stay in canonical Markdown");
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("theme playground discovery uses a separate unlisted standalone preview", () => {
   for (const file of ["docs.html", "installation.html", "theme-playground.html"]) {
     const dom = render(file);
@@ -119,6 +201,32 @@ test("every React component has a registered HTML counterpart or explicit contex
   dom.window.close();
 });
 
+test("optional React runtime install and usage samples match the package README recipes", () => {
+  const dom = render("react-runtimes.html");
+  try {
+    for (const name of ["lucide", "prism", "mermaid"]) {
+      const markdown = readFileSync(new URL(`../packages/ui-react-${name}/README.md`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+      for (const [mode, heading] of [["external", "External vendor (default)"], ["bundled", "Vendor included"]]) {
+        const start = markdown.indexOf(`## ${heading}\n`);
+        assert.ok(start >= 0, `${name}: missing ${heading} recipe`);
+        const end = markdown.indexOf("\n## ", start + 1);
+        const recipe = markdown.slice(start, end < 0 ? undefined : end);
+        const command = recipe.match(/```sh\n([\s\S]*?)```/);
+        const example = recipe.match(/```tsx\n([\s\S]*?)```/);
+        assert.ok(command && example, `${name}: ${mode} needs an install and a complete TSX example`);
+        const section = dom.window.document.getElementById(`${name}-${mode}`);
+        assert.ok(section, `${name}: missing ${mode} showcase section`);
+        const samples = section.parentElement.querySelectorAll("pre code");
+        assert.equal(samples.length, 2);
+        assert.equal(samples[0].textContent.trim(), command[1].trim(), `${name}: ${mode} install`);
+        assert.equal(samples[1].textContent.trim(), example[1].trim(), `${name}: ${mode} usage`);
+      }
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("vanilla demo pages retain scoped roots, copyable sample slots and standalone script ordering", () => {
   for (const page of site.pages) {
     const dom = render(page.file);
@@ -128,7 +236,7 @@ test("vanilla demo pages retain scoped roots, copyable sample slots and standalo
       assert.equal(document.querySelectorAll('script[src="/component-demos.js"]').length, 1, page.file);
       assert.ok(document.querySelector('link[href="/styles/component-demos.css"]'), page.file);
       const scripts = [...document.scripts].map(script => script.getAttribute("src"));
-      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=16"), page.file);
+      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=17"), page.file);
       assert.equal(new Set(demos.map(demo => demo.id)).size, demos.length, page.file);
       for (const code of document.querySelectorAll("[data-demo-markup], [data-demo-script]")) {
         const id = code.dataset.demoMarkup ?? code.dataset.demoScript;
@@ -373,17 +481,18 @@ test("project gallery exposes consumer sites and evidence without client-side re
   dom.window.close();
 });
 
-test("shared vendors stay before page dependencies and runtime, and local head content survives", () => {
+test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.ok(sources[0].includes("prism-core"));
-  assert.ok(sources[1].includes("prism-autoloader"));
-  assert.ok(sources[2].includes("mermaid"));
-  assert.ok(sources[3].includes("lucide"));
-  assert.equal(sources[4], "/showcase.js?v=16");
-  assert.equal(sources[5], "/examples/docs-versions.js");
-  assert.equal(sources[6], "/examples/docs-search.js");
-  assert.equal(sources[7], "inline");
+  assert.deepEqual(sources, ["/showcase.js?v=17", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "inline"]);
+  const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
+  assert.equal(adapters.type, "module");
+  assert.equal(adapters.hasAttribute("data-icons"), false);
+  const profile = gallery.window.document.querySelector("[data-runtime-integrations]");
+  assert.equal(profile.hidden, true);
+  assert.equal(profile.dataset.icons, "true");
+  assert.equal(profile.dataset.prism, "true");
+  assert.ok(sources.every(source => !/^https?:/.test(source)), "Vendors must be local workspace dependencies");
   gallery.window.close();
   const modal = render("modal.html");
   assert.ok(Array.from(modal.window.document.head.querySelectorAll("style")).some((style) => style.textContent.includes(".modal-demo-wrap")));

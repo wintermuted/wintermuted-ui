@@ -15,8 +15,7 @@
         <h1 class="page-title">Architecture</h1>
         <p class="page-lead">One CSS foundation, optional React integrations, and explicit application ownership.</p>
       </header>
-      <p id="diagram-status" role="status">Diagram source is shown until Mermaid loads.
-        If diagrams cannot load, the explanations and source below remain available.</p>
+      <noscript><p>Enable JavaScript to render the diagrams. Their explanations and source remain available below.</p></noscript>
 
       <section class="docs-section" aria-labelledby="packages">
         <h2 class="section-title" id="packages">Package boundaries</h2>
@@ -105,39 +104,6 @@
     </main>
     <!-- site:docs-close -->
     <!-- site:vendors -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <!-- site:scripts -->
-    <script>
-      if (typeof mermaid !== "undefined") {
-        const status = document.getElementById("diagram-status");
-        const diagrams = [...document.querySelectorAll(".mermaid")];
-        const sources = diagrams.map(node => node.textContent);
-        let rendering = Promise.resolve();
-        function renderDiagrams() {
-          rendering = rendering.then(async () => {
-            mermaid.initialize({
-              startOnLoad: false,
-              securityLevel: "strict",
-              theme: document.documentElement.dataset.theme === "dark" ? "dark" : "default"
-            });
-            diagrams.forEach((node, index) => {
-              node.removeAttribute("data-processed");
-              node.textContent = sources[index];
-            });
-            await mermaid.run({ nodes: diagrams });
-            status.hidden = true;
-          }).catch(error => {
-            status.hidden = false;
-            status.textContent = "Diagrams could not be rendered. Their source and explanations remain available.";
-            diagrams.forEach((node, index) => { node.textContent = sources[index]; });
-            console.error("Architecture diagram rendering failed", error);
-          });
-        }
-        new MutationObserver(renderDiagrams).observe(document.documentElement, {
-          attributes: true, attributeFilter: ["data-theme"]
-        });
-        renderDiagrams();
-      }
-    </script>
   </body>
 </html>

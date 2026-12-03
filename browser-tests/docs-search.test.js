@@ -48,12 +48,13 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     await page.keyboard.press("Enter");
     await page.waitForURL(`${base}buttons.html`);
     await trigger.click();
-    await input.fill("destructive red");
-    await page.waitForFunction(() => document.querySelector("#docs-search-results strong")?.textContent === "Buttons");
-    assert.match(await results.first().textContent(), /Destructive red fill/);
+    await input.fill("irreversible revoke");
+    await page.waitForFunction(() => document.querySelector("#docs-search-results strong")?.textContent === "Buttons" &&
+      document.querySelector("#docs-search-results span")?.textContent.includes("irreversible"));
+    assert.match(await results.first().textContent(), /irreversible.*revoke/);
     const highlights = await results.first().locator("span mark").allTextContents();
-    assert.ok(highlights.some(text => text.toLowerCase() === "destructive"));
-    assert.ok(highlights.some(text => text.toLowerCase() === "red"));
+    assert.ok(highlights.some(text => text.toLowerCase() === "irreversible"));
+    assert.ok(highlights.some(text => text.toLowerCase() === "revoke"));
     await input.fill("layout top");
     assert.equal(await results.first().locator("svg path").getAttribute("d"), navigationIcons.layout);
     assert.equal(await results.first().getAttribute("title"), "Layout");

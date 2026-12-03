@@ -1,0 +1,204 @@
+import type { Mermaid, MermaidConfig } from "mermaid";
+
+export type MermaidTheme = "light" | "dark";
+
+/** The supported Mermaid 11 API; an engine can be supplied for testing or isolation. */
+export type MermaidEngine = Pick<Mermaid, "initialize" | "render"> &
+  Partial<Pick<Mermaid, "startOnLoad">>;
+
+export type MermaidRendererConfig = Omit<
+  MermaidConfig,
+  "startOnLoad" | "securityLevel" | "suppressErrorRendering" | "secure" | "theme"
+>;
+
+export interface MermaidRendererOptions {
+  theme?: MermaidTheme;
+  config?: MermaidRendererConfig;
+  engine?: MermaidEngine;
+}
+
+export interface MermaidRenderOptions {
+  /** Omit to reuse the original text, including after a successful SVG render. */
+  source?: string;
+  theme?: MermaidTheme;
+}
+
+export type MermaidRenderResult =
+  | { status: "rendered"; id: string; svg: string }
+  | { status: "stale" };
+
+export interface MermaidRenderer {
+  /** Optionally preload and initialize Mermaid. render() also initializes it. */
+  initialize(): Promise<void>;
+  render(target: HTMLElement, options?: MermaidRenderOptions): Promise<MermaidRenderResult>;
+  /** Invalidate pending work, restore source text, and release this target. */
+  cleanup(target: HTMLElement): void;
+  /** Clean up all owned targets. This renderer cannot be reused afterward. */
+  destroy(): void;
+}
+
+interface DiagramState {
+  source: string;
+  revision: number;
+}
+
+// Mermaid's initialize() is global to its engine, not to an individual diagram.
+let queue: Promise<unknown> = Promise.resolve();
+let nextRenderer = 0;
+const owners = new WeakMap<HTMLElement, DiagramState>();
+
+function serialized<T>(operation: () => Promise<T>): Promise<T> {
+  const result = queue.then(operation);
+  queue = result.catch(() => undefined);
+  return result;
+}
+
+function describeError(cause: unknown): string {
+  if (cause instanceof Error) return cause.message;
+  if (typeof cause === "string") return cause;
+  if (cause && typeof cause === "object" && "str" in cause) return String(cause.str);
+  return "Unknown Mermaid error.";
+}
+
+export function createMermaidRenderer(options: MermaidRendererOptions = {}): MermaidRenderer {
+  const defaultTheme = options.theme ?? "light";
+  const config = { ...options.config };
+  const states = new Map<HTMLElement, DiagramState>();
+  const prefix = `wm-mermaid-${++nextRenderer}-${Math.random().toString(36).slice(2)}`;
+  let nextDiagram = 0;
+  let destroyed = false;
+  let engine = options.engine;
+
+  function assertActive(): void {
+    if (destroyed) throw new Error("This Mermaid renderer was destroyed. Create a new renderer.");
+  }
+
+  async function configure(theme: MermaidTheme): Promise<MermaidEngine> {
+    if (theme !== "light" && theme !== "dark") {
+      throw new Error('Mermaid theme must be "light" or "dark".');
+    }
+    engine ??= (await import("mermaid")).default;
+    engine.startOnLoad = false;
+    engine.initialize({
+      ...config,
+      theme: theme === "dark" ? "dark" : "default",
+      startOnLoad: false,
+      securityLevel: "strict",
+      suppressErrorRendering: true,
+      // Do not let diagram directives relax safety or replace the caller's theme.
+      secure: [
+        "secure", "startOnLoad", "securityLevel", "suppressErrorRendering",
+        "maxTextSize", "maxEdges", "theme", "themeVariables", "themeCSS", "fontFamily",
+      ],
+    });
+    return engine;
+  }
+
+  async function initialize(): Promise<void> {
+    assertActive();
+    return serialized(async () => {
+      assertActive();
+      try {
+        await configure(defaultTheme);
+      } catch (cause) {
+        throw new Error(
+          `Mermaid initialization failed. Install mermaid@^11 and check the configuration. ${describeError(cause)}`,
+          { cause },
+        );
+      }
+    });
+  }
+
+  async function render(
+    target: HTMLElement,
+    renderOptions: MermaidRenderOptions = {},
+  ): Promise<MermaidRenderResult> {
+    assertActive();
+    if (!target?.ownerDocument || typeof target.replaceChildren !== "function") {
+      throw new TypeError("Pass a diagram HTMLElement to renderer.render().");
+    }
+    if (!target.isConnected) {
+      throw new Error("Attach the Mermaid target to its document before rendering.");
+    }
+    const state = states.get(target) ?? {
+      source: owners.get(target)?.source ?? target.textContent ?? "",
+      revision: 0,
+    };
+    if (renderOptions.source !== undefined) state.source = renderOptions.source;
+    const source = state.source;
+    const revision = ++state.revision;
+    const theme = renderOptions.theme ?? defaultTheme;
+    states.set(target, state);
+    owners.set(target, state);
+
+    const current = (): boolean =>
+      !destroyed && states.get(target) === state && owners.get(target) === state &&
+      state.revision === revision && target.isConnected;
+
+    return serialized(async (): Promise<MermaidRenderResult> => {
+      if (!current()) return { status: "stale" };
+      let temporary: HTMLDivElement | undefined;
+      try {
+        if (!source.trim()) throw new Error("The diagram source is empty.");
+        const upstream = await configure(theme);
+        if (!current()) return { status: "stale" };
+        const document = target.ownerDocument;
+        if (!document.body) throw new Error("The target document needs a body for SVG measurement.");
+        let id: string;
+        do {
+          id = `${prefix}-${++nextDiagram}`;
+        } while (document.getElementById(id) || document.getElementById(`d${id}`) ||
+          document.getElementById(`i${id}`));
+
+        // Upstream needs a connected container for SVG measurements. Never render
+        // into the target itself: that would destroy source while work is pending.
+        temporary = document.createElement("div");
+        temporary.setAttribute("aria-hidden", "true");
+        temporary.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;left:0;top:0";
+        const width = target.getBoundingClientRect().width;
+        if (width > 0) temporary.style.width = `${width}px`;
+        document.body.append(temporary);
+        const result = await upstream.render(id, source, temporary);
+        if (!current()) return { status: "stale" };
+        if (!result || typeof result.svg !== "string" || !result.svg.trim()) {
+          throw new Error("Mermaid returned no SVG. Check the engine and diagram syntax.");
+        }
+        target.innerHTML = result.svg;
+        result.bindFunctions?.(target);
+        return { status: "rendered", id, svg: result.svg };
+      } catch (cause) {
+        if (!current()) return { status: "stale" };
+        const error = new Error(
+          `Mermaid diagram could not be rendered. Check the diagram syntax, mermaid@^11 installation, and configuration. ${describeError(cause)}`,
+          { cause },
+        );
+        const message = target.ownerDocument.createElement("span");
+        message.setAttribute("role", "alert");
+        message.textContent = `\n${error.message}`;
+        target.replaceChildren(target.ownerDocument.createTextNode(source), message);
+        throw error;
+      } finally {
+        temporary?.remove();
+      }
+    });
+  }
+
+  function cleanup(target: HTMLElement): void {
+    const state = states.get(target);
+    if (!state) return;
+    state.revision++;
+    states.delete(target);
+    if (owners.get(target) === state) {
+      owners.delete(target);
+      target.textContent = state.source;
+    }
+  }
+
+  function destroy(): void {
+    if (destroyed) return;
+    destroyed = true;
+    for (const target of states.keys()) cleanup(target);
+  }
+
+  return { initialize, render, cleanup, destroy };
+}

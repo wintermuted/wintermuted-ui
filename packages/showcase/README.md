@@ -6,11 +6,21 @@ Run `npm ci` from the repository root, then `npm run showcase:serve`. The site r
 
 CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs allow the same output to run under production `/showcase/` and nested PR previews without rebuilding.
 
+Runtime feature flags live on a persistent hidden HTML element, not on module
+script tags that Vite replaces during production builds. CI runs
+`browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
+against the existing compiled showcase to cover initialization and token styling.
+
 ## Agent-readable documentation
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
+
+`supported-platforms.html` is a Foundations entry point to the canonical
+`docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
+Keep requirements and evidence in that guide, not a second HTML compatibility
+matrix. Relative asset links retain this copy under nested previews and releases.
 
 `recipes.html` runs settings, searchable-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
@@ -70,6 +80,38 @@ examples reuse catalog ownership rather than another CSS dependency list.
 The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
+
+## Optional runtime integrations
+
+`react-runtimes.html` demonstrates the public `ui-react-lucide`, `ui-react-prism`,
+and `ui-react-mermaid` components with editable source and appearance updates.
+`src/examples/react-runtime-examples.tsx` is shared with Storybook, not copied.
+Their default entries use external peers; `/bundled` embeds vendors, never
+React. External means external to the published package, not necessarily to
+the application's final bundle. The page pairs complete external and bundled
+installs/imports for each component, distinguishes React ownership from explicit
+DOM adapters, and explains CSS, accessible names and diagram appearance.
+Its live examples use the default external-peer entries; the package READMEs
+remain the complete API contracts. Source installation commands are explicitly
+marked as unavailable until these six new packages are published.
+
+Icons, syntax highlighting, and diagrams consume `@wintermuted/ui-lucide`,
+`@wintermuted/ui-prism`, and `@wintermuted/ui-mermaid`. Their upstream runtime
+peers are declared directly here rather than supplied by CDN scripts or root
+hoisting. `src/examples/runtime-integrations.ts` owns page composition, theme
+rerender requests, and visible initialization errors; `public/showcase.js` remains
+the shared classic site runtime. It emits `wm-showcase-content` after dynamic
+content changes. Clipboard and gallery/lightbox behavior remain site-owned.
+
+The corresponding pages document npm and self-contained classic scripts.
+Prism-specific CSS belongs to its adapter; generic code-block/gallery CSS stays
+in the theme. Mermaid examples now use strict rendering rather than loose mode.
+Fonts/images remain application-owned external resources, not adapter dependencies.
+
+`browser-tests/runtime-integrations.test.js` runs the real workspace adapters
+without vendor CDN access. CI's packed-runtime suite additionally exercises
+classic scripts under nested hosting and records adapter/standalone transfer
+sizes. Build, lint and typecheck remain CI responsibilities.
 
 ## Releases
 
@@ -167,7 +209,8 @@ with the Blog section and its shared navigation.
 dedicated `architecture.html` page in the same About navigation.
 Architecture explains package boundaries and theme initialization with Mermaid
 dependency and sequence diagrams. Diagrams follow appearance changes; their
-source and prose remain available without JavaScript or the Mermaid CDN.
+source and prose remain available without JavaScript or if rendering fails.
+It reuses the shared, locally bundled runtime adapter rather than a Mermaid CDN script.
 It uses its own focused About sidebar, the shared page outline and appearance
 controls, and the generated article search index. Keep its package-boundary
 explanations consistent with `docs/architecture.md`; it does not replace the
