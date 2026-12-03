@@ -17,6 +17,18 @@ against the existing compiled showcase to cover initialization and token styling
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
 
+`customization.html` and `agent-docs/customization.md` help consumers choose
+aggregate/modular CSS, semantic tokens, instance styles, application classes,
+component states, density and document appearance without contributor guides.
+`docs/customization.md` owns the prose; its source markers expand the runnable
+HTML, CSS and React files in `src/examples/customization/`. The page imports those
+same sources for live specimens and copy slots. Guide-to-guide and runnable-page
+links in this generated guide stay within the current documentation copy;
+implementation and Storybook foundation sources remain revision-pinned.
+The installation page, playground and Foundations navigation link to the guide.
+No new public API or styling engine is involved. Browser checks use an ephemeral
+Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
+
 `supported-platforms.html` is a Foundations entry point to the canonical
 `docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
 Keep requirements and evidence in that guide, not a second HTML compatibility
@@ -180,6 +192,37 @@ New archives are sealed only after every public package artifact in the combinat
 Historical archives without sealed identity are omitted, never regenerated from newer source. Storybook is not included in the archives; release component catalogs link to pinned Storybook source rather than mismatched live stories. Standalone HTML archives retain their existing sibling Storybook navigation but do not provide that sibling site.
 
 ## Shared site layouts
+
+### In-page navigation
+
+Documentation layouts emit an **On this page** navigation landmark and heading
+permalinks in the HTML, including Installation and React's static sections.
+Fragments work without JavaScript. The same `src/examples/page-outline.js`
+enhancer runs in the template and browser; `wm-showcase-content` refreshes the
+outline after dynamic sections mount (including the React showcase).
+
+Authored IDs and existing classic slug spellings are preserved. Missing IDs are
+generated against every ID in the document, with numeric collision suffixes;
+existing headings keep their IDs across refreshes. The outline includes page
+titles without adding the permalink label to their accessible name; authored
+`aria-label` and `aria-labelledby` overrides remain authoritative. Refreshes
+retain focus on surviving outline links even when earlier sections are removed,
+without scrolling to restore focus. The outline includes page
+titles, direct main headings, and direct section headings in `.docs-section`
+and `.react-doc-section`, not headings inside component demos or dialogs.
+Use `data-page-heading` to explicitly include another documentation heading.
+Do not use it on demo controls or hidden content.
+
+The theme's `.wm-heading` / `.wm-heading-anchor` styles own permalink appearance;
+showcase CSS owns the outline rail, wrapping, fragment clearance and responsive
+layout. The native disclosure remains inline on narrow screens, with a bounded
+scrollable list that does not overlay the document. Links use native fragment
+navigation: no scrollspy, scripted scrolling or focus trap is installed.
+Historical release archives retain their original navigation.
+
+Source checks: `node --test tests/page-outline.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/page-outline.test.js` (ephemeral
+Vite server and isolated headless Chromium; no build required).
 
 ### Documentation version navigation
 

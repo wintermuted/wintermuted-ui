@@ -14,6 +14,26 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("customization is discoverable and its documentation links remain local to each copy", () => {
+  for (const file of ["installation.html", "theme-playground.html", "customization.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./customization.html"]'), file);
+      if (file !== "customization.html") continue;
+      assert.equal(dom.window.document.querySelector('.docs-sidebar a[href="./customization.html"]').getAttribute("aria-current"), "page");
+      for (const target of ["./agent-docs/customization.md", "./agent-docs/css-imports.md", "./theme-playground.html", "./density.html"]) {
+        assert.ok(dom.window.document.querySelector(`a[href="${target}"]`), target);
+        for (const base of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+          assert.ok(new URL(target, `https://example.test${base}customization.html`).pathname.startsWith(base));
+        }
+      }
+      assert.ok(dom.window.document.querySelector('script[type="module"][src="/examples/customization.tsx"]'));
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
 test("responsive threshold reference stays aligned with canonical component CSS", () => {
   const dom = render("layout.html");
   try {
@@ -241,6 +261,17 @@ test("every registered source page expands its slots and retains its content", (
     const output = render(page.file);
     const docs = (page.layout ?? "docs") === "docs";
     const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
+    const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+    output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
+      if (!heading.hasAttribute("data-docs-heading")) return;
+      const original = sourceHeadings[index];
+      if (!original.querySelector(":scope > .wm-heading-anchor")) heading.querySelector(":scope > .wm-heading-anchor").remove();
+      heading.removeAttribute("data-docs-heading");
+      if (!original.hasAttribute("aria-label")) heading.removeAttribute("aria-label");
+      if (!original.hasAttribute("id")) heading.removeAttribute("id");
+      if (!original.classList.contains("wm-heading")) heading.classList.remove("wm-heading");
+      if (!original.hasAttribute("class")) heading.removeAttribute("class");
+    });
     assert.equal(output.window.document.querySelector(selector).innerHTML, source.window.document.querySelector(selector).innerHTML, page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
     if (docs) {
@@ -345,7 +376,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "inline"]);
+  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/page-outline.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
   assert.equal(adapters.hasAttribute("data-icons"), false);
