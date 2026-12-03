@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{i as t}from"./jsx-runtime-BNCMh3YF.js";import{n}from"./Button-DCL6HWvU.js";var r=e(t(),1);function i(e,t){return(0,r.forwardRef)(function({as:i=e,className:a,...o},s){return(0,r.createElement)(i,{...o,ref:s,className:n(t,a)})})}var a=i(`input`,`wm-input`);export{i as n,a as t};
