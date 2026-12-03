@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `c1939cbf05891292940c47f4f732dff853d93eea`.
+Documentation kind: **source**. Source revision: `93f4dbe05cea1e9baeaad258b7c41fbf04a29643`.
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`
@@ -49,7 +49,7 @@ Documentation kind: **source**. Source revision: `c1939cbf05891292940c47f4f732df
 
 Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
 
-Unified reference pilots: [Button](./reference-button.html), [Dialog](./reference-dialog.html), [FieldGroup](./reference-field-group.html), [MultiSelect](./reference-multi-select.html). Each uses the same structure and canonical props/contracts.
+Unified component references: [Accordion](./reference-accordion.html), [ActionDisclosure](./reference-action-disclosure.html), [Alert](./reference-alert.html), [Badge](./reference-badge.html), [Breadcrumbs](./reference-breadcrumbs.html), [Button](./reference-button.html), [Card](./reference-card.html), [CardBody](./reference-card-body.html), [CardFooter](./reference-card-footer.html), [CardHeader](./reference-card-header.html), [CardText](./reference-card-text.html), [CardTitle](./reference-card-title.html), [Checkbox](./reference-checkbox.html), [ColorPicker](./reference-color-picker.html), [Dialog](./reference-dialog.html), [FacetFilter](./reference-facet-filter.html), [FieldGroup](./reference-field-group.html), [FilterPanel](./reference-filter-panel.html), [Input](./reference-input.html), [LanguageSelector](./reference-language-selector.html), [ListGroup](./reference-list-group.html), [ListItem](./reference-list-item.html), [LoadStatus](./reference-load-status.html), [Menu](./reference-menu.html), [MultiSelect](./reference-multi-select.html), [Nav](./reference-nav.html), [NumberStepper](./reference-number-stepper.html), [PageHeader](./reference-page-header.html), [Popover](./reference-popover.html), [PreviewImage](./reference-preview-image.html), [ProgressBar](./reference-progress-bar.html), [RadioGroup](./reference-radio-group.html), [RankedBarList](./reference-ranked-bar-list.html), [RefreshAction](./reference-refresh-action.html), [Select](./reference-select.html), [Skeleton](./reference-skeleton.html), [Slider](./reference-slider.html), [SortableTableHeader](./reference-sortable-table-header.html), [Spinner](./reference-spinner.html), [StatCard](./reference-stat-card.html), [Switch](./reference-switch.html), [Table](./reference-table.html), [Tabs](./reference-tabs.html), [Textarea](./reference-textarea.html), [ThemeProvider](./reference-theme-provider.html), [ThemeSelect](./reference-theme-select.html), [Toast](./reference-toast.html), [ToggleGroup](./reference-toggle-group.html), [Tooltip](./reference-tooltip.html). Each uses the same structure and canonical props/contracts. ThemeProvider is context-only; useTheme is a hook documented in [theme preferences](./agent-docs/theming.md), not a visual component.
 
 - [Accordion](./agent-docs/components/Accordion.md): Public React component contract.
 - [ActionDisclosure](./agent-docs/components/ActionDisclosure.md): Public React component contract.

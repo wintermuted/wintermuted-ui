@@ -2,7 +2,7 @@
 
 # Button
 
-Documentation: source. Source revision: `c1939cbf05891292940c47f4f732dff853d93eea`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `93f4dbe05cea1e9baeaad258b7c41fbf04a29643`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -32,7 +32,7 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 ## Runnable HTML and React examples
 
-This live React example imports the public package. Its complete source below is the same module that runs here; interactions only change local demonstration state.
+This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.
 
 [Run this example](../../reference-button.html#examples).
 
@@ -71,9 +71,9 @@ Inherited/delegated types: `React.ButtonHTMLAttributes<HTMLButtonElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/c1939cbf05891292940c47f4f732dff853d93eea/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/93f4dbe05cea1e9baeaad258b7c41fbf04a29643/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/c1939cbf05891292940c47f4f732dff853d93eea/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/93f4dbe05cea1e9baeaad258b7c41fbf04a29643/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
