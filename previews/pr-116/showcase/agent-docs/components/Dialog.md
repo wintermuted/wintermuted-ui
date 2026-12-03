@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `2248eaca044f83b9f3be086102df42d456c9dc2b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `745107c6df6638de6997e0525f52702826d35ecd`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -64,11 +64,11 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 
 | Explicit library prop | Type / callback | Required | Documented default |
 | --- | --- | --- | --- |
-| `open` | `boolean` | Yes | Unknown (not documented) |
-| `onClose` | `() => void` (callback) | Yes | Unknown (not documented) |
-| `title` | `React.ReactNode` | Yes | Unknown (not documented) |
-| `titleId` | `string` | No | Generated unique heading ID |
-| `closeAction` | `React.ReactNode` | No | Accessible Close button wired to onClose |
+| <code>open</code> | <code>boolean</code> | Yes | Unknown (not documented) |
+| <code>onClose</code> | <code>() =&gt; void</code> (callback) | Yes | Unknown (not documented) |
+| <code>title</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
+| <code>titleId</code> | <code>string</code> | No | Generated unique heading ID |
+| <code>closeAction</code> | <code>React.ReactNode</code> | No | Accessible Close button wired to onClose |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
@@ -76,9 +76,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/745107c6df6638de6997e0525f52702826d35ecd/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/745107c6df6638de6997e0525f52702826d35ecd/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

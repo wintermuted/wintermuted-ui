@@ -2,7 +2,7 @@
 
 # Button
 
-Documentation: source. Source revision: `2248eaca044f83b9f3be086102df42d456c9dc2b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `745107c6df6638de6997e0525f52702826d35ecd`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -61,9 +61,9 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 
 | Explicit library prop | Type / callback | Required | Documented default |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "ghost" \| "danger" \| "success" \| "warning" \| "link"` | No | "primary" |
-| `size` | `"sm"` | No | Unknown (not documented) |
-| `icon` | `React.ReactNode` | No | Unknown (not documented) |
+| <code>variant</code> | <code>&quot;primary&quot; &#124; &quot;secondary&quot; &#124; &quot;ghost&quot; &#124; &quot;danger&quot; &#124; &quot;success&quot; &#124; &quot;warning&quot; &#124; &quot;link&quot;</code> | No | &quot;primary&quot; |
+| <code>size</code> | <code>&quot;sm&quot;</code> | No | Unknown (not documented) |
+| <code>icon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
@@ -71,9 +71,9 @@ Inherited/delegated types: `React.ButtonHTMLAttributes<HTMLButtonElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/745107c6df6638de6997e0525f52702826d35ecd/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/745107c6df6638de6997e0525f52702826d35ecd/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

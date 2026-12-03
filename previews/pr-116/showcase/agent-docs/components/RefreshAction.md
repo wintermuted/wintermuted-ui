@@ -12,7 +12,7 @@ Required `loading`, `error`, `onRefresh(event)` and `labels: {idle,loading,retry
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Platform requirements and recovery](../supported-platforms.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/src/components/RefreshAction.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/745107c6df6638de6997e0525f52702826d35ecd/packages/ui-react/src/components/RefreshAction.tsx)
 
 ## Selection and dependencies
 
