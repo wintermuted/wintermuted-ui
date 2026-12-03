@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
+import { referenceMarkdown, referenceSections } from "./component-reference.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -13,6 +14,7 @@ const guides = [
   ["installation", "docs/agent-usage.md", "Installation and package selection"],
   ["supported-platforms", "docs/supported-platforms.md", "Supported platforms, integration requirements, and failure recovery"],
   ["theme", "packages/ui-theme/README.md", "CSS imports, tokens, and modular stylesheet dependencies"],
+  ["customization", "docs/customization.md", "Practical customization: imports, semantic tokens, application classes, states, and scope limits"],
   ["react", "packages/ui-react/README.md", "React usage, component contracts, and examples"],
   ["select", "packages/ui-react-select/README.md", "MultiSelect installation and adapter contract"],
   ["lucide", "packages/ui-lucide/README.md", "Framework-neutral icons: npm and standalone scripts"],
@@ -40,10 +42,13 @@ function section(markdown, heading) {
   return markdown.slice(start, end < 0 ? undefined : end).trim();
 }
 
-function resolveLinks(markdown, source, repositoryUrl) {
+function resolveLinks(markdown, source, repositoryUrl, localLinks = {}) {
   return markdown.replace(/(\]\()([^)]+)(\))/g, (match, before, target, after) => {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) return match;
-    return `${before}${repositoryUrl}${posix.normalize(posix.join(posix.dirname(source), target))}${after}`;
+    const [path, fragment] = target.split("#");
+    const resolved = posix.normalize(posix.join(posix.dirname(source), path));
+    if (Object.hasOwn(localLinks, resolved)) return `${before}${localLinks[resolved]}${fragment ? `#${fragment}` : ""}${after}`;
+    return `${before}${repositoryUrl}${resolved}${fragment ? `#${fragment}` : ""}${after}`;
   });
 }
 
@@ -55,8 +60,26 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     return `\`\`\`tsx\nimport "@wintermuted/ui-theme/index.css";\n${source}\n\`\`\``;
   });
   const files = new Map();
+  const customizationSource = read("docs/customization.md").replace(/<!-- customization-source: (\w+) -->/g, (_, name) => {
+    const sources = {
+      css: ["css", "customization.css"],
+      html: ["html", "customization.html"],
+      react: ["tsx", "CustomizationExample.tsx"],
+    };
+    assert.ok(Object.hasOwn(sources, name), `Unknown customization example: ${name}`);
+    const [language, filename] = sources[name];
+    return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
+  });
   for (const [name, source] of guides) {
-    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(name === "recipes" ? recipeSource : read(source), source, repositoryUrl).trim()}\n`);
+    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource : read(source);
+    const localLinks = name === "customization" ? {
+      ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
+      "packages/showcase/src/pages/foundations/customization.html": "../customization.html",
+      "packages/showcase/src/pages/foundations/theme-playground.html": "../theme-playground.html",
+      "packages/showcase/src/pages/foundations/density.html": "../density.html",
+      "packages/showcase/README.md": "./css-imports.md",
+    } : {};
+    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }
   const react = read("packages/ui-react/README.md");
   const theming = `${section(react, "Theme preferences and SSR")}\n`;
@@ -129,10 +152,16 @@ ${related.length ? `\nRelated exports in this contract: ${related.map((other) =>
     }
   }
   catalog.referenceNotice = referenceNotice.slice(2);
+  for (const entry of catalog.components.filter(entry => entry.reference)) {
+    entry.reference.sections = referenceSections(root, entry, identity);
+    files.set(`agent-docs/components/${entry.name}.md`,
+      `${referenceNotice}\n\n${referenceMarkdown(entry, entry.reference.sections, identity)}`);
+  }
   files.set("agent-docs/component-catalog.json", `${JSON.stringify(catalog, null, 2)}\n`);
   files.set("agent-docs/component-catalog.md", `${referenceNotice}\n\n${catalogMarkdown(catalog)}`);
   files.set("agent-docs/css-imports.md", `${referenceNotice}\n\n${cssImportsMarkdown(catalog)}`);
-  for (const { name, css } of catalog.components) {
+  for (const { name, css, reference } of catalog.components) {
+    if (reference) continue;
     const filename = `agent-docs/components/${name}.md`;
     files.set(filename, `${files.get(filename)}\n## Selection and dependencies\n\n[Catalog entry](../component-catalog.md#${name.toLowerCase()}) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
 
@@ -171,6 +200,8 @@ ${guides.map(([name, , description]) => `- [${description}](./agent-docs/${name}
 ## Components
 
 Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
+
+Unified component references: ${catalog.components.map(entry => `[${entry.name}](./${entry.reference.file})`).join(", ")}. Each uses the same structure and canonical props/contracts. ThemeProvider is context-only; useTheme is a hook documented in [theme preferences](./agent-docs/theming.md), not a visual component.
 
 ${componentLinks.join("\n")}
 

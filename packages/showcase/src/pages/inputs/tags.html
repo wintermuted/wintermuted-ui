@@ -23,6 +23,18 @@
             <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/separator.css">styles/components/separator.css</a>
           </p>
         </header>
+        <section aria-labelledby="css-pattern-guidance">
+          <h3 id="css-pattern-guidance">CSS-only pattern guidance</h3>
+          <p>Tags, the decorative list treatment and separators are CSS-only patterns, not
+            core React exports. Load tokens plus <code>tag.css</code>, <code>list.css</code>
+            or <code>separator.css</code> from <code>@wintermuted/ui-theme/styles/components/</code>,
+            or load the aggregate theme. Use theme tokens and preserve visible focus on linked tags.</p>
+          <p>Use semantic lists and <code>hr</code> for meaningful divisions; decorative rules
+            need no announcement. A styled span is not a button or a selected control.
+            Prefer <a href="./reference-badge.html">Badge</a> for tonal status,
+            <a href="./reference-toggle-group.html">ToggleGroup</a> for interactive selection,
+            or plain text when a pill adds no meaning.</p>
+        </section>
 
         <!-- Neutral Tags -->
           <h3>Neutral Tags</h3>

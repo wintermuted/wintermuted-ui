@@ -1,4 +1,6 @@
 import { navigationIcons } from "../navigation-icons.mjs";
+import { JSDOM } from "jsdom";
+import { updatePageOutline } from "../examples/page-outline.js";
 
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
@@ -243,6 +245,7 @@ export function renderPage(html, file, site) {
     <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/docs-search.js"></script>' : "",
+      profile.runtime ? '<script type="module" src="/examples/page-outline.js"></script>' : "",
     ].filter(Boolean).join("\n    "),
     ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": "</div>" } : {}),
   };
@@ -271,5 +274,26 @@ export function renderPage(html, file, site) {
     if (mainCount !== 1) fail(`${file} requires exactly one docs main for breadcrumbs; found ${mainCount}`);
   }
   if (/<!--\s*site:/.test(html)) fail(`Unknown or unsupported template slot in ${file}`);
+  if (docs) {
+    const dom = new JSDOM(html, { includeNodeLocations: true });
+    try {
+      const { document } = dom.window;
+      updatePageOutline(document);
+      const rail = document.querySelector("[data-page-outline]");
+      if (rail) {
+        const main = dom.nodeLocation(document.querySelector(".docs-main"));
+        const edits = [{ start: main.startOffset, end: main.startOffset, text: rail.outerHTML }];
+        for (const heading of document.querySelectorAll("[data-docs-heading]")) {
+          const location = dom.nodeLocation(heading);
+          edits.push({ start: location.startOffset, end: location.endOffset, text: heading.outerHTML });
+        }
+        for (const edit of edits.sort((a, b) => b.start - a.start)) {
+          html = html.slice(0, edit.start) + edit.text + html.slice(edit.end);
+        }
+      }
+    } finally {
+      dom.window.close();
+    }
+  }
   return html;
 }

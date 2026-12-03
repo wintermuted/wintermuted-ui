@@ -1,0 +1,33 @@
+.review-workspace {
+  --wm-color-accent: var(--wm-color-success);
+  --wm-color-accent-soft: var(--wm-color-success-soft);
+  --wm-color-accent-border: var(--wm-color-success-border);
+
+  display: grid;
+  gap: var(--wm-density-gap, var(--wm-space-3));
+  padding: var(--wm-space-4);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-md);
+  background: var(--wm-color-surface-solid);
+  color: var(--wm-color-text);
+}
+
+.review-workspace .review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wm-density-gap, var(--wm-space-2));
+}
+
+.wm-btn.review-action {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.wm-btn.review-action:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.wm-btn.review-action[aria-pressed="true"] {
+  border-style: dashed;
+}

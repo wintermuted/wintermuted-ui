@@ -4,10 +4,15 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { parse } from "@babel/parser";
+import { JSDOM } from "jsdom";
 import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { referenceGuideLinks, referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { referenceGuidance } from "../packages/showcase/src/templates/component-catalog-data.mjs";
+import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -18,8 +23,9 @@ const required = (data, name) => component(data, name).props.required.map((prop)
 function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const path of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md",
-    "packages/showcase/src/examples/recipes",
+  for (const path of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
+    "packages/showcase/src/examples/customization",
+    "packages/showcase/src/examples/recipes", "packages/showcase/src/examples/reference",
     "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",
     "packages/ui-react-select/src", "packages/ui-react-select/package.json", "packages/ui-react-select/README.md",
     "packages/ui-lucide/README.md", "packages/ui-prism/README.md", "packages/ui-mermaid/README.md",
@@ -252,4 +258,173 @@ test("missing and stale canonical catalog sources fail explicitly instead of gen
   }
   rmSync(resolve(root, "packages/storybook/src/stories/Select.stories.tsx"));
   assert.throws(() => catalog(root), /Missing story coverage: Select/);
+});
+
+test("explicit props retain optional fields, documented defaults, callbacks and local Omit inheritance", (t) => {
+  const root = fixture(t);
+  change(root, "packages/ui-react/src/interfaces.ts", 'size?: "sm";',
+    '/** @default "sm" */\n  size?: "sm";\n  onCommit?: (value: string) => void;');
+  const data = catalog(root);
+  const button = component(data, "Button").props;
+  assert.deepEqual(button.explicit.map(prop => prop.name), ["variant", "size", "onCommit", "icon"]);
+  assert.equal(button.explicit.find(prop => prop.name === "variant").default, '"primary"');
+  assert.equal(button.explicit.find(prop => prop.name === "size").default, '"sm"');
+  assert.equal(button.explicit.find(prop => prop.name === "icon").default, null);
+  assert.equal(button.explicit.find(prop => prop.name === "onCommit").callback, true);
+  assert.deepEqual(button.required, []);
+  const refresh = component(data, "RefreshAction").props.explicit;
+  assert.ok(refresh.some(prop => prop.name === "size" && prop.default === '"sm"'));
+  assert.ok(!refresh.some(prop => prop.name === "onClick"));
+  const dialog = component(data, "Dialog").props.explicit;
+  assert.equal(dialog.find(prop => prop.name === "onClose").required, true);
+  assert.equal(dialog.find(prop => prop.name === "onClose").callback, true);
+  assert.equal(dialog.find(prop => prop.name === "onClose").type, "() => void");
+  assert.deepEqual(component(data, "MultiSelect").props.explicit, []);
+});
+
+test("every public component export has the shared reference, canonical examples and release-safe destinations", () => {
+  const files = agentDocumentation();
+  const data = JSON.parse(files.get("agent-docs/component-catalog.json"));
+  const pilots = data.components.filter(entry => entry.reference);
+  const exports = ["ui-react", "ui-react-select"].flatMap(directory =>
+    parse(readFileSync(resolve(repositoryRoot, `packages/${directory}/src/index.tsx`), "utf8"), {
+      sourceType: "module", plugins: ["typescript", "jsx"],
+    }).program.body.filter(node => node.type === "ExportNamedDeclaration" && node.exportKind !== "type"
+      && node.source?.value.startsWith("./components/")).flatMap(node => node.specifiers.map(specifier => specifier.exported.name)));
+  assert.deepEqual(pilots.map(entry => entry.name).sort(), exports.sort());
+  assert.deepEqual(data.components.filter(entry => entry.kind === "context").map(entry => entry.name), ["ThemeProvider"]);
+  assert.ok(!data.components.some(entry => entry.name === "useTheme"));
+  assert.match(files.get("llms.txt"), /useTheme is a hook/);
+  const headings = pilots[0].reference.sections.map(section => section.title);
+  const examples = new Map();
+  for (const entry of pilots) {
+    assert.deepEqual(entry.reference.sections.map(section => section.title), headings);
+    for (const block of entry.reference.sections.flatMap(section => section.blocks)) {
+      if (block.code !== undefined) assert.ok(block.code.trim(), `${entry.name}: empty code block`);
+    }
+    const markdown = files.get(`agent-docs/components/${entry.name}.md`);
+    const source = readFileSync(resolve(repositoryRoot, `packages/showcase/src/examples/reference/${entry.reference.example}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(markdown.includes(source), entry.name);
+    if (!examples.has(entry.reference.example)) examples.set(entry.reference.example,
+      parse(source, { sourceType: "module", plugins: ["typescript", "jsx"] }).program);
+    const example = examples.get(entry.reference.example);
+    const imported = example.body.filter(node => node.type === "ImportDeclaration" && node.source.value === entry.importPath)
+      .flatMap(node => node.specifiers).find(node => node.type === "ImportSpecifier" && node.imported.name === entry.name);
+    assert.ok(imported, `${entry.name}: missing public import`);
+    function renders(node) {
+      if (!node || typeof node !== "object") return false;
+      if (node.type === "JSXOpeningElement" && node.name.name === imported.local.name) return true;
+      return Object.values(node).some(value => Array.isArray(value) ? value.some(renders) : renders(value));
+    }
+    assert.ok(renders(example), `${entry.name}: imported but not rendered`);
+    for (const heading of headings) assert.ok(markdown.includes(`## ${heading}\n`), `${entry.name}: ${heading}`);
+    const shell = site.pages.find(page => page.file === entry.reference.file);
+    assert.ok(shell, entry.name);
+    assert.match(readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", shell.source), "utf8"),
+      new RegExp(`<!-- component-reference: ${entry.name} -->`));
+    const guideUrl = new URL(entry.reference.html[0], "https://example.test/showcase/agent-docs/component-catalog.json");
+    const guide = site.pages.find(page => `/showcase/${page.file}` === guideUrl.pathname);
+    assert.ok(guide, `${entry.name}: missing visual guide`);
+    assert.ok(readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", guide.source), "utf8")
+      .includes("<!-- component-reference-links -->"), `${entry.name}: missing backlink marker`);
+    assert.ok(referenceGuideLinks(guide.file, data).includes(`href="./${entry.reference.file}"`));
+    assert.ok(markdown.includes(entry.contract), entry.name);
+    if (entry.props.explicit.length) assert.match(markdown, /Unknown \(not documented\)/);
+    assert.doesNotMatch(markdown, /\/blob\/main\//);
+  }
+  const released = agentDocumentation(undefined, { ...data.documentation, kind: "release", sourceDirty: false, releaseTag: "showcase-9.0.0" });
+  const releaseCatalog = JSON.parse(released.get("agent-docs/component-catalog.json"));
+  for (const entry of releaseCatalog.components.filter(entry => entry.reference)) {
+    const markdown = released.get(`agent-docs/components/${entry.name}.md`);
+    assert.doesNotMatch(markdown, /storybook\/\?path=/);
+    assert.match(markdown, /Pinned Storybook source/);
+    assert.ok(markdown.includes(`/blob/${data.documentation.sourceRevision}/packages/storybook/`));
+    const source = component(data, entry.name);
+    const sourceHtml = referenceHtml(source, source.reference.sections, data.documentation);
+    const sealed = replaceReferenceHtml(sourceHtml, entry, releaseCatalog.documentation);
+    assert.match(sealed, /Pinned Storybook source/);
+    assert.doesNotMatch(sealed, /storybook\/\?path=/);
+    assert.throws(() => replaceReferenceHtml("", entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+    assert.throws(() => replaceReferenceHtml(sourceHtml + sourceHtml, entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+  }
+});
+
+test("new exports and missing reference guidance cannot silently escape coverage", t => {
+  const root = fixture(t);
+  const barrel = "packages/ui-react/src/index.tsx";
+  const original = readFileSync(resolve(root, barrel), "utf8");
+  writeFileSync(resolve(root, barrel), `${original}\nexport { FutureControl } from "./components/FutureControl.js";\n`);
+  assert.throws(() => catalog(root), /Missing component contract: FutureControl/);
+  writeFileSync(resolve(root, barrel), `${original}\nexport { FutureControl } from "./FutureControl.js";\n`);
+  assert.throws(() => catalog(root), /Unclassified public value export/);
+  writeFileSync(resolve(root, barrel), `${original}\nexport * from "./components/Button.js";\n`);
+  assert.throws(() => catalog(root), /Unsupported public value export/);
+  writeFileSync(resolve(root, barrel), original);
+  const reference = referenceGuidance.Input;
+  try {
+    delete referenceGuidance.Input;
+    assert.throws(() => catalog(root), /Missing unified reference guidance: Input/);
+  } finally {
+    referenceGuidance.Input = reference;
+  }
+  change(root, "packages/ui-react/README.md", "<!-- reference: Native form controls -->", "<!-- removed notes -->");
+  assert.throws(() => catalog(root), /Missing or duplicate reference notes: Native form controls/);
+});
+
+test("reference outlines retain their destinations after release article replacement", () => {
+  const data = catalog();
+  const entry = component(data, "Button");
+  const page = site.pages.find(page => page.file === entry.reference.file);
+  const shell = readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", page.source), "utf8")
+    .replace("<!-- component-reference: Button -->", referenceHtml(entry, entry.reference.sections, data.documentation));
+  const html = renderPage(shell, page.file, site);
+  const released = { ...data.documentation, kind: "release", sourceDirty: false, releaseTag: "showcase-9.0.0" };
+  const sealedEntry = component(JSON.parse(agentDocumentation(undefined, released).get("agent-docs/component-catalog.json")), "Button");
+  const dom = new JSDOM(replaceReferenceHtml(html, sealedEntry, released));
+  try {
+    const { document } = dom.window;
+    const links = [...document.querySelectorAll("[data-page-outline] a")];
+    assert.equal(links.length, 10);
+    for (const link of links) assert.ok(document.getElementById(link.hash.slice(1)), link.hash);
+    assert.ok(document.getElementById("button"));
+    assert.ok(document.getElementById("examples"));
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("reference Markdown cells preserve backslashes and encode table delimiters and HTML inside code", () => {
+  const sections = [{ title: "API", blocks: [{ table: {
+    headers: ["Type / callback", "Documented default"],
+    rows: [
+      [String.raw`source \| fallback`, '`"primary" | "secondary"`'],
+      ["`" + String.raw`C:\cache\|draft` + "`", '`<value> & "name"`'],
+    ],
+  } }] }];
+  const markdown = referenceMarkdown({ name: "Button" }, sections, {
+    kind: "source", sourceRevision: "fixture", sourceDirty: false,
+  });
+  assert.ok(markdown.includes("| source &#92;&#124; fallback | <code>&quot;primary&quot; &#124; &quot;secondary&quot;</code> |"));
+  assert.ok(markdown.includes("| <code>C:&#92;cache&#92;&#124;draft</code> | <code>&lt;value&gt; &amp; &quot;name&quot;</code> |"));
+});
+
+test("unsupported optional props and missing README reference sections fail visibly", (t) => {
+  const root = fixture(t);
+  const cases = [
+    ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[key: string]: unknown;', /Unsupported props member/],
+    ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[computed]?: string;', /Unsupported computed props key/],
+    ["packages/ui-react/src/interfaces.ts", '/** @default "primary" */', '/** @default "primary"\n   * @default "ghost" */', /Duplicate default/],
+    ["packages/ui-react/README.md", "<!-- reference: Button -->", "<!-- removed: Button -->", /Missing or duplicate reference notes: Button/],
+    ["packages/ui-react-select/README.md", "### Styling hooks and states", "### Removed styling section", /Missing reference section: MultiSelect/],
+    ["packages/ui-react-select/src/components/MultiSelect.tsx", "}: MultiSelectProps<Option, IsMulti, Group>)",
+      "}: OtherProps<Option, IsMulti, Group>)", /MultiSelect props annotation changed/],
+    ["packages/ui-react-select/src/components/MultiSelect.tsx", "{ GroupBase, Props, StylesConfig }",
+      "{ GroupBase, OtherProps as Props, StylesConfig }", /MultiSelect vendor Props import changed/],
+  ];
+  for (const [path, before, after, expected] of cases) {
+    const target = resolve(root, path), original = readFileSync(target, "utf8");
+    change(root, path, before, after);
+    assert.throws(() => catalog(root), expected);
+    writeFileSync(target, original);
+  }
 });

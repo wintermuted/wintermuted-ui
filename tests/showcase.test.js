@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
@@ -14,6 +14,75 @@ const packageRoot = new URL("../packages/showcase/", import.meta.url);
 const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
+
+test("customization is discoverable and its documentation links remain local to each copy", () => {
+  for (const file of ["installation.html", "theme-playground.html", "customization.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./customization.html"]'), file);
+      if (file !== "customization.html") continue;
+      assert.equal(dom.window.document.querySelector('.docs-sidebar a[href="./customization.html"]').getAttribute("aria-current"), "page");
+      for (const target of ["./agent-docs/customization.md", "./agent-docs/css-imports.md", "./theme-playground.html", "./density.html"]) {
+        assert.ok(dom.window.document.querySelector(`a[href="${target}"]`), target);
+        for (const base of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+          assert.ok(new URL(target, `https://example.test${base}customization.html`).pathname.startsWith(base));
+        }
+      }
+      assert.ok(dom.window.document.querySelector('script[type="module"][src="/examples/customization.tsx"]'));
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
+test("responsive threshold reference stays aligned with canonical component CSS", () => {
+  const dom = render("layout.html");
+  try {
+    const styles = new URL("../packages/ui-theme/styles/components/", import.meta.url);
+    const actual = readdirSync(styles).filter(file => file.endsWith(".css")).flatMap(file =>
+      [...readFileSync(new URL(file, styles), "utf8").matchAll(/@media \(width <= ([^)]+)\)/g)]
+        .map(match => `${file}:${match[1]}`));
+    const documented = [...dom.window.document.querySelectorAll("[data-responsive-source]")].map(row => {
+      const { responsiveSource: source, responsiveThreshold: threshold } = row.dataset;
+      assert.equal(row.querySelector("td code").textContent, threshold);
+      assert.equal(row.querySelector("a").getAttribute("href"),
+        `https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/${source}`);
+      return `${source}:${threshold}`;
+    });
+    assert.ok(actual.length > 0);
+    assert.deepEqual(documented.sort(), actual.sort());
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("responsive composition links keep existing local destinations and preview-relative identity", () => {
+  const dom = render("layout.html");
+  try {
+    const guide = dom.window.document.getElementById("responsive-composition");
+    assert.ok(guide);
+    for (const link of guide.querySelectorAll('a[href^="./"]')) {
+      const href = link.getAttribute("href");
+      if (href.startsWith("./agent-docs/")) continue;
+      const [file, fragment] = href.slice(2).split("#");
+      assert.ok(site.pages.some(page => page.file === file), href);
+      const destination = render(file);
+      if (fragment) assert.ok(destination.window.document.getElementById(fragment), href);
+      destination.window.close();
+      for (const prefix of ["/showcase/", "/wintermuted-ui/previews/pr-115/showcase/", "/wintermuted-ui/releases/showcase-1.0.0/showcase/"]) {
+        assert.equal(new URL(href, `https://example.com${prefix}layout.html`).pathname, `${prefix}${file}`);
+      }
+    }
+    const examples = guide.querySelectorAll("[data-responsive-demo]");
+    assert.equal(examples.length, 2);
+    assert.equal(examples[0].querySelector(".wm-content-grid").innerHTML,
+      examples[1].querySelector(".wm-content-grid").innerHTML);
+    assert.equal(guide.querySelector("#responsive-table").getAttribute("tabindex"), "0");
+    assert.ok(guide.querySelector("#responsive-table caption"));
+  } finally {
+    dom.window.close();
+  }
+});
 
 test("React selection guidance uses the standalone adapter while retaining migration warnings", () => {
   const dom = render("react.html");
@@ -297,6 +366,17 @@ test("every registered source page expands its slots and retains its content", (
     const output = render(page.file);
     const docs = (page.layout ?? "docs") !== "standalone";
     const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
+    const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+    output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
+      if (!heading.hasAttribute("data-docs-heading")) return;
+      const original = sourceHeadings[index];
+      if (!original.querySelector(":scope > .wm-heading-anchor")) heading.querySelector(":scope > .wm-heading-anchor").remove();
+      heading.removeAttribute("data-docs-heading");
+      if (!original.hasAttribute("aria-label")) heading.removeAttribute("aria-label");
+      if (!original.hasAttribute("id")) heading.removeAttribute("id");
+      if (!original.classList.contains("wm-heading")) heading.classList.remove("wm-heading");
+      if (!original.hasAttribute("class")) heading.removeAttribute("class");
+    });
     const content = output.window.document.querySelector(selector).cloneNode(true);
     content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
     content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
@@ -317,13 +397,13 @@ test("every registered source page expands its slots and retains its content", (
 });
 
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
-  for (const file of ["cards.html", "layout-topnav.html", "components.html"]) {
+  for (const file of ["cards.html", "layout-topnav.html", "components.html", "reference-card.html"]) {
     const dom = render(file);
     const document = dom.window.document;
     const active = document.querySelectorAll(".docs-sidebar [aria-current=page]");
     assert.equal(active.length, 1);
     if (active.length) assert.equal(active[0].getAttribute("href"), `./${file}`);
-    const disclosure = document.querySelector(".docs-nav-disclosure");
+    const disclosure = document.querySelector('[data-page="layout-topnav.html"]').closest(".docs-nav-disclosure");
     assert.equal(disclosure.open, file === "layout-topnav.html");
     assert.equal(disclosure.classList.contains("has-active"), disclosure.open);
     const sections = [...document.querySelectorAll(".docs-nav-section")];
@@ -337,6 +417,9 @@ test("navigation renders active links, disclosure state and unlisted pages witho
     assert.equal(document.querySelector('label[for="docs-nav-query"]'), null);
     assert.equal(filter.getAttribute("placeholder"), "Filter pages");
     assert.equal(filter.getAttribute("aria-label"), "Filter pages");
+    const references = document.querySelector('[data-page="reference-card.html"]').closest(".docs-nav-disclosure");
+    assert.equal(references.open, file === "reference-card.html");
+    assert.equal(references.classList.contains("has-active"), references.open);
     assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 1);
     assert.equal(document.querySelectorAll('[data-page^="layout-example-"]').length, 0);
     dom.window.close();
@@ -451,6 +534,14 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
 });
 
 test("React and standalone profiles preserve their assets and theme ownership", () => {
+  for (const file of ["reference-theme-provider.html", "reference-theme-select.html", "reference-card.html"]) {
+    const reference = render(file);
+    const document = reference.window.document;
+    const reactOwned = file !== "reference-card.html";
+    assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, reactOwned ? "react" : "classic", file);
+    assert.equal(document.querySelectorAll("[data-theme-select]").length, reactOwned ? 0 : 1, file);
+    reference.window.close();
+  }
   const react = render("react.html");
   const document = react.window.document;
   assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, "react");
@@ -526,7 +617,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.deepEqual(sources, ["/showcase.js?v=17", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "inline"]);
+  assert.deepEqual(sources, ["/showcase.js?v=17", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
   assert.equal(adapters.hasAttribute("data-icons"), false);

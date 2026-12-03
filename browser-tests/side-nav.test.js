@@ -311,7 +311,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     await page.getByRole("menuitemradio", { name: "Auto", exact: true }).click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     for (const name of ["The library", "Design philosophy", "Architecture", "Start building"]) {
-      assert.equal(await page.getByRole("navigation", { name: "Page outline", exact: true }).getByRole("link", { name, exact: true }).isVisible(), true);
+      assert.equal(await page.getByRole("navigation", { name: "On this page", exact: true }).getByRole("link", { name, exact: true }).isVisible(), true);
     }
     if (artifacts) await page.screenshot({ path: join(artifacts, "about-desktop-light.png"), fullPage: true, animations: "disabled" });
     await page.locator(".docs-main").getByRole("link", { name: "library architecture", exact: true }).click();
@@ -406,7 +406,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
         const bounds = node.getBoundingClientRect();
         return [bounds.width, bounds.height, getComputedStyle(node).transform];
       }));
-      assert.equal(sizes.length, 7);
+      assert.equal(sizes.length, 8);
       assert.ok(sizes.every(([width, height, transform]) => width === 16 && height === 16 && transform === "none"));
     };
     await checkIcons();
@@ -416,7 +416,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
       await page.screenshot({ path: join(artifacts, "sidebar-icons-desktop.png"), animations: "disabled" });
     }
     assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(node => node.open)),
-      [true, false, false, false, false, false, false]);
+      [true, false, false, false, false, false, false, false]);
     const inputSection = sections.nth(1).locator(":scope > summary");
     await inputSection.focus();
     await page.keyboard.press("Enter");
@@ -428,7 +428,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     const original = await state();
     await filter.fill("  lAyOuT   top ");
     assert.deepEqual(await visiblePages(), ["Top Nav"]);
-    assert.equal(await sidebar.locator(".docs-nav-disclosure").evaluate(node => node.open), true);
+    assert.equal(await sidebar.locator(".docs-nav-disclosure").first().evaluate(node => node.open), true);
     assert.equal(await sidebar.getByRole("status").textContent(), "1 matching page.");
     await filter.fill("visual data");
     assert.deepEqual(await visiblePages(), ["Code Block", "Mermaid", "Data Display Overview", "Ranked Bar List",
@@ -458,7 +458,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     await checkIcons();
     if (artifacts) await page.screenshot({ path: join(artifacts, "sidebar-icons-mobile.png"), animations: "disabled" });
     await filter.fill("color picker");
-    assert.deepEqual(await visiblePages(), ["Color Picker"]);
+    assert.deepEqual(await visiblePages(), ["Color Picker", "ColorPicker Reference"]);
     await filter.fill("");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("body").evaluate(node => node.classList.contains("docs-sidebar-open")), false);

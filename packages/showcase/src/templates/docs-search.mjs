@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { resolve } from "node:path";
 import { JSDOM } from "jsdom";
 import { pageNavigation } from "./layout.mjs";
+import { agentDocumentation } from "./agent-docs.mjs";
+import { expandComponentReferences } from "./component-reference.mjs";
 
 function articleTopic(site, page) {
   for (const section of pageNavigation(site, page)) {
@@ -16,8 +18,14 @@ function articleTopic(site, page) {
 }
 
 export function documentationSearchIndex(site, pagesRoot) {
+  let catalog;
   return site.pages.filter(page => !["home", "standalone"].includes(page.layout)).map(page => {
-    const dom = new JSDOM(readFileSync(resolve(pagesRoot, ...page.source.split("/")), "utf8"));
+    let html = readFileSync(resolve(pagesRoot, ...page.source.split("/")), "utf8");
+    if (html.includes("<!-- component-reference:") || html.includes("<!-- component-reference-links -->")) {
+      catalog ??= JSON.parse(agentDocumentation(resolve(pagesRoot, "../../../..")).get("agent-docs/component-catalog.json"));
+      html = expandComponentReferences(html, page, catalog);
+    }
+    const dom = new JSDOM(html);
     try {
       const main = dom.window.document.querySelector(".docs-main");
       if (!main) throw new Error(`Showcase search: Missing article content in ${page.source}`);
@@ -42,9 +50,7 @@ export function docsSearchPlugin(site, pagesRoot) {
     name: "showcase-docs-search",
     configureServer(server) {
       let cached;
-      server.watcher.on("change", file => {
-        if (resolve(file).startsWith(`${resolve(pagesRoot)}${sep}`)) cached = undefined;
-      });
+      server.watcher.on("change", () => { cached = undefined; });
       server.middlewares.use((request, response, next) => {
         if (!request.url || new URL(request.url, "http://localhost").pathname !== `${server.config.base}search-index.json`) return next();
         try {

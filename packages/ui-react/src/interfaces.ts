@@ -11,6 +11,7 @@ export interface Primitive<Default extends React.ElementType> {
 }
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** @default "primary" */
   variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "link";
   size?: "sm";
   icon?: React.ReactNode;
@@ -109,6 +110,7 @@ export interface RadioGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLF
 export interface FieldGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   label: React.ReactNode; htmlFor?: string; hint?: React.ReactNode; error?: React.ReactNode;
   hintId?: string; errorId?: string;
+  /** @default "control" */
   labelMode?: "control" | "group";
   children: React.ReactElement;
 }
@@ -150,7 +152,10 @@ export interface PopoverProps {
 }
 export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "title"> {
   open: boolean; onClose: () => void; title: React.ReactNode;
-  titleId?: string; closeAction?: React.ReactNode;
+  /** @default Generated unique heading ID */
+  titleId?: string;
+  /** @default Accessible Close button wired to onClose */
+  closeAction?: React.ReactNode;
 }
 
 export interface ThemeContextValue {

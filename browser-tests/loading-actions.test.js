@@ -71,7 +71,7 @@ test("loading actions preserve native keyboard behavior, retained fields and res
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
+      await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1100 });
         await section.getByRole("button", { name: "Show error" }).click();

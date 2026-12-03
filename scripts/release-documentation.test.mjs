@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { referenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { attachShowcaseArchive, sealDocumentation } from "./release-documentation.mjs";
 
 test("sealing requires downloadable exact source artifacts and pins all documentation to the tagged revision", async (t) => {
@@ -16,7 +17,8 @@ test("sealing requires downloadable exact source artifacts and pins all document
   for (const path of ["packages/ui-theme", "packages/ui-react", "packages/ui-react-select",
     "packages/ui-lucide", "packages/ui-prism", "packages/ui-mermaid",
     "packages/ui-react-lucide", "packages/ui-react-prism", "packages/ui-react-mermaid",
-    "packages/showcase/package.json", "packages/showcase/src/examples/recipes",
+    "packages/showcase/package.json", "packages/showcase/src/examples/recipes", "packages/showcase/src/examples/reference",
+    "packages/showcase/src/examples/customization",
     "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });
   }
@@ -30,6 +32,11 @@ test("sealing requires downloadable exact source artifacts and pins all document
   mkdirSync(join(output, "agent-docs"), { recursive: true });
   writeFileSync(join(root, ".git/info/exclude"), "dist/\n");
   writeFileSync(join(output, "agent-docs/documentation.json"), JSON.stringify(identity));
+  const sourceCatalog = JSON.parse(agentDocumentation(root, identity).get("agent-docs/component-catalog.json"));
+  for (const entry of sourceCatalog.components.filter(entry => entry.reference)) {
+    writeFileSync(join(output, entry.reference.file),
+      `<html><body>${referenceHtml(entry, entry.reference.sections, identity)}<script src="./assets/example.js"></script></body></html>`);
+  }
   const inspect = async (name, version) => ({ name, version, shasum: "a".repeat(40), integrity: "sha512-verified" });
   const pack = (directory) => {
     const project = directory.split("/").at(-1);
@@ -47,12 +54,27 @@ test("sealing requires downloadable exact source artifacts and pins all document
     assert.ok(files.get(`agent-docs/components/${entry.name}.md`).includes(entry.css.importPlan.snippet));
     assert.ok(entry.implementation.includes(`/blob/${sealed.sourceRevision}/`));
     assert.ok(entry.stories.examples.every((story) => story.url.includes(`/blob/${sealed.sourceRevision}/`)));
+    if (entry.reference) {
+      const html = readFileSync(join(output, entry.reference.file), "utf8");
+      assert.match(html, /Documentation: release/);
+      assert.match(html, /Pinned Storybook source/);
+      assert.doesNotMatch(html, /storybook\/\?path=|Documentation: source|\/blob\/main\//);
+      assert.ok(html.includes(`/blob/${sealed.sourceRevision}/packages/storybook/`));
+      assert.ok(html.includes('<script src="./assets/example.js"></script>'));
+    }
   }
   assert.doesNotMatch(files.get("agent-docs/react.md"), /\/blob\/main\//);
   for (const [recipe, component] of [["settings-form", "SettingsForm"], ["destructive-confirmation", "DestructiveConfirmation"]]) {
     const source = readFileSync(join(root, `packages/showcase/src/examples/recipes/${component}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
     assert.ok(files.get(`agent-docs/recipes/${recipe}.md`).includes(source));
   }
+  const customization = files.get("agent-docs/customization.md");
+  for (const filename of ["customization.css", "customization.html", "CustomizationExample.tsx"]) {
+    const source = readFileSync(join(root, "packages/showcase/src/examples/customization", filename), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(customization.includes(source), filename);
+  }
+  assert.ok(customization.includes("](../customization.html)"));
+  assert.ok(customization.includes(`source \`${sealed.sourceRevision}\``));
   assert.match(files.get("llms.txt"), /Documentation kind: \*\*release\*\*/);
   const imports = files.get("agent-docs/css-imports.md");
   assert.ok(imports.includes(`source \`${sealed.sourceRevision}\``));

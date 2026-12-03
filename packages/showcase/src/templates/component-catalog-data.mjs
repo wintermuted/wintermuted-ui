@@ -1,4 +1,63 @@
 // Only selection intent, caller obligations, stylesheet ownership, and showcase destinations are curated here.
+export const referenceGuidance = {
+  CodePreview: { example: "CodePreviewExample", guide: "code-block" },
+  Button: { file: "reference-button.html", example: "ButtonExample", html: ["../buttons.html", "Native HTML button examples"] },
+  FieldGroup: { file: "reference-field-group.html", example: "FieldGroupExample", html: ["../forms.html#form-toolkit", "Native HTML form examples"] },
+  Dialog: { file: "reference-dialog.html", example: "DialogExample", html: ["../modal.html", "CSS overlay anatomy (not native modal behavior)"] },
+  MultiSelect: { file: "reference-multi-select.html", example: "MultiSelectExample", html: ["../forms.html", "Native HTML forms (not searchable MultiSelect)"] },
+  Card: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardHeader: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardBody: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardTitle: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardText: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardFooter: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  ListGroup: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  ListItem: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  Nav: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  Input: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Textarea: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Checkbox: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  RadioGroup: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Switch: { example: "FormControlsExample", guide: "toggle", notes: "Native form controls" },
+  Slider: { example: "FormControlsExample", guide: "slider", notes: "Native form controls" },
+  Select: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  RefreshAction: { example: "FeedbackExample", guide: "loading-actions", notes: "Loading feedback" },
+  LoadStatus: { example: "FeedbackExample", guide: "loading-continuity", notes: "Loading feedback" },
+  ActionDisclosure: { example: "DisclosureExample", guide: "loading-actions", notes: "ActionDisclosure" },
+  Badge: { example: "FeedbackExample", guide: "feedback", notes: "Status feedback" },
+  Alert: { example: "FeedbackExample", guide: "feedback", notes: "Status feedback" },
+  Spinner: { example: "FeedbackExample", guide: "feedback", notes: "Loading feedback" },
+  Skeleton: { example: "FeedbackExample", guide: "loading-continuity", notes: "Loading feedback" },
+  ProgressBar: { example: "FeedbackExample", guide: "feedback", notes: "Loading feedback" },
+  Table: { example: "DataExample", guide: "tables", notes: "Tables" },
+  Accordion: { example: "DisclosureExample", guide: "accordion", notes: "Accordion" },
+  Tabs: { example: "DisclosureExample", guide: "navigation", notes: "Tabs" },
+  Menu: { example: "DisclosureExample", guide: "menu", notes: "Menu" },
+  Tooltip: { example: "DisclosureExample", guide: "tooltip", notes: "Tooltip" },
+  Popover: { example: "DisclosureExample", guide: "popover", notes: "Popover" },
+  ThemeProvider: { example: "ThemeExample", html: ["../react.html", "Theme initialization and context examples (React)"], notes: "Theme context" },
+  ThemeSelect: { example: "ThemeExample", html: ["../react.html", "Theme initialization and context examples (React)"], notes: "Theme context" },
+  ToggleGroup: { example: "SelectionExample", guide: "toggle-group", notes: "ToggleGroup" },
+  FacetFilter: { example: "SelectionExample", guide: "filters", notes: "FacetFilter" },
+  SortableTableHeader: { example: "DataExample", guide: "tables", notes: "Tables" },
+  StatCard: { example: "DataExample", guide: "data-display", notes: "Metrics" },
+  RankedBarList: { example: "DataExample", guide: "ranked-bar-list", notes: "Metrics" },
+  Toast: { example: "FeedbackExample", guide: "toast", notes: "Status feedback" },
+  ColorPicker: { example: "ValueControlsExample", guide: "color-picker", notes: "ColorPicker" },
+  NumberStepper: { example: "ValueControlsExample", guide: "number-stepper", notes: "NumberStepper" },
+  LanguageSelector: { example: "SelectionExample", guide: "language-selector", notes: "LanguageSelector" },
+  PageHeader: { example: "NavigationExample", guide: "document-primitives", notes: "PageHeader" },
+  Breadcrumbs: { example: "NavigationExample", guide: "navigation", notes: "Breadcrumbs" },
+  PreviewImage: { example: "DataExample", guide: "gallery", notes: "PreviewImage" },
+  FilterPanel: { example: "SelectionExample", guide: "filters", notes: "FilterPanel" },
+};
+
+for (const [name, reference] of Object.entries(referenceGuidance)) {
+  const slug = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  reference.file ??= `reference-${slug}.html`;
+  reference.html ??= [`../${reference.guide}.html`, `${name} HTML/CSS anatomy and examples`];
+}
+
 export const componentGuidance = {
   Card: ["Group related content in a semantic section.", "Keep section headings meaningful.", ["card"], ["ListGroup", "StatCard"]],
   CardHeader: ["Provide a card's header slot.", "Preserve the surrounding heading hierarchy.", ["card"], ["PageHeader"]],

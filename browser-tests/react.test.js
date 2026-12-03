@@ -121,11 +121,14 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     assert.ok(sidebarBounds.top >= 0 && sidebarBounds.bottom <= sidebarBounds.viewport + 1);
     assert.ok(sidebarBounds.scrollHeight > sidebarBounds.clientHeight);
     await page.locator(".docs-nav-section > summary").filter({ hasText: "Navigation and Structure" }).click();
-    await page.locator(".docs-nav-disclosure > summary").click();
+    const layoutDisclosure = page.locator(".docs-nav-disclosure").filter({
+      has: page.locator('[data-page="layout-topnav.html"]'),
+    });
+    await layoutDisclosure.locator("summary").click();
     assert.ok(await page.locator(".docs-sidebar").evaluate(node => node.scrollTop > 0));
     await page.locator('.docs-sidebar [data-page="layout-topnav.html"]').click();
     await page.waitForURL(`${base}layout-topnav.html`);
-    assert.equal(await page.locator(".docs-nav-disclosure").getAttribute("open"), "");
+    assert.equal(await layoutDisclosure.getAttribute("open"), "");
     assert.equal(await page.locator(".docs-sidebar [aria-current=page]").getAttribute("href"), "./layout-topnav.html");
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     await page.goto(`${base}sample-data.html`);
@@ -159,7 +162,7 @@ test(`${engine.name()}: native modal focus containment, keyboard interactions, t
     page.on("pageerror", error => failures.push(error.message));
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     await page.goto(`http://127.0.0.1:${address.port}/showcase/react.html`);
-    const appearance = page.getByLabel("Appearance", { exact: true });
+    const appearance = page.getByRole("combobox", { name: "Appearance", exact: true });
     await appearance.waitFor();
     await page.waitForFunction(() => {
       const logo = document.querySelector(".docs-topbar-brand-icon");

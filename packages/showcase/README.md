@@ -17,6 +17,18 @@ against the existing compiled showcase to cover initialization and token styling
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
 
+`customization.html` and `agent-docs/customization.md` help consumers choose
+aggregate/modular CSS, semantic tokens, instance styles, application classes,
+component states, density and document appearance without contributor guides.
+`docs/customization.md` owns the prose; its source markers expand the runnable
+HTML, CSS and React files in `src/examples/customization/`. The page imports those
+same sources for live specimens and copy slots. Guide-to-guide and runnable-page
+links in this generated guide stay within the current documentation copy;
+implementation and Storybook foundation sources remain revision-pinned.
+The installation page, playground and Foundations navigation link to the guide.
+No new public API or styling engine is involved. Browser checks use an ephemeral
+Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
+
 `supported-platforms.html` is a Foundations entry point to the canonical
 `docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
 Keep requirements and evidence in that guide, not a second HTML compatibility
@@ -80,6 +92,82 @@ examples reuse catalog ownership rather than another CSS dependency list.
 The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
+
+## Unified component references
+
+`reference-button.html`, `reference-field-group.html`, `reference-dialog.html`
+and `reference-multi-select.html` established the additive, server-rendered template.
+It now covers every core component export and the standalone MultiSelect adapter,
+including semantic slots and the context-only ThemeProvider.
+Existing category filenames, component Markdown and catalog JSON/Markdown
+endpoints remain stable. Discovery and the alphabetized sidebar link to every
+reference; existing example guides link back to their references from the catalog.
+`component-reference.mjs` builds one section model for HTML and Markdown:
+selection intent, imports/CSS, runnable HTML/React examples, API, styling
+hooks/states, keyboard/accessibility, limitations, alternatives and Storybook.
+The existing Vite site transform uses that model in both dev and production;
+the reference works without client rendering except for the live React example.
+
+The catalog's existing Babel parser now exposes `props.explicit` in addition
+to its unchanged `props.required` projection. It retains all explicit library
+properties, requiredness, types/callbacks and type-source `@default` annotations.
+A missing annotation renders **Unknown (not documented)**; optional does not
+mean false, undefined or a Storybook arg. Inherited native attributes and the
+MultiSelect vendor alias are linked, not flattened. MultiSelect has no explicit
+wrapper-defined properties; its documented adapter defaults remain in its README.
+Unsupported members, computed names, signatures, inheritance or changed vendor
+delegation fail generation rather than emitting plausible partial APIs.
+
+README `reference: ComponentName` markers own supported styling hooks,
+keyboard obligations and limitations; the normal contract row/section still
+owns behavior. Generated IDs, unlisted selectors and vendor internals are not
+public hooks. Complete `src/examples/reference/*Example.tsx` files import public
+packages and supply both running examples and displayed source. HTML links lead
+to existing category examples; CSS overlay anatomy is explicitly not native
+Dialog behavior, and no searchable HTML-only MultiSelect is claimed.
+
+### Extend the template
+
+1. Add the component's three marked README sections using the established headings,
+   and document verified defaults with `@default` on its canonical prop members.
+   Related exports may select shared notes via `notes`; shared notes must name
+   the applicable controls and their distinctions. Behavioral contracts remain
+   in the original README contract table/sections.
+2. Add a public-import `ComponentExample.tsx` module and a `referenceGuidance`
+   record in `component-catalog-data.mjs` selecting its filename/example/HTML link.
+   Do not add a prop or default table to that record.
+3. Add an HTML shell with the component-reference marker and existing
+   example entry/style imports. Page registration/navigation derive from the
+   existing reference guidance, not a second inventory. The renderer needs no
+   component-specific branch. Add a `component-reference-links` marker to the
+   existing visual guide if it does not have one; links derive from the same
+   destinations. Do not copy its visual examples or delete stable anchors.
+4. Extend focused parser/source checks and the isolated headless reference
+   browser checks. Inspect before/after evidence without regenerating baselines.
+
+Identity and package versions come from the same documentation catalog. Relative
+links preserve production/preview prefixes; all generated source URLs use the
+recorded revision. Sealed releases replace live Storybook with pinned source.
+Release sealing replaces only the marked reference article in already-built
+HTML, preserving the compiled example assets and surrounding site shell.
+The pilot boundary has been expanded without replacing the model from
+[ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md).
+Coverage derives from actual TypeScript barrel exports: missing guidance,
+contracts, README sections, examples or stories fail generation. Tests check
+registered shells, guide backlinks and example imports/JSX against those exports.
+New value-export syntax and unclassified non-component exports fail explicitly;
+useTheme is the existing hook, documented in theming.md, not a visual component.
+Context-only ThemeProvider renders neither a landmark nor its own CSS.
+References mounting `ThemeExample` use the existing React theme owner so the
+shared header does not install a competing classic toggle. ThemeSelect in the
+example owns the saved showcase preference and system appearance updates.
+Related slots/controls share complete runnable compositions so native parents
+and provider requirements remain visible in both the example and its source.
+CSS-only patterns keep guidance on their existing pages; no React wrapper is
+invented for tags, separators, empty states, charts or layout utilities.
+
+Source checks: `node --test scripts/component-catalog.test.mjs scripts/agent-docs.test.mjs tests/showcase.test.js scripts/api-report.test.mjs`.
+Browser checks: `node --test browser-tests/component-reference.test.js`.
 
 ## Optional runtime integrations
 
@@ -200,7 +288,7 @@ AI-assisted building. Its composition styles and progressive interactions live
 in `src/styles/home.css` and `src/examples/home.js`; production component styles
 remain in the theme. The workbench uses native HTML and canonical theme classes,
 without a React bootstrap or additional dependency.
-On wide screens, the hero places this interactive workbench inside a clipped
+On wide screens, the hero places this interactive workbench inside a responsive
 component collage with native card, badge, alert, accordion and button specimens,
 plus checked toggle/checkbox and range controls alongside a captioned gallery
 image using the existing Game of Life artwork.
@@ -324,6 +412,37 @@ and nonmatching links disappear, with a polite result count or no-match message.
 Clearing the filter restores the disclosure states from before filtering.
 Filtering is local to the page; without JavaScript, disclosures and links remain
 usable and the unavailable filter is hidden.
+
+### In-page navigation
+
+Documentation layouts emit an **On this page** navigation landmark and heading
+permalinks in the HTML, including Installation and React's static sections.
+Fragments work without JavaScript. The same `src/examples/page-outline.js`
+enhancer runs in the template and browser; `wm-showcase-content` refreshes the
+outline after dynamic sections mount (including the React showcase).
+
+Authored IDs and existing classic slug spellings are preserved. Missing IDs are
+generated against every ID in the document, with numeric collision suffixes;
+existing headings keep their IDs across refreshes. The outline includes page
+titles without adding the permalink label to their accessible name; authored
+`aria-label` and `aria-labelledby` overrides remain authoritative. Refreshes
+retain focus on surviving outline links even when earlier sections are removed,
+without scrolling to restore focus. The outline includes page
+titles, direct main headings, and direct section headings in `.docs-section`
+and `.react-doc-section`, not headings inside component demos or dialogs.
+Use `data-page-heading` to explicitly include another documentation heading.
+Do not use it on demo controls or hidden content.
+
+The theme's `.wm-heading` / `.wm-heading-anchor` styles own permalink appearance;
+showcase CSS owns the outline rail, wrapping, fragment clearance and responsive
+layout. The native disclosure remains inline on narrow screens, with a bounded
+scrollable list that does not overlay the document. Links use native fragment
+navigation: no scrollspy, scripted scrolling or focus trap is installed.
+Historical release archives retain their original navigation.
+
+Source checks: `node --test tests/page-outline.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/page-outline.test.js` (ephemeral
+Vite server and isolated headless Chromium; no build required).
 
 ### Documentation version navigation
 

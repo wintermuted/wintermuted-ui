@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { inspectPublication } from "./release-publication.mjs";
 import { publicProjects } from "./public-packages.mjs";
 
@@ -37,7 +38,13 @@ export async function sealDocumentation(root, {
   assert.equal(built.sourceRevision, identity.sourceRevision, "Built showcase has stale revision metadata");
   assert.deepEqual(built.packages, Object.fromEntries(Object.entries(identity.packages).map(([name, data]) =>
     [name, { version: data.version }])), "Built showcase has stale package versions");
-  for (const [filename, content] of agentDocumentation(root, identity)) {
+  const documents = agentDocumentation(root, identity);
+  const catalog = JSON.parse(documents.get("agent-docs/component-catalog.json"));
+  for (const entry of catalog.components.filter(entry => entry.reference)) {
+    const html = readFileSync(resolve(output, entry.reference.file), "utf8");
+    documents.set(entry.reference.file, replaceReferenceHtml(html, entry, identity));
+  }
+  for (const [filename, content] of documents) {
     const path = resolve(output, filename);
     mkdirSync(resolve(path, ".."), { recursive: true });
     writeFileSync(path, content);
