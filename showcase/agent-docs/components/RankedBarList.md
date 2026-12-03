@@ -11,7 +11,7 @@ Supplied ordered `items: {id,label,value,valueLabel,color?}[]`, accessible `labe
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-react/src/components/RankedBarList.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/05bc912c7faba0437eae608d54f343cd09f66eb3/packages/ui-react/src/components/RankedBarList.tsx)
 
 ## Selection and dependencies
 
