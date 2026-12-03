@@ -108,8 +108,10 @@ native props; do not copy its implementation:
 
 The toggle is local demonstration state, not a saved preference or backend
 operation. Its stable accessible name and `aria-pressed` expose that state;
-CSS only styles it. Import the shared CSS above as `./customization.css` for
-either example. Mount the exported React example in your normal application root.
+CSS only styles it. Choose aggregate or modular theme imports once at your
+application entry; the React example intentionally does not choose for you.
+Save the shared CSS above as `./customization.css` for either example.
+Mount the exported React example in your normal application root.
 
 ## Cascade and component states
 

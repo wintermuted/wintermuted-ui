@@ -8,7 +8,7 @@ export const site = {
     { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons" },
     { file: "installation.html", source: "foundations/installation.html", label: "Installation", title: "Installation & Usage | Wintermuted UI Library Docs" },
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },
-    { file: "customization.html", source: "foundations/customization.html", label: "Customization", profile: "react" },
+    { file: "customization.html", source: "foundations/customization.html", label: "Customization", profile: "icons" },
     { file: "theme-playground-preview.html", source: "foundations/theme-playground-preview.html", label: "Theme Playground Preview", layout: "standalone", profile: "standalone" },
     { file: "react.html", source: "foundations/react.html", label: "React Components", profile: "react", themeOwner: "react" },
     { file: "react-runtimes.html", source: "foundations/react-runtimes.html", label: "Optional React Runtimes", profile: "react" },

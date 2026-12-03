@@ -11,6 +11,30 @@ test("customization examples preserve native state, tokens, focus, density and r
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0, open: false },
+    plugins: [{
+      name: "customization-modular-consumer",
+      resolveId(id) {
+        if (id === "/customization-modular-entry.js") return "\0customization-modular-entry";
+      },
+      load(id) {
+        if (id !== "\0customization-modular-entry") return;
+        return `
+          import { createElement } from "react";
+          import { createRoot } from "react-dom/client";
+          import "@wintermuted/ui-theme/styles/tokens.css";
+          import "@wintermuted/ui-theme/styles/components/button.css";
+          import { CustomizationExample } from "/examples/customization/CustomizationExample.tsx";
+          createRoot(document.getElementById("root")).render(createElement(CustomizationExample));
+        `;
+      },
+      configureServer(server) {
+        server.middlewares.use((request, response, next) => {
+          if (request.url !== "/showcase/customization-modular.html") return next();
+          response.setHeader("Content-Type", "text/html");
+          response.end('<!doctype html><html lang="en"><title>Modular React consumer</title><body><div id="root"></div><script type="module" src="/showcase/customization-modular-entry.js"></script></body></html>');
+        });
+      },
+    }],
   });
   let browser;
   try {
@@ -60,6 +84,14 @@ test("customization examples preserve native state, tokens, focus, density and r
       assert.ok(colors.height >= 48);
       for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 900 });
+        for (const selector of [".docs-topbar-menu", ".docs-topbar-github", ".docs-topbar-toggle"]) {
+          const icon = page.locator(`${selector} svg`);
+          await icon.waitFor({ state: "attached" });
+          if (await page.locator(selector).isVisible()) {
+            assert.equal(await icon.isVisible(), true, selector);
+            assert.ok(await icon.evaluate(node => node.getBoundingClientRect().width > 0), selector);
+          }
+        }
         const overflow = await page.evaluate(() => [...document.querySelectorAll(".docs-main *")]
           .filter(node => node.getBoundingClientRect().right > innerWidth && getComputedStyle(node).position !== "fixed")
           .map(node => `${node.tagName}.${node.className}`).slice(0, 10));
@@ -96,6 +128,13 @@ test("customization examples preserve native state, tokens, focus, density and r
     assert.equal(await modular.locator("body").evaluate(node => getComputedStyle(node).marginTop), "8px", "base document reset stays optional");
     assert.ok(await modular.getByRole("link").evaluate(node => node.getBoundingClientRect().height >= 48));
     assert.equal(await modular.getByRole("button").isDisabled(), true);
+    await modular.goto(`${base}customization-modular.html`, { waitUntil: "domcontentloaded" });
+    const modularButton = modular.getByRole("button", { name: "Mark reviewed", exact: true });
+    await modularButton.waitFor();
+    assert.equal(await modular.locator("body").evaluate(node => getComputedStyle(node).marginTop), "8px", "copying React must not import base defaults");
+    assert.ok(await modularButton.evaluate(node => node.getBoundingClientRect().height >= 48));
+    await modularButton.click();
+    assert.equal(await modularButton.getAttribute("aria-pressed"), "true");
     await modular.close();
     await context.close();
     const noScript = await browser.newContext({ javaScriptEnabled: false });

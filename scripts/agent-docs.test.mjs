@@ -14,9 +14,13 @@ test("customization expands runnable sources and retains copy-local links in sou
     const guide = files.get("agent-docs/customization.md");
     assert.match(files.get("llms.txt"), /\]\(\.\/agent-docs\/customization\.md\)/);
     assert.doesNotMatch(guide, /<!-- customization-source:/);
+    assert.ok(guide.startsWith(files.get("llms.txt").split("\n")[0]));
     for (const name of ["customization.html", "customization.css", "CustomizationExample.tsx"]) {
       const source = readFileSync(new URL(`../packages/showcase/src/examples/customization/${name}`, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
       assert.ok(guide.includes(source), name);
+      if (name === "CustomizationExample.tsx") {
+        assert.doesNotMatch(source, /import\s+["']@wintermuted\/ui-theme/);
+      }
     }
     for (const target of ["../customization.html", "./theme.md#scoped-density", "./react.md#theme-preferences-and-ssr"]) {
       assert.ok(guide.includes(`](${target})`), target);

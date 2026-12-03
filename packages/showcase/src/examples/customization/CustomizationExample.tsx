@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@wintermuted/ui-react";
-import "@wintermuted/ui-theme/index.css";
 import "./customization.css";
 
 export function CustomizationExample() {
