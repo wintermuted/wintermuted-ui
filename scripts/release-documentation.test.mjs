@@ -17,6 +17,7 @@ test("sealing requires downloadable exact source artifacts and pins all document
     "packages/ui-lucide", "packages/ui-prism", "packages/ui-mermaid",
     "packages/ui-react-lucide", "packages/ui-react-prism", "packages/ui-react-mermaid",
     "packages/showcase/package.json", "packages/showcase/src/examples/recipes",
+    "packages/showcase/src/examples/customization",
     "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });
   }
@@ -53,6 +54,13 @@ test("sealing requires downloadable exact source artifacts and pins all document
     const source = readFileSync(join(root, `packages/showcase/src/examples/recipes/${component}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
     assert.ok(files.get(`agent-docs/recipes/${recipe}.md`).includes(source));
   }
+  const customization = files.get("agent-docs/customization.md");
+  for (const filename of ["customization.css", "customization.html", "CustomizationExample.tsx"]) {
+    const source = readFileSync(join(root, "packages/showcase/src/examples/customization", filename), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(customization.includes(source), filename);
+  }
+  assert.ok(customization.includes("](../customization.html)"));
+  assert.ok(customization.includes(`source \`${sealed.sourceRevision}\``));
   assert.match(files.get("llms.txt"), /Documentation kind: \*\*release\*\*/);
   const imports = files.get("agent-docs/css-imports.md");
   assert.ok(imports.includes(`source \`${sealed.sourceRevision}\``));
