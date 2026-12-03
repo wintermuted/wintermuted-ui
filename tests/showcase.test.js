@@ -14,6 +14,26 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("customization is discoverable and its documentation links remain local to each copy", () => {
+  for (const file of ["installation.html", "theme-playground.html", "customization.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./customization.html"]'), file);
+      if (file !== "customization.html") continue;
+      assert.equal(dom.window.document.querySelector('.docs-sidebar a[href="./customization.html"]').getAttribute("aria-current"), "page");
+      for (const target of ["./agent-docs/customization.md", "./agent-docs/css-imports.md", "./theme-playground.html", "./density.html"]) {
+        assert.ok(dom.window.document.querySelector(`a[href="${target}"]`), target);
+        for (const base of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+          assert.ok(new URL(target, `https://example.test${base}customization.html`).pathname.startsWith(base));
+        }
+      }
+      assert.ok(dom.window.document.querySelector('script[type="module"][src="/examples/customization.tsx"]'));
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
 test("responsive threshold reference stays aligned with canonical component CSS", () => {
   const dom = render("layout.html");
   try {
