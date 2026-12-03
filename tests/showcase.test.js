@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
@@ -13,6 +13,55 @@ const packageRoot = new URL("../packages/showcase/", import.meta.url);
 const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
+
+test("responsive threshold reference stays aligned with canonical component CSS", () => {
+  const dom = render("layout.html");
+  try {
+    const styles = new URL("../packages/ui-theme/styles/components/", import.meta.url);
+    const actual = readdirSync(styles).filter(file => file.endsWith(".css")).flatMap(file =>
+      [...readFileSync(new URL(file, styles), "utf8").matchAll(/@media \(width <= ([^)]+)\)/g)]
+        .map(match => `${file}:${match[1]}`));
+    const documented = [...dom.window.document.querySelectorAll("[data-responsive-source]")].map(row => {
+      const { responsiveSource: source, responsiveThreshold: threshold } = row.dataset;
+      assert.equal(row.querySelector("td code").textContent, threshold);
+      assert.equal(row.querySelector("a").getAttribute("href"),
+        `https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/${source}`);
+      return `${source}:${threshold}`;
+    });
+    assert.ok(actual.length > 0);
+    assert.deepEqual(documented.sort(), actual.sort());
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("responsive composition links keep existing local destinations and preview-relative identity", () => {
+  const dom = render("layout.html");
+  try {
+    const guide = dom.window.document.getElementById("responsive-composition");
+    assert.ok(guide);
+    for (const link of guide.querySelectorAll('a[href^="./"]')) {
+      const href = link.getAttribute("href");
+      if (href.startsWith("./agent-docs/")) continue;
+      const [file, fragment] = href.slice(2).split("#");
+      assert.ok(site.pages.some(page => page.file === file), href);
+      const destination = render(file);
+      if (fragment) assert.ok(destination.window.document.getElementById(fragment), href);
+      destination.window.close();
+      for (const prefix of ["/showcase/", "/wintermuted-ui/previews/pr-115/showcase/", "/wintermuted-ui/releases/showcase-1.0.0/showcase/"]) {
+        assert.equal(new URL(href, `https://example.com${prefix}layout.html`).pathname, `${prefix}${file}`);
+      }
+    }
+    const examples = guide.querySelectorAll("[data-responsive-demo]");
+    assert.equal(examples.length, 2);
+    assert.equal(examples[0].querySelector(".wm-content-grid").innerHTML,
+      examples[1].querySelector(".wm-content-grid").innerHTML);
+    assert.equal(guide.querySelector("#responsive-table").getAttribute("tabindex"), "0");
+    assert.ok(guide.querySelector("#responsive-table caption"));
+  } finally {
+    dom.window.close();
+  }
+});
 
 test("React selection guidance uses the standalone adapter while retaining migration warnings", () => {
   const dom = render("react.html");
