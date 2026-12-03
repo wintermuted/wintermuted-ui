@@ -14,7 +14,7 @@ test("responsive layout guide demonstrates container-driven flow and keyboard ta
   let browser;
   try {
     await server.listen();
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage();
@@ -41,6 +41,8 @@ test("responsive layout guide demonstrates container-driven flow and keyboard ta
         if (width <= 390) {
           assert.equal(await table.evaluate(node => node.scrollWidth > node.clientWidth), true);
           await table.focus();
+          await table.evaluate(node => node.scrollTo({ left: 0, behavior: "instant" }));
+          assert.equal(await table.evaluate(node => node.scrollLeft), 0, `${theme}/${width} initial table scroll`);
           await page.keyboard.press("ArrowRight");
           await page.waitForFunction(() => document.getElementById("responsive-table").scrollLeft > 0);
           assert.notEqual(await table.evaluate(node => getComputedStyle(node).outlineStyle), "none");
