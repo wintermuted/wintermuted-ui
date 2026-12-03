@@ -34,7 +34,7 @@ test("the registered composition page runs all four shared recipes on desktop an
       assert.equal(await page.locator("#search-recipe li").count(), 1);
       await page.getByRole("button", { name: "Clear search and filters" }).click();
       assert.equal(await page.locator("#search-recipe li").count(), 4);
-      await page.getByRole("button", { name: "Total", exact: true }).click();
+      await page.locator("#table-recipe").getByRole("button", { name: "Total", exact: true }).click();
       assert.deepEqual(await page.locator("#table-recipe tbody td").allTextContents(),
         ["$85.50", "$120.00", "$120.00", "$240.00"]);
       const trigger = page.getByRole("button", { name: "Delete draft reading list" });
@@ -50,6 +50,20 @@ test("the registered composition page runs all four shared recipes on desktop an
       await dialog.waitFor({ state: "hidden" });
       const result = page.getByRole("status").filter({ hasText: "Draft reading list deleted" });
       assert.equal(await result.evaluate(node => node === document.activeElement), true);
+      const stress = page.getByRole("region", { name: "Composition stress workspace", exact: true });
+      await stress.getByRole("searchbox", { name: "Search reconciliation records", exact: true }).fill("Record 12");
+      await stress.getByRole("status").filter({ hasText: "1 invoice available" }).waitFor();
+      assert.equal(await stress.locator("tbody tr").count(), 1);
+      await stress.getByRole("button", { name: "Review workspace", exact: true }).click();
+      const review = page.getByRole("dialog", { name: "Review shared workspace", exact: true });
+      await review.waitFor();
+      await review.getByRole("button", { name: "Edit review note", exact: true }).click();
+      await page.getByRole("textbox", { name: "Review note", exact: true }).fill("Showcase retained note");
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator(":popover-open").count(), 0);
+      assert.equal(await review.isVisible(), true);
+      await page.keyboard.press("Escape");
+      await review.waitFor({ state: "hidden" });
       assert.deepEqual(errors, [], `Recipe runtime errors at ${width}px`);
       await context.close();
     }

@@ -17,6 +17,27 @@ public workspace imports; load `@wintermuted/ui-theme/index.css` once in your
 application entry (the showcase and Storybook load it centrally). Saving/deleting
 the demo changes only mounted application state. Remounting resets it.
 
+### Stress-test a complete composition
+
+The same page's **Composition stress** section and Storybook's
+**Recipes / Content stress** narrow-container, dense-layout and nested-overlay
+stories share [StressWorkspace.tsx](../packages/showcase/src/examples/recipes/StressWorkspace.tsx)
+and its private scoped table-layout CSS. Reuse the existing public form/overlay
+components and InvoiceTable rather than copying their implementations.
+
+The fixture combines long invoice names, a 320px container, compact controls,
+search/empty/reset and numeric sorting with a native review Dialog containing
+a note Popover and nested checklist Popover. Workspace/note/checklist drafts
+survive dismissal; saving updates only local state. Escape dismisses the
+innermost layer and returns focus to its opener; Tab can leave non-modal content.
+The named, focusable table region intentionally scrolls horizontally, while
+surrounding actions and copy wrap. Keep popup triggers outside that scroller.
+
+Existing long-translation and 200% rem-enlargement stories complement these
+compositions. See the [stress guide](../packages/storybook/content-stress.md)
+for measured conditions, automated keyboard/axe coverage and manual-review
+limits. Root-font enlargement is not browser zoom or accessibility certification.
+
 ## Build a complete settings form
 
 Use the complete [SettingsForm.tsx source](../packages/showcase/src/examples/recipes/SettingsForm.tsx).
