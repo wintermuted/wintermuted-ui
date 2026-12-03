@@ -1,14 +1,19 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
-test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async () => {
+test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async (t) => {
+  // This server's virtual-entry plugin must not invalidate other tests' dependency cache.
+  const cacheDir = await mkdtemp(join(tmpdir(), "wintermuted-customization-vite-"));
+  t.after(() => rm(cacheDir, { recursive: true, force: true }));
   const server = await createServer({
+    cacheDir,
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0, open: false },
     plugins: [{
@@ -73,7 +78,12 @@ test("customization examples preserve native state, tokens, focus, density and r
     const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
     await page.addScriptTag({ content: axe });
     for (const theme of ["light", "dark"]) {
-      await page.locator("html").evaluate((node, value) => node.dataset.theme = value, theme);
+      await page.locator("html").evaluate(async (node, value) => {
+        node.dataset.theme = value;
+        const finite = document.getAnimations()
+          .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
+        await Promise.allSettled(finite.map(animation => animation.finished));
+      }, theme);
       const colors = await button.evaluate(node => {
         const style = getComputedStyle(node);
         const root = getComputedStyle(document.documentElement);
