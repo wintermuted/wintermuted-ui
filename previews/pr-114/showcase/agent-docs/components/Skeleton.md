@@ -11,7 +11,8 @@ Decorative native span with forwarded ref. Required `width` and `height` accept 
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/0fe91bb58de116ad528d11ca14408c9b53ebbd5e/packages/ui-react/src/components/Skeleton.tsx)
+- [Platform requirements and recovery](../supported-platforms.md)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/21d409a39d302f772da259d4bb8b5b3a7d0608cb/packages/ui-react/src/components/Skeleton.tsx)
 
 ## Selection and dependencies
 
