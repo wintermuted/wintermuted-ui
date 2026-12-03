@@ -17,6 +17,11 @@ against the existing compiled showcase to cover initialization and token styling
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
 
+`supported-platforms.html` is a Foundations entry point to the canonical
+`docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
+Keep requirements and evidence in that guide, not a second HTML compatibility
+matrix. Relative asset links retain this copy under nested previews and releases.
+
 `recipes.html` runs settings, searchable-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
 imports the same modules. `docs/recipes.md` remains the recipe index and prose

@@ -8,6 +8,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | --- | --- |
 | Contribute changes with any coding agent | [Contributor guide](../AGENTS.md) |
 | Integrate components through agent chat | [Agent usage and documentation](agent-usage.md) |
+| Establish runtime prerequisites, tested environments, and failure recovery | [Supported platforms and integration requirements](supported-platforms.md) |
 | Implement supplied designs with existing Wintermuted APIs | [Design-to-code skill setup and usage](agent-usage.md#design-to-code-skill) |
 | Copy a complete CSS-only, React, or SSR application | [Minimal consumer starters](../starters/README.md) |
 | Check integration code produced by agent chat | [Agent usability evaluation](agent-usability.md) |
