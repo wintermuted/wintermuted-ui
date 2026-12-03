@@ -94,6 +94,113 @@ test("inline adapter selection callback and native wrapping label are supported"
   assert.equal(evaluate("searchable-multi-select", fixtures["searchable-multi-select"].replace('return <MultiSelect aria-label="Departments"', 'return <><label htmlFor="departments">Departments</label><MultiSelect inputId="departments"').replace(" />;", " /></>;")).staticChecksPassed, true);
 });
 
+const realistic = {
+  "search-input": fixtures["search-input"]
+    .replace('import { useState }', 'import React')
+    .replace('import { Input }', 'import { Input, FieldGroup as Field }')
+    .replace('useState("")', 'React.useState("")')
+    .replace('return <Input aria-label="Search projects"', 'const id = React.useId(); return <Field label="Search projects" htmlFor={id}><Input id={id}')
+    .replace(" />;", " /></Field>;"),
+  "native-select": fixtures["native-select"]
+    .replace('import { useState as state }', 'import { useState as state, useId as makeId }')
+    .replace('return <>', 'const id = makeId(); return <>')
+    .replace('htmlFor="status"', 'htmlFor={id}')
+    .replace('id="status"', 'id={id}'),
+  "searchable-multi-select": fixtures["searchable-multi-select"]
+    .replace('export function Departments()', 'const options: Department[] = [{ value: "engineering", label: "Engineering" }, { value: "design", label: "Design" }];\nexport function Departments()')
+    .replace('  const options = [{ value: "engineering", label: "Engineering" }, { value: "design", label: "Design" }];\n', ''),
+};
+
+test("observed ordinary React patterns pass as fixtures, not replayed pilot samples", () => {
+  for (const task of tasks) {
+    const evaluated = evaluate(task.id, realistic[task.id]);
+    assert.deepEqual(evaluated.findings, []);
+    assert.equal(evaluated.outcome, "supported-static-pass");
+  }
+  assert.equal(evaluate("search-input", realistic["search-input"].replace('import React', 'import * as R').replaceAll('React.', 'R.')).staticChecksPassed, true);
+  for (const source of [
+    realistic["search-input"].replace(' htmlFor={id}', '').replace(' id={id}', ''),
+    realistic["search-input"].replace(' htmlFor={id}', ''),
+    realistic["search-input"].replace(' htmlFor={id}', ' labelMode="control"'),
+    realistic["search-input"].replace('htmlFor={id}', 'htmlFor="override"'),
+  ]) assert.equal(evaluate("search-input", source).staticChecksPassed, true);
+  const adapterId = realistic["searchable-multi-select"]
+    .replace('import { useState }', 'import { useState, useId }')
+    .replace('return <MultiSelect aria-label="Departments"', 'const id = useId(); return <><label htmlFor={id}>Departments</label><MultiSelect inputId={id}')
+    .replace(" />;", " /></>;");
+  assert.equal(evaluate("searchable-multi-select", adapterId).staticChecksPassed, true);
+  const adapterGroup = realistic["searchable-multi-select"]
+    .replace('import { MultiSelect }', 'import { FieldGroup } from "@wintermuted/ui-react";\nimport { MultiSelect }')
+    .replace('return <MultiSelect aria-label="Departments"', 'return <FieldGroup label="Departments"><MultiSelect')
+    .replace(" />;", " /></FieldGroup>;");
+  assert.equal(evaluate("searchable-multi-select", adapterGroup).staticChecksPassed, true);
+  assert.equal(evaluate("search-input", fixtures["search-input"]
+    .replace('import { useState }', 'import { useState, useId }')
+    .replace('return <Input aria-label="Search projects"', 'const id = useId(); return <><label htmlFor={id}>Search projects</label><Input id={id}')
+    .replace(" />;", " /></>;")).staticChecksPassed, true);
+  assert.equal(evaluateSubmission({
+    kind: "fixture", documentationRevision: "test", model: "none",
+    samples: [{ id: "realistic", taskId: "search-input", candidate: realistic["search-input"], referenceText: "" }],
+  }).evaluatorVersion, 2);
+});
+
+test("supported generated IDs, composition, hooks and constants still expose static mistakes", () => {
+  const cases = [
+    ["search-input", realistic["search-input"].replace('label="Search projects"', 'label="Wrong"'), "accessible-name"],
+    ["search-input", realistic["search-input"].replace('<Input id={id}', '<Input id={id} aria-label="Wrong"'), "accessible-name"],
+    ["search-input", realistic["search-input"].replace('React.useState("")', 'React.useState("not empty")'), "task-contract"],
+    ["search-input", realistic["search-input"].replace('setQuery(event.target.value)', 'setQuery(query)'), "controlled-state"],
+    ["search-input", realistic["search-input"].replace('</Field>', '</Field><div id={id} />').replace('return <Field', 'return <><Field').replace('</Field><div id={id} />;', '</Field><div id={id} /></>;'), "accessible-name"],
+    ["native-select", realistic["native-select"].replace('const id = makeId();', 'const id = makeId(); const other = makeId();').replace('htmlFor={id}', 'htmlFor={other}'), "accessible-name"],
+    ["native-select", realistic["native-select"].replace('id={id}', 'id="id"'), "accessible-name"],
+    ["native-select", realistic["native-select"].replace('id={id}', 'id={id} inputId="ignored"').replace('</>;', '<div id={id} /></>;'), "accessible-name"],
+    ["searchable-multi-select", realistic["searchable-multi-select"].replace('value: "design"', 'value: "wrong"'), "task-contract"],
+    ["searchable-multi-select", realistic["searchable-multi-select"].replace('options={options}', 'options={options} isSearchable={false}'), "task-contract"],
+  ];
+  for (const [task, source, check] of cases) {
+    const evaluated = evaluate(task, source);
+    assert.equal(evaluated.outcome, "static-findings", JSON.stringify(evaluated));
+    assert.ok(evaluated.findings.some(finding => finding.check === check), JSON.stringify(evaluated));
+  }
+});
+
+test("inconclusive prerequisites remain manual-review without secondary defect findings", () => {
+  const cases = [
+    ["search-input", realistic["search-input"].replace('React.useState("")', 'React.useState(() => "")')],
+    ["search-input", realistic["search-input"].replace('React.useState("")', 'React["useState"]("")')],
+    ["search-input", realistic["search-input"].replace('from "react"', 'from "other-hooks"')],
+    ["search-input", realistic["search-input"].replace('const id = React.useId();', 'const React = customHooks; const id = React.useId();')],
+    ["search-input", realistic["search-input"].replace('React.useId()', 'React.useId("custom")')],
+    ["search-input", realistic["search-input"].replace('React.useId()', '`${React.useId()}-search`')],
+    ["search-input", realistic["search-input"].replace('label="Search projects"', 'label={computedLabel}')],
+    ["search-input", realistic["search-input"].replace('htmlFor={id}', 'htmlFor={getId()}')],
+    ["search-input", realistic["search-input"].replace('htmlFor={id}', 'htmlFor={id} labelMode="group"')],
+    ["search-input", realistic["search-input"].replace('htmlFor={id}', 'htmlFor=""')],
+    ["search-input", realistic["search-input"].replace('<Input id={id}', '<div><Input id={id}').replace('</Field>', '</div></Field>')],
+    ["search-input", realistic["search-input"].replace('</Field>', '<Input /></Field>')],
+    ["search-input", fixtures["search-input"].replace('aria-label="Search projects"', 'aria-label={getLabel()}')],
+    ["search-input", fixtures["search-input"].replace('value={query}', 'value={model.query}')],
+    ["search-input", fixtures["search-input"].replace('onChange={event => setQuery(event.target.value)}', 'onChange={handleChange}')],
+    ["native-select", realistic["native-select"].replace('>Status</label>', '>{getLabel()}</label>')],
+    ["native-select", fixtures["native-select"].replace('<option value="open">Open</option>', '{items.map(renderOption)}')],
+    ["searchable-multi-select", realistic["searchable-multi-select"].replace('const options: Department[] = [', 'const options: Department[] = loadOptions([').replace('label: "Design" }];', 'label: "Design" }]);')],
+    ["searchable-multi-select", realistic["searchable-multi-select"].replace('options={options}', 'options={getOptions()}')],
+    ["searchable-multi-select", realistic["searchable-multi-select"].replace('return <MultiSelect', 'const options = []; return <MultiSelect')],
+    ["search-input", fixtures["search-input"].replace('value={query}', 'value={query} {...props}').replace('aria-label="Search projects"', '')],
+  ];
+  for (const [task, source] of cases) {
+    const evaluated = evaluate(task, source);
+    assert.equal(evaluated.outcome, "manual-review", JSON.stringify(evaluated));
+    assert.equal(evaluated.staticChecksPassed, false);
+    assert.ok(evaluated.findings.some(finding => finding.check === "unsupported"));
+    assert.ok(!evaluated.findings.some(finding => ["accessible-name", "controlled-state", "task-contract"].includes(finding.check)), JSON.stringify(evaluated));
+  }
+  const independent = evaluate("search-input", cases[0][1].replace('import "@wintermuted/ui-theme/index.css";', '')
+    .replace('import { Input,', 'import { Missing, Input,'));
+  assert.ok(independent.findings.some(finding => finding.check === "css"));
+  assert.ok(independent.findings.some(finding => finding.check === "exports"));
+});
+
 test("react-select specifier-level type imports pass without allowing runtime or side-effect imports", () => {
   const source = fixtures["searchable-multi-select"];
   for (const replacement of ['import { type MultiValue }', 'import { type MultiValue, type GroupBase }']) {
