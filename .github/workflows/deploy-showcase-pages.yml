@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - "docs/agent-usage.md"
+      - "docs/supported-platforms.md"
       - "docs/recipes.md"
       - "docs/migration-to-v1.md"
       - "packages/showcase/**"
@@ -46,6 +47,7 @@ on:
       - main
     paths:
       - "docs/agent-usage.md"
+      - "docs/supported-platforms.md"
       - "docs/recipes.md"
       - "docs/migration-to-v1.md"
       - "packages/showcase/**"

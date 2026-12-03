@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, posix, resolve } from "node:path";
 import { test } from "node:test";
@@ -31,6 +31,35 @@ test("the task index links to six focused recipes generated from canonical guide
     assert.ok(files.get("agent-docs/recipes.md").includes(source));
     assert.doesNotMatch(files.get(`agent-docs/recipes/${name}.md`), /<!-- recipe-source:/);
   }
+});
+
+test("platform requirements expose canonical evidence and pinned recovery links without a separate registry", () => {
+  const files = agentDocumentation();
+  const guide = files.get("agent-docs/supported-platforms.md");
+  const identity = JSON.parse(files.get("agent-docs/documentation.json"));
+  const source = readFileSync(new URL("../docs/supported-platforms.md", import.meta.url), "utf8");
+  assert.match(files.get("llms.txt"), /\]\(\.\/agent-docs\/supported-platforms\.md\)/);
+  for (const component of ["Dialog", "Popover"]) {
+    assert.match(files.get(`agent-docs/components/${component}.md`), /\]\(\.\.\/supported-platforms\.md\)/);
+  }
+  for (const path of ["packages/ui-react/package.json", ".github/workflows/react-package.yml",
+    "browser-tests/helpers/engines.js", "docs/consumer-diagnostics.md", "starters/README.md"]) {
+    assert.ok(guide.includes(`/blob/${identity.sourceRevision}/${path}`), path);
+  }
+  for (const name of ["ui-react", "ui-react-select", "ui-lucide", "ui-prism", "ui-mermaid",
+    "ui-react-lucide", "ui-react-prism", "ui-react-mermaid"]) {
+    const manifest = JSON.parse(readFileSync(new URL(`../packages/${name}/package.json`, import.meta.url), "utf8"));
+    for (const range of Object.values(manifest.peerDependencies)) {
+      assert.ok(source.includes(range), `${name}: undocumented peer range ${range}`);
+    }
+  }
+  for (const [, target] of source.matchAll(/\]\(([^)]+)\)/g)) {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) continue;
+    assert.ok(existsSync(new URL(`../docs/${target.split("#")[0]}`, import.meta.url)), target);
+  }
+  assert.match(guide, /No oldest TypeScript\/bundler version is established/);
+  assert.match(guide, /No polyfill is shipped or validated/);
+  assert.match(guide, /workflow configuration alone is not a passing result/);
 });
 
 test("component Markdown and JSON expose the same generated CSS snippets and safe aggregate alternative", () => {
@@ -69,7 +98,8 @@ test("the index and component guides have resolvable Markdown links at productio
       if (target.startsWith("../../storybook/?path=/story/")) continue;
       const path = posix.normalize(posix.join(posix.dirname(filename), target.split("#")[0]));
       assert.ok(files.has(path) || site.pages.some(page => page.file === path), `${filename} links to missing ${path}`);
-      for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/"]) {
+      for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/",
+        "https://example.test/repo/releases/showcase-1.0.0/showcase/"]) {
         assert.equal(new URL(target, new URL(filename, base)).pathname, new URL(path, base).pathname);
       }
     }
@@ -82,7 +112,7 @@ test("new component exports without canonical contracts fail generation", (t) =>
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-agent-docs-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const source of [
-    "docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md",
+    "docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md",
     "packages/showcase/src/examples/recipes/SettingsForm.tsx",
     "packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx",
     "packages/ui-theme/README.md", "packages/ui-react/README.md",
@@ -148,7 +178,7 @@ test("the real Vite development server exposes the index and Markdown without cl
       "agent-docs/recipes.md", "agent-docs/recipes/validated-form.md",
       "agent-docs/recipes/sortable-table.md", "agent-docs/recipes/responsive-filters.md",
       "agent-docs/recipes/dark-mode-ssr.md", "agent-docs/component-catalog.json", "agent-docs/component-catalog.md",
-      "agent-docs/css-imports.md"]) {
+      "agent-docs/css-imports.md", "agent-docs/supported-platforms.md"]) {
       const response = await fetch(new URL(filename, base));
       assert.equal(response.status, 200);
       assert.equal(await response.text(), agentDocumentation().get(filename));

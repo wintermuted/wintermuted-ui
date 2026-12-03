@@ -69,6 +69,33 @@ test("gallery discovery and installation links describe existing package content
   }
 });
 
+test("platform requirements are discoverable and retain copy-relative guide links", () => {
+  for (const file of ["installation.html", "react.html", "modal.html", "popover.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('.docs-main a[href="./supported-platforms.html"]'), file);
+    } finally {
+      dom.window.close();
+    }
+  }
+  const dom = render("supported-platforms.html");
+  try {
+    const document = dom.window.document;
+    assert.ok(document.querySelector('.docs-sidebar a[href="./supported-platforms.html"]'));
+    const guide = document.querySelector('.docs-main a[href="./agent-docs/supported-platforms.md"]');
+    assert.ok(guide);
+    for (const prefix of ["/showcase/", "/repo/previews/pr-7/showcase/",
+      "/repo/releases/showcase-1.0.0/showcase/"]) {
+      assert.equal(new URL(guide.getAttribute("href"), `https://example.test${prefix}supported-platforms.html`).pathname,
+        `${prefix}agent-docs/supported-platforms.md`);
+    }
+    assert.match(document.querySelector(".docs-main").textContent, /single reference/);
+    assert.equal(document.querySelectorAll(".docs-main table").length, 0, "Requirements stay in canonical Markdown");
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("theme playground discovery uses a separate unlisted standalone preview", () => {
   for (const file of ["index.html", "installation.html", "theme-playground.html"]) {
     const dom = render(file);
