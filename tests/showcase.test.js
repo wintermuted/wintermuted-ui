@@ -34,6 +34,61 @@ test("customization is discoverable and its documentation links remain local to 
   }
 });
 
+test("React selection guidance uses the standalone adapter while retaining migration warnings", () => {
+  const dom = render("react.html");
+  try {
+    const section = dom.window.document.getElementById("html-counterparts").parentElement;
+    assert.match(section.textContent, /MultiSelect\s+export from @wintermuted\/ui-react-select wraps react-select/);
+    assert.doesNotMatch(section.textContent, /ui-react\/select/);
+    assert.match(dom.window.document.querySelector(".docs-main").textContent,
+      /@wintermuted\/ui-react\/select.*entry point is removed/);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("button guidance distinguishes React props from CSS-only treatments without stale counts", () => {
+  const buttons = render("buttons.html"), discovery = render("components.html");
+  try {
+    const document = buttons.window.document;
+    const contract = document.getElementById("react-button-contract");
+    assert.ok(contract);
+    assert.match(contract.nextElementSibling.textContent, /size="sm".*omit it for the default size/s);
+    assert.match(contract.nextElementSibling.nextElementSibling.textContent,
+      /CSS choices, not additional React\s+variant or size values/);
+    const reference = contract.nextElementSibling.querySelector("a");
+    assert.equal(reference.getAttribute("href"),
+      "https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md#component-contracts");
+    assert.ok(document.querySelector('button.btn:not([class*="btn-"])'));
+    assert.doesNotMatch(document.querySelector(".docs-main").textContent, /\.btn-neutral|default pill radius/);
+    const overview = document.querySelector(".page-lead").textContent;
+    const card = discovery.window.document.querySelector('.docs-main a[href="./buttons.html"] p').textContent;
+    for (const text of [overview, card]) {
+      assert.match(text, /compact sizing/i);
+      assert.doesNotMatch(text, /five|two size/i);
+    }
+  } finally {
+    buttons.window.close();
+    discovery.window.close();
+  }
+});
+
+test("gallery discovery and installation links describe existing package content", () => {
+  const data = render("data-display.html"), installation = render("installation.html");
+  try {
+    const description = data.window.document.querySelector('.docs-main a[href="./gallery.html"] p').textContent;
+    assert.match(description, /Image grid, caption overlays, and lightbox/);
+    assert.doesNotMatch(description, /pagination/i);
+    const entryLink = installation.window.document.querySelector(".component-source a");
+    const prefix = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
+    assert.equal(entryLink.getAttribute("href"), `${prefix}packages/ui-theme/index.css`);
+    assert.ok(readFileSync(new URL("../packages/ui-theme/index.css", import.meta.url)).length > 0);
+  } finally {
+    data.window.close();
+    installation.window.close();
+  }
+});
+
 test("theme playground discovery uses a separate unlisted standalone preview", () => {
   for (const file of ["index.html", "installation.html", "theme-playground.html"]) {
     const dom = render(file);
