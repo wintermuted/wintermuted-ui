@@ -5,7 +5,7 @@
 Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/2ce55d357c30bce6b31930c401f409dc514d979c/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/c1939cbf05891292940c47f4f732dff853d93eea/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select
@@ -37,6 +37,41 @@ The adapter provides a stable generated instance ID, the `wm-search-select` clas
 and CSS-variable styles that follow Wintermuted theme changes, including open
 menus. Consumer `styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
+
+## Unified reference pilot
+
+The showcase's generated MultiSelect reference reuses this contract and the
+canonical `MultiSelectProps` alias. There are no explicit wrapper-defined
+properties to tabulate: the API delegates to react-select's generic Props.
+Consult the installed vendor declarations for requiredness, callbacks and
+defaults; unknown vendor defaults are not inferred. The documented adapter
+default is multi-value selection (`isMulti` is true when omitted).
+
+<!-- reference: MultiSelect -->
+### Styling hooks and states
+
+Use the supported react-select `styles`, `className`, `classNamePrefix` and
+custom-component APIs. The wrapper supplies `.wm-search-select` and theme
+`--wm-*` variables; style overrides merge over the adapter defaults. Focused,
+selected and disabled states follow react-select. Generated vendor classes
+and internal DOM selectors are not supported styling hooks. A portal must
+inherit tokens from its target; place it inside a scoped theme when needed.
+
+### Keyboard and accessibility
+
+Provide an accessible label and preserve react-select's keyboard/ARIA
+forwarding in custom components. Tab reaches the control, typing searches,
+arrows navigate options, Enter selects and Escape closes the menu. Consult
+the installed vendor accessibility contract for configuration-specific behavior.
+
+### Limitations
+
+There is no CSS-only searchable MultiSelect equivalent. Native HTML select is
+an alternative only when search is unnecessary. The application owns options,
+fetching, controlled values, validation and persistence. Vendor prop defaults
+and callback signatures are version-dependent; they are linked, not flattened
+into a potentially incomplete wrapper API table.
+<!-- /reference: MultiSelect -->
 
 ## Migration and packaging
 

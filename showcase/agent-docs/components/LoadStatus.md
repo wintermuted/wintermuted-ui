@@ -12,7 +12,7 @@ Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, 
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Platform requirements and recovery](../supported-platforms.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/2ce55d357c30bce6b31930c401f409dc514d979c/packages/ui-react/src/components/LoadStatus.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/c1939cbf05891292940c47f4f732dff853d93eea/packages/ui-react/src/components/LoadStatus.tsx)
 
 ## Selection and dependencies
 

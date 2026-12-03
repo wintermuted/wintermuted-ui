@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `2ce55d357c30bce6b31930c401f409dc514d979c`.
+Documentation kind: **source**. Source revision: `c1939cbf05891292940c47f4f732dff853d93eea`.
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`
@@ -48,6 +48,8 @@ Documentation kind: **source**. Source revision: `2ce55d357c30bce6b31930c401f409
 ## Components
 
 Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
+
+Unified reference pilots: [Button](./reference-button.html), [Dialog](./reference-dialog.html), [FieldGroup](./reference-field-group.html), [MultiSelect](./reference-multi-select.html). Each uses the same structure and canonical props/contracts.
 
 - [Accordion](./agent-docs/components/Accordion.md): Public React component contract.
 - [ActionDisclosure](./agent-docs/components/ActionDisclosure.md): Public React component contract.
