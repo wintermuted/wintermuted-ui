@@ -14,7 +14,7 @@
         <p>Check <a href="./supported-platforms.html">supported platforms and integration requirements</a>
           for React peers, native overlay features, tested toolchains and SSR/CSP recovery.</p>
         <section class="react-doc-section">
-          <h3>Explore components in Storybook</h3>
+          <h2>Explore components in Storybook</h2>
           <p>Open the <a href="../storybook/">interactive Storybook catalog</a> for
             component API documentation, editable prop controls, interaction examples,
             and light/dark previews. The sidebar also includes component catalogs from
@@ -22,7 +22,7 @@
         </section>
         <div id="react-showcase"></div>
         <section class="react-doc-section">
-          <h3 id="html-counterparts">HTML/CSS counterparts</h3>
+          <h2 id="html-counterparts">HTML/CSS counterparts</h2>
           <p>The same component styles work without React. The linked pages include native markup, working vanilla
             demos and copyable initialization code. Demo JavaScript belongs to the showcase, not the CSS-only package.</p>
           <div class="table-responsive">
@@ -71,7 +71,7 @@
             direct vanilla equivalent; the native Select above is not a searchable multi-select substitute.</p>
         </section>
         <section class="react-doc-section">
-          <h3>Document primitives</h3>
+          <h2>Document primitives</h2>
           <p><code>PageHeader</code> uses canonical view-header styling; <code>Breadcrumbs</code>
             composes Nav and accepts a router-independent <code>renderLink</code>.
             <code>PreviewImage</code> renders a labeled fallback for missing or failed images and
@@ -86,7 +86,7 @@
             Separate LoadingState and ErrorState exports are unnecessary.</p>
         </section>
         <section class="react-doc-section">
-          <h3>Context-free controls</h3>
+          <h2>Context-free controls</h2>
           <p><code>ToggleGroup</code>, <code>FacetFilter</code>, <code>SortableTableHeader</code>,
             <code>StatCard</code>, <code>RankedBarList</code>, <code>Toast</code>,
             <code>ColorPicker</code>, <code>NumberStepper</code> and <code>LanguageSelector</code>
@@ -98,7 +98,7 @@
             render their own <code>th</code>; sort and direction callbacks are separate.</p>
         </section>
         <section class="react-doc-section">
-          <h3>Loading and action disclosures</h3>
+          <h2>Loading and action disclosures</h2>
           <p><code>LoadStatus</code> announces supplied errors with an alert and warnings with a status.
             Idle renders nothing. Retry calls each supplied callback once and is disabled during loading.
             Optional help receives the exact combined message and error/warning tone; position it in the host.</p>
@@ -112,7 +112,7 @@
             Neither component owns fetching, routing or persistence.</p>
         </section>
         <section class="react-doc-section">
-          <h3>Install only what you use</h3>
+          <h2>Install only what you use</h2>
           <pre><code>npm install @wintermuted/ui-theme@^1.0.0 @wintermuted/ui-react@^1.0.0 react react-dom
 # Optional searchable multi-select:
 npm install @wintermuted/ui-react-select react-select</code></pre>
@@ -135,7 +135,7 @@ initTheme({ storageKey: "my-app:theme" }); // before createRoot
             <code>as</code> for semantic markup or router links. No router dependency or grid framework is required.</p>
         </section>
         <section class="react-doc-section">
-          <h3>Interaction contracts</h3>
+          <h2>Interaction contracts</h2>
           <p>Tabs use arrow keys, Home and End with roving focus. Menus use arrow keys, Enter, Escape and Tab.
             Dialog uses the browser's modal top layer, focus containment and Escape; the caller owns its open state.
             Accordions use native details/summary. Tooltips show on focus and hover and dismiss with Escape.</p>

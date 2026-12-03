@@ -482,32 +482,36 @@ body.docs-layout-constrained .docs-shell {
 
 .docs-outline-group {
   margin: 0;
-  padding-left: 1.15rem;
-  border-left: none;
+  padding: 0;
+  border: none;
+  background: none;
 }
 
 .docs-outline-label {
   margin: 0 0 0.5rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--wm-color-text-muted);
+  font-size: 0.8rem;
+  color: var(--wm-color-text-secondary);
   font-weight: 600;
+  cursor: pointer;
 }
 
 .docs-outline-links {
   display: grid;
   gap: 0.2rem;
+  list-style: none;
+  margin: 0;
+  padding: var(--wm-space-1);
 }
 
 .docs-outline-link {
   display: block;
   text-decoration: none;
-  color: var(--wm-color-text-muted);
-  border-left: 2px solid transparent;
+  color: var(--wm-color-text-secondary);
+  border-left: 1px solid transparent;
   padding: 0.34rem 0.55rem 0.34rem 0.75rem;
   font-size: 0.75rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
   transition: color 0.15s ease, border-left-color 0.15s ease, background 0.15s ease;
 }
 
@@ -517,10 +521,10 @@ body.docs-layout-constrained .docs-shell {
   background: var(--docs-surface-subtle);
 }
 
-.docs-outline-link.is-active {
-  color: var(--wm-color-text);
-  border-left-color: var(--wm-color-accent);
-  background: var(--docs-nav-active-bg);
+.docs-outline-link:focus-visible,
+.docs-outline-label:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
 }
 
 .docs-sidebar-backdrop {
@@ -538,13 +542,36 @@ body.docs-layout-constrained .docs-shell {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.docs-main [data-docs-heading] {
+  scroll-margin-block-start: 12rem;
+}
+
+.docs-main [data-docs-heading]:target {
+  outline: 1px solid var(--wm-color-border-strong);
+  outline-offset: var(--wm-space-1);
+}
+
+/* Semantic section levels retain the documentation's existing title treatment. */
+.docs-main > h2[data-docs-heading],
+.react-doc-section > h2[data-docs-heading] {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 .docs-outline-rail {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
   align-self: start;
   position: sticky;
-  top: 1rem;
-  max-height: calc(100vh - 2rem);
+  top: 7rem;
+  max-height: calc(100vh - 8rem);
   overflow-y: auto;
   padding: 1.15rem 0.25rem 0 0;
 }
@@ -975,7 +1002,23 @@ pre.code-block {
   }
 
   .docs-outline-rail {
-    display: none;
+    grid-column: 2;
+    position: static;
+    max-height: none;
+    padding: 0;
+  }
+
+  .docs-outline-links {
+    max-height: 14rem;
+    overflow-y: auto;
+  }
+
+  .docs-main {
+    grid-row: 2;
+  }
+
+  .docs-sidebar {
+    grid-row: 1 / span 2;
   }
 }
 
@@ -1006,10 +1049,17 @@ pre.code-block {
   }
 
   .docs-outline-rail {
-    display: none;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .docs-main {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .docs-sidebar {
+    grid-row: auto;
     position: static;
     width: auto;
     max-height: none;

@@ -157,7 +157,7 @@ test(`${engine.name()}: native modal focus containment, keyboard interactions, t
     page.on("pageerror", error => failures.push(error.message));
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     await page.goto(`http://127.0.0.1:${address.port}/showcase/react.html`);
-    const appearance = page.getByLabel("Appearance", { exact: true });
+    const appearance = page.getByRole("combobox", { name: "Appearance", exact: true });
     await appearance.waitFor();
     await page.waitForFunction(() => {
       const logo = document.querySelector(".docs-topbar-brand-icon");

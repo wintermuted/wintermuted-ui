@@ -116,7 +116,7 @@ test("document primitives retain navigation, image retry and non-modal responsiv
     await owner.evaluate(node => { node.dataset.mounted = "original"; });
 
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
+      await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       await page.setViewportSize({ width: 1440, height: 1100 });
       assert.equal(await toggle.isVisible(), false);
       assert.ok(await panel.isVisible());
