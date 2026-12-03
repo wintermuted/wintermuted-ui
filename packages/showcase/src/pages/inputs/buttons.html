@@ -11,14 +11,30 @@
           <span class="page-kicker">Components</span>
           <h2 class="page-title">Buttons</h2>
           <p class="page-lead">
-            Five semantic variants, two size modifiers, and disabled state. All button styles use the base
-            <code>.btn</code> class combined with a variant modifier.
+            Tonal and neutral treatments, compact sizing, shape modifiers, and disabled states.
+            Use <code>.btn</code> or <code>.wm-btn</code> for base styles, then add the appropriate modifiers.
           </p>
           <p class="component-source">
             Source file:
             <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/button.css">styles/components/button.css</a>
           </p>
         </header>
+
+          <h3 id="react-button-contract">React Button and CSS modifiers</h3>
+          <p>
+            React <code>Button</code> supports <code>variant</code> values
+            <code>primary</code>, <code>secondary</code>, <code>ghost</code>, <code>danger</code>,
+            <code>success</code>, <code>warning</code>, and <code>link</code>.
+            Use <code>size="sm"</code> for compact sizing; omit it for the default size.
+            See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md#component-contracts">React component contracts</a>.
+          </p>
+          <p>
+            Neutral treatments and shape modifiers are CSS choices, not additional React
+            <code>variant</code> or <code>size</code> values. Apply
+            <code>wm-btn-primary-neutral</code>, <code>wm-btn-secondary-neutral</code>,
+            <code>wm-btn-square</code>, or <code>wm-btn-pill</code> through <code>className</code>.
+            React Button renders a native button; use an anchor with button classes for navigation.
+          </p>
 
         <!-- Variants -->
           <h3>Variants</h3>
@@ -33,7 +49,7 @@
                 <button class="btn btn-primary" type="button">Primary</button>
               </div>
               <p style="font-size: 0.82rem; margin: 0;">
-                <code>.btn.btn-primary</code> — Filled accent background. Use for the single highest-priority
+                <code>.btn.btn-primary</code> — Accent text on a soft accent surface. Use for the single highest-priority
                 action on a surface: save, submit, confirm.
                 Hover blends the accent surface toward the current theme background;
                 switch between light and dark to check readable accent text in both states.
@@ -45,7 +61,7 @@
                 <button class="btn btn-secondary" type="button">Secondary</button>
               </div>
               <p style="font-size: 0.82rem; margin: 0;">
-                <code>.btn.btn-secondary</code> — Outlined surface. Use for secondary confirmations, toggle
+                <code>.btn.btn-secondary</code> — Bordered surface with secondary text. Use for secondary confirmations, toggle
                 actions, and standard navigation triggers.
               </p>
             </div>
@@ -55,8 +71,8 @@
                 <button class="btn btn-ghost" type="button">Ghost</button>
               </div>
               <p style="font-size: 0.82rem; margin: 0;">
-                <code>.btn.btn-ghost</code> — No border or background until hover. Use for low-emphasis actions
-                in toolbars, inline controls, and icon-only scenarios.
+                <code>.btn.btn-ghost</code> — Currently shares the secondary button's bordered surface and
+                hover treatment. Use for supporting toolbar or inline actions; it is not transparent at rest.
               </p>
             </div>
 
@@ -65,17 +81,17 @@
                 <button class="btn btn-danger" type="button">Danger</button>
               </div>
               <p style="font-size: 0.82rem; margin: 0;">
-                <code>.btn.btn-danger</code> — Destructive red fill. Use only for irreversible or high-consequence
+                <code>.btn.btn-danger</code> — Danger text on a soft danger surface. Use only for irreversible or high-consequence
                 actions: delete, remove, revoke.
               </p>
             </div>
 
             <div>
               <div style="margin-bottom: 0.5rem;">
-                <button class="btn btn-neutral" type="button">Neutral</button>
+                <button class="btn" type="button">Neutral</button>
               </div>
               <p style="font-size: 0.82rem; margin: 0;">
-                <code>.btn.btn-neutral</code> — Muted surface with no color emphasis. Use for cancel, dismiss,
+                <code>.btn</code> — Base surface with no color emphasis; no neutral modifier is required. Use for cancel, dismiss,
                 and actions with no strong directional signal.
               </p>
             </div>
@@ -99,7 +115,7 @@
 &lt;button class="btn btn-secondary" type="button"&gt;Secondary&lt;/button&gt;
 &lt;button class="btn btn-ghost" type="button"&gt;Ghost&lt;/button&gt;
 &lt;button class="btn btn-danger" type="button"&gt;Danger&lt;/button&gt;
-&lt;button class="btn btn-neutral" type="button"&gt;Neutral&lt;/button&gt;
+&lt;button class="btn" type="button"&gt;Neutral&lt;/button&gt;
 &lt;button class="btn btn-primary-neutral" type="button"&gt;Primary Neutral&lt;/button&gt;
 &lt;button class="btn btn-secondary-neutral" type="button"&gt;Secondary Neutral&lt;/button&gt;</code></pre>
           </div>
@@ -113,7 +129,7 @@
             <button class="btn btn-secondary" type="button">Secondary</button>
             <button class="btn btn-ghost" type="button">Ghost</button>
             <button class="btn btn-danger" type="button">Danger</button>
-            <button class="btn btn-neutral" type="button">Neutral</button>
+            <button class="btn" type="button">Neutral</button>
             <button class="btn btn-primary-neutral" type="button">Primary Neutral</button>
             <button class="btn btn-secondary-neutral" type="button">Secondary Neutral</button>
           </div>
@@ -130,7 +146,7 @@
             <button class="btn btn-secondary btn-sm" type="button">Secondary</button>
             <button class="btn btn-ghost btn-sm" type="button">Ghost</button>
             <button class="btn btn-danger btn-sm" type="button">Danger</button>
-            <button class="btn btn-neutral btn-sm" type="button">Neutral</button>
+            <button class="btn btn-sm" type="button">Neutral</button>
             <button class="btn btn-primary-neutral btn-sm" type="button">Primary Neutral</button>
             <button class="btn btn-secondary-neutral btn-sm" type="button">Secondary Neutral</button>
           </div>
@@ -145,15 +161,15 @@
         <!-- Disabled State -->
           <h3>Disabled State</h3>
           <p>
-            Apply the native <code>disabled</code> attribute. The browser handles pointer-events and
-            keyboard exclusion. The theme reduces opacity to signal the inactive state.
+            Apply the native <code>disabled</code> attribute to buttons. The browser prevents activation and
+            removes them from sequential keyboard navigation. The theme reduces opacity to signal the inactive state.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.75rem 0;">
             <button class="btn btn-primary" type="button" disabled>Primary</button>
             <button class="btn btn-secondary" type="button" disabled>Secondary</button>
             <button class="btn btn-ghost" type="button" disabled>Ghost</button>
             <button class="btn btn-danger" type="button" disabled>Danger</button>
-            <button class="btn btn-neutral" type="button" disabled>Neutral</button>
+            <button class="btn" type="button" disabled>Neutral</button>
             <button class="btn btn-primary-neutral" type="button" disabled>Primary Neutral</button>
             <button class="btn btn-secondary-neutral" type="button" disabled>Secondary Neutral</button>
           </div>
@@ -237,8 +253,8 @@
         <!-- Squared Shape Modifier -->
           <h3>Squared Shape — <code>.btn-square</code></h3>
           <p>
-            Shape modifier that replaces the default pill radius with <code>--wm-radius-xs</code> (4px).
-            Combine with any semantic variant for a compact, rectangular button style — useful in dense
+            Explicit shape modifier that preserves the base button's existing <code>--wm-radius-xs</code> radius.
+            Combine with any semantic variant for a rectangular button style — useful in dense
             control panels and game-style UIs.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0;">
