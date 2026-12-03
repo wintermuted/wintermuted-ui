@@ -93,12 +93,15 @@ The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
 
-## Unified reference pilots
+## Unified component references
 
 `reference-button.html`, `reference-field-group.html`, `reference-dialog.html`
-and `reference-multi-select.html` are additive, server-rendered reference pages.
+and `reference-multi-select.html` established the additive, server-rendered template.
+It now covers every core component export and the standalone MultiSelect adapter,
+including semantic slots and the context-only ThemeProvider.
 Existing category filenames, component Markdown and catalog JSON/Markdown
-endpoints remain stable. Discovery and the sidebar link to the pilots.
+endpoints remain stable. Discovery and the alphabetized sidebar link to every
+reference; existing example guides link back to their references from the catalog.
 `component-reference.mjs` builds one section model for HTML and Markdown:
 selection intent, imports/CSS, runnable HTML/React examples, API, styling
 hooks/states, keyboard/accessibility, limitations, alternatives and Storybook.
@@ -125,14 +128,20 @@ Dialog behavior, and no searchable HTML-only MultiSelect is claimed.
 
 ### Extend the template
 
-1. Add the component's three marked README sections using the pilot headings,
+1. Add the component's three marked README sections using the established headings,
    and document verified defaults with `@default` on its canonical prop members.
+   Related exports may select shared notes via `notes`; shared notes must name
+   the applicable controls and their distinctions. Behavioral contracts remain
+   in the original README contract table/sections.
 2. Add a public-import `ComponentExample.tsx` module and a `referenceGuidance`
    record in `component-catalog-data.mjs` selecting its filename/example/HTML link.
    Do not add a prop or default table to that record.
-3. Add/register an HTML shell with the component-reference marker and existing
-   example entry/style imports; add its navigation link. The renderer needs no
-   component-specific branch.
+3. Add an HTML shell with the component-reference marker and existing
+   example entry/style imports. Page registration/navigation derive from the
+   existing reference guidance, not a second inventory. The renderer needs no
+   component-specific branch. Add a `component-reference-links` marker to the
+   existing visual guide if it does not have one; links derive from the same
+   destinations. Do not copy its visual examples or delete stable anchors.
 4. Extend focused parser/source checks and the isolated headless reference
    browser checks. Inspect before/after evidence without regenerating baselines.
 
@@ -141,8 +150,18 @@ links preserve production/preview prefixes; all generated source URLs use the
 recorded revision. Sealed releases replace live Storybook with pinned source.
 Release sealing replaces only the marked reference article in already-built
 HTML, preserving the compiled example assets and surrounding site shell.
-The four pilots are the rollout boundary; other component guides keep their
-existing shape. See [ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md).
+The pilot boundary has been expanded without replacing the model from
+[ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md).
+Coverage derives from actual TypeScript barrel exports: missing guidance,
+contracts, README sections, examples or stories fail generation. Tests check
+registered shells, guide backlinks and example imports/JSX against those exports.
+New value-export syntax and unclassified non-component exports fail explicitly;
+useTheme is the existing hook, documented in theming.md, not a visual component.
+Context-only ThemeProvider renders neither a landmark nor its own CSS.
+Related slots/controls share complete runnable compositions so native parents
+and provider requirements remain visible in both the example and its source.
+CSS-only patterns keep guidance on their existing pages; no React wrapper is
+invented for tags, separators, empty states, charts or layout utilities.
 
 Source checks: `node --test scripts/component-catalog.test.mjs scripts/agent-docs.test.mjs tests/showcase.test.js scripts/api-report.test.mjs`.
 Browser checks: `node --test browser-tests/component-reference.test.js`.

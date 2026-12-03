@@ -21,6 +21,17 @@
             <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/public/showcase.js">showcase/showcase.js</a>
           </p>
         </header>
+        <section aria-labelledby="css-pattern-guidance">
+          <h3 id="css-pattern-guidance">Pattern ownership and alternatives</h3>
+          <p>The shell shown here is HTML/CSS with showcase-owned copy behavior, not a
+            core React CodeBlock export. Preserve semantic <code>pre</code>/<code>code</code>,
+            escaped text, scroll access and a named keyboard-operable copy button.
+            Do not rely on syntax color alone. Applications own clipboard failure feedback.</p>
+          <p>Use plain <code>pre</code>/<code>code</code> when highlighting is unnecessary.
+            Optional <a href="./react-runtimes.html">PrismCodeBlock</a> and the framework-neutral
+            Prism adapter own their separate runtime/CSS contracts and explicit initialization;
+            importing the theme does not initialize Prism or copy behavior.</p>
+        </section>
 
         <!-- Anatomy -->
           <h3>Anatomy</h3>

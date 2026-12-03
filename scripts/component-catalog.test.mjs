@@ -4,11 +4,15 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { parse } from "@babel/parser";
+import { JSDOM } from "jsdom";
 import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
-import { referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { referenceGuideLinks, referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { referenceGuidance } from "../packages/showcase/src/templates/component-catalog-data.mjs";
+import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -278,19 +282,52 @@ test("explicit props retain optional fields, documented defaults, callbacks and 
   assert.deepEqual(component(data, "MultiSelect").props.explicit, []);
 });
 
-test("pilot references share sections, canonical example source and release-safe destinations", () => {
+test("every public component export has the shared reference, canonical examples and release-safe destinations", () => {
   const files = agentDocumentation();
   const data = JSON.parse(files.get("agent-docs/component-catalog.json"));
   const pilots = data.components.filter(entry => entry.reference);
-  assert.deepEqual(pilots.map(entry => entry.name), ["Button", "Dialog", "FieldGroup", "MultiSelect"]);
+  const exports = ["ui-react", "ui-react-select"].flatMap(directory =>
+    parse(readFileSync(resolve(repositoryRoot, `packages/${directory}/src/index.tsx`), "utf8"), {
+      sourceType: "module", plugins: ["typescript", "jsx"],
+    }).program.body.filter(node => node.type === "ExportNamedDeclaration" && node.exportKind !== "type"
+      && node.source?.value.startsWith("./components/")).flatMap(node => node.specifiers.map(specifier => specifier.exported.name)));
+  assert.deepEqual(pilots.map(entry => entry.name).sort(), exports.sort());
+  assert.deepEqual(data.components.filter(entry => entry.kind === "context").map(entry => entry.name), ["ThemeProvider"]);
+  assert.ok(!data.components.some(entry => entry.name === "useTheme"));
+  assert.match(files.get("llms.txt"), /useTheme is a hook/);
   const headings = pilots[0].reference.sections.map(section => section.title);
+  const examples = new Map();
   for (const entry of pilots) {
     assert.deepEqual(entry.reference.sections.map(section => section.title), headings);
+    for (const block of entry.reference.sections.flatMap(section => section.blocks)) {
+      if (block.code !== undefined) assert.ok(block.code.trim(), `${entry.name}: empty code block`);
+    }
     const markdown = files.get(`agent-docs/components/${entry.name}.md`);
     const source = readFileSync(resolve(repositoryRoot, `packages/showcase/src/examples/reference/${entry.reference.example}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
     assert.ok(markdown.includes(source), entry.name);
+    if (!examples.has(entry.reference.example)) examples.set(entry.reference.example,
+      parse(source, { sourceType: "module", plugins: ["typescript", "jsx"] }).program);
+    const example = examples.get(entry.reference.example);
+    const imported = example.body.filter(node => node.type === "ImportDeclaration" && node.source.value === entry.importPath)
+      .flatMap(node => node.specifiers).find(node => node.type === "ImportSpecifier" && node.imported.name === entry.name);
+    assert.ok(imported, `${entry.name}: missing public import`);
+    function renders(node) {
+      if (!node || typeof node !== "object") return false;
+      if (node.type === "JSXOpeningElement" && node.name.name === imported.local.name) return true;
+      return Object.values(node).some(value => Array.isArray(value) ? value.some(renders) : renders(value));
+    }
+    assert.ok(renders(example), `${entry.name}: imported but not rendered`);
     for (const heading of headings) assert.ok(markdown.includes(`## ${heading}\n`), `${entry.name}: ${heading}`);
-    assert.ok(site.pages.some(page => page.file === entry.reference.file));
+    const shell = site.pages.find(page => page.file === entry.reference.file);
+    assert.ok(shell, entry.name);
+    assert.match(readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", shell.source), "utf8"),
+      new RegExp(`<!-- component-reference: ${entry.name} -->`));
+    const guideUrl = new URL(entry.reference.html[0], "https://example.test/showcase/agent-docs/component-catalog.json");
+    const guide = site.pages.find(page => `/showcase/${page.file}` === guideUrl.pathname);
+    assert.ok(guide, `${entry.name}: missing visual guide`);
+    assert.ok(readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", guide.source), "utf8")
+      .includes("<!-- component-reference-links -->"), `${entry.name}: missing backlink marker`);
+    assert.ok(referenceGuideLinks(guide.file, data).includes(`href="./${entry.reference.file}"`));
     assert.ok(markdown.includes(entry.contract), entry.name);
     if (entry.props.explicit.length) assert.match(markdown, /Unknown \(not documented\)/);
     assert.doesNotMatch(markdown, /\/blob\/main\//);
@@ -309,6 +346,50 @@ test("pilot references share sections, canonical example source and release-safe
     assert.doesNotMatch(sealed, /storybook\/\?path=/);
     assert.throws(() => replaceReferenceHtml("", entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
     assert.throws(() => replaceReferenceHtml(sourceHtml + sourceHtml, entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+  }
+});
+
+test("new exports and missing reference guidance cannot silently escape coverage", t => {
+  const root = fixture(t);
+  const barrel = "packages/ui-react/src/index.tsx";
+  const original = readFileSync(resolve(root, barrel), "utf8");
+  writeFileSync(resolve(root, barrel), `${original}\nexport { FutureControl } from "./components/FutureControl.js";\n`);
+  assert.throws(() => catalog(root), /Missing component contract: FutureControl/);
+  writeFileSync(resolve(root, barrel), `${original}\nexport { FutureControl } from "./FutureControl.js";\n`);
+  assert.throws(() => catalog(root), /Unclassified public value export/);
+  writeFileSync(resolve(root, barrel), `${original}\nexport * from "./components/Button.js";\n`);
+  assert.throws(() => catalog(root), /Unsupported public value export/);
+  writeFileSync(resolve(root, barrel), original);
+  const reference = referenceGuidance.Input;
+  try {
+    delete referenceGuidance.Input;
+    assert.throws(() => catalog(root), /Missing unified reference guidance: Input/);
+  } finally {
+    referenceGuidance.Input = reference;
+  }
+  change(root, "packages/ui-react/README.md", "<!-- reference: Native form controls -->", "<!-- removed notes -->");
+  assert.throws(() => catalog(root), /Missing or duplicate reference notes: Native form controls/);
+});
+
+test("reference outlines retain their destinations after release article replacement", () => {
+  const data = catalog();
+  const entry = component(data, "Button");
+  const page = site.pages.find(page => page.file === entry.reference.file);
+  const shell = readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", page.source), "utf8")
+    .replace("<!-- component-reference: Button -->", referenceHtml(entry, entry.reference.sections, data.documentation));
+  const html = renderPage(shell, page.file, site);
+  const released = { ...data.documentation, kind: "release", sourceDirty: false, releaseTag: "showcase-9.0.0" };
+  const sealedEntry = component(JSON.parse(agentDocumentation(undefined, released).get("agent-docs/component-catalog.json")), "Button");
+  const dom = new JSDOM(replaceReferenceHtml(html, sealedEntry, released));
+  try {
+    const { document } = dom.window;
+    const links = [...document.querySelectorAll("[data-page-outline] a")];
+    assert.equal(links.length, 10);
+    for (const link of links) assert.ok(document.getElementById(link.hash.slice(1)), link.hash);
+    assert.ok(document.getElementById("button"));
+    assert.ok(document.getElementById("examples"));
+  } finally {
+    dom.window.close();
   }
 });
 

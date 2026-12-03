@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
-test("four unified references render canonical APIs, working examples and deployment-relative links", { timeout: 120000 }, async () => {
+test("all unified references render canonical APIs, working compositions and deployment-relative links", { timeout: 600000 }, async () => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0, open: false },
@@ -23,6 +23,9 @@ test("four unified references render canonical APIs, working examples and deploy
     page.on("pageerror", error => failures.push(error.message));
     const catalog = await (await fetch(`${base}agent-docs/component-catalog.json`)).json();
     const pilots = catalog.components.filter(entry => entry.reference);
+    assert.equal(pilots.length, catalog.components.length);
+    const checkedExamples = new Set();
+    const checkedLinks = new Map();
     const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
@@ -30,10 +33,14 @@ test("four unified references render canonical APIs, working examples and deploy
       await page.goto(`${base}${entry.reference.file}`);
       const article = page.locator(".component-reference");
       await article.getByRole("heading", { name: entry.name, exact: true }).waitFor();
-      await page.locator(".reference-example").getByRole(entry.name === "FieldGroup" ? "textbox"
-        : entry.name === "MultiSelect" ? "combobox" : "button").first().waitFor();
-      assert.deepEqual(await article.locator("section > h2").allTextContents(),
+      await page.waitForFunction(() => {
+        const example = document.querySelector(".reference-example");
+        return example && !example.textContent.includes("Loading interactive React example...");
+      });
+      assert.deepEqual(await article.locator("section > h2").evaluateAll(nodes =>
+        nodes.map(node => node.getAttribute("aria-label") ?? node.textContent)),
         pilots[0].reference.sections.map(section => section.title));
+      assert.equal(await page.locator("[data-page-outline] a").count(), 10);
       const code = await article.locator("pre code").allTextContents();
       assert.ok(code.some(value => value.includes(`export default function ${entry.reference.example}()`)));
       const links = await article.locator("a[href]").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
@@ -43,10 +50,15 @@ test("four unified references render canonical APIs, working examples and deploy
           assert.ok(url.searchParams.get("path").startsWith("/story/"));
           continue;
         }
-        assert.equal((await fetch(url)).status, 200, `${entry.name}: ${url}`);
+        const key = `${url.origin}${url.pathname}${url.search}`;
+        if (!checkedLinks.has(key)) {
+          const response = await fetch(url);
+          checkedLinks.set(key, { status: response.status, text: await response.text() });
+        }
+        const response = checkedLinks.get(key);
+        assert.equal(response.status, 200, `${entry.name}: ${url}`);
         if (url.hash) {
-          const html = await (await fetch(url)).text();
-          assert.ok(html.includes(`id="${url.hash.slice(1)}"`), `${entry.name}: ${url.hash}`);
+          assert.ok(response.text.includes(`id="${url.hash.slice(1)}"`), `${entry.name}: ${url.hash}`);
         }
         for (const prefix of ["/repo/previews/pr-6/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
           assert.ok(new URL(href, `https://example.test${prefix}${entry.reference.file}`).pathname.startsWith(prefix), href);
@@ -78,7 +90,7 @@ test("four unified references render canonical APIs, working examples and deploy
         await opener.click();
         await page.getByRole("button", { name: "Return to reference", exact: true }).click();
         await page.getByRole("dialog").waitFor({ state: "hidden" });
-      } else {
+      } else if (entry.name === "MultiSelect") {
         const input = page.getByRole("combobox", { name: "Teams", exact: true });
         await input.fill("Engine");
         await page.getByRole("option", { name: "Engineering", exact: true }).waitFor();
@@ -87,6 +99,39 @@ test("four unified references render canonical APIs, working examples and deploy
         await page.getByText("Selected teams: 1", { exact: true }).waitFor();
         assert.equal(await article.locator("table").count(), 0);
         assert.match(await article.textContent(), /No explicit wrapper-defined props/);
+      }
+      if (checkedExamples.has(entry.reference.example)) continue;
+      checkedExamples.add(entry.reference.example);
+      if (entry.reference.example === "DataExample") {
+        await page.getByRole("button", { name: "Reverse name order", exact: true }).click();
+        assert.deepEqual(await page.locator(".reference-example tbody td").allTextContents(), ["Beacon", "Atlas"]);
+      } else if (entry.reference.example === "FormControlsExample") {
+        const checkbox = page.getByRole("checkbox", { name: "Include archived projects", exact: true });
+        await checkbox.uncheck();
+        assert.equal(await checkbox.isChecked(), false);
+        const input = page.getByRole("textbox", { name: "Project title", exact: true });
+        await input.fill("Updated project");
+        assert.equal(await input.inputValue(), "Updated project");
+      } else if (entry.reference.example === "ValueControlsExample") {
+        await page.getByRole("button", { name: "Add reviewer", exact: true }).click();
+        await page.getByText("Reviewers: 4. Project color: #336699.", { exact: true }).waitFor();
+      } else if (entry.reference.example === "SelectionExample") {
+        await page.getByRole("button", { name: "Grid", exact: true }).click();
+        await page.getByText("Selected departments: 0. Layout: grid. Language: en.", { exact: true }).waitFor();
+      } else if (entry.reference.example === "DisclosureExample") {
+        const tab = page.getByRole("tab", { name: "Overview", exact: true });
+        await tab.focus();
+        await page.keyboard.press("ArrowRight");
+        assert.equal(await page.getByRole("tab", { name: "Activity", exact: true }).getAttribute("aria-selected"), "true");
+      } else if (entry.reference.example === "FeedbackExample") {
+        await page.getByRole("button", { name: "Show saved notice", exact: true }).click();
+        await page.getByRole("button", { name: "Dismiss saved notice", exact: true }).click();
+        await page.getByRole("button", { name: "Dismiss saved notice", exact: true }).waitFor({ state: "hidden" });
+      } else if (entry.reference.example === "ThemeExample") {
+        const select = page.getByRole("combobox", { name: "Reference appearance", exact: true });
+        await select.selectOption("dark");
+        await page.getByText("Preference: dark. Resolved: dark.", { exact: true }).waitFor();
+        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
       }
       await page.addScriptTag({ content: axe });
       for (const theme of ["light", "dark"]) {
