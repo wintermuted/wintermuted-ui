@@ -8,6 +8,13 @@ ESM contains compiled JavaScript and declarations. Mermaid is dynamically import
 only when `initialize()` or `render()` is called, so importing the package is safe
 without a browser DOM. Rendering itself requires a browser and a connected element.
 
+Use this adapter when your application owns renderer lifecycle or needs advanced
+configuration. In a React tree, prefer the separately installed
+[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/33326cedaffb06d11b454c9448151112347f7f21/packages/ui-react-mermaid/README.md),
+which handles initialization, updates and cleanup. Do not render into its DOM.
+The six new runtime/React-runtime packages are not yet published; the installation
+examples below describe intended use after publication.
+
 ## npm
 
 ```sh
@@ -45,6 +52,9 @@ Mermaid `^11.0.0` is a **required peer** in the npm ESM entry, not bundled there
 The adapter declares `type-fest` as a dependency because Mermaid 11 exposes it
 through its public declarations without declaring it as a production dependency.
 The theme is a dependency but is never automatically imported.
+External means Mermaid is not embedded in this package's npm entry; your
+application's bundler may still bundle it. The classic script below is separate
+from the React package's vendor-inclusive `/bundled` ESM entry.
 
 ## Self-contained classic script
 

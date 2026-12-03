@@ -3,13 +3,23 @@
 # `@wintermuted/ui-react-prism`
 
 Optional `PrismCodeBlock`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa3744d206b07fc1be482bcc37e3dbb0070208bd/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/33326cedaffb06d11b454c9448151112347f7f21/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
+
+Use this component for React-owned code blocks: it manages initialization and
+updates. For non-React DOM or direct grammar/highlighter control, use
+`@wintermuted/ui-prism`. Do not run `highlightAll` over a component-owned block.
+
+Prefer the default entry when sharing an application-owned Prism installation.
+"External" means the adapter and Prism are not embedded in our package; your
+application's bundler can still bundle them. Choose `/bundled` for a prebuilt
+vendor-inclusive module, not a script-tag global. Load the CSS below once at
+your application entry; neither mode injects it.
 
 ## External vendor (default)
 
 ```sh
-npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs @wintermuted/ui-theme react react-dom
+npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.29.0 @wintermuted/ui-theme react react-dom
 ```
 
 ```tsx
@@ -17,7 +27,9 @@ import "@wintermuted/ui-theme/index.css";
 import "@wintermuted/ui-prism/styles/prism.css";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism";
 
-<PrismCodeBlock language="typescript" source="const answer: number = 42;" />;
+export function HighlightedCode() {
+  return <PrismCodeBlock language="typescript" source="const answer: number = 42;" />;
+}
 ```
 
 The default ESM imports the separate framework-neutral adapter. Its Prism peer
@@ -33,6 +45,10 @@ npm install @wintermuted/ui-react-prism @wintermuted/ui-theme react react-dom
 import "@wintermuted/ui-theme/index.css";
 import "@wintermuted/ui-react-prism/styles/prism.css";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism/bundled";
+
+export function HighlightedCode() {
+  return <PrismCodeBlock language="typescript" source="const answer: number = 42;" />;
+}
 ```
 
 The prebundled ESM includes the adapter, Prism, common grammars, and notices.

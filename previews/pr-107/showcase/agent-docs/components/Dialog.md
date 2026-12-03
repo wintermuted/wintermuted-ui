@@ -11,7 +11,7 @@ Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the
 - [React usage and examples](../react.md)
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/fa3744d206b07fc1be482bcc37e3dbb0070208bd/packages/ui-react/src/components/Dialog.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/33326cedaffb06d11b454c9448151112347f7f21/packages/ui-react/src/components/Dialog.tsx)
 
 ## Selection and dependencies
 
