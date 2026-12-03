@@ -2,7 +2,7 @@ import { navigationIcons } from "../navigation-icons.mjs";
 
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
-  home: { fonts: true, icons: true, favicon: true, runtime: true },
+  home: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
   icons: { fonts: true, prism: false, icons: true, favicon: true, runtime: true },
   react: { runtime: true },
   standalone: { favicon: true },
@@ -207,6 +207,7 @@ function renderDocsOpen(site, page, pages) {
               <a id="docs-version-fallback" hidden>Open selected documentation home</a>
             </div>
           </details>`}
+          <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
           <a class="docs-topbar-github" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${reactTheme ? "GitHub" : '<i data-lucide="github" aria-hidden="true"></i>'}</a>
           ${reactTheme ? "" : '<select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>'}
         </div>

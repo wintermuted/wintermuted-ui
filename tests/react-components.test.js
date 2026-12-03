@@ -4,6 +4,7 @@ import "./react/CardBody.test.js";
 import "./react/CardTitle.test.js";
 import "./react/CardText.test.js";
 import "./react/CardFooter.test.js";
+import "./react/CodePreview.test.js";
 import "./react/ListGroup.test.js";
 import "./react/ListItem.test.js";
 import "./react/Nav.test.js";

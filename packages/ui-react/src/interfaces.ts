@@ -65,6 +65,10 @@ export interface ActionDisclosureProps {
 }
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> { tone?: Tone }
+export interface CodePreviewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  children: React.ReactNode;
+  code: React.ReactNode;
+}
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> { tone?: Tone }
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> { label?: string }
 export interface SkeletonProps {

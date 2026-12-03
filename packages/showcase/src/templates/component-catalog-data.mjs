@@ -6,6 +6,7 @@ export const componentGuidance = {
   CardTitle: ["Provide a card heading (h3 by default).", "Use as to match the document's heading hierarchy.", ["card"], ["PageHeader"]],
   CardText: ["Provide paragraph copy within a card.", "Do not place block-level content inside the default paragraph.", ["card"], []],
   CardFooter: ["Group a card's footer content and actions.", "Name each action; load styles for composed controls separately.", ["card"], []],
+  CodePreview: ["Pair a live preview with an edge-to-edge source pane.", "Supply semantic labeled code, and own highlighting, copy feedback and matching source. Preview children keep their native interaction.", ["code-preview"], ["Card"], ["../code-block.html#code-preview", "Preview and source composition"]],
   ListGroup: ["Group divided list rows.", "Preserve ul/ol and li semantics when using as.", ["list-group"], ["Table", "Card"]],
   ListItem: ["Provide an item in a ListGroup.", "Use inside an appropriate list; name interactive children.", ["list-group"], ["Card"]],
   Nav: ["Contain navigation links without owning routing.", "Label navigation landmarks and mark the current link with aria-current.", ["nav"], ["Breadcrumbs", "Menu"]],

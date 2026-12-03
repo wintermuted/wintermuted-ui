@@ -95,6 +95,68 @@ toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
+## Preview and source
+
+Load tokens and `styles/components/code-preview.css`, or the complete theme.
+The sheet imports `code-block.css`. `.wm-code-preview` joins a padded
+`.wm-code-preview-demo` with an edge-to-edge `.wm-code-preview-source` under
+one border. A direct `.code-sample` in the source slot loses its own margin,
+border and corner radius, retaining its language header and copy-button styles.
+
+```html
+<div class="wm-code-preview">
+  <div class="wm-code-preview-demo">
+    <a class="wm-btn wm-btn-primary" href="/start">Start a project</a>
+  </div>
+  <div class="wm-code-preview-source">
+    <div class="code-sample" data-lang="html">
+      <pre class="code-block" tabindex="0" role="region" aria-label="Link source"><code>&lt;a class="wm-btn wm-btn-primary" href="/start"&gt;Start a project&lt;/a&gt;</code></pre>
+    </div>
+  </div>
+</div>
+```
+
+Load the styles for preview controls separately (`button.css` above).
+Both slots stay mounted and preserve normal document/focus order. Code scrolls
+horizontally rather than widening the card; applications can limit its height.
+Base resets are optional. Source must be escaped text inside semantic `pre/code`;
+CSS does not generate source, initialize Prism, add line numbers or perform
+clipboard operations. Applications own those enhancements and their accessible
+labels, status/error feedback and source updates. React consumers can use the
+matching `CodePreview` component from `@wintermuted/ui-react`.
+
+## Two-column tab choices (opt-in)
+
+Add `.wm-tabs-grid` to the `.wm-tabs` wrapper for a two-column grid of
+individually bordered choices. Its direct `.wm-tab-bar` child and direct
+`.wm-tab-btn` children reuse `styles/components/tab-bar.css`, already included
+in the complete theme. Modular consumers need only tokens and that sheet;
+base resets are optional.
+
+```html
+<div class="wm-tabs wm-tabs-grid">
+  <div class="wm-tab-bar" role="tablist" aria-label="Component examples">
+    <button class="wm-tab-btn wm-tab-btn-active" type="button" role="tab"
+      id="choice-buttons" aria-controls="example-buttons" aria-selected="true">Buttons</button>
+    <button class="wm-tab-btn" type="button" role="tab"
+      id="choice-fields" aria-controls="example-fields" aria-selected="false" tabindex="-1">Fields</button>
+  </div>
+  <div class="wm-tab-panel" id="example-buttons" role="tabpanel"
+    aria-labelledby="choice-buttons" tabindex="0">Button examples</div>
+  <div class="wm-tab-panel" id="example-fields" role="tabpanel"
+    aria-labelledby="choice-fields" tabindex="0" hidden>Field examples</div>
+</div>
+```
+
+The grid keeps two equal columns at narrow widths, wraps long labels, and leaves
+an odd last choice in its normal cell. Source order runs across each row and
+respects `dir`. Keep the tablist horizontal: Left/Right moves through source
+order (reversed in RTL), and Home/End selects the first/last enabled tab.
+CSS does not supply these interactions, selection or panel visibility; use the
+React `Tabs` component or an application-owned controller. React consumers can
+pass `className="wm-tabs-grid"` to `Tabs` without changing its props or behavior.
+Default segmented bars and nested tabsets remain unchanged.
+
 ## Editorial labels (opt-in)
 
 Load tokens and `styles/components/editorial-label.css`, or the complete theme.

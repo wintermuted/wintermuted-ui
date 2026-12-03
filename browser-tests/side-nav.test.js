@@ -238,6 +238,11 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     const siteNav = page.getByRole("navigation", { name: "Site navigation", exact: true });
     await page.goto(base);
+    const npmLink = page.getByRole("link", { name: "View @wintermuted/ui-theme on npm", exact: true });
+    assert.equal(await npmLink.isVisible(), true);
+    assert.equal(await npmLink.getAttribute("href"), "https://www.npmjs.com/package/@wintermuted/ui-theme");
+    await npmLink.focus();
+    assert.equal(await npmLink.evaluate(node => node === document.activeElement), true);
     assert.equal(await page.locator(".docs-sidebar, .docs-outline-rail").count(), 0);
     assert.equal(await page.getByRole("heading", { name: "Your interface. Less overhead." }).isVisible(), true);
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
@@ -253,6 +258,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.equal(await page.getByLabel("Workspace name", { exact: true }).inputValue(), "A quieter workspace");
     await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await npmLink.isVisible(), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     const headerRows = await page.locator(".docs-topbar-inner").evaluate(node => ({
       brandBottom: node.querySelector(".docs-topbar-brand").getBoundingClientRect().bottom,

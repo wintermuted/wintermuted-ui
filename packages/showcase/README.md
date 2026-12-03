@@ -127,6 +127,15 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+The shared header's **npm** action opens the main
+[`@wintermuted/ui-theme` publication](https://www.npmjs.com/package/@wintermuted/ui-theme)
+in a new tab, alongside the GitHub repository link.
+
+The homepage's **Built with Wintermuted UI** logo section reuses the five
+existing project-gallery assets and live destinations. Keep names, logos and
+links aligned with `projects.html`; the responsive, keyboard-accessible links
+work without JavaScript.
+
 ### Global documentation search
 
 **Search docs** in every shared header searches all registered documentation,
@@ -191,12 +200,63 @@ AI-assisted building. Its composition styles and progressive interactions live
 in `src/styles/home.css` and `src/examples/home.js`; production component styles
 remain in the theme. The workbench uses native HTML and canonical theme classes,
 without a React bootstrap or additional dependency.
+On wide screens, the hero places this interactive workbench inside a clipped
+component collage with native card, badge, alert, accordion and button specimens,
+plus checked toggle/checkbox and range controls alongside a captioned gallery
+image using the existing Game of Life artwork.
+The image links to the gallery. Live preview, grid visibility and zoom controls
+update that image locally; pausing live preview defers changes until **Apply**.
+**Reset** restores the initial controls and image, with polite status feedback.
+The accordion uses native disclosure behavior. These examples remain available
+in a single column on narrow screens, and the stage grows instead of clipping
+keyboard targets. Only the decorative step strip is hidden from assistive
+technology. Without JavaScript, the controls retain native behavior, Apply stays
+disabled with an explanation, and all workbench panels remain visible.
 Tabs support arrows (including RTL), Home/End and retained form values. The form
 updates local feedback only, never application records or server state. Copy
 reports success or a visible manual-copy fallback. Without JavaScript, all three
 examples and their documentation links remain visible; unavailable actions stay
 hidden or disabled. Focused browser coverage:
 `node --test browser-tests/home.test.js`.
+
+The homepage's theming section pairs an editable native card with its CSS.
+Two pressed-state buttons switch between inherited Wintermuted defaults and
+the existing Herb starter preset from `theme-playground-presets.js`. Overrides
+are applied only to the preview container, never the document or saved settings.
+The shared appearance event selects the preset's corresponding light/dark
+values and refreshes the complete scoped CSS example. The full playground owns
+freeform editing and export. Without JavaScript, the default card and CSS stay
+visible and the unavailable preset controls remain hidden.
+
+The component-library section demonstrates Buttons, Fields, Tables, Alerts and
+native Accordions with the theme's existing classes. Its two-column choices use
+the portable `.wm-tabs-grid` wrapper from `tab-bar.css`, not homepage grid rules.
+The section heading and preview share a top edge in the side-by-side layout;
+switching specimens does not vertically recenter the heading.
+The horizontal tablist supports Left/Right (including RTL), Home/End and retained field/disclosure state; Tab reaches the selected
+panel. The HTML sample is read from the selected specimen, not maintained as a
+second code example. Documentation links work normally. Without JavaScript,
+all five specimens remain visible and the enhancement-only tab/source UI stays
+hidden. The original workbench and this grid explorer share
+the same page-local tab controller.
+
+Both homepage source blocks use the shared local Prism adapter and its
+theme-aware syntax stylesheet, with explicit HTML/CSS language classes.
+Both preview/source cards use public `.wm-code-preview` composition styles.
+The source pane fills the card's lower section edge to edge, without commentary
+or a second inset card border. The same layout is available as React
+`CodePreview`, with native HTML documentation at `code-block.html#code-preview`,
+a runnable example in `react.html`, and its own Storybook stories. Core React
+accepts a rendered code node rather than depending on Prism.
+They reuse the theme's code-sample language header and copy-button styling.
+Page-local gutters number the current source, remain hidden from assistive
+technology and copied text, and refresh after every example or preset change.
+Copy reads the current code only, with live success or manual-copy failure
+feedback. Buttons remain hidden without JavaScript; plain source stays readable.
+Updating a component example or preset emits the existing
+`wm-showcase-content` event so the current source is highlighted again,
+including after appearance changes. No CDN script or second Prism instance
+is introduced; source text remains readable without JavaScript.
 
 `examples.html`, `projects.html`, and `recipes.html` share a focused Examples
 sidebar, reusing the existing gallery and runnable recipes rather than copying

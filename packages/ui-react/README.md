@@ -107,6 +107,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `ActionDisclosure` | Required `title` and children; optional `headingLevel` 2-6 (default 3), `headingId`, `defaultExpanded` (default true), `onCollapse()`, decorative `indicator`, `className`, `classNames: {header?,heading?,action?}`. Stable unique panel IDs; keyboard heading button toggles mounted hidden children. Optional `action: {label,icon?,buttonRef?,onClick}` is a sibling Button, never nested in the trigger. Collapse callback runs before scheduling hiding; the action schedules expansion then calls its callback. Post-render focus and domain cleanup belong to the host. |
 | `Badge`, `Alert` | `tone`: neutral, info, success, warning, danger. Alert defaults to `role="status"`; opt into `role="alert"` for urgent messages. |
 | `Card`, `CardHeader`, `CardBody`, `CardTitle`, `CardText`, `CardFooter` | Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. |
+| `CodePreview` | Required preview `children` and rendered `code` node. Native div props and ref forward to the root, with additive `className`. Keeps both slots mounted in preview-then-code order; source fills the card's lower section without commentary or inset borders. Uses `code-preview.css` (which imports code-block CSS). No source generation, Prism initialization, line-number or clipboard behavior is imposed; callers supply those in the code node and preserve accessible labels/feedback. |
 | `ListGroup`, `ListItem`, `Nav` | Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current="page"` on active links. Compose grid/flex layout in your application. |
 | `Input`, `Select` | Native input/select attributes and refs, including controlled or default values. Select takes native option children. |
 | `Textarea` | Native textarea attributes and textarea ref, controlled `value`/`onChange` or uncontrolled `defaultValue`; supports rows, maxLength, required, disabled, readOnly, name and form. Uses field CSS and vertical resizing. |
@@ -146,6 +147,31 @@ They are transferred from the tested staging contracts in
 [Game of Life revision eef23c2](https://github.com/wintermuted/game-of-life/commit/eef23c2f3d68a52b3afadb6524c1e8b5aab212b2);
 game-specific adapters were not transferred. Existing Tabs, Dialog and Menu APIs are unchanged.
 Public option/props interfaces are exported from the main barrel and emitted as declarations by CI.
+
+### Preview and source
+
+```tsx
+import { Button, CodePreview } from "@wintermuted/ui-react";
+
+const source = '<button class="wm-btn wm-btn-primary" type="button">Start a project</button>';
+
+<CodePreview code={
+  <div className="code-sample" data-lang="html">
+    <pre className="code-block" tabIndex={0} role="region" aria-label="Button source">
+      <code>{source}</code>
+    </pre>
+  </div>
+}>
+  <Button>Start a project</Button>
+</CodePreview>;
+```
+
+Load the complete theme or tokens plus `code-preview.css` and styles for the
+preview's controls. The `code` slot accepts any rendered node, including an
+optional `PrismCodeBlock` from `@wintermuted/ui-react-prism`; install and load
+that adapter's CSS separately when choosing highlighting. Core React does not
+depend on Prism or another vendor. Applications own matching source, live preview
+state, source scrolling labels, copy controls and status/error messages.
 
 ### Direction and contrast
 

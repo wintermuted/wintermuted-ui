@@ -122,6 +122,11 @@ test("site navigation separates the homepage, documentation, examples, blog and 
     const navigation = document.querySelector('[aria-label="Site navigation"]');
     assert.deepEqual([...navigation.querySelectorAll("a")].map(link => link.textContent), ["Docs", "Examples", "Blog", "About"]);
     assert.equal(document.querySelector(".docs-topbar-brand").getAttribute("href"), "./index.html");
+    const npmLink = document.querySelector('.docs-topbar-actions a[aria-label="View @wintermuted/ui-theme on npm"]');
+    assert.equal(npmLink.textContent, "npm", page.file);
+    assert.equal(npmLink.href, "https://www.npmjs.com/package/@wintermuted/ui-theme", page.file);
+    assert.equal(npmLink.target, "_blank", page.file);
+    assert.equal(npmLink.rel, "noopener noreferrer", page.file);
     const current = navigation.querySelector("[aria-current]");
     assert.equal(current?.textContent, page.layout === "home" ? undefined :
       page.section === "examples" ? "Examples" : page.section === "blog" ? "Blog" : page.section === "about" ? "About" : "Docs");
@@ -151,9 +156,46 @@ test("homepage provides native examples, relative documentation links and shared
   const dom = render("index.html");
   const document = dom.window.document;
   assert.equal(document.querySelector("[data-home-views]").hidden, true);
+  assert.equal(document.querySelector(".home-copy .wm-btn-primary").textContent, "Get started");
+  assert.equal(document.querySelector("[data-runtime-integrations]").dataset.prism, "true");
+  assert.equal(document.querySelector("[data-home-component-code]").className, "language-html");
+  assert.equal(document.querySelector("[data-home-theme-code]").className, "language-css");
+  assert.equal(document.querySelectorAll("[data-home-code-sample]").length, 2);
+  for (const sample of document.querySelectorAll("[data-home-code-sample]")) {
+    const copy = sample.querySelector("[data-home-copy-code]");
+    assert.equal(copy.hidden, true);
+    assert.ok(copy.getAttribute("aria-label"));
+    assert.equal(document.getElementById(copy.getAttribute("aria-describedby")).getAttribute("role"), "status");
+    assert.equal(sample.querySelector(".home-code-lines").getAttribute("aria-hidden"), "true");
+    assert.ok(sample.querySelector("pre.code-block > code"));
+  }
   assert.equal(document.querySelectorAll("[data-home-panel]:not([hidden])").length, 3);
   assert.equal(document.querySelector("[data-home-update]").disabled, true);
   assert.equal(document.querySelector("[data-home-copy]").hidden, true);
+  assert.equal(document.querySelector("[data-home-theme-options]").hidden, true);
+  assert.equal(document.querySelector("[data-home-component-tabs]").hidden, true);
+  assert.equal(document.querySelector("[data-home-component-source]").hidden, true);
+  assert.equal(document.querySelectorAll("[data-home-component-panel]:not([hidden])").length, 5);
+  assert.equal(document.querySelector(".wm-tabs-grid > .home-component-tabs").getAttribute("aria-orientation"), "horizontal");
+  assert.ok(document.querySelector("#home-component-fields label[for='home-example-email']"));
+  assert.equal(document.querySelector("#home-component-tables caption").textContent, "Illustrative project status");
+  assert.equal(document.querySelectorAll("[data-home-theme]").length, 2);
+  assert.equal(document.querySelectorAll('[data-home-theme][aria-pressed="true"]').length, 1);
+  assert.ok(document.querySelector("#home-theme-preview .wm-card .wm-input"));
+  assert.match(document.querySelector("[data-home-theme-code]").textContent, /@import "@wintermuted\/ui-theme\/index.css"/);
+  for (const control of document.querySelectorAll("[data-home-theme]")) {
+    for (const id of control.getAttribute("aria-controls").split(" ")) assert.ok(document.getElementById(id));
+  }
+  const gallery = render("projects.html");
+  const projectLinks = [...document.querySelectorAll(".home-project-logos a")];
+  assert.equal(projectLinks.length, 5);
+  for (const [index, card] of [...gallery.window.document.querySelectorAll(".project-card-heading")].entries()) {
+    assert.equal(projectLinks[index].href, card.querySelector("a").href);
+    assert.equal(projectLinks[index].textContent, card.querySelector("a").textContent);
+    assert.equal(projectLinks[index].querySelector("img").getAttribute("src"), card.querySelector("img").getAttribute("src"));
+    assert.equal(projectLinks[index].querySelector("img").alt, "");
+  }
+  gallery.window.close();
   for (const [index, icon] of ["layers", "sliders", "wrench"].entries()) {
     const svg = document.querySelectorAll(".home-foundation-title svg")[index];
     assert.equal(svg.getAttribute("aria-hidden"), "true");

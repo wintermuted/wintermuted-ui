@@ -83,6 +83,36 @@
 
 .wm-tab-panel { padding-block: var(--wm-space-4); }
 
+.wm-tabs-grid > .wm-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wm-space-2);
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.wm-tabs-grid > .wm-tab-bar > .wm-tab-btn {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--wm-control-height);
+  justify-content: flex-start;
+  gap: var(--wm-space-3);
+  padding: var(--wm-space-3);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-sm);
+  font-size: var(--wm-text-sm);
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.wm-tabs-grid > .wm-tab-bar > .wm-tab-btn-active {
+  border-color: var(--wm-color-accent);
+}
+
 .tab-section-label,
 .wm-tab-section-label {
   display: flex;

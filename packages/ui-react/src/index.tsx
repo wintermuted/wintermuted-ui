@@ -4,6 +4,8 @@ export { CardBody } from "./components/CardBody.js";
 export { CardTitle } from "./components/CardTitle.js";
 export { CardText } from "./components/CardText.js";
 export { CardFooter } from "./components/CardFooter.js";
+export { CodePreview } from "./components/CodePreview.js";
+export type { CodePreviewProps } from "./interfaces.js";
 export { ListGroup } from "./components/ListGroup.js";
 export { ListItem } from "./components/ListItem.js";
 export { Nav } from "./components/Nav.js";

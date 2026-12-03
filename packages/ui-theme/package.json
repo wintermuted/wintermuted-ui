@@ -71,6 +71,7 @@
     "./styles/components/toggle-group.css": "./styles/components/toggle-group.css",
     "./styles/components/toast.css": "./styles/components/toast.css",
     "./styles/components/code-block.css": "./styles/components/code-block.css",
+    "./styles/components/code-preview.css": "./styles/components/code-preview.css",
     "./styles/components/alert.css": "./styles/components/alert.css",
     "./styles/components/spinner.css": "./styles/components/spinner.css",
     "./styles/components/skeleton.css": "./styles/components/skeleton.css",
