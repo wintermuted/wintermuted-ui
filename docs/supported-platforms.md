@@ -27,13 +27,17 @@ remain unverified. Installing successfully does not establish runtime support.
 These are current-source manifest ranges, not proposed minimums for old releases.
 The installed package manifest remains authoritative.
 
+The React peer range below is `^18.3.0 || ^19.0.0`. Core and select require
+both `react` and `react-dom` in that range; the optional React wrappers declare
+only the `react` peer.
+
 | Selected integration | Required peers and dependency boundary | Evidence |
 | --- | --- | --- |
 | CSS-only `@wintermuted/ui-theme` | No React, React DOM or vendor peers. Load CSS explicitly. | [Theme manifest](../packages/ui-theme/package.json), [CSS-only packed fixture](../tests/consumers.mjs) |
-| `@wintermuted/ui-react` | Both `react` and `react-dom`: `^18.3.0 || ^19.0.0`. The theme is a dependency; styles are not injected. | [Core manifest](../packages/ui-react/package.json) |
+| `@wintermuted/ui-react` | Both React peers in the range above. The theme is a dependency; styles are not injected. | [Core manifest](../packages/ui-react/package.json) |
 | `@wintermuted/ui-react-select` | Both React peers as above, plus required `react-select: ^5.8.0`. Core `ui-react` is not required. | [Select manifest](../packages/ui-react-select/package.json), [adapter contract](../packages/ui-react-select/README.md) |
 | Framework-neutral `ui-lucide`, `ui-prism`, `ui-mermaid` | Default npm entries require `lucide: ^0.475.0`, `prismjs: 1.29.x`, or `mermaid: ^11.0.0`, respectively. No React peers. Their standalone classic scripts include their vendors. | [Lucide](../packages/ui-lucide/package.json), [Prism](../packages/ui-prism/package.json), [Mermaid](../packages/ui-mermaid/package.json) manifests |
-| `ui-react-lucide` | `react: ^18.3.0 || ^19.0.0`; default entry also needs `lucide: ^0.475.0`. | [Manifest](../packages/ui-react-lucide/package.json), [installation contract](../packages/ui-react-lucide/README.md) |
+| `ui-react-lucide` | React peer in the range above; default entry also needs `lucide: ^0.475.0`. | [Manifest](../packages/ui-react-lucide/package.json), [installation contract](../packages/ui-react-lucide/README.md) |
 | `ui-react-prism` | Same React peer; default entry needs `@wintermuted/ui-prism: ^0.1.0` and that adapter's Prism peer. | [Manifest](../packages/ui-react-prism/package.json), [installation contract](../packages/ui-react-prism/README.md) |
 | `ui-react-mermaid` | Same React peer; default entry needs `@wintermuted/ui-mermaid: ^0.1.0` and that adapter's Mermaid peer. | [Manifest](../packages/ui-react-mermaid/package.json), [installation contract](../packages/ui-react-mermaid/README.md) |
 

@@ -38,6 +38,15 @@ test("platform requirements expose canonical evidence and pinned recovery links 
   const guide = files.get("agent-docs/supported-platforms.md");
   const identity = JSON.parse(files.get("agent-docs/documentation.json"));
   const source = readFileSync(new URL("../docs/supported-platforms.md", import.meta.url), "utf8");
+  for (const markdown of [source, guide]) {
+    for (const [table] of markdown.matchAll(/^\| .+\|(?:\r?\n\| .+\|)+/gm)) {
+      const [header, ...rows] = table.split(/\r?\n/);
+      const columns = header.split(/(?<!\\)\|/).length;
+      for (const row of rows) {
+        assert.equal(row.split(/(?<!\\)\|/).length, columns, `Broken Markdown table row: ${row}`);
+      }
+    }
+  }
   assert.match(files.get("llms.txt"), /\]\(\.\/agent-docs\/supported-platforms\.md\)/);
   for (const component of ["Dialog", "Popover"]) {
     assert.match(files.get(`agent-docs/components/${component}.md`), /\]\(\.\.\/supported-platforms\.md\)/);
