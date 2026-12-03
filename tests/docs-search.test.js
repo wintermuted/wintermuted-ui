@@ -27,6 +27,13 @@ test("search indexes every registered article's full text without shared navigat
   assert.deepEqual([recipes.section, recipes.icon], ["Examples", "panels"]);
   const blog = index.find(article => article.url === "./blog.html");
   assert.deepEqual([blog.section, blog.icon], ["Blog", "newspaper"]);
+  const about = index.find(article => article.url === "./about.html");
+  assert.deepEqual([about.section, about.icon], ["About", "book"]);
+  assert.match(about.headings, /The library.*Design philosophy.*Architecture/);
+  assert.equal(searchArticles(articles, "framework-independent")[0].url, "./about.html");
+  const architecture = index.find(article => article.url === "./architecture.html");
+  assert.deepEqual([architecture.section, architecture.icon], ["About", "book"]);
+  assert.match(architecture.headings, /Package boundaries.*Theme initialization/);
   for (const prefix of ["/showcase/", "/repo/previews/pr-47/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
     for (const article of index) {
       assert.equal(new URL(article.url, `https://example.test${prefix}cards.html`).pathname, `${prefix}${article.url.slice(2)}`);

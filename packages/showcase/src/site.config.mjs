@@ -4,6 +4,9 @@ const examplesNavigation = [
 const blogNavigation = [
   { label: "Blog", icon: "newspaper", items: [{ page: "blog.html", label: "All articles" }] },
 ];
+const aboutNavigation = [
+  { label: "About", icon: "book", items: ["about.html", "architecture.html"] },
+];
 
 export const site = {
   title: "Wintermuted UI Library Docs",
@@ -15,6 +18,8 @@ export const site = {
     { file: "docs.html", source: "foundations/docs.html", label: "Introduction", title: "Documentation | Wintermuted UI" },
     { file: "examples.html", source: "foundations/examples.html", label: "Overview", title: "Examples | Wintermuted UI", section: "examples", navigation: examplesNavigation },
     { file: "blog.html", source: "foundations/blog.html", label: "Blog", title: "Blog | Wintermuted UI", section: "blog", navigation: blogNavigation },
+    { file: "about.html", source: "foundations/about.html", label: "About", title: "About | Wintermuted UI", section: "about", navigation: aboutNavigation },
+    { file: "architecture.html", source: "foundations/architecture.html", label: "Architecture", title: "Architecture | Wintermuted UI", section: "about", navigation: aboutNavigation },
     { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons", section: "examples", navigation: examplesNavigation },
     { file: "installation.html", source: "foundations/installation.html", label: "Installation", title: "Installation & Usage | Wintermuted UI Library Docs" },
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },

@@ -220,7 +220,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
   }
 });
 
-test("site areas keep a minimal interactive homepage and focused accessible navigation", { timeout: 90000 }, async () => {
+test("site areas keep an interactive homepage and focused accessible navigation", { timeout: 90000 }, async () => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0, open: false },
@@ -239,19 +239,17 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
     const siteNav = page.getByRole("navigation", { name: "Site navigation", exact: true });
     await page.goto(base);
     assert.equal(await page.locator(".docs-sidebar, .docs-outline-rail").count(), 0);
-    assert.equal(await page.getByRole("heading", { name: "Less noise. More interface." }).isVisible(), true);
+    assert.equal(await page.getByRole("heading", { name: "Your interface. Less overhead." }).isVisible(), true);
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) {
       await mkdir(artifacts, { recursive: true });
       await page.screenshot({ path: join(artifacts, "homepage-desktop-light.png"), fullPage: true, animations: "disabled" });
     }
+    await page.getByRole("tab", { name: "Controls", exact: true }).click();
     await page.getByLabel("Workspace name", { exact: true }).fill("A quieter workspace");
-    const previewTheme = page.getByRole("button", { name: "Choose your appearance.: Auto", exact: true });
-    assert.deepEqual(await previewTheme.evaluate(node => [...node.labels].map(label => label.textContent)), ["Choose your appearance."]);
-    await previewTheme.click();
+    await page.getByRole("button", { name: "Theme: Auto", exact: true }).click();
     await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
     assert.equal(await page.getByRole("button", { name: "Theme: Dark", exact: true }).isVisible(), true);
-    assert.equal(await page.getByRole("button", { name: "Choose your appearance.: Dark", exact: true }).isVisible(), true);
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.equal(await page.getByLabel("Workspace name", { exact: true }).inputValue(), "A quieter workspace");
     await page.setViewportSize({ width: 320, height: 800 });
@@ -263,7 +261,7 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
       titleDisplay: getComputedStyle(node.querySelector(".docs-topbar-page-title")).display,
     }));
     assert.ok(headerRows.navigationTop >= Math.max(headerRows.brandBottom, headerRows.actionsBottom), JSON.stringify(headerRows));
-    for (const name of ["Docs", "Examples", "Blog"]) {
+    for (const name of ["Docs", "Examples", "Blog", "About"]) {
       assert.equal(await siteNav.getByRole("link", { name, exact: true }).isVisible(), true);
     }
     if (artifacts) await page.screenshot({ path: join(artifacts, "homepage-mobile-dark.png"), fullPage: true, animations: "disabled" });
@@ -291,6 +289,31 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
     assert.equal(await page.getByRole("heading", { name: "No articles yet" }).isVisible(), true);
     assert.deepEqual(await page.locator(".docs-sidebar [data-page]").allTextContents(), ["All articles"]);
     assert.equal(await siteNav.locator("[aria-current]").textContent(), "Blog");
+    await siteNav.getByRole("link", { name: "About", exact: true }).click();
+    await page.waitForURL(`${base}about.html`);
+    assert.equal(await siteNav.locator("[aria-current]").textContent(), "About");
+    assert.deepEqual(await page.locator(".docs-sidebar [data-page]").allTextContents(), ["About", "Architecture"]);
+    for (const name of ["The library", "Design philosophy", "Architecture"]) {
+      assert.equal(await page.getByRole("heading", { name, exact: true }).isVisible(), true);
+    }
+    assert.equal(await page.locator(".docs-breadcrumbs").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    if (artifacts) await page.screenshot({ path: join(artifacts, "about-mobile-dark.png"), fullPage: true, animations: "disabled" });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "Auto", exact: true }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    for (const name of ["The library", "Design philosophy", "Architecture", "Start building"]) {
+      assert.equal(await page.getByRole("navigation", { name: "Page outline", exact: true }).getByRole("link", { name, exact: true }).isVisible(), true);
+    }
+    if (artifacts) await page.screenshot({ path: join(artifacts, "about-desktop-light.png"), fullPage: true, animations: "disabled" });
+    await page.locator(".docs-main").getByRole("link", { name: "library architecture", exact: true }).click();
+    await page.waitForURL(`${base}architecture.html`);
+    assert.equal(await siteNav.locator("[aria-current]").textContent(), "About");
+    assert.deepEqual(await page.locator(".docs-breadcrumbs li").allTextContents(), ["About", "Architecture"]);
+    assert.equal(await page.locator(".mermaid").count(), 2);
+    assert.equal(await page.getByRole("heading", { name: "Theme initialization", exact: true }).isVisible(), true);
     await page.getByRole("link", { name: "Wintermuted UI", exact: true }).click();
     await page.waitForURL(`${base}index.html`);
     assert.equal(await page.locator(".docs-sidebar").count(), 0);
@@ -301,6 +324,12 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
     await staticPage.goto(`${base}examples.html`);
     assert.equal(await staticPage.locator(".docs-sidebar [aria-current=page]").textContent(), "Overview");
     assert.equal(await staticPage.locator(".docs-nav-filter").isVisible(), false);
+    await staticPage.goto(`${base}about.html`);
+    assert.equal(await staticPage.getByRole("heading", { name: "About Wintermuted UI" }).isVisible(), true);
+    assert.equal(await staticPage.getByRole("navigation", { name: "Site navigation", exact: true }).locator("[aria-current]").textContent(), "About");
+    await staticPage.goto(`${base}architecture.html`);
+    assert.equal(await staticPage.locator(".mermaid").count(), 2);
+    assert.match(await staticPage.locator(".docs-main").textContent(), /flowchart TB.*sequenceDiagram/s);
     await plain.close();
     const fallback = await browser.newContext({ colorScheme: "dark" });
     await fallback.addInitScript(() => { delete HTMLElement.prototype.showPopover; });
@@ -310,20 +339,18 @@ test("site areas keep a minimal interactive homepage and focused accessible navi
     fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
     await fallbackPage.goto(`${base}index.html`);
     const nativeTheme = fallbackPage.getByRole("combobox", { name: "Theme", exact: true });
-    const nativePreview = fallbackPage.getByRole("combobox", { name: "Choose your appearance.", exact: true });
     assert.equal(await nativeTheme.isVisible(), true);
-    assert.equal(await nativePreview.isVisible(), true);
-    assert.equal(await nativePreview.isEnabled(), true);
+    assert.equal(await nativeTheme.isEnabled(), true);
     assert.equal(await fallbackPage.locator(".docs-theme-trigger, .docs-theme-menu").count(), 0);
     assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark");
-    await nativePreview.selectOption("light");
+    await nativeTheme.selectOption("light");
     assert.equal(await nativeTheme.inputValue(), "light");
     assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "light");
     assert.equal(await fallbackPage.evaluate(() => localStorage.getItem("wm-showcase-theme")), "light");
     await fallbackPage.reload();
-    assert.equal(await nativePreview.inputValue(), "light");
+    assert.equal(await nativeTheme.inputValue(), "light");
     await nativeTheme.selectOption("system");
-    assert.equal(await nativePreview.inputValue(), "system");
+    assert.equal(await nativeTheme.inputValue(), "system");
     assert.equal(await fallbackPage.evaluate(() => localStorage.getItem("wm-showcase-theme")), null);
     assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark");
     await fallbackPage.emulateMedia({ colorScheme: "light" });

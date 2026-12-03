@@ -38,6 +38,11 @@ accent text on the accent-soft surface. Hover blends that surface toward
 mode while preserving the default light treatment. Review normal, hover and
 focus contrast in both appearances when overriding these color tokens.
 
+Button-styled anchors (`<a class="wm-btn wm-btn-primary" href="...">`) retain
+native link semantics without text underlines, including on hover and focus.
+Ordinary text links and the explicit `.wm-btn-link` / `.btn-link` treatment
+remain underlined.
+
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and

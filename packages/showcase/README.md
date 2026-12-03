@@ -88,7 +88,7 @@ Historical archives without sealed identity are omitted, never regenerated from 
 ### Global documentation search
 
 **Search docs** in every shared header searches all registered documentation,
-example, and blog articles by title, headings, and full article text. It ranks
+example, blog, and About articles by title, headings, and full article text. It ranks
 title matches first, supports prefixes and common typos (including transposed
 letters), and requires every query word to match. The sidebar filter still only
 filters navigation labels.
@@ -120,8 +120,8 @@ including live system changes. A valid saved `light` or `dark` choice under
 `wm-showcase-theme` takes precedence. The **Theme** chooser offers **Auto**,
 **Light**, and **Dark** and displays the saved preference, not the resolved color.
 Choosing Light or Dark saves that override; choosing Auto removes it and resumes
-live system appearance. The homepage preview chooser stays synchronized with
-the header chooser. JavaScript enhances both with an icon menu: a monitor for
+live system appearance. The header chooser controls the homepage workbench as
+well as the surrounding page. JavaScript enhances theme choosers with an icon menu: a monitor for
 Auto, sun for Light, and moon for Dark appear in the trigger and every option.
 The enhanced trigger retains its associated visible label in its accessible
 name. Browsers without native Popover support retain enabled native selects,
@@ -138,10 +138,23 @@ independent preference key.
 
 ### Site areas and homepage
 
-The brand links to `index.html`, a minimal homepage with a live CSS theme preview.
-The top navigation exposes **Docs**, **Examples**, and **Blog** on every shared
+The brand links to `index.html`, a full-width component workbench homepage.
+The top navigation exposes **Docs**, **Examples**, **Blog**, and **About** on every shared
 page, including narrow screens. The former index documentation is preserved at
 `docs.html`; the homepage has no documentation sidebar or page outline.
+
+The homepage pairs installation with Data, Controls and Navigation examples,
+then explains the CSS-first foundation, opt-in dependencies and handcrafted /
+AI-assisted building. Its composition styles and progressive interactions live
+in `src/styles/home.css` and `src/examples/home.js`; production component styles
+remain in the theme. The workbench uses native HTML and canonical theme classes,
+without a React bootstrap or additional dependency.
+Tabs support arrows (including RTL), Home/End and retained form values. The form
+updates local feedback only, never application records or server state. Copy
+reports success or a visible manual-copy fallback. Without JavaScript, all three
+examples and their documentation links remain visible; unavailable actions stay
+hidden or disabled. Focused browser coverage:
+`node --test browser-tests/home.test.js`.
 
 `examples.html`, `projects.html`, and `recipes.html` share a focused Examples
 sidebar, reusing the existing gallery and runnable recipes rather than copying
@@ -149,6 +162,16 @@ them. The documentation sidebar remains the complete component reference.
 `blog.html` has its own article navigation and an explicit empty state; no
 articles are fabricated. Register future article sources in `src/site.config.mjs`
 with the Blog section and its shared navigation.
+
+`about.html` introduces the library and design philosophy, with a link to the
+dedicated `architecture.html` page in the same About navigation.
+Architecture explains package boundaries and theme initialization with Mermaid
+dependency and sequence diagrams. Diagrams follow appearance changes; their
+source and prose remain available without JavaScript or the Mermaid CDN.
+It uses its own focused About sidebar, the shared page outline and appearance
+controls, and the generated article search index. Keep its package-boundary
+explanations consistent with `docs/architecture.md`; it does not replace the
+contributor guides or version-matched API documentation.
 
 All links remain relative to this source preview or release archive. Existing
 sealed archives retain their original index and navigation. The sidebar's
@@ -175,6 +198,9 @@ The introduction's section headings reuse the corresponding sidebar icons via
 `<!-- site:section-icon:Section label -->` slots. The shared renderer resolves
 them from the navigation registry as decorative inline SVGs, including without
 JavaScript; keep labels aligned with `src/site.config.mjs`.
+Other content can use `<!-- site:icon:registry-key -->` with the same shared
+icon registry and renderer. Unknown keys fail rendering rather than producing
+an empty icon or requiring a client-side icon dependency.
 
 Every sidebar section, including Resources and the nested Layout group, uses a
 native keyboard-accessible disclosure. Foundations starts expanded; the current

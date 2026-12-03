@@ -47,7 +47,7 @@ export function validateSite(site, sourceFiles) {
       fail(`Asset profile does not match layout for ${page.file}: ${profileName(page)}`);
     }
     if (!["classic", "react"].includes(page.themeOwner ?? "classic")) fail(`Unknown theme owner for ${page.file}: ${page.themeOwner}`);
-    if (!["docs", "examples", "blog"].includes(page.section ?? "docs")) fail(`Unknown site section for ${page.file}: ${page.section}`);
+    if (!["docs", "examples", "blog", "about"].includes(page.section ?? "docs")) fail(`Unknown site section for ${page.file}: ${page.section}`);
     pages.set(page.file, page);
   }
   const navigationPages = new Set();
@@ -103,7 +103,7 @@ function renderHead(site, page, profile) {
     '<link rel="stylesheet" href="/styles/theme.css" />',
     profile.prism || profile.prismStyle
       ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin />' : "",
-    '<link rel="stylesheet" href="/styles/showcase.css?v=17" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=18" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
@@ -122,6 +122,7 @@ function renderBreadcrumbs(site, page, pages) {
     docs: { label: "Docs", file: "docs.html" },
     examples: { label: "Examples", file: "examples.html" },
     blog: { label: "Blog", file: "blog.html" },
+    about: { label: "About", file: "about.html" },
   }[page.section ?? "docs"];
   if (page.file === area.file) return "";
   const crumbs = [{ ...area, icon: (page.section ?? "docs") === "docs" ? "book" : undefined }];
@@ -192,11 +193,12 @@ function renderDocsOpen(site, page, pages) {
         <a class="docs-topbar-brand" href="./index.html" aria-label="${escapeHtml(site.brand)}"><img class="docs-topbar-brand-icon" src="/logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
         <nav class="docs-site-nav" aria-label="Site navigation">${[
           ["docs", "Docs", "docs.html"], ["examples", "Examples", "examples.html"], ["blog", "Blog", "blog.html"],
+          ["about", "About", "about.html"],
         ].map(([section, label, file]) => `<a class="docs-topbar-link${!home && (page.section ?? "docs") === section ? " is-active" : ""}" href="./${file}"${!home && (page.section ?? "docs") === section ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</nav>
         <span class="docs-topbar-page-title">${escapeHtml(currentLabel)}</span>
         <div class="docs-topbar-actions">
           <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
-          ${home || page.section === "blog" ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
+          ${home || ["blog", "about"].includes(page.section) ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <details class="docs-version-details">
             <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
             <div class="docs-version-panel">
@@ -257,6 +259,10 @@ export function renderPage(html, file, site) {
     const section = pageNavigation(site, page).find(section => section.label === label);
     if (!section?.icon) fail(`Missing navigation section icon for ${label} in ${file}`);
     return renderNavigationIcon(section.icon, "docs-section-icon");
+  });
+  html = html.replace(/<!-- site:icon:([^>]+) -->/g, (_, icon) => {
+    if (!Object.hasOwn(navigationIcons, icon)) fail(`Unknown content icon: ${icon} in ${file}`);
+    return renderNavigationIcon(icon, "docs-content-icon");
   });
   const breadcrumbs = renderBreadcrumbs(site, page, pages);
   if (breadcrumbs) {

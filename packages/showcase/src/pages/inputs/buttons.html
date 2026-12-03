@@ -187,14 +187,16 @@
           <p>
             Apply button classes to an <code>&lt;a&gt;</code> element when the action navigates rather than
             submitting a form. Visually identical — semantics match the actual behavior.
+            These links have no text underline, including on hover and focus; ordinary text links
+            and the explicit <code>.wm-btn-link</code> treatment remain underlined.
           </p>
           <div style="display: flex; gap: 0.5rem; margin: 0.75rem 0;">
-            <a class="btn btn-primary" href="#">Link Primary</a>
+            <a class="wm-btn wm-btn-primary" href="#">Link Primary</a>
             <a class="btn btn-secondary" href="#">Link Secondary</a>
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;a class="btn btn-primary" href="/destination"&gt;Go to destination&lt;/a&gt;</code></pre>
+            <pre class="code-block"><code class="language-html">&lt;a class="wm-btn wm-btn-primary" href="/destination"&gt;Go to destination&lt;/a&gt;</code></pre>
           </div>
         <hr>
 
@@ -227,6 +229,7 @@
           <div style="margin: 0.75rem 0; font-size: 0.9rem;">
             <span>Showing 3 matches — </span>
             <button class="btn-link" type="button">view all charges</button>
+            <a class="wm-btn wm-btn-link" href="./installation.html">Installation guide</a>
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>

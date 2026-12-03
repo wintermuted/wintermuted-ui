@@ -6,6 +6,7 @@ import { JSDOM } from "jsdom";
 import { createServer } from "vite";
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage, validateSite } from "../packages/showcase/src/templates/layout.mjs";
+import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
 import { discoverPages, showcaseSite } from "../packages/showcase/src/templates/vite-plugin.mjs";
 import viteConfig from "../packages/showcase/vite.config.mjs";
 
@@ -32,27 +33,29 @@ test("theme playground discovery uses a separate unlisted standalone preview", (
   preview.window.close();
 });
 
-test("site navigation separates the homepage, documentation, examples and blog", () => {
+test("site navigation separates the homepage, documentation, examples, blog and about", () => {
   for (const page of site.pages.filter(page => page.layout !== "standalone")) {
     const dom = render(page.file);
     const document = dom.window.document;
     const navigation = document.querySelector('[aria-label="Site navigation"]');
-    assert.deepEqual([...navigation.querySelectorAll("a")].map(link => link.textContent), ["Docs", "Examples", "Blog"]);
+    assert.deepEqual([...navigation.querySelectorAll("a")].map(link => link.textContent), ["Docs", "Examples", "Blog", "About"]);
     assert.equal(document.querySelector(".docs-topbar-brand").getAttribute("href"), "./index.html");
     const current = navigation.querySelector("[aria-current]");
     assert.equal(current?.textContent, page.layout === "home" ? undefined :
-      page.section === "examples" ? "Examples" : page.section === "blog" ? "Blog" : "Docs");
+      page.section === "examples" ? "Examples" : page.section === "blog" ? "Blog" : page.section === "about" ? "About" : "Docs");
     for (const prefix of ["/showcase/", "/repo/previews/pr-70/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
       const urls = [...navigation.querySelectorAll("a")].map(link =>
         new URL(link.getAttribute("href"), `https://example.test${prefix}${page.file}`).pathname);
-      assert.deepEqual(urls, ["docs.html", "examples.html", "blog.html"].map(file => `${prefix}${file}`));
+      assert.deepEqual(urls, ["docs.html", "examples.html", "blog.html", "about.html"].map(file => `${prefix}${file}`));
     }
     if (page.layout === "home") {
       assert.equal(document.querySelectorAll(".docs-sidebar, .docs-topbar-version").length, 0);
-      assert.ok(document.querySelector(".home-preview [data-theme-select]"));
-    } else if (page.section === "examples" || page.section === "blog") {
+      assert.ok(document.querySelector("[data-home-workbench]"));
+      assert.equal(document.querySelectorAll("[data-theme-select]").length, 1);
+    } else if (["examples", "blog", "about"].includes(page.section)) {
       assert.deepEqual([...document.querySelectorAll(".docs-sidebar [data-page]")].map(link => link.dataset.page),
-        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html"] : ["blog.html"]);
+        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html"] :
+          page.section === "about" ? ["about.html", "architecture.html"] : ["blog.html"]);
       assert.equal(document.querySelector(".docs-sidebar [aria-current=page]").dataset.page, page.file);
     }
     dom.window.close();
@@ -60,6 +63,36 @@ test("site navigation separates the homepage, documentation, examples and blog",
   const docs = render("docs.html");
   assert.match(docs.window.document.querySelector(".docs-main").textContent, /Design System Documentation/);
   docs.window.close();
+});
+
+test("homepage provides native examples, relative documentation links and shared inline icons before enhancement", () => {
+  const dom = render("index.html");
+  const document = dom.window.document;
+  assert.equal(document.querySelector("[data-home-views]").hidden, true);
+  assert.equal(document.querySelectorAll("[data-home-panel]:not([hidden])").length, 3);
+  assert.equal(document.querySelector("[data-home-update]").disabled, true);
+  assert.equal(document.querySelector("[data-home-copy]").hidden, true);
+  for (const [index, icon] of ["layers", "sliders", "wrench"].entries()) {
+    const svg = document.querySelectorAll(".home-foundation-title svg")[index];
+    assert.equal(svg.getAttribute("aria-hidden"), "true");
+    assert.equal(svg.getAttribute("focusable"), "false");
+    assert.equal(svg.querySelector("path").getAttribute("d"), navigationIcons[icon]);
+  }
+  for (const link of document.querySelectorAll('.home-main a[href^="./"]')) {
+    const [file, hash] = link.getAttribute("href").slice(2).split("#");
+    if (file === "llms.txt") continue;
+    assert.ok(site.pages.some(page => page.file === file), file);
+    if (hash) {
+      const target = render(file);
+      assert.ok(target.window.document.getElementById(hash), `${file}#${hash}`);
+      target.window.close();
+    }
+    for (const prefix of ["/showcase/", "/repo/previews/pr-70/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+      assert.equal(new URL(link.getAttribute("href"), `https://example.test${prefix}index.html`).pathname, `${prefix}${file}`);
+    }
+  }
+  assert.throws(() => renderPage(readPage("index.html").replace("site:icon:layers", "site:icon:missing"), "index.html", site), /Unknown content icon: missing/);
+  dom.window.close();
 });
 
 test("every React component has a registered HTML counterpart or explicit context-only exception", () => {
@@ -116,10 +149,10 @@ test("every registered source page expands its slots and retains its content", (
     const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
     const content = output.window.document.querySelector(selector).cloneNode(true);
     content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
-    content.querySelectorAll(".docs-section-icon").forEach(icon => icon.remove());
-    assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:section-icon:[^>]+ -->/g, ""), page.file);
+    content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
+    assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->/g, ""), page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
-    if (docs && page.file !== "index.html" && page.file !== "blog.html") {
+    if (docs && page.file !== "index.html" && !["blog", "about"].includes(page.section)) {
       const details = output.window.document.querySelector(".docs-version-details");
       assert.equal(details.parentElement.className, "docs-topbar-actions", page.file);
       assert.equal(details.open, false, page.file);
@@ -211,6 +244,7 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     ["installation.html", ["Docs", "Foundations", "Installation"]],
     ["projects.html", ["Examples", "Project Gallery"]],
     ["recipes.html", ["Examples", "Composition Recipes"]],
+    ["architecture.html", ["About", "Architecture"]],
     ["react.html", ["Docs", "Foundations", "React Components"]],
   ];
   for (const [file, labels] of cases) {
@@ -259,7 +293,7 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     assert.equal(crumb.querySelector("path").getAttribute("d"), summary.querySelector(".docs-nav-section-icon path").getAttribute("d"));
   }
   customized.window.close();
-  for (const file of ["index.html", "docs.html", "examples.html", "blog.html", "layout-example-sidebar.html"]) {
+  for (const file of ["index.html", "docs.html", "examples.html", "blog.html", "about.html", "layout-example-sidebar.html"]) {
     const dom = render(file);
     assert.equal(dom.window.document.querySelector(".docs-breadcrumbs"), null, file);
     dom.window.close();

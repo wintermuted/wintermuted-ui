@@ -173,10 +173,6 @@ body {
   background: var(--docs-surface);
 }
 
-.home-preview-actions .wm-select {
-  width: auto;
-}
-
 .docs-theme-chooser {
   display: inline-flex;
 }
@@ -512,108 +508,7 @@ body {
 
 .docs-shell.docs-shell-home {
   display: block;
-  max-width: 1120px;
   padding-top: 0;
-}
-
-.home-introduction {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  align-items: center;
-  gap: 4rem;
-  padding: 6rem 0;
-}
-
-.home-copy h1 {
-  margin: 0;
-  font-size: 3.5rem;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-}
-
-.home-description {
-  max-width: 40ch;
-  margin: 1.5rem 0;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--wm-color-text-secondary);
-}
-
-.home-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.home-install {
-  margin-top: 1.75rem;
-  font-size: 0.75rem;
-  overflow-wrap: anywhere;
-  color: var(--wm-color-text-secondary);
-}
-
-.home-install code {
-  font-size: inherit;
-  padding: 0;
-  background: none;
-  color: inherit;
-}
-
-.home-preview {
-  width: 100%;
-  max-width: 25rem;
-  padding: 1.5rem;
-}
-
-.home-preview h2 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.home-preview > p {
-  margin: 0.5rem 0 1.5rem;
-  font-size: 0.85rem;
-  color: var(--wm-color-text-secondary);
-}
-
-.home-preview .wm-input {
-  width: 100%;
-}
-
-.home-preview-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-  font-size: 0.75rem;
-  color: var(--wm-color-text-secondary);
-}
-
-.home-preview-actions svg {
-  width: 16px;
-  height: 16px;
-}
-
-.home-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--docs-border);
-  font-size: 0.8rem;
-  color: var(--wm-color-text-secondary);
-}
-
-.home-footer p {
-  margin: 0;
 }
 
 .examples-index {
@@ -1487,16 +1382,6 @@ pre[class*="language-"].code-block {
 }
 
 @media (max-width: 820px) {
-  .home-introduction {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 3rem 0;
-  }
-
-  .home-copy h1 {
-    font-size: 2.5rem;
-  }
-
   .grid,
   .component-index {
     grid-template-columns: 1fr;
