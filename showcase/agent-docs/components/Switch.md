@@ -12,7 +12,7 @@ Native checkbox with `role="switch"`, input ref and checkbox state/form semantic
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Platform requirements and recovery](../supported-platforms.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/afb9d39b7e0ab1ccd75e33f9dc58d39b512dd238/packages/ui-react/src/components/Switch.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/cd0d4c72ec247f15327778b60670533d80457606/packages/ui-react/src/components/Switch.tsx)
 
 ## Selection and dependencies
 

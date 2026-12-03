@@ -5,111 +5,6 @@
   const fontStatusNodes = document.querySelectorAll("[data-font-status]");
 
 
-  function slugify(text) {
-    return text
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-");
-  }
-
-  function buildPageOutline() {
-    const docsShell = document.querySelector(".docs-shell");
-    const main = document.querySelector(".docs-main");
-
-    if (!docsShell || !main || docsShell.querySelector(".docs-outline-rail")) {
-      return;
-    }
-
-    const headings = Array.from(
-      main.querySelectorAll(".page-header .page-title, .docs-main > h3, .docs-main > .docs-section > .section-title")
-    );
-
-    if (!headings.length) {
-      return;
-    }
-
-    const usedIds = new Set();
-    headings.forEach((heading) => {
-      if (heading.id) {
-        usedIds.add(heading.id);
-      }
-    });
-
-    headings.forEach((heading, index) => {
-      if (heading.id) {
-        return;
-      }
-
-      const base = slugify(heading.textContent || "section") || `section-${index + 1}`;
-      let id = base;
-      let counter = 2;
-
-      while (usedIds.has(id) || document.getElementById(id)) {
-        id = `${base}-${counter}`;
-        counter += 1;
-      }
-
-      heading.id = id;
-      usedIds.add(id);
-    });
-
-    const outline = document.createElement("nav");
-    outline.className = "docs-outline-group";
-    outline.setAttribute("aria-label", "Page outline");
-
-    const outlineRail = document.createElement("aside");
-    outlineRail.className = "docs-outline-rail";
-
-    const label = document.createElement("p");
-    label.className = "docs-outline-label";
-    label.textContent = "On This Page";
-
-    const links = document.createElement("div");
-    links.className = "docs-outline-links";
-
-    headings.forEach((heading) => {
-      const link = document.createElement("a");
-      link.className = "docs-outline-link";
-      link.href = `#${heading.id}`;
-      link.textContent = (heading.textContent || "").trim();
-      link.setAttribute("data-outline-target", heading.id);
-      links.appendChild(link);
-    });
-
-    outline.append(label, links);
-    outlineRail.appendChild(outline);
-    docsShell.appendChild(outlineRail);
-
-    const outlineLinks = Array.from(links.querySelectorAll(".docs-outline-link"));
-    const updateActive = () => {
-      let activeId = headings[0].id;
-      const offset = 120;
-
-      headings.forEach((heading) => {
-        const rect = heading.getBoundingClientRect();
-        if (rect.top - offset <= 0) {
-          activeId = heading.id;
-        }
-      });
-
-      outlineLinks.forEach((link) => {
-        const isActive = link.getAttribute("data-outline-target") === activeId;
-        link.classList.toggle("is-active", isActive);
-        if (isActive) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    };
-
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("hashchange", updateActive);
-    updateActive();
-  }
-
   function wireSidebarToggle() {
     const sidebar = document.querySelector(".docs-sidebar");
     const toggleButtons = Array.from(document.querySelectorAll("[data-docs-sidebar-toggle]"));
@@ -311,7 +206,6 @@
     }
   }
 
-  buildPageOutline();
   wireSidebarToggle();
   wireThemeToggle();
   updateFontStatus();
