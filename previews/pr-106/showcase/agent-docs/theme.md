@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/9d75de3d7a07a92412b0ede803a34e103793df91/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/d3391af15957587df903cace5b2acccb69340bdd/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/9d75de3d7a07a92412b0ede803a34e103793df91/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/d3391af15957587df903cace5b2acccb69340bdd/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -39,6 +39,11 @@ accent text on the accent-soft surface. Hover blends that surface toward
 `--wm-color-bg`, rather than fixed white, to keep accent text readable in dark
 mode while preserving the default light treatment. Review normal, hover and
 focus contrast in both appearances when overriding these color tokens.
+
+Button-styled anchors (`<a class="wm-btn wm-btn-primary" href="...">`) retain
+native link semantics without text underlines, including on hover and focus.
+Ordinary text links and the explicit `.wm-btn-link` / `.btn-link` treatment
+remain underlined.
 
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
@@ -440,7 +445,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/9d75de3d7a07a92412b0ede803a34e103793df91/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/d3391af15957587df903cace5b2acccb69340bdd/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -487,4 +492,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/9d75de3d7a07a92412b0ede803a34e103793df91/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/d3391af15957587df903cace5b2acccb69340bdd/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

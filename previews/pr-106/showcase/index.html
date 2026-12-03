@@ -9,17 +9,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
     <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
 <link rel="apple-touch-icon" href="./logo.png" />
-    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="./assets/docs-search-CboNSFCn.js"></script>
+    <script type="module" crossorigin src="./assets/index-T2Y8UgQ_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/docs-search-D6et3SlM.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="./assets/prism-DR0tmsOY.js">
+    <link rel="modulepreload" crossorigin href="./assets/runtime-integrations-Ca7V29Ol.js">
     <link rel="stylesheet" crossorigin href="./assets/docs-search-Cuya0Twy.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-DRNtGM4h.css">
+    <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CZ4R085Q.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BYVsT9qc.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global docs-topbar-home" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
       <div class="docs-topbar-inner">
         <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
         <a class="docs-topbar-brand" href="./index.html" aria-label="Wintermuted UI"><img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI</span></a>
-        <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link" href="./docs.html">Docs</a><a class="docs-topbar-link" href="./examples.html">Examples</a><a class="docs-topbar-link" href="./blog.html">Blog</a></nav>
+        <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link" href="./docs.html">Docs</a><a class="docs-topbar-link" href="./examples.html">Examples</a><a class="docs-topbar-link" href="./blog.html">Blog</a><a class="docs-topbar-link" href="./about.html">About</a></nav>
         <span class="docs-topbar-page-title"></span>
         <div class="docs-topbar-actions">
           <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
@@ -38,43 +44,125 @@
     </section>
     <div class="docs-shell docs-shell-home">
       
-    <!--
-      THESIS: A minimal introduction to the existing CSS-first library.
-      OWN-WORLD: Existing Wintermuted typography, semantic colors and native controls.
-      STORY: Understand the library, then read Docs or explore Examples.
-      FIRST VIEWPORT: A concise introduction beside one interactive theme preview.
-      FORM: Two-column introduction, stacked on mobile; no documentation sidebar.
-    -->
     <main class="docs-main home-main">
-      <section class="home-introduction" aria-labelledby="home-title">
+      <section class="home-hero" aria-labelledby="home-title">
         <div class="home-copy">
-          <h1 id="home-title">Less noise.<br>More interface.</h1>
-          <p class="home-description">A CSS-first design system with shared tokens, native controls, and optional React components.</p>
-          <div class="home-links">
-            <a class="wm-btn wm-btn-primary" href="./docs.html">Read the docs</a>
-            <a class="wm-btn wm-btn-ghost" href="./examples.html">Explore examples</a>
+          <h1 id="home-title">Your interface.<br>Less overhead.</h1>
+          <p class="home-lead">A lightweight, CSS-first toolkit for handcrafted apps and AI-assisted building. Native HTML first. Integrations by choice.</p>
+          <div class="home-actions">
+            <a class="wm-btn wm-btn-primary" href="./installation.html">Get started</a>
+            <a class="wm-btn wm-btn-secondary" href="./components.html">Find a component</a>
           </div>
-          <p class="home-install"><code>npm install @wintermuted/ui-theme</code></p>
+          <div class="home-install">
+            <div class="home-install-line">
+              <code data-home-command>npm install @wintermuted/ui-theme</code>
+              <button type="button" data-home-copy hidden>Copy command</button>
+            </div>
+            <p class="home-copy-status" role="status" data-home-copy-status></p>
+          </div>
+          <p class="home-caption">CSS on its own. Optional integrations have explicit peer requirements.</p>
         </div>
-        <section class="home-preview wm-card" aria-labelledby="preview-title">
-          <h2 id="preview-title">Try the theme</h2>
-          <p>Real controls. The same tokens.</p>
-          <label class="wm-field-label" for="preview-workspace">Workspace name</label>
-          <input class="wm-input" id="preview-workspace" value="My workspace" />
-          <div class="home-preview-actions">
-            <label for="preview-theme">Choose your appearance.</label>
-            <select class="wm-select" id="preview-theme" data-theme-select disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        <section class="home-workbench wm-tabs" aria-label="Component workbench" data-home-workbench>
+          <div class="home-views" data-home-views hidden>
+            <span id="home-explore-label" class="home-views-label">Explore</span>
+            <div class="wm-tab-bar" role="tablist" aria-labelledby="home-explore-label">
+              <button class="wm-tab-btn" id="home-tab-data" type="button" role="tab" aria-controls="home-data" data-home-view>Data</button>
+              <button class="wm-tab-btn" id="home-tab-controls" type="button" role="tab" aria-controls="home-controls" data-home-view>Controls</button>
+              <button class="wm-tab-btn" id="home-tab-navigation" type="button" role="tab" aria-controls="home-navigation" data-home-view>Navigation</button>
+            </div>
+          </div>
+          <noscript><p class="home-static-note">All examples are shown below. Enable JavaScript for tabs and local preview updates.</p></noscript>
+          <div class="home-demo-body" id="home-data" data-home-panel>
+            <h3>Project overview</h3>
+            <ul class="home-workspace-list">
+              <li class="home-workspace-row">
+                <div><strong>Design system</strong><small>Shared foundations</small></div>
+                <span class="wm-badge wm-badge-success">Ready</span>
+              </li>
+              <li class="home-workspace-row">
+                <div><strong>Documentation</strong><small>Guides and examples</small></div>
+                <span class="wm-badge wm-badge-info">In progress</span>
+              </li>
+              <li class="home-workspace-row">
+                <div><strong>Release checklist</strong><small>Review before publishing</small></div>
+                <span class="wm-badge">Draft</span>
+              </li>
+            </ul>
+            <div class="home-demo-followup">
+              <p class="home-caption">Illustrative projects, rendered with native HTML.</p>
+              <a href="./data-display.html">Explore data display &rarr;</a>
+            </div>
+          </div>
+          <div class="home-demo-body" id="home-controls" data-home-panel>
+            <form class="home-sample-form" data-home-form>
+              <div class="wm-field">
+                <label for="home-workspace-name">Workspace name</label>
+                <input id="home-workspace-name" class="wm-input" name="workspace" value="Studio North" required />
+              </div>
+              <label class="home-check"><input class="wm-checkbox" type="checkbox" checked /><span>Show completed projects</span></label>
+              <div><button class="wm-btn wm-btn-primary" type="submit" data-home-update disabled>Update preview</button></div>
+              <output role="status">Changes stay in this example.</output>
+            </form>
+            <a href="./forms.html">Explore controls &rarr;</a>
+          </div>
+          <div class="home-demo-body" id="home-navigation" data-home-panel>
+            <h3>A place for every part</h3>
+            <nav class="home-nav-sample" aria-label="Example documentation navigation">
+              <a href="./docs.html">Introduction</a>
+              <a href="./installation.html">Installation</a>
+              <a href="./architecture.html">Architecture</a>
+            </nav>
+            <details class="wm-accordion">
+              <summary>What does the application own?</summary>
+              <div class="wm-accordion-body"><p>Routing, data, validation and persistence. Components supply their own interaction contracts.</p></div>
+            </details>
+            <p><a href="./navigation.html">Explore navigation &rarr;</a></p>
           </div>
         </section>
       </section>
+      <section class="home-content-band" aria-labelledby="home-foundations-title">
+        <h2 id="home-foundations-title">Small foundations. Deliberate choices.</h2>
+        <div class="home-foundations">
+          <article>
+            <h3 class="home-foundation-title"><svg class="docs-content-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><a href="./installation.html">Lightweight, CSS-first</a></h3>
+            <p>Start with native HTML and CSS, without external runtime dependencies. Published core theme package size (unpacked):
+              <a href="https://www.npmjs.com/package/@wintermuted/ui-theme"><img src="https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=ui-theme%20unpacked" alt="ui-theme unpacked size" /></a>.
+              Load the complete theme or just the component styles you use.</p>
+            <a href="./installation.html">Explore the CSS foundation &rarr;</a>
+          </article>
+          <article>
+            <h3 class="home-foundation-title"><svg class="docs-content-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg><a href="./react.html">Opt-in dependencies</a></h3>
+            <p>Add typed React components or the standalone react-select adapter only when needed. Each integration keeps its required peers explicit.</p>
+            <a href="./react.html">Explore optional integrations &rarr;</a>
+          </article>
+          <article>
+            <h3 class="home-foundation-title"><svg class="docs-content-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.7 6.3 3 3 3.8-3.8a6 6 0 0 1-7.9 7.9l-7 7a2.1 2.1 0 0 1-3-3l7-7a6 6 0 0 1 7.9-7.9Z"/></svg><a href="./llms.txt">Handcrafted, AI-friendly</a></h3>
+            <p>You own the composition and application behavior. Readable markup, typed contracts and agent-readable guides support building by hand or with AI.</p>
+            <a href="./llms.txt">Explore agent-readable docs &rarr;</a>
+          </article>
+        </div>
+      </section>
+      <section class="home-content-band" aria-labelledby="home-theming-title">
+        <h2 id="home-theming-title">Make it yours, not another design system.</h2>
+        <p>Adjust shared tokens and explore light, dark and density presets. Keep application records, routing and persistence under your control.</p>
+        <div class="home-actions">
+          <a class="wm-btn" href="./theme-playground.html">Open theme playground</a>
+          <a class="wm-btn wm-btn-ghost" href="./recipes.html">Try composition recipes</a>
+        </div>
+        <div class="home-proof-links">
+          <a href="./about.html#design-goals-evidence">What the evidence measures &rarr;</a>
+        </div>
+        <p class="home-caption">The size badge describes the latest npm package's unpacked size, not this page's browser bundle.</p>
+      </section>
       <footer class="home-footer">
-        <p>CSS on its own. React when you need it.</p>
-        <a href="./projects.html">See projects using Wintermuted UI</a>
+        <a href="./projects.html">See real projects &rarr;</a>
+        <a href="./about.html">Read the philosophy &rarr;</a>
+        <a href="./components.html">Browse the component catalog &rarr;</a>
       </footer>
     </main>
     </div>
     
-    <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" crossorigin></script>
-    <script src="./showcase.js?v=15"></script>
+    <script src="./showcase.js?v=17"></script>
+    <span hidden data-runtime-integrations data-icons="true" data-prism="false"></span>
   </body>
 </html>
