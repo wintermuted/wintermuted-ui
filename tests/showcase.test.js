@@ -198,6 +198,7 @@ test("every registered source page expands its slots and retains its content", (
       const original = sourceHeadings[index];
       if (!original.querySelector(":scope > .wm-heading-anchor")) heading.querySelector(":scope > .wm-heading-anchor").remove();
       heading.removeAttribute("data-docs-heading");
+      if (!original.hasAttribute("aria-label")) heading.removeAttribute("aria-label");
       if (!original.hasAttribute("id")) heading.removeAttribute("id");
       if (!original.classList.contains("wm-heading")) heading.classList.remove("wm-heading");
       if (!original.hasAttribute("class")) heading.removeAttribute("class");

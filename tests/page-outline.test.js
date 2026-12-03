@@ -79,3 +79,26 @@ test("every documentation page ships static links without changing authored frag
     }
   }
 });
+
+test("heading names exclude permalink labels and retain authored accessibility overrides", () => {
+  const dom = new JSDOM(`<div class="docs-shell"><main class="docs-main">
+    <h2>Plain <code>heading</code></h2>
+    <h2 aria-label="Authored name">Visible title</h2>
+    <h2 aria-labelledby="name">Another title</h2><span id="name">Referenced name</span>
+  </main></div>`);
+  try {
+    const { document } = dom.window;
+    updatePageOutline(document);
+    const [plain, labeled, referenced] = document.querySelectorAll("h2");
+    assert.equal(plain.getAttribute("aria-label"), "Plain heading");
+    assert.equal(labeled.getAttribute("aria-label"), "Authored name");
+    assert.equal(referenced.getAttribute("aria-labelledby"), "name");
+    assert.equal(referenced.hasAttribute("aria-label"), false);
+    plain.lastChild.textContent = "changed";
+    updatePageOutline(document);
+    assert.equal(plain.getAttribute("aria-label"), "Plain changed");
+    assert.equal(plain.querySelector("a").getAttribute("aria-label"), "Link to Plain changed");
+  } finally {
+    dom.window.close();
+  }
+});

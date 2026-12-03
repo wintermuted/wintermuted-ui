@@ -72,7 +72,7 @@ test("reusable controls preserve native interaction and fit desktop/mobile theme
     assert.equal(await page.locator(".wm-toast").isVisible(), false);
 
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
+      await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1100 });
         await trigger.click();

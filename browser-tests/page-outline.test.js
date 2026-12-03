@@ -52,6 +52,8 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
 
     await visit("react.html");
     await outline.locator('a[href="#appearance"]').waitFor();
+    assert.equal(await page.getByRole("heading", { name: "React components", exact: true }).count(), 1);
+    assert.equal(await page.getByRole("heading", { name: "Appearance", exact: true }).count(), 1);
     const ids = await page.locator("[data-docs-heading]").evaluateAll(nodes => nodes.map(node => node.id));
     assert.equal(ids.length, new Set(ids).size);
     assert.equal(await page.locator("#html-counterparts").count(), 1);
@@ -86,6 +88,18 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     assert.equal(await stable.evaluate(node => node === document.activeElement), true);
     assert.equal(await page.locator("[data-page-outline]").count(), 1);
     assert.deepEqual((await page.locator("[data-docs-heading]").evaluateAll(nodes => nodes.map(node => node.id))).slice(0, ids.length), ids);
+    const surviving = outline.locator('a[href="#duplicate-3"]');
+    await surviving.focus();
+    const scrollBefore = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+    await page.evaluate(() => {
+      document.getElementById("duplicate-2").remove();
+      document.dispatchEvent(new Event("wm-showcase-content"));
+    });
+    assert.equal(await surviving.evaluate(node => node === document.activeElement), true,
+      "Removing a preceding section retains focus on the surviving outline link");
+    assert.deepEqual(await page.evaluate(() => ({ x: scrollX, y: scrollY })), scrollBefore);
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).hash, "#duplicate-3");
     await page.evaluate(() => {
       document.getElementById("dynamic-outline-fixture").remove();
       document.dispatchEvent(new Event("wm-showcase-content"));

@@ -138,6 +138,10 @@ outline after dynamic sections mount (including the React showcase).
 Authored IDs and existing classic slug spellings are preserved. Missing IDs are
 generated against every ID in the document, with numeric collision suffixes;
 existing headings keep their IDs across refreshes. The outline includes page
+titles without adding the permalink label to their accessible name; authored
+`aria-label` and `aria-labelledby` overrides remain authoritative. Refreshes
+retain focus on surviving outline links even when earlier sections are removed,
+without scrolling to restore focus. The outline includes page
 titles, direct main headings, and direct section headings in `.docs-section`
 and `.react-doc-section`, not headings inside component demos or dialogs.
 Use `data-page-heading` to explicitly include another documentation heading.

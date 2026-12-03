@@ -32,7 +32,11 @@ export function updatePageOutline(document) {
       heading.id = id;
       usedIds.add(id);
     }
-    heading.dataset.docsHeading = "";
+    if (!heading.hasAttribute("aria-labelledby") &&
+      (!heading.hasAttribute("aria-label") || heading.getAttribute("aria-label") === heading.dataset.docsHeading)) {
+      heading.setAttribute("aria-label", text);
+    }
+    heading.dataset.docsHeading = text;
     heading.classList.add("wm-heading");
     let anchor = heading.querySelector(":scope > .wm-heading-anchor");
     if (!anchor) {
@@ -69,6 +73,7 @@ export function updatePageOutline(document) {
     current[index].textContent === entry.text
   )) return;
   const retained = new Map(current.map(item => [item.firstElementChild.getAttribute("href"), item]));
+  const focusedLink = list.contains(document.activeElement) ? document.activeElement : null;
   let next = list.firstElementChild;
   for (const { href, text } of entries) {
     let item = retained.get(href);
@@ -85,6 +90,9 @@ export function updatePageOutline(document) {
     retained.delete(href);
   }
   for (const item of retained.values()) item.remove();
+  if (focusedLink?.isConnected && document.activeElement !== focusedLink) {
+    focusedLink.focus({ preventScroll: true });
+  }
 }
 
 if (typeof document !== "undefined") {
