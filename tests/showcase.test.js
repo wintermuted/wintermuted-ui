@@ -192,6 +192,16 @@ test("every registered source page expands its slots and retains its content", (
     const output = render(page.file);
     const docs = (page.layout ?? "docs") === "docs";
     const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
+    const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+    output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
+      if (!heading.hasAttribute("data-docs-heading")) return;
+      const original = sourceHeadings[index];
+      if (!original.querySelector(":scope > .wm-heading-anchor")) heading.querySelector(":scope > .wm-heading-anchor").remove();
+      heading.removeAttribute("data-docs-heading");
+      if (!original.hasAttribute("id")) heading.removeAttribute("id");
+      if (!original.classList.contains("wm-heading")) heading.classList.remove("wm-heading");
+      if (!original.hasAttribute("class")) heading.removeAttribute("class");
+    });
     assert.equal(output.window.document.querySelector(selector).innerHTML, source.window.document.querySelector(selector).innerHTML, page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
     if (docs) {
@@ -296,7 +306,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "inline"]);
+  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/page-outline.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
   assert.equal(adapters.hasAttribute("data-icons"), false);

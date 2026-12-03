@@ -10,7 +10,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Getting Started</span>
-          <h2 class="page-title">Installation &amp; Usage</h2>
+          <h1 class="page-title">Installation &amp; Usage</h1>
           <p class="page-lead">
             Add <code>@wintermuted/ui-theme</code> to any project in two steps: install the package
             and import the stylesheet. The theme ships as a single CSS file with design tokens and
@@ -28,7 +28,7 @@
         <!-- Install -->
           <p>Before integrating, check <a href="./supported-platforms.html">supported platforms and requirements</a>
             for package peers, native browser features, CSS/SSR setup and failure recovery.</p>
-          <h3>Install</h3>
+          <h2>Install</h2>
           <p>Install from npm:</p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
@@ -42,7 +42,7 @@
         <hr>
 
         <!-- Import the stylesheet -->
-          <h3>Import the Stylesheet</h3>
+          <h2>Import the Stylesheet</h2>
           <p>Import once at your app entry point. In a Vite / bundler project:</p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
@@ -56,7 +56,7 @@
         <hr>
 
         <!-- Dark mode -->
-          <h3>Dark Mode</h3>
+          <h2>Dark Mode</h2>
           <p>
             Dark tokens activate when the <code>data-theme="dark"</code> attribute is set on
             <code>document.documentElement</code>. Remove the attribute to restore light mode.
@@ -80,7 +80,7 @@ if (saved === 'dark') {
         <hr>
 
         <!-- Design tokens -->
-          <h3 id="theme-select">Light/dark/system selector without React</h3>
+          <h2 id="theme-select">Light/dark/system selector without React</h2>
           <p>The HTML equivalent of React ThemeSelect is a labeled native select. No ThemeProvider or React hook is needed.
             The initializer below follows the OS in System mode and persists explicit choices.
             It also synchronizes with other controls, such as this site's toolbar, that update the same storage key and root theme attribute.
@@ -100,7 +100,7 @@ if (saved === 'dark') {
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
             <pre class="code-block"><code class="language-javascript" data-demo-script="appearance-example"></code></pre>
           </div>
-          <h3>Design Tokens</h3>
+          <h2>Design Tokens</h2>
           <p>Try the <a href="./theme-playground.html">theme playground</a> to edit existing tokens
             in an isolated light/dark preview, inspect named contrast pairs and copy scoped overrides.</p>
           <p>
@@ -137,7 +137,7 @@ if (saved === 'dark') {
         <hr>
 
         <!-- Component classes -->
-          <h3>Component Classes</h3>
+          <h2>Component Classes</h2>
           <p>
             The stylesheet includes opt-in component classes. All classes ship with both a
             <code>wm-</code> prefixed alias and a short alias for convenience.
@@ -172,7 +172,7 @@ if (saved === 'dark') {
         <hr>
 
         <!-- Local development -->
-          <h3>Local Development</h3>
+          <h2>Local Development</h2>
           <p>
             To iterate on the theme without publishing to npm, use <code>npm link</code> to symlink
             the local package into a consumer project:

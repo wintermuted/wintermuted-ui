@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+
+test("page outlines support native fragments, keyboard, no-JS, dynamic updates and narrow layouts", { timeout: 120000 }, async () => {
+  const server = await createServer({
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await server.listen();
+    const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
+    browser = await chromium.launch();
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await context.route("https://**", route => route.fulfill({ body: "" }));
+    const page = await context.newPage(), failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    const visit = file => page.goto(`${base}${file}`, { waitUntil: "domcontentloaded" });
+    const assertClearTarget = async id => {
+      const bounds = await page.evaluate(id => ({
+        heading: document.getElementById(id).getBoundingClientRect().top,
+        header: document.querySelector(".docs-topbar").getBoundingClientRect().bottom,
+      }), id);
+      assert.ok(bounds.heading >= bounds.header, JSON.stringify(bounds));
+    };
+    const capture = async name => {
+      if (!process.env.WM_PAGE_OUTLINE_CAPTURE_DIR) return;
+      await mkdir(process.env.WM_PAGE_OUTLINE_CAPTURE_DIR, { recursive: true });
+      await page.screenshot({ path: join(process.env.WM_PAGE_OUTLINE_CAPTURE_DIR, `${name}.png`) });
+    };
+    await visit("installation.html#design-tokens");
+    await page.waitForFunction(() => document.getElementById("design-tokens").getBoundingClientRect().top < innerHeight);
+    await assertClearTarget("design-tokens");
+    const outline = page.getByRole("navigation", { name: "On this page", exact: true });
+    const install = outline.getByRole("link", { name: "Install", exact: true });
+    await install.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(new URL(page.url()).hash, "#install");
+    await assertClearTarget("install");
+    const permalink = page.getByRole("link", { name: "Link to Install", exact: true });
+    await permalink.focus();
+    assert.equal(await permalink.evaluate(node => getComputedStyle(node).position), "absolute");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.locator("#install").evaluate(node => node.contains(document.activeElement)), false);
+    await visit("installation.html");
+    await capture("installation-after");
+
+    await visit("react.html");
+    await outline.locator('a[href="#appearance"]').waitFor();
+    const ids = await page.locator("[data-docs-heading]").evaluateAll(nodes => nodes.map(node => node.id));
+    assert.equal(ids.length, new Set(ids).size);
+    assert.equal(await page.locator("#html-counterparts").count(), 1);
+    assert.equal(await page.locator("#searchable-selection").count(), 1);
+    assert.equal(await outline.getByRole("link", { name: "Connection lost" }).count(), 0, "Demo headings are excluded");
+    await page.evaluate(() => {
+      const reserved = document.createElement("div");
+      reserved.id = "duplicate";
+      document.body.append(reserved);
+      const section = document.createElement("section");
+      section.className = "react-doc-section";
+      section.id = "dynamic-outline-fixture";
+      section.innerHTML = '<h2>Duplicate</h2><h2>Duplicate</h2><h2 id="authored / fragment">A very long heading with an_unbroken_word_that_must_wrap_without_covering_the_document_or_keyboard_focus_in_a_narrow_layout</h2>';
+      document.querySelector(".docs-main").append(section);
+      document.dispatchEvent(new Event("wm-showcase-content"));
+    });
+    assert.deepEqual(await page.locator("#dynamic-outline-fixture h2").evaluateAll(nodes => nodes.map(node => node.id)),
+      ["duplicate-2", "duplicate-3", "authored / fragment"]);
+    assert.equal(await outline.locator('a[href="#authored%20%2F%20fragment"]').count(), 1);
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const bounds = await page.locator('[id="authored / fragment"]').boundingBox();
+      assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width, `${width}px long heading overflow`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const stable = outline.locator('a[href="#appearance"]');
+    await stable.focus();
+    await page.evaluate(() => {
+      for (let i = 0; i < 3; i++) document.dispatchEvent(new Event("wm-showcase-content"));
+    });
+    assert.equal(await stable.evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.locator("[data-page-outline]").count(), 1);
+    assert.deepEqual((await page.locator("[data-docs-heading]").evaluateAll(nodes => nodes.map(node => node.id))).slice(0, ids.length), ids);
+    await page.evaluate(() => {
+      document.getElementById("dynamic-outline-fixture").remove();
+      document.dispatchEvent(new Event("wm-showcase-content"));
+    });
+    assert.equal(await outline.locator('a[href="#duplicate-2"]').count(), 0);
+    await visit("react.html");
+    await outline.locator('a[href="#appearance"]').waitFor();
+    await capture("react-after");
+
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      assert.equal(await outline.isVisible(), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px document overflow`);
+      const link = outline.locator('a[href="#html-counterparts"]');
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await assertClearTarget("html-counterparts");
+      const target = page.locator("#html-counterparts");
+      const rect = await target.boundingBox();
+      assert.ok(rect.x >= 0 && rect.x + rect.width <= width);
+      await page.getByRole("link", { name: "Link to HTML/CSS counterparts", exact: true }).focus();
+      await capture(`react-narrow-${width}`);
+    }
+    assert.deepEqual(failures, []);
+    await context.close();
+
+    const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
+    await noJS.route("https://**", route => route.fulfill({ body: "" }));
+    const staticPage = await noJS.newPage();
+    await staticPage.goto(`${base}installation.html#theme-select`, { waitUntil: "domcontentloaded" });
+    assert.equal(await staticPage.getByRole("navigation", { name: "On this page" }).count(), 1);
+    assert.ok(await staticPage.locator("#theme-select").evaluate(node => node.getBoundingClientRect().top >= document.querySelector(".docs-topbar").getBoundingClientRect().bottom));
+    const staticLink = staticPage.locator('[data-page-outline] a[href="#dark-mode"]');
+    await staticLink.focus();
+    await staticPage.keyboard.press("Enter");
+    assert.equal(new URL(staticPage.url()).hash, "#dark-mode");
+    await noJS.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});

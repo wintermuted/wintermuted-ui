@@ -127,6 +127,33 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+### In-page navigation
+
+Documentation layouts emit an **On this page** navigation landmark and heading
+permalinks in the HTML, including Installation and React's static sections.
+Fragments work without JavaScript. The same `src/examples/page-outline.js`
+enhancer runs in the template and browser; `wm-showcase-content` refreshes the
+outline after dynamic sections mount (including the React showcase).
+
+Authored IDs and existing classic slug spellings are preserved. Missing IDs are
+generated against every ID in the document, with numeric collision suffixes;
+existing headings keep their IDs across refreshes. The outline includes page
+titles, direct main headings, and direct section headings in `.docs-section`
+and `.react-doc-section`, not headings inside component demos or dialogs.
+Use `data-page-heading` to explicitly include another documentation heading.
+Do not use it on demo controls or hidden content.
+
+The theme's `.wm-heading` / `.wm-heading-anchor` styles own permalink appearance;
+showcase CSS owns the outline rail, wrapping, fragment clearance and responsive
+layout. The native disclosure remains inline on narrow screens, with a bounded
+scrollable list that does not overlay the document. Links use native fragment
+navigation: no scrollspy, scripted scrolling or focus trap is installed.
+Historical release archives retain their original navigation.
+
+Source checks: `node --test tests/page-outline.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/page-outline.test.js` (ephemeral
+Vite server and isolated headless Chromium; no build required).
+
 ### Documentation version navigation
 
 The header selects documentation, not GitHub release pages. It reads this copy's

@@ -1,4 +1,4 @@
-import React, { createElement as h, useState } from "react";
+import React, { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter,
@@ -14,13 +14,13 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 const storageKey = "wintermuted:react-showcase:theme";
 initTheme({ storageKey });
-const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h3", null, title), ...children);
+const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h2", null, title), ...children);
 
 function FormToolkit() {
   const [volume, setVolume] = useState(25);
   const [saved, setSaved] = useState("");
   return h("section", { className: "react-doc-section", id: "form-toolkit" },
-    h("h3", null, "Form toolkit"),
+    h("h2", null, "Form toolkit"),
     h("p", null, "Native fields keep keyboard behavior, form values and reset. Your application owns validation and controlled state."),
     h("form", {
       onSubmit: event => {
@@ -170,6 +170,9 @@ function ReusableControls() {
 }
 
 function Showcase() {
+  useEffect(() => {
+    document.dispatchEvent(new Event("wm-showcase-content"));
+  }, []);
   const [dialog, setDialog] = useState(false);
   const [nestedDialog, setNestedDialog] = useState(false);
   const [message, setMessage] = useState("Choose an action to see feedback.");
@@ -196,7 +199,7 @@ function Showcase() {
         h(Badge, { tone: "success" }, "Live"), h(Badge, { tone: "warning" }, "Delayed"),
         h(Badge, { tone: "danger" }, "Cancelled"), h(Spinner, { label: "Fetching arrivals" })),
       h(ProgressBar, { value: 65, label: "Refresh progress" })),
-    h("section", { className: "react-doc-section", id: "searchable-selection" }, h("h3", null, "Fields"),
+    h("section", { className: "react-doc-section", id: "searchable-selection" }, h("h2", null, "Fields"),
       h("div", { className: "react-demo-fields" },
         h(FieldGroup, { label: "Stop name", hint: "Enter part of a stop name." }, h(Input, { placeholder: "e.g. Main Street" })),
         h(FieldGroup, { label: "Direction" }, h(Select, null,
