@@ -4,17 +4,29 @@ Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
 [consumer agent guide](./AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
+Use this component when React owns a diagram: it handles initialization, prop
+updates and cleanup. Use `@wintermuted/ui-mermaid` for non-React targets or
+advanced Mermaid configuration. Do not manually render into component-owned DOM.
+
+Prefer the default entry for a shared application-owned Mermaid installation.
+"External" means the adapter and Mermaid are not embedded in our package; your
+application's bundler can still bundle them. Choose `/bundled` for a prebuilt
+vendor-inclusive module, not a script-tag global. Neither mode requires core
+`ui-react`, a ThemeProvider, or theme CSS.
+
 ## External vendor (default)
 
 ```sh
-npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid react react-dom
+npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 react react-dom
 ```
 
 ```tsx
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 
-<MermaidDiagram label="Build pipeline" theme="light"
-  source={"flowchart LR\n Source --> Package"} />;
+export function BuildPipeline() {
+  return <MermaidDiagram label="Build pipeline" theme="light"
+    source={"flowchart LR\n Source --> Package"} />;
+}
 ```
 
 The default ESM imports the framework-neutral renderer and leaves Mermaid
@@ -28,6 +40,11 @@ npm install @wintermuted/ui-react-mermaid react react-dom
 
 ```tsx
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
+
+export function BuildPipeline() {
+  return <MermaidDiagram label="Build pipeline" theme="light"
+    source={"flowchart LR\n Source --> Package"} />;
+}
 ```
 
 The prebundled ESM includes the renderer, Mermaid and transitive runtimes/notices,
@@ -41,6 +58,7 @@ bundles cannot coordinate global Mermaid configuration with one another.
 Required props: `source: string`, `label: string` (accessible image name).
 Optional `theme: "light" | "dark"` defaults to light; pass the application's
 resolved appearance explicitly. No core React theme provider is required.
+`"system"` is not a diagram theme: resolve it to light/dark in your application.
 `onRender()` runs after a current diagram succeeds. `onError(error: Error)`
 reports current failures, alongside a visible alert and readable source.
 Native figure attributes are forwarded except children/raw HTML/native onError.

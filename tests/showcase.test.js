@@ -56,6 +56,32 @@ test("every React component has a registered HTML counterpart or explicit contex
   dom.window.close();
 });
 
+test("optional React runtime install and usage samples match the package README recipes", () => {
+  const dom = render("react-runtimes.html");
+  try {
+    for (const name of ["lucide", "prism", "mermaid"]) {
+      const markdown = readFileSync(new URL(`../packages/ui-react-${name}/README.md`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+      for (const [mode, heading] of [["external", "External vendor (default)"], ["bundled", "Vendor included"]]) {
+        const start = markdown.indexOf(`## ${heading}\n`);
+        assert.ok(start >= 0, `${name}: missing ${heading} recipe`);
+        const end = markdown.indexOf("\n## ", start + 1);
+        const recipe = markdown.slice(start, end < 0 ? undefined : end);
+        const command = recipe.match(/```sh\n([\s\S]*?)```/);
+        const example = recipe.match(/```tsx\n([\s\S]*?)```/);
+        assert.ok(command && example, `${name}: ${mode} needs an install and a complete TSX example`);
+        const section = dom.window.document.getElementById(`${name}-${mode}`);
+        assert.ok(section, `${name}: missing ${mode} showcase section`);
+        const samples = section.parentElement.querySelectorAll("pre code");
+        assert.equal(samples.length, 2);
+        assert.equal(samples[0].textContent.trim(), command[1].trim(), `${name}: ${mode} install`);
+        assert.equal(samples[1].textContent.trim(), example[1].trim(), `${name}: ${mode} usage`);
+      }
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("vanilla demo pages retain scoped roots, copyable sample slots and standalone script ordering", () => {
   for (const page of site.pages) {
     const dom = render(page.file);

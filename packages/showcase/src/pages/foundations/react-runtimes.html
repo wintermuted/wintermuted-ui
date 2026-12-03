@@ -11,24 +11,165 @@
         <h1>Optional React runtimes</h1>
         <p>Install icons, highlighting and diagrams independently. Core React includes none of these vendors.</p>
       </header>
+      <p><strong>Not yet published:</strong> these six new runtime and React-runtime packages are source contracts.
+        The npm commands below become usable after publication. This working workspace demo is not registry-availability evidence.</p>
+      <h2>Choose who owns rendering</h2>
+      <p>Use the React components below inside a React tree. They handle initialization, prop updates and cleanup;
+        core <code>@wintermuted/ui-react</code> and its ThemeProvider are not required.
+        Do not also run DOM adapters over component-owned content.</p>
+      <p>For plain HTML, another framework or advanced application-managed rendering, use the framework-neutral
+        <a href="./icons.html">Lucide icon adapter</a>,
+        <a href="./code-block.html">Prism highlighter</a> or
+        <a href="./mermaid.html">Mermaid renderer</a>.
+        Their vendor-inclusive classic scripts are separate from the React ESM entries below.</p>
       <h2>Choose dependency ownership</h2>
-      <p>The default ESM entry uses separately installed peers, allowing shared runtimes and selected-icon tree shaking.
-        Import from <code>/bundled</code> to include the vendor runtime without installing its peer.
-        React stays external in both cases; these are module imports, not script-tag globals.</p>
-      <div class="code-sample" data-lang="tsx"><pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
+      <p><strong>Default package-root imports</strong> use separately installed adapter/vendor peers.
+        Prefer them for shared runtimes and selected-icon tree shaking.
+        External means external to our package, <strong>not necessarily excluded from your application's final bundle</strong>:
+        your bundler decides whether to bundle or externalize those dependencies.</p>
+      <p><strong>Imports ending in <code>/bundled</code></strong> use prebuilt ESM containing the vendor and any underlying adapter.
+        No separate adapter/vendor install is needed. React remains external, CSS loading stays explicit,
+        and these are module imports, not script-tag globals. Use one entry per integration to avoid duplicate runtimes;
+        you may choose different entries for different integrations.</p>
+
+      <section aria-labelledby="lucide-usage">
+        <h2 id="lucide-usage">Lucide icons</h2>
+        <p>Render trusted icon definitions as React-owned SVG. Icons inherit <code>currentColor</code> and need no theme CSS.
+          Decorative icons need no label; meaningful images need an accessible name, and icon-only buttons need a button label.
+          See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-lucide/README.md">LucideIcon contract</a>.</p>
+        <div class="react-runtime-transports">
+          <section aria-labelledby="lucide-external">
+            <h3 id="lucide-external">External dependencies (default)</h3>
+            <p>Install the supported Lucide peer and import only the icons you need.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Lucide install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-lucide lucide@0.475 react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Lucide example">Copy</button>
+              <pre class="code-block"><code>import { Sun } from "lucide";
+import { LucideIcon } from "@wintermuted/ui-react-lucide";
+
+export function DaylightIcon() {
+  return &lt;LucideIcon icon={Sun} aria-label="Daylight" width={20} height={20} /&gt;;
+}</code></pre>
+            </div>
+          </section>
+          <section aria-labelledby="lucide-bundled">
+            <h3 id="lucide-bundled">Vendor included</h3>
+            <p>No separate Lucide install. This entry includes the full catalog, not just the selected icon.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Lucide install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-lucide react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Lucide example">Copy</button>
+              <pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
+
+export function DaylightIcon() {
+  return &lt;LucideIcon icon={icons.Sun} aria-label="Daylight" width={20} height={20} /&gt;;
+}</code></pre>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="prism-usage">
+        <h2 id="prism-usage">Prism code blocks</h2>
+        <p>Pass <code>source</code> and <code>language</code>; highlighting updates after mounting.
+          Unknown languages remain plain text. Failures retain readable source and display an alert.
+          Load theme and syntax CSS once at the application entry.
+          See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">PrismCodeBlock contract</a>.</p>
+        <div class="react-runtime-transports">
+          <section aria-labelledby="prism-external">
+            <h3 id="prism-external">External dependencies (default)</h3>
+            <p>Install the framework-neutral adapter and its supported Prism peer.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Prism install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.29.0 @wintermuted/ui-theme react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Prism example">Copy</button>
+              <pre class="code-block"><code>import "@wintermuted/ui-theme/index.css";
+import "@wintermuted/ui-prism/styles/prism.css";
+import { PrismCodeBlock } from "@wintermuted/ui-react-prism";
+
+export function HighlightedCode() {
+  return &lt;PrismCodeBlock language="typescript" source="const answer: number = 42;" /&gt;;
+}</code></pre>
+            </div>
+          </section>
+          <section aria-labelledby="prism-bundled">
+            <h3 id="prism-bundled">Vendor included</h3>
+            <p>No separate adapter or Prism install. Keep the theme and load syntax CSS from the React package.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Prism install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-theme react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Prism example">Copy</button>
+              <pre class="code-block"><code>import "@wintermuted/ui-theme/index.css";
+import "@wintermuted/ui-react-prism/styles/prism.css";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism/bundled";
-import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";</code></pre></div>
-      <p>Load styles explicitly. Bundled Prism includes a copy of the canonical token stylesheet at
-        <code>@wintermuted/ui-react-prism/styles/prism.css</code>.
-        Bundled icons include the full registry; prefer selected external imports for smaller applications.</p>
-      <p>Package contracts:
-        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-lucide/README.md">Lucide</a>,
-        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">Prism</a>,
-        <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-mermaid/README.md">Mermaid</a>.
-        These packages must be published before registry install commands are usable.</p>
+
+export function HighlightedCode() {
+  return &lt;PrismCodeBlock language="typescript" source="const answer: number = 42;" /&gt;;
+}</code></pre>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="mermaid-usage">
+        <h2 id="mermaid-usage">Mermaid diagrams</h2>
+        <p>Provide diagram <code>source</code> and a required accessible <code>label</code>.
+          Pass your application's resolved <code>"light"</code> or <code>"dark"</code> appearance, not <code>"system"</code>;
+          the default is light. No theme CSS is required. Source or appearance changes rerender the diagram,
+          with strict security, cleanup and readable error/source fallbacks.
+          See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-mermaid/README.md">MermaidDiagram contract</a>.</p>
+        <div class="react-runtime-transports">
+          <section aria-labelledby="mermaid-external">
+            <h3 id="mermaid-external">External dependencies (default)</h3>
+            <p>Install the framework-neutral renderer and its Mermaid peer.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Mermaid install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Mermaid example">Copy</button>
+              <pre class="code-block"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
+
+export function BuildPipeline() {
+  return &lt;MermaidDiagram label="Build pipeline" theme="light"
+    source={"flowchart LR\n Source --&gt; Package"} /&gt;;
+}</code></pre>
+            </div>
+          </section>
+          <section aria-labelledby="mermaid-bundled">
+            <h3 id="mermaid-bundled">Vendor included</h3>
+            <p>No separate renderer or Mermaid install. The React component's API is unchanged.</p>
+            <div class="code-sample" data-lang="shell">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Mermaid install command">Copy</button>
+              <pre class="code-block"><code>npm install @wintermuted/ui-react-mermaid react react-dom</code></pre>
+            </div>
+            <div class="code-sample" data-lang="tsx">
+              <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Mermaid example">Copy</button>
+              <pre class="code-block"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
+
+export function BuildPipeline() {
+  return &lt;MermaidDiagram label="Build pipeline" theme="light"
+    source={"flowchart LR\n Source --&gt; Package"} /&gt;;
+}</code></pre>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <h2>Try the external-peer components</h2>
       <p>Edit either source to exercise updates. Diagrams follow this page's appearance choice;
-        invalid diagrams retain source and display an error.</p>
+        invalid diagrams retain source and display an error. These live examples use the default imports,
+        not <code>/bundled</code>. For Prism and Mermaid, both entries show escaped source during SSR;
+        highlighting and SVG diagram rendering begin after mounting. Lucide SVG also renders on the server.</p>
       <div id="react-runtimes"></div>
     </main>
     <!-- site:docs-close -->

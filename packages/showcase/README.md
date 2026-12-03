@@ -82,7 +82,13 @@ and unsupported import syntax rather than silently omitting dependencies.
 and `ui-react-mermaid` components with editable source and appearance updates.
 `src/examples/react-runtime-examples.tsx` is shared with Storybook, not copied.
 Their default entries use external peers; `/bundled` embeds vendors, never
-React. The package README guides document both installs and explicit CSS.
+React. External means external to the published package, not necessarily to
+the application's final bundle. The page pairs complete external and bundled
+installs/imports for each component, distinguishes React ownership from explicit
+DOM adapters, and explains CSS, accessible names and diagram appearance.
+Its live examples use the default external-peer entries; the package READMEs
+remain the complete API contracts. Source installation commands are explicitly
+marked as unavailable until these six new packages are published.
 
 Icons, syntax highlighting, and diagrams consume `@wintermuted/ui-lucide`,
 `@wintermuted/ui-prism`, and `@wintermuted/ui-mermaid`. Their upstream runtime

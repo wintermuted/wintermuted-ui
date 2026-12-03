@@ -23,6 +23,12 @@ Icons, syntax highlighting and diagrams are also opt-in:
 vendor-inclusive `/bundled` entry; React stays external. None is a dependency or
 re-export of core. See the [optional React runtime examples](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
 and each package README for installation and stylesheet requirements.
+Prefer default imports to share dependencies or tree-shake selected icons.
+"External" means our package does not embed the vendor; your application's
+bundler can still include it. Choose `/bundled` for prebuilt vendor-inclusive
+ESM, not a script-tag global. Each wrapper handles initialization, updates and
+cleanup without requiring core `ui-react` or its ThemeProvider. The six new
+runtime/React-runtime packages are not yet published.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
 confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/recipes.md).

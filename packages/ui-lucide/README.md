@@ -5,6 +5,13 @@ Lucide. No React, implicit CSS, startup scan, or vendor download is required.
 
 See the [consumer agent guide](./AGENTS.md) for integration boundaries.
 
+Use this adapter when your application owns explicit DOM enhancement. In a
+React tree, prefer the separately installed
+[`@wintermuted/ui-react-lucide` component](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-lucide/README.md),
+which owns SVG rendering and updates. Do not enhance component-owned DOM.
+The six new runtime/React-runtime packages are not yet published; the installation
+examples below describe intended use after publication.
+
 ## npm
 
 ```sh
@@ -34,6 +41,11 @@ Decorative icons default to `aria-hidden="true"` and `focusable="false"`. Label
 the containing button/link, not its decorative icon. Meaning-bearing standalone
 icons need `aria-label` or `aria-labelledby`; these get `role="img"` by default.
 Keyboard behavior and accessible control names remain application-owned.
+
+The npm entry leaves Lucide external to this package, not necessarily to your
+application's final bundle: your bundler decides. The classic script below
+already includes the vendor; it is different from the React package's
+vendor-inclusive `/bundled` ESM entry.
 
 ## Standalone scripts
 

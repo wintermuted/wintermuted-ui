@@ -78,6 +78,46 @@ Open `http://127.0.0.1:6006`. [Storybook](packages/storybook/README.md) covers a
 
 ## Package usage
 
+### Choose the integration
+
+Icons, highlighting and diagrams are optional. Neither the CSS theme nor core
+`ui-react` installs or re-exports these integrations.
+
+| Need | React-owned rendering and cleanup | Explicit DOM/JavaScript API, without React |
+| --- | --- | --- |
+| Icons | [`ui-react-lucide`: `LucideIcon`](packages/ui-react-lucide/README.md) | [`ui-lucide`: `enhanceIcons`](packages/ui-lucide/README.md) |
+| Code highlighting | [`ui-react-prism`: `PrismCodeBlock`](packages/ui-react-prism/README.md) | [`ui-prism`: `initPrism`](packages/ui-prism/README.md) |
+| Diagrams | [`ui-react-mermaid`: `MermaidDiagram`](packages/ui-react-mermaid/README.md) | [`ui-mermaid`: `createMermaidRenderer`](packages/ui-mermaid/README.md) |
+
+All package names above use the `@wintermuted/` scope. Use the React components
+inside React trees; they manage updates and cleanup. Use the framework-neutral
+adapters for plain HTML, other frameworks, or application-managed rendering.
+Do not let both APIs modify the same DOM subtree.
+
+### Choose dependency ownership
+
+For each optional React integration, choose one entry:
+
+| Entry | Install | Prefer when |
+| --- | --- | --- |
+| Package root, such as `@wintermuted/ui-react-lucide` | The component plus its documented adapter/vendor peers | Sharing dependencies or tree-shaking selected Lucide icons. |
+| `/bundled`, such as `@wintermuted/ui-react-lucide/bundled` | The component; no separate adapter/vendor install | You want a prebuilt vendor-inclusive module. Bundled Lucide includes the full catalog. |
+
+**External does not mean excluded from your application's final bundle.** The
+default entry leaves dependencies for your application bundler to resolve,
+bundle or externalize. `/bundled` includes them in our distributed JavaScript.
+Both are ESM imports, not classic script globals; neither includes React or
+injects CSS. Follow each README's complete installation and stylesheet example.
+Use one entry per integration to avoid duplicate runtimes; different integrations
+may use different entries.
+
+The six runtime packages are not yet published. The commands in their source
+guides describe intended post-publication use, not current registry availability.
+For working React examples and both installation modes, see the
+[optional React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html).
+
+### Framework-neutral delivery
+
 The optional [Lucide](packages/ui-lucide/README.md),
 [Prism](packages/ui-prism/README.md), and [Mermaid](packages/ui-mermaid/README.md)
 adapters support npm and self-contained classic scripts without adding vendor
@@ -86,11 +126,18 @@ of npm availability; verify publication before migrating external applications.
 Load CSS and initialize explicitly. See each package's consumer guide for peers,
 standalone globals, local assets, and failure handling.
 
-The existing local-link helper remains CSS-only. For runtime adapters, consume
+### Local consumption
+
+The existing local-link helper remains CSS-only. For runtime adapters and their
+optional React components, consume
 the compiled `dist/packages/ui-*` output downloaded from CI, never a link to the
-TypeScript source workspace. Link/install that staged directory and provide its
-declared upstream peer; copy its `standalone` directory intact for plain HTML.
+TypeScript source workspace. Link/install that staged directory and install the
+documented adapter/vendor peers for a default entry; `/bundled` does not need
+those peers. For framework-neutral classic scripts, copy the `standalone`
+directory intact for plain HTML.
 Local builds, lint and typechecks remain CI-owned.
+
+### Theme and core React
 
 For complete external application baselines, copy a [minimal consumer starter](starters/README.md)
 for CSS-only, client React, or Node SSR. Each includes its own entry files and

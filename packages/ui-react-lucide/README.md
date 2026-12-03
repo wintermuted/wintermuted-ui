@@ -4,17 +4,28 @@ Optional React icons, independent of core `ui-react`. Read the packaged
 [consumer agent guide](./AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
+Use this component when React owns the icon's DOM. For plain HTML or explicit
+placeholder enhancement, use `@wintermuted/ui-lucide` instead; do not enhance
+the same SVG subtree with both APIs.
+
+Prefer the default entry for selected-icon tree shaking or an existing shared
+Lucide dependency. "External" means Lucide is not embedded in our package;
+your application's bundler can still bundle it. Choose `/bundled` for a prebuilt
+module with the full catalog, not for a smaller bundle or a script-tag global.
+
 ## External vendor (default)
 
 ```sh
-npm install @wintermuted/ui-react-lucide lucide react react-dom
+npm install @wintermuted/ui-react-lucide lucide@0.475 react react-dom
 ```
 
 ```tsx
 import { Sun } from "lucide";
 import { LucideIcon } from "@wintermuted/ui-react-lucide";
 
-<LucideIcon icon={Sun} aria-label="Daylight" width={20} height={20} />;
+export function DaylightIcon() {
+  return <LucideIcon icon={Sun} aria-label="Daylight" width={20} height={20} />;
+}
 ```
 
 The default ESM keeps Lucide external. A bundler can tree-shake unused icons.
@@ -29,7 +40,9 @@ npm install @wintermuted/ui-react-lucide react react-dom
 ```tsx
 import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
 
-<LucideIcon icon={icons.Sun} aria-label="Daylight" />;
+export function DaylightIcon() {
+  return <LucideIcon icon={icons.Sun} aria-label="Daylight" width={20} height={20} />;
+}
 ```
 
 The prebundled ESM includes the full icon catalog and its notices, not React.
