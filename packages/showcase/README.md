@@ -93,6 +93,60 @@ The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
 
+## Unified reference pilots
+
+`reference-button.html`, `reference-field-group.html`, `reference-dialog.html`
+and `reference-multi-select.html` are additive, server-rendered reference pages.
+Existing category filenames, component Markdown and catalog JSON/Markdown
+endpoints remain stable. Discovery and the sidebar link to the pilots.
+`component-reference.mjs` builds one section model for HTML and Markdown:
+selection intent, imports/CSS, runnable HTML/React examples, API, styling
+hooks/states, keyboard/accessibility, limitations, alternatives and Storybook.
+The existing Vite site transform uses that model in both dev and production;
+the reference works without client rendering except for the live React example.
+
+The catalog's existing Babel parser now exposes `props.explicit` in addition
+to its unchanged `props.required` projection. It retains all explicit library
+properties, requiredness, types/callbacks and type-source `@default` annotations.
+A missing annotation renders **Unknown (not documented)**; optional does not
+mean false, undefined or a Storybook arg. Inherited native attributes and the
+MultiSelect vendor alias are linked, not flattened. MultiSelect has no explicit
+wrapper-defined properties; its documented adapter defaults remain in its README.
+Unsupported members, computed names, signatures, inheritance or changed vendor
+delegation fail generation rather than emitting plausible partial APIs.
+
+README `reference: ComponentName` markers own supported styling hooks,
+keyboard obligations and limitations; the normal contract row/section still
+owns behavior. Generated IDs, unlisted selectors and vendor internals are not
+public hooks. Complete `src/examples/reference/*Example.tsx` files import public
+packages and supply both running examples and displayed source. HTML links lead
+to existing category examples; CSS overlay anatomy is explicitly not native
+Dialog behavior, and no searchable HTML-only MultiSelect is claimed.
+
+### Extend the template
+
+1. Add the component's three marked README sections using the pilot headings,
+   and document verified defaults with `@default` on its canonical prop members.
+2. Add a public-import `ComponentExample.tsx` module and a `referenceGuidance`
+   record in `component-catalog-data.mjs` selecting its filename/example/HTML link.
+   Do not add a prop or default table to that record.
+3. Add/register an HTML shell with the component-reference marker and existing
+   example entry/style imports; add its navigation link. The renderer needs no
+   component-specific branch.
+4. Extend focused parser/source checks and the isolated headless reference
+   browser checks. Inspect before/after evidence without regenerating baselines.
+
+Identity and package versions come from the same documentation catalog. Relative
+links preserve production/preview prefixes; all generated source URLs use the
+recorded revision. Sealed releases replace live Storybook with pinned source.
+Release sealing replaces only the marked reference article in already-built
+HTML, preserving the compiled example assets and surrounding site shell.
+The four pilots are the rollout boundary; other component guides keep their
+existing shape. See [ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md).
+
+Source checks: `node --test scripts/component-catalog.test.mjs scripts/agent-docs.test.mjs tests/showcase.test.js scripts/api-report.test.mjs`.
+Browser checks: `node --test browser-tests/component-reference.test.js`.
+
 ## Optional runtime integrations
 
 `react-runtimes.html` demonstrates the public `ui-react-lucide`, `ui-react-prism`,

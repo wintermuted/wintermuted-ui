@@ -147,6 +147,83 @@ They are transferred from the tested staging contracts in
 game-specific adapters were not transferred. Existing Tabs, Dialog and Menu APIs are unchanged.
 Public option/props interfaces are exported from the main barrel and emitted as declarations by CI.
 
+### Unified reference pilots
+
+The showcase's generated Button, FieldGroup and Dialog references combine these
+contracts with all explicit TypeScript props, documented `@default` values and
+runnable examples. Unknown defaults are displayed as unknown, not inferred from
+optional props or Storybook args. Inherited native attributes stay linked to
+React/native documentation and installed declarations, not an exhaustive table.
+The [showcase contributor guide](../showcase/README.md#unified-reference-pilots)
+describes the generation and extension path.
+
+<!-- reference: Button -->
+#### Styling hooks and states
+
+Use the documented `variant`, `size`, `className` and `style` APIs with theme
+tokens. The theme's button classes support CSS-only HTML; neutral and shape
+modifiers are CSS choices, not extra React variant values. Native `disabled`,
+hover and focus-visible states retain button semantics. Inner icon markup is
+incidental, not a supported styling slot.
+
+#### Keyboard and accessibility
+
+Tab focuses an enabled button; Enter and Space activate it. Keep a visible
+focus indicator and supply an accessible name when the content is only an icon.
+
+#### Limitations
+
+Button performs no persistence, routing or asynchronous state management.
+It renders a native button, not a polymorphic link. Use a native anchor for
+navigation. The native `type` defaults to button; select submit explicitly.
+<!-- /reference: Button -->
+
+<!-- reference: FieldGroup -->
+#### Styling hooks and states
+
+Use `className` and `style` on the wrapper with theme tokens. The documented
+`.wm-field`, `.wm-field-label`, `.wm-field-hint` and `.wm-field-error` hooks
+support scoped styling. Error content sets the child's `aria-invalid` state;
+disabled state belongs to the child control. Other descendant selectors and
+generated IDs are implementation details, not styling hooks.
+
+#### Keyboard and accessibility
+
+FieldGroup adds no keyboard interaction. The child keeps its native keyboard
+behavior and must forward ID and ARIA props. Use group label mode for a
+RadioGroup rather than label-for on a fieldset. Error announcement policy
+belongs to the application; hint and error can both describe the control.
+
+#### Limitations
+
+Exactly one React control element is required. FieldGroup does not validate,
+submit, or store field values. It cannot repair custom controls that discard
+the supplied association props.
+<!-- /reference: FieldGroup -->
+
+<!-- reference: Dialog -->
+#### Styling hooks and states
+
+Use `className` and `style` on `.wm-dialog`, the documented
+`.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including
+`--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states
+are managed by Dialog. Do not depend on generated title IDs or the internal
+close button's DOM arrangement.
+
+#### Keyboard and accessibility
+
+Opening moves focus into the native modal; Tab and Shift+Tab wrap inside it.
+Escape requests controlled closure. Supply a title, update open to false in
+onClose, and keep a surviving opener for focus restoration. Name and wire
+custom close actions.
+
+#### Limitations
+
+Native modal dialog support is required; CSS overlays are not a fallback.
+The application owns controlled open state, confirmation side effects and
+recovery from failed requests. Closing does not itself save or delete data.
+<!-- /reference: Dialog -->
+
 ### Direction and contrast
 
 Use native `dir` on Tabs or a containing element (including the document).

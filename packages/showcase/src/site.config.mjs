@@ -56,11 +56,16 @@ export const site = {
     { file: "toast.html", source: "feedback/toast.html", label: "Toast" },
     { file: "icons.html", source: "utilities/icons.html", label: "Icons", profile: "icons" },
     { file: "components.html", source: "foundations/components.html", label: "Find a Component" },
+    { file: "reference-button.html", source: "references/button.html", label: "Button Reference", profile: "icons" },
+    { file: "reference-field-group.html", source: "references/field-group.html", label: "FieldGroup Reference", profile: "icons" },
+    { file: "reference-dialog.html", source: "references/dialog.html", label: "Dialog Reference", profile: "icons" },
+    { file: "reference-multi-select.html", source: "references/multi-select.html", label: "MultiSelect Reference", profile: "icons" },
     { file: "layout-example-app-shell.html", source: "layouts/examples/layout-example-app-shell.html", label: "App Shell Mock Page", title: "App Shell Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
     { file: "layout-example-sidebar.html", source: "layouts/examples/layout-example-sidebar.html", label: "Sidebar Workspace Mock Page", title: "Sidebar Workspace Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
+    { label: "Reference Pilots", items: ["reference-button.html", "reference-field-group.html", "reference-dialog.html", "reference-multi-select.html"] },
     { label: "Foundations", items: ["index.html", "components.html", "projects.html", "installation.html", "supported-platforms.html", "theme-playground.html", "customization.html", "react.html", "react-runtimes.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
     { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
     { label: "Navigation and Structure", items: [

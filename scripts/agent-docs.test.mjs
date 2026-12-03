@@ -129,7 +129,7 @@ test("the index and component guides have resolvable Markdown links at productio
   for (const [filename, content] of files) {
     for (const [, target] of content.matchAll(/\]\(([^)]+)\)/g)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) continue;
-      if (target.startsWith("../../storybook/?path=/story/")) continue;
+      if (/^(?:\.\.\/)+storybook\/\?path=\/story\//.test(target)) continue;
       const path = posix.normalize(posix.join(posix.dirname(filename), target.split("#")[0]));
       assert.ok(files.has(path) || site.pages.some(page => page.file === path), `${filename} links to missing ${path}`);
       for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/",

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
+import { referenceMarkdown, referenceSections } from "./component-reference.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -151,10 +152,16 @@ ${related.length ? `\nRelated exports in this contract: ${related.map((other) =>
     }
   }
   catalog.referenceNotice = referenceNotice.slice(2);
+  for (const entry of catalog.components.filter(entry => entry.reference)) {
+    entry.reference.sections = referenceSections(root, entry, identity);
+    files.set(`agent-docs/components/${entry.name}.md`,
+      `${referenceNotice}\n\n${referenceMarkdown(entry, entry.reference.sections, identity)}`);
+  }
   files.set("agent-docs/component-catalog.json", `${JSON.stringify(catalog, null, 2)}\n`);
   files.set("agent-docs/component-catalog.md", `${referenceNotice}\n\n${catalogMarkdown(catalog)}`);
   files.set("agent-docs/css-imports.md", `${referenceNotice}\n\n${cssImportsMarkdown(catalog)}`);
-  for (const { name, css } of catalog.components) {
+  for (const { name, css, reference } of catalog.components) {
+    if (reference) continue;
     const filename = `agent-docs/components/${name}.md`;
     files.set(filename, `${files.get(filename)}\n## Selection and dependencies\n\n[Catalog entry](../component-catalog.md#${name.toLowerCase()}) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
 
@@ -193,6 +200,8 @@ ${guides.map(([name, , description]) => `- [${description}](./agent-docs/${name}
 ## Components
 
 Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
+
+Unified reference pilots: ${catalog.components.filter(entry => entry.reference).map(entry => `[${entry.name}](./${entry.reference.file})`).join(", ")}. Each uses the same structure and canonical props/contracts.
 
 ${componentLinks.join("\n")}
 
