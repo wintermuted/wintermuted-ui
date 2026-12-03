@@ -73,7 +73,7 @@ The example reuses the existing success family for a review workspace's accent
 instead of introducing a palette. Layout and surface CSS remain application-owned.
 Load this stylesheet after the theme:
 
-[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/showcase/src/examples/customization/customization.css)
+[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/showcase/src/examples/customization/customization.css)
 
 ```css
 .review-workspace {
@@ -129,7 +129,7 @@ Use an instance style for a truly local adjustment, such as this link's radius.
 Use a named application class when the treatment should be reused or needs
 pseudo-classes. Keep the underlying `wm-*` class and semantics:
 
-[HTML example source](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/showcase/src/examples/customization/customization.html)
+[HTML example source](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/showcase/src/examples/customization/customization.html)
 
 ```html
 <section class="review-workspace" data-density="comfortable" aria-label="HTML review workspace">
@@ -148,12 +148,11 @@ destination in your application. It is not a fake save action. Disabled uses the
 attribute, not just opacity. In React, import the public component and pass
 native props; do not copy its implementation:
 
-[React example source](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/showcase/src/examples/customization/CustomizationExample.tsx)
+[React example source](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/showcase/src/examples/customization/CustomizationExample.tsx)
 
 ```tsx
 import { useState } from "react";
 import { Button } from "@wintermuted/ui-react";
-import "@wintermuted/ui-theme/index.css";
 import "./customization.css";
 
 export function CustomizationExample() {
@@ -182,8 +181,10 @@ export function CustomizationExample() {
 
 The toggle is local demonstration state, not a saved preference or backend
 operation. Its stable accessible name and `aria-pressed` expose that state;
-CSS only styles it. Import the shared CSS above as `./customization.css` for
-either example. Mount the exported React example in your normal application root.
+CSS only styles it. Choose aggregate or modular theme imports once at your
+application entry; the React example intentionally does not choose for you.
+Save the shared CSS above as `./customization.css` for either example.
+Mount the exported React example in your normal application root.
 
 ## Cascade and component states
 
@@ -216,7 +217,7 @@ for coverage and exclusions.
 Choose document appearance with `data-theme="dark"` on `<html>`; removing it
 restores the root's light defaults. CSS does not persist preferences or follow
 the OS by itself. Use the existing [React theme preferences and SSR guide](./react.md#theme-preferences-and-ssr)
-and [SSR starter](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/starters/README.md) for initialization before CSS, consistent
+and [SSR starter](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/starters/README.md) for initialization before CSS, consistent
 storage keys, hydration, and CSP nonce/external-script handling. Inline example
 styles are optional: move them into application classes when your CSP disallows
 style attributes. Do not add a second document-level ThemeProvider for a subtree.
@@ -259,9 +260,9 @@ for design-tool interchange; CSS remains authoritative and generated exports
 are not reverse synchronization or automatic Figma variables.
 
 For existing visual foundations, open the sibling Storybook **Foundations**
-pages. Their source references are [Semantic colors](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/storybook/src/foundations/SemanticColors.mdx),
-[Token usage](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/storybook/src/foundations/TokenUsage.mdx),
-[Spacing](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/storybook/src/foundations/Spacing.mdx), and
-[Density](https://github.com/wintermuted/wintermuted-ui/blob/8e60ce3665d5663c3070f7b5111afacfc38243bb/packages/storybook/src/foundations/Density.mdx). Live Storybook is
+pages. Their source references are [Semantic colors](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/storybook/src/foundations/SemanticColors.mdx),
+[Token usage](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/storybook/src/foundations/TokenUsage.mdx),
+[Spacing](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/storybook/src/foundations/Spacing.mdx), and
+[Density](https://github.com/wintermuted/wintermuted-ui/blob/ba85cb21e3cd49183451567e25b474d7b5bde755/packages/storybook/src/foundations/Density.mdx). Live Storybook is
 source documentation, not archived release proof; sealed documentation copies
 should use these pinned source references.

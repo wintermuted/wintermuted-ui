@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `8e60ce3665d5663c3070f7b5111afacfc38243bb`.
+Documentation kind: **source**. Source revision: `ba85cb21e3cd49183451567e25b474d7b5bde755`.
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`
@@ -29,6 +29,7 @@ Documentation kind: **source**. Source revision: `8e60ce3665d5663c3070f7b5111afa
 ## Guides
 
 - [Installation and package selection](./agent-docs/installation.md)
+- [Supported platforms, integration requirements, and failure recovery](./agent-docs/supported-platforms.md)
 - [CSS imports, tokens, and modular stylesheet dependencies](./agent-docs/theme.md)
 - [Practical customization: imports, semantic tokens, application classes, states, and scope limits](./agent-docs/customization.md)
 - [React usage, component contracts, and examples](./agent-docs/react.md)
