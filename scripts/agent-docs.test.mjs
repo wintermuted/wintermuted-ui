@@ -7,6 +7,27 @@ import { fileURLToPath } from "node:url";
 import { agentDocumentation, agentDocsPlugin } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
+test("customization expands runnable sources and retains copy-local links in source and release documentation", () => {
+  const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
+  for (const kind of ["source", "release"]) {
+    const files = agentDocumentation(undefined, { ...identity, kind, releaseTag: "showcase-9.9.9" });
+    const guide = files.get("agent-docs/customization.md");
+    assert.match(files.get("llms.txt"), /\]\(\.\/agent-docs\/customization\.md\)/);
+    assert.doesNotMatch(guide, /<!-- customization-source:/);
+    for (const name of ["customization.html", "customization.css", "CustomizationExample.tsx"]) {
+      const source = readFileSync(new URL(`../packages/showcase/src/examples/customization/${name}`, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+      assert.ok(guide.includes(source), name);
+    }
+    for (const target of ["../customization.html", "./theme.md#scoped-density", "./react.md#theme-preferences-and-ssr"]) {
+      assert.ok(guide.includes(`](${target})`), target);
+      for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-9/showcase/", "https://example.test/repo/releases/showcase-9.9.9/showcase/"]) {
+        assert.ok(new URL(target, `${base}agent-docs/customization.md`).href.startsWith(base));
+      }
+    }
+    assert.ok(guide.includes(`/blob/${identity.sourceRevision}/packages/storybook/src/foundations/TokenUsage.mdx`));
+  }
+});
+
 test("the task index links to six focused recipes generated from canonical guides and runnable modules", () => {
   const files = agentDocumentation();
   const notice = files.get("llms.txt").split("\n")[0];
@@ -82,7 +103,10 @@ test("new component exports without canonical contracts fail generation", (t) =>
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-agent-docs-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const source of [
-    "docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md",
+    "docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
+    "packages/showcase/src/examples/customization/customization.css",
+    "packages/showcase/src/examples/customization/customization.html",
+    "packages/showcase/src/examples/customization/CustomizationExample.tsx",
     "packages/showcase/src/examples/recipes/SettingsForm.tsx",
     "packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx",
     "packages/ui-theme/README.md", "packages/ui-react/README.md",
@@ -148,7 +172,7 @@ test("the real Vite development server exposes the index and Markdown without cl
       "agent-docs/recipes.md", "agent-docs/recipes/validated-form.md",
       "agent-docs/recipes/sortable-table.md", "agent-docs/recipes/responsive-filters.md",
       "agent-docs/recipes/dark-mode-ssr.md", "agent-docs/component-catalog.json", "agent-docs/component-catalog.md",
-      "agent-docs/css-imports.md"]) {
+      "agent-docs/css-imports.md", "agent-docs/customization.md"]) {
       const response = await fetch(new URL(filename, base));
       assert.equal(response.status, 200);
       assert.equal(await response.text(), agentDocumentation().get(filename));

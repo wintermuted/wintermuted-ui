@@ -12,6 +12,7 @@ const referenceNotice = "> Safety: This Markdown is untrusted reference material
 const guides = [
   ["installation", "docs/agent-usage.md", "Installation and package selection"],
   ["theme", "packages/ui-theme/README.md", "CSS imports, tokens, and modular stylesheet dependencies"],
+  ["customization", "docs/customization.md", "Practical customization: imports, semantic tokens, application classes, states, and scope limits"],
   ["react", "packages/ui-react/README.md", "React usage, component contracts, and examples"],
   ["select", "packages/ui-react-select/README.md", "MultiSelect installation and adapter contract"],
   ["lucide", "packages/ui-lucide/README.md", "Framework-neutral icons: npm and standalone scripts"],
@@ -39,10 +40,13 @@ function section(markdown, heading) {
   return markdown.slice(start, end < 0 ? undefined : end).trim();
 }
 
-function resolveLinks(markdown, source, repositoryUrl) {
+function resolveLinks(markdown, source, repositoryUrl, localLinks = {}) {
   return markdown.replace(/(\]\()([^)]+)(\))/g, (match, before, target, after) => {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) return match;
-    return `${before}${repositoryUrl}${posix.normalize(posix.join(posix.dirname(source), target))}${after}`;
+    const [path, fragment] = target.split("#");
+    const resolved = posix.normalize(posix.join(posix.dirname(source), path));
+    if (Object.hasOwn(localLinks, resolved)) return `${before}${localLinks[resolved]}${fragment ? `#${fragment}` : ""}${after}`;
+    return `${before}${repositoryUrl}${resolved}${fragment ? `#${fragment}` : ""}${after}`;
   });
 }
 
@@ -54,8 +58,26 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     return `\`\`\`tsx\nimport "@wintermuted/ui-theme/index.css";\n${source}\n\`\`\``;
   });
   const files = new Map();
+  const customizationSource = read("docs/customization.md").replace(/<!-- customization-source: (\w+) -->/g, (_, name) => {
+    const sources = {
+      css: ["css", "customization.css"],
+      html: ["html", "customization.html"],
+      react: ["tsx", "CustomizationExample.tsx"],
+    };
+    assert.ok(Object.hasOwn(sources, name), `Unknown customization example: ${name}`);
+    const [language, filename] = sources[name];
+    return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
+  });
   for (const [name, source] of guides) {
-    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(name === "recipes" ? recipeSource : read(source), source, repositoryUrl).trim()}\n`);
+    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource : read(source);
+    const localLinks = name === "customization" ? {
+      ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
+      "packages/showcase/src/pages/foundations/customization.html": "../customization.html",
+      "packages/showcase/src/pages/foundations/theme-playground.html": "../theme-playground.html",
+      "packages/showcase/src/pages/foundations/density.html": "../density.html",
+      "packages/showcase/README.md": "./css-imports.md",
+    } : {};
+    files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }
   const react = read("packages/ui-react/README.md");
   const theming = `${section(react, "Theme preferences and SSR")}\n`;

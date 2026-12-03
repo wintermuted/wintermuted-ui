@@ -8,6 +8,7 @@ export const site = {
     { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons" },
     { file: "installation.html", source: "foundations/installation.html", label: "Installation", title: "Installation & Usage | Wintermuted UI Library Docs" },
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },
+    { file: "customization.html", source: "foundations/customization.html", label: "Customization", profile: "react" },
     { file: "theme-playground-preview.html", source: "foundations/theme-playground-preview.html", label: "Theme Playground Preview", layout: "standalone", profile: "standalone" },
     { file: "react.html", source: "foundations/react.html", label: "React Components", profile: "react", themeOwner: "react" },
     { file: "react-runtimes.html", source: "foundations/react-runtimes.html", label: "Optional React Runtimes", profile: "react" },
@@ -59,7 +60,7 @@ export const site = {
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Foundations", items: ["index.html", "components.html", "projects.html", "installation.html", "theme-playground.html", "react.html", "react-runtimes.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
+    { label: "Foundations", items: ["index.html", "components.html", "projects.html", "installation.html", "theme-playground.html", "customization.html", "react.html", "react-runtimes.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
     { label: "Inputs and Actions", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
     { label: "Navigation and Structure", items: [
       "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html",

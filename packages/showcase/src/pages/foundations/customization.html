@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/component-demos.css">
+    <link rel="stylesheet" href="/styles/customization.css">
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main customization-guide">
+      <!-- THESIS: Choose the smallest customization, then copy its working source.
+           OWN-WORLD: Existing Wintermuted documentation typography, tokens and controls.
+           STORY: Select imports, compare HTML/React, understand cascade and scope limits.
+           FIRST VIEWPORT: Reading header and decision table; examples follow in document flow.
+           FORM: Extension of the incumbent foundation guide, not a new visual system. -->
+      <header class="page-header">
+        <h1 class="page-title">Customize Wintermuted UI</h1>
+        <p class="page-lead">Change the visual roles you need, not the component implementation. Start small and keep behavior, focus, and contrast intact.</p>
+        <p><a href="./agent-docs/customization.md">Read the complete copyable guide</a> &middot;
+          <a href="./theme-playground.html">Try token presets in the playground</a></p>
+      </header>
+      <section class="docs-section">
+      <h2 class="section-title">Choose your customization level</h2>
+      <table class="wm-table">
+        <caption>Use the smallest level that expresses your intent</caption>
+        <thead><tr><th scope="col">Your goal</th><th scope="col">Start here</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adopt the complete system</th><td>Aggregate CSS once, then application overrides</td></tr>
+          <tr><th scope="row">Keep your document defaults</th><td>Tokens and selected component CSS; omit base styles</td></tr>
+          <tr><th scope="row">Change shared visual roles</th><td>Semantic tokens on the document or a scope</td></tr>
+          <tr><th scope="row">Adjust one instance</th><td>Native style prop or local class</td></tr>
+          <tr><th scope="row">Reuse a treatment or style state</th><td>Application class beside the component class</td></tr>
+          <tr><th scope="row">Change spacing or appearance</th><td>Density presets and document light/dark selection</td></tr>
+        </tbody>
+      </table>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title" id="imports">Choose your CSS imports</h2>
+      <p>The aggregate includes tokens, global document/native-element defaults, and all theme component sheets.
+        React never injects CSS. Import application overrides last:</p>
+      <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block" tabindex="0" role="region" aria-label="Aggregate CSS imports"><code class="language-javascript">import "@wintermuted/ui-theme/index.css";
+import "./application.css";</code></pre>
+      </div>
+      <p>Already own page typography, backgrounds, headings, links, and native controls? Omit
+        <code>base.css</code>. This modular plan covers the button examples below:</p>
+      <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block" tabindex="0" role="region" aria-label="Modular CSS imports"><code class="language-javascript">import "@wintermuted/ui-theme/styles/tokens.css";
+import "@wintermuted/ui-theme/styles/components/button.css";
+import "./application.css";</code></pre>
+      </div>
+      <p>Optional <code>@wintermuted/ui-theme/styles/base.css</code> goes after tokens and before components.
+        Use one import strategy, not both. Plain HTML links application-served CSS URLs, not package specifiers;
+        serve the relative CSS imports too. Component sheets can retain legacy aliases, so modular is not complete CSS isolation.
+        See <a href="./agent-docs/css-imports.md">generated modular import plans</a> for transitive dependencies and other components.</p>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title" id="examples">HTML and React, the same CSS</h2>
+      <p>Here the accent family aliases the existing success roles. No palette or token values are copied.
+        The reusable action class changes casing and hover decoration; the pill radius is local to one instance.
+        Comfortable density affects controls, not fonts. Appearance follows this document's toolbar.</p>
+      <div id="customization-html"></div>
+      <h3>Copy HTML</h3>
+      <p>Import the theme and the shared CSS below. The link navigates; the disabled button uses native disabled behavior.</p>
+      <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block" tabindex="0" role="region" aria-label="HTML example source"><code id="customization-html-source" class="language-html"></code></pre>
+      </div>
+      <div id="customization-react"></div>
+      <h3>Copy React</h3>
+      <p>Mount the exported example in your application root. <code>Button</code> accepts native
+        <code>className</code>, <code>style</code>, <code>disabled</code> and <code>aria-pressed</code>.
+        The toggle is local demonstration state, not a backend operation.</p>
+      <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block" tabindex="0" role="region" aria-label="React example source"><code id="customization-react-source" class="language-tsx"></code></pre>
+      </div>
+      <h3>Shared application CSS</h3>
+      <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre class="code-block" tabindex="0" role="region" aria-label="Shared application CSS source"><code id="customization-css-source" class="language-css"></code></pre>
+      </div>
+      <noscript>The live React example and source slots need JavaScript. The
+        <a href="./agent-docs/customization.md">complete Markdown guide</a> includes every example without JavaScript.</noscript>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title" id="cascade">Cascade and component states</h2>
+      <p>Use semantic tokens before selector overrides. Match accent foreground, soft background and border;
+        review hover, focus and both appearances together. A token only changes components that consume it.
+        Aliases resolve where declared; redeclare them at a descendant boundary if their source tokens change there.</p>
+      <p>Loading overrides last only wins when origin, importance, layer and specificity allow it.
+        A token declared directly on a component beats an inherited parent token.
+        Prefer a short application selector such as <code>.wm-btn.review-action</code> over IDs,
+        long ancestor chains or <code>!important</code>. Use classes instead of inline styles for pseudo-classes.</p>
+      <p>Style real native/ARIA state, as the React example does with <code>aria-pressed</code>.
+        CSS does not implement interaction. <code>aria-disabled</code> alone does not block events.
+        Keep visible focus and use documented modifiers before overriding component states.</p>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title" id="scope">Inheritance is not theme isolation</h2>
+      <p>Tokens inherit through DOM descendants, not React ownership. Document-wide overrides use
+        <code>:root</code> and <code>:root[data-theme="dark"]</code>; scoped appearance overrides use
+        a class and attribute on the same element, such as <code>.product-theme[data-theme="dark"]</code>.
+        Light defaults live on <code>:root</code>: a nested <code>data-theme="light"</code> does not reset all dark tokens.</p>
+      <p>Dark-ancestor selectors such as <code>[data-theme="dark"] .wm-btn-primary-neutral</code>
+        can still match inside a nested light scope. Partial token overrides do not promise fully isolated
+        light/dark islands. For complete document isolation, use a separate document/iframe and verify it.</p>
+      <p>A portal under <code>document.body</code> inherits from that mount point, not its logical React parent.
+        Apply tokens and density to the actual portal container when needed. A native dialog/popover in
+        the top layer still inherits from its original DOM ancestors: top-layer rendering is not a portal or a theme reset.</p>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title" id="responsibilities">Density, appearance, focus and contrast</h2>
+      <p><a href="./density.html">Density presets</a> are independent of appearance. Nested
+        <code>data-density="default"</code> restores original component fallbacks; explicit size variants
+        can retain their own sizes. Check target widths, keyboard use, zoom and actual touch devices.</p>
+      <p>Set <code>data-theme="dark"</code> on <code>html</code> for dark appearance; remove it for root light defaults.
+        CSS does not persist preference or track the OS.
+        Follow <a href="./agent-docs/theming.md">theme preferences, SSR and CSP guidance</a> for pre-CSS
+        initialization and hydration. Move optional inline styles into classes if CSP disallows style attributes.
+        A second document-level ThemeProvider is not a scoped-theme solution.</p>
+      <p>Never remove focus without an equally visible replacement. Check resting, hover, selected, validation,
+        disabled and focus states in light/dark and forced colors. Normal text needs 4.5:1, large text 3:1,
+        and meaningful UI boundaries 3:1 contrast. Tokens and presets are not accessibility certification.</p>
+      </section>
+      <section class="docs-section">
+      <h2 class="section-title">Continue with existing tools</h2>
+      <ul>
+        <li><a href="./theme-playground.html#preset-heading">Playground presets</a>, changed-only CSS export and
+          named contrast pairs (not every state, transparency or focus indicator).</li>
+        <li><a href="./agent-docs/theme.md#design-tool-token-exports">DTCG token exports</a>:
+          one-way interchange from canonical CSS, not automatic Figma variables or reverse synchronization.</li>
+        <li><a href="../storybook/?path=/docs/foundations-semantic-colors--docs">Storybook semantic colors</a>,
+          <a href="../storybook/?path=/docs/foundations-token-usage--docs">token usage</a>,
+          <a href="../storybook/?path=/docs/foundations-spacing--docs">spacing</a> and
+          <a href="../storybook/?path=/docs/foundations-density--docs">density</a>.
+          Live Storybook is not archived release proof; use pinned source references for sealed snapshots.</li>
+      </ul>
+      </section>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/customization.tsx"></script>
+  </body>
+</html>

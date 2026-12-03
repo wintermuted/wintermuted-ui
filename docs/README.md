@@ -22,6 +22,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Extend React behavior, declarations, or theme synchronization | [React architecture](../packages/ui-react/docs/architecture.md) |
 | Prepare, publish, or recover a package release | [Release runbook](releases.md) |
 | Import CSS, tokens, or individual stylesheets | [Theme package](../packages/ui-theme/README.md) |
+| Customize imports, tokens, instances, states, density, and appearance | [Practical customization guide](customization.md) |
 | Use React components, searchable selects, or SSR theme helpers | [React package](../packages/ui-react/README.md) |
 | Choose optional icons, highlighting or diagrams and their dependency mode | [Runtime package selection](agent-usage.md#optional-icons-code-and-diagrams) |
 | Set up the monorepo and run the showcase | [Repository guide](../README.md) |

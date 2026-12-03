@@ -17,6 +17,18 @@ against the existing compiled showcase to cover initialization and token styling
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
 
+`customization.html` and `agent-docs/customization.md` help consumers choose
+aggregate/modular CSS, semantic tokens, instance styles, application classes,
+component states, density and document appearance without contributor guides.
+`docs/customization.md` owns the prose; its source markers expand the runnable
+HTML, CSS and React files in `src/examples/customization/`. The page imports those
+same sources for live specimens and copy slots. Guide-to-guide and runnable-page
+links in this generated guide stay within the current documentation copy;
+implementation and Storybook foundation sources remain revision-pinned.
+The installation page, playground and Foundations navigation link to the guide.
+No new public API or styling engine is involved. Browser checks use an ephemeral
+Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
+
 `recipes.html` runs settings, searchable-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
 imports the same modules. `docs/recipes.md` remains the recipe index and prose
