@@ -12,7 +12,7 @@ Renders a `th` with `scope="col"` and `aria-sort`; do not nest it in another hea
 - [CSS and modular imports](../theme.md)
 - [Theme preferences and SSR](../theming.md)
 - [Platform requirements and recovery](../supported-platforms.md)
-- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/baf07bcdb535765ad12cf76e5d120b3cc08b7fb6/packages/ui-react/src/components/SortableTableHeader.tsx)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/f989fe712226b1f0be02024cf616bc8095de979b/packages/ui-react/src/components/SortableTableHeader.tsx)
 
 ## Selection and dependencies
 
