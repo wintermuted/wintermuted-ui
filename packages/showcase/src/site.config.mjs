@@ -3,6 +3,7 @@ import { referenceGuidance } from "./templates/component-catalog-data.mjs";
 const referencePages = Object.entries(referenceGuidance).map(([name, reference]) => ({
   file: reference.file, source: `references/${reference.file.slice("reference-".length)}`,
   label: `${name} Reference`, profile: "icons",
+  themeOwner: reference.example === "ThemeExample" ? "react" : "classic",
 }));
 
 export const site = {

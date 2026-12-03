@@ -304,6 +304,14 @@ test("navigation renders active links, disclosure state and unlisted pages witho
 });
 
 test("React and standalone profiles preserve their assets and theme ownership", () => {
+  for (const file of ["reference-theme-provider.html", "reference-theme-select.html", "reference-card.html"]) {
+    const reference = render(file);
+    const document = reference.window.document;
+    const reactOwned = file !== "reference-card.html";
+    assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, reactOwned ? "react" : "classic", file);
+    assert.equal(document.querySelectorAll("[data-theme-toggle]").length, reactOwned ? 0 : 1, file);
+    reference.window.close();
+  }
   const react = render("react.html");
   const document = react.window.document;
   assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, "react");

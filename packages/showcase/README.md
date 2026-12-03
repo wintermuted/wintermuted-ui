@@ -158,6 +158,9 @@ registered shells, guide backlinks and example imports/JSX against those exports
 New value-export syntax and unclassified non-component exports fail explicitly;
 useTheme is the existing hook, documented in theming.md, not a visual component.
 Context-only ThemeProvider renders neither a landmark nor its own CSS.
+References mounting `ThemeExample` use the existing React theme owner so the
+shared header does not install a competing classic toggle. ThemeSelect in the
+example owns the saved showcase preference and system appearance updates.
 Related slots/controls share complete runnable compositions so native parents
 and provider requirements remain visible in both the example and its source.
 CSS-only patterns keep guidance on their existing pages; no React wrapper is

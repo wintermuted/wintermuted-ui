@@ -100,6 +100,26 @@ test("all unified references render canonical APIs, working compositions and dep
         assert.equal(await article.locator("table").count(), 0);
         assert.match(await article.textContent(), /No explicit wrapper-defined props/);
       }
+      if (entry.reference.example === "ThemeExample") {
+        assert.equal(await page.locator(".docs-topbar-global").getAttribute("data-site-theme-owner"), "react");
+        assert.equal(await page.locator("[data-theme-toggle]").count(), 0);
+        const select = page.getByRole("combobox", { name: "Reference appearance", exact: true });
+        for (const theme of ["dark", "light"]) {
+          await select.selectOption(theme);
+          await page.getByText(`Preference: ${theme}. Resolved: ${theme}.`, { exact: true }).waitFor();
+          assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+          await page.reload();
+          await page.getByText(`Preference: ${theme}. Resolved: ${theme}.`, { exact: true }).waitFor();
+          assert.equal(await select.inputValue(), theme);
+          assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+        }
+        await select.selectOption("system");
+        for (const theme of ["dark", "light"]) {
+          await page.emulateMedia({ colorScheme: theme });
+          await page.getByText(`Preference: system. Resolved: ${theme}.`, { exact: true }).waitFor();
+          assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+        }
+      }
       if (checkedExamples.has(entry.reference.example)) continue;
       checkedExamples.add(entry.reference.example);
       if (entry.reference.example === "DataExample") {
@@ -127,11 +147,6 @@ test("all unified references render canonical APIs, working compositions and dep
         await page.getByRole("button", { name: "Show saved notice", exact: true }).click();
         await page.getByRole("button", { name: "Dismiss saved notice", exact: true }).click();
         await page.getByRole("button", { name: "Dismiss saved notice", exact: true }).waitFor({ state: "hidden" });
-      } else if (entry.reference.example === "ThemeExample") {
-        const select = page.getByRole("combobox", { name: "Reference appearance", exact: true });
-        await select.selectOption("dark");
-        await page.getByText("Preference: dark. Resolved: dark.", { exact: true }).waitFor();
-        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
       }
       await page.addScriptTag({ content: axe });
       for (const theme of ["light", "dark"]) {
