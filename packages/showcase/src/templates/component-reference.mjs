@@ -69,7 +69,7 @@ export function referenceSections(root, entry, identity) {
   return sections.map((blocks, index) => ({ title: sectionTitles[index], blocks }));
 }
 
-const markdownCell = text => text.replace(/\|/g, "\\|");
+const markdownCell = text => inline(text).replaceAll("\\", "&#92;").replaceAll("|", "&#124;");
 export function referenceMarkdown(entry, sections, identity) {
   const output = `agent-docs/components/${entry.name}.md`;
   return `# ${entry.name}\n\n${identityNotice(identity)}\n\n${sections.map(section =>

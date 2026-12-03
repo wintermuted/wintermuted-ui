@@ -8,7 +8,7 @@ import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
-import { referenceHtml, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -309,6 +309,21 @@ test("pilot references share sections, canonical example source and release-safe
     assert.throws(() => replaceReferenceHtml("", entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
     assert.throws(() => replaceReferenceHtml(sourceHtml + sourceHtml, entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
   }
+});
+
+test("reference Markdown cells preserve backslashes and encode table delimiters and HTML inside code", () => {
+  const sections = [{ title: "API", blocks: [{ table: {
+    headers: ["Type / callback", "Documented default"],
+    rows: [
+      [String.raw`source \| fallback`, '`"primary" | "secondary"`'],
+      ["`" + String.raw`C:\cache\|draft` + "`", '`<value> & "name"`'],
+    ],
+  } }] }];
+  const markdown = referenceMarkdown({ name: "Button" }, sections, {
+    kind: "source", sourceRevision: "fixture", sourceDirty: false,
+  });
+  assert.ok(markdown.includes("| source &#92;&#124; fallback | <code>&quot;primary&quot; &#124; &quot;secondary&quot;</code> |"));
+  assert.ok(markdown.includes("| <code>C:&#92;cache&#92;&#124;draft</code> | <code>&lt;value&gt; &amp; &quot;name&quot;</code> |"));
 });
 
 test("unsupported optional props and missing README reference sections fail visibly", (t) => {
