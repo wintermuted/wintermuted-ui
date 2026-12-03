@@ -13,7 +13,8 @@ export function pushRelease(state, cwd = process.cwd()) {
   const tags = Object.entries(state.projectsVersionData)
     .filter(([, data]) => data.newVersion)
     .map(([project, data]) => {
-      assert.match(project, /^(ui-theme|ui-react|ui-react-select|showcase)$/);
+      // This helper is copied alone to RUNNER_TEMP before checking out release sources.
+      assert.match(project, /^(ui-theme|ui-react|ui-react-select|ui-lucide|ui-prism|ui-mermaid|ui-react-lucide|ui-react-prism|ui-react-mermaid|showcase)$/);
       assert.match(data.newVersion, /^\d+\.\d+\.\d+$/);
       return `${project}@${data.newVersion}`;
     });

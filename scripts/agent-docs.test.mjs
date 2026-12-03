@@ -87,6 +87,8 @@ test("new component exports without canonical contracts fail generation", (t) =>
     "packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx",
     "packages/ui-theme/README.md", "packages/ui-react/README.md",
     "packages/ui-react-select/README.md", "packages/ui-react/src/index.tsx",
+    "packages/ui-lucide/README.md", "packages/ui-prism/README.md", "packages/ui-mermaid/README.md",
+    "packages/ui-react-lucide/README.md", "packages/ui-react-prism/README.md", "packages/ui-react-mermaid/README.md",
   ]) {
     const target = resolve(root, source);
     mkdirSync(dirname(target), { recursive: true });

@@ -54,6 +54,12 @@ test("responsive stories apply named viewports and preserve canonical layouts", 
               const frame = document.querySelector("#storybook-preview-iframe");
               return frame?.contentWindow?.innerWidth === width && frame.contentWindow.innerHeight === height;
             }, scenario);
+            // Theme/viewport visibility can precede Storybook's final args render.
+            await page.waitForFunction(id => {
+              const render = document.querySelector("#storybook-preview-iframe")
+                ?.contentWindow?.__STORYBOOK_PREVIEW__?.currentRender;
+              return render?.id === id && render.phase === "finished" && !render.rerenderEnqueued;
+            }, scenario.id);
             const root = canvas.locator("#storybook-root");
             if (scenario.disclosure !== undefined) {
               const search = canvas.getByRole("textbox", { name: "Find documents", exact: true });

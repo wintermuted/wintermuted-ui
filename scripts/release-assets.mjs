@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { inspectPublication } from "./release-publication.mjs";
+import { publicProjects, publicTagPattern } from "./public-packages.mjs";
 
 const runGh = (args) => execFileSync("gh", args, { stdio: ["ignore", "pipe", "inherit"] });
 
@@ -11,7 +12,7 @@ export async function attachReleaseAsset(tag, repository, {
   inspect = (name, version) => inspectPublication(name, version, fetch, { includeTarball: true }),
   gh = runGh
 } = {}) {
-  const match = /^(ui-theme|ui-react|ui-react-select)@(\d+\.\d+\.\d+)$/.exec(tag || "");
+  const match = publicTagPattern.exec(tag || "");
   if (!match) throw new Error("Assets require a public package tag: ui-theme, ui-react, or ui-react-select@X.Y.Z");
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository || "")) throw new Error("A GitHub owner/repository is required");
   const [, project, version] = match;
@@ -56,7 +57,7 @@ async function main() {
   let tags = process.argv.slice(2);
   if (tags.length === 1 && tags[0] === "--released") {
     const projects = process.env.RELEASE_PROJECTS?.split(",");
-    if (!projects?.length || projects.some((project) => !["ui-theme", "ui-react", "ui-react-select"].includes(project))) {
+    if (!projects?.length || projects.some((project) => !publicProjects.includes(project))) {
       throw new Error("RELEASE_PROJECTS must select only ui-theme, ui-react, and/or ui-react-select");
     }
     tags = projects.map((project) => {

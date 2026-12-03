@@ -56,6 +56,32 @@ test("every React component has a registered HTML counterpart or explicit contex
   dom.window.close();
 });
 
+test("optional React runtime install and usage samples match the package README recipes", () => {
+  const dom = render("react-runtimes.html");
+  try {
+    for (const name of ["lucide", "prism", "mermaid"]) {
+      const markdown = readFileSync(new URL(`../packages/ui-react-${name}/README.md`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+      for (const [mode, heading] of [["external", "External vendor (default)"], ["bundled", "Vendor included"]]) {
+        const start = markdown.indexOf(`## ${heading}\n`);
+        assert.ok(start >= 0, `${name}: missing ${heading} recipe`);
+        const end = markdown.indexOf("\n## ", start + 1);
+        const recipe = markdown.slice(start, end < 0 ? undefined : end);
+        const command = recipe.match(/```sh\n([\s\S]*?)```/);
+        const example = recipe.match(/```tsx\n([\s\S]*?)```/);
+        assert.ok(command && example, `${name}: ${mode} needs an install and a complete TSX example`);
+        const section = dom.window.document.getElementById(`${name}-${mode}`);
+        assert.ok(section, `${name}: missing ${mode} showcase section`);
+        const samples = section.parentElement.querySelectorAll("pre code");
+        assert.equal(samples.length, 2);
+        assert.equal(samples[0].textContent.trim(), command[1].trim(), `${name}: ${mode} install`);
+        assert.equal(samples[1].textContent.trim(), example[1].trim(), `${name}: ${mode} usage`);
+      }
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("vanilla demo pages retain scoped roots, copyable sample slots and standalone script ordering", () => {
   for (const page of site.pages) {
     const dom = render(page.file);
@@ -185,16 +211,18 @@ test("project gallery exposes consumer sites and evidence without client-side re
   dom.window.close();
 });
 
-test("shared vendors stay before page dependencies and runtime, and local head content survives", () => {
+test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.ok(sources[0].includes("prism-core"));
-  assert.ok(sources[1].includes("prism-autoloader"));
-  assert.ok(sources[2].includes("mermaid"));
-  assert.ok(sources[3].includes("lucide"));
-  assert.equal(sources[4], "/showcase.js?v=10");
-  assert.equal(sources[5], "/examples/docs-versions.js");
-  assert.equal(sources[6], "inline");
+  assert.deepEqual(sources, ["/showcase.js?v=10", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "inline"]);
+  const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
+  assert.equal(adapters.type, "module");
+  assert.equal(adapters.hasAttribute("data-icons"), false);
+  const profile = gallery.window.document.querySelector("[data-runtime-integrations]");
+  assert.equal(profile.hidden, true);
+  assert.equal(profile.dataset.icons, "true");
+  assert.equal(profile.dataset.prism, "true");
+  assert.ok(sources.every(source => !/^https?:/.test(source)), "Vendors must be local workspace dependencies");
   gallery.window.close();
   const modal = render("modal.html");
   assert.ok(Array.from(modal.window.document.head.querySelectorAll("style")).some((style) => style.textContent.includes(".modal-demo-wrap")));

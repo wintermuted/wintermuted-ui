@@ -1,0 +1,44 @@
+{
+  "name": "@wintermuted/ui-react-mermaid",
+  "version": "0.1.0",
+  "description": "Optional React Mermaid diagrams with external or bundled vendor delivery.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": { "types": "./src/index.ts", "default": "./src/index.ts" },
+    "./bundled": { "types": "./src/index.ts", "default": "./src/index.ts" }
+  },
+  "files": ["src/**/*.js", "src/**/*.d.ts", "bundled", "README.md", "AGENTS.md", "LICENSE"],
+  "scripts": { "prepack": "node ../../scripts/block-react-source-pack.mjs" },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
+    "directory": "packages/ui-react-mermaid"
+  },
+  "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
+  "peerDependencies": { "react": "^18.3.0 || ^19.0.0", "@wintermuted/ui-mermaid": "^0.1.0" },
+  "peerDependenciesMeta": { "@wintermuted/ui-mermaid": { "optional": true } },
+  "devDependencies": { "@wintermuted/ui-mermaid": "0.1.0", "mermaid": "^11.0.0" },
+  "nx": {
+    "name": "ui-react-mermaid",
+    "tags": ["type:library"],
+    "release": { "version": { "fallbackCurrentVersionResolver": "disk" } },
+    "targets": {
+      "lint:a11y": { "command": "oxlint -c .oxlintrc.json packages/ui-react-mermaid/src" },
+      "build": {
+        "command": "node scripts/stage-react-runtime.mjs ui-react-mermaid",
+        "outputs": ["{workspaceRoot}/dist/packages/ui-react-mermaid"]
+      },
+      "typecheck": { "command": "tsc --project packages/ui-react-mermaid/tsconfig.json --noEmit" },
+      "pack": { "dependsOn": ["build"], "command": "npm pack ./dist/packages/ui-react-mermaid" },
+      "nx-release-publish": {
+        "executor": "@nx/js:release-publish",
+        "dependsOn": ["build"],
+        "options": { "packageRoot": "dist/packages/ui-react-mermaid" }
+      }
+    }
+  }
+}

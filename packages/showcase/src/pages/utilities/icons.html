@@ -27,13 +27,14 @@
         <section class="docs-section">
           <h3 class="section-title">Installation</h3>
           <div class="wm-card card">
-            <h4 class="subsection-title">CDN (static HTML)</h4>
-            <p>Add the Lucide UMD bundle before your script, then call <code>lucide.createIcons()</code> to
+            <h4 class="subsection-title">Standalone (static HTML)</h4>
+            <p>Copy <code>standalone/global.js</code> from <code>@wintermuted/ui-lucide</code>,
+            then call <code>WintermutedLucide.enhanceIcons(document)</code> to
             replace <code>&lt;i data-lucide="name"&gt;</code> elements with inline SVG.</p>
             <div class="code-sample" data-lang="html">
               <button class="code-copy-btn" data-copy type="button">Copy</button>
               <pre class="code-block"><code class="language-html">&lt;!-- 1. Load Lucide --&gt;
-&lt;script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js" crossorigin&gt;&lt;/script&gt;
+&lt;script src="./assets/ui-lucide/global.js"&gt;&lt;/script&gt;
 
 &lt;!-- 2. Place icon placeholders --&gt;
 &lt;i data-lucide="sun"&gt;&lt;/i&gt;
@@ -41,24 +42,21 @@
 
 &lt;!-- 3. Activate --&gt;
 &lt;script&gt;
-  lucide.createIcons();
+  WintermutedLucide.enhanceIcons(document);
 &lt;/script&gt;</code></pre>
             </div>
 
-            <h4 class="subsection-title" style="margin-top: 1.5rem;">npm (React / Vue / Svelte)</h4>
+            <h4 class="subsection-title" style="margin-top: 1.5rem;">npm (framework-neutral)</h4>
             <div class="code-sample" data-lang="bash">
               <button class="code-copy-btn" data-copy type="button">Copy</button>
-              <pre class="code-block"><code class="language-bash">npm install lucide-react   # React
-npm install lucide-vue-next  # Vue 3
-npm install lucide-svelte    # Svelte</code></pre>
+              <pre class="code-block"><code class="language-bash">npm install @wintermuted/ui-lucide @wintermuted/ui-theme lucide@0.475</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx" style="margin-top: 0.75rem;">
               <button class="code-copy-btn" data-copy type="button">Copy</button>
-              <pre class="code-block"><code class="language-tsx">import { Sun, Moon, Settings } from 'lucide-react';
+              <pre class="code-block"><code class="language-javascript">import { Sun, Moon } from "lucide";
+import { enhanceIcons } from "@wintermuted/ui-lucide";
 
-function ThemeToggle() {
-  return &lt;button&gt;&lt;Moon size={16} /&gt; Dark&lt;/button&gt;;
-}</code></pre>
+enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
             </div>
           </div>
         </section>
@@ -279,14 +277,6 @@ function ThemeToggle() {
     <!-- site:docs-close -->
 
     <!-- site:scripts -->
-    <script>
-      // Activate all data-lucide icons on this page (including grid tiles)
-      document.addEventListener('DOMContentLoaded', function () {
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
-      });
-    </script>
     <!-- site:vendors -->
   </body>
 </html>

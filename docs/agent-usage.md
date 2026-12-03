@@ -225,6 +225,46 @@ export function DepartmentSelect() {
 
 Use `Select` from `@wintermuted/ui-react` for native HTML selects. Use `MultiSelect` from the standalone adapter for searchable selection. The adapter does not require core `ui-react`, but does require its React, React DOM, and react-select peers.
 
+## Optional icons, code and diagrams
+
+These integrations are not dependencies or re-exports of core `ui-react`.
+Choose the API matching who owns the rendered content:
+
+| Feature | React component | Framework-neutral API |
+| --- | --- | --- |
+| Icons | [`@wintermuted/ui-react-lucide`: `LucideIcon`](../packages/ui-react-lucide/README.md) | [`@wintermuted/ui-lucide`: `enhanceIcons`](../packages/ui-lucide/README.md) |
+| Code | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](../packages/ui-react-prism/README.md) | [`@wintermuted/ui-prism`: `initPrism`](../packages/ui-prism/README.md) |
+| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](../packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](../packages/ui-mermaid/README.md) |
+
+Use the React components inside a React tree: initialization, prop updates and
+cleanup are component-owned. Do not separately enhance/highlight/render their
+DOM with the framework-neutral adapters. Use those adapters when your
+application owns explicit rendering, advanced configuration or non-React DOM.
+
+For each React integration, prefer the **default package-root import** when
+sharing vendor dependencies or tree-shaking selected external Lucide icons.
+Install the exact peers/ranges shown in its README. "External" means external
+to our distributed package, not necessarily to your application's final bundle:
+your bundler can bundle or externalize those dependencies.
+
+Choose **`/bundled`** for prebuilt ESM containing the vendor and any underlying
+adapter. No separate adapter/vendor installation is needed for that entry.
+React remains external, CSS loading stays explicit, and bundled Lucide includes
+the full catalog. These React entries are not classic scripts or globals.
+Choose one entry per integration; do not mix copies of the same runtime.
+
+The linked READMEs give complete installs and examples for both modes.
+Prism requires theme and syntax CSS. Icons require no theme CSS; Mermaid's
+theme CSS is optional. Give meaningful icons accessible names, always supply a
+diagram `label`, and pass Mermaid a resolved `"light"` or `"dark"` appearance,
+not `"system"`. No core ThemeProvider is required by these wrappers.
+
+The six packages are not yet published. Verify registry availability and
+installed exports before using these source-revision examples. The
+[React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+runs the shared external-peer examples; its installation sections document
+both entries without implying that npm publication has occurred.
+
 ## Theme initialization
 
 React applications import `initTheme` and `getThemeScript` from the React-free `@wintermuted/ui-react/theme` entry point. Use the same storage key for initialization and `ThemeProvider`; put `ThemeSelect` inside that provider. For SSR, follow the theme preferences guide's first-paint, hydration, and CSP requirements.

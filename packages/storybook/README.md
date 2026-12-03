@@ -74,6 +74,12 @@ integration are also checked by the existing CI Storybook build.
 
 ## Component coverage
 
+**Integrations / Optional React runtimes** demonstrates separately installed
+LucideIcon, PrismCodeBlock and MermaidDiagram, shared with the showcase.
+Its keyboard/axe case covers edits, visible diagram errors and recovery in both
+themes. The bundled ESM transport is exercised by isolated CI consumer checks;
+workspace `/bundled` resolution deliberately uses the same canonical source.
+
 All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.
@@ -131,6 +137,14 @@ include the shared recipe modules.
 The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services remain deferred.
 
 ## CSS-only examples
+
+The separate **Integrations / Runtime adapters** stories demonstrate the public
+framework-neutral Lucide, Prism, and Mermaid packages. These use explicit npm
+initialization and production adapter CSS, not showcase globals or production
+React wrappers. Examples live under `src/integrations`, outside the public React
+component catalog. The caller observes toolbar theme changes and requests diagram
+rerenders. Standalone script-tag usage is documented in each adapter README and
+the matching showcase pages.
 
 The **CSS-only** group documents existing theme surfaces without public React
 counterparts: **Tags** (neutral/accent metadata and a native linked reference),

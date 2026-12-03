@@ -733,35 +733,6 @@ pre.code-block {
   padding: 0;
 }
 
-/* Prism overrides — let .code-block control bg, padding, radius */
-.code-block[class*="language-"],
-pre[class*="language-"].code-block {
-  background: var(--wm-color-bg);
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border-radius: 0;
-  border: none;
-  box-shadow: none;
-}
-
-.code-block code[class*="language-"] {
-  background: none;
-  padding: 0;
-  text-shadow: none;
-}
-
-/* Reset theme class collisions on Prism token spans */
-.code-block .token {
-  display: inline;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: none;
-  font-size: inherit;
-  font-weight: inherit;
-  white-space: inherit;
-}
-
 /* Copy button — top-right of header bar */
 .code-copy-btn {
   all: unset;

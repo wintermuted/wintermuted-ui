@@ -7,7 +7,16 @@
   "dependencies": {
     "@wintermuted/ui-theme": "2.3.0",
     "@wintermuted/ui-react": "2.3.0",
-    "@wintermuted/ui-react-select": "0.4.0"
+    "@wintermuted/ui-react-select": "0.4.0",
+    "@wintermuted/ui-lucide": "0.1.0",
+    "@wintermuted/ui-prism": "0.1.0",
+    "@wintermuted/ui-mermaid": "0.1.0",
+    "@wintermuted/ui-react-lucide": "0.1.0",
+    "@wintermuted/ui-react-prism": "0.1.0",
+    "@wintermuted/ui-react-mermaid": "0.1.0",
+    "lucide": "0.475.0",
+    "prismjs": "1.29.0",
+    "mermaid": "^11.0.0"
   },
   "nx": {
     "name": "showcase",

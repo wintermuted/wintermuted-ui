@@ -23,6 +23,12 @@ cases, compressed transfer sizes, and reviewed finite headroom.
 | `packages/ui-theme` | `ui-theme` | Published `@wintermuted/ui-theme` CSS/JS package |
 | `packages/ui-react` | `ui-react` | Existing React components and declarations, extracted into a separate package |
 | `packages/ui-react-select` | `ui-react-select` | Independently published react-select adapter and declarations |
+| `packages/ui-lucide` | `ui-lucide` | Optional framework-neutral icons, npm ESM and bundled classic scripts |
+| `packages/ui-prism` | `ui-prism` | Optional highlighting with local grammars and scoped syntax CSS |
+| `packages/ui-mermaid` | `ui-mermaid` | Optional explicit, strict diagram rendering |
+| `packages/ui-react-lucide` | `ui-react-lucide` | Optional React icons; external or bundled vendor ESM |
+| `packages/ui-react-prism` | `ui-react-prism` | Optional React highlighting; external or bundled vendor ESM |
+| `packages/ui-react-mermaid` | `ui-react-mermaid` | Optional React diagrams; external or bundled vendor ESM |
 | `packages/showcase` | `showcase` | Private, versioned static documentation and React examples powered by Vite |
 | `packages/storybook` | `storybook` | Private React component playground and interactive documentation; not released |
 
@@ -71,6 +77,67 @@ npm run storybook:serve
 Open `http://127.0.0.1:6006`. [Storybook](packages/storybook/README.md) covers all exported React components with controls, generated docs, accessibility inspection, and light/dark switching. Compound Card and ListGroup primitives are documented together with dedicated slot examples. It complements the showcase without replacing its pages. The Pages workflow publishes Storybook alongside the showcase, and CI retains a downloadable `storybook-static` artifact. Storybook remains private and is not independently released or published to npm.
 
 ## Package usage
+
+### Choose the integration
+
+Icons, highlighting and diagrams are optional. Neither the CSS theme nor core
+`ui-react` installs or re-exports these integrations.
+
+| Need | React-owned rendering and cleanup | Explicit DOM/JavaScript API, without React |
+| --- | --- | --- |
+| Icons | [`ui-react-lucide`: `LucideIcon`](packages/ui-react-lucide/README.md) | [`ui-lucide`: `enhanceIcons`](packages/ui-lucide/README.md) |
+| Code highlighting | [`ui-react-prism`: `PrismCodeBlock`](packages/ui-react-prism/README.md) | [`ui-prism`: `initPrism`](packages/ui-prism/README.md) |
+| Diagrams | [`ui-react-mermaid`: `MermaidDiagram`](packages/ui-react-mermaid/README.md) | [`ui-mermaid`: `createMermaidRenderer`](packages/ui-mermaid/README.md) |
+
+All package names above use the `@wintermuted/` scope. Use the React components
+inside React trees; they manage updates and cleanup. Use the framework-neutral
+adapters for plain HTML, other frameworks, or application-managed rendering.
+Do not let both APIs modify the same DOM subtree.
+
+### Choose dependency ownership
+
+For each optional React integration, choose one entry:
+
+| Entry | Install | Prefer when |
+| --- | --- | --- |
+| Package root, such as `@wintermuted/ui-react-lucide` | The component plus its documented adapter/vendor peers | Sharing dependencies or tree-shaking selected Lucide icons. |
+| `/bundled`, such as `@wintermuted/ui-react-lucide/bundled` | The component; no separate adapter/vendor install | You want a prebuilt vendor-inclusive module. Bundled Lucide includes the full catalog. |
+
+**External does not mean excluded from your application's final bundle.** The
+default entry leaves dependencies for your application bundler to resolve,
+bundle or externalize. `/bundled` includes them in our distributed JavaScript.
+Both are ESM imports, not classic script globals; neither includes React or
+injects CSS. Follow each README's complete installation and stylesheet example.
+Use one entry per integration to avoid duplicate runtimes; different integrations
+may use different entries.
+
+The six runtime packages are not yet published. The commands in their source
+guides describe intended post-publication use, not current registry availability.
+For working React examples and both installation modes, see the
+[optional React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html).
+
+### Framework-neutral delivery
+
+The optional [Lucide](packages/ui-lucide/README.md),
+[Prism](packages/ui-prism/README.md), and [Mermaid](packages/ui-mermaid/README.md)
+adapters support npm and self-contained classic scripts without adding vendor
+dependencies to the theme or core React. Their source manifests are not proof
+of npm availability; verify publication before migrating external applications.
+Load CSS and initialize explicitly. See each package's consumer guide for peers,
+standalone globals, local assets, and failure handling.
+
+### Local consumption
+
+The existing local-link helper remains CSS-only. For runtime adapters and their
+optional React components, consume
+the compiled `dist/packages/ui-*` output downloaded from CI, never a link to the
+TypeScript source workspace. Link/install that staged directory and install the
+documented adapter/vendor peers for a default entry; `/bundled` does not need
+those peers. For framework-neutral classic scripts, copy the `standalone`
+directory intact for plain HTML.
+Local builds, lint and typechecks remain CI-owned.
+
+### Theme and core React
 
 For complete external application baselines, copy a [minimal consumer starter](starters/README.md)
 for CSS-only, client React, or Node SSR. Each includes its own entry files and

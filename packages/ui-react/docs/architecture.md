@@ -40,6 +40,12 @@ flowchart LR
 
 The main entry must not import or re-export the select adapter. Ordinary components should remain usable without installing react-select.
 
+The same boundary applies to optional `ui-react-lucide`, `ui-react-prism`, and
+`ui-react-mermaid`. They own their wrappers, cleanup and dependency transports;
+core must not import or re-export them. Default entries use external peers;
+`/bundled` includes vendors but always externalizes React. See
+[ADR 0014](../../../docs/adr/0014-optional-react-runtime-transports.md).
+
 `theme.ts` imports no React and is safe to import on the server. That describes this entry point's runtime implementation, not the package's dependency metadata: installing the React integration still brings its theme dependency and React peer requirements.
 
 ## Rendering and style ownership

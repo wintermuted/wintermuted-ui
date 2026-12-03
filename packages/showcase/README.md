@@ -6,6 +6,11 @@ Run `npm ci` from the repository root, then `npm run showcase:serve`. The site r
 
 CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs allow the same output to run under production `/showcase/` and nested PR previews without rebuilding.
 
+Runtime feature flags live on a persistent hidden HTML element, not on module
+script tags that Vite replaces during production builds. CI runs
+`browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
+against the existing compiled showcase to cover initialization and token styling.
+
 ## Agent-readable documentation
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.
@@ -70,6 +75,38 @@ examples reuse catalog ownership rather than another CSS dependency list.
 The complete `@wintermuted/ui-theme/index.css` remains the simpler safe option.
 Generation rejects missing exports/files, stale aggregate registration, cycles,
 and unsupported import syntax rather than silently omitting dependencies.
+
+## Optional runtime integrations
+
+`react-runtimes.html` demonstrates the public `ui-react-lucide`, `ui-react-prism`,
+and `ui-react-mermaid` components with editable source and appearance updates.
+`src/examples/react-runtime-examples.tsx` is shared with Storybook, not copied.
+Their default entries use external peers; `/bundled` embeds vendors, never
+React. External means external to the published package, not necessarily to
+the application's final bundle. The page pairs complete external and bundled
+installs/imports for each component, distinguishes React ownership from explicit
+DOM adapters, and explains CSS, accessible names and diagram appearance.
+Its live examples use the default external-peer entries; the package READMEs
+remain the complete API contracts. Source installation commands are explicitly
+marked as unavailable until these six new packages are published.
+
+Icons, syntax highlighting, and diagrams consume `@wintermuted/ui-lucide`,
+`@wintermuted/ui-prism`, and `@wintermuted/ui-mermaid`. Their upstream runtime
+peers are declared directly here rather than supplied by CDN scripts or root
+hoisting. `src/examples/runtime-integrations.ts` owns page composition, theme
+rerender requests, and visible initialization errors; `public/showcase.js` remains
+the shared classic site runtime. It emits `wm-showcase-content` after dynamic
+content changes. Clipboard and gallery/lightbox behavior remain site-owned.
+
+The corresponding pages document npm and self-contained classic scripts.
+Prism-specific CSS belongs to its adapter; generic code-block/gallery CSS stays
+in the theme. Mermaid examples now use strict rendering rather than loose mode.
+Fonts/images remain application-owned external resources, not adapter dependencies.
+
+`browser-tests/runtime-integrations.test.js` runs the real workspace adapters
+without vendor CDN access. CI's packed-runtime suite additionally exercises
+classic scripts under nested hosting and records adapter/standalone transfer
+sizes. Build, lint and typecheck remain CI responsibilities.
 
 ## Releases
 

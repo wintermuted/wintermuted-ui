@@ -23,6 +23,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Prepare, publish, or recover a package release | [Release runbook](releases.md) |
 | Import CSS, tokens, or individual stylesheets | [Theme package](../packages/ui-theme/README.md) |
 | Use React components, searchable selects, or SSR theme helpers | [React package](../packages/ui-react/README.md) |
+| Choose optional icons, highlighting or diagrams and their dependency mode | [Runtime package selection](agent-usage.md#optional-icons-code-and-diagrams) |
 | Set up the monorepo and run the showcase | [Repository guide](../README.md) |
 | Explore the visual components | [Interactive showcase](https://wintermuted.github.io/wintermuted-ui/showcase/) |
 
@@ -33,6 +34,21 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Plain HTML, server-rendered pages, or a non-React framework | `@wintermuted/ui-theme` | Load CSS and use theme tokens/classes. |
 | React application | `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM | Load CSS explicitly; import behavior from `ui-react`. |
 | React searchable-select consumer | `@wintermuted/ui-react-select`, `@wintermuted/ui-theme`, React, React DOM, and `react-select` | Import `MultiSelect` from `ui-react-select`; core ui-react is not required. |
+| Lucide icons in any framework | [`@wintermuted/ui-lucide`](../packages/ui-lucide/README.md), theme, and `lucide` | Supply an icon registry and enhance an explicit root; standalone bundles include the catalog. |
+| Syntax highlighting in any framework | [`@wintermuted/ui-prism`](../packages/ui-prism/README.md), theme, and `prismjs` | Initialize local grammars and load scoped syntax CSS explicitly. |
+| Mermaid diagrams in any framework | [`@wintermuted/ui-mermaid`](../packages/ui-mermaid/README.md), theme, and `mermaid` | Render explicitly with strict security; applications own theme rerenders. |
+| React-owned icons | [`@wintermuted/ui-react-lucide`](../packages/ui-react-lucide/README.md) | Render `LucideIcon`; choose external Lucide or the vendor-inclusive `/bundled` entry. |
+| React-owned code blocks | [`@wintermuted/ui-react-prism`](../packages/ui-react-prism/README.md), theme CSS | Render `PrismCodeBlock`; load syntax CSS explicitly and choose external or bundled Prism. |
+| React-owned diagrams | [`@wintermuted/ui-react-mermaid`](../packages/ui-react-mermaid/README.md) | Render `MermaidDiagram`; provide an accessible label and resolved light/dark appearance. |
+
+The three runtime adapters also provide vendor-inclusive classic scripts for
+plain HTML. They do not require React or add vendors to core packages. Check
+their guides for delivery details and verify publication before installation.
+The three React wrappers instead offer default ESM with external peers and
+vendor-inclusive `/bundled` ESM, always keeping React external. External peers
+can still be bundled by your application. These six new runtime packages are
+not yet published; the source examples describe intended use after publication.
+See the [selection and delivery guidance](agent-usage.md#optional-icons-code-and-diagrams).
 
 The React package depends on the theme, never the reverse. Theme 1.0 removes the old React subpaths rather than retaining forwarding shims; existing consumers must follow the migration guide.
 

@@ -3,6 +3,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { fileURLToPath } from "node:url";
 import { withThemeBaseline } from "./release-baseline.mjs";
 import { finalizeChangelogs } from "./release-changelog.mjs";
+import { releaseProjects as projects } from "./public-packages.mjs";
 
 const args = new Set(process.argv.slice(2));
 for (const arg of args) {
@@ -13,7 +14,6 @@ for (const arg of args) {
 if (args.size > 1) throw new Error("Choose one of --dry-run, --prepare, or --finalize.");
 const dryRun = !args.has("--prepare") && !args.has("--finalize");
 const statePath = new URL("../.nx/release-state.json", import.meta.url);
-const projects = ["ui-theme", "ui-react", "ui-react-select", "showcase"];
 const git = (...command) => execFileSync("git", command, { encoding: "utf8" }).trim();
 
 if (args.has("--finalize")) {
@@ -43,6 +43,7 @@ if (args.has("--finalize")) {
   const firstShowcaseRelease = process.env.WM_FIRST_SHOWCASE_RELEASE === "true";
   const firstSelectRelease = process.env.WM_FIRST_SELECT_RELEASE === "true";
   const firstProjects = [
+    ...JSON.parse(process.env.WM_FIRST_RUNTIME_RELEASES ?? "[]"),
     ...(firstSelectRelease ? ["ui-react-select"] : []),
     ...(firstShowcaseRelease ? ["showcase"] : []),
   ];
@@ -97,10 +98,10 @@ if (args.has("--finalize")) {
   }
 } else {
   // Nx can exit on configuration errors; isolate it so baseline cleanup still runs.
-  await withThemeBaseline(async ({ baselines, firstShowcaseRelease, firstSelectRelease }) => {
+  await withThemeBaseline(async ({ baselines, firstShowcaseRelease, firstSelectRelease, firstRuntimeReleases }) => {
     execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...args], {
       stdio: "inherit",
-      env: { ...process.env, WM_RELEASE_WORKER: "true", WM_RELEASE_BASELINES: JSON.stringify(baselines), WM_FIRST_SHOWCASE_RELEASE: String(firstShowcaseRelease), WM_FIRST_SELECT_RELEASE: String(firstSelectRelease) }
+      env: { ...process.env, WM_RELEASE_WORKER: "true", WM_RELEASE_BASELINES: JSON.stringify(baselines), WM_FIRST_SHOWCASE_RELEASE: String(firstShowcaseRelease), WM_FIRST_SELECT_RELEASE: String(firstSelectRelease), WM_FIRST_RUNTIME_RELEASES: JSON.stringify(firstRuntimeReleases) }
     });
   });
 }

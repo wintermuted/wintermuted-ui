@@ -17,6 +17,19 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
+Icons, syntax highlighting and diagrams are also opt-in:
+`@wintermuted/ui-react-lucide`, `@wintermuted/ui-react-prism`, and
+`@wintermuted/ui-react-mermaid`. Each has external-peer default ESM and an explicit
+vendor-inclusive `/bundled` entry; React stays external. None is a dependency or
+re-export of core. See the [optional React runtime examples](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+and each package README for installation and stylesheet requirements.
+Prefer default imports to share dependencies or tree-shake selected icons.
+"External" means our package does not embed the vendor; your application's
+bundler can still include it. Choose `/bundled` for prebuilt vendor-inclusive
+ESM, not a script-tag global. Each wrapper handles initialization, updates and
+cleanup without requiring core `ui-react` or its ThemeProvider. The six new
+runtime/React-runtime packages are not yet published.
+
 For complete settings forms, searchable lists, sortable tables, and destructive
 confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
