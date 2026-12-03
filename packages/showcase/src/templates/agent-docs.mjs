@@ -201,7 +201,7 @@ ${guides.map(([name, , description]) => `- [${description}](./agent-docs/${name}
 
 Start with the [component selection catalog](./agent-docs/component-catalog.md) or its [structured JSON](./agent-docs/component-catalog.json) for package/import paths, required props, CSS dependencies, accessibility, examples, and alternatives.
 
-Unified reference pilots: ${catalog.components.filter(entry => entry.reference).map(entry => `[${entry.name}](./${entry.reference.file})`).join(", ")}. Each uses the same structure and canonical props/contracts.
+Unified component references: ${catalog.components.map(entry => `[${entry.name}](./${entry.reference.file})`).join(", ")}. Each uses the same structure and canonical props/contracts. ThemeProvider is context-only; useTheme is a hook documented in [theme preferences](./agent-docs/theming.md), not a visual component.
 
 ${componentLinks.join("\n")}
 

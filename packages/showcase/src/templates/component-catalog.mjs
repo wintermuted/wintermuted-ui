@@ -145,6 +145,14 @@ export function componentCatalog(root, contracts) {
     const manifest = JSON.parse(text(root, `packages/${directory}/package.json`));
     const barrel = syntax(text(root, `packages/${directory}/src/index.tsx`));
     assert.ok(manifest.exports["."], `Missing package root export: ${manifest.name}`);
+    for (const node of barrel.body.filter(node => node.type.startsWith("Export") && node.exportKind !== "type")) {
+      assert.equal(node.type, "ExportNamedDeclaration", `Unsupported public value export: ${directory}`);
+      assert.ok(node.source, `Unsupported public value export: ${directory}`);
+      if (node.source.value.startsWith("./components/")) continue;
+      assert.ok(directory === "ui-react" && node.source.value === "./useTheme.js"
+        && node.specifiers.length === 1 && node.specifiers[0].exported.name === "useTheme"
+        && node.specifiers[0].local.name === "useTheme", `Unclassified public value export: ${directory}: ${node.source.value}`);
+    }
     for (const node of barrel.body.filter((node) => node.type === "ExportNamedDeclaration" && node.exportKind !== "type" && node.source?.value.startsWith("./components/"))) {
       assert.equal(node.specifiers.length, 1, `Unsupported component export: ${directory}`);
       const name = node.specifiers[0].exported.name;
@@ -195,7 +203,9 @@ export function componentCatalog(root, contracts) {
         props = propsFor(name, source, interfaces, interfaceSource);
       }
       const reference = referenceGuidance[name];
+      assert.ok(reference, `Missing unified reference guidance: ${name}`);
       entries.push({ name, package: manifest.name, packageVersion: manifest.version, importPath: manifest.name, purpose, props,
+        kind: name === "ThemeProvider" ? "context" : "component",
         ...(reference ? { reference: { ...reference, url: `../${reference.file}` } } : {}),
         css: { package: theme.name, packageVersion: theme.version, aggregate: `${theme.name}/index.css`,
           modular: modular.length ? [`${theme.name}/styles/tokens.css`, ...modular] : [],

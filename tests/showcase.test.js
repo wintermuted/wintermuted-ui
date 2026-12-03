@@ -285,15 +285,18 @@ test("every registered source page expands its slots and retains its content", (
 });
 
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
-  for (const file of ["cards.html", "layout-topnav.html", "components.html"]) {
+  for (const file of ["cards.html", "layout-topnav.html", "components.html", "reference-card.html"]) {
     const dom = render(file);
     const document = dom.window.document;
     const active = document.querySelectorAll(".docs-sidebar [aria-current=page]");
     assert.equal(active.length, 1);
     if (active.length) assert.equal(active[0].getAttribute("href"), `./${file}`);
-    const disclosure = document.querySelector(".docs-nav-disclosure");
+    const disclosure = document.querySelector('[data-page="layout-topnav.html"]').closest(".docs-nav-disclosure");
     assert.equal(disclosure.open, file === "layout-topnav.html");
     assert.equal(disclosure.classList.contains("has-active"), disclosure.open);
+    const references = document.querySelector('[data-page="reference-card.html"]').closest(".docs-nav-disclosure");
+    assert.equal(references.open, file === "reference-card.html");
+    assert.equal(references.classList.contains("has-active"), references.open);
     assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 1);
     assert.equal(document.querySelectorAll('[data-page^="layout-example-"]').length, 0);
     dom.window.close();
@@ -301,6 +304,14 @@ test("navigation renders active links, disclosure state and unlisted pages witho
 });
 
 test("React and standalone profiles preserve their assets and theme ownership", () => {
+  for (const file of ["reference-theme-provider.html", "reference-theme-select.html", "reference-card.html"]) {
+    const reference = render(file);
+    const document = reference.window.document;
+    const reactOwned = file !== "reference-card.html";
+    assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, reactOwned ? "react" : "classic", file);
+    assert.equal(document.querySelectorAll("[data-theme-toggle]").length, reactOwned ? 0 : 1, file);
+    reference.window.close();
+  }
   const react = render("react.html");
   const document = react.window.document;
   assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, "react");

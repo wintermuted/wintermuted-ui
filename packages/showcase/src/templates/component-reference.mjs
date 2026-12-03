@@ -23,6 +23,9 @@ export function referenceSections(root, entry, identity) {
   const directory = entry.package.replace("@wintermuted/", "");
   const readme = read(`packages/${directory}/README.md`);
   const example = read(`packages/showcase/src/examples/reference/${entry.reference.example}.tsx`).trim();
+  const noteName = entry.reference.notes ?? entry.name;
+  assert.ok(new RegExp(`\\b${entry.name}\\b`).test(example)
+    && example.includes(`from "${entry.importPath}"`), `Missing public-import example: ${entry.name}`);
   assert.ok(example.includes(`export default function ${entry.reference.example}()`), `Missing runnable reference export: ${entry.name}`);
   const paragraph = text => ({ text });
   const link = (label, url) => ({ links: [[label, url]] });
@@ -36,11 +39,17 @@ export function referenceSections(root, entry, identity) {
     [paragraph(entry.purpose)],
     [paragraph(`Package: \`${entry.package}@${entry.packageVersion}\`. CSS: \`${entry.css.package}@${entry.css.packageVersion}\`. Load CSS explicitly; React never injects it.`),
       { code: `import { ${entry.name} } from "${entry.importPath}";\nimport "${entry.css.aggregate}";`, language: "tsx" },
-      paragraph("The aggregate is the simpler safe alternative. For modular imports:"),
-      { code: entry.css.importPlan.snippet, language: "js" }, paragraph(entry.css.note),
+      ...(entry.css.importPlan.snippet ? [
+        paragraph("The aggregate is the simpler safe alternative. For modular imports:"),
+        { code: entry.css.importPlan.snippet, language: "js" },
+      ] : []), paragraph(entry.css.note),
       link("Import planning and compositions", "./css-imports.md"),
       paragraph(`Required peers: ${Object.entries(entry.peers).map(([name, range]) => `\`${name}: ${range}\``).join(", ")}.`)],
-    [paragraph("This live React example imports the public package. Its complete source below is the same module that runs here; interactions only change local demonstration state."),
+    [paragraph(entry.name === "ThemeProvider"
+      ? "ThemeProvider is context-only: it renders no element or visual styling. This composition demonstrates it through ThemeSelect and useTheme. Theme changes affect the document and its saved showcase preference."
+      : entry.name === "ThemeSelect"
+        ? "This composition demonstrates ThemeSelect inside its required ThemeProvider. Theme changes affect the document and its saved showcase preference."
+        : "This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state."),
       { example: entry.reference.example }, { code: example, language: "tsx" },
       { links: [[entry.reference.html[1], entry.reference.html[0]]] }],
     [paragraph(entry.contract), paragraph(entry.props.note),
@@ -49,16 +58,22 @@ export function referenceSections(root, entry, identity) {
           `\`${prop.name}\``, `\`${prop.type.replace(/\s+/g, " ")}\`${prop.callback ? " (callback)" : ""}`,
           prop.required ? "Yes" : "No", prop.default === null ? "Unknown (not documented)" : prop.default,
         ]) } },
-      paragraph(entry.props.explicit.length ? "Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value."
-        : "No explicit wrapper-defined props. All properties, requiredness and callbacks are delegated; vendor defaults are unknown here. The README contract above documents adapter-specific behavior."),
+      paragraph(entry.props.delegated ? "No explicit wrapper-defined props. All properties, requiredness and callbacks are delegated; vendor defaults are unknown here. The README contract above documents adapter-specific behavior."
+        : "Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value."),
       paragraph(`Inherited/delegated types: ${entry.props.inherited.map(type => `\`${type}\``).join(", ") || "None"}.`),
-      { links: inherited }, link("Canonical prop declarations", entry.props.source),
+      ...(entry.props.delegated || entry.props.inherited.length ? [{ links: inherited }] : []), link("Canonical prop declarations", entry.props.source),
       link("Installed-package integration contract", `${repositoryUrl}packages/${directory}/README.md`) ],
-    [paragraph(notes(readme, entry.name, "Styling hooks and states"))],
-    [paragraph(notes(readme, entry.name, "Keyboard and accessibility")), paragraph(entry.accessibility)],
-    [paragraph(notes(readme, entry.name, "Limitations")), link("Platform requirements and recovery", "./supported-platforms.md")],
+    [paragraph(notes(readme, noteName, "Styling hooks and states"))],
+    [paragraph(notes(readme, noteName, "Keyboard and accessibility")), paragraph(entry.accessibility)],
+    [paragraph(notes(readme, noteName, "Limitations")), link("Platform requirements and recovery", "./supported-platforms.md")],
     [entry.alternatives.length ? { links: entry.alternatives.map(name => [name, `./components/${name}.md`]) }
-      : paragraph("No direct component alternative; compose semantic native HTML when appropriate.")],
+      : paragraph(entry.name === "ThemeProvider"
+        ? "For non-React pages use the React-free initTheme helper or document theme attributes; neither supplies React context. ThemeSelect and useTheme require ThemeProvider."
+        : entry.name === "FieldGroup"
+          ? "Compose a native label with associated hint/error IDs when no wrapper is needed; applications must maintain the ID and ARIA relationships."
+          : entry.name === "SortableTableHeader"
+            ? "Compose native th and labeled button elements for a different sorting model; applications must maintain aria-sort and reorder rows."
+            : "Use semantic native HTML for an unstyled slot; keep the card's heading, paragraph and footer semantics when composing it yourself.")],
     [paragraph(identity.kind === "release"
       ? "Storybook is not archived in sealed releases. These links open revision-pinned source, not a live release-matched playground."
       : "Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it."),
@@ -106,11 +121,11 @@ function referenceUrl(url, output) {
 
 export function referenceHtml(entry, sections, identity) {
   return `<article class="component-reference" data-component-reference="${escapeHtml(entry.name)}">
-<header class="page-header"><h1 class="page-title">${escapeHtml(entry.name)}</h1>
+<header class="page-header"><h1 class="page-title" id="${escapeHtml(entry.name.toLowerCase())}">${escapeHtml(entry.name)}</h1>
 <p>${inline(identityNotice(identity))}</p>
 <p><a href="./agent-docs/components/${entry.name}.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections">${sections.map((section, index) => `<a href="#${index === 2 ? "examples" : `reference-${index}`}">${escapeHtml(section.title)}</a>`).join(" &middot; ")}</nav>
-${sections.map((section, index) => `<section id="${index === 2 ? "examples" : `reference-${index}`}"><h2>${escapeHtml(section.title)}</h2>
+${sections.map((section, index) => `<section id="${index === 2 ? "examples" : `reference-${index}`}"><h2 id="reference-heading-${index}" data-page-heading>${escapeHtml(section.title)}</h2>
 ${section.blocks.map(block => {
     if (block.text) return `<p>${inline(block.text)}</p>`;
     if (block.code !== undefined) return `<pre class="code-block" tabindex="0" aria-label="${escapeHtml(section.title)} ${escapeHtml(block.language)} source"><code>${escapeHtml(block.code)}</code></pre>`;
@@ -124,4 +139,13 @@ export function replaceReferenceHtml(html, entry, identity) {
   const pattern = new RegExp(`<article\\b[^>]*data-component-reference="${entry.name}"[^>]*>[\\s\\S]*?<\\/article>`, "g");
   assert.equal([...html.matchAll(pattern)].length, 1, `Missing or duplicate built reference: ${entry.name}`);
   return html.replace(pattern, () => referenceHtml(entry, entry.reference.sections, identity));
+}
+
+export function referenceGuideLinks(file, catalog) {
+  const entries = catalog.components.filter(entry =>
+    new URL(entry.reference.html[0], "https://reference.invalid/showcase/agent-docs/component-catalog.json").pathname === `/showcase/${file}`);
+  assert.ok(entries.length, `No reference links for guide: ${file}`);
+  return `<aside aria-label="Unified React references"><p>React API, styling, accessibility and limitations:
+${entries.map(entry => `<a href="./${escapeHtml(entry.reference.file)}">${escapeHtml(entry.name)}</a>`).join(" | ")}.
+This page remains the visual/example guide; CSS anatomy alone does not provide React interaction behavior.</p></aside>`;
 }

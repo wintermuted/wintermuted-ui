@@ -110,8 +110,12 @@ test("component Markdown and JSON expose the same generated CSS snippets and saf
       const fenced = `\`\`\`js\n${entry.css.importPlan.snippet}\n\`\`\``;
       assert.ok(component.includes(fenced), entry.name);
       assert.ok(files.get("agent-docs/component-catalog.md").includes(fenced), entry.name);
+      assert.match(component, /simpler safe alternative/);
+    } else {
+      assert.equal(entry.kind, "context");
+      assert.match(component, /Context-only; no own CSS/);
+      assert.doesNotMatch(component, /```js\n\s*```/);
     }
-    assert.match(component, /simpler safe alternative/);
     assert.match(component, /\]\(\.\.\/css-imports\.md\)/);
   }
 });

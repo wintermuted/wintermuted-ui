@@ -22,6 +22,19 @@
             (demo helpers only)
           </p>
         </header>
+        <section aria-labelledby="css-pattern-guidance">
+          <h3 id="css-pattern-guidance">CSS-only chart guidance</h3>
+          <p>Chart containers are CSS-only; there is no core React Chart export or bundled
+            charting engine. Load tokens and <code>@wintermuted/ui-theme/styles/components/chart.css</code>,
+            or the aggregate theme. Scope overrides to your container and use theme tokens
+            for series, axes, empty and loading states.</p>
+          <p>Applications own data, chart rendering, legends, keyboard interactions and
+            accessible alternatives. Supply a meaningful name, readable values and a text/table
+            alternative; never encode series by color alone. Prefer
+            <a href="./reference-ranked-bar-list.html">RankedBarList</a> for simple ranked values
+            or <a href="./reference-table.html">Table</a> for exact comparisons.
+            CSS alone supplies neither interaction nor accessible chart semantics.</p>
+        </section>
 
         <h3>Chart Container</h3>
         <p>

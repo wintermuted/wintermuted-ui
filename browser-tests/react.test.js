@@ -119,11 +119,14 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     }));
     assert.ok(sidebarBounds.top >= 0 && sidebarBounds.bottom <= sidebarBounds.viewport + 1);
     assert.ok(sidebarBounds.scrollHeight > sidebarBounds.clientHeight);
-    await page.locator(".docs-nav-disclosure > summary").click();
+    const layoutDisclosure = page.locator(".docs-nav-disclosure").filter({
+      has: page.locator('[data-page="layout-topnav.html"]'),
+    });
+    await layoutDisclosure.locator("summary").click();
     assert.ok(await page.locator(".docs-sidebar").evaluate(node => node.scrollTop > 0));
     await page.locator('.docs-sidebar [data-page="layout-topnav.html"]').click();
     await page.waitForURL(`${base}layout-topnav.html`);
-    assert.equal(await page.locator(".docs-nav-disclosure").getAttribute("open"), "");
+    assert.equal(await layoutDisclosure.getAttribute("open"), "");
     assert.equal(await page.locator(".docs-sidebar [aria-current=page]").getAttribute("href"), "./layout-topnav.html");
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     await page.goto(`${base}sample-data.html`);
