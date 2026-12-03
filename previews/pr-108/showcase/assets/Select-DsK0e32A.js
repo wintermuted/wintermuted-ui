@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{i as t,t as n}from"./jsx-runtime-C-U61RdZ.js";import{i as r,r as i}from"./Button-DFn_mJ4q.js";var a=e(t(),1),o=n(),s=(0,a.forwardRef)(function({className:e,...t},n){return(0,o.jsx)(`input`,{...t,ref:n,type:`checkbox`,className:r(`wm-checkbox`,e)})}),c=i(`select`,`wm-select`);export{s as n,c as t};

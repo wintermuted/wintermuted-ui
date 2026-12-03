@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "sourceRevision": "fc427a6f9e98cc25ab2d00c1fbb6d28bbccf2c33",
+  "sourceDirty": false,
+  "packages": {
+    "@wintermuted/ui-theme": {
+      "version": "2.3.0"
+    },
+    "@wintermuted/ui-react": {
+      "version": "2.3.0"
+    },
+    "@wintermuted/ui-react-select": {
+      "version": "0.4.0"
+    },
+    "@wintermuted/ui-lucide": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-prism": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-mermaid": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-lucide": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-prism": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/ui-react-mermaid": {
+      "version": "0.1.0"
+    },
+    "@wintermuted/showcase": {
+      "version": "0.13.0"
+    }
+  }
+}
