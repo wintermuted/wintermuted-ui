@@ -1,0 +1,29 @@
+# Checkbox
+
+Import `Checkbox` from `@wintermuted/ui-react`. Load `@wintermuted/ui-theme/index.css` explicitly; React components do not inject CSS.
+
+## Contract
+
+Native checkbox input and input ref; controlled `checked`/`onChange(event)` or uncontrolled `defaultChecked`, native name/value, required, disabled and form reset. Supply a native label or FieldGroup.
+
+## References
+
+- [React usage and examples](../react.md)
+- [CSS and modular imports](../theme.md)
+- [Theme preferences and SSR](../theming.md)
+- [Platform requirements and recovery](../supported-platforms.md)
+- [Canonical implementation](https://github.com/wintermuted/wintermuted-ui/blob/2248eaca044f83b9f3be086102df42d456c9dc2b/packages/ui-react/src/components/Checkbox.tsx)
+
+## Selection and dependencies
+
+[Catalog entry](../component-catalog.md#checkbox) lists required props, modular CSS, accessibility obligations, alternatives, and Storybook examples.
+
+### Generated modular CSS
+
+```js
+import "@wintermuted/ui-theme/styles/tokens.css";
+import "@wintermuted/ui-theme/styles/components/field.css";
+```
+Load the aggregate once, or tokens plus the listed sheets. Base CSS is optional for document defaults. Styles for caller-supplied children are additional; CSS @imports load transitive sheets.
+
+[Import planning and compositions](../css-imports.md) explains optional base styles and caller-supplied children. The simpler safe alternative is to load `@wintermuted/ui-theme/index.css` once instead.
