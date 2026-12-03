@@ -1,4 +1,11 @@
 // Only selection intent, caller obligations, stylesheet ownership, and showcase destinations are curated here.
+export const referenceGuidance = {
+  Button: { file: "reference-button.html", example: "ButtonExample", html: ["../buttons.html", "Native HTML button examples"] },
+  FieldGroup: { file: "reference-field-group.html", example: "FieldGroupExample", html: ["../forms.html#form-toolkit", "Native HTML form examples"] },
+  Dialog: { file: "reference-dialog.html", example: "DialogExample", html: ["../modal.html", "CSS overlay anatomy (not native modal behavior)"] },
+  MultiSelect: { file: "reference-multi-select.html", example: "MultiSelectExample", html: ["../forms.html", "Native HTML forms (not searchable MultiSelect)"] },
+};
+
 export const componentGuidance = {
   Card: ["Group related content in a semantic section.", "Keep section headings meaningful.", ["card"], ["ListGroup", "StatCard"]],
   CardHeader: ["Provide a card's header slot.", "Preserve the surrounding heading hierarchy.", ["card"], ["PageHeader"]],

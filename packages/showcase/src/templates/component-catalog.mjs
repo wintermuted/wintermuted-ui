@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "@babel/parser";
-import { componentGuidance } from "./component-catalog-data.mjs";
+import { componentGuidance, referenceGuidance } from "./component-catalog-data.mjs";
 import { stylesheetImports, themeStylesheets } from "./css-imports.mjs";
 
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -35,7 +35,9 @@ function propsFor(name, source, interfaces, interfaceSource) {
       assert.equal(props.types.length, 2, "Unsupported Primitive prop intersection");
       assert.equal(props.types[0].type, "TSTypeLiteral", "Unsupported Primitive own props");
       assert.equal(code(props.types[1], interfaceSource), "React.ComponentPropsWithRef<Default>", "Unsupported Primitive inherited props");
-      return { required: requiredFields(props.types[0].members, interfaceSource)
+      return { explicit: explicitFields(props.types[0].members, interfaceSource)
+        .map((prop) => ({ ...prop, type: prop.type.replace(/\bDefault\b/g, JSON.stringify(tag.value)) })),
+        required: requiredFields(props.types[0].members, interfaceSource)
         .map((prop) => ({ ...prop, type: prop.type.replace(/\bDefault\b/g, JSON.stringify(tag.value)) })),
         source: `${repositoryUrl}packages/ui-react/src/interfaces.ts`,
         inherited: [`React.ComponentPropsWithRef<"${tag.value}">`],
@@ -48,13 +50,24 @@ function propsFor(name, source, interfaces, interfaceSource) {
   return interfaceProps(annotation.typeName.name, interfaces, interfaceSource);
 }
 
-function requiredFields(members, source) {
-  return members.filter((member) => {
+function explicitFields(members, source) {
+  return members.map((member) => {
     assert.equal(member.type, "TSPropertySignature", "Unsupported props member");
     assert.equal(member.key.type, "Identifier", "Unsupported props key");
     assert.ok(member.typeAnnotation, `Missing prop type: ${member.key.name}`);
-    return !member.optional;
-  }).map((member) => ({ name: member.key.name, type: code(member.typeAnnotation.typeAnnotation, source) }));
+    assert.ok(!member.computed, `Unsupported computed props key: ${member.key.name}`);
+    const defaults = (member.leadingComments ?? []).flatMap((comment) =>
+      [...comment.value.matchAll(/@default\s+([^\n*]+)/g)].map((match) => match[1].trim()));
+    assert.ok(defaults.length <= 1, `Duplicate default: ${member.key.name}`);
+    return { name: member.key.name, type: code(member.typeAnnotation.typeAnnotation, source),
+      required: !member.optional, default: defaults[0] ?? null,
+      callback: member.typeAnnotation.typeAnnotation.type === "TSFunctionType"
+        || /(?:EventHandler|Callback)\b/.test(code(member.typeAnnotation.typeAnnotation, source)) };
+  });
+}
+
+function requiredFields(members, source) {
+  return explicitFields(members, source).filter((prop) => prop.required).map(({ name, type }) => ({ name, type }));
 }
 
 function interfaceProps(propsName, interfaces, interfaceSource, seen = new Set()) {
@@ -62,7 +75,7 @@ function interfaceProps(propsName, interfaces, interfaceSource, seen = new Set()
   const ancestors = new Set([...seen, propsName]);
   const definition = interfaces.get(propsName);
   assert.ok(definition, `Missing props definition: ${propsName}`);
-  const required = requiredFields(definition.body.body, interfaceSource);
+  const explicit = explicitFields(definition.body.body, interfaceSource);
   const inherited = (definition.extends ?? []).flatMap((base) => {
     const value = code(base, interfaceSource);
     const localName = base.expression.name === "Omit" ? base.typeParameters?.params[0]?.typeName?.name : base.expression.name;
@@ -74,13 +87,14 @@ function interfaceProps(propsName, interfaces, interfaceSource, seen = new Set()
         assert.equal(key.literal.type, "StringLiteral", `Unsupported Omit key: ${propsName}`);
         return key.literal.value;
       });
-      required.push(...parent.required.filter((prop) => !omitted.includes(prop.name) && !definition.body.body.some((item) => item.key.name === prop.name)));
+      explicit.push(...parent.explicit.filter((prop) => !omitted.includes(prop.name) && !definition.body.body.some((item) => item.key.name === prop.name)));
       return [value, ...parent.inherited];
     }
     assert.match(value, /^(?:React\.\w+|Omit<React\.)/, `Unsupported props inheritance: ${propsName}: ${value}`);
     return [value];
   });
-  return { required, inherited, source: `${repositoryUrl}packages/ui-react/src/interfaces.ts`,
+  return { explicit, required: explicit.filter((prop) => prop.required).map(({ name, type }) => ({ name, type })),
+    inherited, source: `${repositoryUrl}packages/ui-react/src/interfaces.ts`,
     type: propsName, note: "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations." };
 }
 
@@ -154,9 +168,21 @@ export function componentCatalog(root, contracts) {
       let contract;
       if (directory === "ui-react-select") {
         assert.equal(name, "MultiSelect", `Unsupported adapter component: ${name}`);
-        assert.match(source, /export type MultiSelectProps[\s\S]+?=\s*Props<Option, IsMulti, Group>;/,
+        const program = syntax(source);
+        const alias = declarations(program).find((node) => node.id?.name === "MultiSelectProps");
+        assert.equal(alias?.type, "TSTypeAliasDeclaration", "MultiSelect props delegation changed; update catalog extraction");
+        assert.equal(code(alias.typeAnnotation, source), "Props<Option, IsMulti, Group>",
           "MultiSelect props delegation changed; update catalog extraction");
-        props = { required: [], inherited: ["react-select Props<Option, IsMulti, Group>"], type: "MultiSelectProps",
+        const implementation = declarations(program).find(node => node.id?.name === name);
+        assert.equal(implementation?.type, "FunctionDeclaration", "Unsupported MultiSelect component signature");
+        const annotation = implementation.params[0]?.typeAnnotation?.typeAnnotation;
+        assert.ok(annotation && code(annotation, source) === "MultiSelectProps<Option, IsMulti, Group>",
+          "MultiSelect props annotation changed; update catalog extraction");
+        assert.ok(program.body.some(node => node.type === "ImportDeclaration" && node.source.value === "react-select"
+          && node.specifiers.some(specifier => specifier.type === "ImportSpecifier"
+            && specifier.imported.name === "Props" && specifier.local.name === "Props")),
+        "MultiSelect vendor Props import changed; update catalog extraction");
+        props = { delegated: true, explicit: [], required: [], inherited: ["react-select Props<Option, IsMulti, Group>"], type: "MultiSelectProps",
           source: `${repositoryUrl}${sourcePath}`,
           note: "No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control." };
         const readme = text(root, `packages/${directory}/README.md`);
@@ -168,7 +194,9 @@ export function componentCatalog(root, contracts) {
         contract = contracts.get(name);
         props = propsFor(name, source, interfaces, interfaceSource);
       }
+      const reference = referenceGuidance[name];
       entries.push({ name, package: manifest.name, packageVersion: manifest.version, importPath: manifest.name, purpose, props,
+        ...(reference ? { reference: { ...reference, url: `../${reference.file}` } } : {}),
         css: { package: theme.name, packageVersion: theme.version, aggregate: `${theme.name}/index.css`,
           modular: modular.length ? [`${theme.name}/styles/tokens.css`, ...modular] : [],
           transitive: [...transitive],
@@ -184,6 +212,7 @@ export function componentCatalog(root, contracts) {
   const names = new Set(entries.map((entry) => entry.name));
   assert.equal(names.size, entries.length, "Duplicate component catalog export");
   for (const name of Object.keys(componentGuidance)) assert.ok(names.has(name), `Stale catalog guidance: ${name}`);
+  for (const name of Object.keys(referenceGuidance)) assert.ok(names.has(name), `Stale reference guidance: ${name}`);
   for (const name of contracts.keys()) assert.ok(names.has(name) || name === "useTheme", `Stale component contract: ${name}`);
   for (const name of storyMap.keys()) assert.ok(names.has(name), `Stale story coverage: ${name}`);
   for (const entry of entries) for (const other of entry.alternatives) assert.ok(names.has(other), `Unknown catalog alternative: ${entry.name}: ${other}`);
@@ -221,6 +250,6 @@ ${entry.css.importPlan.snippet ? `\`\`\`js\n${entry.css.importPlan.snippet}\n\`\
 
 **Alternatives:** ${entry.alternatives.length ? entry.alternatives.map((name) => `[${name}](./components/${name}.md)`).join(", ") : "No direct component alternative"}.
 
-[Contract](${entry.documentation}) | [${entry.showcase.name}](${entry.showcase.url}) | ${entry.stories.examples.map((story) => `[${story.name}](${story.url})`).join(" | ")}
+[Contract](${entry.documentation})${entry.reference ? ` | [Unified reference](${entry.reference.url})` : ""} | [${entry.showcase.name}](${entry.showcase.url}) | ${entry.stories.examples.map((story) => `[${story.name}](${story.url})`).join(" | ")}
 `).join("\n")}`;
 }

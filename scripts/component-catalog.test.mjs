@@ -8,6 +8,7 @@ import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { referenceHtml, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -19,7 +20,7 @@ function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const path of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md",
-    "packages/showcase/src/examples/recipes",
+    "packages/showcase/src/examples/recipes", "packages/showcase/src/examples/reference",
     "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",
     "packages/ui-react-select/src", "packages/ui-react-select/package.json", "packages/ui-react-select/README.md",
     "packages/ui-lucide/README.md", "packages/ui-prism/README.md", "packages/ui-mermaid/README.md",
@@ -252,4 +253,81 @@ test("missing and stale canonical catalog sources fail explicitly instead of gen
   }
   rmSync(resolve(root, "packages/storybook/src/stories/Select.stories.tsx"));
   assert.throws(() => catalog(root), /Missing story coverage: Select/);
+});
+
+test("explicit props retain optional fields, documented defaults, callbacks and local Omit inheritance", (t) => {
+  const root = fixture(t);
+  change(root, "packages/ui-react/src/interfaces.ts", 'size?: "sm";',
+    '/** @default "sm" */\n  size?: "sm";\n  onCommit?: (value: string) => void;');
+  const data = catalog(root);
+  const button = component(data, "Button").props;
+  assert.deepEqual(button.explicit.map(prop => prop.name), ["variant", "size", "onCommit", "icon"]);
+  assert.equal(button.explicit.find(prop => prop.name === "variant").default, '"primary"');
+  assert.equal(button.explicit.find(prop => prop.name === "size").default, '"sm"');
+  assert.equal(button.explicit.find(prop => prop.name === "icon").default, null);
+  assert.equal(button.explicit.find(prop => prop.name === "onCommit").callback, true);
+  assert.deepEqual(button.required, []);
+  const refresh = component(data, "RefreshAction").props.explicit;
+  assert.ok(refresh.some(prop => prop.name === "size" && prop.default === '"sm"'));
+  assert.ok(!refresh.some(prop => prop.name === "onClick"));
+  const dialog = component(data, "Dialog").props.explicit;
+  assert.equal(dialog.find(prop => prop.name === "onClose").required, true);
+  assert.equal(dialog.find(prop => prop.name === "onClose").callback, true);
+  assert.equal(dialog.find(prop => prop.name === "onClose").type, "() => void");
+  assert.deepEqual(component(data, "MultiSelect").props.explicit, []);
+});
+
+test("pilot references share sections, canonical example source and release-safe destinations", () => {
+  const files = agentDocumentation();
+  const data = JSON.parse(files.get("agent-docs/component-catalog.json"));
+  const pilots = data.components.filter(entry => entry.reference);
+  assert.deepEqual(pilots.map(entry => entry.name), ["Button", "Dialog", "FieldGroup", "MultiSelect"]);
+  const headings = pilots[0].reference.sections.map(section => section.title);
+  for (const entry of pilots) {
+    assert.deepEqual(entry.reference.sections.map(section => section.title), headings);
+    const markdown = files.get(`agent-docs/components/${entry.name}.md`);
+    const source = readFileSync(resolve(repositoryRoot, `packages/showcase/src/examples/reference/${entry.reference.example}.tsx`), "utf8").replace(/\r\n/g, "\n").trim();
+    assert.ok(markdown.includes(source), entry.name);
+    for (const heading of headings) assert.ok(markdown.includes(`## ${heading}\n`), `${entry.name}: ${heading}`);
+    assert.ok(site.pages.some(page => page.file === entry.reference.file));
+    assert.ok(markdown.includes(entry.contract), entry.name);
+    if (entry.props.explicit.length) assert.match(markdown, /Unknown \(not documented\)/);
+    assert.doesNotMatch(markdown, /\/blob\/main\//);
+  }
+  const released = agentDocumentation(undefined, { ...data.documentation, kind: "release", sourceDirty: false, releaseTag: "showcase-9.0.0" });
+  const releaseCatalog = JSON.parse(released.get("agent-docs/component-catalog.json"));
+  for (const entry of releaseCatalog.components.filter(entry => entry.reference)) {
+    const markdown = released.get(`agent-docs/components/${entry.name}.md`);
+    assert.doesNotMatch(markdown, /storybook\/\?path=/);
+    assert.match(markdown, /Pinned Storybook source/);
+    assert.ok(markdown.includes(`/blob/${data.documentation.sourceRevision}/packages/storybook/`));
+    const source = component(data, entry.name);
+    const sourceHtml = referenceHtml(source, source.reference.sections, data.documentation);
+    const sealed = replaceReferenceHtml(sourceHtml, entry, releaseCatalog.documentation);
+    assert.match(sealed, /Pinned Storybook source/);
+    assert.doesNotMatch(sealed, /storybook\/\?path=/);
+    assert.throws(() => replaceReferenceHtml("", entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+    assert.throws(() => replaceReferenceHtml(sourceHtml + sourceHtml, entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+  }
+});
+
+test("unsupported optional props and missing README reference sections fail visibly", (t) => {
+  const root = fixture(t);
+  const cases = [
+    ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[key: string]: unknown;', /Unsupported props member/],
+    ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[computed]?: string;', /Unsupported computed props key/],
+    ["packages/ui-react/src/interfaces.ts", '/** @default "primary" */', '/** @default "primary"\n   * @default "ghost" */', /Duplicate default/],
+    ["packages/ui-react/README.md", "<!-- reference: Button -->", "<!-- removed: Button -->", /Missing or duplicate reference notes: Button/],
+    ["packages/ui-react-select/README.md", "### Styling hooks and states", "### Removed styling section", /Missing reference section: MultiSelect/],
+    ["packages/ui-react-select/src/components/MultiSelect.tsx", "}: MultiSelectProps<Option, IsMulti, Group>)",
+      "}: OtherProps<Option, IsMulti, Group>)", /MultiSelect props annotation changed/],
+    ["packages/ui-react-select/src/components/MultiSelect.tsx", "{ GroupBase, Props, StylesConfig }",
+      "{ GroupBase, OtherProps as Props, StylesConfig }", /MultiSelect vendor Props import changed/],
+  ];
+  for (const [path, before, after, expected] of cases) {
+    const target = resolve(root, path), original = readFileSync(target, "utf8");
+    change(root, path, before, after);
+    assert.throws(() => catalog(root), expected);
+    writeFileSync(target, original);
+  }
 });

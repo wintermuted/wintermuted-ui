@@ -75,3 +75,4 @@ from local Git history, not inferred approval dates.
 | [0012](0012-reviewable-public-api-change-reports.md) | Proposed | This change | Report bounded public API changes against published release contracts |
 | [0013](0013-framework-neutral-runtime-adapters.md) | Proposed | This change | Isolate framework-neutral runtime adapters with npm and standalone delivery |
 | [0014](0014-optional-react-runtime-transports.md) | Proposed | This change | Isolate optional React runtimes with external and bundled ESM |
+| [0015](0015-unified-component-reference-pilots.md) | Proposed | This change | Generate unified component reference pilots from the existing catalog |

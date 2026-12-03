@@ -1,0 +1,61 @@
+.component-reference-main,
+.component-reference {
+  min-width: 0;
+}
+
+.component-reference section {
+  margin-top: calc(2 * var(--wm-space-6));
+  scroll-margin-top: 6rem;
+}
+
+.component-reference h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.component-reference p {
+  max-width: 75ch;
+  margin-block: var(--wm-space-3);
+}
+
+.component-reference code {
+  overflow-wrap: anywhere;
+}
+
+.component-reference pre {
+  max-width: 100%;
+  overflow: auto;
+  margin-block: var(--wm-space-3);
+}
+
+.reference-example {
+  padding: var(--wm-space-4);
+  margin-block: var(--wm-space-4);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-xs);
+}
+
+.reference-table {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.reference-table th,
+.reference-table td {
+  padding: var(--wm-space-3);
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--wm-color-border);
+}
+
+.reference-table code {
+  overflow-wrap: anywhere;
+}
+
+.component-reference pre:focus-visible,
+.reference-table:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
+}
