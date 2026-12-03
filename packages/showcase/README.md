@@ -29,6 +29,11 @@ The installation page, playground and Foundations navigation link to the guide.
 No new public API or styling engine is involved. Browser checks use an ephemeral
 Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
 
+`supported-platforms.html` is a Foundations entry point to the canonical
+`docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
+Keep requirements and evidence in that guide, not a second HTML compatibility
+matrix. Relative asset links retain this copy under nested previews and releases.
+
 `recipes.html` runs settings, searchable-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
 imports the same modules. `docs/recipes.md` remains the recipe index and prose

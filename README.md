@@ -78,6 +78,10 @@ Open `http://127.0.0.1:6006`. [Storybook](packages/storybook/README.md) covers a
 
 ## Package usage
 
+Check [supported platforms and integration requirements](docs/supported-platforms.md)
+for package peers, native overlay features, tested environments, CSS/SSR setup
+and failure recovery before choosing an integration.
+
 ### Choose the integration
 
 Icons, highlighting and diagrams are optional. Neither the CSS theme nor core

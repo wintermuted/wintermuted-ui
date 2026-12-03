@@ -18,7 +18,7 @@ const required = (data, name) => component(data, name).props.required.map((prop)
 function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const path of ["docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
+  for (const path of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
     "packages/showcase/src/examples/customization",
     "packages/showcase/src/examples/recipes",
     "packages/ui-react/src", "packages/ui-react/package.json", "packages/ui-react/README.md",

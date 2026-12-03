@@ -2,6 +2,10 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
+Check [supported platforms and integration requirements](supported-platforms.md)
+for peers, native browser features, tested toolchains, CSS/SSR initialization,
+and failure/recovery routes. CI coverage is distinct from minimum requirements.
+
 For interactive component selection, open **Find a Component** in the showcase's
 Foundations navigation. Search short intents such as "searchable selection",
 "destructive confirmation", or "loading recovery" to see imports, alternatives,
