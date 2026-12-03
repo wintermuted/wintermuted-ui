@@ -191,9 +191,7 @@
       button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     });
 
-    if (typeof lucide !== "undefined") {
-      lucide.createIcons();
-    }
+    document.dispatchEvent(new Event("wm-showcase-content"));
   }
 
   function wireThemeToggle() {
@@ -319,13 +317,6 @@
   updateFontStatus();
   renderSampleDataShowcase();
   wireCopyButtons();
-
-  // Prism syntax highlighting
-  if (typeof Prism !== 'undefined') {
-    Prism.plugins.autoloader.languages_path =
-      'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
-    Prism.highlightAll();
-  }
 
   function wireCopyButtons() {
     document.querySelectorAll('[data-copy]').forEach(function (btn) {

@@ -12,15 +12,15 @@ used by agent documentation. This is local keyword matching, not an AI service;
 the catalog's package versions still need to match your installed dependencies.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/83fe64333cede034772ef7f51505838e2672e0f6/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/83fe64333cede034772ef7f51505838e2672e0f6/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/83fe64333cede034772ef7f51505838e2672e0f6/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
@@ -227,13 +227,53 @@ export function DepartmentSelect() {
 
 Use `Select` from `@wintermuted/ui-react` for native HTML selects. Use `MultiSelect` from the standalone adapter for searchable selection. The adapter does not require core `ui-react`, but does require its React, React DOM, and react-select peers.
 
+## Optional icons, code and diagrams
+
+These integrations are not dependencies or re-exports of core `ui-react`.
+Choose the API matching who owns the rendered content:
+
+| Feature | React component | Framework-neutral API |
+| --- | --- | --- |
+| Icons | [`@wintermuted/ui-react-lucide`: `LucideIcon`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-react-lucide/README.md) | [`@wintermuted/ui-lucide`: `enhanceIcons`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-lucide/README.md) |
+| Code | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-react-prism/README.md) | [`@wintermuted/ui-prism`: `initPrism`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-prism/README.md) |
+| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/packages/ui-mermaid/README.md) |
+
+Use the React components inside a React tree: initialization, prop updates and
+cleanup are component-owned. Do not separately enhance/highlight/render their
+DOM with the framework-neutral adapters. Use those adapters when your
+application owns explicit rendering, advanced configuration or non-React DOM.
+
+For each React integration, prefer the **default package-root import** when
+sharing vendor dependencies or tree-shaking selected external Lucide icons.
+Install the exact peers/ranges shown in its README. "External" means external
+to our distributed package, not necessarily to your application's final bundle:
+your bundler can bundle or externalize those dependencies.
+
+Choose **`/bundled`** for prebuilt ESM containing the vendor and any underlying
+adapter. No separate adapter/vendor installation is needed for that entry.
+React remains external, CSS loading stays explicit, and bundled Lucide includes
+the full catalog. These React entries are not classic scripts or globals.
+Choose one entry per integration; do not mix copies of the same runtime.
+
+The linked READMEs give complete installs and examples for both modes.
+Prism requires theme and syntax CSS. Icons require no theme CSS; Mermaid's
+theme CSS is optional. Give meaningful icons accessible names, always supply a
+diagram `label`, and pass Mermaid a resolved `"light"` or `"dark"` appearance,
+not `"system"`. No core ThemeProvider is required by these wrappers.
+
+The six packages are not yet published. Verify registry availability and
+installed exports before using these source-revision examples. The
+[React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+runs the shared external-peer examples; its installation sections document
+both entries without implying that npm publication has occurred.
+
 ## Theme initialization
 
 React applications import `initTheme` and `getThemeScript` from the React-free `@wintermuted/ui-react/theme` entry point. Use the same storage key for initialization and `ThemeProvider`; put `ThemeSelect` inside that provider. For SSR, follow the theme preferences guide's first-paint, hydration, and CSP requirements.
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/83fe64333cede034772ef7f51505838e2672e0f6/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/d467237e80cec4ca4192fd77a218c5d1bf8cf0c2/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.

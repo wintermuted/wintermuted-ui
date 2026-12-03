@@ -10,10 +10,16 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `83fe64333cede034772ef7f51505838e2672e0f6`.
+Documentation kind: **source**. Source revision: `d467237e80cec4ca4192fd77a218c5d1bf8cf0c2`.
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`
+- `@wintermuted/ui-lucide@0.1.0`
+- `@wintermuted/ui-prism@0.1.0`
+- `@wintermuted/ui-mermaid@0.1.0`
+- `@wintermuted/ui-react-lucide@0.1.0`
+- `@wintermuted/ui-react-prism@0.1.0`
+- `@wintermuted/ui-react-mermaid@0.1.0`
 - `@wintermuted/showcase@0.13.0`
 
 [Machine-readable identity](./agent-docs/documentation.json) records the complete independently versioned combination; manifest versions are not npm publication evidence.
@@ -26,6 +32,12 @@ Documentation kind: **source**. Source revision: `83fe64333cede034772ef7f5150583
 - [CSS imports, tokens, and modular stylesheet dependencies](./agent-docs/theme.md)
 - [React usage, component contracts, and examples](./agent-docs/react.md)
 - [MultiSelect installation and adapter contract](./agent-docs/select.md)
+- [Framework-neutral icons: npm and standalone scripts](./agent-docs/lucide.md)
+- [Explicit highlighting and local language grammars](./agent-docs/prism.md)
+- [Strict diagram rendering: npm and standalone scripts](./agent-docs/mermaid.md)
+- [Optional React icons: external peers or bundled ESM](./agent-docs/react-lucide.md)
+- [Optional React code blocks: external peers or bundled ESM](./agent-docs/react-prism.md)
+- [Optional React diagrams: external peers or bundled ESM](./agent-docs/react-mermaid.md)
 - [Removed exports and consumer migration](./agent-docs/migration.md)
 - [Task-oriented recipes with complete imports and application-owned state](./agent-docs/recipes.md)
 - [Theme preferences and SSR](./agent-docs/theming.md): Initialization, hydration, storage keys, and CSP.

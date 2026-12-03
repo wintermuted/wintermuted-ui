@@ -466,5 +466,5 @@
     if (source && controller) source.textContent = `${controller.toString()}\n\n${name}(document.getElementById("${root.id}"));`;
     controller?.(root);
   });
-  if (window.Prism) window.Prism.highlightAllUnder(document.querySelector(".docs-main"));
+  document.dispatchEvent(new Event("wm-showcase-content"));
 })();
