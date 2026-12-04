@@ -150,6 +150,16 @@ function fixture(t) {
   return { pages, config, documents };
 }
 
+test("Markdown comment removal preserves word boundaries without assembling new markup delimiters", t => {
+  const { pages, config, documents } = fixture(t);
+  documents.set("agent-docs/recipes/fixture.md",
+    "# Fixture recipe\n\nleft<!-- hidden -->right\n<!<!-- hidden -->--><b>literal</b>");
+  const recipe = documentationSearchIndex(config, pages, documents).find(record => record.kind === "recipe");
+  assert.match(recipe.text, /left right/);
+  assert.match(recipe.text, /<! --><b>literal<\/b>/);
+  assert.doesNotMatch(recipe.text, /hidden|<!--|leftright/);
+});
+
 test("generation is byte-deterministic across input ordering and enforces measured size limits", t => {
   const { pages, config, documents } = fixture(t);
   const first = documentationSearchAssets(config, pages, documents);

@@ -109,7 +109,7 @@ export function documentationSearchIndex(site, pagesRoot, documents = agentDocum
       id: `${recipe ? "recipe" : "guide"}:${file}`, kind: recipe ? "recipe" : "guide", source: file,
       url: `./${file}`, title: documentTitles.get(file), section: recipe ? "Recipes" : "Foundations", icon: recipe ? "panels" : "book",
       headings: compact(headings.join(" ")),
-      text: compact(`${body.replace(/<!--[\s\S]*?-->/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")} ${tokens.join(" ")}`),
+      text: compact(`${body.replace(/<!--[\s\S]*?-->/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")} ${tokens.join(" ")}`),
     });
   }
   for (const file of ["agent-docs/theme.md", "agent-docs/customization.md"]) {
