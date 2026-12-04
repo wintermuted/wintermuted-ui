@@ -15,10 +15,6 @@ permissions:
   contents: write
   id-token: write
 
-concurrency:
-  group: auto-release
-  cancel-in-progress: false
-
 jobs:
   compatibility:
     if: inputs.recovery_run == ''
@@ -29,6 +25,10 @@ jobs:
     if: ${{ !cancelled() && (needs.compatibility.result == 'success' || (needs.compatibility.result == 'skipped' && inputs.recovery_run != '')) }}
     runs-on: ubuntu-latest
     environment: wintermuted-ui-theme
+    concurrency:
+      group: auto-release
+      cancel-in-progress: false
+      queue: max
     outputs:
       released: ${{ steps.release.outputs.released }}
       theme_released: ${{ steps.release.outputs.theme_released }}

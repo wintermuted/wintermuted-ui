@@ -177,7 +177,23 @@ flowchart TD
     Theme -->|"No"| Done["Finish without theme dispatch"]
 ```
 
-Auto Release runs on pushes to `main` and serializes releases through its concurrency group. The release job uses the GitHub environment `wintermuted-ui-theme` for all public packages.
+Auto Release runs on pushes to `main`. Compatibility checks run outside the
+`auto-release` concurrency group so a stalled test cannot prevent another run
+from checking its source or a manual recovery from starting. Only the `release`
+job holds that group, from source selection/preparation through npm publication,
+atomic Git reconciliation, and GitHub finalization. Active publication is never
+automatically cancelled; `queue: max` retains up to 100 waiting release jobs
+instead of replacing a pending recovery. Normal runs still require their own
+successful compatibility gate and retain their tested triggering SHA.
+The release job uses the GitHub environment `wintermuted-ui-theme` for all public
+packages.
+
+Compatibility package jobs have a 30-minute deadline, with five minutes for the
+initial source behavior checks and ten minutes for the complete unit/release
+integration suite. Visual jobs have a 15-minute deadline. Both React peers remain
+enabled with `fail-fast: false` for independent evidence; failures and timeouts
+still block normal publication. These limits fail stalled checks rather than
+retrying or suppressing failed assertions.
 
 The wrapper has three modes:
 

@@ -113,6 +113,43 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   assert.doesNotMatch(publishJob, /always\(\)/);
 });
 
+test("only publication holds the release lock, retaining recovery jobs without cancelling active publication", () => {
+  const workflow = readWorkflow("auto-release");
+  assert.doesNotMatch(workflow, /^concurrency:/m);
+  const compatibility = workflow.slice(workflow.indexOf("\n  compatibility:\n"), workflow.indexOf("\n  release:\n"));
+  assert.doesNotMatch(compatibility, /concurrency:/);
+  assert.match(compatibility, /if: inputs.recovery_run == ''/);
+  assert.match(compatibility, /uses: \.\/\.github\/workflows\/react-package.yml/);
+  const release = workflow.slice(workflow.indexOf("\n  release:\n"), workflow.indexOf("\n  downstream:\n"));
+  const settings = release.slice(0, release.indexOf("\n    steps:\n"));
+  assert.match(settings, /^    concurrency:\n      group: auto-release\n      cancel-in-progress: false\n      queue: max$/m);
+  assert.match(settings, /^    needs: compatibility$/m);
+  assert.match(settings, /needs.compatibility.result == 'success'/);
+  assert.match(settings, /needs.compatibility.result == 'skipped' && inputs.recovery_run != ''/);
+  assert.doesNotMatch(workflow.slice(workflow.indexOf("\n  downstream:\n")), /concurrency:/);
+});
+
+test("compatibility deadlines bound stalled tests without dropping either React peer", () => {
+  const workflow = readWorkflow("react-package");
+  const packageJob = workflow.slice(workflow.indexOf("\n  package:\n"), workflow.indexOf("\n  visual:\n"));
+  const settings = packageJob.slice(0, packageJob.indexOf("\n    steps:\n"));
+  assert.match(settings, /^    timeout-minutes: 30$/m);
+  assert.match(settings, /fail-fast: false/);
+  assert.match(settings, /react: \[18, 19\]/);
+  for (const [name, maximum] of [
+    ["Run React behavior, package boundaries, and showcase tests", 5],
+    ["Run complete unit and release integration suite", 10],
+  ]) {
+    const step = packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
+    const minutes = Number(step.match(/^        timeout-minutes: (\d+)$/m)?.[1]);
+    assert.ok(minutes > 0 && minutes <= maximum, `${name} must time out within ${maximum} minutes`);
+    assert.match(step, /run: (?:node --test|npm test)/);
+  }
+  const visual = workflow.slice(workflow.indexOf("\n  visual:\n"));
+  assert.match(visual, /^    timeout-minutes: 15$/m);
+  assert.match(visual, /^    needs: package$/m);
+});
+
 test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
   const release = readWorkflow("auto-release");
   const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
