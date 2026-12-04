@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture | Wintermuted UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+    <style>.architecture-diagram{padding:var(--wm-space-3);margin:0;overflow-x:auto}.architecture-diagram .mermaid{white-space:pre;margin:0}.architecture-diagram svg{min-width:42rem;max-width:none}</style>
+    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="./assets/page-outline-DYh1X7JS.js"></script>
+    <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
+    <script type="module" crossorigin src="./assets/prism-DR0tmsOY.js"></script>
+    <script type="module" crossorigin src="./assets/runtime-integrations-Ca7V29Ol.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/page-outline-Cuya0Twy.css">
+    <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-D5CDZwRz.css">
+  </head>
+  <body>
+    <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
+      <div class="docs-topbar-inner">
+        <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
+        <a class="docs-topbar-brand" href="./index.html" aria-label="Wintermuted UI"><img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI</span></a>
+        <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link" href="./docs.html">Docs</a><a class="docs-topbar-link" href="./examples.html">Examples</a><a class="docs-topbar-link" href="./blog.html">Blog</a><a class="docs-topbar-link is-active" href="./about.html" aria-current="true">About</a></nav>
+        <span class="docs-topbar-page-title">Architecture</span>
+        <div class="docs-topbar-actions">
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          
+          <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
+          <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
+          <select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+      </div>
+    </header>
+    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
+      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
+      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
+      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+    </section>
+    <div class="docs-shell">
+      <aside id="docs-sidebar" class="docs-sidebar wm-card card">
+        <div class="docs-nav-filter" hidden>
+          <input id="docs-nav-query" class="wm-input" type="search" placeholder="Filter pages" aria-label="Filter pages" aria-controls="docs-page-navigation" />
+          <p class="docs-nav-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div><nav id="docs-page-navigation" class="docs-nav-group" aria-label="Showcase pages"><details class="docs-nav-section" open><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span class="docs-nav-section-title">About</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" data-page="about.html" href="./about.html">About</a><a class="docs-nav-link is-active" data-page="architecture.html" href="./architecture.html" aria-current="page">Architecture</a></div></details><details class="docs-nav-section"><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span class="docs-nav-section-title">Resources</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" href="../storybook/">Storybook</a></div></details></nav></aside>
+    <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><ol class="docs-outline-links"><li><a class="docs-outline-link" href="#architecture">Architecture</a></li><li><a class="docs-outline-link" href="#packages">Package boundaries</a></li><li><a class="docs-outline-link" href="#theme-lifecycle">Theme initialization</a></li><li><a class="docs-outline-link" href="#application">What the application owns</a></li><li><a class="docs-outline-link" href="#documentation">Documentation and distribution</a></li></ol></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./about.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>About</span></a></li><li><span aria-current="page">Architecture</span></li></ol></nav>
+      <header class="page-header">
+        <h1 class="page-title wm-heading" id="architecture" aria-label="Architecture" data-docs-heading="Architecture"><a class="wm-heading-anchor" href="#architecture" aria-label="Link to Architecture">#</a>Architecture</h1>
+        <p class="page-lead">One CSS foundation, optional React integrations, and explicit application ownership.</p>
+      </header>
+      <noscript><p>Enable JavaScript to render the diagrams. Their explanations and source remain available below.</p></noscript>
+
+      <section class="docs-section" aria-labelledby="packages">
+        <h2 class="section-title wm-heading" id="packages" aria-label="Package boundaries" data-docs-heading="Package boundaries"><a class="wm-heading-anchor" href="#packages" aria-label="Link to Package boundaries">#</a>Package boundaries</h2>
+        <p>Dependencies point toward the theme. A CSS-only application needs neither React nor
+          JavaScript initialization. React applications load the CSS explicitly; a package dependency
+          does not inject global styles.</p>
+        <figure class="architecture-diagram" tabindex="0" aria-labelledby="packages-caption">
+          <pre class="mermaid">flowchart TB
+  accTitle: Public package dependencies
+  accDescr: HTML applications load the CSS theme. React applications load the theme and optionally use core components or the standalone select adapter. Both React packages depend on the theme, but not on one another.
+  HTML["HTML / non-React app"] -->|"loads CSS"| Theme["@wintermuted/ui-theme"]
+  App["React app"] -->|"loads CSS explicitly"| Theme
+  App --> Core["@wintermuted/ui-react"]
+  App --> Select["@wintermuted/ui-react-select"]
+  Core --> Theme
+  Select --> Theme
+  Core -.->|"peer"| React["React + React DOM"]
+  Select -.->|"peers"| React
+  Select -.->|"peer"| Adapter["react-select"]</pre>
+          <figcaption id="packages-caption">Solid arrows show consumption or dependencies; dotted arrows identify consumer-supplied peers.</figcaption>
+        </figure>
+        <h3>CSS theme</h3>
+        <p><code>@wintermuted/ui-theme</code> owns <code>--wm-*</code> tokens, base styles, scoped
+          component CSS, and public stylesheet exports. CSS is authoritative; design-tool token
+          exports are generated from it, not a second source of truth.</p>
+        <h3>Core React</h3>
+        <p><code>@wintermuted/ui-react</code> publishes compiled JavaScript and TypeScript declarations.
+          Components preserve native props and refs and implement interaction behavior using the shared
+          CSS. React and React DOM remain peers; neither is bundled. Native Select belongs here.</p>
+        <h3>Standalone select adapter</h3>
+        <p><code>@wintermuted/ui-react-select</code> provides typed MultiSelect integration with
+          <code>react-select</code> as a required peer. It depends on the theme, not the core React
+          package. Core consumers do not inherit the searchable-select dependency.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="theme-lifecycle">
+        <h2 class="section-title wm-heading" id="theme-lifecycle" aria-label="Theme initialization" data-docs-heading="Theme initialization"><a class="wm-heading-anchor" href="#theme-lifecycle" aria-label="Link to Theme initialization">#</a>Theme initialization</h2>
+        <p>The React-free <code>@wintermuted/ui-react/theme</code> helpers initialize appearance.
+          For SSR, emit <code>getThemeScript</code> before styles with the application's CSP nonce.
+          For client rendering, call <code>initTheme</code> before mounting React. Use the same
+          storage key for initialization and <code>ThemeProvider</code>.</p>
+        <figure class="architecture-diagram" tabindex="0" aria-labelledby="theme-caption">
+          <pre class="mermaid">sequenceDiagram
+  accTitle: Theme initialization and updates
+  accDescr: Initialization resolves the saved preference or system appearance before rendering. ThemeProvider uses the same storage key and applies later preference and system changes to the document.
+  participant Page as Page / server
+  participant Init as Theme helpers
+  participant Root as Document root
+  participant Provider as ThemeProvider
+  Page->>Init: initTheme or inline getThemeScript
+  Init->>Root: Set data-theme and color-scheme
+  Page->>Provider: Mount with the same storage key
+  Provider->>Root: Apply user preference changes
+  Note over Provider,Root: System preference follows OS appearance changes</pre>
+          <figcaption id="theme-caption">Initialize before the first render, then keep the document synchronized with user preferences.</figcaption>
+        </figure>
+        <p>Preferences are System, Light, or Dark. Explicit overrides persist in local storage;
+          System follows OS changes. Non-React applications can manage the document attributes
+          themselves without installing React helpers.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="application">
+        <h2 class="section-title wm-heading" id="application" aria-label="What the application owns" data-docs-heading="What the application owns"><a class="wm-heading-anchor" href="#application" aria-label="Link to What the application owns">#</a>What the application owns</h2>
+        <p>The library provides visual primitives and component interactions. Applications own
+          routing, records, data fetching, validation, asynchronous persistence, and notification
+          timing. Labels, focus management across application workflows, and content-specific
+          accessibility remain integration responsibilities.</p>
+        <p><a href="./recipes.html">Composition recipes</a> demonstrate those boundaries with
+          runnable application-owned workflows, rather than pretending demo callbacks save data.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="documentation">
+        <h2 class="section-title wm-heading" id="documentation" aria-label="Documentation and distribution" data-docs-heading="Documentation and distribution"><a class="wm-heading-anchor" href="#documentation" aria-label="Link to Documentation and distribution">#</a>Documentation and distribution</h2>
+        <p>The Nx monorepo uses npm workspaces and one root lockfile. The theme publishes source
+          CSS; the React packages publish staged JavaScript and declarations, not TSX or bundled peers.
+          Public packages are versioned independently.</p>
+        <p>This private Vite showcase provides static documentation and runnable examples.
+          The private <a href="../storybook/">Storybook</a> workspace complements it with interactive
+          React stories. Neither is a public npm component package. Source previews do not prove
+          that a matching package combination has been published.</p>
+        <p>For contributor-level detail, see the
+          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/architecture.md">repository architecture guide</a>
+          and <a href="https://github.com/wintermuted/wintermuted-ui/tree/main/docs/adr">architecture decision records</a>.
+          Those links describe current repository source, not a version-matched release contract.</p>
+      </section>
+    </main>
+    </div>
+    
+    <script src="./showcase.js?v=17"></script>
+    <span hidden data-runtime-integrations data-icons="true" data-prism="true"></span>
+  </body>
+</html>
