@@ -53,7 +53,7 @@ See [metric definitions and limitations](docs/repository-guide.md#package-metric
 | Supported environments, peers and troubleshooting | [Platform requirements](docs/supported-platforms.md) |
 | Tokens, styling and responsive composition | [Customization](docs/customization.md) · [Layout guide](https://wintermuted.github.io/wintermuted-ui/showcase/layout.html#responsive-composition) |
 | Application patterns and examples | [Recipes](docs/recipes.md) |
-| Agent integration and supplied designs | [Agent usage and design-to-code](docs/agent-usage.md) · [Agent-readable index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) |
+| Agent integration and supplied designs | [Agent usage](docs/agent-usage.md) · [Design-to-code skill](docs/agent-usage.md#design-to-code-skill) · [Agent-readable index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) |
 | Consumer upgrades | [Migration guide](docs/migration-to-v1.md) · [Diagnostics](docs/consumer-diagnostics.md) |
 | Contribution and source ownership | [Contributor guide](AGENTS.md) · [Architecture](docs/architecture.md) · [ADRs](docs/adr/README.md) |
 | Local development, checks and linking | [Repository guide](docs/repository-guide.md#setup) |
