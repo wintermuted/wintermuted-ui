@@ -19,6 +19,7 @@ test("sealing requires downloadable exact source artifacts and pins all document
     "packages/ui-react-lucide", "packages/ui-react-prism", "packages/ui-react-mermaid",
     "packages/showcase/package.json", "packages/showcase/src/examples/recipes", "packages/showcase/src/examples/reference",
     "packages/showcase/src/examples/customization",
+    "packages/showcase/src/examples/page-templates",
     "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });
   }

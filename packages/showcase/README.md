@@ -19,6 +19,25 @@ script tags that Vite replaces during production builds. CI runs
 `browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
 against the existing compiled showcase to cover initialization and token styling.
 
+## Web page / App Templates
+
+`templates.html` is the documentation section for ready-to-use whole-page
+compositions, distinct from component primitives and React workflow recipes.
+`template-page-shell.html` starts it with one framework-neutral landing page.
+`template-preview-landing.html` mounts the shared `src/examples/page-templates/landing.html`
+and CSS at real viewport size; use `footer=sticky`, `content=long`, `header=off`,
+and `theme=light|dark` query parameters to compare variants. The embedded preview
+tracks the documentation theme. These query controls belong to the showcase,
+not the copied application layout.
+
+`docs/page-templates.md` owns the integration guide. Its source markers expand
+the same HTML/CSS into `agent-docs/page-templates.md`, so no-JavaScript readers
+can copy the full composition. Keep future templates in this section with
+registered standalone previews, shared copyable source, and focused browser
+checks. No new public CSS utility or React component is involved.
+Run `node --test browser-tests/page-templates.test.js` for intrinsic height,
+natural scrolling, footer variants, keyboard access, and theme propagation.
+
 ## Agent-readable documentation
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.

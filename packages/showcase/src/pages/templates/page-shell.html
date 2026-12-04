@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <link rel="stylesheet" href="/styles/page-templates.css">
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <!-- THESIS: Let one page shell own the viewport, not every nested hero.
+           OWN-WORLD: Incumbent Wintermuted tokens, type, controls and documentation shell.
+           STORY: Compare footer behavior, resize a real page, then copy its shared source.
+           FIRST VIEWPORT: Contract and full-page preview links before the embedded specimen.
+           FORM: Focused extension of existing Read-mode docs; no new visual identity. -->
+      <header class="page-header">
+        <h1 class="page-title">Page shell and landing page</h1>
+        <p class="page-lead">A viewport-minimum shell with an optional header,
+          a growing main region, and a footer. The hero fills the remaining space,
+          not another viewport.</p>
+        <p><a href="./templates.html">All page and app templates</a> &middot;
+          <a href="./agent-docs/page-templates.md">Complete copyable guide</a></p>
+      </header>
+      <section class="docs-section">
+        <h2 class="section-title">Try the full page</h2>
+        <p>Open a preview at your actual viewport size. Expand its page notes to add
+          real content, or shorten the window. No height is fixed and no overflow is hidden.</p>
+        <ul>
+          <li><a href="./template-preview-landing.html">Bottom-aligned footer</a>: at the bottom
+            on short pages; after the content on long pages.</li>
+          <li><a href="./template-preview-landing.html?footer=sticky&amp;content=long">Sticky footer with long content</a>:
+            the existing <code>wm-sticky-bottom</code> utility keeps the footer visible while scrolling.</li>
+          <li><a href="./template-preview-landing.html?header=off">Without a header</a>:
+            the same main region grows into the extra space.</li>
+        </ul>
+        <iframe class="page-template-preview" data-template-preview
+          src="./template-preview-landing.html" title="Landing page with bottom-aligned footer"></iframe>
+        <p>The embedded page has its own viewport and follows the documentation theme switch.
+          Standalone previews accept <code>?theme=light</code> or <code>?theme=dark</code>;
+          append with <code>&amp;</code> when combining options. Your application owns theme initialization.</p>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Choose footer behavior</h2>
+        <p><strong>Bottom aligned is not scroll-sticky.</strong> Leave the footer in normal flow
+          for reading pages. Add <code>wm-sticky-bottom</code> only when it should stay visible
+          while the document scrolls. Sticky positioning reserves the footer's normal-flow space;
+          it does not subtract the footer height from a separate <code>100svh</code> hero.</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Sticky footer class change"><code class="language-html">&lt;footer class="landing-page__footer wm-sticky-bottom"&gt;
+  &lt;!-- Keep the same footer contents. --&gt;
+&lt;/footer&gt;</code></pre>
+        </div>
+        <p>The example footer uses an opaque token background so scrolling text does not show through.
+          Keep sticky footers compact: they can cover content while it passes underneath.
+          Prefer normal flow for tall or interactive footers; check keyboard focus and zoom.
+          Avoid ancestor <code>overflow: auto/hidden</code> unless you deliberately want a different
+          sticky scroll container. This recipe does not use a fixed footer.</p>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Copy the template</h2>
+        <p>Install <code>@wintermuted/ui-theme</code>, then import the theme once and your local
+          application CSS afterward. No React, runtime adapter, or template package is needed.</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Template CSS imports"><code class="language-javascript">import "@wintermuted/ui-theme/index.css";
+import "./landing.css";</code></pre>
+        </div>
+        <p>Place the HTML below inside the body or a normal-flow application root. For plain HTML,
+          link application-served theme CSS and <code>landing.css</code> instead of using npm
+          specifiers in <code>href</code>; serve the theme's relative CSS imports too.
+          Include a doctype, <code>lang</code>, charset, title, and
+          <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.
+          The theme base resets body margin and uses border-box sizing.</p>
+        <p>Replace the sample copy and relative documentation links with your own routes.
+          Remove the optional header or notes block without changing the layout.
+          Only one main landmark and one instance of these example IDs belong in a document.</p>
+        <h3>HTML</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page HTML"><code class="language-html" id="landing-html-source"></code></pre>
+        </div>
+        <h3>Application CSS: landing.css</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page application CSS"><code class="language-css" id="landing-css-source"></code></pre>
+        </div>
+        <noscript>Source slots need JavaScript. The
+          <a href="./agent-docs/page-templates.md">complete Markdown guide</a> includes the same sources.</noscript>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Layout contract and integration</h2>
+        <p>The outer shell alone gets <code>min-block-size: 100svh</code>, with a
+          <code>100vh</code> fallback. Header and footer keep their content height.
+          A flex main grows into the remainder, and its flex/grid hero centers content in that
+          remainder. Intrinsic content can grow the whole page. Do not add a viewport minimum to
+          the main, hero, or inner <code>wm-app-shell</code>, or a fixed height/scroll lock to the root.
+          Keep margins, padding, and external banners inside the shell's height budget.</p>
+        <p><code>svh</code> uses the small viewport for stable mobile browser chrome; it need not fill
+          the extra space after that chrome retracts. If your app explicitly needs dynamic viewport
+          tracking, choose <code>dvh</code> on the outer shell and test that behavior on devices.</p>
+        <p><code>wm-app-shell</code> supplies the existing centered width/padding,
+          <code>wm-app-nav</code> the wrapping navigation, and <code>wm-btn</code> the link treatment.
+          The <code>landing-page*</code> classes are application-owned example CSS, not new public utilities.
+          Use <a href="./layout-app-shell.html">app-shell primitives</a> for other compositions.</p>
+        <p>In React, use the same semantic structure with <code>className</code> and keep this CSS in
+          your application. No wrapper component is required. Theme switching, persistence, pre-CSS
+          initialization, SSR, and CSP follow the <a href="./agent-docs/theming.md">existing theme guide</a>.
+          Verify desktop/mobile, short heights, long translated content, text enlargement, skip-link
+          focus, and footer visibility in both appearances.</p>
+      </section>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/page-templates.js"></script>
+  </body>
+</html>

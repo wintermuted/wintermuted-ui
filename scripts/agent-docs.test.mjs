@@ -7,6 +7,26 @@ import { fileURLToPath } from "node:url";
 import { agentDocumentation, agentDocsPlugin } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
+test("page template guides expand canonical preview sources and keep copy-local links", () => {
+  const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
+  for (const kind of ["source", "release"]) {
+    const files = agentDocumentation(undefined, { ...identity, kind, releaseTag: "showcase-9.9.9" });
+    const guide = files.get("agent-docs/page-templates.md");
+    assert.ok(files.get("llms.txt").includes("](./agent-docs/page-templates.md)"));
+    assert.doesNotMatch(guide, /<!-- page-template-source:/);
+    for (const extension of ["html", "css"]) {
+      const source = readFileSync(new URL(`../packages/showcase/src/examples/page-templates/landing.${extension}`, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+      assert.ok(guide.includes(source), extension);
+    }
+    for (const target of ["../templates.html", "../template-page-shell.html", "../template-preview-landing.html", "./recipes.md"]) {
+      assert.ok(guide.includes(`](${target})`), target);
+      for (const prefix of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+        assert.ok(new URL(target, `https://example.test${prefix}agent-docs/page-templates.md`).pathname.startsWith(prefix));
+      }
+    }
+  }
+});
+
 test("customization expands runnable sources and retains copy-local links in source and release documentation", () => {
   const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
   for (const kind of ["source", "release"]) {
@@ -150,7 +170,9 @@ test("new component exports without canonical contracts fail generation", (t) =>
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-agent-docs-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const source of [
-    "docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
+    "docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md", "docs/page-templates.md",
+    "packages/showcase/src/examples/page-templates/landing.html",
+    "packages/showcase/src/examples/page-templates/landing.css",
     "packages/showcase/src/examples/customization/customization.css",
     "packages/showcase/src/examples/customization/customization.html",
     "packages/showcase/src/examples/customization/CustomizationExample.tsx",

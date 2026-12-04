@@ -4,6 +4,10 @@ These compositions use public `@wintermuted/ui-react` APIs and explicit `@winter
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
+For framework-neutral whole-page structure rather than React workflows, use
+the [Web page / App Templates](page-templates.md): a viewport-minimum shell,
+landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
+
 ## Run the composition examples
 
 The [showcase composition page](https://wintermuted.github.io/wintermuted-ui/showcase/recipes.html)

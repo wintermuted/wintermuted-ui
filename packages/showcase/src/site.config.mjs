@@ -1,7 +1,7 @@
 import { referenceGuidance } from "./templates/component-catalog-data.mjs";
 
 const examplesNavigation = [
-  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html"] },
+  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html"] },
 ];
 const blogNavigation = [
   { label: "Blog", icon: "newspaper", items: [{ page: "blog.html", label: "All articles" }] },
@@ -37,6 +37,9 @@ export const site = {
     { file: "react.html", source: "foundations/react.html", label: "React Components", profile: "react", themeOwner: "react" },
     { file: "react-runtimes.html", source: "foundations/react-runtimes.html", label: "Optional React Runtimes", profile: "react" },
     { file: "recipes.html", source: "foundations/recipes.html", label: "Composition Recipes", profile: "react", section: "examples", navigation: examplesNavigation },
+    { file: "templates.html", source: "templates/templates.html", label: "Web page / App Templates" },
+    { file: "template-page-shell.html", source: "templates/page-shell.html", label: "Page Shell and Landing Page" },
+    { file: "template-preview-landing.html", source: "templates/landing-preview.html", label: "Landing Page Preview", layout: "standalone", profile: "standalone" },
     { file: "direction-contrast.html", source: "foundations/direction-contrast.html", label: "Direction and Contrast", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },
@@ -86,6 +89,9 @@ export const site = {
   ],
   navigation: [
     { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html"] },
+    { label: "Web page / App Templates", icon: "template", items: [
+      { page: "templates.html", label: "Overview" }, "template-page-shell.html",
+    ] },
     { label: "Components", icon: "panels", items: [
       "components.html",
       { label: "Surfaces and Content", icon: "content", items: ["cards.html", "document-primitives.html"] },

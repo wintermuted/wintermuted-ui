@@ -25,6 +25,7 @@ const guides = [
   ["react-mermaid", "packages/ui-react-mermaid/README.md", "Optional React diagrams: external peers or bundled ESM"],
   ["migration", "docs/migration-to-v1.md", "Removed exports and consumer migration"],
   ["recipes", "docs/recipes.md", "Task-oriented recipes with complete imports and application-owned state"],
+  ["page-templates", "docs/page-templates.md", "Web page and app templates: copyable page shell, landing page, and footer variants"],
 ];
 const recipes = [
   ["settings-form", "Build a complete settings form"],
@@ -70,14 +71,24 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     const [language, filename] = sources[name];
     return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
   });
+  const pageTemplateSource = read("docs/page-templates.md").replace(/<!-- page-template-source: (\w+) -->/g, (_, name) => {
+    assert.ok(["html", "css"].includes(name), `Unknown page template source: ${name}`);
+    return `\`\`\`${name}\n${read(`packages/showcase/src/examples/page-templates/landing.${name}`).trim()}\n\`\`\``;
+  });
   for (const [name, source] of guides) {
-    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource : read(source);
+    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource
+      : name === "page-templates" ? pageTemplateSource : read(source);
     const localLinks = name === "customization" ? {
       ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
       "packages/showcase/src/pages/foundations/customization.html": "../customization.html",
       "packages/showcase/src/pages/foundations/theme-playground.html": "../theme-playground.html",
       "packages/showcase/src/pages/foundations/density.html": "../density.html",
       "packages/showcase/README.md": "./css-imports.md",
+    } : name === "page-templates" ? {
+      ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
+      "packages/showcase/src/pages/templates/templates.html": "../templates.html",
+      "packages/showcase/src/pages/templates/page-shell.html": "../template-page-shell.html",
+      "packages/showcase/src/pages/templates/landing-preview.html": "../template-preview-landing.html",
     } : {};
     files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }

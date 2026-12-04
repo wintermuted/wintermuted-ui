@@ -32,6 +32,15 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
 
+For complete page compositions, use the
+[Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/page-templates.md).
+The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
+styles with application-owned flex/grid CSS. Only its outer shell has a viewport
+minimum; the main grows above a normal-flow footer. Opt into the existing
+`wm-sticky-bottom` utility only when the footer should stay visible while scrolling.
+Bottom alignment on short pages needs no sticky positioning or new package API.
+
 Primary buttons (`.wm-btn.wm-btn-primary` and legacy `.btn.btn-primary`) use
 accent text on the accent-soft surface. Hover blends that surface toward
 `--wm-color-bg`, rather than fixed white, to keep accent text readable in dark

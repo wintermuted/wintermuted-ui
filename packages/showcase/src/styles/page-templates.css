@@ -1,0 +1,7 @@
+.page-template-preview {
+  display: block;
+  inline-size: 100%;
+  block-size: 42rem;
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-xs);
+}
