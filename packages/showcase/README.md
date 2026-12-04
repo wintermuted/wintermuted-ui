@@ -309,7 +309,12 @@ Review corpus duplication and payload growth before proposing a budget change;
 do not truncate required records silently.
 
 Development serves both assets through the same generator used by Vite static
-emission, with no-cache responses and change/add/unlink invalidation. The built
+emission, with no-cache responses and change/add/unlink invalidation. The
+development watcher explicitly includes repository `docs/` and `packages/`
+sources outside Vite's `packages/showcase/src` root, including Markdown guides,
+package manifests/contracts, component declarations/examples and canonical tokens.
+Only the bounded inputs described above are indexed; watching a directory does
+not include its other documents in search. The built
 output checker rejects stale payloads or metadata. Newly prepared release copies
 regenerate these assets using the verified release identity during sealing,
 before archive attachment. An already sealed copy is rejected; archive import

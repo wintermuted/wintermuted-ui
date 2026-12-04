@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { once } from "node:events";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createServer as createHttpServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -80,7 +84,13 @@ test("the development endpoint and static output share an automatically generate
   let invalidate;
   plugin.configureServer({
     config: { base: "/preview/showcase/" },
-    watcher: { on(event, handler) { assert.ok(["change", "add", "unlink"].includes(event)); invalidate = handler; } },
+    watcher: {
+      on(event, handler) { assert.ok(["change", "add", "unlink"].includes(event)); invalidate = handler; },
+      add(paths) {
+        assert.deepEqual(paths, [resolve(pagesRoot, "../../../../docs"), resolve(pagesRoot, "../../../../packages")]
+          .map(path => path.replaceAll("\\", "/")));
+      },
+    },
     middlewares: { use(handler) { middleware = handler; } },
   });
   let nextCalled = false;
@@ -101,6 +111,89 @@ test("the development endpoint and static output share an automatically generate
   assert.equal(response.body, emitted[1].source);
   middleware({ method: "HEAD", url: "/preview/showcase/search-index.json" }, response, error => { throw error; });
   assert.equal(response.body, undefined);
+});
+
+test("external Markdown and token edits invalidate both cached assets in a real Vite watcher", { timeout: 120000 }, async t => {
+  const { createServer } = await import("vite");
+  const root = mkdtempSync(join(tmpdir(), "wm-search-watch-"));
+  let server, http;
+  t.after(async () => {
+    if (http) await new Promise(resolve => http.close(resolve));
+    await server?.close();
+    rmSync(root, { recursive: true, force: true });
+  });
+  const repository = resolve(pagesRoot, "../../../..");
+  for (const path of ["docs", "packages/ui-theme", "packages/ui-react", "packages/ui-react-select",
+    "packages/ui-lucide", "packages/ui-prism", "packages/ui-mermaid", "packages/ui-react-lucide",
+    "packages/ui-react-prism", "packages/ui-react-mermaid", "packages/showcase/package.json",
+    "packages/showcase/src/pages", "packages/showcase/src/examples", "packages/storybook/src/stories"]) {
+    cpSync(resolve(repository, path), resolve(root, path), { recursive: true });
+  }
+  execFileSync("git", ["init", "--quiet"], { cwd: root });
+  execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    "commit", "--allow-empty", "--quiet", "-m", "fixture"], { cwd: root });
+  server = await createServer({
+    configFile: false, root: resolve(root, "packages/showcase/src"), base: "/preview/showcase/",
+    plugins: [docsSearchPlugin(site, resolve(root, "packages/showcase/src/pages"))],
+    server: { middlewareMode: true, watch: { usePolling: true, interval: 50 } },
+    optimizeDeps: { noDiscovery: true },
+  });
+  const sources = [
+    ["docs/recipes.md", "externalrecipewatchmarker"],
+    ["docs/customization.md", "externalcustomizationwatchmarker"],
+    ["packages/ui-theme/README.md", "externalthemewatchmarker"],
+    ["packages/ui-theme/styles/tokens.css", "--wm-external-watch-marker"],
+  ];
+  const registered = file => Object.entries(server.watcher.getWatched()).some(([directory, files]) =>
+    resolve(directory) === dirname(resolve(root, file)) && files.includes(basename(file)));
+  const deadline = Date.now() + 10000;
+  while (!sources.every(([file]) => registered(file))) {
+    assert.ok(Date.now() < deadline, "External search sources must be registered before edits");
+    await delay(25);
+  }
+  http = createHttpServer(server.middlewares);
+  http.listen(0, "127.0.0.1");
+  await once(http, "listening");
+  const request = async filename => {
+    const response = await fetch(`http://127.0.0.1:${http.address().port}/preview/showcase/${filename}`);
+    assert.equal(response.status, 200);
+    return response.text();
+  };
+  let previous = await request("search-index.json");
+  let metadata = JSON.parse(await request("search-index.meta.json"));
+  assert.equal(metadata.index.sha256, createHash("sha256").update(previous).digest("hex"));
+  for (const [file, marker] of sources) {
+    const path = resolve(root, file);
+    const changed = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        server.watcher.off("change", handler);
+        reject(new Error(`No watcher change: ${file}`));
+      }, 10000);
+      function handler(changedPath) {
+        if (changedPath.replaceAll("\\", "/") !== path.replaceAll("\\", "/")) return;
+        clearTimeout(timeout);
+        server.watcher.off("change", handler);
+        resolve();
+      }
+      server.watcher.on("change", handler);
+    });
+    const original = readFileSync(path, "utf8");
+    const content = file.endsWith(".css") ? `${original}\n:root { ${marker}: red; }\n`
+      : file === "docs/recipes.md"
+        ? original.replace("## Build a complete settings form", `## Build a complete settings form\n\n${marker}`)
+        : original.replace(/^(# .+)$/m, `$1 ${marker}`);
+    assert.notEqual(content, original, file);
+    writeFileSync(path, content);
+    await changed;
+    const current = await request("search-index.json");
+    assert.ok(current.includes(marker), file);
+    assert.notEqual(current, previous, file);
+    const refreshed = JSON.parse(await request("search-index.meta.json"));
+    assert.notEqual(refreshed.index.sha256, metadata.index.sha256, file);
+    assert.equal(refreshed.index.sha256, createHash("sha256").update(current).digest("hex"));
+    previous = current;
+    metadata = refreshed;
+  }
 });
 
 test("canonical component imports, leaf recipes and token declarations are included once", () => {

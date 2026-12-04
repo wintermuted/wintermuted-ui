@@ -149,6 +149,8 @@ export function docsSearchPlugin(site, pagesRoot) {
     configureServer(server) {
       let cached;
       for (const event of ["change", "add", "unlink"]) server.watcher.on(event, () => { cached = undefined; });
+      const root = resolve(pagesRoot, "../../../..");
+      server.watcher.add([resolve(root, "docs"), resolve(root, "packages")].map(path => path.replaceAll("\\", "/")));
       server.middlewares.use((request, response, next) => {
         if (!request.url || !["GET", "HEAD"].includes(request.method ?? "GET")) return next();
         const pathname = new URL(request.url, "http://localhost").pathname;
