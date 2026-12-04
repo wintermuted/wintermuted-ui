@@ -10,7 +10,7 @@ without a browser DOM. Rendering itself requires a browser and a connected eleme
 
 Use this adapter when your application owns renderer lifecycle or needs advanced
 configuration. In a React tree, prefer the separately installed
-[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/2dc0526db546fba5fb9ef6271fd2d292b207809a/packages/ui-react-mermaid/README.md),
+[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/19d987c0a1c454b8984d4afdcb79473923cfc447/packages/ui-react-mermaid/README.md),
 which handles initialization, updates and cleanup. Do not render into its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
