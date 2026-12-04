@@ -79,7 +79,7 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
       await input.fill("instalation");
       await page.waitForFunction(() => document.querySelector("#docs-search-results strong")?.textContent === "Installation");
       assert.equal(await results.first().locator("strong mark").textContent(), "Installation");
-      assert.equal(await results.first().locator("svg path").getAttribute("d"), navigationIcons.layers);
+      assert.equal(await results.first().locator("svg path").getAttribute("d"), navigationIcons.start);
       const box = await page.locator("#docs-search-panel").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width + 1, `${width}: panel fits`);
       const header = await page.locator(".docs-topbar").boundingBox();

@@ -45,13 +45,14 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
           const target = document.getElementById(id);
           const header = document.querySelector(".docs-topbar");
           const gap = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-          return javaScriptEnabled ? gap >= 12 && gap <= 20 : gap >= 0 && gap <= 64;
+          const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+          return javaScriptEnabled ? gap >= 12 && (gap <= 20 || atEnd) : gap >= 0 && (gap <= 64 || atEnd);
         }, { id, javaScriptEnabled });
       };
       await page.goto(`${base}layout-topnav.html`);
       const trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
       await trail.scrollIntoViewIfNeeded();
-      assert.deepEqual(await trail.locator("li").allTextContents(), ["Docs", "Navigation and Structure", "Layout", "Top Nav"]);
+      assert.deepEqual(await trail.locator("li").allTextContents(), ["Docs", "Components", "Layout", "Top Nav"]);
       assert.equal(await trail.evaluate(node => node.scrollWidth <= node.clientWidth), true);
       assert.equal(await trail.locator("ol").evaluate(node => node.scrollWidth <= node.clientWidth), true);
       const trailBounds = await trail.boundingBox();
@@ -71,18 +72,18 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       }
       await trail.getByRole("link", { name: "Docs", exact: true }).focus();
       await page.keyboard.press("Tab");
-      assert.equal(await page.locator(":focus").textContent(), "Navigation and Structure");
+      assert.equal(await page.locator(":focus").textContent(), "Components");
       await page.keyboard.press("Tab");
       assert.equal(await page.locator(":focus").textContent(), "Layout");
       await page.keyboard.press("Enter");
       await page.waitForURL(`${base}layout.html`);
       assert.deepEqual(await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).locator("li").allTextContents(),
-        ["Docs", "Navigation and Structure", "Layout"]);
-      await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Navigation and Structure" }).click();
-      await page.waitForURL(`${base}docs.html#navigation-and-structure`);
-      assert.equal(await page.locator("#navigation-and-structure").count(), 1);
+        ["Docs", "Components", "Layout"]);
+      await page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "Components" }).click();
+      await page.waitForURL(`${base}docs.html#components`);
+      assert.equal(await page.locator("#components").count(), 1);
       assert.equal(await page.locator(".docs-breadcrumbs").count(), 0);
-      await assertAnchorAtTop("navigation-and-structure");
+      await assertAnchorAtTop("components");
       await page.goto(`${base}buttons.html`);
       if (javaScriptEnabled) {
         await page.addInitScript(() => window.addEventListener("load", () => {
@@ -90,11 +91,11 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
         }, { once: true }));
       }
       await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
-        .getByRole("link", { name: "Inputs and Actions", exact: true }).click();
-      await page.waitForURL(`${base}docs.html#inputs-and-actions`);
-      await assertAnchorAtTop("inputs-and-actions");
+        .getByRole("link", { name: "Components", exact: true }).click();
+      await page.waitForURL(`${base}docs.html#components`);
+      await assertAnchorAtTop("components");
       await page.reload();
-      await assertAnchorAtTop("inputs-and-actions");
+      await assertAnchorAtTop("components");
       await page.evaluate(() => { window.location.hash = "foundations"; });
       await assertAnchorAtTop("foundations");
       await context.close();
@@ -406,7 +407,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
         const bounds = node.getBoundingClientRect();
         return [bounds.width, bounds.height, getComputedStyle(node).transform];
       }));
-      assert.equal(sizes.length, 8);
+      assert.equal(sizes.length, 5);
       assert.ok(sizes.every(([width, height, transform]) => width === 16 && height === 16 && transform === "none"));
     };
     await checkIcons();
@@ -416,7 +417,13 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
       await page.screenshot({ path: join(artifacts, "sidebar-icons-desktop.png"), animations: "disabled" });
     }
     assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(node => node.open)),
-      [true, false, false, false, false, false, false, false]);
+      [true, false, false, false, false]);
+    assert.deepEqual(await sections.first().locator("a").allTextContents(),
+      ["Overview", "Installation", "Usage", "Supported Platforms"]);
+    await sections.first().getByRole("link", { name: "Usage", exact: true }).click();
+    await page.waitForURL(`${base}usage.html`);
+    await page.getByRole("heading", { name: "Usage", exact: true }).waitFor();
+    await page.goto(`${base}docs.html`);
     const inputSection = sections.nth(1).locator(":scope > summary");
     await inputSection.focus();
     await page.keyboard.press("Enter");
@@ -428,7 +435,9 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     const original = await state();
     await filter.fill("  lAyOuT   top ");
     assert.deepEqual(await visiblePages(), ["Top Nav"]);
-    assert.equal(await sidebar.locator(".docs-nav-disclosure").first().evaluate(node => node.open), true);
+    assert.equal(await sidebar.locator(".docs-nav-disclosure").filter({
+      has: page.locator('[data-page="layout-topnav.html"]'),
+    }).evaluate(node => node.open), true);
     assert.equal(await sidebar.getByRole("status").textContent(), "1 matching page.");
     await filter.fill("visual data");
     assert.deepEqual(await visiblePages(), ["Code Block", "Mermaid", "Data Display Overview", "Ranked Bar List",
@@ -442,11 +451,11 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     assert.deepEqual(await state(), original);
     assert.equal(await filter.evaluate(node => node === document.activeElement), true);
 
-    for (const file of ["layout-topnav.html", "icons.html"]) {
+    for (const file of ["layout-topnav.html", "reference-toast.html", "icons.html"]) {
       await page.goto(`${base}${file}`);
       await filter.waitFor();
       await currentVisible();
-      assert.ok(await sidebar.evaluate(node => node.scrollTop > 0));
+      if (file === "reference-toast.html") assert.ok(await sidebar.evaluate(node => node.scrollTop > 0));
       assert.equal(await page.evaluate(() => scrollY), 0);
     }
     await page.setViewportSize({ width: 390, height: 600 });

@@ -6,6 +6,14 @@ Run `npm ci` from the repository root, then `npm run showcase:serve`. The site r
 
 CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs allow the same output to run under production `/showcase/` and nested PR previews without rebuilding.
 
+The documentation sidebar starts with **Getting started**: Overview (`docs.html`),
+Installation and Usage, followed by platform requirements. **Components** is a
+separate top-level section with collapsible subsections for surfaces/content,
+inputs/actions, navigation, layout, visual data, status/messaging and unified
+references. Foundations and Utilities retain their supporting guides. Existing
+page URLs stay stable; the first section and the current page's ancestors open
+by default, and filtering includes subsection labels.
+
 Runtime feature flags live on a persistent hidden HTML element, not on module
 script tags that Vite replaces during production builds. CI runs
 `browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
@@ -29,7 +37,7 @@ The installation page, playground and Foundations navigation link to the guide.
 No new public API or styling engine is involved. Browser checks use an ephemeral
 Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
 
-`supported-platforms.html` is a Foundations entry point to the canonical
+`supported-platforms.html` is a Getting started entry point to the canonical
 `docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
 Keep requirements and evidence in that guide, not a second HTML compatibility
 matrix. Relative asset links retain this copy under nested previews and releases.
@@ -50,7 +58,7 @@ The production [release index](https://wintermuted.github.io/wintermuted-ui/rele
 
 ### Intent-based component discovery
 
-`components.html`, linked as **Find a Component** in Foundations and the
+`components.html`, linked as **Find a Component** in Components and the
 introduction, searches the same generated `agent-docs/component-catalog.json`.
 There is no second component list or search service. Name, purpose, and
 accessibility guidance supply the search text; every query word must match,
@@ -394,7 +402,7 @@ icon registry and renderer. Unknown keys fail rendering rather than producing
 an empty icon or requiring a client-side icon dependency.
 
 Every sidebar section, including Resources and the nested Layout group, uses a
-native keyboard-accessible disclosure. Foundations starts expanded; the current
+native keyboard-accessible disclosure. Getting started starts expanded; the current
 page's section and nested group also open automatically. On page load and when
 opening the mobile menu, only the sidebar scrolls to reveal the selected link.
 Section headings use distinct, content-specific outline icons, including Layout,

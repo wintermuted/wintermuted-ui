@@ -22,13 +22,14 @@ export const site = {
   themeStorageKey: "wm-showcase-theme",
   pages: [
     { file: "index.html", source: "foundations/index.html", label: "Home", title: "Wintermuted UI", layout: "home" },
-    { file: "docs.html", source: "foundations/docs.html", label: "Introduction", title: "Documentation | Wintermuted UI" },
+    { file: "docs.html", source: "foundations/docs.html", label: "Overview", title: "Documentation | Wintermuted UI" },
     { file: "examples.html", source: "foundations/examples.html", label: "Overview", title: "Examples | Wintermuted UI", section: "examples", navigation: examplesNavigation },
     { file: "blog.html", source: "foundations/blog.html", label: "Blog", title: "Blog | Wintermuted UI", section: "blog", navigation: blogNavigation },
     { file: "about.html", source: "foundations/about.html", label: "About", title: "About | Wintermuted UI", section: "about", navigation: aboutNavigation },
     { file: "architecture.html", source: "foundations/architecture.html", label: "Architecture", title: "Architecture | Wintermuted UI", section: "about", navigation: aboutNavigation },
     { file: "projects.html", source: "foundations/projects.html", label: "Project Gallery", profile: "icons", section: "examples", navigation: examplesNavigation },
     { file: "installation.html", source: "foundations/installation.html", label: "Installation", title: "Installation & Usage | Wintermuted UI Library Docs" },
+    { file: "usage.html", source: "foundations/usage.html", label: "Usage" },
     { file: "supported-platforms.html", source: "foundations/supported-platforms.html", label: "Supported Platforms" },
     { file: "theme-playground.html", source: "foundations/theme-playground.html", label: "Theme Playground" },
     { file: "customization.html", source: "foundations/customization.html", label: "Customization", profile: "icons" },
@@ -84,21 +85,22 @@ export const site = {
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Foundations", icon: "layers", items: ["docs.html", "components.html", "projects.html", "installation.html", "supported-platforms.html", "theme-playground.html", "customization.html", "react.html", "react-runtimes.html", "recipes.html", "direction-contrast.html", "typography.html", "density.html", "cards.html", "document-primitives.html"] },
-    { label: "Inputs and Actions", icon: "sliders", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
-    { label: "Navigation and Structure", icon: "compass", items: [
-      "navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html",
+    { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html"] },
+    { label: "Components", icon: "panels", items: [
+      "components.html",
+      { label: "Surfaces and Content", icon: "content", items: ["cards.html", "document-primitives.html"] },
+      { label: "Inputs and Actions", icon: "sliders", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
+      { label: "Navigation and Structure", icon: "compass", items: ["navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html"] },
       { label: "Layout", icon: "layout", items: [
         { page: "layout.html", label: "Overview" },
         "layout-topnav.html", "layout-app-shell.html", "layout-sidebar.html",
         "layout-utilities.html", "layout-entry-header.html", "layout-content-grid.html",
       ] },
+      { label: "Visual Data", icon: "chart", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
+      { label: "Status and Messaging", icon: "message", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
+      { label: "References", icon: "library", items: referencePages.slice().sort((a, b) => a.label.localeCompare(b.label)).map(page => page.file) },
     ] },
-    { label: "Visual Data", icon: "chart", items: ["code-block.html", "mermaid.html", "data-display.html", "ranked-bar-list.html", "sample-data.html", "tables.html", "charts.html", "gallery.html"] },
-    { label: "Status and Messaging", icon: "message", items: ["feedback.html", "loading-actions.html", "loading-continuity.html", "toast.html"] },
+    { label: "Foundations", icon: "layers", items: ["theme-playground.html", "customization.html", "react.html", "react-runtimes.html", "direction-contrast.html", "typography.html", "density.html"] },
     { label: "Utilities", icon: "wrench", items: ["icons.html"] },
-    { label: "References", icon: "library", items: [
-      { label: "All components", icon: "panels", items: referencePages.slice().sort((a, b) => a.label.localeCompare(b.label)).map(page => page.file) },
-    ] },
   ],
 };

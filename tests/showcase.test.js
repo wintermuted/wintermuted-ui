@@ -397,6 +397,11 @@ test("every registered source page expands its slots and retains its content", (
 });
 
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
+  assert.equal(site.navigation[0].label, "Getting started");
+  assert.deepEqual(site.navigation[0].items.slice(0, 3), ["docs.html", "installation.html", "usage.html"]);
+  const componentSection = site.navigation.find(section => section.label === "Components");
+  assert.ok(componentSection.items.some(item => item.label === "Inputs and Actions"));
+  assert.ok(componentSection.items.some(item => item.label === "References"));
   for (const file of ["cards.html", "layout-topnav.html", "components.html", "reference-card.html"]) {
     const dom = render(file);
     const document = dom.window.document;
@@ -471,10 +476,11 @@ test("introduction section headings reuse the sidebar icons without JavaScript",
 
 test("nested pages render linked breadcrumb ancestry from their navigation hierarchy", () => {
   const cases = [
-    ["navigation.html", ["Docs", "Navigation and Structure", "Navigation"]],
-    ["layout-topnav.html", ["Docs", "Navigation and Structure", "Layout", "Top Nav"]],
-    ["layout.html", ["Docs", "Navigation and Structure", "Layout"]],
-    ["installation.html", ["Docs", "Foundations", "Installation"]],
+    ["navigation.html", ["Docs", "Components", "Navigation and Structure", "Navigation"]],
+    ["layout-topnav.html", ["Docs", "Components", "Layout", "Top Nav"]],
+    ["layout.html", ["Docs", "Components", "Layout"]],
+    ["installation.html", ["Docs", "Getting started", "Installation"]],
+    ["usage.html", ["Docs", "Getting started", "Usage"]],
     ["projects.html", ["Examples", "Project Gallery"]],
     ["recipes.html", ["Examples", "Composition Recipes"]],
     ["architecture.html", ["About", "Architecture"]],
@@ -516,11 +522,11 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     dom.window.close();
   }
   const config = structuredClone(site);
-  config.navigation[2].icon = "layers";
-  config.navigation[2].items.at(-1).icon = "panels";
+  config.navigation[1].icon = "layers";
+  config.navigation[1].items.find(item => item.label === "Layout").icon = "panels";
   const customized = render("layout-topnav.html", config);
   const customDocument = customized.window.document;
-  for (const label of ["Navigation and Structure", "Layout"]) {
+  for (const label of ["Components", "Layout"]) {
     const crumb = [...customDocument.querySelectorAll(".docs-breadcrumbs li")].find(item => item.textContent === label);
     const summary = [...customDocument.querySelectorAll(".docs-sidebar summary")].find(item => item.textContent === label);
     assert.equal(crumb.querySelector("path").getAttribute("d"), summary.querySelector(".docs-nav-section-icon path").getAttribute("d"));
@@ -646,7 +652,7 @@ test("registry errors identify invalid filenames, references, profiles and sourc
     [(config) => config.pages.find(page => page.file === "examples.html").navigation[0].items.push("missing.html"), /Unknown navigation page/],
     [(config) => config.navigation[0].items.push("missing.html"), /Unknown navigation page/],
     [(config) => config.navigation[0].icon = "missing", /Unknown navigation icon: missing/],
-    [(config) => config.navigation[2].items.at(-1).icon = "missing", /Unknown navigation icon: missing/],
+    [(config) => config.navigation[1].items.find(item => item.label === "Layout").icon = "missing", /Unknown navigation icon: missing/],
     [(config) => config.navigation[0].items.push("cards.html"), /Duplicate navigation page/],
     [(config) => config.navigation[0].items.push("layout-example-sidebar.html"), /Standalone page cannot appear/],
   ];

@@ -1,4 +1,6 @@
 export const navigationIcons = {
+  start: "M5 4h14v16H5Zm4 4 4 4-4 4m4-4h4",
+  content: "M4 4h16v16H4Zm4 4h8m-8 4h8m-8 4h5",
   library: "M4 3v18m4-18v18m4-18v18m4-17 5 16M2 21h20",
   layers: "m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5",
   sliders: "M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6",

@@ -120,7 +120,10 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     }));
     assert.ok(sidebarBounds.top >= 0 && sidebarBounds.bottom <= sidebarBounds.viewport + 1);
     assert.ok(sidebarBounds.scrollHeight > sidebarBounds.clientHeight);
-    await page.locator(".docs-nav-section > summary").filter({ hasText: "Navigation and Structure" }).click();
+    const componentSection = page.locator(".docs-nav-section").filter({
+      has: page.locator(":scope > summary").filter({ hasText: "Components" }),
+    });
+    assert.equal(await componentSection.evaluate(node => node.open), true, "The current component's section is expanded");
     const layoutDisclosure = page.locator(".docs-nav-disclosure").filter({
       has: page.locator('[data-page="layout-topnav.html"]'),
     });
