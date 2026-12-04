@@ -116,16 +116,16 @@
           "count": 7
         },
         {
+          "line": 18,
+          "count": 0
+        },
+        {
           "line": 19,
           "count": 3
         },
         {
           "line": 19,
           "count": 2
-        },
-        {
-          "line": 18,
-          "count": 0
         },
         {
           "line": 20,
@@ -160,16 +160,16 @@
           "count": 4
         },
         {
-          "line": 38,
-          "count": 2
-        },
-        {
-          "line": 38,
-          "count": 2
-        },
-        {
           "line": 37,
           "count": 1
+        },
+        {
+          "line": 38,
+          "count": 2
+        },
+        {
+          "line": 38,
+          "count": 2
         }
       ],
       "lines": [
@@ -985,12 +985,12 @@
           "count": 217
         },
         {
-          "line": 10,
-          "count": 5
-        },
-        {
           "line": 9,
           "count": 60
+        },
+        {
+          "line": 10,
+          "count": 5
         }
       ],
       "lines": [
@@ -2403,16 +2403,6 @@
           "line": 26
         },
         {
-          "name": "onCancel",
-          "count": 7,
-          "line": 53
-        },
-        {
-          "name": "onClose",
-          "count": 8,
-          "line": 59
-        },
-        {
           "name": "",
           "count": 17,
           "line": 36
@@ -2436,6 +2426,16 @@
           "name": "",
           "count": 7,
           "line": 44
+        },
+        {
+          "name": "onCancel",
+          "count": 7,
+          "line": 53
+        },
+        {
+          "name": "onClose",
+          "count": 8,
+          "line": 59
         }
       ],
       "branches": [
@@ -2469,11 +2469,11 @@
         },
         {
           "line": 12,
-          "count": 4
+          "count": 3
         },
         {
-          "line": 13,
-          "count": 1
+          "line": 12,
+          "count": 8
         },
         {
           "line": 15,
@@ -2485,11 +2485,11 @@
         },
         {
           "line": 12,
-          "count": 3
+          "count": 4
         },
         {
-          "line": 12,
-          "count": 8
+          "line": 13,
+          "count": 1
         },
         {
           "line": 16,
@@ -2572,42 +2572,6 @@
           "count": 1
         },
         {
-          "line": 53,
-          "count": 7
-        },
-        {
-          "line": 55,
-          "count": 1
-        },
-        {
-          "line": 57,
-          "count": 5
-        },
-        {
-          "line": 57,
-          "count": 1
-        },
-        {
-          "line": 58,
-          "count": 4
-        },
-        {
-          "line": 59,
-          "count": 8
-        },
-        {
-          "line": 61,
-          "count": 1
-        },
-        {
-          "line": 61,
-          "count": 4
-        },
-        {
-          "line": 61,
-          "count": 2
-        },
-        {
           "line": 36,
           "count": 17
         },
@@ -2654,6 +2618,42 @@
         {
           "line": 44,
           "count": 0
+        },
+        {
+          "line": 53,
+          "count": 7
+        },
+        {
+          "line": 55,
+          "count": 1
+        },
+        {
+          "line": 57,
+          "count": 5
+        },
+        {
+          "line": 57,
+          "count": 1
+        },
+        {
+          "line": 58,
+          "count": 4
+        },
+        {
+          "line": 59,
+          "count": 8
+        },
+        {
+          "line": 61,
+          "count": 1
+        },
+        {
+          "line": 61,
+          "count": 4
+        },
+        {
+          "line": 61,
+          "count": 2
         }
       ],
       "lines": [
@@ -3437,6 +3437,14 @@
           "count": 25
         },
         {
+          "line": 6,
+          "count": 15
+        },
+        {
+          "line": 8,
+          "count": 15
+        },
+        {
           "line": 10,
           "count": 17
         },
@@ -3469,37 +3477,6 @@
           "count": 12
         },
         {
-          "line": 19,
-          "count": 10
-        },
-        {
-          "line": 19,
-          "count": 15
-        },
-        {
-          "line": 21,
-          "count": 8
-        },
-        {
-          "line": 22,
-          "count": 17
-        },
-        {
-          "line": 22,
-          "count": 10
-        },
-        {
-          "count": 15
-        },
-        {
-          "line": 6,
-          "count": 15
-        },
-        {
-          "line": 8,
-          "count": 15
-        },
-        {
           "line": 13,
           "count": 2
         },
@@ -3521,6 +3498,29 @@
         },
         {
           "line": 19,
+          "count": 15
+        },
+        {
+          "line": 19,
+          "count": 10
+        },
+        {
+          "line": 19,
+          "count": 15
+        },
+        {
+          "line": 21,
+          "count": 8
+        },
+        {
+          "line": 22,
+          "count": 17
+        },
+        {
+          "line": 22,
+          "count": 10
+        },
+        {
           "count": 15
         }
       ],
@@ -5357,15 +5357,15 @@
         },
         {
           "line": 15,
+          "count": 1
+        },
+        {
+          "line": 15,
           "count": 5
         },
         {
           "line": 15,
           "count": 6
-        },
-        {
-          "line": 15,
-          "count": 1
         },
         {
           "line": 15,
@@ -5408,10 +5408,6 @@
           "count": 6
         },
         {
-          "line": 30,
-          "count": 1
-        },
-        {
           "line": 31,
           "count": 5
         },
@@ -5429,23 +5425,11 @@
         },
         {
           "line": 38,
-          "count": 5
-        },
-        {
-          "line": 39,
-          "count": 2
-        },
-        {
-          "line": 39,
           "count": 1
-        },
-        {
-          "line": 36,
-          "count": 0
         },
         {
           "line": 38,
-          "count": 1
+          "count": 5
         },
         {
           "line": 39,
@@ -5454,6 +5438,22 @@
         {
           "line": 39,
           "count": 3
+        },
+        {
+          "line": 30,
+          "count": 1
+        },
+        {
+          "line": 36,
+          "count": 0
+        },
+        {
+          "line": 39,
+          "count": 2
+        },
+        {
+          "line": 39,
+          "count": 1
         },
         {
           "line": 34,
@@ -9889,15 +9889,15 @@
           "count": 7
         },
         {
+          "line": 22,
+          "count": 3
+        },
+        {
+          "line": 22,
+          "count": 3
+        },
+        {
           "line": 23,
-          "count": 3
-        },
-        {
-          "line": 22,
-          "count": 3
-        },
-        {
-          "line": 22,
           "count": 3
         },
         {
@@ -11188,11 +11188,11 @@
         },
         {
           "line": 25,
-          "count": 11
+          "count": 77
         },
         {
           "line": 25,
-          "count": 77
+          "count": 11
         },
         {
           "line": 26,
