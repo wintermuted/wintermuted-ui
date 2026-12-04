@@ -6,6 +6,14 @@ Run `npm ci` from the repository root, then `npm run showcase:serve`. The site r
 
 CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs allow the same output to run under production `/showcase/` and nested PR previews without rebuilding.
 
+The documentation sidebar starts with **Getting started**: Overview (`docs.html`),
+Installation and Usage, followed by platform requirements. **Components** is a
+separate top-level section with collapsible subsections for surfaces/content,
+inputs/actions, navigation, layout, visual data, status/messaging and unified
+references. Foundations and Utilities retain their supporting guides. Existing
+page URLs stay stable; the first section and the current page's ancestors open
+by default, and filtering includes subsection labels.
+
 Runtime feature flags live on a persistent hidden HTML element, not on module
 script tags that Vite replaces during production builds. CI runs
 `browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
@@ -29,7 +37,7 @@ The installation page, playground and Foundations navigation link to the guide.
 No new public API or styling engine is involved. Browser checks use an ephemeral
 Vite server and headless Chromium: `node --test browser-tests/customization.test.js`.
 
-`supported-platforms.html` is a Foundations entry point to the canonical
+`supported-platforms.html` is a Getting started entry point to the canonical
 `docs/supported-platforms.md`, emitted as `agent-docs/supported-platforms.md`.
 Keep requirements and evidence in that guide, not a second HTML compatibility
 matrix. Relative asset links retain this copy under nested previews and releases.
@@ -50,7 +58,7 @@ The production [release index](https://wintermuted.github.io/wintermuted-ui/rele
 
 ### Intent-based component discovery
 
-`components.html`, linked as **Find a Component** in Foundations and the
+`components.html`, linked as **Find a Component** in Components and the
 introduction, searches the same generated `agent-docs/component-catalog.json`.
 There is no second component list or search service. Name, purpose, and
 accessibility guidance supply the search text; every query word must match,
@@ -215,6 +223,204 @@ Historical archives without sealed identity are omitted, never regenerated from 
 
 ## Shared site layouts
 
+The shared header's **npm** action opens the main
+[`@wintermuted/ui-theme` publication](https://www.npmjs.com/package/@wintermuted/ui-theme)
+in a new tab, alongside the GitHub repository link.
+
+The homepage's **Built with Wintermuted UI** logo section reuses the five
+existing project-gallery assets and live destinations. Keep names, logos and
+links aligned with `projects.html`; the responsive, keyboard-accessible links
+work without JavaScript.
+
+### Global documentation search
+
+**Search docs** in every shared header searches all registered documentation,
+example, blog, and About articles by title, headings, and full article text. It ranks
+title matches first, supports prefixes and common typos (including transposed
+letters), and requires every query word to match. The sidebar filter still only
+filters navigation labels.
+Results reuse their owning sidebar section's icon, including the nested Layout
+group, with the section name available on hover. Matching words in titles and
+content excerpts are highlighted using the same accent-insensitive, prefix, and
+typo matching as ranking. Excerpts start near a content hit when available;
+highlights preserve the original text and never interpret it as HTML.
+
+The search index is generated from the registered HTML sources by
+`src/templates/docs-search.mjs`, served on demand during development and emitted
+as `search-index.json` in static builds. Home and standalone demo/preview pages
+are excluded. No search service or separately maintained article list is needed;
+relative index and result URLs stay within the current preview or release.
+
+Search opens a non-modal native popover with a labeled input, result summaries,
+polite loading/count/empty/error states, and retry. Tab or arrow keys navigate
+results; Enter follows a link; Escape or an outside click dismisses the popover.
+Without JavaScript or native popover support, search stays hidden and ordinary
+documentation navigation remains available.
+
+Source checks: `node --test tests/docs-search.test.js tests/showcase.test.js`.
+Browser checks: `node --test browser-tests/docs-search.test.js`.
+
+### System appearance
+
+The homepage and classic showcase pages follow `prefers-color-scheme` by default,
+including live system changes. A valid saved `light` or `dark` choice under
+`wm-showcase-theme` takes precedence. The **Theme** chooser offers **Auto**,
+**Light**, and **Dark** and displays the saved preference, not the resolved color.
+Choosing Light or Dark saves that override; choosing Auto removes it and resumes
+live system appearance. The header chooser controls the homepage workbench as
+well as the surrounding page. JavaScript enhances theme choosers with an icon menu: a monitor for
+Auto, sun for Light, and moon for Dark appear in the trigger and every option.
+The enhanced trigger retains its associated visible label in its accessible
+name. Browsers without native Popover support retain enabled native selects,
+including preference persistence, synchronization and system appearance.
+The menu exposes its checked preference, supports arrow/Home/End navigation,
+letter navigation, Enter/Space selection, Escape dismissal and focus return,
+and uses the native popover top layer to avoid clipping in the header.
+Missing, invalid, or `system` preferences follow the system. Cross-tab changes
+and removal of the stored override update the current page. Storage failures
+warn without disabling in-memory theme changes. The document's `color-scheme`
+matches its appearance so native controls use the same theme.
+The React component demonstration retains its existing ThemeProvider and
+independent preference key.
+
+### Site areas and homepage
+
+The brand links to `index.html`, a full-width component workbench homepage.
+The top navigation exposes **Docs**, **Examples**, **Blog**, and **About** on every shared
+page, including narrow screens. The former index documentation is preserved at
+`docs.html`; the homepage has no documentation sidebar or page outline.
+
+The homepage pairs installation with Data, Controls and Navigation examples,
+then explains the CSS-first foundation, opt-in dependencies and handcrafted /
+AI-assisted building. Its composition styles and progressive interactions live
+in `src/styles/home.css` and `src/examples/home.js`; production component styles
+remain in the theme. The workbench uses native HTML and canonical theme classes,
+without a React bootstrap or additional dependency.
+On wide screens, the hero places this interactive workbench inside a responsive
+component collage with native card, badge, alert, accordion and button specimens,
+plus checked toggle/checkbox and range controls alongside a captioned gallery
+image using the existing Game of Life artwork.
+The image links to the gallery. Live preview, grid visibility and zoom controls
+update that image locally; pausing live preview defers changes until **Apply**.
+**Reset** restores the initial controls and image, with polite status feedback.
+The accordion uses native disclosure behavior. These examples remain available
+in a single column on narrow screens, and the stage grows instead of clipping
+keyboard targets. Only the decorative step strip is hidden from assistive
+technology. Without JavaScript, the controls retain native behavior, Apply stays
+disabled with an explanation, and all workbench panels remain visible.
+Tabs support arrows (including RTL), Home/End and retained form values. The form
+updates local feedback only, never application records or server state. Copy
+reports success or a visible manual-copy fallback. Without JavaScript, all three
+examples and their documentation links remain visible; unavailable actions stay
+hidden or disabled. Focused browser coverage:
+`node --test browser-tests/home.test.js`.
+
+The homepage's theming section pairs an editable native card with its CSS.
+Two pressed-state buttons switch between inherited Wintermuted defaults and
+the existing Herb starter preset from `theme-playground-presets.js`. Overrides
+are applied only to the preview container, never the document or saved settings.
+The shared appearance event selects the preset's corresponding light/dark
+values and refreshes the complete scoped CSS example. The full playground owns
+freeform editing and export. Without JavaScript, the default card and CSS stay
+visible and the unavailable preset controls remain hidden.
+
+The component-library section demonstrates Buttons, Fields, Tables, Alerts and
+native Accordions with the theme's existing classes. Its two-column choices use
+the portable `.wm-tabs-grid` wrapper from `tab-bar.css`, not homepage grid rules.
+The section heading and preview share a top edge in the side-by-side layout;
+switching specimens does not vertically recenter the heading.
+The horizontal tablist supports Left/Right (including RTL), Home/End and retained field/disclosure state; Tab reaches the selected
+panel. The HTML sample is read from the selected specimen, not maintained as a
+second code example. Documentation links work normally. Without JavaScript,
+all five specimens remain visible and the enhancement-only tab/source UI stays
+hidden. The original workbench and this grid explorer share
+the same page-local tab controller.
+
+Both homepage source blocks use the shared local Prism adapter and its
+theme-aware syntax stylesheet, with explicit HTML/CSS language classes.
+Both preview/source cards use public `.wm-code-preview` composition styles.
+The source pane fills the card's lower section edge to edge, without commentary
+or a second inset card border. The same layout is available as React
+`CodePreview`, with native HTML documentation at `code-block.html#code-preview`,
+a runnable example in `react.html`, and its own Storybook stories. Core React
+accepts a rendered code node rather than depending on Prism.
+They reuse the theme's code-sample language header and copy-button styling.
+Page-local gutters number the current source, remain hidden from assistive
+technology and copied text, and refresh after every example or preset change.
+Copy reads the current code only, with live success or manual-copy failure
+feedback. Buttons remain hidden without JavaScript; plain source stays readable.
+Updating a component example or preset emits the existing
+`wm-showcase-content` event so the current source is highlighted again,
+including after appearance changes. No CDN script or second Prism instance
+is introduced; source text remains readable without JavaScript.
+
+`examples.html`, `projects.html`, and `recipes.html` share a focused Examples
+sidebar, reusing the existing gallery and runnable recipes rather than copying
+them. The documentation sidebar remains the complete component reference.
+`blog.html` has its own article navigation and an explicit empty state; no
+articles are fabricated. Register future article sources in `src/site.config.mjs`
+with the Blog section and its shared navigation.
+
+`about.html` introduces the library and design philosophy, with a link to the
+dedicated `architecture.html` page in the same About navigation.
+Architecture explains package boundaries and theme initialization with Mermaid
+dependency and sequence diagrams. Diagrams follow appearance changes; their
+source and prose remain available without JavaScript or if rendering fails.
+It reuses the shared, locally bundled runtime adapter rather than a Mermaid CDN script.
+It uses its own focused About sidebar, the shared page outline and appearance
+controls, and the generated article search index. Keep its package-boundary
+explanations consistent with `docs/architecture.md`; it does not replace the
+contributor guides or version-matched API documentation.
+
+All links remain relative to this source preview or release archive. Existing
+sealed archives retain their original index and navigation. The sidebar's
+position follows the actual header height so the mobile navigation row does not
+cover the drawer or selected item.
+
+### Sidebar navigation
+
+Nested articles include a breadcrumb trail above their content, using the
+existing `.wm-nav.wm-breadcrumbs` contract. The trail is rendered from the active
+area and sidebar hierarchy, with links to area roots, introduction section
+anchors, and a nested group's explicitly labeled Overview page. The current
+page's parent sections and groups display their matching sidebar icons beside
+the text; Docs uses the shared book icon. These decorative inline SVGs use the
+same registry and renderer as the sidebar and introduction headings. The current
+page is non-linked and marked `aria-current="page"`; area roots, Home, and
+standalone demos omit the trail. Links stay relative to previews and releases,
+and breadcrumbs work without JavaScript.
+Article anchor targets land below the measured sticky header. After a page load,
+the runtime realigns the current fragment once fonts and initial layout settle;
+same-page fragment changes use the same offset without changing history or focus.
+
+The introduction's section headings reuse the corresponding sidebar icons via
+`<!-- site:section-icon:Section label -->` slots. The shared renderer resolves
+them from the navigation registry as decorative inline SVGs, including without
+JavaScript; keep labels aligned with `src/site.config.mjs`.
+Other content can use `<!-- site:icon:registry-key -->` with the same shared
+icon registry and renderer. Unknown keys fail rendering rather than producing
+an empty icon or requiring a client-side icon dependency.
+
+Every sidebar section, including Resources and the nested Layout group, uses a
+native keyboard-accessible disclosure. Getting started starts expanded; the current
+page's section and nested group also open automatically. On page load and when
+opening the mobile menu, only the sidebar scrolls to reveal the selected link.
+Section headings use distinct, content-specific outline icons, including Layout,
+Resources, Examples, and Blog. These decorative inline SVGs inherit the heading
+color, remain separate from disclosure chevrons, and work without JavaScript or
+an external icon service, including on React-profile pages.
+Child link text aligns with its section heading text, leaving the icon in a
+separate gutter. Nested Layout links repeat that indentation beneath their own
+heading.
+
+The search uses **Filter pages** as its placeholder and accessible name, without
+a separate visible label. It matches all query words against page,
+section, and nested group labels, ignoring case. Matching sections/groups open
+and nonmatching links disappear, with a polite result count or no-match message.
+Clearing the filter restores the disclosure states from before filtering.
+Filtering is local to the page; without JavaScript, disclosures and links remain
+usable and the unavailable filter is hidden.
+
 ### In-page navigation
 
 Documentation layouts emit an **On this page** navigation landmark and heading
@@ -250,8 +456,11 @@ Vite server and isolated headless Chromium; no build required).
 
 The header selects documentation, not GitHub release pages. It reads this copy's
 `agent-docs/documentation.json` and the deployment's `releases/index.json`.
-**Source docs (not a release)** and **Released docs** remain distinct; expand the
-identity disclosure to inspect independent theme/core/adapter/showcase versions.
+**Source docs (not a release)** and **Released docs** remain distinct; open the
+**Documentation version details** control beside the selector to inspect
+independent theme/core/adapter/showcase versions in its compact panel.
+The panel closes on Escape or an outside click, and opens automatically when
+version loading or destination checking fails so errors and recovery stay visible.
 Source previews retain their own selection and offer production source plus
 sealed release combinations. Releases sort newest first by showcase version,
 not by an assumed shared public-package version.
@@ -400,8 +609,8 @@ GitHub API access; additional consumers can be suggested through the linked issu
 Project icons are local snapshots in `public/projects`, displayed without cropping or
 recoloring. Prefer the app's published icon; otherwise use an existing project mark.
 Keep their source attribution below when refreshing assets. The JSON Resume mark
-comes from its public project listing; Overworld currently publishes the React
-favicon as its app icon (converted from ICO to PNG here).
+comes from its public project listing; Overworld uses its approved map-and-transit
+SVG, pinned to the adoption commit below.
 
 | Asset | Original source |
 | --- | --- |
@@ -409,7 +618,7 @@ favicon as its app icon (converted from ICO to PNG here).
 | `icon-builder.svg` | [Icon Builder's preview favicon](https://github.com/wintermuted/icon-builder/blob/HEAD/assets/svg/wintermuted-brand/wm-wintermuted-mark.svg) |
 | `blog.png` | [Blog logo](https://github.com/wintermuted/blog/blob/HEAD/logo.png) |
 | `jsonresume.svg` | [JSON Resume project mark](https://github.com/wintermuted/blog/blob/HEAD/assets/img/projects/jsonresume-theme-wintermuted/jsonresume-theme-wintermuted-mark.svg) |
-| `overworld.png` | [Overworld app favicon](https://github.com/wintermuted/overworld/blob/HEAD/public/favicon.ico) |
+| `overworld.svg` | [Overworld app icon](https://github.com/wintermuted/overworld/blob/c7ea00c1c44a5a75410c2dae651ad4dfefdc7309/public/overworld-icon.svg) |
 
 Create an HTML file in the appropriate category, such as `src/pages/foundations/example.html`:
 

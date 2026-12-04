@@ -42,6 +42,25 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const SettingsSelected: Story = { args: { value: "settings" } };
 
+export const TwoColumnGrid: Story = {
+  argTypes: {
+    value: { control: "select", options: ["overview", "settings", "activity", "members"] },
+  },
+  args: {
+    className: "wm-tabs-grid",
+    items: [
+      { id: "overview", label: "Overview", content: <p>Project summary and recent activity.</p> },
+      { id: "settings", label: "Settings", content: <p>Project settings and preferences.</p> },
+      { id: "billing", label: "Billing", content: <p>Billing details.</p>, disabled: true },
+      { id: "activity", label: "Activity", content: <p>Recent project updates.</p> },
+      { id: "members", label: "Members", content: <p>Workspace contributors.</p> },
+    ],
+  },
+  parameters: {
+    docs: { description: { story: "The theme's opt-in wm-tabs-grid class arranges the existing tab bar into two columns, including at narrow widths. Left/Right, Home/End, disabled-item skipping and controlled state are unchanged; no React-specific grid implementation is needed." } },
+  },
+};
+
 const interactionValueChange = fn<(value: string) => void>();
 
 export const ControlledInteraction: Story = {

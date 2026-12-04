@@ -153,6 +153,6 @@ test("the chooser is discoverable in existing navigation and keeps a no-JavaScri
   assert.ok(ui.document.querySelector('a[href="./agent-docs/component-catalog.md"]'));
   assert.ok(ui.document.querySelector('label[for="component-query"]'));
   assert.ok(ui.document.querySelector('.component-index a[href="./react.html"]'));
-  const home = readFileSync(new URL("../packages/showcase/src/pages/foundations/index.html", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../packages/showcase/src/pages/foundations/docs.html", import.meta.url), "utf8");
   assert.match(home, /href="\.\/components\.html"/);
 });

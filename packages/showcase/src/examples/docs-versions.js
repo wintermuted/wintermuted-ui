@@ -56,6 +56,17 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
   const status = document.getElementById("docs-version-status");
   const fallback = document.getElementById("docs-version-fallback");
   const retry = document.getElementById("docs-version-retry");
+  const details = document.querySelector(".docs-version-details");
+  document.addEventListener("click", event => {
+    if (!details.contains(event.target)) details.open = false;
+  });
+  details.addEventListener("keydown", event => {
+    if (event.key === "Escape" && details.open) {
+      details.open = false;
+      details.querySelector("summary").focus();
+      event.stopPropagation();
+    }
+  });
   let paths, currentIdentity, choices = [];
   async function request(url, json = true) {
     const response = await fetcher(url.href ?? url, {
@@ -108,6 +119,7 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
     } catch (failure) {
       status.textContent = `Documentation versions unavailable: ${failure.message}`;
       retry.hidden = false;
+      details.open = true;
     }
   }
   select.addEventListener("change", async () => {
@@ -124,6 +136,7 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
       if (!window.location.hash.startsWith("#preset=")) destination.hash = window.location.hash;
       navigate(destination.href);
     } catch (failure) {
+      details.open = true;
       fallback.href = new URL("index.html", choice.url).href;
       fallback.textContent = `Open ${choice.label} documentation home`;
       fallback.hidden = false;

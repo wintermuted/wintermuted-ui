@@ -312,6 +312,62 @@ test("direction-aware controls retain native behavior and visible forced-colors 
   }
 });
 
+test("two-column tab choices work with modular CSS, long labels and nested default bars", { timeout: 30000 }, async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<div class="wm-tabs wm-tabs-grid">
+      <div class="wm-tab-bar" role="tablist" aria-label="Grid choices">
+        <button class="wm-tab-btn wm-tab-btn-active" type="button" role="tab" aria-selected="true">Buttons</button>
+        <button class="wm-tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1">Fields</button>
+        <button class="wm-tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1">VeryLongUnbrokenComponentNameForWrapping</button>
+        <button class="wm-tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1" disabled>Unavailable</button>
+        <button class="wm-tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1">Accordions</button>
+      </div>
+      <div class="wm-tabs"><div class="wm-tab-bar" role="tablist" aria-label="Nested default">
+        <button class="wm-tab-btn" type="button" role="tab">One</button>
+        <button class="wm-tab-btn" type="button" role="tab">Two</button>
+      </div></div>
+    </div>`);
+    for (const file of ["tokens.css", "components/tab-bar.css"]) {
+      await page.addStyleTag({ content: await readFile(new URL(`../packages/ui-theme/styles/${file}`, import.meta.url), "utf8") });
+    }
+    const grid = page.getByRole("tablist", { name: "Grid choices" });
+    const choices = grid.getByRole("tab");
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const theme of ["light", "dark"]) {
+        for (const direction of ["ltr", "rtl"]) {
+          await page.locator("html").evaluate((node, { theme, direction }) => {
+            node.dataset.theme = theme;
+            node.dir = direction;
+          }, { theme, direction });
+          const cells = await choices.evaluateAll(nodes => nodes.map(node => {
+            const rect = node.getBoundingClientRect();
+            return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, overflow: node.scrollWidth > node.clientWidth };
+          }));
+          assert.equal(cells[0].top, cells[1].top);
+          assert.equal(cells[1].left > cells[0].left, direction === "ltr");
+          assert.ok(Math.abs(cells[0].width - cells[1].width) < 1);
+          assert.ok(cells[2].top > cells[0].top);
+          assert.equal(cells[4].left, cells[0].left, "An odd last tab occupies the first cell of its row");
+          assert.equal(cells.some(cell => cell.overflow || cell.height < 44), false);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+          assert.equal((await styles(page.getByRole("tablist", { name: "Nested default" }), ["display"])).display, "flex");
+        }
+      }
+    }
+    await choices.first().focus();
+    assert.equal((await styles(choices.first(), ["outlineStyle"])).outlineStyle, "solid");
+    assert.equal(await choices.nth(3).isDisabled(), true);
+    await page.emulateMedia({ forcedColors: "active" });
+    assert.equal((await styles(choices.first(), ["textDecorationLine"])).textDecorationLine, "underline");
+    assert.equal((await styles(choices.nth(3), ["opacity"])).opacity, "1");
+  } finally {
+    await browser.close();
+  }
+});
+
 test("forced-colors treatments also work with modular component CSS and no base reset", { timeout: 30000 }, async () => {
   const browser = await chromium.launch();
   try {

@@ -1,7 +1,7 @@
 import React, { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter,
+  Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter, CodePreview,
   Dialog, FieldGroup, Input, Select, ListGroup, ListItem, Menu, Nav, ProgressBar, Spinner,
   Table, Tabs, ThemeProvider, ThemeSelect, Tooltip, ToggleGroup, FacetFilter, SortableTableHeader,
   StatCard, RankedBarList, Toast, ColorPicker, NumberStepper, LanguageSelector,
@@ -15,6 +15,16 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 const storageKey = "wintermuted:react-showcase:theme";
 initTheme({ storageKey });
 const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h2", null, title), ...children);
+
+function PreviewExample() {
+  const [clicks, setClicks] = useState(0);
+  return section("Preview and source",
+    h(CodePreview, { "data-react-code-preview": true, code:
+      h("div", { className: "code-sample", "data-lang": "html" },
+        h("pre", { className: "code-block", tabIndex: 0, role: "region", "aria-label": "Live button source" },
+          h("code", null, `<button class="wm-btn wm-btn-primary" type="button">Preview clicks: ${clicks}</button>`))) },
+    h(Button, { onClick: () => setClicks(value => value + 1) }, `Preview clicks: ${clicks}`)));
+}
 
 function FormToolkit() {
   const [volume, setVolume] = useState(25);
@@ -215,6 +225,7 @@ function Showcase() {
         h(CardBody, null, h(CardText, null, "Keep content semantic and compose only the slots you need.")),
         h(ListGroup, null, h(ListItem, null, "North at Main"), h(ListItem, null, "South at Main")),
         h(CardFooter, null, h(Button, { size: "sm", variant: "secondary", onClick: () => setDialog(true) }, "View details")))),
+    h(PreviewExample),
     section("Navigation and disclosure",
       h(Nav, { "aria-label": "Example links" }, h("a", { href: "./react.html", "aria-current": "page" }, "React"),
         h("a", { href: "./components.html" }, "CSS components")),

@@ -93,6 +93,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Accordion | Native disclosure and initially expanded content |
 | Alert, Badge | Semantic tones, status, warning, and error content |
 | Card, CardHeader, CardBody, CardTitle, CardText, CardFooter | Complete composition and individual slot examples |
+| CodePreview | Padded preview and flush source slots, interactive preview state and caller-owned code updates |
 | ListGroup, ListItem | Native and ordered lists, plus an item with status |
 | Nav | Active-section links without leaving Storybook |
 | Input | Labeled native input with synchronized value controls |

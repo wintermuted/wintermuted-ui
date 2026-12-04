@@ -7,6 +7,17 @@ const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/"
 const sectionTitles = ["Selection intent", "Imports and CSS", "Runnable HTML and React examples",
   "API", "Styling hooks and states", "Keyboard and accessibility", "Limitations", "Alternatives", "Storybook"];
 
+export function expandComponentReferences(html, page, catalog) {
+  html = html.replace("<!-- component-reference-links -->", () => referenceGuideLinks(page.file, catalog));
+  html = html.replace(/<!-- component-reference: (\w+) -->/g, (_, name) => {
+    const entry = catalog.components.find(entry => entry.name === name && entry.reference?.file === page.file);
+    if (!entry) throw new Error(`Unknown component reference: ${name}: ${page.file}`);
+    return referenceHtml(entry, entry.reference.sections, catalog.documentation);
+  });
+  if (html.includes("<!-- component-reference:")) throw new Error(`Invalid component reference marker: ${page.file}`);
+  return html;
+}
+
 function notes(readme, name, heading) {
   const start = `<!-- reference: ${name} -->`, end = `<!-- /reference: ${name} -->`;
   assert.equal(readme.split(start).length, 2, `Missing or duplicate reference notes: ${name}`);

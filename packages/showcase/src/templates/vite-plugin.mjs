@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { renderPage, validateSite } from "./layout.mjs";
 import { agentDocumentation } from "./agent-docs.mjs";
-import { referenceGuideLinks, referenceHtml } from "./component-reference.mjs";
+import { expandComponentReferences } from "./component-reference.mjs";
 
 export function discoverPages(root) {
   return readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
@@ -57,13 +57,7 @@ export function showcaseSite(site, pagesRoot) {
         if (!page) throw new Error(`Showcase site: Unregistered source page: ${context.filename}`);
         if (html.includes("<!-- component-reference:") || html.includes("<!-- component-reference-links -->")) {
           const catalog = JSON.parse(agentDocumentation().get("agent-docs/component-catalog.json"));
-          html = html.replace("<!-- component-reference-links -->", () => referenceGuideLinks(page.file, catalog));
-          html = html.replace(/<!-- component-reference: (\w+) -->/g, (_, name) => {
-            const entry = catalog.components.find(entry => entry.name === name && entry.reference?.file === page.file);
-            if (!entry) throw new Error(`Unknown component reference: ${name}: ${page.file}`);
-            return referenceHtml(entry, entry.reference.sections, catalog.documentation);
-          });
-          if (html.includes("<!-- component-reference:")) throw new Error(`Invalid component reference marker: ${page.file}`);
+          html = expandComponentReferences(html, page, catalog);
         }
         return renderPage(html, page.file, site);
       },

@@ -36,6 +36,27 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     await visit("installation.html#design-tokens");
     await page.waitForFunction(() => document.getElementById("design-tokens").getBoundingClientRect().top < innerHeight);
     await assertClearTarget("design-tokens");
+    for (const width of [1440, 1280, 1100, 390, 320]) {
+      await page.setViewportSize({ width, height: 1000 });
+      const layout = await page.evaluate(() => {
+        const bounds = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+        return {
+          sidebar: bounds(".docs-sidebar"), main: bounds(".docs-main"), outline: bounds(".docs-outline-rail"),
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      assert.equal(layout.overflow, false, `${width}px document fits`);
+      if (width > 1200) {
+        assert.ok(layout.sidebar.right <= layout.main.left && layout.main.right <= layout.outline.left,
+          `${width}px article is between the sidebar and outline`);
+        assert.ok(layout.main.width > layout.outline.width, `${width}px article owns the wide column`);
+      } else {
+        assert.ok(Math.abs(layout.main.left - layout.outline.left) < 1 &&
+          Math.abs(layout.main.width - layout.outline.width) < 1,
+          `${width}px inline outline shares the article column`);
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
     const outline = page.getByRole("navigation", { name: "On this page", exact: true });
     const install = outline.getByRole("link", { name: "Install", exact: true });
     await install.focus();

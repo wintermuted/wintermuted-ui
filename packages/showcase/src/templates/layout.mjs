@@ -1,9 +1,11 @@
+import { navigationIcons } from "../navigation-icons.mjs";
 import { JSDOM } from "jsdom";
 import { updatePageOutline } from "../examples/page-outline.js";
 
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
-  icons: { fonts: true, prism: false, prismStyle: true, icons: true, favicon: true, runtime: true },
+  home: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
+  icons: { fonts: true, prism: false, icons: true, favicon: true, runtime: true },
   react: { runtime: true },
   standalone: { favicon: true },
 };
@@ -22,6 +24,10 @@ function profileName(page) {
   return page.profile ?? page.layout ?? "docs";
 }
 
+export function pageNavigation(site, page) {
+  return (page.layout ?? "docs") === "docs" ? page.navigation ?? site.navigation : [];
+}
+
 export function validateSite(site, sourceFiles) {
   if (!site || !Array.isArray(site.pages) || !Array.isArray(site.navigation)) fail("Site requires pages and navigation arrays");
   for (const field of ["title", "brand", "repository", "themeStorageKey"]) {
@@ -37,20 +43,25 @@ export function validateSite(site, sourceFiles) {
     if (sources.has(page.source)) fail(`Duplicate page source: ${page.source}`);
     sources.add(page.source);
     if (!page.label) fail(`Missing label for ${page.file}`);
-    if (!["docs", "standalone"].includes(page.layout ?? "docs")) fail(`Unknown layout for ${page.file}: ${page.layout}`);
+    if (!["docs", "home", "standalone"].includes(page.layout ?? "docs")) fail(`Unknown layout for ${page.file}: ${page.layout}`);
     if (!Object.hasOwn(profiles, profileName(page))) fail(`Unknown asset profile for ${page.file}: ${page.profile}`);
-    if (Boolean(profiles[profileName(page)].runtime) !== ((page.layout ?? "docs") === "docs")) {
+    if (Boolean(profiles[profileName(page)].runtime) !== ((page.layout ?? "docs") !== "standalone")) {
       fail(`Asset profile does not match layout for ${page.file}: ${profileName(page)}`);
     }
     if (!["classic", "react"].includes(page.themeOwner ?? "classic")) fail(`Unknown theme owner for ${page.file}: ${page.themeOwner}`);
+    if (!["docs", "examples", "blog", "about"].includes(page.section ?? "docs")) fail(`Unknown site section for ${page.file}: ${page.section}`);
     pages.set(page.file, page);
   }
   const navigationPages = new Set();
+  function checkIcon(item) {
+    if (item.icon !== undefined && !Object.hasOwn(navigationIcons, item.icon)) fail(`Unknown navigation icon: ${item.icon}`);
+  }
   function checkItems(items, nested = false) {
     for (const item of items) {
       if (!item || (typeof item !== "string" && typeof item !== "object")) fail("Navigation items must be filenames, page links, or disclosures");
       if (typeof item === "object" && item.items) {
         if (nested || !item.label || !Array.isArray(item.items) || !item.items.length) fail("Navigation disclosures require a label and one level of links");
+        checkIcon(item);
         checkItems(item.items, true);
         continue;
       }
@@ -61,9 +72,14 @@ export function validateSite(site, sourceFiles) {
       navigationPages.add(file);
     }
   }
-  for (const section of site.navigation) {
-    if (!section || !section.label || !Array.isArray(section.items)) fail("Navigation sections require a label and items");
-    checkItems(section.items);
+  for (const navigation of [site.navigation, ...new Set(site.pages.filter(page => page.navigation).map(page => page.navigation))]) {
+    if (!Array.isArray(navigation)) fail("Page navigation must be an array");
+    navigationPages.clear();
+    for (const section of navigation) {
+      if (!section || !section.label || !Array.isArray(section.items)) fail("Navigation sections require a label and items");
+      checkIcon(section);
+      checkItems(section.items);
+    }
   }
   if (sourceFiles) {
     for (const file of sourceFiles) {
@@ -87,7 +103,8 @@ function renderHead(site, page, profile) {
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />',
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
-    '<link rel="stylesheet" href="/styles/showcase.css?v=8" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=19" />',
+    profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
       '<link rel="apple-touch-icon" href="/logo.png" />',
@@ -95,52 +112,122 @@ function renderHead(site, page, profile) {
   ].filter(Boolean).join("\n    ");
 }
 
+function renderNavigationIcon(icon, className) {
+  return icon ? `<svg class="${className}" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${navigationIcons[icon]}"/></svg>` : "";
+}
+
+function renderBreadcrumbs(site, page, pages) {
+  if ((page.layout ?? "docs") !== "docs") return "";
+  const area = {
+    docs: { label: "Docs", file: "docs.html" },
+    examples: { label: "Examples", file: "examples.html" },
+    blog: { label: "Blog", file: "blog.html" },
+    about: { label: "About", file: "about.html" },
+  }[page.section ?? "docs"];
+  if (page.file === area.file) return "";
+  const crumbs = [{ ...area, icon: (page.section ?? "docs") === "docs" ? "book" : undefined }];
+  let currentLabel = page.label;
+  for (const section of pageNavigation(site, page)) {
+    const item = section.items.find(item => (typeof item === "object" && item.items ? item.items : [item])
+      .some(child => (typeof child === "string" ? child : child.page) === page.file));
+    if (!item) continue;
+    if ((page.section ?? "docs") === "docs") {
+      crumbs.push({ label: section.label, icon: section.icon, file: `docs.html#${section.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });
+    } else if (section.label === area.label) {
+      crumbs[0].icon = section.icon;
+    }
+    if (typeof item === "object" && item.items) {
+      const overview = item.items.find(child => typeof child === "object" && child.label === "Overview");
+      const current = item.items.find(child => (typeof child === "string" ? child : child.page) === page.file);
+      if (overview?.page === page.file) {
+        currentLabel = item.label;
+      } else {
+        crumbs.push({ label: item.label, icon: item.icon, file: overview?.page });
+        currentLabel = typeof current === "string" ? pages.get(current).label : current.label ?? page.label;
+      }
+    } else {
+      currentLabel = typeof item === "string" ? pages.get(item).label : item.label ?? page.label;
+    }
+    break;
+  }
+  return `<nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol>${crumbs.map(crumb => {
+    const label = `${renderNavigationIcon(crumb.icon, "docs-breadcrumb-icon")}<span>${escapeHtml(crumb.label)}</span>`;
+    return `<li>${crumb.file ? `<a href="./${escapeHtml(crumb.file)}">${label}</a>` : `<span>${label}</span>`}</li>`;
+  }).join("")}<li><span aria-current="page">${escapeHtml(currentLabel)}</span></li></ol></nav>`;
+}
+
 function renderNavigation(site, page, pages) {
+  const chevron = '<svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  function heading(item) {
+    const icon = renderNavigationIcon(item.icon, "docs-nav-section-icon");
+    return `${icon}<span class="docs-nav-section-title">${escapeHtml(item.label)}</span>${chevron}`;
+  }
   function link(item, nested) {
     const file = typeof item === "string" ? item : item.page;
     const label = typeof item === "string" ? pages.get(file).label : item.label ?? pages.get(file).label;
     const active = file === page.file;
     return `<a class="${nested ? "docs-nav-sub-link" : "docs-nav-link"}${active ? " is-active" : ""}" data-page="${escapeHtml(file)}" href="./${escapeHtml(file)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(label)}</a>`;
   }
-  return `<nav class="docs-nav-group" aria-label="Showcase pages">${site.navigation.map((section) =>
-    `<p class="docs-nav-label">${escapeHtml(section.label)}</p>${section.items.map((item) => {
+  return `<nav id="docs-page-navigation" class="docs-nav-group" aria-label="Showcase pages">${pageNavigation(site, page).map((section, index) => {
+    const active = section.items.some((item) => (typeof item === "object" && item.items ? item.items : [item])
+      .some((child) => (typeof child === "string" ? child : child.page) === page.file));
+    return `<details class="docs-nav-section"${index === 0 || active ? " open" : ""}><summary class="docs-nav-label">${heading(section)}</summary><div class="docs-nav-section-body">${section.items.map((item) => {
       if (typeof item !== "object" || !item.items) return link(item, false);
       const active = item.items.some((child) => (typeof child === "string" ? child : child.page) === page.file);
-      return `<details class="docs-nav-disclosure${active ? " has-active" : ""}"${active ? " open" : ""}><summary>${escapeHtml(item.label)}<svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body">${item.items.map((child) => link(child, true)).join("")}</div></details>`;
-    }).join("")}`
-  ).join("")}<p class="docs-nav-label">Resources</p><a class="docs-nav-link" href="../storybook/">Storybook</a></nav>`;
+      return `<details class="docs-nav-disclosure${active ? " has-active" : ""}"${active ? " open" : ""}><summary>${heading(item)}</summary><div class="docs-nav-disclosure-body">${item.items.map((child) => link(child, true)).join("")}</div></details>`;
+    }).join("")}</div></details>`;
+  }).join("")}${page.section === "blog" ? "" : `<details class="docs-nav-section"><summary class="docs-nav-label">${heading({ label: "Resources", icon: "book" })}</summary><div class="docs-nav-section-body"><a class="docs-nav-link" href="../storybook/">Storybook</a></div></details>`}</nav>`;
 }
 
 function renderDocsOpen(site, page, pages) {
   const repositoryUrl = `https://github.com/${site.repository}`;
   const reactTheme = page.themeOwner === "react";
-  const currentItem = site.navigation.flatMap((section) => section.items.flatMap((item) =>
+  const home = page.layout === "home";
+  const currentItem = pageNavigation(site, page).flatMap((section) => section.items.flatMap((item) =>
     typeof item === "object" && item.items ? item.items : [item]
   )).find((item) => (typeof item === "string" ? item : item.page) === page.file);
   const currentLabel = currentItem ? (typeof currentItem === "string" ? page.label : currentItem.label ?? page.label) : "";
-  return `<header class="docs-topbar docs-topbar-global" data-site-repository="${escapeHtml(site.repository)}" data-site-theme-key="${escapeHtml(site.themeStorageKey)}" data-site-theme-owner="${reactTheme ? "react" : "classic"}">
+  return `<header class="docs-topbar docs-topbar-global${home ? " docs-topbar-home" : ""}" data-site-repository="${escapeHtml(site.repository)}" data-site-theme-key="${escapeHtml(site.themeStorageKey)}" data-site-theme-owner="${reactTheme ? "react" : "classic"}">
       <div class="docs-topbar-inner">
         <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
-        <a class="docs-topbar-brand" href="./index.html"><img class="docs-topbar-brand-icon" src="/logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
+        <a class="docs-topbar-brand" href="./index.html" aria-label="${escapeHtml(site.brand)}"><img class="docs-topbar-brand-icon" src="/logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
+        <nav class="docs-site-nav" aria-label="Site navigation">${[
+          ["docs", "Docs", "docs.html"], ["examples", "Examples", "examples.html"], ["blog", "Blog", "blog.html"],
+          ["about", "About", "about.html"],
+        ].map(([section, label, file]) => `<a class="docs-topbar-link${!home && (page.section ?? "docs") === section ? " is-active" : ""}" href="./${file}"${!home && (page.section ?? "docs") === section ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</nav>
         <span class="docs-topbar-page-title">${escapeHtml(currentLabel)}</span>
         <div class="docs-topbar-actions">
-          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          ${home || ["blog", "about"].includes(page.section) ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
+          <details class="docs-version-details">
+            <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
+            <div class="docs-version-panel">
+              <p id="docs-version-kind">Documentation identity</p>
+              <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+              <p id="docs-version-status" role="status"></p>
+              <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+              <a id="docs-version-fallback" hidden>Open selected documentation home</a>
+            </div>
+          </details>`}
+          <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
           <a class="docs-topbar-github" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${reactTheme ? "GitHub" : '<i data-lucide="github" aria-hidden="true"></i>'}</a>
-          ${reactTheme ? "" : '<button class="docs-topbar-toggle" type="button" data-theme-toggle aria-label="Toggle theme">Toggle Dark</button>'}
+          ${reactTheme ? "" : '<select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>'}
         </div>
       </div>
-      <div class="docs-version-details">
-        <details>
-          <summary id="docs-version-kind">Documentation identity</summary>
-          <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
-        </details>
-        <span id="docs-version-status" role="status"></span>
-        <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
-        <a id="docs-version-fallback" hidden>Open selected documentation home</a>
-      </div>
     </header>
-    <div class="docs-shell">
-      <aside id="docs-sidebar" class="docs-sidebar wm-card card">${renderNavigation(site, page, pages)}</aside>`;
+    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
+      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
+      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
+      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+    </section>
+    <div class="docs-shell${home ? " docs-shell-home" : ""}">
+      ${home ? "" : `<aside id="docs-sidebar" class="docs-sidebar wm-card card">
+        <div class="docs-nav-filter" hidden>
+          <input id="docs-nav-query" class="wm-input" type="search" placeholder="Filter pages" aria-label="Filter pages" aria-controls="docs-page-navigation" />
+          <p class="docs-nav-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>${renderNavigation(site, page, pages)}</aside>`}`;
 }
 
 export function renderPage(html, file, site) {
@@ -148,15 +235,16 @@ export function renderPage(html, file, site) {
   const page = pages.get(file);
   if (!page) fail(`Missing page registration: ${file}`);
   const profile = profiles[profileName(page)];
-  const docs = (page.layout ?? "docs") === "docs";
+  const docs = (page.layout ?? "docs") !== "standalone";
   const slots = {
     head: renderHead(site, page, profile),
     vendors: "",
     scripts: [
-      profile.runtime ? '<script src="/showcase.js?v=10"></script>' : "",
+      profile.runtime ? '<script src="/showcase.js?v=17"></script>' : "",
       profile.icons || profile.prism ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
     <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
+      profile.runtime ? '<script type="module" src="/examples/docs-search.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/page-outline.js"></script>' : "",
     ].filter(Boolean).join("\n    "),
     ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": "</div>" } : {}),
@@ -166,6 +254,24 @@ export function renderPage(html, file, site) {
     const count = html.split(marker).length - 1;
     if (count !== 1) fail(`${file} requires exactly one ${marker}; found ${count}`);
     html = html.replace(marker, () => markup);
+  }
+  html = html.replace(/<!-- site:section-icon:([^>]+) -->/g, (_, label) => {
+    const section = pageNavigation(site, page).find(section => section.label === label);
+    if (!section?.icon) fail(`Missing navigation section icon for ${label} in ${file}`);
+    return renderNavigationIcon(section.icon, "docs-section-icon");
+  });
+  html = html.replace(/<!-- site:icon:([^>]+) -->/g, (_, icon) => {
+    if (!Object.hasOwn(navigationIcons, icon)) fail(`Unknown content icon: ${icon} in ${file}`);
+    return renderNavigationIcon(icon, "docs-content-icon");
+  });
+  const breadcrumbs = renderBreadcrumbs(site, page, pages);
+  if (breadcrumbs) {
+    let mainCount = 0;
+    html = html.replace(/<main\b[^>]*\bclass="[^"]*\bdocs-main\b[^"]*"[^>]*>/g, tag => {
+      mainCount += 1;
+      return `${tag}${breadcrumbs}`;
+    });
+    if (mainCount !== 1) fail(`${file} requires exactly one docs main for breadcrumbs; found ${mainCount}`);
   }
   if (/<!--\s*site:/.test(html)) fail(`Unknown or unsupported template slot in ${file}`);
   if (docs) {

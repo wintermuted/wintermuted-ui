@@ -15,7 +15,7 @@ function headingText(heading) {
 
 export function updatePageOutline(document) {
   const main = document.querySelector(".docs-main");
-  if (!main || !main.closest(".docs-shell")) return;
+  if (!main || !main.closest(".docs-shell") || main.closest(".docs-shell-home")) return;
   const headings = [...main.querySelectorAll(headingSelector)].filter(heading =>
     !heading.closest("[hidden], [data-demo], .component-demo, dialog, [role=dialog]") &&
     headingText(heading)

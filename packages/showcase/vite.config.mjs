@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import { site } from "./src/site.config.mjs";
 import { showcaseSite } from "./src/templates/vite-plugin.mjs";
 import { agentDocsPlugin } from "./src/templates/agent-docs.mjs";
+import { docsSearchPlugin } from "./src/templates/docs-search.mjs";
 
 const packageRoot = fileURLToPath(new URL(".", import.meta.url));
 const root = resolve(packageRoot, "src");
@@ -16,7 +17,7 @@ const input = Object.fromEntries(
 export default defineConfig(({ command }) => ({
   root,
   publicDir: resolve(packageRoot, "public"),
-  plugins: [sitePlugin, agentDocsPlugin()],
+  plugins: [sitePlugin, agentDocsPlugin(), docsSearchPlugin(site, pagesRoot)],
   base: command === "serve" ? "/showcase/" : "./",
   experimental: {
     // Page source directories are flattened in the published site.

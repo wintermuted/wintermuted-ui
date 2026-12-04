@@ -31,9 +31,9 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
     await page.goto(`${base}icons.html`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".icon-grid svg.lucide");
     assert.equal(await page.locator(".icon-grid i[data-lucide]").count(), 0);
-    const toggle = page.locator("[data-theme-toggle]").first();
-    await toggle.click();
-    await page.waitForSelector('[data-theme-toggle] svg[data-lucide="sun"]');
+    await page.getByRole("button", { name: "Theme: Auto", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.goto(`${base}code-block.html`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("code.language-javascript .token.keyword");
     const token = page.locator("code .token.tag").first();
@@ -53,8 +53,19 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
     await page.goto(`${base}mermaid.html`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".mermaid svg");
     const first = await page.locator(".mermaid svg").first().getAttribute("id");
-    await page.locator("[data-theme-toggle]").first().click();
+    await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "Light", exact: true }).click();
     await page.waitForFunction(previous => document.querySelector(".mermaid svg")?.id !== previous, first);
+    assert.equal(await page.locator("[data-runtime-error]").count(), 0);
+    await page.goto(`${base}architecture.html`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll(".architecture-diagram .mermaid svg").length === 2);
+    const architectureId = await page.locator(".mermaid svg").first().getAttribute("id");
+    await page.getByRole("button", { name: "Theme: Light", exact: true }).click();
+    await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
+    await page.waitForFunction(id => {
+      const svg = document.querySelector(".architecture-diagram .mermaid svg");
+      return svg && svg.id !== id;
+    }, architectureId);
     assert.equal(await page.locator("[data-runtime-error]").count(), 0);
     await page.goto(`${base}react-runtimes.html`, { waitUntil: "domcontentloaded" });
     await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();

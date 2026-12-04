@@ -148,6 +148,23 @@ The original baseline/provenance and every other limit remain unchanged.
 This approval does not authorize further increases. The normal enforcing
 workflow must still pass; collection-only success is not a substitute.
 
+### Reviewed CodePreview and grid-tabs aggregate growth
+
+PR #106 added the reusable CodePreview and two-column grid-tabs styles.
+The [collection run 47234110561](https://github.com/wintermuted/wintermuted-ui/actions/runs/47234110561)
+at `3237a5a980361a21b53d34d43d09639d286fb17f` reproduced **112.99 KB raw,
+14.21 KB gzip and 12.27 KB Brotli** aggregate CSS. Repeated collection outputs
+and the failed enforcing run had identical aggregate CSS hashes. Inspection
+found the intended component styles, not duplicated stylesheets or new runtime
+dependencies.
+
+On 2026-12-03 the maintainer explicitly approved aggregate-only limits of
+**113 KB raw, 14.25 KB gzip and 12.3125 KB Brotli**, after reviewing the measured
+sizes and the alternative of retaining existing limits and reducing CSS.
+The original baseline/provenance, measurement contract and every other limit
+remain unchanged. This finite approval does not authorize further increases;
+the normal enforcing workflow must still pass.
+
 Do not manufacture compiled artifacts locally. Run focused behavior checks
 without compilation:
 

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+    <style>
+      .architecture-diagram { margin: 0; overflow-x: auto; padding: var(--wm-space-3); }
+      .architecture-diagram .mermaid { margin: 0; white-space: pre; }
+      .architecture-diagram svg { min-width: 42rem; max-width: none; }
+    </style>
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <header class="page-header">
+        <h1 class="page-title">Architecture</h1>
+        <p class="page-lead">One CSS foundation, optional React integrations, and explicit application ownership.</p>
+      </header>
+      <noscript><p>Enable JavaScript to render the diagrams. Their explanations and source remain available below.</p></noscript>
+
+      <section class="docs-section" aria-labelledby="packages">
+        <h2 class="section-title" id="packages">Package boundaries</h2>
+        <p>Dependencies point toward the theme. A CSS-only application needs neither React nor
+          JavaScript initialization. React applications load the CSS explicitly; a package dependency
+          does not inject global styles.</p>
+        <figure class="architecture-diagram" tabindex="0" aria-labelledby="packages-caption">
+          <pre class="mermaid">flowchart TB
+  accTitle: Public package dependencies
+  accDescr: HTML applications load the CSS theme. React applications load the theme and optionally use core components or the standalone select adapter. Both React packages depend on the theme, but not on one another.
+  HTML["HTML / non-React app"] -->|"loads CSS"| Theme["@wintermuted/ui-theme"]
+  App["React app"] -->|"loads CSS explicitly"| Theme
+  App --> Core["@wintermuted/ui-react"]
+  App --> Select["@wintermuted/ui-react-select"]
+  Core --> Theme
+  Select --> Theme
+  Core -.->|"peer"| React["React + React DOM"]
+  Select -.->|"peers"| React
+  Select -.->|"peer"| Adapter["react-select"]</pre>
+          <figcaption id="packages-caption">Solid arrows show consumption or dependencies; dotted arrows identify consumer-supplied peers.</figcaption>
+        </figure>
+        <h3>CSS theme</h3>
+        <p><code>@wintermuted/ui-theme</code> owns <code>--wm-*</code> tokens, base styles, scoped
+          component CSS, and public stylesheet exports. CSS is authoritative; design-tool token
+          exports are generated from it, not a second source of truth.</p>
+        <h3>Core React</h3>
+        <p><code>@wintermuted/ui-react</code> publishes compiled JavaScript and TypeScript declarations.
+          Components preserve native props and refs and implement interaction behavior using the shared
+          CSS. React and React DOM remain peers; neither is bundled. Native Select belongs here.</p>
+        <h3>Standalone select adapter</h3>
+        <p><code>@wintermuted/ui-react-select</code> provides typed MultiSelect integration with
+          <code>react-select</code> as a required peer. It depends on the theme, not the core React
+          package. Core consumers do not inherit the searchable-select dependency.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="theme-lifecycle">
+        <h2 class="section-title" id="theme-lifecycle">Theme initialization</h2>
+        <p>The React-free <code>@wintermuted/ui-react/theme</code> helpers initialize appearance.
+          For SSR, emit <code>getThemeScript</code> before styles with the application's CSP nonce.
+          For client rendering, call <code>initTheme</code> before mounting React. Use the same
+          storage key for initialization and <code>ThemeProvider</code>.</p>
+        <figure class="architecture-diagram" tabindex="0" aria-labelledby="theme-caption">
+          <pre class="mermaid">sequenceDiagram
+  accTitle: Theme initialization and updates
+  accDescr: Initialization resolves the saved preference or system appearance before rendering. ThemeProvider uses the same storage key and applies later preference and system changes to the document.
+  participant Page as Page / server
+  participant Init as Theme helpers
+  participant Root as Document root
+  participant Provider as ThemeProvider
+  Page->>Init: initTheme or inline getThemeScript
+  Init->>Root: Set data-theme and color-scheme
+  Page->>Provider: Mount with the same storage key
+  Provider->>Root: Apply user preference changes
+  Note over Provider,Root: System preference follows OS appearance changes</pre>
+          <figcaption id="theme-caption">Initialize before the first render, then keep the document synchronized with user preferences.</figcaption>
+        </figure>
+        <p>Preferences are System, Light, or Dark. Explicit overrides persist in local storage;
+          System follows OS changes. Non-React applications can manage the document attributes
+          themselves without installing React helpers.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="application">
+        <h2 class="section-title" id="application">What the application owns</h2>
+        <p>The library provides visual primitives and component interactions. Applications own
+          routing, records, data fetching, validation, asynchronous persistence, and notification
+          timing. Labels, focus management across application workflows, and content-specific
+          accessibility remain integration responsibilities.</p>
+        <p><a href="./recipes.html">Composition recipes</a> demonstrate those boundaries with
+          runnable application-owned workflows, rather than pretending demo callbacks save data.</p>
+      </section>
+
+      <section class="docs-section" aria-labelledby="documentation">
+        <h2 class="section-title" id="documentation">Documentation and distribution</h2>
+        <p>The Nx monorepo uses npm workspaces and one root lockfile. The theme publishes source
+          CSS; the React packages publish staged JavaScript and declarations, not TSX or bundled peers.
+          Public packages are versioned independently.</p>
+        <p>This private Vite showcase provides static documentation and runnable examples.
+          The private <a href="../storybook/">Storybook</a> workspace complements it with interactive
+          React stories. Neither is a public npm component package. Source previews do not prove
+          that a matching package combination has been published.</p>
+        <p>For contributor-level detail, see the
+          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/architecture.md">repository architecture guide</a>
+          and <a href="https://github.com/wintermuted/wintermuted-ui/tree/main/docs/adr">architecture decision records</a>.
+          Those links describe current repository source, not a version-matched release contract.</p>
+      </section>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+  </body>
+</html>

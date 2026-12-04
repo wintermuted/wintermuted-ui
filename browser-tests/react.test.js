@@ -49,8 +49,8 @@ test("project card links retain normal theme underlines and hover feedback", { t
         assert.deepEqual(await decoration(link), hovered);
       }
     }
-    await page.goto(`${base}index.html`);
-    const tile = page.locator('.component-index > a[href="./projects.html"]');
+    await page.goto(`${base}docs.html`);
+    const tile = page.locator('.component-index > a[href="./cards.html"]');
     await tile.hover();
     assert.equal((await decoration(tile)).line, "none");
   } finally {
@@ -94,12 +94,13 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`${base}cards.html`);
-    await page.getByText("No sealed release snapshots are available yet.", { exact: true }).waitFor();
+    await page.waitForFunction(() => document.getElementById("docs-version-status").textContent === "No sealed release snapshots are available yet.");
     assert.equal(await page.getByLabel("Select documentation version").inputValue(), base);
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     assert.equal(await page.locator(".docs-sidebar .docs-nav-group").count(), 1);
     assert.ok(await page.locator(".docs-outline-link").count() > 0);
-    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await page.getByRole("button", { name: /^Theme: / }).click();
+    await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.setViewportSize({ width: 390, height: 844 });
@@ -119,15 +120,27 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     }));
     assert.ok(sidebarBounds.top >= 0 && sidebarBounds.bottom <= sidebarBounds.viewport + 1);
     assert.ok(sidebarBounds.scrollHeight > sidebarBounds.clientHeight);
+    const componentSection = page.locator(".docs-nav-section").filter({
+      has: page.locator(":scope > summary").filter({ hasText: "Components" }),
+    });
+    assert.equal(await componentSection.evaluate(node => node.open), true, "The current component's section is expanded");
     const layoutDisclosure = page.locator(".docs-nav-disclosure").filter({
       has: page.locator('[data-page="layout-topnav.html"]'),
     });
     await layoutDisclosure.locator("summary").click();
-    assert.ok(await page.locator(".docs-sidebar").evaluate(node => node.scrollTop > 0));
     await page.locator('.docs-sidebar [data-page="layout-topnav.html"]').click();
     await page.waitForURL(`${base}layout-topnav.html`);
     assert.equal(await layoutDisclosure.getAttribute("open"), "");
     assert.equal(await page.locator(".docs-sidebar [aria-current=page]").getAttribute("href"), "./layout-topnav.html");
+    await page.getByRole("button", { name: "Toggle page navigation" }).click();
+    await page.waitForFunction(() => {
+      const sidebar = document.querySelector(".docs-sidebar");
+      const current = sidebar.querySelector("[aria-current=page]").getBoundingClientRect();
+      const bounds = sidebar.getBoundingClientRect();
+      const filterHeight = sidebar.querySelector(".docs-nav-filter").offsetHeight;
+      return current.top >= bounds.top + filterHeight && current.bottom <= Math.min(bounds.bottom, innerHeight);
+    });
+    assert.equal(await page.evaluate(() => scrollY), 0, "Opening navigation does not scroll the article");
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     await page.goto(`${base}sample-data.html`);
     assert.equal(await page.locator("[data-sample-stats] .stat-card").count(), 3);

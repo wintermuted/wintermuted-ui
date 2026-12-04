@@ -118,6 +118,7 @@ test("empty, offline and malformed indexes retain readable docs with honest stat
   await initializeVersions(ui.window, async url => url.endsWith("documentation.json") ? Response.json(identity()) : response.clone());
   assert.equal(ui.select.disabled, true);
   assert.equal(ui.retry.hidden, false);
+  assert.equal(ui.retry.closest("details").open, true);
   assert.match(ui.status.textContent, /unavailable.*503/);
   response = Response.json(index());
   ui.retry.click();

@@ -7,6 +7,7 @@
     <!-- site:docs-open -->
 
       <main class="docs-main">
+        <!-- component-reference-links -->
         <header class="page-header wm-card card">
           <span class="page-kicker">Components</span>
           <h2 class="page-title">Code Block</h2>
@@ -61,6 +62,47 @@
   &lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;</code></pre>
           </div>
+        <hr>
+
+          <h3 id="code-preview">Preview and source</h3>
+          <p>Use <code>.wm-code-preview</code> to pair a padded live preview with an
+            edge-to-edge source pane. Load <code>styles/components/code-preview.css</code>
+            and tokens, or the complete theme. The sheet includes code-block styling;
+            load preview controls' styles separately. Highlighting, source updates,
+            line numbers and clipboard feedback remain application-owned.</p>
+          <div class="wm-code-preview">
+            <div class="wm-code-preview-demo">
+              <a class="wm-btn wm-btn-primary" href="./installation.html">Start a project</a>
+            </div>
+            <div class="wm-code-preview-source">
+              <div class="code-sample" data-lang="html">
+                <pre class="code-block" tabindex="0" role="region" aria-label="Preview link source"><code class="language-html">&lt;a class="wm-btn wm-btn-primary" href="./installation.html"&gt;Start a project&lt;/a&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+          <p>Place preview content in <code>.wm-code-preview-demo</code> and a code
+            sample in <code>.wm-code-preview-source</code>. Both remain mounted in
+            document order. React's <code>CodePreview</code> exposes preview children
+            and a rendered <code>code</code> slot, without adding a Prism dependency:</p>
+          <div class="code-sample" data-lang="tsx">
+            <button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
+
+const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start a project&lt;/button&gt;';
+
+&lt;CodePreview code={
+  &lt;div className="code-sample" data-lang="html"&gt;
+    &lt;pre className="code-block" tabIndex={0} role="region" aria-label="Button source"&gt;
+      &lt;code&gt;{source}&lt;/code&gt;
+    &lt;/pre&gt;
+  &lt;/div&gt;
+}&gt;
+  &lt;Button&gt;Start a project&lt;/Button&gt;
+&lt;/CodePreview&gt;;</code></pre>
+          </div>
+          <p>Try the live <a href="./react.html">React examples</a>, or compose the
+            optional <a href="./react-runtimes.html#prism-external">PrismCodeBlock</a>
+            in the code slot with its own explicitly loaded syntax stylesheet.</p>
         <hr>
 
         <!-- Language: HTML -->
