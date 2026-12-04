@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theme Playground | Wintermuted UI Library Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+    <script type="module" crossorigin src="./assets/theme-playground--pZ-nE0M.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/page-outline-MArm_mH5.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
+    <link rel="modulepreload" crossorigin href="./assets/prism-BdyxbwX7.js">
+    <link rel="modulepreload" crossorigin href="./assets/runtime-integrations-CusqQPPY.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-playground-model-9lRffOYa.js">
+    <link rel="modulepreload" crossorigin href="./assets/theme-playground-presets-Ik3EoVaJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/page-outline-Cuya0Twy.css">
+    <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-playground-DcQTfQat.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BV4cnYdR.css">
+  </head>
+  <body>
+    <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
+      <div class="docs-topbar-inner">
+        <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
+        <a class="docs-topbar-brand" href="./index.html" aria-label="Wintermuted UI"><img class="docs-topbar-brand-icon" src="./wintermuted-ui.svg" alt="" width="28" height="28" aria-hidden="true" /><span>Wintermuted UI</span></a>
+        <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link is-active" href="./docs.html" aria-current="true">Docs</a><a class="docs-topbar-link" href="./examples.html">Examples</a><a class="docs-topbar-link" href="./blog.html">Blog</a><a class="docs-topbar-link" href="./about.html">About</a></nav>
+        <span class="docs-topbar-page-title">Theme Playground</span>
+        <div class="docs-topbar-actions">
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
+          <details class="docs-version-details">
+            <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
+            <div class="docs-version-panel">
+              <p id="docs-version-kind">Documentation identity</p>
+              <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+              <p id="docs-version-status" role="status"></p>
+              <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+              <a id="docs-version-fallback" hidden>Open selected documentation home</a>
+            </div>
+          </details>
+          <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
+          <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
+          <select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+      </div>
+    </header>
+    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
+      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
+      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
+      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+    </section>
+    <div class="docs-shell">
+      <aside id="docs-sidebar" class="docs-sidebar wm-card card">
+        <div class="docs-nav-filter" hidden>
+          <input id="docs-nav-query" class="wm-input" type="search" placeholder="Filter pages" aria-label="Filter pages" aria-controls="docs-page-navigation" />
+          <p class="docs-nav-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div><nav id="docs-page-navigation" class="docs-nav-group" aria-label="Showcase pages"><details class="docs-nav-section" open><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5Zm4 4 4 4-4 4m4-4h4"/></svg><span class="docs-nav-section-title">Getting started</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" data-page="docs.html" href="./docs.html">Overview</a><a class="docs-nav-link" data-page="installation.html" href="./installation.html">Installation</a><a class="docs-nav-link" data-page="usage.html" href="./usage.html">Usage</a><a class="docs-nav-link" data-page="supported-platforms.html" href="./supported-platforms.html">Supported Platforms</a></div></details><details class="docs-nav-section"><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span class="docs-nav-section-title">Components</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" data-page="components.html" href="./components.html">Find a Component</a><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4Zm4 4h8m-8 4h8m-8 4h5"/></svg><span class="docs-nav-section-title">Surfaces and Content</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="cards.html" href="./cards.html">Cards</a><a class="docs-nav-sub-link" data-page="document-primitives.html" href="./document-primitives.html">Document Primitives</a></div></details><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg><span class="docs-nav-section-title">Inputs and Actions</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="buttons.html" href="./buttons.html">Buttons</a><a class="docs-nav-sub-link" data-page="tags.html" href="./tags.html">Tags</a><a class="docs-nav-sub-link" data-page="forms.html" href="./forms.html">Forms</a><a class="docs-nav-sub-link" data-page="toggle.html" href="./toggle.html">Toggle Switch</a><a class="docs-nav-sub-link" data-page="slider.html" href="./slider.html">Slider</a><a class="docs-nav-sub-link" data-page="toggle-group.html" href="./toggle-group.html">Toggle Group</a><a class="docs-nav-sub-link" data-page="color-picker.html" href="./color-picker.html">Color Picker</a><a class="docs-nav-sub-link" data-page="number-stepper.html" href="./number-stepper.html">Number Stepper</a><a class="docs-nav-sub-link" data-page="language-selector.html" href="./language-selector.html">Language Selector</a><a class="docs-nav-sub-link" data-page="filters.html" href="./filters.html">Filters</a></div></details><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-6-4-2 6-6 2 2-6Z"/></svg><span class="docs-nav-section-title">Navigation and Structure</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="navigation.html" href="./navigation.html">Navigation</a><a class="docs-nav-sub-link" data-page="modal.html" href="./modal.html">Modal</a><a class="docs-nav-sub-link" data-page="accordion.html" href="./accordion.html">Accordion</a><a class="docs-nav-sub-link" data-page="menu.html" href="./menu.html">Menu</a><a class="docs-nav-sub-link" data-page="tooltip.html" href="./tooltip.html">Tooltip</a><a class="docs-nav-sub-link" data-page="popover.html" href="./popover.html">Popover</a></div></details><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm-1 5h18M9 8v13"/></svg><span class="docs-nav-section-title">Layout</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="layout.html" href="./layout.html">Overview</a><a class="docs-nav-sub-link" data-page="layout-topnav.html" href="./layout-topnav.html">Top Nav</a><a class="docs-nav-sub-link" data-page="layout-app-shell.html" href="./layout-app-shell.html">App Shell</a><a class="docs-nav-sub-link" data-page="layout-sidebar.html" href="./layout-sidebar.html">Sidebar Layout</a><a class="docs-nav-sub-link" data-page="layout-utilities.html" href="./layout-utilities.html">Layout Utilities</a><a class="docs-nav-sub-link" data-page="layout-entry-header.html" href="./layout-entry-header.html">Entry Header</a><a class="docs-nav-sub-link" data-page="layout-content-grid.html" href="./layout-content-grid.html">Content Grid</a></div></details><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-5m5 5V7m5 9v-3"/></svg><span class="docs-nav-section-title">Visual Data</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="code-block.html" href="./code-block.html">Code Block</a><a class="docs-nav-sub-link" data-page="mermaid.html" href="./mermaid.html">Mermaid</a><a class="docs-nav-sub-link" data-page="data-display.html" href="./data-display.html">Data Display Overview</a><a class="docs-nav-sub-link" data-page="ranked-bar-list.html" href="./ranked-bar-list.html">Ranked Bar List</a><a class="docs-nav-sub-link" data-page="sample-data.html" href="./sample-data.html">Sample Data Showcase</a><a class="docs-nav-sub-link" data-page="tables.html" href="./tables.html">Tables</a><a class="docs-nav-sub-link" data-page="charts.html" href="./charts.html">Charts</a><a class="docs-nav-sub-link" data-page="gallery.html" href="./gallery.html">Gallery</a></div></details><details class="docs-nav-disclosure"><summary><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/></svg><span class="docs-nav-section-title">Status and Messaging</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-disclosure-body"><a class="docs-nav-sub-link" data-page="feedback.html" href="./feedback.html">Feedback</a><a class="docs-nav-sub-link" data-page="loading-actions.html" href="./loading-actions.html">Loading and Actions</a><a class="docs-nav-sub-link" data-page="loading-continuity.html" href="./loading-continuity.html">Loading Continuity</a><a class="docs-nav-sub-link" data-page="toast.html" href="./toast.html">Toast</a></div></details></div></details><details class="docs-nav-section" open><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span class="docs-nav-section-title">Foundations</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link is-active" data-page="theme-playground.html" href="./theme-playground.html" aria-current="page">Theme Playground</a><a class="docs-nav-link" data-page="customization.html" href="./customization.html">Customization</a><a class="docs-nav-link" data-page="react.html" href="./react.html">React Integration</a><a class="docs-nav-link" data-page="react-runtimes.html" href="./react-runtimes.html">Optional React Runtimes</a><a class="docs-nav-link" data-page="direction-contrast.html" href="./direction-contrast.html">Direction and Contrast</a><a class="docs-nav-link" data-page="typography.html" href="./typography.html">Typography</a><a class="docs-nav-link" data-page="density.html" href="./density.html">Density</a></div></details><details class="docs-nav-section"><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.7 6.3 3 3 3.8-3.8a6 6 0 0 1-7.9 7.9l-7 7a2.1 2.1 0 0 1-3-3l7-7a6 6 0 0 1 7.9-7.9Z"/></svg><span class="docs-nav-section-title">Utilities</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" data-page="icons.html" href="./icons.html">Icons</a></div></details><details class="docs-nav-section"><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span class="docs-nav-section-title">Resources</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" href="../storybook/">Storybook</a></div></details></nav></aside>
+    <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#theme-playground">Theme playground</a></li></ol></details></nav><main class="docs-main theme-playground"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#foundations"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>Foundations</span></a></li><li><span aria-current="page">Theme Playground</span></li></ol></nav>
+      <!-- THESIS: Edit existing tokens, see real components, take explicit overrides.
+           OWN-WORLD: Incumbent Wintermuted typography, neutral surfaces and native controls.
+           STORY: Choose preview appearance, tune roles, inspect named pairs, copy scoped CSS.
+           FIRST VIEWPORT: Controls beside an isolated component specimen; export below.
+           FORM: A focused documentation extension, not a new visual identity. -->
+      <header class="page-header">
+        <h2 class="page-title wm-heading" id="theme-playground" aria-label="Theme playground" data-docs-heading="Theme playground"><a class="wm-heading-anchor" href="#theme-playground" aria-label="Link to Theme playground">#</a>Theme playground</h2>
+        <p class="page-lead">Tune existing tokens without changing this site's appearance. Preview real CSS components, inspect contrast pairs, then copy only your changes.</p>
+        <p><a href="./customization.html">Choose a customization level</a> before applying exported CSS:
+          compare imports, instance styles, application classes and inherited scope limits.</p>
+      </header>
+      <noscript>This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain CSS customization examples.</noscript>
+      <p id="playground-status" role="status">Loading the isolated preview...</p>
+      <div class="playground-toolbar">
+        <label for="starter-preset">Starter preset
+          <select id="starter-preset" aria-describedby="starter-contract" disabled></select>
+        </label>
+        <button id="apply-starter" class="wm-btn wm-btn-secondary" type="button" disabled>Apply starter preset</button>
+      </div>
+      <p id="starter-contract"><span id="starter-description"></span> Applying replaces both drafts. Edit, export or share below; the site's theme stays unchanged.</p>
+      <p id="starter-status" role="status"></p>
+      <div class="playground-toolbar">
+        <label for="preview-theme">Preview appearance
+          <select id="preview-theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+        <button id="reset-theme" class="wm-btn wm-btn-secondary" type="button" disabled>Reset selected appearance</button>
+      </div>
+      <p>Light and dark keep separate drafts for this visit only. Reset restores the selected appearance's original theme values.</p>
+      <nav aria-label="Playground sections">
+        <a href="#preview-heading">Jump to preview</a> &middot;
+        <a href="#token-heading">Token controls</a> &middot;
+        <a href="#contrast-heading">Contrast guidance</a> &middot;
+        <a href="#export-heading">CSS overrides</a> &middot;
+        <a href="#preset-heading">Portable presets</a>
+      </nav>
+      <div class="playground-workbench">
+        <section aria-labelledby="token-heading">
+          <h3 id="token-heading">Token controls</h3>
+          <p>Colors accept opaque #rgb or #rrggbb. Lengths accept 0, px or rem, up to 64px or 4rem. Invalid drafts remain visible; the preview keeps the last valid value.</p>
+          <div id="token-controls"></div>
+        </section>
+        <section class="playground-specimen" aria-labelledby="preview-heading">
+          <h3 id="preview-heading">Live component preview</h3>
+          <p>The frame owns its theme. Card, native form controls and semantic buttons use the existing theme CSS.</p>
+          <iframe id="theme-preview" title="Isolated theme component preview" src="./theme-playground-preview.html"></iframe>
+        </section>
+      </div>
+      <section aria-labelledby="contrast-heading">
+        <h3 id="contrast-heading">Contrast guidance</h3>
+        <p>WCAG AA thresholds: normal text 4.5:1; large text 3:1 (24px regular or approximately 18.67px bold); meaningful UI boundaries 3:1. Ratios below use opaque sRGB colors and unrounded comparisons.</p>
+        <p>These named pairs cover the preview's resting text and input boundaries, not all components, hover states, focus indicators, transparency, portals or accessibility requirements. A warning is not comprehensive certification; subtle decorative borders do not necessarily need 3:1.</p>
+        <div id="contrast-results" class="playground-contrast"></div>
+      </section>
+      <section aria-labelledby="export-heading">
+        <h3 id="export-heading">CSS overrides</h3>
+        <div class="playground-toolbar">
+          <label for="export-target">Export target
+            <select id="export-target"><option value="class">Scoped class</option><option value="document">Document root</option></select>
+          </label>
+          <label for="export-scope">Scope class (without a dot)
+            <input id="export-scope" value="wm-theme-preview" aria-describedby="scope-error" spellcheck="false">
+          </label>
+        </div>
+        <p id="scope-error" class="playground-error"></p>
+        <p id="export-contract">Load overrides after the theme CSS. Put the class and the exported data-theme attribute on the same element. Document export targets the html element. Only changed tokens for the selected appearance are emitted in a fixed order.</p>
+        <p>Inheritance does not isolate nested themes or portaled content. Apply the scope to portal containers as needed and verify selectors that consult dark ancestors. Exporting does not apply changes to this document or save consumer preferences.</p>
+        <label for="css-output">Copyable CSS</label>
+        <textarea id="css-output" readonly rows="10" aria-describedby="export-contract" spellcheck="false"></textarea>
+        <button id="copy-css" type="button" class="wm-btn wm-btn-primary" disabled>Copy CSS</button>
+        <p id="copy-status" role="status"></p>
+      </section>
+      <section aria-labelledby="preset-heading">
+        <h3 id="preset-heading">Portable presets</h3>
+        <p id="preset-contract">Save all curated token values for both light and dark. Import replaces both appearances, including unfinished drafts, only after the whole preset validates. Reset still restores this page's original theme values. Presets do not change your site's theme or save browser preferences.</p>
+        <div class="playground-toolbar">
+          <button id="download-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Download preset</button>
+          <label for="preset-file">Choose a preset JSON file
+            <input id="preset-file" type="file" accept=".json,application/json" aria-describedby="preset-contract" disabled>
+          </label>
+        </div>
+        <label for="preset-json">Preset JSON</label>
+        <textarea id="preset-json" rows="8" maxlength="16384" spellcheck="false" aria-describedby="preset-contract preset-status" placeholder="Paste an exported Wintermuted theme preset." disabled></textarea>
+        <div class="playground-toolbar">
+          <button id="import-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Import preset JSON</button>
+          <button id="share-preset" type="button" class="wm-btn wm-btn-primary" disabled>Copy share link</button>
+        </div>
+        <p>The share link includes the preset in its URL fragment; no upload service is used. It opens against the linked documentation's theme. Share only values you intend to disclose. Contrast guidance is recalculated, not an accessibility certificate.</p>
+        <label for="preset-link">Copyable share link</label>
+        <input id="preset-link" type="text" readonly spellcheck="false">
+        <p id="preset-status" role="status"></p>
+      </section>
+    </main>
+    </div>
+    
+    <script src="./showcase.js?v=17"></script>
+    <span hidden data-runtime-integrations data-icons="true" data-prism="true"></span>
+  </body>
+</html>
