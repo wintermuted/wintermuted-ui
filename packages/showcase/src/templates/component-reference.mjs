@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { posix, resolve } from "node:path";
+import { JSDOM } from "jsdom";
 import { escapeHtml } from "./layout.mjs";
 
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -66,6 +67,7 @@ export function referenceSections(root, entry, identity) {
       : entry.name === "ThemeSelect"
         ? "This composition demonstrates ThemeSelect inside its required ThemeProvider. Theme changes affect the document and its saved showcase preference."
         : "This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state."),
+      ...(entry.reference.example === "ThemeExample" ? [paragraph("The integrated React guide shares its page-level ThemeProvider with this example. The standalone source below includes a provider for use on its own.")] : []),
       { example: entry.reference.example }, { code: example, language: "tsx" },
       { links: [[entry.reference.html[1], entry.reference.html[0]]] }],
     [paragraph(entry.contract), paragraph(entry.props.note),
@@ -161,10 +163,18 @@ section.blocks.map(block => {
 export function replaceReferenceHtml(html, entry, identity) {
   const pattern = new RegExp(`<article\\b[^>]*data-component-reference="${entry.name}"[^>]*>[\\s\\S]*?<\\/article>`, "g");
   assert.equal([...html.matchAll(pattern)].length, 1, `Missing or duplicate built reference: ${entry.name}`);
-  return html.replace(pattern, original => referenceHtml(entry, entry.reference.sections, identity, {
-    embedded: original.includes("data-reference-embedded"),
-    sharedExample: original.match(/data-reference-shared-example="([^"]+)"/)?.[1],
-  }));
+  return html.replace(pattern, original => {
+    const built = JSDOM.fragment(original);
+    const replacement = JSDOM.fragment(referenceHtml(entry, entry.reference.sections, identity, {
+      embedded: original.includes("data-reference-embedded"),
+      sharedExample: original.match(/data-reference-shared-example="([^"]+)"/)?.[1],
+    }));
+    for (const heading of replacement.querySelectorAll("h1[id], h2[id], h3[id], h4[id]")) {
+      const existing = built.getElementById(heading.id);
+      if (existing?.hasAttribute("data-docs-heading")) heading.replaceWith(existing.cloneNode(true));
+    }
+    return replacement.firstElementChild.outerHTML;
+  });
 }
 
 export function referenceGuideLinks(file, catalog) {

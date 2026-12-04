@@ -122,6 +122,10 @@ the reference works without client rendering except for the live React example.
 Each export has namespaced headings and prop tables. Related exports share one
 runnable composition and complete source per guide, with local links from the
 other exports. The entry loads only the example modules needed on that page.
+The integrated theme example uses a React portal inside the React guide's
+existing ThemeProvider, so both appearance selectors share one preference and
+document owner. Its standalone compatibility page owns a provider instead;
+the displayed source includes that standalone wrapper.
 
 The catalog's existing Babel parser now exposes `props.explicit` in addition
 to its unchanged `props.required` projection. It retains all explicit library
@@ -165,7 +169,10 @@ links preserve production/preview prefixes; all generated source URLs use the
 recorded revision. Sealed releases replace live Storybook with pinned source.
 Release sealing replaces the marked reference articles in both combined guides
 and compatibility pages, preserving shared-example links, heading IDs, compiled
-assets and the surrounding site shell. [ADR 0016](../../docs/adr/0016-integrated-component-documentation.md)
+assets and the surrounding site shell. Built heading markup is retained by ID
+when sealing articles, including permalinks and fragment-clearance attributes
+for readers without JavaScript.
+[ADR 0016](../../docs/adr/0016-integrated-component-documentation.md)
 records the integrated destination strategy; the canonical section model from
 [ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md) is unchanged.
 Coverage derives from actual TypeScript barrel exports: missing guidance,

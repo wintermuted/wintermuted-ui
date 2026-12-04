@@ -110,16 +110,26 @@ test("all unified references render canonical APIs, working compositions and dep
         assert.equal(await page.locator(".docs-topbar-global").getAttribute("data-site-theme-owner"), "react");
         assert.equal(await page.locator("[data-theme-toggle]").count(), 0);
         const select = page.getByRole("combobox", { name: "Reference appearance", exact: true });
+        const appearance = page.getByRole("combobox", { name: "Appearance", exact: true });
         for (const theme of ["dark", "light"]) {
           await select.selectOption(theme);
           await page.getByText(`Preference: ${theme}. Resolved: ${theme}.`, { exact: true }).waitFor();
+          assert.equal(await appearance.inputValue(), theme);
+          await page.emulateMedia({ colorScheme: theme === "dark" ? "light" : "dark" });
           assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
           await page.reload();
           await page.getByText(`Preference: ${theme}. Resolved: ${theme}.`, { exact: true }).waitFor();
           assert.equal(await select.inputValue(), theme);
+          assert.equal(await appearance.inputValue(), theme);
           assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
         }
+        await appearance.selectOption("dark");
+        await page.getByText("Preference: dark. Resolved: dark.", { exact: true }).waitFor();
+        assert.equal(await select.inputValue(), "dark");
+        await page.emulateMedia({ colorScheme: "light" });
+        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
         await select.selectOption("system");
+        assert.equal(await appearance.inputValue(), "system");
         for (const theme of ["dark", "light"]) {
           await page.emulateMedia({ colorScheme: theme });
           await page.getByText(`Preference: system. Resolved: ${theme}.`, { exact: true }).waitFor();

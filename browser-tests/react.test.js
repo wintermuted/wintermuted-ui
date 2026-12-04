@@ -111,6 +111,10 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     await page.keyboard.press("Escape");
     assert.equal(await menu.getAttribute("aria-expanded"), "false");
     await menu.click();
+    const inputsDisclosure = page.locator(".docs-nav-disclosure").filter({
+      has: page.locator('[data-page="forms.html"]'),
+    });
+    await inputsDisclosure.locator(":scope > summary").click();
     const sidebarBounds = await page.locator(".docs-sidebar").evaluate(node => ({
       top: node.getBoundingClientRect().top,
       bottom: node.getBoundingClientRect().bottom,

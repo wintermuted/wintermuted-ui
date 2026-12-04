@@ -4,6 +4,8 @@ import { createRoot } from "react-dom/client";
 
 const examples = import.meta.glob<{ default: ComponentType }>("./reference/*Example.tsx");
 for (const element of document.querySelectorAll<HTMLElement>("[data-reference-example]")) {
+  // The integrated theme specimen is portaled from the page's existing provider.
+  if (element.dataset.referenceExample === "ThemeExample" && document.getElementById("react-showcase")) continue;
   const load = examples[`./reference/${element.dataset.referenceExample}.tsx`];
   if (!load) throw new Error(`Unknown reference example: ${element.dataset.referenceExample}`);
   void load().then(({ default: Example }) => {

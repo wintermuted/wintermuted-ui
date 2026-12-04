@@ -5,9 +5,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { JSDOM } from "jsdom";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
 import { integratedReferences, referenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
 import { attachShowcaseArchive, sealDocumentation } from "./release-documentation.mjs";
 
 test("sealing requires downloadable exact source artifacts and pins all documentation to the tagged revision", async (t) => {
@@ -33,13 +36,21 @@ test("sealing requires downloadable exact source artifacts and pins all document
   writeFileSync(join(root, ".git/info/exclude"), "dist/\n");
   writeFileSync(join(output, "agent-docs/documentation.json"), JSON.stringify(identity));
   const sourceCatalog = JSON.parse(agentDocumentation(root, identity).get("agent-docs/component-catalog.json"));
+  const builtHeadings = new Map();
+  const writeBuiltReference = (file, reference) => {
+    const html = renderPage(`<html><head><!-- site:head --></head><body><!-- site:docs-open -->
+<main class="docs-main">${reference}</main><!-- site:docs-close --><!-- site:scripts --><!-- site:vendors -->
+<script src="./assets/example.js"></script></body></html>`, file, site);
+    writeFileSync(join(output, file), html);
+    const headings = [...JSDOM.fragment(html).querySelectorAll("[data-component-reference] [data-docs-heading]")];
+    assert.ok(headings.length, file);
+    builtHeadings.set(file, headings.map(heading => heading.outerHTML));
+  };
   for (const entry of sourceCatalog.components.filter(entry => entry.reference)) {
-    writeFileSync(join(output, entry.reference.file),
-      `<html><body>${referenceHtml(entry, entry.reference.sections, identity)}<script src="./assets/example.js"></script></body></html>`);
+    writeBuiltReference(entry.reference.file, referenceHtml(entry, entry.reference.sections, identity));
   }
   for (const guide of new Set(sourceCatalog.components.map(entry => entry.reference.guideFile))) {
-    writeFileSync(join(output, guide),
-      `<html><body><main>${integratedReferences(guide, sourceCatalog)}</main><script src="./assets/example.js"></script></body></html>`);
+    writeBuiltReference(guide, integratedReferences(guide, sourceCatalog));
   }
   const inspect = async (name, version) => ({ name, version, shasum: "a".repeat(40), integrity: "sha512-verified" });
   const pack = (directory) => {
@@ -68,9 +79,13 @@ test("sealing requires downloadable exact source artifacts and pins all document
       const guide = readFileSync(join(output, entry.reference.guideFile), "utf8");
       assert.match(guide, /Pinned Storybook source/);
       assert.doesNotMatch(guide, /storybook\/\?path=|\/blob\/main\//);
-      assert.ok(guide.includes(`id="${entry.reference.anchor}" data-page-heading`));
+      assert.ok(guide.includes(`id="${entry.reference.anchor}"`));
       assert.ok(guide.includes('<script src="./assets/example.js"></script>'));
     }
+  }
+  for (const [file, headings] of builtHeadings) {
+    const html = readFileSync(join(output, file), "utf8");
+    for (const heading of headings) assert.ok(html.includes(heading), `${file}: lost static heading ${heading}`);
   }
   assert.doesNotMatch(files.get("agent-docs/react.md"), /\/blob\/main\//);
   for (const [recipe, component] of [["settings-form", "SettingsForm"], ["destructive-confirmation", "DestructiveConfirmation"]]) {

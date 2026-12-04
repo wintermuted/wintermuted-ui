@@ -1,5 +1,6 @@
 import React, { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { createPortal } from "react-dom";
 import {
   Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter, CodePreview,
   Dialog, FieldGroup, Input, Select, ListGroup, ListItem, Menu, Nav, ProgressBar, Spinner,
@@ -11,8 +12,11 @@ import {
 } from "@wintermuted/ui-react";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
+import { ThemePreference } from "./reference/ThemeExample.tsx";
 
 const storageKey = "wintermuted:react-showcase:theme";
+const themeExample = document.querySelector('[data-reference-example="ThemeExample"]');
+themeExample?.replaceChildren();
 initTheme({ storageKey });
 const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h2", null, title), ...children);
 
@@ -189,6 +193,7 @@ function Showcase() {
   const [stops, setStops] = useState([]);
   return h(ThemeProvider, { storageKey },
     section("Appearance", h(ThemeSelect)),
+    themeExample && createPortal(h(ThemePreference), themeExample),
     h(DocumentPrimitives),
     h(ResourceControls),
     h(FormToolkit),
