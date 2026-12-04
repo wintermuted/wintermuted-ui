@@ -62,8 +62,8 @@ Static inference cannot prove spread props, caller-supplied labels, FieldGroup
 associations, dynamic `as`, native checked state, focus, or contrast. Preserve
 behavioral/browser/axe/visual checks and public contracts. Any suppression must
 be one rule at the smallest location, explain the limitation and reference its
-runtime coverage; unused suppressions fail CI. See the root
-[static accessibility guide](README.md#static-accessibility).
+runtime coverage; unused suppressions fail CI. See the
+[static accessibility guide](docs/repository-guide.md#static-accessibility).
 
 | Change | Targeted check from repository root |
 | --- | --- |
@@ -100,6 +100,6 @@ recovery, not as a routine component-development checklist.
 
 If a branch or PR has already merged, start fresh from current `main` unless
 explicitly asked otherwise. Keep changes scoped and preserve unrelated work.
-The [repository README](README.md) covers setup and local consumer linking; the
+The [repository guide](docs/repository-guide.md) covers setup and local consumer linking; the
 [documentation index](docs/README.md) distinguishes architecture, operational,
 and consumer guides.
