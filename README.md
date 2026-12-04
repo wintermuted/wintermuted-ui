@@ -3,32 +3,48 @@
 [![Build and compatibility](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml?query=branch%3Amain)
 [![CSS and JSX accessibility lint](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain)
 
-[![ui-theme unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=ui-theme%20unpacked)](https://www.npmjs.com/package/@wintermuted/ui-theme)
-[![ui-react unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react?label=ui-react%20unpacked)](https://www.npmjs.com/package/@wintermuted/ui-react)
-
 [![React unit line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Flines.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
 [![React unit branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fbranches.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
 [![React unit function coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Ffunctions.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
 
 Nx-powered design-system monorepo using npm workspaces and one root lockfile.
 
-Size badges show each latest npm release's unpacked package size, not a minified browser bundle or its dependencies. Coverage badges measure runtime-transformed React library code exercised by component and integration unit tests, excluding tests, tooling, and CSS. The Pages workflow publishes coverage from successful `main` deployments (available after the first deployment with coverage enabled); PR previews cannot replace production coverage. Download the `react-unit-coverage` artifact from a workflow run for the per-file report.
+Coverage badges measure runtime-transformed React library code exercised by component and integration unit tests, excluding tests, tooling, and CSS. The badges above combine `ui-react` and `ui-react-select`; the package listing below separates their line coverage, weighted by measured line counts rather than averaging file percentages. The Pages workflow publishes coverage from successful `main` deployments (package badges become available after the first deployment with this reporter); PR previews cannot replace production coverage. Download the `react-unit-coverage` artifact from a workflow run for the per-file report.
 
 [Package size budgets](docs/package-sizes.md) separately gate real packed CSS and
 JavaScript import costs in CI, with explicit peer-exclusive and peer-inclusive
 cases, compressed transfer sizes, and reviewed finite headroom.
 
+## Packages
+
+Package names link to npm; all use the `@wintermuted/` scope. Each Nx project
+matches its workspace directory name under `packages/`.
+
+Size badges show the latest npm release's **unpacked package size** in KB/MB,
+not a minified browser bundle or its dependencies. Badges for packages that have
+not yet been published are unavailable until their first npm release.
+Dependency counts reflect the checked-in manifest's direct `dependencies` plus
+separately listed `peerDependencies`, including optional peers; they exclude
+development and transitive dependencies and can differ from the latest release.
+**Not measured** means the current unit coverage command does not instrument
+that package, not that it has no tests. CSS coverage is not measured.
+
+| Package (npm) | Workspace / Nx project | Unpacked size | Unit line coverage | Dependencies | Purpose |
+| --- | --- | --- | --- | --- | --- |
+| [ui-theme](https://www.npmjs.com/package/@wintermuted/ui-theme) | `ui-theme` | ![ui-theme unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=unpacked) | N/A (CSS) | 0 | Framework-independent CSS theme |
+| [ui-react](https://www.npmjs.com/package/@wintermuted/ui-react) | `ui-react` | ![ui-react unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react?label=unpacked) | [![ui-react unit line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fui-react-lines.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain) | 1 + 2 peers | Core React components and declarations |
+| [ui-react-select](https://www.npmjs.com/package/@wintermuted/ui-react-select) | `ui-react-select` | ![ui-react-select unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react-select?label=unpacked) | [![ui-react-select unit line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fui-react-select-lines.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain) | 1 + 3 peers | Independently published react-select adapter |
+| [ui-lucide](https://www.npmjs.com/package/@wintermuted/ui-lucide) | `ui-lucide` | ![ui-lucide unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-lucide?label=unpacked) | Not measured | 1 + 1 peer | Framework-neutral icons, npm ESM and bundled classic scripts |
+| [ui-prism](https://www.npmjs.com/package/@wintermuted/ui-prism) | `ui-prism` | ![ui-prism unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-prism?label=unpacked) | Not measured | 2 + 1 peer | Highlighting with local grammars and scoped syntax CSS |
+| [ui-mermaid](https://www.npmjs.com/package/@wintermuted/ui-mermaid) | `ui-mermaid` | ![ui-mermaid unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-mermaid?label=unpacked) | Not measured | 2 + 1 peer | Explicit, strict diagram rendering |
+| [ui-react-lucide](https://www.npmjs.com/package/@wintermuted/ui-react-lucide) | `ui-react-lucide` | ![ui-react-lucide unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react-lucide?label=unpacked) | Not measured | 0 + 2 peers | React icons; external or bundled vendor ESM |
+| [ui-react-prism](https://www.npmjs.com/package/@wintermuted/ui-react-prism) | `ui-react-prism` | ![ui-react-prism unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react-prism?label=unpacked) | Not measured | 0 + 2 peers | React highlighting; external or bundled vendor ESM |
+| [ui-react-mermaid](https://www.npmjs.com/package/@wintermuted/ui-react-mermaid) | `ui-react-mermaid` | ![ui-react-mermaid unpacked size](https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react-mermaid?label=unpacked) | Not measured | 0 + 2 peers | React diagrams; external or bundled vendor ESM |
+
+Private workspaces are not published to npm:
+
 | Workspace | Nx project | Purpose |
 | --- | --- | --- |
-| `packages/ui-theme` | `ui-theme` | Published `@wintermuted/ui-theme` CSS/JS package |
-| `packages/ui-react` | `ui-react` | Existing React components and declarations, extracted into a separate package |
-| `packages/ui-react-select` | `ui-react-select` | Independently published react-select adapter and declarations |
-| `packages/ui-lucide` | `ui-lucide` | Optional framework-neutral icons, npm ESM and bundled classic scripts |
-| `packages/ui-prism` | `ui-prism` | Optional highlighting with local grammars and scoped syntax CSS |
-| `packages/ui-mermaid` | `ui-mermaid` | Optional explicit, strict diagram rendering |
-| `packages/ui-react-lucide` | `ui-react-lucide` | Optional React icons; external or bundled vendor ESM |
-| `packages/ui-react-prism` | `ui-react-prism` | Optional React highlighting; external or bundled vendor ESM |
-| `packages/ui-react-mermaid` | `ui-react-mermaid` | Optional React diagrams; external or bundled vendor ESM |
 | `packages/showcase` | `showcase` | Private, versioned static documentation and React examples powered by Vite |
 | `packages/storybook` | `storybook` | Private React component playground and interactive documentation; not released |
 
