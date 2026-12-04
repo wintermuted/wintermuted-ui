@@ -128,11 +128,19 @@ test("static layouts work without JavaScript and enhance navigation without dupl
       has: page.locator('[data-page="layout-topnav.html"]'),
     });
     await layoutDisclosure.locator("summary").click();
-    assert.ok(await page.locator(".docs-sidebar").evaluate(node => node.scrollTop > 0));
     await page.locator('.docs-sidebar [data-page="layout-topnav.html"]').click();
     await page.waitForURL(`${base}layout-topnav.html`);
     assert.equal(await layoutDisclosure.getAttribute("open"), "");
     assert.equal(await page.locator(".docs-sidebar [aria-current=page]").getAttribute("href"), "./layout-topnav.html");
+    await page.getByRole("button", { name: "Toggle page navigation" }).click();
+    await page.waitForFunction(() => {
+      const sidebar = document.querySelector(".docs-sidebar");
+      const current = sidebar.querySelector("[aria-current=page]").getBoundingClientRect();
+      const bounds = sidebar.getBoundingClientRect();
+      const filterHeight = sidebar.querySelector(".docs-nav-filter").offsetHeight;
+      return current.top >= bounds.top + filterHeight && current.bottom <= Math.min(bounds.bottom, innerHeight);
+    });
+    assert.equal(await page.evaluate(() => scrollY), 0, "Opening navigation does not scroll the article");
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     await page.goto(`${base}sample-data.html`);
     assert.equal(await page.locator("[data-sample-stats] .stat-card").count(), 3);
