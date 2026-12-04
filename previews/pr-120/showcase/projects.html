@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Gallery | Wintermuted UI Library Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="./assets/page-outline-CDMgLTJb.js"></script>
+    <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
+    <script type="module" crossorigin src="./assets/prism-DR0tmsOY.js"></script>
+    <script type="module" crossorigin src="./assets/runtime-integrations-Ca7V29Ol.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/page-outline-Cuya0Twy.css">
+    <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-D5CDZwRz.css">
+  </head>
+  <body>
+    <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
+      <div class="docs-topbar-inner">
+        <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
+        <a class="docs-topbar-brand" href="./index.html" aria-label="Wintermuted UI"><img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI</span></a>
+        <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link" href="./docs.html">Docs</a><a class="docs-topbar-link is-active" href="./examples.html" aria-current="true">Examples</a><a class="docs-topbar-link" href="./blog.html">Blog</a><a class="docs-topbar-link" href="./about.html">About</a></nav>
+        <span class="docs-topbar-page-title">Project Gallery</span>
+        <div class="docs-topbar-actions">
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          <select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
+          <details class="docs-version-details">
+            <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
+            <div class="docs-version-panel">
+              <p id="docs-version-kind">Documentation identity</p>
+              <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>
+              <p id="docs-version-status" role="status"></p>
+              <button id="docs-version-retry" type="button" hidden>Retry documentation versions</button>
+              <a id="docs-version-fallback" hidden>Open selected documentation home</a>
+            </div>
+          </details>
+          <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
+          <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
+          <select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+      </div>
+    </header>
+    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
+      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
+      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
+      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+    </section>
+    <div class="docs-shell">
+      <aside id="docs-sidebar" class="docs-sidebar wm-card card">
+        <div class="docs-nav-filter" hidden>
+          <input id="docs-nav-query" class="wm-input" type="search" placeholder="Filter pages" aria-label="Filter pages" aria-controls="docs-page-navigation" />
+          <p class="docs-nav-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div><nav id="docs-page-navigation" class="docs-nav-group" aria-label="Showcase pages"><details class="docs-nav-section" open><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span class="docs-nav-section-title">Examples</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" data-page="examples.html" href="./examples.html">Overview</a><a class="docs-nav-link is-active" data-page="projects.html" href="./projects.html" aria-current="page">Project Gallery</a><a class="docs-nav-link" data-page="recipes.html" href="./recipes.html">Composition Recipes</a><a class="docs-nav-link" data-page="templates.html" href="./templates.html">Web page / App Templates</a><a class="docs-nav-link" data-page="template-page-shell.html" href="./template-page-shell.html">Page Shell and Landing Page</a></div></details><details class="docs-nav-section"><summary class="docs-nav-label"><svg class="docs-nav-section-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span class="docs-nav-section-title">Resources</span><svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="docs-nav-section-body"><a class="docs-nav-link" href="../storybook/">Storybook</a></div></details></nav></aside>
+    <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><ol class="docs-outline-links"><li><a class="docs-outline-link" href="#projects-using-the-theme">Projects using the theme</a></li><li><a class="docs-outline-link" href="#list-your-project">List your project</a></li></ol></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./examples.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span>Examples</span></a></li><li><span aria-current="page">Project Gallery</span></li></ol></nav>
+      <header class="page-header wm-card card">
+        <h2 class="page-title wm-heading" id="projects-using-the-theme" aria-label="Projects using the theme" data-docs-heading="Projects using the theme"><a class="wm-heading-anchor" href="#projects-using-the-theme" aria-label="Link to Projects using the theme">#</a>Projects using the theme</h2>
+        <p class="page-lead">
+          Explore Wintermuted UI in real projects, from transit tools and interactive
+          simulations to publishing and design workflows.
+        </p>
+      </header>
+
+      <p>
+        This gallery lists known public consumers with verified theme dependencies or
+        imports. Each project links to its live site, source, and usage evidence.
+        Last checked: <time datetime="2026-11-25">November 25, 2026</time>.
+      </p>
+
+      <section class="component-index" aria-label="Public projects using Wintermuted UI">
+        <article class="component-card">
+          <div class="project-card-heading">
+            <img class="project-card-icon" src="./projects/game-of-life.svg" alt="" width="64" height="64">
+            <h3><a href="https://wintermuted.github.io/game-of-life/">Game of Life</a></h3>
+          </div>
+          <p>A playground for building and sharing cellular automata patterns and rulesets.</p>
+          <p>
+            <a href="https://wintermuted.github.io/game-of-life/">Explore Game of Life</a>
+            &middot; <a href="https://github.com/wintermuted/game-of-life">Source</a>
+            &middot; <a href="https://github.com/wintermuted/game-of-life/blob/HEAD/packages/app/package.json">Theme dependency</a>
+          </p>
+        </article>
+        <article class="component-card">
+          <div class="project-card-heading">
+            <img class="project-card-icon" src="./projects/icon-builder.svg" alt="" width="64" height="64">
+            <h3><a href="https://wintermuted.github.io/icon-builder/">Icon Builder</a></h3>
+          </div>
+          <p>SVG-first logo and glyph workflows with browser previews and exports.</p>
+          <p>
+            <a href="https://wintermuted.github.io/icon-builder/">Explore Icon Builder</a>
+            &middot; <a href="https://github.com/wintermuted/icon-builder">Source</a>
+            &middot; <a href="https://github.com/wintermuted/icon-builder/blob/HEAD/package.json">Theme dependency</a>
+          </p>
+        </article>
+        <article class="component-card">
+          <div class="project-card-heading">
+            <img class="project-card-icon" src="./projects/blog.png" alt="" width="64" height="64">
+            <h3><a href="https://www.jnyeholt.dev/">Jameson's Blog</a></h3>
+          </div>
+          <p>A personal website and weblog built with Jekyll and the Wintermuted theme.</p>
+          <p>
+            <a href="https://www.jnyeholt.dev/">Visit the blog</a>
+            &middot; <a href="https://github.com/wintermuted/blog">Source</a>
+            &middot; <a href="https://github.com/wintermuted/blog/blob/HEAD/package.json">Theme dependency</a>
+          </p>
+        </article>
+        <article class="component-card">
+          <div class="project-card-heading">
+            <img class="project-card-icon" src="./projects/jsonresume.svg" alt="" width="64" height="64">
+            <h3><a href="https://wintermuted.github.io/jsonresume-theme-wintermuted/">JSON Resume Theme</a></h3>
+          </div>
+          <p>A JSON Resume theme that brings Wintermuted UI to rendered resumes.</p>
+          <p>
+            <a href="https://wintermuted.github.io/jsonresume-theme-wintermuted/">View the sample resume</a>
+            &middot; <a href="https://github.com/wintermuted/jsonresume-theme-wintermuted">Source</a>
+            &middot; <a href="https://github.com/wintermuted/jsonresume-theme-wintermuted/blob/HEAD/package.json">Theme dependency</a>
+          </p>
+        </article>
+        <article class="component-card">
+          <div class="project-card-heading">
+            <img class="project-card-icon" src="./projects/overworld.svg" alt="" width="64" height="64">
+            <h3><a href="https://wintermuted.github.io/overworld/">Overworld</a></h3>
+          </div>
+          <p>Mapping apps and reusable libraries centered on Portland, including a transit arrivals app.</p>
+          <p>
+            <a href="https://wintermuted.github.io/overworld/">Explore Overworld</a>
+            &middot; <a href="https://github.com/wintermuted/overworld">Source</a>
+            &middot; <a href="https://github.com/wintermuted/overworld/blob/HEAD/packages/applications/go-by-transit/src/index.tsx">Theme import</a>
+          </p>
+        </article>
+      </section>
+
+      <h3 id="list-your-project" aria-label="List your project" data-docs-heading="List your project" class="wm-heading"><a class="wm-heading-anchor" href="#list-your-project" aria-label="Link to List your project">#</a>List your project</h3>
+      <p>
+        Using the theme in another public project?
+        <a href="https://github.com/wintermuted/wintermuted-ui/issues/new">Suggest a project on GitHub</a>
+        with its name, a short description, a public site or demo, and a public source
+        link showing the theme dependency or import. Listings are maintained in this
+        showcase, not fetched from GitHub at runtime.
+      </p>
+    </main>
+    </div>
+    
+    <script src="./showcase.js?v=17"></script>
+    <span hidden data-runtime-integrations data-icons="true" data-prism="false"></span>
+  </body>
+</html>
