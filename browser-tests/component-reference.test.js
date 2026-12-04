@@ -30,22 +30,28 @@ test("all unified references render canonical APIs, working compositions and dep
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
     for (const entry of pilots) {
-      await page.goto(`${base}${entry.reference.file}`);
-      const article = page.locator(".component-reference");
-      await article.getByRole("heading", { name: entry.name, exact: true }).waitFor();
+      const guide = `${base}${entry.reference.guideFile}`;
+      await page.goto(`${guide}#${entry.reference.anchor}`);
+      const article = page.locator(`[data-component-reference="${entry.name}"]`);
+      await article.getByRole("heading", { name: entry.name, exact: true, level: 3 }).waitFor();
       await page.waitForFunction(() => {
-        const example = document.querySelector(".reference-example");
-        return example && !example.textContent.includes("Loading interactive React example...");
+        const examples = [...document.querySelectorAll(".reference-example")];
+        return examples.length && examples.every(example => !example.textContent.includes("Loading interactive React example..."));
       });
-      assert.deepEqual(await article.locator("section > h2").evaluateAll(nodes =>
+      assert.deepEqual(await article.locator("section > h4").evaluateAll(nodes =>
         nodes.map(node => node.getAttribute("aria-label") ?? node.textContent)),
         pilots[0].reference.sections.map(section => section.title));
-      assert.equal(await page.locator("[data-page-outline] a").count(), 10);
-      const code = await article.locator("pre code").allTextContents();
+      assert.equal(await page.locator(`.docs-sidebar [data-page="${entry.reference.guideFile}"][aria-current="page"]`).count(), 1);
+      assert.equal(await page.locator('.docs-sidebar [data-page^="reference-"]').count(), 0);
+      assert.equal(await page.locator(`[data-reference-example="${entry.reference.example}"]`).count(), 1);
+      const duplicates = await page.locator("[id]").evaluateAll(nodes => nodes.map(node => node.id)
+        .filter((id, index, ids) => ids.indexOf(id) !== index));
+      assert.deepEqual(duplicates, [], entry.reference.guideFile);
+      const code = await page.locator(".react-component-docs pre code").allTextContents();
       assert.ok(code.some(value => value.includes(`export default function ${entry.reference.example}()`)));
       const links = await article.locator("a[href]").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
       for (const href of links.filter(value => !value.startsWith("https:") && !value.startsWith("#"))) {
-        const url = new URL(href, `${base}${entry.reference.file}`);
+        const url = new URL(href, guide);
         if (url.pathname.endsWith("/storybook/")) {
           assert.ok(url.searchParams.get("path").startsWith("/story/"));
           continue;
@@ -85,15 +91,15 @@ test("all unified references render canonical APIs, working compositions and dep
         await opener.click();
         await page.getByRole("dialog", { name: "Review draft" }).waitFor();
         await page.keyboard.press("Escape");
-        await page.getByRole("dialog").waitFor({ state: "hidden" });
+        await page.getByRole("dialog", { name: "Review draft" }).waitFor({ state: "hidden" });
         assert.equal(await opener.evaluate(node => node === document.activeElement), true);
         await opener.click();
         await page.getByRole("button", { name: "Return to reference", exact: true }).click();
-        await page.getByRole("dialog").waitFor({ state: "hidden" });
+        await page.getByRole("dialog", { name: "Review draft" }).waitFor({ state: "hidden" });
       } else if (entry.name === "MultiSelect") {
         const input = page.getByRole("combobox", { name: "Teams", exact: true });
         await input.fill("Engine");
-        await page.getByRole("option", { name: "Engineering", exact: true }).waitFor();
+        await article.getByRole("option", { name: "Engineering", exact: true }).waitFor();
         await page.keyboard.press("ArrowDown");
         await page.keyboard.press("Enter");
         await page.getByText("Selected teams: 1", { exact: true }).waitFor();
@@ -170,11 +176,25 @@ test("all unified references render canonical APIs, working compositions and dep
     const plainContext = await browser.newContext({ javaScriptEnabled: false });
     const plain = await plainContext.newPage();
     for (const entry of pilots) {
-      await plain.goto(`${base}${entry.reference.file}`);
-      assert.equal(await plain.locator(".component-reference section > h2").count(), 9);
-      assert.equal(await plain.locator(".component-reference noscript").isVisible(), true);
+      await plain.goto(`${base}${entry.reference.guideFile}#${entry.reference.anchor}`);
+      assert.equal(await plain.locator(`[data-component-reference="${entry.name}"] section > h4`).count(), 9);
+      assert.equal(await plain.locator(`[data-reference-example="${entry.reference.example}"] + noscript`).isVisible(), true);
     }
+    await plain.goto(`${base}reference-button.html#examples`);
+    assert.equal(await plain.locator(".component-reference section > h2").count(), 9);
     await plainContext.close();
+    const unavailableContext = await browser.newContext();
+    await unavailableContext.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await unavailableContext.route("**/reference/ButtonExample.tsx", route =>
+      route.fulfill({ status: 503, body: "Example unavailable", contentType: "text/plain" }));
+    const unavailable = await unavailableContext.newPage();
+    await unavailable.goto(`${base}buttons.html#react-button`);
+    await unavailable.locator('[data-reference-example="ButtonExample"][role="alert"]').waitFor();
+    assert.match(await unavailable.locator('[data-reference-example="ButtonExample"]').textContent(),
+      /Unable to load.*Reload to retry/);
+    assert.ok((await unavailable.locator('[data-component-reference="Button"] pre code').allTextContents())
+      .some(source => source.includes("export default function ButtonExample()")));
+    await unavailableContext.close();
     await context.close();
   } finally {
     await browser?.close();

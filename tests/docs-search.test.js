@@ -12,14 +12,14 @@ const index = documentationSearchIndex(site, pagesRoot);
 const articles = prepareArticles(index);
 
 test("search indexes every registered article's full text without shared navigation or executable content", () => {
-  const expected = site.pages.filter(page => !["home", "standalone"].includes(page.layout));
+  const expected = site.pages.filter(page => !["home", "standalone"].includes(page.layout) && !page.file.startsWith("reference-"));
   assert.deepEqual(index.map(article => article.url), expected.map(page => `./${page.file}`));
   const buttons = index.find(article => article.title === "Buttons");
   assert.match(buttons.text, /Danger text on a soft danger surface/);
   assert.match(buttons.headings, /Variants/);
   assert.doesNotMatch(buttons.text, /Toggle page navigation|Filter pages|Source file:|Prism\.highlight/);
   assert.ok(index.every(article => article.text.length > 0));
-  const previewReference = index.find(article => article.url === "./reference-code-preview.html");
+  const previewReference = index.find(article => article.url === "./code-block.html");
   assert.match(previewReference.text, /CodePreview does not generate matching source/);
   assert.match(previewReference.headings, /Keyboard and accessibility/);
   assert.doesNotMatch(previewReference.text, /Toggle page navigation|Filter pages/);
@@ -50,8 +50,7 @@ test("fuzzy article search prioritizes titles and handles typos, prefixes and fu
     assert.equal(searchArticles(articles, query)[0].title, "Buttons", query);
   }
   for (const query of ["butt", "butttons"]) {
-    assert.equal(searchArticles(articles, query)[0].title, "Button Reference", query);
-    assert.ok(searchArticles(articles, query).slice(0, 2).some(article => article.title === "Buttons"), query);
+    assert.equal(searchArticles(articles, query)[0].title, "Buttons", query);
   }
   assert.equal(searchArticles(articles, "instalation")[0].title, "Installation");
   assert.equal(searchArticles(articles, "soft danger surface")[0].title, "Buttons");

@@ -19,7 +19,7 @@ function articleTopic(site, page) {
 
 export function documentationSearchIndex(site, pagesRoot) {
   let catalog;
-  return site.pages.filter(page => !["home", "standalone"].includes(page.layout)).map(page => {
+  return site.pages.filter(page => !["home", "standalone"].includes(page.layout) && !page.file.startsWith("reference-")).map(page => {
     let html = readFileSync(resolve(pagesRoot, ...page.source.split("/")), "utf8");
     if (html.includes("<!-- component-reference:") || html.includes("<!-- component-reference-links -->")) {
       catalog ??= JSON.parse(agentDocumentation(resolve(pagesRoot, "../../../..")).get("agent-docs/component-catalog.json"));

@@ -9,8 +9,9 @@ CI builds the site into `dist/packages/showcase/showcase`. Relative asset URLs a
 The documentation sidebar starts with **Getting started**: Overview (`docs.html`),
 Installation and Usage, followed by platform requirements. **Components** is a
 separate top-level section with collapsible subsections for surfaces/content,
-inputs/actions, navigation, layout, visual data, status/messaging and unified
-references. Foundations and Utilities retain their supporting guides. Existing
+inputs/actions, navigation, layout, visual data and status/messaging.
+Each component guide includes its React usage and API documentation.
+Foundations and Utilities retain their supporting guides. Existing
 page URLs stay stable; the first section and the current page's ancestors open
 by default, and filtering includes subsection labels.
 
@@ -70,7 +71,8 @@ or **loading recovery**, or follow a suggested alternative by name.
 Results show generated component/CSS imports, package versions, peers,
 accessibility obligations, alternatives, contracts, and runnable showcase links.
 Optional curated showcase destinations live alongside existing intent guidance
-in `component-catalog-data.mjs`; other entries link to the shared React examples.
+in `component-catalog-data.mjs`; React contracts link to their section in the
+corresponding HTML/CSS guide.
 Storybook links come from parsed story exports. Sealed catalogs instead offer
 pinned Storybook source, never pretend that live stories are archived.
 Searchable selection keeps MultiSelect in its standalone adapter and explains
@@ -103,18 +105,23 @@ and unsupported import syntax rather than silently omitting dependencies.
 
 ## Unified component references
 
-`reference-button.html`, `reference-field-group.html`, `reference-dialog.html`
-and `reference-multi-select.html` established the additive, server-rendered template.
-It now covers every core component export and the standalone MultiSelect adapter,
-including semantic slots and the context-only ThemeProvider.
+The existing HTML/CSS component guides include server-rendered **React components**
+sections, covering every core component export and the standalone MultiSelect
+adapter, including semantic slots. Context-only ThemeProvider and ThemeSelect
+remain in the React Integration guide because their composition requires React context.
 Existing category filenames, component Markdown and catalog JSON/Markdown
-endpoints remain stable. Discovery and the alphabetized sidebar link to every
-reference; existing example guides link back to their references from the catalog.
+endpoints remain stable. Discovery, generated links and document search lead to
+the combined guides, not a separate References navigation group.
+Old `reference-*.html` URLs remain available for existing bookmarks and link
+back to the integrated documentation; they are excluded from document search.
 `component-reference.mjs` builds one section model for HTML and Markdown:
 selection intent, imports/CSS, runnable HTML/React examples, API, styling
 hooks/states, keyboard/accessibility, limitations, alternatives and Storybook.
 The existing Vite site transform uses that model in both dev and production;
 the reference works without client rendering except for the live React example.
+Each export has namespaced headings and prop tables. Related exports share one
+runnable composition and complete source per guide, with local links from the
+other exports. The entry loads only the example modules needed on that page.
 
 The catalog's existing Babel parser now exposes `props.explicit` in addition
 to its unchanged `props.required` projection. It retains all explicit library
@@ -144,22 +151,23 @@ Dialog behavior, and no searchable HTML-only MultiSelect is claimed.
 2. Add a public-import `ComponentExample.tsx` module and a `referenceGuidance`
    record in `component-catalog-data.mjs` selecting its filename/example/HTML link.
    Do not add a prop or default table to that record.
-3. Add an HTML shell with the component-reference marker and existing
-   example entry/style imports. Page registration/navigation derive from the
-   existing reference guidance, not a second inventory. The renderer needs no
-   component-specific branch. Add a `component-reference-links` marker to the
-   existing visual guide if it does not have one; links derive from the same
-   destinations. Do not copy its visual examples or delete stable anchors.
+3. Select the corresponding visual guide through `referenceGuidance.html` or
+   `guide`, and add a `component-reference-links` marker there if needed.
+   The transform adds local jump links, the complete React documentation after
+   the vanilla examples, and the shared example entry/styles automatically.
+   Retain existing reference shells for stable bookmarks. The renderer needs no
+   component-specific branch. Do not copy visual examples or delete stable anchors.
 4. Extend focused parser/source checks and the isolated headless reference
    browser checks. Inspect before/after evidence without regenerating baselines.
 
 Identity and package versions come from the same documentation catalog. Relative
 links preserve production/preview prefixes; all generated source URLs use the
 recorded revision. Sealed releases replace live Storybook with pinned source.
-Release sealing replaces only the marked reference article in already-built
-HTML, preserving the compiled example assets and surrounding site shell.
-The pilot boundary has been expanded without replacing the model from
-[ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md).
+Release sealing replaces the marked reference articles in both combined guides
+and compatibility pages, preserving shared-example links, heading IDs, compiled
+assets and the surrounding site shell. [ADR 0016](../../docs/adr/0016-integrated-component-documentation.md)
+records the integrated destination strategy; the canonical section model from
+[ADR 0015](../../docs/adr/0015-unified-component-reference-pilots.md) is unchanged.
 Coverage derives from actual TypeScript barrel exports: missing guidance,
 contracts, README sections, examples or stories fail generation. Tests check
 registered shells, guide backlinks and example imports/JSX against those exports.
@@ -286,6 +294,11 @@ independent preference key.
 ### Site areas and homepage
 
 The brand links to `index.html`, a full-width component workbench homepage.
+The shared header and homepage hero reuse `public/wintermuted-ui.svg`, the
+unchanged Wintermuted UI project mark from the blog portfolio:
+[`wm-ui-theme-mark.svg` at `deb0b910`](https://github.com/wintermuted/blog/blob/deb0b91050ac5ff88aac2cbeb22b076d7a62ec98/assets/img/projects/wintermuted-ui-theme/wm-ui-theme-mark.svg).
+Keep this artwork shared between both locations rather than redrawing it or
+substituting the blog's own logo. The existing PNG favicon remains unchanged.
 The top navigation exposes **Docs**, **Examples**, **Blog**, and **About** on every shared
 page, including narrow screens. The former index documentation is preserved at
 `docs.html`; the homepage has no documentation sidebar or page outline.
@@ -428,6 +441,10 @@ permalinks in the HTML, including Installation and React's static sections.
 Fragments work without JavaScript. The same `src/examples/page-outline.js`
 enhancer runs in the template and browser; `wm-showcase-content` refreshes the
 outline after dynamic sections mount (including the React showcase).
+Outline links are indented by heading ancestry: each deeper heading adds one
+step, skipped heading levels do not create empty steps, and peer headings return
+to the same indentation. Dynamic updates refresh indentation while retaining
+existing links and keyboard focus.
 
 Authored IDs and existing classic slug spellings are preserved. Missing IDs are
 generated against every ID in the document, with numeric collision suffixes;
@@ -441,9 +458,16 @@ and `.react-doc-section`, not headings inside component demos or dialogs.
 Use `data-page-heading` to explicitly include another documentation heading.
 Do not use it on demo controls or hidden content.
 
-The theme's `.wm-heading` / `.wm-heading-anchor` styles own permalink appearance;
-showcase CSS owns the outline rail, wrapping, fragment clearance and responsive
-layout. The native disclosure remains inline on narrow screens, with a bounded
+The theme's `.wm-heading` / `.wm-heading-anchor` styles provide the permalink
+primitive. Showcase documentation headings place the marker in the inline-start
+gutter without indenting heading text, revealing it on heading hover or keyboard
+focus within. The current fragment's marker stays visible and has no underline.
+Selecting a heading briefly flashes its background instead of leaving an outline;
+reduced-motion preferences disable the flash. This override does not change standalone theme examples. Showcase
+CSS also owns the outline rail, wrapping, fragment clearance and responsive
+layout. On desktop the outline and sidebar share the same top padding and
+header-aware sticky offset, keeping them aligned before and after scrolling.
+The native disclosure remains inline on narrow screens, with a bounded
 scrollable list that does not overlay the document. Links use native fragment
 navigation: no scrollspy, scripted scrolling or focus trap is installed.
 Historical release archives retain their original navigation.
@@ -564,6 +588,10 @@ The showcase uses lightweight build-time layouts within this package; it is not 
 `src/site.config.mjs` owns branding, repository/release settings, page titles, asset profiles, and the sidebar tree. Every HTML source under `src/pages` must have exactly one page registration. A page's `source` is relative to `src/pages`; its `file` is the stable public filename. Navigation references public filenames; registration alone does not add a sidebar link. Standalone layout mocks remain unlisted.
 
 `src/templates/layout.mjs` renders shared markup and validates the contract. `src/templates/vite-plugin.mjs` connects it to Vite. Keep page-specific styles, module entries, demo markup, and inline scripts in their HTML files. `public/showcase.js` enhances the rendered controls and provides the existing theme, outline, code-copy, and demo behavior; it does not construct site navigation.
+
+Pages with breadcrumbs omit the redundant direct `.page-header > .page-kicker`
+category label during rendering. Pages without breadcrumbs and labels inside
+examples retain their authored content.
 
 The shared sidebar links to the interactive Storybook catalog under Resources;
 the React page also introduces its docs, controls, and examples. These links use

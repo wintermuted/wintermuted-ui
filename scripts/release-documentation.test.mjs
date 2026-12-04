@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
-import { referenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { integratedReferences, referenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { attachShowcaseArchive, sealDocumentation } from "./release-documentation.mjs";
 
 test("sealing requires downloadable exact source artifacts and pins all documentation to the tagged revision", async (t) => {
@@ -37,6 +37,10 @@ test("sealing requires downloadable exact source artifacts and pins all document
     writeFileSync(join(output, entry.reference.file),
       `<html><body>${referenceHtml(entry, entry.reference.sections, identity)}<script src="./assets/example.js"></script></body></html>`);
   }
+  for (const guide of new Set(sourceCatalog.components.map(entry => entry.reference.guideFile))) {
+    writeFileSync(join(output, guide),
+      `<html><body><main>${integratedReferences(guide, sourceCatalog)}</main><script src="./assets/example.js"></script></body></html>`);
+  }
   const inspect = async (name, version) => ({ name, version, shasum: "a".repeat(40), integrity: "sha512-verified" });
   const pack = (directory) => {
     const project = directory.split("/").at(-1);
@@ -61,6 +65,11 @@ test("sealing requires downloadable exact source artifacts and pins all document
       assert.doesNotMatch(html, /storybook\/\?path=|Documentation: source|\/blob\/main\//);
       assert.ok(html.includes(`/blob/${sealed.sourceRevision}/packages/storybook/`));
       assert.ok(html.includes('<script src="./assets/example.js"></script>'));
+      const guide = readFileSync(join(output, entry.reference.guideFile), "utf8");
+      assert.match(guide, /Pinned Storybook source/);
+      assert.doesNotMatch(guide, /storybook\/\?path=|\/blob\/main\//);
+      assert.ok(guide.includes(`id="${entry.reference.anchor}" data-page-heading`));
+      assert.ok(guide.includes('<script src="./assets/example.js"></script>'));
     }
   }
   assert.doesNotMatch(files.get("agent-docs/react.md"), /\/blob\/main\//);

@@ -43,6 +43,9 @@ export async function sealDocumentation(root, {
   for (const entry of catalog.components.filter(entry => entry.reference)) {
     const html = readFileSync(resolve(output, entry.reference.file), "utf8");
     documents.set(entry.reference.file, replaceReferenceHtml(html, entry, identity));
+    const guide = entry.reference.guideFile;
+    const guideHtml = documents.get(guide) ?? readFileSync(resolve(output, guide), "utf8");
+    documents.set(guide, replaceReferenceHtml(guideHtml, entry, identity));
   }
   for (const [filename, content] of documents) {
     const path = resolve(output, filename);

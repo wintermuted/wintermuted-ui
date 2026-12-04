@@ -191,6 +191,11 @@ test("site navigation separates the homepage, documentation, examples, blog and 
     const navigation = document.querySelector('[aria-label="Site navigation"]');
     assert.deepEqual([...navigation.querySelectorAll("a")].map(link => link.textContent), ["Docs", "Examples", "Blog", "About"]);
     assert.equal(document.querySelector(".docs-topbar-brand").getAttribute("href"), "./index.html");
+    const mark = document.querySelector(".docs-topbar-brand-icon");
+    assert.equal(mark.getAttribute("src"), "/wintermuted-ui.svg");
+    assert.equal(mark.getAttribute("alt"), "");
+    assert.equal(mark.getAttribute("width"), "28");
+    assert.equal(mark.getAttribute("height"), "28");
     const npmLink = document.querySelector('.docs-topbar-actions a[aria-label="View @wintermuted/ui-theme on npm"]');
     assert.equal(npmLink.textContent, "npm", page.file);
     assert.equal(npmLink.href, "https://www.npmjs.com/package/@wintermuted/ui-theme", page.file);
@@ -224,6 +229,10 @@ test("site navigation separates the homepage, documentation, examples, blog and 
 test("homepage provides native examples, relative documentation links and shared inline icons before enhancement", () => {
   const dom = render("index.html");
   const document = dom.window.document;
+  const heroMark = document.querySelector(".home-hero .home-brand-mark");
+  assert.equal(heroMark.getAttribute("src"), "/wintermuted-ui.svg");
+  assert.equal(heroMark.getAttribute("alt"), "Wintermuted UI");
+  assert.equal(heroMark.getAttribute("width"), heroMark.getAttribute("height"));
   assert.equal(document.querySelector("[data-home-views]").hidden, true);
   assert.equal(document.querySelector(".home-copy .wm-btn-primary").textContent, "Get started");
   assert.equal(document.querySelector("[data-runtime-integrations]").dataset.prism, "true");
@@ -378,6 +387,9 @@ test("every registered source page expands its slots and retains its content", (
       if (!original.hasAttribute("class")) heading.removeAttribute("class");
     });
     const content = output.window.document.querySelector(selector).cloneNode(true);
+    if (content.querySelector(".docs-breadcrumbs")) {
+      source.window.document.querySelectorAll(".docs-main > .page-header > .page-kicker").forEach(kicker => kicker.remove());
+    }
     content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
     content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
     assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->/g, ""), page.file);
@@ -401,12 +413,12 @@ test("navigation renders active links, disclosure state and unlisted pages witho
   assert.deepEqual(site.navigation[0].items.slice(0, 3), ["docs.html", "installation.html", "usage.html"]);
   const componentSection = site.navigation.find(section => section.label === "Components");
   assert.ok(componentSection.items.some(item => item.label === "Inputs and Actions"));
-  assert.ok(componentSection.items.some(item => item.label === "References"));
+  assert.ok(!componentSection.items.some(item => item.label === "References"));
   for (const file of ["cards.html", "layout-topnav.html", "components.html", "reference-card.html"]) {
     const dom = render(file);
     const document = dom.window.document;
     const active = document.querySelectorAll(".docs-sidebar [aria-current=page]");
-    assert.equal(active.length, 1);
+    assert.equal(active.length, file.startsWith("reference-") ? 0 : 1);
     if (active.length) assert.equal(active[0].getAttribute("href"), `./${file}`);
     const disclosure = document.querySelector('[data-page="layout-topnav.html"]').closest(".docs-nav-disclosure");
     assert.equal(disclosure.open, file === "layout-topnav.html");
@@ -422,9 +434,7 @@ test("navigation renders active links, disclosure state and unlisted pages witho
     assert.equal(document.querySelector('label[for="docs-nav-query"]'), null);
     assert.equal(filter.getAttribute("placeholder"), "Filter pages");
     assert.equal(filter.getAttribute("aria-label"), "Filter pages");
-    const references = document.querySelector('[data-page="reference-card.html"]').closest(".docs-nav-disclosure");
-    assert.equal(references.open, file === "reference-card.html");
-    assert.equal(references.classList.contains("has-active"), references.open);
+    assert.equal(document.querySelector('[data-page="reference-card.html"]'), null);
     assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 1);
     assert.equal(document.querySelectorAll('[data-page^="layout-example-"]').length, 0);
     dom.window.close();
@@ -474,6 +484,23 @@ test("introduction section headings reuse the sidebar icons without JavaScript",
   dom.window.close();
 });
 
+test("page kickers remain authored when breadcrumbs do not replace them", () => {
+  for (const file of ["index.html", "docs.html", "cards.html"]) {
+    const source = readPage(file).replace("</main>",
+      '<section data-demo><span class="page-kicker">Example label</span></section></main>');
+    const authored = new JSDOM(source);
+    const rendered = new JSDOM(renderPage(source, file, site));
+    const document = rendered.window.document;
+    const selector = ".docs-main > .page-header > .page-kicker";
+    assert.equal(document.querySelectorAll(selector).length,
+      document.querySelector(".docs-breadcrumbs") ? 0 : authored.window.document.querySelectorAll(selector).length,
+      file);
+    assert.equal(document.querySelector("[data-demo] .page-kicker").textContent, "Example label");
+    authored.window.close();
+    rendered.window.close();
+  }
+});
+
 test("nested pages render linked breadcrumb ancestry from their navigation hierarchy", () => {
   const cases = [
     ["navigation.html", ["Docs", "Components", "Navigation and Structure", "Navigation"]],
@@ -484,13 +511,15 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     ["projects.html", ["Examples", "Project Gallery"]],
     ["recipes.html", ["Examples", "Composition Recipes"]],
     ["architecture.html", ["About", "Architecture"]],
-    ["react.html", ["Docs", "Foundations", "React Components"]],
+    ["react.html", ["Docs", "Foundations", "React Integration"]],
   ];
   for (const [file, labels] of cases) {
     const dom = render(file);
     const document = dom.window.document;
     const trail = document.querySelector('.docs-main > nav[aria-label="Breadcrumb"]');
     assert.ok(trail.classList.contains("wm-breadcrumbs"));
+    assert.equal(document.querySelector(".docs-main > .page-header > .page-kicker"), null,
+      `${file}: breadcrumbs replace the redundant category kicker`);
     assert.equal(document.querySelector(".docs-main").firstElementChild, trail);
     assert.deepEqual([...trail.querySelectorAll("li")].map(item => item.textContent), labels);
     assert.equal(trail.querySelectorAll('[aria-current="page"]').length, 1);

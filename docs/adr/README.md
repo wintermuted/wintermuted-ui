@@ -76,3 +76,4 @@ from local Git history, not inferred approval dates.
 | [0013](0013-framework-neutral-runtime-adapters.md) | Proposed | This change | Isolate framework-neutral runtime adapters with npm and standalone delivery |
 | [0014](0014-optional-react-runtime-transports.md) | Proposed | This change | Isolate optional React runtimes with external and bundled ESM |
 | [0015](0015-unified-component-reference-pilots.md) | Proposed | This change | Generate unified component reference pilots from the existing catalog |
+| [0016](0016-integrated-component-documentation.md) | Proposed | This change | Include React contracts in the HTML/CSS component guides |

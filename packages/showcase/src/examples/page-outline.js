@@ -17,7 +17,7 @@ export function updatePageOutline(document) {
   const main = document.querySelector(".docs-main");
   if (!main || !main.closest(".docs-shell") || main.closest(".docs-shell-home")) return;
   const headings = [...main.querySelectorAll(headingSelector)].filter(heading =>
-    !heading.closest("[hidden], [data-demo], .component-demo, dialog, [role=dialog]") &&
+    !heading.closest("[hidden], [data-demo], .component-demo, .reference-example, dialog, [role=dialog]") &&
     headingText(heading)
   );
   const usedIds = new Set([...document.querySelectorAll("[id]")].map(node => node.id));
@@ -63,19 +63,28 @@ export function updatePageOutline(document) {
     main.before(rail);
   }
   const list = rail.querySelector(".docs-outline-links");
-  const entries = headings.map(heading => ({
-    href: `#${encodeURIComponent(heading.id)}`,
-    text: headingText(heading),
-  }));
+  const ancestors = [];
+  const entries = headings.map(heading => {
+    const level = Number(heading.tagName.slice(1));
+    while (ancestors.length && ancestors.at(-1) >= level) ancestors.pop();
+    const depth = ancestors.length;
+    ancestors.push(level);
+    return {
+      href: `#${encodeURIComponent(heading.id)}`,
+      text: headingText(heading),
+      depth: String(depth),
+    };
+  });
   const current = [...list.children];
   if (current.length === entries.length && entries.every((entry, index) =>
     current[index].firstElementChild?.getAttribute("href") === entry.href &&
-    current[index].textContent === entry.text
+    current[index].textContent === entry.text &&
+    current[index].style.getPropertyValue("--docs-outline-depth") === entry.depth
   )) return;
   const retained = new Map(current.map(item => [item.firstElementChild.getAttribute("href"), item]));
   const focusedLink = list.contains(document.activeElement) ? document.activeElement : null;
   let next = list.firstElementChild;
-  for (const { href, text } of entries) {
+  for (const { href, text, depth } of entries) {
     let item = retained.get(href);
     if (!item) {
       item = document.createElement("li");
@@ -85,6 +94,7 @@ export function updatePageOutline(document) {
       item.append(link);
     }
     if (item.textContent !== text) item.firstElementChild.textContent = text;
+    item.style.setProperty("--docs-outline-depth", depth);
     if (item !== next) list.insertBefore(item, next);
     next = item.nextElementSibling;
     retained.delete(href);

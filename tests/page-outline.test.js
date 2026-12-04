@@ -14,6 +14,7 @@ test("outlines preserve authored fragments, reserve all IDs, and leave examples 
       <div class="component-demo"><h3>Not a section</h3></div></section>
     <section class="react-doc-section"><h2>React section</h2><div><h2>Demo heading</h2></div></section>
     <section hidden><h2 data-page-heading>Hidden section</h2></section>
+    <div class="reference-example"><h2 data-page-heading>React specimen heading</h2></div>
     <h2>日本語</h2>
   </main></div>`);
   try {
@@ -30,6 +31,7 @@ test("outlines preserve authored fragments, reserve all IDs, and leave examples 
     assert.equal(document.querySelector(".component-demo h3").hasAttribute("id"), false);
     assert.equal(document.querySelector(".react-doc-section div h2").hasAttribute("id"), false);
     assert.equal(document.querySelector("[hidden] h2").hasAttribute("id"), false);
+    assert.equal(document.querySelector(".reference-example h2").hasAttribute("id"), false);
     const html = document.body.innerHTML, link = outline.querySelector("a");
     updatePageOutline(document);
     assert.equal(document.body.innerHTML, html);
@@ -46,6 +48,39 @@ test("outlines preserve authored fragments, reserve all IDs, and leave examples 
     added.remove();
     updatePageOutline(document);
     assert.equal(document.querySelectorAll("[data-page-outline] a").length, headings.length);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("outline indentation follows heading ancestry and refreshes without replacing links", () => {
+  const dom = new JSDOM(`<div class="docs-shell"><main class="docs-main">
+    <header class="page-header"><h1>Guide</h1></header>
+    <h2>Section</h2><h3 data-page-heading>Subsection</h3>
+    <h5 data-page-heading>Skipped level</h5><h3 data-page-heading>Peer subsection</h3>
+    <h2>Next section</h2>
+  </main></div>`);
+  try {
+    const { document } = dom.window;
+    const depths = () => [...document.querySelectorAll(".docs-outline-links > li")]
+      .map(item => item.style.getPropertyValue("--docs-outline-depth"));
+    updatePageOutline(document);
+    assert.deepEqual(depths(), ["0", "1", "2", "3", "2", "1"]);
+    const link = document.querySelector('.docs-outline-link[href="#subsection"]');
+    link.focus();
+    const section = document.querySelector("#section");
+    const replacement = document.createElement("h3");
+    replacement.id = section.id;
+    replacement.dataset.pageHeading = "";
+    replacement.textContent = "Section";
+    section.replaceWith(replacement);
+    updatePageOutline(document);
+    assert.deepEqual(depths(), ["0", "1", "1", "2", "1", "1"]);
+    assert.equal(document.querySelector('.docs-outline-link[href="#subsection"]'), link);
+    assert.equal(document.activeElement, link);
+    const html = document.body.innerHTML;
+    updatePageOutline(document);
+    assert.equal(document.body.innerHTML, html);
   } finally {
     dom.window.close();
   }

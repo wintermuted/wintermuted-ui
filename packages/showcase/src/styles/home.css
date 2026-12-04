@@ -37,6 +37,7 @@
 }
 
 .home-lead { font-size: 1.05rem; max-width: 49ch; color: var(--wm-color-text-secondary); }
+.home-brand-mark { display: block; width: 6rem; height: 6rem; }
 .home-caption { font-size: var(--wm-text-sm); color: var(--wm-color-text-secondary); }
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--wm-space-3); }
 .home-install { display: grid; gap: var(--wm-space-2); width: 100%; max-width: 36rem; }
