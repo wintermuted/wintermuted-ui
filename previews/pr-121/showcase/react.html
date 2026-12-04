@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>React Integration | Wintermuted UI Library Docs</title>
-  <script type="module" crossorigin src="./assets/react-DNNKiq4l.js"></script>
+  <script type="module" crossorigin src="./assets/react-CxEciCF2.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="./assets/page-outline-MArm_mH5.js">
+  <link rel="modulepreload" crossorigin href="./assets/page-outline-B7kGkuh8.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
   <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-C3cWAN_r.js">
   <link rel="modulepreload" crossorigin href="./assets/client-CtRO7now.js">
-  <link rel="modulepreload" crossorigin href="./assets/component-reference-B3RA70V-.js">
+  <link rel="modulepreload" crossorigin href="./assets/component-reference-0AEInaPq.js">
   <link rel="modulepreload" crossorigin href="./assets/utils-BhZXO4KH.js">
   <link rel="modulepreload" crossorigin href="./assets/Button-Dee2xO3U.js">
   <link rel="modulepreload" crossorigin href="./assets/Accordion-CFyRiThg.js">
@@ -31,7 +31,7 @@
   <link rel="modulepreload" crossorigin href="./assets/Toast-C_OhIUaI.js">
   <link rel="modulepreload" crossorigin href="./assets/Table-CcsjPD9j.js">
   <link rel="modulepreload" crossorigin href="./assets/Tabs-DFm6FfEn.js">
-  <link rel="modulepreload" crossorigin href="./assets/ThemeSelect-D2emSp-8.js">
+  <link rel="modulepreload" crossorigin href="./assets/ThemeExample-DmeymIhx.js">
   <link rel="modulepreload" crossorigin href="./assets/Tooltip-DRkjDtIv.js">
   <link rel="modulepreload" crossorigin href="./assets/LanguageSelector-Fw65xXQi.js">
   <link rel="modulepreload" crossorigin href="./assets/FilterPanel-BtLr9AxM.js">
@@ -252,17 +252,18 @@ import &quot;@wintermuted/ui-theme/index.css&quot;;</code></pre>
 <p>Required peers: <code>react: ^18.3.0 || ^19.0.0</code>, <code>react-dom: ^18.3.0 || ^19.0.0</code>.</p></section>
 <section id="react-theme-provider-examples"><h4 id="react-theme-provider-heading-2" data-page-heading="" aria-label="Runnable HTML and React examples" data-docs-heading="Runnable HTML and React examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-2" aria-label="Link to Runnable HTML and React examples">#</a>Runnable HTML and React examples</h4>
 <p>ThemeProvider is context-only: it renders no element or visual styling. This composition demonstrates it through ThemeSelect and useTheme. Theme changes affect the document and its saved showcase preference.</p>
+<p>The integrated React guide shares its page-level ThemeProvider with this example. The standalone source below includes a provider for use on its own.</p>
 <div class="reference-example" data-reference-example="ThemeExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React from &quot;react&quot;;
 import { ThemeProvider, ThemeSelect, useTheme } from &quot;@wintermuted/ui-react&quot;;
 
-function Preference() {
+export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
   return &lt;&gt;&lt;ThemeSelect label=&quot;Reference appearance&quot; /&gt;&lt;p&gt;Preference: {preference}. Resolved: {resolvedTheme}.&lt;/p&gt;&lt;/&gt;;
 }
 
 export default function ThemeExample() {
-  return &lt;ThemeProvider storageKey=&quot;wm-showcase-theme&quot;&gt;&lt;Preference /&gt;&lt;/ThemeProvider&gt;;
+  return &lt;ThemeProvider storageKey=&quot;wm-showcase-theme&quot;&gt;&lt;ThemePreference /&gt;&lt;/ThemeProvider&gt;;
 }</code></pre>
 <p><a href="react.html">Theme initialization and context examples (React)</a></p></section>
 <section id="react-theme-provider-reference-3"><h4 id="react-theme-provider-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -271,8 +272,8 @@ export default function ThemeExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for ThemeProvider</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>storageKey</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-theme-provider-reference-4"><h4 id="react-theme-provider-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>ThemeProvider is context-only and renders no DOM element, className or own CSS. ThemeSelect uses field.css through its FieldGroup/Select composition and preserves native select styling props. Theme changes apply document-level tokens.</p></section>
 <section id="react-theme-provider-reference-5"><h4 id="react-theme-provider-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>
@@ -311,8 +312,8 @@ import &quot;@wintermuted/ui-theme/styles/components/field.css&quot;;</code></pr
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.SelectHTMLAttributes&lt;HTMLSelectElement&gt;, &quot;value&quot; | &quot;defaultValue&quot; | &quot;onChange&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-theme-select-reference-4"><h4 id="react-theme-select-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-select-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>ThemeProvider is context-only and renders no DOM element, className or own CSS. ThemeSelect uses field.css through its FieldGroup/Select composition and preserves native select styling props. Theme changes apply document-level tokens.</p></section>
 <section id="react-theme-select-reference-5"><h4 id="react-theme-select-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-select-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

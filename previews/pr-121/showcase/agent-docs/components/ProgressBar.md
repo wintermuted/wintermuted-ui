@@ -2,7 +2,7 @@
 
 # ProgressBar
 
-Documentation: source. Source revision: `29202e7615947ee26a6517fbbf92ac220138d26f`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `bac1d3dd772cab98403547dfc0b2b56e2dcebf15`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -79,9 +79,9 @@ Inherited/delegated types: `React.ProgressHTMLAttributes<HTMLProgressElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/29202e7615947ee26a6517fbbf92ac220138d26f/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/bac1d3dd772cab98403547dfc0b2b56e2dcebf15/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
