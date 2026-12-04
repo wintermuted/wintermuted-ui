@@ -23,20 +23,34 @@ against the existing compiled showcase to cover initialization and token styling
 
 `templates.html` is the documentation section for ready-to-use whole-page
 compositions, distinct from component primitives and React workflow recipes.
-`template-page-shell.html` starts it with one framework-neutral landing page.
+`template-page-shell.html` starts it with one landing page in HTML and React.
+The overview names each template by its use case and displays a light/dark
+screenshot. Like a template gallery, each entry groups its name, intended use,
+visual preview, and separate HTML/React source and live-preview links. Both
+formats open standalone pages in a new tab or window.
+The checked-in `public/templates/landing-light.png` and `landing-dark.png` images
+are actual 1280x800 Chromium captures of the default standalone preview with
+`theme=light` and `theme=dark`, not visual-test baselines. Refresh these documentation
+images when the template changes; retain the complete page and use the same viewport.
 `template-preview-landing.html` mounts the shared `src/examples/page-templates/landing.html`
-and CSS at real viewport size; use `footer=sticky`, `content=long`, `header=off`,
+and `template-preview-landing-react.html` renders the shared `LandingPage.tsx`.
+Both use the same `landing.css` at real viewport size; use `footer=sticky`, `content=long`, `header=off`,
 and `theme=light|dark` query parameters to compare variants. The embedded preview
 tracks the documentation theme. These query controls belong to the showcase,
 not the copied application layout.
 
 `docs/page-templates.md` owns the integration guide. Its source markers expand
 the same HTML/CSS into `agent-docs/page-templates.md`, so no-JavaScript readers
-can copy the full composition. Keep future templates in this section with
-registered standalone previews, shared copyable source, and focused browser
+can copy the full HTML, React TSX, and CSS sources. `LandingPage` lives in the application
+examples, not a package export. It uses native anchors and disclosure; no extra
+React component package is necessary. Storybook's **Templates / Landing page**
+imports that same React module and CSS with default, sticky-footer, and headerless
+stories. Keep future templates in this section with matching HTML/React
+implementations, registered standalone previews, shared copyable source, and focused browser
 checks. No new public CSS utility or React component is involved.
 Run `node --test browser-tests/page-templates.test.js` for intrinsic height,
-natural scrolling, footer variants, keyboard access, and theme propagation.
+natural scrolling, footer variants, keyboard access, source copying, HTML/React
+semantic parity, gallery screenshots, and theme propagation.
 
 ## Agent-readable documentation
 

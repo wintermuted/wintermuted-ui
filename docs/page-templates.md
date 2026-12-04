@@ -1,6 +1,6 @@
 # Web page / App Templates
 
-Copy complete page compositions built on the existing CSS theme. These are
+Copy complete page compositions in HTML or React built on the existing CSS theme. These are
 application examples, not additional package exports or a new framework.
 The [template section](../packages/showcase/src/pages/templates/templates.html)
 starts with one reusable page shell and landing page; additional page/app
@@ -9,10 +9,16 @@ templates can use the same preview and source structure.
 ## Page shell and landing page
 
 Open the [runnable guide](../packages/showcase/src/pages/templates/page-shell.html)
-or [full-page preview](../packages/showcase/src/pages/templates/landing-preview.html).
+or the full-page [HTML preview](../packages/showcase/src/pages/templates/landing-preview.html)
+and [React preview](../packages/showcase/src/pages/templates/landing-react-preview.html).
 The guide links to normal-flow, sticky-footer, and headerless variants.
+Its **Open HTML template (new window)** and **Open React template (new window)** links open the complete standalone page
+without documentation navigation or an embedded frame. Browsers may use a new tab.
+The overview's **Landing page** card includes light/dark screenshots and identifies
+its intended uses: personal sites, product introductions, and small app homepages.
 Expand the preview's native page notes to exercise long content.
-The sources below are the same HTML and CSS used by those previews.
+Each overview entry offers separate HTML and React live previews and source links.
+The sources below are the same HTML, React TSX, and shared CSS used by those previews.
 
 Install `@wintermuted/ui-theme` and load CSS through your application bundler:
 
@@ -47,12 +53,42 @@ Here `./theme/index.css` means a locally served copy of the theme package's
 The aggregate theme supplies the border-box reset and zero body margin.
 Replace sample text and documentation links with your own routes.
 The header and page notes are optional; remove them without replacing the shell.
-Keep one main landmark and unique IDs. In React, use the same native structure
-with `className`, loading the same CSS once; no new React wrapper is required.
+Keep one main landmark and unique IDs.
 
 ### HTML
 
 <!-- page-template-source: html -->
+
+### React: LandingPage.tsx
+
+Install React, React DOM, and `@wintermuted/ui-theme` in a bundler-based React app.
+Copy `LandingPage.tsx` and `landing.css` alongside your app entry.
+No core React component package is required: this composition uses semantic
+native elements and theme CSS, including a real anchor for the primary action.
+
+Use the document metadata above and `<div id="root"></div>` in the body.
+Then mount the component:
+
+```tsx
+import { createRoot } from "react-dom/client";
+import "@wintermuted/ui-theme/index.css";
+import "./landing.css";
+import { LandingPage } from "./LandingPage";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing #root element.");
+createRoot(root).render(<LandingPage />);
+```
+
+<!-- page-template-source: react -->
+
+`showHeader` defaults to `true`; `stickyFooter` and `longContent` default to
+`false`. They are application-owned example props, not a new library API.
+`longContent` sets the initial disclosure state; users can still toggle the
+native details. For instance, `<LandingPage stickyFooter longContent />` uses
+the scroll-sticky footer and starts with expanded page notes. The HTML version
+uses the corresponding class, optional header, and native `open` attribute.
+Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
 

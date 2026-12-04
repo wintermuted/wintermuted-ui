@@ -2,23 +2,46 @@
 <html lang="en">
   <head>
     <!-- site:head -->
+    <link rel="stylesheet" href="/styles/page-templates.css">
   </head>
   <body>
     <!-- site:docs-open -->
     <main class="docs-main">
       <header class="page-header">
         <h1 class="page-title">Web page / App Templates</h1>
-        <p class="page-lead">Start with a working page, not an empty canvas.
-          Copy framework-neutral HTML and application CSS built on Wintermuted primitives.</p>
+        <p class="page-lead">Ready-to-use page layouts in HTML and React.
+          Find a starting point, preview the complete page, and copy the implementation
+          that fits your app.</p>
       </header>
-      <div class="component-index">
-        <a class="component-card" href="./template-page-shell.html">
-          <h2>Page shell and landing page</h2>
-          <p>Optional header, a growing main region, and a footer. Fill short
-            pages without artificial scrolling; let longer content scroll naturally.</p>
-          <span>Preview and copy the template &rarr;</span>
-        </a>
-      </div>
+      <section class="component-index page-template-gallery" aria-label="Available templates">
+        <article class="component-card page-template-card">
+          <h2><a href="./template-page-shell.html">Landing page</a></h2>
+          <p>For personal sites, product introductions, and small app homepages.</p>
+          <a class="page-template-thumbnail" href="./template-preview-landing.html"
+            target="_blank" rel="noopener noreferrer" aria-label="Open HTML landing page preview (new window)">
+            <img class="page-template-image-light" src="/templates/landing-light.png"
+              width="1280" height="800" decoding="async"
+              alt="Landing page with top navigation, a large introduction, a primary action, and a bottom-aligned footer.">
+            <img class="page-template-image-dark" src="/templates/landing-dark.png"
+              width="1280" height="800" decoding="async"
+              alt="Landing page with top navigation, a large introduction, a primary action, and a bottom-aligned footer.">
+          </a>
+          <p>Start with an optional header, a hero that fills the remaining space,
+            and a footer. Choose normal-flow or scroll-sticky footer behavior.</p>
+          <ul class="page-template-formats" aria-label="Landing page implementations">
+            <li><strong>HTML</strong>
+              <a href="./template-preview-landing.html" target="_blank" rel="noopener noreferrer"
+                aria-label="Live preview: HTML landing page (new window)">Live preview</a>
+              <a href="./template-page-shell.html#html-template">HTML source</a></li>
+            <li><strong>React</strong>
+              <a href="./template-preview-landing-react.html" target="_blank" rel="noopener noreferrer"
+                aria-label="Live preview: React landing page (new window)">Live preview</a>
+              <a href="./template-page-shell.html#react-template">React source</a></li>
+          </ul>
+          <p class="page-template-window-note">Live previews open in a new tab or window.
+            Both implementations share the same layout and application CSS.</p>
+        </article>
+      </section>
       <section class="docs-section">
         <h2 class="section-title">Choose the right starting point</h2>
         <p>Templates compose a complete page. <a href="./layout.html">Layout primitives</a>
@@ -28,8 +51,8 @@
           <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/starters/README.md">consumer starters</a>.</p>
         <p>These are copyable application examples, not additional package exports.
           Keep routing, content, theme preference, and data in your application.
-          This section starts with one page shell; future page and app templates can follow
-          the same preview, source, and accessibility structure.</p>
+          Each template includes matching HTML and React implementations, shared styling,
+          and standalone previews. This collection starts with the landing page.</p>
       </section>
     </main>
     <!-- site:docs-close -->

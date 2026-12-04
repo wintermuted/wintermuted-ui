@@ -72,8 +72,10 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
   });
   const pageTemplateSource = read("docs/page-templates.md").replace(/<!-- page-template-source: (\w+) -->/g, (_, name) => {
-    assert.ok(["html", "css"].includes(name), `Unknown page template source: ${name}`);
-    return `\`\`\`${name}\n${read(`packages/showcase/src/examples/page-templates/landing.${name}`).trim()}\n\`\`\``;
+    const sources = { html: ["html", "landing.html"], css: ["css", "landing.css"], react: ["tsx", "LandingPage.tsx"] };
+    assert.ok(Object.hasOwn(sources, name), `Unknown page template source: ${name}`);
+    const [language, filename] = sources[name];
+    return `\`\`\`${language}\n${read(`packages/showcase/src/examples/page-templates/${filename}`).trim()}\n\`\`\``;
   });
   for (const [name, source] of guides) {
     const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource
@@ -89,6 +91,7 @@ export function agentDocumentation(root = repositoryRoot, identity) {
       "packages/showcase/src/pages/templates/templates.html": "../templates.html",
       "packages/showcase/src/pages/templates/page-shell.html": "../template-page-shell.html",
       "packages/showcase/src/pages/templates/landing-preview.html": "../template-preview-landing.html",
+      "packages/showcase/src/pages/templates/landing-react-preview.html": "../template-preview-landing-react.html",
     } : {};
     files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }

@@ -45,13 +45,13 @@
         "cache": false
       },
       "build": {
-        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*"],
+        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*", "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*"],
         "command": "storybook build --output-dir ../../dist/packages/storybook --disable-telemetry",
         "options": { "cwd": "packages/storybook" },
         "outputs": ["{workspaceRoot}/dist/packages/storybook"]
       },
       "typecheck": {
-        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*"],
+        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*", "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*"],
         "command": "tsc --project packages/storybook/tsconfig.json --noEmit"
       }
     }

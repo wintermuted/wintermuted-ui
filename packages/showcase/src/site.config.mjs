@@ -40,6 +40,7 @@ export const site = {
     { file: "templates.html", source: "templates/templates.html", label: "Web page / App Templates" },
     { file: "template-page-shell.html", source: "templates/page-shell.html", label: "Page Shell and Landing Page" },
     { file: "template-preview-landing.html", source: "templates/landing-preview.html", label: "Landing Page Preview", layout: "standalone", profile: "standalone" },
+    { file: "template-preview-landing-react.html", source: "templates/landing-react-preview.html", label: "React Landing Page Preview", layout: "standalone", profile: "standalone" },
     { file: "direction-contrast.html", source: "foundations/direction-contrast.html", label: "Direction and Contrast", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },

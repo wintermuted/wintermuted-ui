@@ -1,23 +1,21 @@
 import html from "./page-templates/landing.html?raw";
 import css from "./page-templates/landing.css?raw";
+import react from "./page-templates/LandingPage.tsx?raw";
+import { applyPreviewTheme, previewOptions } from "./page-templates/preview-options.js";
 
 const preview = document.getElementById("landing-preview");
 if (preview) {
   preview.innerHTML = html;
-  const params = new URLSearchParams(location.search);
-  if (params.get("footer") === "sticky") {
+  const options = previewOptions();
+  if (options.stickyFooter) {
     preview.querySelector("footer").classList.add("wm-sticky-bottom");
   }
-  if (params.get("header") === "off") preview.querySelector("header").remove();
-  if (params.get("content") === "long") preview.querySelector("details").open = true;
-  const appearance = params.get("theme");
-  if (appearance === "light" || appearance === "dark") {
-    document.documentElement.dataset.theme = appearance;
-    document.documentElement.style.colorScheme = appearance;
-  }
+  if (!options.showHeader) preview.querySelector("header").remove();
+  if (options.longContent) preview.querySelector("details").open = true;
+  applyPreviewTheme(options.theme);
 }
 
-for (const [id, source] of Object.entries({ "landing-html-source": html, "landing-css-source": css })) {
+for (const [id, source] of Object.entries({ "landing-html-source": html, "landing-css-source": css, "landing-react-source": react })) {
   const target = document.getElementById(id);
   if (target) target.textContent = source.trim();
 }

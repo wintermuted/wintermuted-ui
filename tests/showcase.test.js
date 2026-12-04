@@ -28,6 +28,12 @@ test("page templates are discoverable and their previews stay local to each docu
   try {
     const document = dom.window.document;
     assert.equal(document.querySelector('.docs-sidebar a[href="./template-page-shell.html"]').getAttribute("aria-current"), "page");
+    for (const filename of ["template-preview-landing.html", "template-preview-landing-react.html"]) {
+      const standalone = document.querySelector(`.docs-main a[target="_blank"][href="./${filename}"]`);
+      assert.match(standalone.textContent, /new window/);
+      assert.equal(standalone.rel, "noopener noreferrer");
+      assert.equal(site.pages.find(page => page.file === filename).layout, "standalone");
+    }
     const preview = document.querySelector("iframe[data-template-preview]");
     assert.ok(preview.title);
     for (const node of [preview, ...document.querySelectorAll('.docs-main a[href^="./template-preview-"]')]) {
@@ -392,7 +398,7 @@ test("every registered source page expands its slots and retains its content", (
     const source = new JSDOM(readPage(page.file));
     const output = render(page.file);
     const docs = (page.layout ?? "docs") !== "standalone";
-    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview";
+    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview, body > #landing-react-preview";
     const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
     output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
       if (!heading.hasAttribute("data-docs-heading")) return;

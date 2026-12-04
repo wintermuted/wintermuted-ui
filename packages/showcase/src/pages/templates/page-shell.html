@@ -24,6 +24,12 @@
         <h2 class="section-title">Try the full page</h2>
         <p>Open a preview at your actual viewport size. Expand its page notes to add
           real content, or shorten the window. No height is fixed and no overflow is hidden.</p>
+        <p><a class="wm-btn wm-btn-primary" href="./template-preview-landing.html"
+          target="_blank" rel="noopener noreferrer">Open HTML template (new window)</a>
+          <a class="wm-btn wm-btn-secondary" href="./template-preview-landing-react.html"
+          target="_blank" rel="noopener noreferrer">Open React template (new window)</a></p>
+        <p>The standalone page shows only the complete template, without documentation navigation
+          or an embedded frame. Your browser may open it in a new tab instead of a window.</p>
         <ul>
           <li><a href="./template-preview-landing.html">Bottom-aligned footer</a>: at the bottom
             on short pages; after the content on long pages.</li>
@@ -72,9 +78,34 @@ import "./landing.css";</code></pre>
         <p>Replace the sample copy and relative documentation links with your own routes.
           Remove the optional header or notes block without changing the layout.
           Only one main landmark and one instance of these example IDs belong in a document.</p>
-        <h3>HTML</h3>
+        <h3 id="html-template">HTML template</h3>
         <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
           <pre class="code-block" tabindex="0" role="region" aria-label="Landing page HTML"><code class="language-html" id="landing-html-source"></code></pre>
+        </div>
+        <h3 id="react-template">React template</h3>
+        <p>Copy <code>LandingPage.tsx</code> and the same <code>landing.css</code> into your React app.
+          Install React, React DOM, and <code>@wintermuted/ui-theme</code>; no extra template package
+          or core React component package is required for this native-element composition.</p>
+        <p>In a bundler-based React app, mount it inside <code>&lt;div id="root"&gt;&lt;/div&gt;</code>
+          in your HTML document. Keep the same document metadata and normal-flow root as the HTML version.</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="React landing page entry point"><code class="language-tsx">import { createRoot } from "react-dom/client";
+import "@wintermuted/ui-theme/index.css";
+import "./landing.css";
+import { LandingPage } from "./LandingPage";
+
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing #root element.");
+createRoot(root).render(&lt;LandingPage /&gt;);</code></pre>
+        </div>
+        <p>The application-owned component accepts <code>showHeader</code>,
+          <code>stickyFooter</code>, and <code>longContent</code> (initial notes disclosure).
+          These mirror the HTML variants; they are not public library props.
+          For example, <code>&lt;LandingPage stickyFooter longContent /&gt;</code> starts with
+          an expanded page and a scroll-sticky footer. Native links and disclosure keep their
+          browser behavior in both versions.</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page React TSX"><code class="language-tsx" id="landing-react-source"></code></pre>
         </div>
         <h3>Application CSS: landing.css</h3>
         <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
@@ -98,8 +129,8 @@ import "./landing.css";</code></pre>
           <code>wm-app-nav</code> the wrapping navigation, and <code>wm-btn</code> the link treatment.
           The <code>landing-page*</code> classes are application-owned example CSS, not new public utilities.
           Use <a href="./layout-app-shell.html">app-shell primitives</a> for other compositions.</p>
-        <p>In React, use the same semantic structure with <code>className</code> and keep this CSS in
-          your application. No wrapper component is required. Theme switching, persistence, pre-CSS
+        <p>The HTML and React templates share semantic structure, tokens, and application CSS.
+          Theme switching, persistence, pre-CSS
           initialization, SSR, and CSP follow the <a href="./agent-docs/theming.md">existing theme guide</a>.
           Verify desktop/mobile, short heights, long translated content, text enlargement, skip-link
           focus, and footer visibility in both appearances.</p>

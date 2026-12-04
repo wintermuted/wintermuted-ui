@@ -5,3 +5,58 @@
   border: 1px solid var(--wm-color-border);
   border-radius: var(--wm-radius-xs);
 }
+
+.page-template-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.page-template-card {
+  min-inline-size: 0;
+  max-inline-size: 42rem;
+}
+
+.page-template-card h2 {
+  margin-block: 0 var(--wm-space-3);
+  font-size: 1.25rem;
+}
+
+.page-template-thumbnail {
+  display: block;
+  margin-block: var(--wm-space-4);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-xs);
+}
+
+.page-template-thumbnail img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: inherit;
+}
+
+:root:not([data-theme="dark"]) .page-template-image-dark,
+:root[data-theme="dark"] .page-template-image-light {
+  display: none;
+}
+
+.page-template-formats {
+  display: grid;
+  gap: var(--wm-space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.page-template-formats li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--wm-space-3) var(--wm-space-4);
+}
+
+.page-template-formats strong {
+  min-inline-size: 4rem;
+}
+
+.page-template-card .page-template-window-note {
+  color: var(--wm-color-text-muted);
+}
