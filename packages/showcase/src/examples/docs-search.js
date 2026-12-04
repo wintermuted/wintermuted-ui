@@ -169,7 +169,8 @@ export function initDocsSearch(document, window) {
         article && typeof article.title === "string" && typeof article.headings === "string"
         && typeof article.section === "string" && article.section.trim()
         && typeof article.icon === "string" && Object.hasOwn(navigationIcons, article.icon)
-        && typeof article.text === "string" && /^\.\/[a-z0-9-]+\.html$/.test(article.url))) {
+        && typeof article.text === "string"
+        && /^\.\/(?:[a-z0-9-]+\.html(?:#[\w-]+)?|agent-docs\/(?:theme|customization|recipes\/[a-z0-9-]+)\.md)$/.test(article.url))) {
         throw new Error("Invalid documentation index");
       }
       articles = prepareArticles(data);

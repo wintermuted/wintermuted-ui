@@ -63,3 +63,28 @@ Existing non-pilot documentation and runtime APIs are unchanged.
 - [Complementary showcase and Storybook](0006-complementary-showcase-and-storybook.md)
 
 This records source-generation strategy, not npm publication or deployment.
+
+## Addendum: version-local search data (2026-12-04)
+
+The later all-component reference rollout and global article search retain this
+decision's catalog/parser and shared reference renderer. Extend that existing
+`docs-search.mjs` generator rather than introduce another index or ranking/UI
+implementation. Registered article HTML is expanded before extraction, and every
+catalog component contributes one HTML reference record with canonical import
+metadata. Generated leaf recipes and theme/customization guidance supplement
+HTML; canonical CSS supplies searchable token names. Markdown component twins,
+aggregate recipe copies, shared navigation, standalone previews and contributor
+operations are excluded rather than crawled.
+
+Keep the existing array endpoint compatible. An additive schema-versioned
+sidecar binds its exact hash and measured sizes to the existing source/release
+identity. Validate required fields, unique stable identities, local destinations
+and fragments; sort deterministically and fail on malformed or oversized output.
+The [showcase data contract](../../packages/showcase/README.md#static-search-data-contract)
+records the schema, inclusion rules and measured budget rationale.
+
+Development and static emission use one generator. Release sealing regenerates
+only the newly prepared source copy with verified release identity, then normal
+immutable archive attachment/import rules apply. Historical archives are not
+reconstructed or modified. This addendum concerns data guarantees only; it does
+not add search UI, change ranking or claim publication from manifest versions.

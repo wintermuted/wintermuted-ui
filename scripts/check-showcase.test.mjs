@@ -8,6 +8,7 @@ import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 import { checkShowcase } from "./check-showcase.mjs";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
+import { documentationSearchAssets } from "../packages/showcase/src/templates/docs-search.mjs";
 
 function fixture(t) {
   const output = mkdtempSync(resolve(tmpdir(), "wintermuted-showcase-"));
@@ -16,6 +17,9 @@ function fixture(t) {
     const path = resolve(output, filename);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
+  }
+  for (const [filename, content] of documentationSearchAssets(site, resolve("packages/showcase/src/pages"))) {
+    writeFileSync(resolve(output, filename), content);
   }
   for (const page of site.pages) {
     const docs = (page.layout ?? "docs") !== "standalone";
@@ -55,6 +59,17 @@ test("showcase output rejects missing or stale agent documentation", (t) => {
   assert.throws(() => checkShowcase(output), /stale agent documentation/);
   rmSync(component);
   assert.throws(() => checkShowcase(output), /ENOENT/);
+});
+
+test("showcase output rejects stale search payloads or identity metadata", (t) => {
+  const output = fixture(t);
+  for (const filename of ["search-index.json", "search-index.meta.json"]) {
+    const path = resolve(output, filename);
+    const original = readFileSync(path, "utf8");
+    writeFileSync(path, "{}");
+    assert.throws(() => checkShowcase(output), /stale search asset/);
+    writeFileSync(path, original);
+  }
 });
 
 test("the Storybook link exception does not bypass missing local links or assets", (t) => {

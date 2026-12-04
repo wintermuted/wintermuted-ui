@@ -270,6 +270,79 @@ as `search-index.json` in static builds. Home and standalone demo/preview pages
 are excluded. No search service or separately maintained article list is needed;
 relative index and result URLs stay within the current preview or release.
 
+#### Static search data contract
+
+The existing `search-index.json` endpoint remains a compact JSON array; no
+search UI or ranking change is required. Each record has nonempty `id`, `kind`,
+`source`, `url`, `title`, `section`, `icon`, `headings` and `text` strings.
+`kind` is `page`, `component`, `recipe` or `guide`. Component records additionally
+carry `component: { name, package, importPath }` directly from the catalog,
+and stable `component:Name` IDs. Other IDs use their kind and destination file.
+`source` identifies the registered repository HTML source or generated Markdown
+document. Text is plain reference data, not HTML or executable instructions.
+Consumers must treat it as untrusted text.
+
+Inclusion is deliberately bounded, not a crawler:
+
+- Registered consumer HTML pages supply `.docs-main` content, after the same
+  canonical reference expansion used by site rendering. Home and standalone
+  preview/mock pages are omitted. Scripts, styles, templates, noscript content,
+  navigation and `.component-source` chrome are removed.
+- Every catalog component has exactly one registered HTML reference record.
+  Imports and identity are reused, never maintained in a second component list.
+  Component Markdown twins and catalog/aggregate copies are not indexed again.
+- Leaf recipe Markdown destinations come from generated `llms.txt` recipe links;
+  the aggregate `agent-docs/recipes.md` is omitted. The generated theme and
+  customization guides add complete token/import guidance beyond their runnable
+  HTML specimens. Token names are deduplicated and sorted from declarations in
+  canonical `ui-theme/styles/tokens.css`, without copying values or a token list.
+- No repository-wide Markdown scan, contributor runbooks, ADRs, external links,
+  Storybook crawl or historical archive scan contributes records. Shared prose
+  appearing in different genuine articles is not globally removed.
+
+Records sort by URL in locale-independent code-point order. Fields have fixed
+insertion order; there are no timestamps or machine paths. Identical source and
+documentation identity produce identical JSON bytes, regardless of registry or
+generated-file iteration order. Required fields, known icons, component coverage,
+unique IDs/URLs, required generated guides/recipes and local destinations are
+validated; malformed content fails generation. URLs must start with `./` and
+name an included HTML/Markdown destination; optional HTML fragments must exist
+in the expanded article. Parent/root/remote paths and query strings are rejected.
+URLs resolve from the root of **this** documentation copy, including nested
+previews and standalone release archives.
+
+`search-index.meta.json` is the additive, versioned sidecar:
+`{ schemaVersion: 1, documentation, index: { url, sha256, records, sizes, budgets } }`.
+`documentation` is exactly the existing `agent-docs/documentation.json` identity,
+including independent package versions, source revision/dirty flag and, after
+sealing, release tag and verified npm checksums. `index.sha256` hashes the exact
+UTF-8 array payload. `sizes` and `budgets` contain `raw` and `gzip` byte counts
+(KB in this guide means 1024 bytes). The sidecar is metadata for consumers;
+the existing search UI continues to fetch only the array.
+
+The initial 114-record source corpus measured **482.86 KB raw / 102.64 KB gzip**.
+Enforced ceilings are **640 KB raw / 128 KB gzip**, providing approximately
+33% / 25% growth room without accepting an unbounded full-site payload.
+Both generation paths enforce these ceilings before serving/emitting any asset.
+Review corpus duplication and payload growth before proposing a budget change;
+do not truncate required records silently.
+
+Development serves both assets through the same generator used by Vite static
+emission, with no-cache responses and change/add/unlink invalidation. The
+development watcher explicitly includes repository `docs/` and `packages/`
+sources outside Vite's `packages/showcase/src` root, including Markdown guides,
+package manifests/contracts, component declarations/examples and canonical tokens.
+Only the bounded inputs described above are indexed; watching a directory does
+not include its other documents in search. The built
+output checker rejects stale payloads or metadata. Newly prepared release copies
+regenerate these assets using the verified release identity during sealing,
+before archive attachment. An already sealed copy is rejected; archive import
+and immutable historical releases are not rewritten or retrofitted.
+The existing loader's URL allowlist additionally accepts only these generated
+Markdown recipe/theme/customization paths, not arbitrary Markdown or remote
+destinations. Their results open the existing plain Markdown documents; no new
+search interface, interaction or ranking policy is introduced.
+
 Search opens a non-modal native popover with a labeled input, result summaries,
 polite loading/count/empty/error states, and retry. Tab or arrow keys navigate
 results; Enter follows a link; Escape or an outside click dismisses the popover.
@@ -277,6 +350,7 @@ Without JavaScript or native popover support, search stays hidden and ordinary
 documentation navigation remains available.
 
 Source checks: `node --test tests/docs-search.test.js tests/showcase.test.js`.
+Data/sealing checks: `node --test tests/docs-search.test.js scripts/agent-docs.test.mjs scripts/check-showcase.test.mjs scripts/release-documentation.test.mjs scripts/stage-release-docs.test.mjs`.
 Browser checks: `node --test browser-tests/docs-search.test.js`.
 
 ### System appearance
