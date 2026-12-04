@@ -50,7 +50,7 @@ test("project card links retain normal theme underlines and hover feedback", { t
       }
     }
     await page.goto(`${base}docs.html`);
-    const tile = page.locator('.component-index > a[href="./projects.html"]');
+    const tile = page.locator('.component-index > a[href="./cards.html"]');
     await tile.hover();
     assert.equal((await decoration(tile)).line, "none");
   } finally {
