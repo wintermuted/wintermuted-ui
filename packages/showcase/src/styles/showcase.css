@@ -25,7 +25,7 @@ body {
   display: block;
 }
 
-.docs-topbar-inner {
+.docs-topbar-global > .docs-topbar-inner {
   max-width: none;
   margin: 0 auto;
   padding: 0.65rem 1.5rem;
@@ -1316,7 +1316,7 @@ pre.code-block {
 }
 
 @media (max-width: 1000px) {
-  .docs-topbar-inner {
+  .docs-topbar-global > .docs-topbar-inner {
     flex-wrap: wrap;
     padding-left: 1rem;
     padding-right: 1rem;
@@ -1722,7 +1722,7 @@ pre.code-block {
 
 @media (max-width: 480px) {
   /* Compress topbar item spacing on very small phones */
-  .docs-topbar-inner {
+  .docs-topbar-global > .docs-topbar-inner {
     gap: 0.4rem;
     padding-left: 0.75rem;
     padding-right: 0.75rem;
