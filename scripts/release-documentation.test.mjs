@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,6 +23,7 @@ test("sealing requires downloadable exact source artifacts and pins all document
     "packages/ui-react-lucide", "packages/ui-react-prism", "packages/ui-react-mermaid",
     "packages/showcase/package.json", "packages/showcase/src/examples/recipes", "packages/showcase/src/examples/reference",
     "packages/showcase/src/examples/customization",
+    "packages/showcase/src/pages",
     "packages/storybook/src/stories", "docs"]) {
     cpSync(join(repository, path), join(root, path), { recursive: true });
   }
@@ -106,6 +108,15 @@ test("sealing requires downloadable exact source artifacts and pins all document
   assert.ok(files.get("llms.txt").includes("](./agent-docs/css-imports.md)"));
   assert.equal(catalog.documentation.sourceRevision, sealed.sourceRevision);
   assert.equal(JSON.parse(readFileSync(join(output, "agent-docs/documentation.json"), "utf8")).kind, "release");
+  const search = readFileSync(join(output, "search-index.json"), "utf8");
+  const metadata = JSON.parse(readFileSync(join(output, "search-index.meta.json"), "utf8"));
+  assert.deepEqual(metadata.documentation, sealed);
+  assert.equal(metadata.index.sha256, createHash("sha256").update(search).digest("hex"));
+  assert.ok(JSON.parse(search).filter(record => record.kind === "component")
+    .every(record => record.text.includes("Pinned Storybook source") && !record.text.includes("Documentation: source")));
+  await assert.rejects(sealDocumentation(root, { identity: structuredClone(identity), inspect, pack }),
+    /Refusing to rewrite already sealed/);
+  assert.equal(readFileSync(join(output, "search-index.json"), "utf8"), search);
 });
 
 test("showcase upload verifies existing bytes without clobber or retry", (t) => {

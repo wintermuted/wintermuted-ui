@@ -2,7 +2,7 @@
 
 Private React component development and interactive documentation alongside the [showcase](../showcase/README.md). Stories consume the canonical workspace exports and theme CSS; they do not copy components or change published package contents.
 
-CI also applies the pinned [static JSX accessibility gate](../../README.md#static-accessibility)
+CI also applies the pinned [static JSX accessibility gate](../../docs/repository-guide.md#static-accessibility)
 to all TSX stories, recipes, CSS-only renderers, foundations, decorators and
 preview configuration. This complements the rendered keyboard/axe and visual
 checks; MDX and remote composed catalogs are outside the static gate. Leave

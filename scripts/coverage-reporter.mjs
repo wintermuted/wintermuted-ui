@@ -22,6 +22,31 @@ export async function* coverageReporter(events, { directory = resolve("coverage"
         color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
       }];
     });
+    const packages = new Map();
+    for (const file of summary.files) {
+      const match = file.path.replaceAll("\\", "/").match(/(?:^|\/)packages\/(ui-react(?:-select)?)\/src\//);
+      if (!match) continue;
+      const totals = packages.get(match[1]) ?? { covered: 0, total: 0 };
+      assert.ok(
+        Number.isInteger(file.totalLineCount) && Number.isInteger(file.coveredLineCount)
+          && file.totalLineCount >= 0 && file.coveredLineCount >= 0
+          && file.coveredLineCount <= file.totalLineCount,
+        `Invalid line counts for ${file.path}`,
+      );
+      totals.covered += file.coveredLineCount;
+      totals.total += file.totalLineCount;
+      packages.set(match[1], totals);
+    }
+    for (const [name, { covered, total }] of packages) {
+      assert.ok(total > 0, `No measured lines for ${name}`);
+      const percent = covered / total * 100;
+      badges.push([`${name}-lines`, {
+        schemaVersion: 1,
+        label: "unit lines",
+        message: `${percent.toFixed(1)}%`,
+        color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
+      }]);
+    }
     mkdirSync(directory, { recursive: true });
     for (const [metric, badge] of badges) {
       writeFileSync(resolve(directory, `${metric}.json`), `${JSON.stringify(badge)}\n`);

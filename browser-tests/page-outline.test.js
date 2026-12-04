@@ -22,6 +22,10 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     page.on("pageerror", error => failures.push(error.message));
     const visit = file => page.goto(`${base}${file}`, { waitUntil: "domcontentloaded" });
     const assertClearTarget = async id => {
+      await page.waitForFunction(id =>
+        document.getElementById(id).getBoundingClientRect().top >=
+          document.querySelector(".docs-topbar").getBoundingClientRect().bottom,
+      id, { timeout: 5000 });
       const bounds = await page.evaluate(id => ({
         heading: document.getElementById(id).getBoundingClientRect().top,
         header: document.querySelector(".docs-topbar").getBoundingClientRect().bottom,
