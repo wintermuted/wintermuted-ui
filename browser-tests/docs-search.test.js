@@ -111,6 +111,16 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.equal(await results.first().evaluate(node => node.pathname), `${prefix}buttons.html`);
     assert.equal(attempts, 2);
 
+    await input.fill("Build a complete settings form");
+    const recipe = page.locator('#docs-search-results a[href="./agent-docs/recipes/settings-form.md"]');
+    await recipe.waitFor();
+    assert.equal(await recipe.evaluate(node => node.pathname), `${prefix}agent-docs/recipes/settings-form.md`);
+    const recipeDocument = await context.request.get(`${base}agent-docs/recipes/settings-form.md`);
+    assert.equal(recipeDocument.status(), 200);
+    assert.match(await recipeDocument.text(), /# Build a complete settings form/);
+    await input.fill("--wm-layer-tooltip");
+    await page.locator('#docs-search-results a[href="./agent-docs/theme.md"]').waitFor();
+
     await page.unroute("**/search-index.json");
     await page.route("**/search-index.json", route => route.fulfill({
       json: [{
