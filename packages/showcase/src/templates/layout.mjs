@@ -103,7 +103,7 @@ function renderHead(site, page, profile) {
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />',
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
-    '<link rel="stylesheet" href="/styles/showcase.css?v=18" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=19" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
