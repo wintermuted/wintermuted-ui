@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("homepage workbench keeps keyboard, local state, copy feedback and responsive fallbacks usable", { timeout: 180000 }, async () => {
   const server = await createServer({
@@ -13,7 +14,7 @@ test("homepage workbench keeps keyboard, local state, copy feedback and responsi
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));

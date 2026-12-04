@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage, validateSite } from "../packages/showcase/src/templates/layout.mjs";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
@@ -694,7 +695,7 @@ test("Vite serves expanded layouts for every page and the directory index", asyn
     server: { host: "127.0.0.1", port: 0 },
   });
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     for (const file of ["", ...site.pages.map((page) => page.file)]) {
       const response = await fetch(`${base}${file}`);

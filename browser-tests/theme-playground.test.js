@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { contrastRatio } from "../packages/showcase/src/examples/theme-playground-model.js";
 
 test("playground edits, resets, exports and contrast remain isolated and keyboard usable", { timeout: 90000 }, async () => {
@@ -14,7 +15,7 @@ test("playground edits, resets, exports and contrast remain isolated and keyboar
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage(), failures = [];

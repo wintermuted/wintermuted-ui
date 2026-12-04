@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("non-React showcase counterparts render, copy independently and retain their interaction contracts", { timeout: 240000 }, async t => {
   const server = await createServer({
@@ -13,7 +14,7 @@ test("non-React showcase counterparts render, copy independently and retain thei
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     await context.route("https://api.github.com/**", route => route.fulfill({ json: [] }));

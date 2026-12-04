@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { engines, launchEngine } from "./helpers/engines.js";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 
 test("project card links retain normal theme underlines and hover feedback", { timeout: 90000 }, async () => {
@@ -15,7 +16,7 @@ test("project card links retain normal theme underlines and hover feedback", { t
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
     await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
@@ -66,7 +67,7 @@ test("static layouts work without JavaScript and enhance navigation without dupl
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1100 } });
@@ -160,7 +161,7 @@ test(`${engine.name()}: native modal focus containment, keyboard interactions, t
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const address = server.httpServer.address();
     for (const { file } of site.pages) {
       const response = await fetch(`http://127.0.0.1:${address.port}/showcase/${file}`);
