@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
 import { replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { documentationSearchAssets } from "../packages/showcase/src/templates/docs-search.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
 import { inspectPublication } from "./release-publication.mjs";
 import { publicProjects } from "./public-packages.mjs";
 
@@ -35,10 +37,14 @@ export async function sealDocumentation(root, {
   Object.assign(identity, { kind: "release", releaseTag: tag });
   const output = resolve(root, "dist/packages/showcase/showcase");
   const built = JSON.parse(readFileSync(resolve(output, "agent-docs/documentation.json"), "utf8"));
+  assert.equal(built.kind, "source", "Refusing to rewrite already sealed documentation");
   assert.equal(built.sourceRevision, identity.sourceRevision, "Built showcase has stale revision metadata");
   assert.deepEqual(built.packages, Object.fromEntries(Object.entries(identity.packages).map(([name, data]) =>
     [name, { version: data.version }])), "Built showcase has stale package versions");
   const documents = agentDocumentation(root, identity);
+  for (const [filename, content] of documentationSearchAssets(site, resolve(root, "packages/showcase/src/pages"), documents)) {
+    documents.set(filename, content);
+  }
   const catalog = JSON.parse(documents.get("agent-docs/component-catalog.json"));
   for (const entry of catalog.components.filter(entry => entry.reference)) {
     const html = readFileSync(resolve(output, entry.reference.file), "utf8");
