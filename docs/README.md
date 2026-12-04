@@ -27,7 +27,13 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Compose responsive layouts and distinguish component thresholds from application decisions | [Layout and responsive composition](../packages/showcase/src/pages/layouts/docs/layout.html#responsive-composition) ([runnable guide](https://wintermuted.github.io/wintermuted-ui/showcase/layout.html#responsive-composition)) |
 | Use React components, searchable selects, or SSR theme helpers | [React package](../packages/ui-react/README.md) |
 | Choose optional icons, highlighting or diagrams and their dependency mode | [Runtime package selection](agent-usage.md#optional-icons-code-and-diagrams) |
-| Set up the monorepo and run the showcase | [Repository guide](../README.md) |
+| Install packages and choose external or bundled integration modes | [Package usage](repository-guide.md#package-usage) |
+| Set up the monorepo, showcase, Storybook and Copilot app | [Repository setup](repository-guide.md#setup) |
+| Run focused behavior checks or inspect Nx tasks | [Tasks and validation](repository-guide.md#nx-tasks) |
+| Understand static JSX accessibility scope and exceptions | [Static accessibility](repository-guide.md#static-accessibility) |
+| Link the theme into a local consumer | [Local consumer linking](repository-guide.md#local-consumer-linking) |
+| Understand production, preview and cleanup deployments | [Pages deployments](repository-guide.md#pages-deployments) |
+| Interpret npm size, unit coverage and dependency metrics | [Package metrics](repository-guide.md#package-metrics) |
 | Explore the visual components | [Interactive showcase](https://wintermuted.github.io/wintermuted-ui/showcase/) |
 
 ## Package selection
@@ -56,6 +62,10 @@ See the [selection and delivery guidance](agent-usage.md#optional-icons-code-and
 The React package depends on the theme, never the reverse. Theme 1.0 removes the old React subpaths rather than retaining forwarding shims; existing consumers must follow the migration guide.
 
 ## Documentation boundaries
+
+The root README is a concise package overview, quick start and documentation
+index. The [repository guide](repository-guide.md) owns detailed setup,
+integration, validation, linking and deployment instructions.
 
 The root `AGENTS.md` is the portable contributor entry point. Package-local `AGENTS.md` files ship with the public packages as consumer integration references; they do not replace repository contributor guidance. The package READMEs describe public APIs. The central architecture guide explains workspace relationships; nested package architecture guides explain implementation and contribution boundaries. The release runbook describes the checked-in automation and its failure modes. The migration guide describes the intentional 1.0 break and consumer upgrade sequence.
 
