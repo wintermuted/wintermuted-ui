@@ -609,8 +609,8 @@ GitHub API access; additional consumers can be suggested through the linked issu
 Project icons are local snapshots in `public/projects`, displayed without cropping or
 recoloring. Prefer the app's published icon; otherwise use an existing project mark.
 Keep their source attribution below when refreshing assets. The JSON Resume mark
-comes from its public project listing; Overworld currently publishes the React
-favicon as its app icon (converted from ICO to PNG here).
+comes from its public project listing; Overworld uses its approved map-and-transit
+SVG, pinned to the adoption commit below.
 
 | Asset | Original source |
 | --- | --- |
@@ -618,7 +618,7 @@ favicon as its app icon (converted from ICO to PNG here).
 | `icon-builder.svg` | [Icon Builder's preview favicon](https://github.com/wintermuted/icon-builder/blob/HEAD/assets/svg/wintermuted-brand/wm-wintermuted-mark.svg) |
 | `blog.png` | [Blog logo](https://github.com/wintermuted/blog/blob/HEAD/logo.png) |
 | `jsonresume.svg` | [JSON Resume project mark](https://github.com/wintermuted/blog/blob/HEAD/assets/img/projects/jsonresume-theme-wintermuted/jsonresume-theme-wintermuted-mark.svg) |
-| `overworld.png` | [Overworld app favicon](https://github.com/wintermuted/overworld/blob/HEAD/public/favicon.ico) |
+| `overworld.svg` | [Overworld app icon](https://github.com/wintermuted/overworld/blob/c7ea00c1c44a5a75410c2dae651ad4dfefdc7309/public/overworld-icon.svg) |
 
 Create an HTML file in the appropriate category, such as `src/pages/foundations/example.html`:
 
