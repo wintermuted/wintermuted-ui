@@ -2,7 +2,7 @@
 
 # NumberStepper
 
-Documentation: source. Source revision: `9a27b4fdbefb1366c24eaf93d011302e8401565a`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `cbffd1153d682b233865dc4833c2709f518131ff`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -87,9 +87,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/9a27b4fdbefb1366c24eaf93d011302e8401565a/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/9a27b4fdbefb1366c24eaf93d011302e8401565a/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
