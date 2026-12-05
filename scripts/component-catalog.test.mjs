@@ -53,6 +53,9 @@ test("catalog distinguishes package boundaries, required props, stylesheet depen
   assert.deepEqual(required(data, "RefreshAction"), ["loading", "error", "onRefresh", "labels"]);
   assert.deepEqual(required(data, "FieldGroup"), ["label", "children"]);
   assert.deepEqual(required(data, "PreviewImage"), ["src", "alt", "fallbackLabel", "fallback"]);
+  assert.deepEqual(required(data, "Pagination"), [
+    "currentPage", "totalPages", "onPageChange", "label", "previousLabel", "nextLabel", "pageLabel",
+  ]);
   assert.deepEqual(required(data, "Select"), []);
   assert.match(component(data, "Select").props.note, /chosen element\/component/);
   assert.equal(component(data, "Select").importPath, "@wintermuted/ui-react");
@@ -68,6 +71,7 @@ test("catalog distinguishes package boundaries, required props, stylesheet depen
     ["ActionDisclosure", ["action-disclosure", "button"]],
     ["LoadStatus", ["load-status", "button"]],
     ["ThemeSelect", ["field"]],
+    ["Pagination", ["pagination"]],
   ]) {
     assert.deepEqual(component(data, name).css.modular, [
       "@wintermuted/ui-theme/styles/tokens.css",

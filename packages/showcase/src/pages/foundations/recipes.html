@@ -13,7 +13,7 @@
       </header>
       <nav aria-label="Recipe workflows">
         <a href="#settings">Settings form</a> · <a href="#search">Searchable list</a> ·
-        <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a>
+        <a href="#pagination">Paginated list</a> · <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a>
       </nav>
       <p>These examples use neutral demo data and do not contact a server. See the
         <a href="./agent-docs/recipes.md">canonical recipe guide and complete sources</a> for imports,
@@ -33,6 +33,12 @@
         <h3 id="sorting-title">Sortable invoice table</h3>
         <p>Select a column to sort ascending, or use its separate direction control. Equal values use stable record IDs as a tie-breaker.</p>
         <div id="table-recipe"></div>
+      </section>
+      <section id="pagination" class="react-doc-section" aria-labelledby="pagination-title">
+        <h3 id="pagination-title">Paginated document list</h3>
+        <p>Browse two documents per page. Search resets the controlled page in the same
+          application event as the query change; empty results hide pagination.</p>
+        <div id="pagination-recipe"></div>
       </section>
       <section id="confirmation" class="react-doc-section" aria-labelledby="confirmation-title">
         <h3 id="confirmation-title">Destructive confirmation</h3>

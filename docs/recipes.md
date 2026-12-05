@@ -38,6 +38,25 @@ The existing validated contact form below remains a smaller callback-driven reci
 
 <!-- recipe-source: SettingsForm -->
 
+## Build a paginated list
+
+The [PaginatedList.tsx source](../packages/showcase/src/examples/recipes/PaginatedList.tsx)
+composes FieldGroup, Input, ListGroup/ListItem and Pagination. The application
+owns the two-record page size, search, slicing and result announcement.
+Pagination owns only labeled native buttons and bounded page generation.
+The showcase's **Paginated document list** and Storybook's
+**Recipes / Composition / Paginated Document List** use this same module.
+
+Search resets currentPage to 1 in the same event that updates query, so a
+smaller result count never transiently renders an invalid controlled page.
+Zero results uses totalPages=0/currentPage=1 and no navigation. Other invalid
+or out-of-range contracts throw RangeError; do not depend on implicit clamping
+or render-time callbacks. Reset after deletes/count changes in the application
+as well. Server pagination needs its own loading/error/request policy; this
+local example performs no fetching and is not table-specific state.
+
+<!-- recipe-source: PaginatedList -->
+
 ## Build a validated form
 
 Save this as `ContactForm.tsx`. Supply `onSave` from your application's API/storage layer; it receives only valid, trimmed values. The form retains its draft on failure, announces errors, and disables repeat submissions while saving. `FieldGroup` associates both hints and errors with the native input; validation rules and submit state are application-owned.

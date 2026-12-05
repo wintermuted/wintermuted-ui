@@ -156,6 +156,7 @@ test("new component exports without canonical contracts fail generation", (t) =>
     "packages/showcase/src/examples/customization/CustomizationExample.tsx",
     "packages/showcase/src/examples/recipes/SettingsForm.tsx",
     "packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx",
+    "packages/showcase/src/examples/recipes/PaginatedList.tsx",
     "packages/ui-theme/README.md", "packages/ui-react/README.md",
     "packages/ui-react-select/README.md", "packages/ui-react/src/index.tsx",
     "packages/ui-lucide/README.md", "packages/ui-prism/README.md", "packages/ui-mermaid/README.md",

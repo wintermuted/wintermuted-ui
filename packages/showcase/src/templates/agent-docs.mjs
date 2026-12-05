@@ -55,7 +55,7 @@ function resolveLinks(markdown, source, repositoryUrl, localLinks = {}) {
 export function agentDocumentation(root = repositoryRoot, identity) {
   const read = (source) => readFileSync(resolve(root, ...source.split("/")), "utf8").replace(/\r\n/g, "\n");
   const recipeSource = read("docs/recipes.md").replace(/<!-- recipe-source: (\w+) -->/g, (_, name) => {
-    assert.ok(["SettingsForm", "DestructiveConfirmation"].includes(name), `Unknown runnable recipe: ${name}`);
+    assert.ok(["SettingsForm", "DestructiveConfirmation", "PaginatedList"].includes(name), `Unknown runnable recipe: ${name}`);
     const source = read(`packages/showcase/src/examples/recipes/${name}.tsx`).trim();
     return `\`\`\`tsx\nimport "@wintermuted/ui-theme/index.css";\n${source}\n\`\`\``;
   });

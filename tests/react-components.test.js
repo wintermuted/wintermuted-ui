@@ -51,5 +51,6 @@ import "./react/NumberStepper.test.js";
 import "./react/LanguageSelector.test.js";
 import "./react/PageHeader.test.js";
 import "./react/Breadcrumbs.test.js";
+import "./react/Pagination.test.js";
 import "./react/PreviewImage.test.js";
 import "./react/FilterPanel.test.js";

@@ -33,12 +33,20 @@ test("violations and malformed scans fail; incompletes retain actionable manual 
   assert.throws(() => reportAccessibility({ violations: [] }, "probe"), /invalid result/);
 });
 
-test("expanded coverage is bounded to unique canonical local component and integration stories", () => {
+test("expanded coverage is bounded to unique canonical local component, integration and Pagination recipe stories", () => {
   const ids = accessibilityChecks.map(check => check.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.ok(ids.length > 0 && ids.length <= 15, "Keep the additional matrix explicitly bounded");
+  const paginationIds = [
+    ...["first", "last", "one-page", "disabled", "huge-count", "comfortable", "rtl", "playground"]
+      .map(story => `components-pagination--${story}`),
+    "recipes-composition--paginated-document-list",
+  ];
+  const paginationChecks = ids.filter(id => id.startsWith("components-pagination--") || id.startsWith("recipes-"));
+  assert.deepEqual([...paginationChecks].sort(), [...paginationIds].sort());
+  const existingChecks = ids.filter(id => !paginationIds.includes(id));
+  assert.ok(existingChecks.length > 0 && existingChecks.length <= 15, "Keep the existing additional matrix explicitly bounded");
   for (const check of accessibilityChecks) {
-    assert.match(check.id, /^(?:components-[a-z]+--[a-z-]+|integrations-react-runtimes--editable)$/);
+    assert.match(check.id, /^(?:components-[a-z]+--[a-z-]+|integrations-react-runtimes--editable|recipes-composition--paginated-document-list)$/);
     assert.equal(typeof check.run, "function");
   }
 });

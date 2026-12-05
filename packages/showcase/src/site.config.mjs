@@ -54,6 +54,7 @@ export const site = {
     { file: "language-selector.html", source: "inputs/language-selector.html", label: "Language Selector" },
     { file: "filters.html", source: "inputs/filters.html", label: "Filters" },
     { file: "navigation.html", source: "navigation/navigation.html", label: "Navigation" },
+    { file: "pagination.html", source: "navigation/pagination.html", label: "Pagination" },
     { file: "modal.html", source: "navigation/modal.html", label: "Modal" },
     { file: "accordion.html", source: "navigation/accordion.html", label: "Accordion" },
     { file: "menu.html", source: "navigation/menu.html", label: "Menu" },
@@ -92,7 +93,7 @@ export const site = {
       "components.html",
       { label: "Surfaces and Content", icon: "content", items: ["cards.html", "document-primitives.html"] },
       { label: "Inputs and Actions", icon: "sliders", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
-      { label: "Navigation and Structure", icon: "compass", items: ["navigation.html", "modal.html", "drawer.html", "accordion.html", "menu.html", "tooltip.html", "popover.html"] },
+      { label: "Navigation and Structure", icon: "compass", items: ["navigation.html", "pagination.html", "modal.html", "drawer.html", "accordion.html", "menu.html", "tooltip.html", "popover.html"] },
       { label: "Layout", icon: "layout", items: [
         { page: "layout.html", label: "Overview" },
         "layout-topnav.html", "layout-app-shell.html", "layout-sidebar.html",

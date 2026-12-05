@@ -58,6 +58,8 @@ export { LanguageSelector } from "./components/LanguageSelector.js";
 export type { ToggleOption, ToggleGroupProps, FacetOption, FacetFilterProps, SortableTableHeaderProps, StatCardProps, RankedBarItem, RankedBarListProps, ToastProps, ColorChoice, ColorGroup, ColorPickerProps, NumberStepperProps, LanguageOption, LanguageSelectorProps } from "./interfaces.js";
 export { PageHeader } from "./components/PageHeader.js";
 export { Breadcrumbs } from "./components/Breadcrumbs.js";
+export { Pagination } from "./components/Pagination.js";
+export type { PaginationProps } from "./interfaces.js";
 export { PreviewImage } from "./components/PreviewImage.js";
 export { FilterPanel } from "./components/FilterPanel.js";
 export type { PageHeaderProps, BreadcrumbItem, BreadcrumbsProps, PreviewImageProps, FilterPanelProps } from "./interfaces.js";

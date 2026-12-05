@@ -71,6 +71,17 @@ New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.
 NumberStepper needs button and tooltip CSS when loading sheets individually.
+Pagination uses exported `pagination.css` with tokens only; neither button.css
+nor nav.css nor global base resets are required. `.wm-pagination` wraps native
+buttons; `.wm-pagination-button[aria-current="page"]` marks the selected page.
+Native disabled and focus-visible styles, inherited density and mirrored RTL
+chevrons are included. `.wm-pagination-item`, `.wm-pagination-ellipsis` and
+`.wm-pagination-icon` provide anatomy; ellipses/icons are decorative.
+CSS owns no page generation, state or callbacks. Supply navigation/button labels,
+ascending numeric DOM order, native disabled boundaries and current-page ARIA
+in HTML, or use the controlled React Pagination. Applications own records,
+count/page resets, filtering and fetching. See the
+[Pagination examples](https://wintermuted.github.io/wintermuted-ui/showcase/pagination.html).
 Color-picker and selector styles never depend on application toolbar or game selectors.
 
 PageHeader reuses `view-header.css` with additive `.wm-page-header` slots.

@@ -49,6 +49,7 @@ export const referenceGuidance = {
   LanguageSelector: { example: "SelectionExample", guide: "language-selector", notes: "LanguageSelector" },
   PageHeader: { example: "NavigationExample", guide: "document-primitives", notes: "PageHeader" },
   Breadcrumbs: { example: "NavigationExample", guide: "navigation", notes: "Breadcrumbs" },
+  Pagination: { example: "PaginationExample", guide: "pagination" },
   PreviewImage: { example: "DataExample", guide: "gallery", notes: "PreviewImage" },
   FilterPanel: { example: "SelectionExample", guide: "filters", notes: "FilterPanel" },
 };
@@ -111,6 +112,7 @@ export const componentGuidance = {
   LanguageSelector: ["Choose an application-owned locale with native or dropup presentation.", "Supply a group label and meaningful option labels; caller owns translation updates.", ["language-selector", "field"], ["Select", "Menu"]],
   PageHeader: ["Present a page title and optional description/actions.", "Title renders h1; applications own the document heading hierarchy.", ["view-header"], ["CardTitle", "CardHeader"]],
   Breadcrumbs: ["Present an ordered navigation trail with optional router adaptation.", "Supply navigation label and unique stable IDs; custom link renderers own current-link ARIA.", ["nav"], ["Nav"]],
+  Pagination: ["Move through bounded numbered pages of an application-owned list.", "Supply navigation and page/button labels; own one-based controlled state and count resets. Safe integer counts, zero-page and invalid-state contracts apply. Native buttons, not routing links.", ["pagination"], ["Nav", "NumberStepper"], ["../recipes.html#pagination", "Paginated document list"]],
   PreviewImage: ["Show an image or a labeled fallback after a missing/failed source.", "Supply alt and fallbackLabel; caller owns meaningful descriptions and image sizing.", ["gallery"], ["Card"]],
   FilterPanel: ["Disclose responsive non-modal filters while retaining mounted controls.", "Supply all labels and labeled search/child controls. No focus trap, initial focus move, or scroll lock; use Dialog for modality.", ["filter-panel", "view-header", "button"], ["Dialog", "Accordion", "FacetFilter"]],
   MultiSelect: ["Use searchable typed single/multiple selection through the standalone react-select adapter.", "Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.", ["search-select"], ["Select", "FacetFilter", "ToggleGroup"], ["../react.html#searchable-selection", "Searchable selection example"]],
