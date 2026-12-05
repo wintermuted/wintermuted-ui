@@ -165,6 +165,25 @@ The original baseline/provenance, measurement contract and every other limit
 remain unchanged. This finite approval does not authorize further increases;
 the normal enforcing workflow must still pass.
 
+### Reviewed modal Drawer aggregate growth
+
+PR #126 added a native Dialog-composed modal Drawer and its scoped edge layout.
+The [collection run 47467618317](https://github.com/wintermuted/wintermuted-ui/actions/runs/47467618317)
+at `b7f8f301f4f6aca1424874149e2ea5bf61779cd3` reproduced **115.91 KB raw,
+14.44 KB gzip and 12.47 KB Brotli** aggregate CSS. Both output sets,
+file hashes and per-file compression sizes were verified identical.
+Inspection showed intended Drawer rules and generated logical-property
+compatibility selectors, not extra copies of Dialog/Button or new dependencies.
+
+Compared with successful main [run 47459904823](https://github.com/wintermuted/wintermuted-ui/actions/runs/47459904823),
+the aggregate grew by 2.92 KB raw, 0.23 KB gzip and 0.20 KB Brotli.
+On 2026-12-04 the maintainer explicitly approved aggregate-only limits of
+**116.5 KB raw, 14.5 KB gzip and 12.625 KB Brotli**, leaving approximately
+0.59 KB, 0.06 KB and 0.16 KB of finite headroom respectively.
+The original baseline/provenance, measurement contract and every other limit
+remain unchanged. This approval does not authorize further increases;
+the normal enforcing workflow must still pass.
+
 Do not manufacture compiled artifacts locally. Run focused behavior checks
 without compilation:
 
