@@ -432,7 +432,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(node => node.open)),
       [true, false, false, false, false]);
     assert.deepEqual(await sections.first().locator("a").allTextContents(),
-      ["Overview", "Installation", "Usage", "Supported Platforms"]);
+      ["Overview", "Installation", "Usage", "Supported Platforms", "Search documentation"]);
     await sections.first().getByRole("link", { name: "Usage", exact: true }).click();
     await page.waitForURL(`${base}usage.html`);
     await page.getByRole("heading", { name: "Usage", exact: true }).waitFor();

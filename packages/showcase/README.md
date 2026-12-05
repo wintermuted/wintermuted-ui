@@ -322,6 +322,23 @@ content excerpts are highlighted using the same accent-insensitive, prefix, and
 typo matching as ranking. Excerpts start near a content hit when available;
 highlights preserve the original text and never interpret it as HTML.
 
+The same loader, ranking and safe-text renderer also power `search.html`.
+The header offers a normal search-page link without JavaScript or native popover
+support; enhanced browsers retain the existing popover and its **Open search
+page** link with the current `?q=` query. The dedicated page restores and updates
+query URLs, offers **Clear search**, and retains browsable component, guide,
+recipe and token references without JavaScript. Intent-based discovery and its
+detailed imports/alternatives remain at `components.html`.
+
+Exact canonical component names outrank title/content matches. Exact token names,
+derived from the canonical theme record rather than a second token registry,
+prioritize that theme reference. Results label components, guides, recipes,
+articles and matching token references. Keyword ranking remains deterministic,
+not semantic AI search. Each surface initially renders at most 20 matches;
+**Show more results** adds 20 and focuses the first newly exposed link. The
+polite count reports total and visible matches; every match remains accessible.
+Fetches time out after 15 seconds with visible retry, retaining the query.
+
 The search index is generated from the registered HTML sources by
 `src/templates/docs-search.mjs`, served on demand during development and emitted
 as `search-index.json` in static builds. Home and standalone demo/preview pages
@@ -339,6 +356,12 @@ and stable `component:Name` IDs. Other IDs use their kind and destination file.
 `source` identifies the registered repository HTML source or generated Markdown
 document. Text is plain reference data, not HTML or executable instructions.
 Consumers must treat it as untrusted text.
+The theme guide additionally exposes `tokenNames`, deduplicated and sorted from
+the same canonical CSS declarations already included in its text. This additive
+field lets exact token-name ranking avoid mistaking prose placeholders for tokens.
+The loader rejects unsupported or non-string `kind` values before caching records,
+so a malformed index remains retryable. Legacy records without `kind` remain
+supported as ordinary article results.
 
 Inclusion is deliberately bounded, not a crawler:
 
@@ -406,7 +429,8 @@ search interface, interaction or ranking policy is introduced.
 Search opens a non-modal native popover with a labeled input, result summaries,
 polite loading/count/empty/error states, and retry. Tab or arrow keys navigate
 results; Enter follows a link; Escape or an outside click dismisses the popover.
-Without JavaScript or native popover support, search stays hidden and ordinary
+Without JavaScript or native popover support, the header links to the dedicated
+page's browsable references; ordinary
 documentation navigation remains available.
 
 Source checks: `node --test tests/docs-search.test.js tests/showcase.test.js`.
