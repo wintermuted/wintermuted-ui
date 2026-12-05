@@ -26,8 +26,13 @@ compositions, distinct from component primitives and React workflow recipes.
 `template-page-shell.html` starts it with one landing page in HTML and React.
 The overview names each template by its use case and displays a light/dark
 screenshot. Like a template gallery, each entry groups its name, intended use,
-visual preview, and separate HTML/React source and live-preview links. Both
+visual preview, and separate HTML/React source and live-preview links. Entries
+stack at the full content width, with their name outside the card, an
+edge-to-edge screenshot at its top, and intended use and HTML/React links in
+the padded card body below. Both
 formats open standalone pages in a new tab or window.
+Names are plain headings marked with `data-page-heading` for the shared
+on-page outline; navigation to the source stays in each card's explicit links.
 The checked-in `public/templates/landing-light.png` and `landing-dark.png` images
 are actual 1280x800 Chromium captures of the default standalone preview with
 `theme=light` and `theme=dark`, not visual-test baselines. Refresh these documentation

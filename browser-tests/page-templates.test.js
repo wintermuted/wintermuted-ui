@@ -64,6 +64,15 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
     }
 
     await page.goto(`${base}templates.html`);
+    const headings = page.locator(".page-template-entry h2");
+    assert.equal(await headings.count(), 8);
+    for (const heading of await headings.all()) {
+      const name = (await heading.textContent()).replace(/^#/, "").trim();
+      const outlineLink = page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name, exact: true });
+      await outlineLink.waitFor();
+      assert.equal(await outlineLink.getAttribute("href"), `#${await heading.getAttribute("id")}`);
+      assert.equal(await heading.locator("a:not(.wm-heading-anchor)").count(), 0, "template names are normal headings, not guide links");
+    }
     const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Landing page", exact: true }) });
     assert.match(await card.textContent(), /personal sites, product introductions, and small app homepages/);
     for (const theme of ["light", "dark"]) {
@@ -77,6 +86,28 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
       for (const width of [1440, 390, 320]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `overview/${theme}/${width}`);
+        const layout = await page.locator(".page-template-gallery").evaluate(gallery => {
+          const bounds = gallery.getBoundingClientRect();
+          return [...gallery.querySelectorAll(".page-template-entry")].map(entry => {
+            const header = entry.querySelector(":scope > header");
+            const card = entry.querySelector(":scope > .page-template-card");
+            const box = card.getBoundingClientRect();
+            const image = [...card.querySelectorAll("img")].find(node => getComputedStyle(node).display !== "none");
+            const preview = image.getBoundingClientRect();
+            const headingGap = box.top - header.getBoundingClientRect().bottom;
+            const previousCard = entry.previousElementSibling?.querySelector(".page-template-card");
+            return {
+              fullWidth: Math.abs(box.left - bounds.left) <= 1 && Math.abs(box.width - bounds.width) <= 1,
+              headerAbove: header.getBoundingClientRect().bottom <= box.top,
+              headingOutside: !card.contains(entry.querySelector("h2")),
+              informationInside: !!card.querySelector(".page-template-card-content p") && !!card.querySelector(".page-template-card-content .page-template-formats"),
+              edgeToEdge: Math.abs(preview.left - box.left - card.clientLeft) <= 1 && Math.abs(preview.width - card.clientWidth) <= 1 && Math.abs(preview.top - box.top - card.clientTop) <= 1,
+              spacing: headingGap >= 16 && (!previousCard || header.getBoundingClientRect().top - previousCard.getBoundingClientRect().bottom >= headingGap * 2 - 1),
+            };
+          });
+        });
+        assert.equal(layout.length, 8);
+        assert.ok(layout.every(entry => entry.fullWidth && entry.headerAbove && entry.headingOutside && entry.informationInside && entry.edgeToEdge && entry.spacing), `overview/${theme}/${width} spaced full-width previews with external headings and information inside`);
         if (artifacts && width !== 320) {
           await page.locator(".docs-version-details").evaluate(node => node.open = false);
           await page.screenshot({ path: join(artifacts, `templates-overview-${theme}-${width}.png`), animations: "disabled" });
