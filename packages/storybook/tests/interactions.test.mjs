@@ -79,6 +79,7 @@ const checks = [
   ...[
     ["components-tabs--controlled-interaction", "value", "overview", "settings"],
     ["components-dialog--open-and-close", "open", false, true],
+    ["components-drawer--open-and-close", "open", false, true],
   ].map(([id, arg, initial, changed]) => ({
     id,
     play: true,
