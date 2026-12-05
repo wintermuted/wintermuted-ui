@@ -43,11 +43,14 @@ Vite server and headless Chromium: `node --test browser-tests/customization.test
 Keep requirements and evidence in that guide, not a second HTML compatibility
 matrix. Relative asset links retain this copy under nested previews and releases.
 
-`recipes.html` runs settings, searchable-list, sortable-table, and destructive
+`recipes.html` runs settings, searchable-list, paginated-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
 imports the same modules. `docs/recipes.md` remains the recipe index and prose
 source; its settings/confirmation source markers expand to full TSX modules in
-generated Markdown. Update those modules, not emitted code. Focused source
+generated Markdown. PaginatedList's source marker also expands its complete
+public-import module; its application event resets page and query together,
+and empty results hide navigation. `pagination.html` combines static HTML
+anatomy and the generated controlled React reference. Update those modules, not emitted code. Focused source
 checks verify table/list snippet parity and application-owned behavior; Storybook
 checks cover keyboard interactions and accessibility in both themes.
 The settings save button applies the theme's neutral modifier through `className`;

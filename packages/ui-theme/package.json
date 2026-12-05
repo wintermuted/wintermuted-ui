@@ -80,6 +80,7 @@
     "./styles/components/list-group.css": "./styles/components/list-group.css",
     "./styles/components/table.css": "./styles/components/table.css",
     "./styles/components/nav.css": "./styles/components/nav.css",
+    "./styles/components/pagination.css": "./styles/components/pagination.css",
     "./styles/components/accordion.css": "./styles/components/accordion.css",
     "./styles/components/menu.css": "./styles/components/menu.css",
     "./styles/components/tooltip.css": "./styles/components/tooltip.css",

@@ -138,6 +138,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `LanguageSelector` | Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
 | `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
+| `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
 | `FilterPanel` | Required search node, children and `labels: {toggle,panel,title,dismiss,close}`; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality. |
 
@@ -635,6 +636,41 @@ Requires a finite value within finite bounds and a positive finite step.
 Invalid numeric contracts throw. Applications update value in onChange;
 this is not a freeform numeric text editor.
 <!-- /reference: NumberStepper -->
+
+<!-- reference: Pagination -->
+#### Styling hooks and states
+
+Load tokens.css and pagination.css; no button, nav or base stylesheet dependency.
+The aggregate theme includes both. Native nav className/style/ref and dir are
+supported. Scoped hooks are .wm-pagination, .wm-pagination-item,
+.wm-pagination-button, .wm-pagination-ellipsis and .wm-pagination-icon.
+Use aria-current="page" and native disabled states; inherited density changes
+control height/padding/gaps. The layout wraps without changing numeric DOM order.
+
+#### Keyboard and accessibility
+
+Supply label, previousLabel, nextLabel and pageLabel(page, current) in the
+application's locale. Include the visible page number in its accessible label.
+Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not
+intercept arrow keys. The current button stays focusable, but activation is a
+no-op. Stable page keys preserve a surviving button's focus after updates.
+Boundary buttons and all caller-disabled buttons are natively disabled.
+Ellipses and direction-aware chevrons are decorative. RTL inherits or uses dir;
+chevrons mirror while numeric data stays ascending. Applications own content
+announcements and any focus move when they remove the entire navigation.
+
+#### Limitations
+
+currentPage and totalPages must be safe integers, with totalPages >= 0 and
+currentPage in 1..totalPages. For zero pages, currentPage must be 1 and no
+navigation is rendered. Invalid values and windowSize outside integer 1..9
+throw RangeError, following the existing numeric-control convention.
+windowSize defaults to 5; first/last endpoints can add two numbered buttons.
+Generation is bounded by windowSize, never totalPages. No render-time callback,
+implicit correction or uncontrolled state exists. Update page/count together
+when filtering or deleting changes the count; the application owns resets,
+records, fetching, page size and summaries. Use native links/Nav for URL routing.
+<!-- /reference: Pagination -->
 
 <!-- reference: LanguageSelector -->
 #### Styling hooks and states

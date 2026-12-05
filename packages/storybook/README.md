@@ -96,6 +96,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | CodePreview | Padded preview and flush source slots, interactive preview state and caller-owned code updates |
 | ListGroup, ListItem | Native and ordered lists, plus an item with status |
 | Nav | Active-section links without leaving Storybook |
+| Pagination | Controlled first/middle/last/one/zero/disabled/huge-count windows, RTL, compact/comfortable density and narrow Canvas |
 | Input | Labeled native input with synchronized value controls |
 | Textarea | Multiline editing, disabled and invalid states with FieldGroup |
 | Checkbox | Controlled native checked state and uncontrolled form reset |
@@ -124,8 +125,9 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
 **Recipes / Composition** adds complete settings forms, searchable document
-lists, sortable invoice tables, and destructive confirmations. It imports shared
-showcase modules using public components, not copies. Empty-list/table and
+lists, paginated lists, sortable invoice tables, and destructive confirmations.
+It imports shared showcase modules using public components, not copies.
+Paginated lists demonstrate application-owned count resets and zero-result recovery. Empty-list/table and
 save/delete-failure stories expose recovery states. Demo state is application-owned
 and resets on remount; no network or persistent storage is used. See
 [`docs/recipes.md`](../../docs/recipes.md) for complete sources and integration limits.

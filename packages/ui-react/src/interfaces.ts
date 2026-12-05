@@ -338,6 +338,20 @@ export interface BreadcrumbsProps {
   renderLink?: (item: BreadcrumbItem & { href: string }) => React.ReactNode;
 }
 
+export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, "children" | "onChange" | "aria-label"> {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  label: string;
+  previousLabel: string;
+  nextLabel: string;
+  pageLabel: (page: number, current: boolean) => string;
+  /** @default 5 */
+  windowSize?: number;
+  /** @default false */
+  disabled?: boolean;
+}
+
 export interface PreviewImageProps {
   src: string | null;
   alt: string;
