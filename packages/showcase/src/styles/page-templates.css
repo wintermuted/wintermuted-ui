@@ -7,7 +7,7 @@
 }
 
 .page-template-gallery {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
 .page-template-card {

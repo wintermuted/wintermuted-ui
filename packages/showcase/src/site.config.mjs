@@ -1,7 +1,7 @@
 import { referenceGuidance } from "./templates/component-catalog-data.mjs";
 
 const examplesNavigation = [
-  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html"] },
+  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html", "template-example.html"] },
 ];
 const blogNavigation = [
   { label: "Blog", icon: "newspaper", items: [{ page: "blog.html", label: "All articles" }] },
@@ -41,6 +41,8 @@ export const site = {
     { file: "template-page-shell.html", source: "templates/page-shell.html", label: "Page Shell and Landing Page" },
     { file: "template-preview-landing.html", source: "templates/landing-preview.html", label: "Landing Page Preview", layout: "standalone", profile: "standalone" },
     { file: "template-preview-landing-react.html", source: "templates/landing-react-preview.html", label: "React Landing Page Preview", layout: "standalone", profile: "standalone" },
+    { file: "template-example.html", source: "templates/collection-guide.html", label: "Page and App Template Source" },
+    { file: "template-preview.html", source: "templates/collection-preview.html", label: "Page and App Template Preview", layout: "standalone", profile: "standalone" },
     { file: "direction-contrast.html", source: "foundations/direction-contrast.html", label: "Direction and Contrast", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },
@@ -91,7 +93,7 @@ export const site = {
   navigation: [
     { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html"] },
     { label: "Web page / App Templates", icon: "template", items: [
-      { page: "templates.html", label: "Overview" }, "template-page-shell.html",
+      { page: "templates.html", label: "Overview" }, "template-page-shell.html", "template-example.html",
     ] },
     { label: "Components", icon: "panels", items: [
       "components.html",

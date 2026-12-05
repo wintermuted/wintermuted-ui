@@ -135,6 +135,15 @@ registered explicitly in `.storybook/main.ts`; do not relax component coverage
 guards to treat private compositions as public exports. Build/typecheck inputs
 include the shared recipe modules.
 
+**Templates / Page and app layouts** imports the showcase's seven additional
+components directly: editorial, project, collection, dashboard, workbench,
+map/results and documentation. These use the same application CSS as their
+standalone HTML counterparts, including the shared page frame. The theme toolbar
+applies to every layout; local controls run without services. They are recipes,
+not new public components. Source/interaction coverage lives in
+`browser-tests/template-collection.test.js`; complete copyable dependencies live
+in the showcase gallery and generated page-template guide.
+
 **Templates / Landing page** imports the showcase's `LandingPage.tsx` and shared
 `landing.css`, rather than maintaining a second implementation. Stable Canvas
 IDs start with `templates-landing-page`: **BottomAligned**, **StickyFooter**

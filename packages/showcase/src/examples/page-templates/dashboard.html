@@ -1,0 +1,65 @@
+<div class="template-page">
+  <a class="template-skip" href="#template-main">Skip to content</a>
+  <header class="template-topbar">
+    <a class="template-brand" href="./templates.html">Cedar kitchen</a>
+    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+  </header>
+  <main id="template-main" tabindex="-1" class="template-body">
+    <div class="dashboard-page" data-dashboard>
+      <header class="dashboard-page__header">
+        <h1>Your kitchen, at a glance</h1>
+        <p class="template-muted">Know what you have. Make a plan for what comes next.</p>
+        <p class="template-muted">Local demo with sample inventory. Changes are not saved and do not remove stock.</p>
+      </header>
+      <nav class="dashboard-page__stats" aria-label="Inventory summary">
+        <a class="dashboard-page__stat" href="#dashboard-leftovers"><strong>3</strong><span>Leftovers</span></a>
+        <a class="dashboard-page__stat" href="#dashboard-ingredients"><strong>4</strong><span>Ingredients</span></a>
+        <a class="dashboard-page__stat" href="#dashboard-tools"><strong>2</strong><span>Tools</span></a>
+        <a class="dashboard-page__stat" href="#dashboard-locations"><strong>3</strong><span>Locations</span></a>
+      </nav>
+      <div class="dashboard-page__columns">
+        <section class="dashboard-page__section" data-task-group="soon" aria-labelledby="dashboard-soon-title">
+          <header class="dashboard-page__section-header">
+            <h2 id="dashboard-soon-title">Use soon</h2>
+            <p class="template-muted">Plan these into your next meal. Check an item once planned.</p>
+            <p role="status" data-remaining>3 remaining</p>
+          </header>
+          <ul class="dashboard-page__tasks">
+            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Roasted tomato soup"><span><strong>Roasted tomato soup</strong><small>Fridge · 2 portions · Plan for today</small></span></label></li>
+            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Baby spinach"><span><strong>Baby spinach</strong><small>Fridge · 1 bag · Plan for tomorrow</small></span></label></li>
+            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Roasted vegetables"><span><strong>Roasted vegetables</strong><small>Fridge · 1 portion · Plan for tomorrow</small></span></label></li>
+          </ul>
+          <p class="dashboard-page__empty" data-empty hidden>Everything is planned. Uncheck an item to put it back on your list.</p>
+        </section>
+        <section class="dashboard-page__section" data-task-group="attention" aria-labelledby="dashboard-attention-title">
+          <header class="dashboard-page__section-header">
+            <h2 id="dashboard-attention-title">Needs attention</h2>
+            <p class="template-muted">A short maintenance list. Check a task when it is resolved.</p>
+            <p role="status" data-remaining>2 remaining</p>
+          </header>
+          <ul class="dashboard-page__tasks">
+            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Restock oats"><span><strong>Restock oats</strong><small>Pantry · Running low</small></span></label></li>
+            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Check vegetable peeler"><span><strong>Check vegetable peeler</strong><small>Hanging rail · Handle is loose</small></span></label></li>
+          </ul>
+          <p class="dashboard-page__empty" data-empty hidden>Nothing needs attention. Uncheck a task to reopen it.</p>
+        </section>
+      </div>
+      <section class="dashboard-page__context" aria-labelledby="dashboard-activity-title">
+        <h2 id="dashboard-activity-title">This session</h2>
+        <p role="status" data-activity>No changes yet. Start by planning a meal or resolving a task.</p>
+        <button class="wm-btn wm-btn-secondary" type="button" data-reset>Reset demo tasks</button>
+      </section>
+      <section class="dashboard-page__context" aria-labelledby="dashboard-inventory-title">
+        <h2 id="dashboard-inventory-title">Inventory reference</h2>
+        <p class="template-muted">Nine tracked items across three locations. Planning a meal marks a task, not an item as used.</p>
+        <div class="dashboard-page__inventory">
+          <section id="dashboard-leftovers" tabindex="-1" aria-labelledby="dashboard-leftovers-heading"><h3 id="dashboard-leftovers-heading">Leftovers</h3><ul><li>Roasted tomato soup</li><li>Lemon lentils</li><li>Roasted vegetables</li></ul></section>
+          <section id="dashboard-ingredients" tabindex="-1" aria-labelledby="dashboard-ingredients-heading"><h3 id="dashboard-ingredients-heading">Ingredients</h3><ul><li>Baby spinach</li><li>Arborio rice</li><li>Oats</li><li>Olive oil</li></ul></section>
+          <section id="dashboard-tools" tabindex="-1" aria-labelledby="dashboard-tools-heading"><h3 id="dashboard-tools-heading">Tools</h3><ul><li>Cast iron skillet</li><li>Vegetable peeler</li></ul></section>
+          <section id="dashboard-locations" tabindex="-1" aria-labelledby="dashboard-locations-heading"><h3 id="dashboard-locations-heading">Locations</h3><ul><li>Fridge</li><li>Pantry</li><li>Hanging rail</li></ul></section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+</div>

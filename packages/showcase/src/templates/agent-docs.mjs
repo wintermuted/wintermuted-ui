@@ -6,6 +6,7 @@ import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
 import { referenceMarkdown, referenceSections } from "./component-reference.mjs";
+import { pageTemplates } from "../examples/page-templates/catalog.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -71,7 +72,26 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     const [language, filename] = sources[name];
     return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
   });
-  const pageTemplateSource = read("docs/page-templates.md").replace(/<!-- page-template-source: (\w+) -->/g, (_, name) => {
+  const sourceBlock = (language, filename) => `\`\`\`${language}\n${read(`packages/showcase/src/examples/page-templates/${filename}`).trim()}\n\`\`\``;
+  const collectionSource = [
+    "### Shared CSS: template-base.css", sourceBlock("css", "template-base.css"),
+    "### Shared React frame: TemplateFrame.tsx", sourceBlock("tsx", "TemplateFrame.tsx"),
+    ...pageTemplates.flatMap(template => [
+      `## ${template.name}`,
+      `${template.purpose} Adapted from ${template.origin}.`,
+      `[Source guide](../packages/showcase/src/pages/templates/collection-guide.html?template=${template.id}) · [HTML preview](../packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}) · [React preview](../packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}&format=react)`,
+      `Copy \`template-base.css\`, \`${template.id}.css\`, and the HTML or React source below. React also needs \`TemplateFrame.tsx\`, React/React DOM, and \`@wintermuted/ui-react\` when imported. Load \`@wintermuted/ui-theme/index.css\` explicitly before application CSS. Mount the exported \`${template.component}\` in your app root.`,
+      "### HTML", sourceBlock("html", `${template.id}.html`),
+      ...template.behaviors.flatMap(behavior => [
+        `### HTML behavior: ${behavior}.js`,
+        `Import \`initialize\` from \`./${behavior}.js\` in a browser module and call \`initialize(document)\` after the markup exists.`,
+        sourceBlock("js", `${behavior}.js`),
+      ]),
+      `### React: ${template.component}.tsx`, sourceBlock("tsx", `${template.component}.tsx`),
+      `### Layout CSS: ${template.id}.css`, sourceBlock("css", `${template.id}.css`),
+    ]),
+  ].join("\n\n");
+  const pageTemplateSource = read("docs/page-templates.md").replace("<!-- page-template-collection -->", () => collectionSource).replace(/<!-- page-template-source: (\w+) -->/g, (_, name) => {
     const sources = { html: ["html", "landing.html"], css: ["css", "landing.css"], react: ["tsx", "LandingPage.tsx"] };
     assert.ok(Object.hasOwn(sources, name), `Unknown page template source: ${name}`);
     const [language, filename] = sources[name];
@@ -92,6 +112,11 @@ export function agentDocumentation(root = repositoryRoot, identity) {
       "packages/showcase/src/pages/templates/page-shell.html": "../template-page-shell.html",
       "packages/showcase/src/pages/templates/landing-preview.html": "../template-preview-landing.html",
       "packages/showcase/src/pages/templates/landing-react-preview.html": "../template-preview-landing-react.html",
+      ...Object.fromEntries(pageTemplates.flatMap(template => [
+        [`packages/showcase/src/pages/templates/collection-guide.html?template=${template.id}`, `../template-example.html?template=${template.id}`],
+        [`packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}`, `../template-preview.html?template=${template.id}`],
+        [`packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}&format=react`, `../template-preview.html?template=${template.id}&format=react`],
+      ])),
     } : {};
     files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }

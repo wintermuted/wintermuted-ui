@@ -52,6 +52,30 @@ Run `node --test browser-tests/page-templates.test.js` for intrinsic height,
 natural scrolling, footer variants, keyboard access, source copying, HTML/React
 semantic parity, gallery screenshots, and theme propagation.
 
+The gallery also includes **Editorial article**, **Project showcase**,
+**Searchable collection**, **Overview dashboard**, **Interactive workbench**,
+**Map and results explorer**, and **Documentation portal**. Their metadata lives
+in `src/examples/page-templates/catalog.mjs`; each owns an HTML snippet, React
+component, and scoped CSS. `template-base.css` and `TemplateFrame.tsx` supply the
+shared application frame. Optional vanilla behavior modules export
+`initialize(root)` and are explicitly initialized after mounting; they work
+without React. React implementations own their own local state.
+
+`template-example.html?template=<id>` exposes every required source and import.
+`template-preview.html?template=<id>&format=html|react&theme=light|dark` opens a
+standalone page. The default format is HTML; invalid IDs/formats produce visible
+errors rather than silently showing another template. Existing landing routes
+remain stable. The original SVG map is illustrative, and the workbench is a
+local pattern editor, not a map service or simulation engine.
+
+Refresh the seven templates' documentation screenshots from an existing showcase
+server with `node scripts/capture-page-templates.mjs`. Set
+`WM_TEMPLATE_PREVIEW_URL` to its trailing-slash showcase URL if not port 4174.
+This intentionally writes 1280x800 light/dark documentation images, never
+Storybook visual baselines. Run `node --test browser-tests/template-collection.test.js`
+for both formats' navigation, source dependencies, local actions, responsive
+layout and accessibility.
+
 ## Agent-readable documentation
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.

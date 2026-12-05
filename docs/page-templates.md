@@ -159,3 +159,37 @@ long content must remain reachable by ordinary document scrolling.
 - [Composition recipes](recipes.md): forms, lists, tables and application state.
 - [Customization](customization.md): application classes, tokens and import choices.
 - [Consumer starters](../starters/README.md): complete CSS-only, React and SSR projects.
+
+## Additional page and app templates
+
+The gallery also includes editorial articles, project showcases, searchable
+collections, overview dashboards, interactive workbenches, map/results explorers,
+and documentation portals. Each has matching HTML and React implementations
+and shared CSS, inspired by existing Wintermuted applications rather than copied
+domain engines.
+
+Copy the chosen HTML snippet into a complete document with the metadata shown
+above. Load the theme, `template-base.css`, then the template-specific CSS.
+For interactive HTML examples, import the supplied JavaScript module and call
+`initialize(document)` after the markup. With a bundler use CSS imports; without
+one, serve and link the CSS and use a browser `type="module"` script.
+React examples use the same CSS and shared `TemplateFrame.tsx`; copy those
+files alongside the selected component and mount it with React DOM.
+`@wintermuted/ui-react` is needed only for templates that import its controls.
+
+All records and actions are local demonstrations, reset on reload. There is no
+backend, authentication, synchronization, or persistence. The map is an original
+SVG illustration, not real geography, tile delivery, directions, or geolocation.
+The workbench is a small editable pattern, not a simulation engine.
+Applications own these integrations and their permission/loading/failure states.
+Native navigation and disclosures remain useful without JavaScript; filtering,
+local task actions, map selection, and workbench controls require the supplied
+behavior module or React.
+
+Source provenance: the blog's post/project-detail layouts; Game of Life's
+Explore and playground compositions; Inventory's collection and kitchen
+overview; Overworld's Nearby map/results view; and this documentation shell.
+Sample copy, product illustration and map are purpose-built for these examples.
+No application data, service credentials or third-party map assets are included.
+
+<!-- page-template-collection -->

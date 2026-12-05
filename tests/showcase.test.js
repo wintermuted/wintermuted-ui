@@ -398,7 +398,7 @@ test("every registered source page expands its slots and retains its content", (
     const source = new JSDOM(readPage(page.file));
     const output = render(page.file);
     const docs = (page.layout ?? "docs") !== "standalone";
-    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview, body > #landing-react-preview";
+    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview, body > #landing-react-preview, body > #template-preview";
     const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
     output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
       if (!heading.hasAttribute("data-docs-heading")) return;

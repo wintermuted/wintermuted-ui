@@ -1,0 +1,53 @@
+.workbench-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: var(--wm-space-6);
+  align-items: start;
+}
+
+.workbench-surface {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-block-size: 24rem;
+  padding: var(--wm-space-4);
+  background: var(--wm-color-surface-muted);
+  border: 1px solid var(--wm-color-border);
+}
+
+.workbench-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--wm-space-1);
+  max-inline-size: 24rem;
+}
+
+.workbench-board input {
+  appearance: none;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 1px solid var(--wm-color-border-strong);
+  border-radius: var(--wm-radius-xs);
+  background: var(--wm-color-bg);
+  cursor: pointer;
+}
+
+.workbench-board input:checked {
+  background: var(--wm-color-accent);
+  border-color: var(--wm-color-accent);
+}
+
+.workbench-layout h2 {
+  margin: 0;
+}
+
+@media (width <= 760px) {
+  .workbench-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .workbench-surface {
+    min-block-size: 16rem;
+  }
+}
