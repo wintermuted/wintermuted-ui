@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { posix, resolve } from "node:path";
+import { JSDOM } from "jsdom";
 import { escapeHtml } from "./layout.mjs";
 
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -8,7 +9,12 @@ const sectionTitles = ["Selection intent", "Imports and CSS", "Runnable HTML and
   "API", "Styling hooks and states", "Keyboard and accessibility", "Limitations", "Alternatives", "Storybook"];
 
 export function expandComponentReferences(html, page, catalog) {
-  html = html.replace("<!-- component-reference-links -->", () => referenceGuideLinks(page.file, catalog));
+  if (html.includes("<!-- component-reference-links -->")) {
+    html = html.replace("<!-- component-reference-links -->", () => referenceGuideLinks(page.file, catalog));
+    html = html.replace("</main>", () => `${integratedReferences(page.file, catalog)}</main>`);
+    html = html.replace("</head>", '<link rel="stylesheet" href="/styles/component-reference.css" />\n</head>');
+    html = html.replace("</body>", '<script type="module" src="/examples/component-reference.tsx"></script>\n</body>');
+  }
   html = html.replace(/<!-- component-reference: (\w+) -->/g, (_, name) => {
     const entry = catalog.components.find(entry => entry.name === name && entry.reference?.file === page.file);
     if (!entry) throw new Error(`Unknown component reference: ${name}: ${page.file}`);
@@ -61,6 +67,7 @@ export function referenceSections(root, entry, identity) {
       : entry.name === "ThemeSelect"
         ? "This composition demonstrates ThemeSelect inside its required ThemeProvider. Theme changes affect the document and its saved showcase preference."
         : "This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state."),
+      ...(entry.reference.example === "ThemeExample" ? [paragraph("The integrated React guide shares its page-level ThemeProvider with this example. The standalone source below includes a provider for use on its own.")] : []),
       { example: entry.reference.example }, { code: example, language: "tsx" },
       { links: [[entry.reference.html[1], entry.reference.html[0]]] }],
     [paragraph(entry.contract), paragraph(entry.props.note),
@@ -102,7 +109,7 @@ export function referenceMarkdown(entry, sections, identity) {
     `## ${section.title}\n\n${section.blocks.map(block => {
       if (block.text) return block.text;
       if (block.code !== undefined) return `\`\`\`${block.language}\n${block.code}\n\`\`\``;
-      if (block.example) return `[Run this example](../../${entry.reference.file}#examples).`;
+      if (block.example) return `[Run this example](../../${entry.reference.guideFile}#${entry.reference.anchor}-examples).`;
       if (block.links) return block.links.map(([label, url]) => `[${label}](${referenceUrl(url, output)})`).join(" | ");
       return block.table.rows.length ? `| ${block.table.headers.join(" | ")} |\n| ${block.table.headers.map(() => "---").join(" | ")} |\n${block.table.rows.map(row => `| ${row.map(markdownCell).join(" | ")} |`).join("\n")}` : "";
     }).join("\n\n")}`).join("\n\n")}\n`;
@@ -130,14 +137,21 @@ function referenceUrl(url, output) {
   return `${posix.relative(posix.dirname(`/showcase/${output}`), target.pathname)}${target.pathname.endsWith("/") ? "/" : ""}${target.search}${target.hash}`;
 }
 
-export function referenceHtml(entry, sections, identity) {
-  return `<article class="component-reference" data-component-reference="${escapeHtml(entry.name)}">
+export function referenceHtml(entry, sections, identity, { embedded = false, sharedExample } = {}) {
+  const anchor = entry.reference.anchor;
+  const sectionId = index => embedded ? `${anchor}-${index === 2 ? "examples" : `reference-${index}`}`
+    : index === 2 ? "examples" : `reference-${index}`;
+  const heading = embedded ? "h4" : "h2";
+  return `<article class="component-reference"${embedded ? ` data-reference-embedded${sharedExample ? ` data-reference-shared-example="${escapeHtml(sharedExample)}"` : ""}` : ""} data-component-reference="${escapeHtml(entry.name)}">
+${embedded ? `<header><h3 id="${anchor}" data-page-heading>${escapeHtml(entry.name)}</h3>
+<p><a href="./agent-docs/components/${entry.name}.md">Markdown reference</a></p></header>` : `
 <header class="page-header"><h1 class="page-title" id="${escapeHtml(entry.name.toLowerCase())}">${escapeHtml(entry.name)}</h1>
 <p>${inline(identityNotice(identity))}</p>
-<p><a href="./agent-docs/components/${entry.name}.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
-<nav aria-label="Reference sections">${sections.map((section, index) => `<a href="#${index === 2 ? "examples" : `reference-${index}`}">${escapeHtml(section.title)}</a>`).join(" &middot; ")}</nav>
-${sections.map((section, index) => `<section id="${index === 2 ? "examples" : `reference-${index}`}"><h2 id="reference-heading-${index}" data-page-heading>${escapeHtml(section.title)}</h2>
-${section.blocks.map(block => {
+<p><a href="./${entry.reference.guideFile}#${anchor}">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/${entry.name}.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>`}
+${embedded ? "" : `<nav aria-label="Reference sections">${sections.map((section, index) => `<a href="#${sectionId(index)}">${escapeHtml(section.title)}</a>`).join(" &middot; ")}</nav>`}
+${sections.map((section, index) => `<section id="${sectionId(index)}"><${heading} id="${embedded ? `${anchor}-heading-${index}` : `reference-heading-${index}`}" data-page-heading>${escapeHtml(section.title)}</${heading}>
+${index === 2 && sharedExample ? `<p>This component is included in the <a href="#${escapeHtml(sharedExample)}">shared runnable React composition and source</a> on this page.</p>` :
+section.blocks.map(block => {
     if (block.text) return `<p>${inline(block.text)}</p>`;
     if (block.code !== undefined) return `<pre class="code-block" tabindex="0" aria-label="${escapeHtml(section.title)} ${escapeHtml(block.language)} source"><code>${escapeHtml(block.code)}</code></pre>`;
     if (block.example) return `<div class="reference-example" data-reference-example="${escapeHtml(block.example)}"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>`;
@@ -149,14 +163,36 @@ ${section.blocks.map(block => {
 export function replaceReferenceHtml(html, entry, identity) {
   const pattern = new RegExp(`<article\\b[^>]*data-component-reference="${entry.name}"[^>]*>[\\s\\S]*?<\\/article>`, "g");
   assert.equal([...html.matchAll(pattern)].length, 1, `Missing or duplicate built reference: ${entry.name}`);
-  return html.replace(pattern, () => referenceHtml(entry, entry.reference.sections, identity));
+  return html.replace(pattern, original => {
+    const built = JSDOM.fragment(original);
+    const replacement = JSDOM.fragment(referenceHtml(entry, entry.reference.sections, identity, {
+      embedded: original.includes("data-reference-embedded"),
+      sharedExample: original.match(/data-reference-shared-example="([^"]+)"/)?.[1],
+    }));
+    for (const heading of replacement.querySelectorAll("h1[id], h2[id], h3[id], h4[id]")) {
+      const existing = built.getElementById(heading.id);
+      if (existing?.hasAttribute("data-docs-heading")) heading.replaceWith(existing.cloneNode(true));
+    }
+    return replacement.firstElementChild.outerHTML;
+  });
 }
 
 export function referenceGuideLinks(file, catalog) {
-  const entries = catalog.components.filter(entry =>
-    new URL(entry.reference.html[0], "https://reference.invalid/showcase/agent-docs/component-catalog.json").pathname === `/showcase/${file}`);
+  const entries = catalog.components.filter(entry => entry.reference.guideFile === file);
   assert.ok(entries.length, `No reference links for guide: ${file}`);
-  return `<aside aria-label="Unified React references"><p>React API, styling, accessibility and limitations:
-${entries.map(entry => `<a href="./${escapeHtml(entry.reference.file)}">${escapeHtml(entry.name)}</a>`).join(" | ")}.
-This page remains the visual/example guide; CSS anatomy alone does not provide React interaction behavior.</p></aside>`;
+  return `<nav aria-label="React components on this page"><p>React usage and API on this page:
+${entries.map(entry => `<a href="#${entry.reference.anchor}">${escapeHtml(entry.name)}</a>`).join(" | ")}.</p></nav>`;
+}
+
+export function integratedReferences(file, catalog) {
+  const examples = new Map();
+  const entries = catalog.components.filter(entry => entry.reference.guideFile === file);
+  assert.ok(entries.length, `No React documentation for guide: ${file}`);
+  return `<section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading>React API and examples</h2>
+<p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
+${entries.map(entry => {
+    const sharedExample = examples.get(entry.reference.example);
+    if (!sharedExample) examples.set(entry.reference.example, `${entry.reference.anchor}-examples`);
+    return referenceHtml(entry, entry.reference.sections, catalog.documentation, { embedded: true, sharedExample });
+  }).join("\n")}</section>`;
 }

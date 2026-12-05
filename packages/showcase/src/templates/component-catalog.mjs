@@ -206,7 +206,7 @@ export function componentCatalog(root, contracts) {
       assert.ok(reference, `Missing unified reference guidance: ${name}`);
       entries.push({ name, package: manifest.name, packageVersion: manifest.version, importPath: manifest.name, purpose, props,
         kind: name === "ThemeProvider" ? "context" : "component",
-        ...(reference ? { reference: { ...reference, url: `../${reference.file}` } } : {}),
+        ...(reference ? { reference: { ...reference } } : {}),
         css: { package: theme.name, packageVersion: theme.version, aggregate: `${theme.name}/index.css`,
           modular: modular.length ? [`${theme.name}/styles/tokens.css`, ...modular] : [],
           transitive: [...transitive],

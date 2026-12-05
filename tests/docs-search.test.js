@@ -21,18 +21,20 @@ const index = documentationSearchIndex(site, pagesRoot);
 const articles = prepareArticles(index);
 
 test("search indexes every registered article's full text without shared navigation or executable content", () => {
-  const expected = site.pages.filter(page => !["home", "standalone"].includes(page.layout));
-  assert.deepEqual(index.filter(article => article.url.endsWith(".html")).map(article => article.url),
+  const expected = site.pages.filter(page => !["home", "standalone"].includes(page.layout) && !page.file.startsWith("reference-"));
+  assert.deepEqual(index.filter(article => article.kind === "page").map(article => article.url),
     expected.map(page => `./${page.file}`).sort());
   const buttons = index.find(article => article.title === "Buttons");
   assert.match(buttons.text, /Danger text on a soft danger surface/);
   assert.match(buttons.headings, /Variants/);
   assert.doesNotMatch(buttons.text, /Toggle page navigation|Filter pages|Source file:|Prism\.highlight/);
   assert.ok(index.every(article => article.text.length > 0));
-  const previewReference = index.find(article => article.url === "./reference-code-preview.html");
+  const previewReference = index.find(article => article.id === "component:CodePreview");
   assert.match(previewReference.text, /CodePreview does not generate matching source/);
   assert.match(previewReference.headings, /Keyboard and accessibility/);
   assert.doesNotMatch(previewReference.text, /Toggle page navigation|Filter pages/);
+  assert.doesNotMatch(index.find(article => article.url === "./code-block.html").text,
+    /CodePreview does not generate matching source/);
   assert.ok(index.every(article => article.section && Object.hasOwn(navigationIcons, article.icon)));
   assert.deepEqual([buttons.section, buttons.icon], ["Inputs and Actions", "sliders"]);
   const layout = index.find(article => article.url === "./layout-topnav.html");
@@ -50,7 +52,8 @@ test("search indexes every registered article's full text without shared navigat
   assert.match(architecture.headings, /Package boundaries.*Theme initialization/);
   for (const prefix of ["/showcase/", "/repo/previews/pr-47/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
     for (const article of index) {
-      assert.equal(new URL(article.url, `https://example.test${prefix}cards.html`).pathname, `${prefix}${article.url.slice(2)}`);
+      const target = new URL(article.url, `https://example.test${prefix}cards.html`);
+      assert.equal(`${target.pathname}${target.hash}`, `${prefix}${article.url.slice(2)}`);
     }
   }
 });
@@ -60,8 +63,8 @@ test("fuzzy article search prioritizes titles and handles typos, prefixes and fu
     assert.equal(searchArticles(articles, query)[0].title, "Buttons", query);
   }
   for (const query of ["butt", "butttons"]) {
-    assert.equal(searchArticles(articles, query)[0].title, "Button Reference", query);
-    assert.ok(searchArticles(articles, query).slice(0, 2).some(article => article.title === "Buttons"), query);
+    assert.equal(searchArticles(articles, query)[0].title, "Button", query);
+    assert.equal(searchArticles(articles, query)[0].url, "./buttons.html#react-button", query);
   }
   assert.equal(searchArticles(articles, "instalation")[0].title, "Installation");
   assert.equal(searchArticles(articles, "soft danger surface")[0].title, "Buttons");
@@ -203,7 +206,8 @@ test("canonical component imports, leaf recipes and token declarations are inclu
     const records = index.filter(record => record.id === `component:${component.name}`);
     assert.equal(records.length, 1, component.name);
     assert.deepEqual(records[0].component, { name: component.name, package: component.package, importPath: component.importPath });
-    assert.equal(records[0].url, `./${component.reference.file}`);
+    assert.equal(records[0].url, `./${component.reference.guideFile}#${component.reference.anchor}`);
+    assert.ok(!index.some(record => record.url === `./${component.reference.file}`));
     assert.ok(!index.some(record => record.url === `./agent-docs/components/${component.name}.md`));
   }
   const recipes = [...documents.keys()].filter(file => file.startsWith("agent-docs/recipes/"));
