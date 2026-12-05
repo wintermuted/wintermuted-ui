@@ -2368,13 +2368,13 @@
     {
       "path": "/home/runner/work/wintermuted-ui/wintermuted-ui/packages/ui-react/src/components/Dialog.tsx",
       "totalLineCount": 79,
-      "totalBranchCount": 55,
+      "totalBranchCount": 54,
       "totalFunctionCount": 12,
       "coveredLineCount": 70,
-      "coveredBranchCount": 46,
+      "coveredBranchCount": 45,
       "coveredFunctionCount": 10,
       "coveredLinePercent": 88.60759493670885,
-      "coveredBranchPercent": 83.63636363636363,
+      "coveredBranchPercent": 83.33333333333334,
       "coveredFunctionPercent": 83.33333333333334,
       "functions": [
         {
@@ -2522,10 +2522,6 @@
         {
           "line": 24,
           "count": 3
-        },
-        {
-          "line": 24,
-          "count": 7
         },
         {
           "line": 26,
@@ -12565,13 +12561,13 @@
   ],
   "totals": {
     "totalLineCount": 1842,
-    "totalBranchCount": 758,
+    "totalBranchCount": 757,
     "totalFunctionCount": 225,
     "coveredLineCount": 1628,
-    "coveredBranchCount": 708,
+    "coveredBranchCount": 707,
     "coveredFunctionCount": 218,
     "coveredLinePercent": 88.38219326818675,
-    "coveredBranchPercent": 93.40369393139841,
+    "coveredBranchPercent": 93.39498018494055,
     "coveredFunctionPercent": 96.88888888888889
   },
   "thresholds": {
