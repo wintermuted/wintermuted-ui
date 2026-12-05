@@ -212,7 +212,8 @@ test("the real Vite development server exposes the index and Markdown without cl
     server: { port: 0, open: false },
   });
   try {
-    await server.listen();
+    const { listenTestServer } = await import("./vite-test-server.mjs");
+    await listenTestServer(server);
     const address = server.httpServer.address();
     const base = `http://127.0.0.1:${address.port}/showcase/`;
     for (const filename of ["llms.txt", "agent-docs/components/Dialog.md", "agent-docs/theming.md",

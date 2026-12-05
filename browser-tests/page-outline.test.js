@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("page outlines support native fragments, keyboard, no-JS, dynamic updates and narrow layouts", { timeout: 120000 }, async () => {
   const server = await createServer({
@@ -13,7 +14,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });

@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { fileURLToPath } from "node:url";
 
 test("loading actions preserve native keyboard behavior, retained fields and responsive theme styling", { timeout: 90000 }, async () => {
@@ -13,7 +14,7 @@ test("loading actions preserve native keyboard behavior, retained fields and res
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
     const page = await context.newPage(), failures = [];

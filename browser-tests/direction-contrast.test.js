@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 async function focused(locator) {
   assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
@@ -24,7 +25,7 @@ test("direction-aware controls retain native behavior and visible forced-colors 
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage();
     page.setDefaultTimeout(10000);

@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("all unified references render canonical APIs, working compositions and deployment-relative links", { timeout: 600000 }, async () => {
   const server = await createServer({
@@ -14,7 +15,7 @@ test("all unified references render canonical APIs, working compositions and dep
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();

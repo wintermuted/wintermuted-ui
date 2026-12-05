@@ -5,6 +5,7 @@ import { cpSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createServer, build } from "vite";
+import { listenTestServer } from "./vite-test-server.mjs";
 import { chromium } from "playwright";
 import { inspectPublication } from "./release-publication.mjs";
 import { exportDesignSkill } from "./export-design-skill.mjs";
@@ -151,7 +152,7 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
   let browser;
   const appearances = {};
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage({ reducedMotion: "reduce" });
     const failures = [];

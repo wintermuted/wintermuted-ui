@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("Skeleton stays visible with reduced motion and refresh/retry retain useful content", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -13,7 +14,7 @@ test("Skeleton stays visible with reduced motion and refresh/retry retain useful
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
     const axeSource = await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");

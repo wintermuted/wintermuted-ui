@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer, preview } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("showcase uses real local runtime adapters and rerenders after appearance changes", { timeout: 120000 }, async () => {
   const built = process.env.WM_RUNTIME_BUILT_SITE === "true";
@@ -15,7 +16,7 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
   const server = built ? await preview(options) : await createServer(options);
   let browser;
   try {
-    if (!built) await server.listen();
+    if (!built) await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext();
     const forbidden = [];

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("documentation navigation uses sealed snapshots, retains pages and recovers from missing pages and offline indexes", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -11,7 +12,7 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`, base = `${origin}/showcase/`;
     const archived = `${origin}/releases/showcase-1.0.0/showcase/`;
     const html = await (await fetch(`${base}cards.html`)).text();
