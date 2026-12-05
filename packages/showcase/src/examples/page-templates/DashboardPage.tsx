@@ -54,6 +54,7 @@ export function DashboardPage() {
             </header>
             <ul className="dashboard-page__tasks">
               {group.tasks.map(task => <li key={task.id}>
+                {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Dynamic task text exceeds static inference depth; browser-tests/template-collection.test.js checks accessible names, label clicks and keyboard toggling. */}
                 <label className="dashboard-page__task">
                   <input type="checkbox" checked={completed.includes(task.id)} onChange={event => {
                     const checked = event.target.checked;

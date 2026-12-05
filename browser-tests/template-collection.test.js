@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
 
 const normalize = text => text.replace(/\r\n/g, "\n").trim();
@@ -16,7 +17,7 @@ test("seven paired templates expose complete sources and working accessible stan
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
@@ -135,8 +136,15 @@ test("seven paired templates expose complete sources and working accessible stan
           await page.getByLabel("Search collection", { exact: true }).fill("Test bowl");
           assert.match(await page.getByRole("status").first().textContent(), /1 of 7/);
         } else if (template.id === "dashboard") {
-          await page.getByRole("checkbox").first().check();
+          const task = page.getByRole("checkbox", { name: /^Roasted tomato soup\b/ });
+          await page.locator(".dashboard-page__task").filter({ has: task }).click();
+          assert.equal(await task.isChecked(), true);
           assert.equal(await page.getByRole("status").first().textContent(), "2 remaining");
+          await task.focus();
+          await page.keyboard.press("Space");
+          assert.equal(await task.isChecked(), false);
+          await page.keyboard.press("Space");
+          assert.equal(await task.isChecked(), true);
           await page.getByRole("button", { name: "Reset demo tasks" }).click();
           assert.equal(await page.getByRole("checkbox", { checked: true }).count(), 0);
           assert.equal(await page.getByRole("status").first().textContent(), "3 remaining");
