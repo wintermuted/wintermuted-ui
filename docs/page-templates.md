@@ -57,6 +57,8 @@ Keep one main landmark and unique IDs.
 
 ### HTML
 
+[Shared HTML source](../packages/showcase/src/examples/page-templates/landing.html)
+
 <!-- page-template-source: html -->
 
 ### React: LandingPage.tsx
@@ -80,6 +82,8 @@ if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(<LandingPage />);
 ```
 
+[Shared React source](../packages/showcase/src/examples/page-templates/LandingPage.tsx)
+
 <!-- page-template-source: react -->
 
 `showHeader` defaults to `true`; `stickyFooter` and `longContent` default to
@@ -91,6 +95,8 @@ uses the corresponding class, optional header, and native `open` attribute.
 Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
+
+[Shared application CSS source](../packages/showcase/src/examples/page-templates/landing.css)
 
 <!-- page-template-source: css -->
 
@@ -191,5 +197,9 @@ Explore and playground compositions; Inventory's collection and kitchen
 overview; Overworld's Nearby map/results view; and this documentation shell.
 Sample copy, product illustration and map are purpose-built for these examples.
 No application data, service credentials or third-party map assets are included.
+
+Browse the [shared template sources](../packages/showcase/src/examples/page-templates/)
+for each template's HTML, React, CSS, and optional behavior module, including
+`TemplateFrame.tsx` and `template-base.css`.
 
 <!-- page-template-collection -->

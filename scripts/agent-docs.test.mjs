@@ -9,6 +9,12 @@ import { site } from "../packages/showcase/src/site.config.mjs";
 import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
 
 test("page template guides expand canonical preview sources and keep copy-local links", () => {
+  const repositoryGuide = readFileSync(new URL("../docs/page-templates.md", import.meta.url), "utf8");
+  for (const filename of ["landing.html", "LandingPage.tsx", "landing.css"]) {
+    const target = `../packages/showcase/src/examples/page-templates/${filename}`;
+    assert.ok(repositoryGuide.includes(`](${target})`), `${filename} is directly linked without generation`);
+    assert.ok(existsSync(new URL(target, new URL("../docs/page-templates.md", import.meta.url))), target);
+  }
   const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
   for (const kind of ["source", "release"]) {
     const files = agentDocumentation(undefined, { ...identity, kind, releaseTag: "showcase-9.9.9" });
