@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -53,7 +53,7 @@ The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -529,6 +529,25 @@ The current React Menu renders inside its trigger's subtree.
 
 ## Customizing tokens
 
+Typography uses `--wm-font-sans` for body text and inherited controls,
+`--wm-font-heading` for native headings, and `--wm-font-mono` for inline code
+and code blocks. The heading token is unset by default (`initial`), preserving
+inherited document and scoped typography until an explicit heading stack is chosen.
+Override these with CSS `font-family` stacks after loading the theme. For example:
+
+```css
+:root {
+  --wm-font-sans: "Helvetica Neue", Arial, sans-serif;
+  --wm-font-heading: Georgia, "Times New Roman", serif;
+  --wm-font-mono: ui-monospace, "Cascadia Code", monospace;
+}
+```
+
+Font loading, licenses, `@font-face`, CSP and fallback availability remain the
+application's responsibility; these tokens do not fetch font assets. The heading
+reset is preserved in the generated design-tool exports' `cssResets` metadata,
+not converted into a fabricated font-family value.
+
 Load CSS overrides after the theme. Set the class and `data-theme` attribute on
 the same element to scope a selected appearance, for example:
 
@@ -544,7 +563,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -591,4 +610,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

@@ -2,7 +2,7 @@
 
 # ThemeSelect
 
-Documentation: source. Source revision: `cbffd1153d682b233865dc4833c2709f518131ff`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d761627ad9570b5720244ce6b1e493276bcc6f86`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -40,7 +40,13 @@ The integrated React guide shares its page-level ThemeProvider with this example
 
 ```tsx
 import React from "react";
+import { createPortal } from "react-dom";
 import { ThemeProvider, ThemeSelect, useTheme } from "@wintermuted/ui-react";
+
+export function FooterAppearance() {
+  const container = document.getElementById("site-appearance");
+  return container ? createPortal(<ThemeSelect id="site-appearance-select" />, container) : null;
+}
 
 export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
@@ -48,7 +54,7 @@ export function ThemePreference() {
 }
 
 export default function ThemeExample() {
-  return <ThemeProvider storageKey="wm-showcase-theme"><ThemePreference /></ThemeProvider>;
+  return <ThemeProvider storageKey="wm-showcase-theme"><FooterAppearance /><ThemePreference /></ThemeProvider>;
 }
 ```
 
@@ -70,9 +76,9 @@ Inherited/delegated types: `Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/cbffd1153d682b233865dc4833c2709f518131ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d761627ad9570b5720244ce6b1e493276bcc6f86/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
