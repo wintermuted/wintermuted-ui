@@ -182,3 +182,27 @@ Limitations: one locked React 19 peer set and one Vite import-cost matrix, not
 React 18/application/SSR/Webpack bundle guarantees. Those compatibility checks
 remain independent. This is not an npm download-size or browser performance
 budget, and compression models transfer size without network overhead.
+
+### Reviewed Pagination aggregate growth
+
+PR #125's [collection run 47460953280](https://github.com/wintermuted/wintermuted-ui/actions/runs/47460953280)
+at `ed6c8e0b314bb02b43acc623eb76b13d226dc217` measured **114.916 KB raw,
+14.416 KB gzip and 12.4365 KB Brotli**. Both retained reports and aggregate
+file hashes matched. Removing the single emitted Pagination block, including
+generated RTL compatibility selectors, reproduced main-base aggregate CSS
+exactly. The JavaScript entry stayed empty; no duplicate sheet, vendor runtime,
+dependency or lockfile change was introduced.
+
+Against [main-base run 47457950715](https://github.com/wintermuted/wintermuted-ui/actions/runs/47457950715)
+at `d49981779b5f0cabf36bcac4cd7fddc6be598a9c`, with the identical recorded
+environment and lockfile, aggregate growth was **1.9297 KB raw, 0.2041 KB gzip
+and 0.1689 KB Brotli**. Every other import case was unchanged except the expected
+full-core export contribution, which remained below its existing limits.
+
+On 2026-12-04 the maintainer explicitly approved the smallest rounded
+aggregate-only limits: **114.9375 KB raw, 14.4375 KB gzip and 12.4375 KB Brotli**.
+These leave only approximately 0.022 KB, 0.022 KB and 0.001 KB of rounding
+headroom. The original baseline/provenance and every other limit remain
+unchanged. Drawer is a separate deliverable; this approval does not cover it
+or authorize any future increase. Collection-only success is not an enforcing
+gate pass; the normal workflow must still pass.
