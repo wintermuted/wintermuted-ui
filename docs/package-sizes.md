@@ -225,3 +225,27 @@ headroom. The original baseline/provenance and every other limit remain
 unchanged. Drawer is a separate deliverable; this approval does not cover it
 or authorize any future increase. Collection-only success is not an enforcing
 gate pass; the normal workflow must still pass.
+
+### Reviewed Pagination on merged Drawer main
+
+After integrating Drawer from `main`, PR #125's enforcing
+[run 47473764217](https://github.com/wintermuted/wintermuted-ui/actions/runs/47473764217)
+exceeded the existing raw/gzip aggregate limits. The deliberate
+[collection run 47474433364](https://github.com/wintermuted/wintermuted-ui/actions/runs/47474433364)
+at `c3ec2ca9d292b2c5c93368469fec4de7bc5689cf` reproduced **117.8779 KB raw,
+14.6543 KB gzip and 12.6172 KB Brotli**. Both output sets and the enforcing
+artifact had identical cases, file hashes and compression sizes.
+
+Against exact [main run 47473321829](https://github.com/wintermuted/wintermuted-ui/actions/runs/47473321829)
+at `f30b15d1541142f18b0f8bb49982b54bb631c8e1`, removing the single **1.9297 KB**
+Pagination CSS insertion reproduced main byte-for-byte. JavaScript stayed empty;
+environment and lockfile matched. Aggregate gzip/Brotli deltas were **0.2109 KB /
+0.1494 KB**. Every other case was unchanged except the expected full-core export,
+which remained within its limits. There was no duplicate stylesheet or new vendor.
+
+On 2026-12-04 the maintainer separately approved **117.9375 KB raw and 14.6875 KB
+gzip**, retaining **12.625 KB Brotli**. These are the smallest rounded raw/gzip
+limits, with approximately 0.0596 KB / 0.0332 KB of headroom. Original baseline,
+Brotli and every other limit remain unchanged. This approval covers this exact
+combined head only, not future growth; neither prior independent approval was
+treated as permission. Normal enforcing CI must pass after the update.
