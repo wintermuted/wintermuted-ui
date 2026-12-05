@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -53,7 +53,7 @@ The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -82,6 +82,17 @@ New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.
 NumberStepper needs button and tooltip CSS when loading sheets individually.
+Pagination uses exported `pagination.css` with tokens only; neither button.css
+nor nav.css nor global base resets are required. `.wm-pagination` wraps native
+buttons; `.wm-pagination-button[aria-current="page"]` marks the selected page.
+Native disabled and focus-visible styles, inherited density and mirrored RTL
+chevrons are included. `.wm-pagination-item`, `.wm-pagination-ellipsis` and
+`.wm-pagination-icon` provide anatomy; ellipses/icons are decorative.
+CSS owns no page generation, state or callbacks. Supply navigation/button labels,
+ascending numeric DOM order, native disabled boundaries and current-page ARIA
+in HTML, or use the controlled React Pagination. Applications own records,
+count/page resets, filtering and fetching. See the
+[Pagination examples](https://wintermuted.github.io/wintermuted-ui/showcase/pagination.html).
 Color-picker and selector styles never depend on application toolbar or game selectors.
 
 PageHeader reuses `view-header.css` with additive `.wm-page-header` slots.
@@ -533,7 +544,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -580,4 +591,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

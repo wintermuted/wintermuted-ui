@@ -59,6 +59,8 @@ Keep one main landmark and unique IDs.
 
 ### HTML
 
+[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/showcase/src/examples/page-templates/landing.html)
+
 ```html
 <div class="landing-page">
   <a class="landing-page__skip" href="#main-content">Skip to content</a>
@@ -137,6 +139,8 @@ if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(<LandingPage />);
 ```
 
+[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/showcase/src/examples/page-templates/LandingPage.tsx)
+
 ```tsx
 interface LandingPageProps {
   showHeader?: boolean;
@@ -211,6 +215,8 @@ uses the corresponding class, optional header, and native `open` attribute.
 Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
+
+[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/showcase/src/examples/page-templates/landing.css)
 
 ```css
 .landing-page {
@@ -373,7 +379,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 
@@ -406,6 +412,10 @@ Explore and playground compositions; Inventory's collection and kitchen
 overview; Overworld's Nearby map/results view; and this documentation shell.
 Sample copy, product illustration and map are purpose-built for these examples.
 No application data, service credentials or third-party map assets are included.
+
+Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/46ede1a6588b98561fb15b1031e0ce3eb1a85033/packages/showcase/src/examples/page-templates/)
+for each template's HTML, React, CSS, and optional behavior module, including
+`TemplateFrame.tsx` and `template-base.css`.
 
 ### Shared CSS: template-base.css
 
