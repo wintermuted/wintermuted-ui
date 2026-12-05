@@ -67,6 +67,12 @@ Open `http://localhost:4174/showcase/`. The HTML pages, React examples, and ligh
 
 Accept `.github/github-app.yml` when prompted in the Copilot app to enable automatic dependency installation and the manual showcase script. Automatic browser opening remains disabled. Stop an existing server before starting another: port 4174 is fixed.
 
+The setup script uses `npm ci --prefer-offline --no-audit --no-fund` to reuse
+npm's shared download cache across sessions, fetching missing packages when
+needed. Each worktree still gets its own fresh `node_modules` and workspace
+links; installed directories are not shared or cached. Accept the updated app
+configuration to apply this setting to future sessions.
+
 For isolated React component development, run:
 
 ```sh
