@@ -35,6 +35,8 @@ export { Tooltip } from "./components/Tooltip.js";
 export { Popover } from "./components/Popover.js";
 export type { PopoverProps, PopoverTriggerProps, PopoverChangeReason } from "./interfaces.js";
 export { Dialog } from "./components/Dialog.js";
+export { Drawer } from "./components/Drawer.js";
+export type { DrawerProps } from "./interfaces.js";
 export { ThemeProvider } from "./components/ThemeProvider.js";
 export { ThemeSelect } from "./components/ThemeSelect.js";
 export { useTheme } from "./useTheme.js";

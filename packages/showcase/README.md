@@ -84,6 +84,15 @@ layout and accessibility.
 
 ## Agent-readable documentation
 
+`drawer.html` demonstrates native HTML activation and the controlled React
+Drawer composition. Its generated unified contract and discovery entry share
+the canonical Drawer example and stylesheet import graph. Drawer reuses Dialog
+for native modality and focus, unlike FilterPanel and persistent sidebars.
+The viewport-bounded body scrolls independently; document scroll locking is
+not supplied. Source checks cover Drawer/Dialog, package exports and catalog
+registration; `node --test browser-tests/drawer.test.js` covers isolated native
+focus, nesting, RTL, long content and StrictMode cleanup in three engines.
+
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.
 
 Update the canonical Markdown guides and component contract table, not generated files. Supporting relative links in copied guides point back to their original repository locations at the recorded commit, not moving `main`. `agent-docs/documentation.json` records the source revision, dirty-checkout flag, and independent theme/core/adapter/showcase manifest versions. Production, development, and PR previews are explicitly `source` documentation, not evidence of npm publication. Showcase build caching is disabled so another commit's generated identity cannot be restored from Nx cache.
