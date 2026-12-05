@@ -6500,6 +6500,390 @@
       ]
     },
     {
+      "path": "/home/runner/work/wintermuted-ui/wintermuted-ui/packages/ui-react/src/components/Pagination.tsx",
+      "totalLineCount": 53,
+      "totalBranchCount": 31,
+      "totalFunctionCount": 6,
+      "coveredLineCount": 53,
+      "coveredBranchCount": 31,
+      "coveredFunctionCount": 6,
+      "coveredLinePercent": 100,
+      "coveredBranchPercent": 100,
+      "coveredFunctionPercent": 100,
+      "functions": [
+        {
+          "name": "Pagination",
+          "count": 101,
+          "line": 5
+        },
+        {
+          "name": "change",
+          "count": 7,
+          "line": 22
+        },
+        {
+          "name": "onClick",
+          "count": 1,
+          "line": 31
+        },
+        {
+          "name": "",
+          "count": 131,
+          "line": 38
+        },
+        {
+          "name": "onClick",
+          "count": 5,
+          "line": 46
+        },
+        {
+          "name": "onClick",
+          "count": 1,
+          "line": 48
+        }
+      ],
+      "branches": [
+        {
+          "line": 1,
+          "count": 2
+        },
+        {
+          "line": 5,
+          "count": 42
+        },
+        {
+          "line": 9,
+          "count": 38
+        },
+        {
+          "line": 9,
+          "count": 37
+        },
+        {
+          "line": 10,
+          "count": 34
+        },
+        {
+          "line": 10,
+          "count": 32
+        },
+        {
+          "line": 11,
+          "count": 30
+        },
+        {
+          "line": 11,
+          "count": 27
+        },
+        {
+          "line": 12,
+          "count": 26
+        },
+        {
+          "line": 12,
+          "count": 17
+        },
+        {
+          "line": 13,
+          "count": 25
+        },
+        {
+          "line": 13,
+          "count": 1
+        },
+        {
+          "line": 13,
+          "count": 24
+        },
+        {
+          "line": 19,
+          "count": 15
+        },
+        {
+          "line": 19,
+          "count": 24
+        },
+        {
+          "line": 21,
+          "count": 101
+        },
+        {
+          "line": 22,
+          "count": 24
+        },
+        {
+          "line": 22,
+          "count": 15
+        },
+        {
+          "line": 22,
+          "count": 24
+        },
+        {
+          "line": 31,
+          "count": 23
+        },
+        {
+          "line": 48,
+          "count": 23
+        },
+        {
+          "line": 22,
+          "count": 7
+        },
+        {
+          "line": 23,
+          "count": 5
+        },
+        {
+          "line": 31,
+          "count": 1
+        },
+        {
+          "line": 38,
+          "count": 131
+        },
+        {
+          "line": 39,
+          "count": 107
+        },
+        {
+          "line": 40,
+          "count": 30
+        },
+        {
+          "line": 45,
+          "count": 24
+        },
+        {
+          "line": 45,
+          "count": 107
+        },
+        {
+          "line": 46,
+          "count": 5
+        },
+        {
+          "line": 48,
+          "count": 1
+        }
+      ],
+      "lines": [
+        {
+          "line": 1,
+          "count": 2
+        },
+        {
+          "line": 2,
+          "count": 2
+        },
+        {
+          "line": 3,
+          "count": 2
+        },
+        {
+          "line": 4,
+          "count": 2
+        },
+        {
+          "line": 5,
+          "count": 2
+        },
+        {
+          "line": 6,
+          "count": 42
+        },
+        {
+          "line": 7,
+          "count": 42
+        },
+        {
+          "line": 8,
+          "count": 42
+        },
+        {
+          "line": 9,
+          "count": 42
+        },
+        {
+          "line": 10,
+          "count": 42
+        },
+        {
+          "line": 11,
+          "count": 42
+        },
+        {
+          "line": 12,
+          "count": 42
+        },
+        {
+          "line": 13,
+          "count": 42
+        },
+        {
+          "line": 14,
+          "count": 24
+        },
+        {
+          "line": 15,
+          "count": 24
+        },
+        {
+          "line": 16,
+          "count": 24
+        },
+        {
+          "line": 17,
+          "count": 24
+        },
+        {
+          "line": 18,
+          "count": 24
+        },
+        {
+          "line": 19,
+          "count": 42
+        },
+        {
+          "line": 20,
+          "count": 24
+        },
+        {
+          "line": 21,
+          "count": 42
+        },
+        {
+          "line": 22,
+          "count": 42
+        },
+        {
+          "line": 23,
+          "count": 7
+        },
+        {
+          "line": 24,
+          "count": 5
+        },
+        {
+          "line": 25,
+          "count": 24
+        },
+        {
+          "line": 26,
+          "count": 24
+        },
+        {
+          "line": 27,
+          "count": 24
+        },
+        {
+          "line": 28,
+          "count": 24
+        },
+        {
+          "line": 29,
+          "count": 24
+        },
+        {
+          "line": 30,
+          "count": 24
+        },
+        {
+          "line": 31,
+          "count": 42
+        },
+        {
+          "line": 32,
+          "count": 42
+        },
+        {
+          "line": 33,
+          "count": 42
+        },
+        {
+          "line": 34,
+          "count": 42
+        },
+        {
+          "line": 35,
+          "count": 42
+        },
+        {
+          "line": 36,
+          "count": 42
+        },
+        {
+          "line": 37,
+          "count": 42
+        },
+        {
+          "line": 38,
+          "count": 42
+        },
+        {
+          "line": 39,
+          "count": 131
+        },
+        {
+          "line": 40,
+          "count": 131
+        },
+        {
+          "line": 41,
+          "count": 131
+        },
+        {
+          "line": 42,
+          "count": 131
+        },
+        {
+          "line": 43,
+          "count": 131
+        },
+        {
+          "line": 44,
+          "count": 131
+        },
+        {
+          "line": 45,
+          "count": 131
+        },
+        {
+          "line": 46,
+          "count": 42
+        },
+        {
+          "line": 47,
+          "count": 42
+        },
+        {
+          "line": 48,
+          "count": 42
+        },
+        {
+          "line": 49,
+          "count": 42
+        },
+        {
+          "line": 50,
+          "count": 42
+        },
+        {
+          "line": 51,
+          "count": 42
+        },
+        {
+          "line": 52,
+          "count": 42
+        },
+        {
+          "line": 53,
+          "count": 42
+        }
+      ]
+    },
+    {
       "path": "/home/runner/work/wintermuted-ui/wintermuted-ui/packages/ui-react/src/components/Popover.tsx",
       "totalLineCount": 203,
       "totalBranchCount": 106,
@@ -11459,13 +11843,13 @@
     },
     {
       "path": "/home/runner/work/wintermuted-ui/wintermuted-ui/packages/ui-react/src/index.tsx",
-      "totalLineCount": 63,
+      "totalLineCount": 65,
       "totalBranchCount": 1,
       "totalFunctionCount": 0,
-      "coveredLineCount": 49,
+      "coveredLineCount": 50,
       "coveredBranchCount": 1,
       "coveredFunctionCount": 0,
-      "coveredLinePercent": 77.77777777777779,
+      "coveredLinePercent": 76.92307692307693,
       "coveredBranchPercent": 100,
       "coveredFunctionPercent": 100,
       "functions": [],
@@ -11674,7 +12058,7 @@
         },
         {
           "line": 50,
-          "count": 0
+          "count": 2
         },
         {
           "line": 51,
@@ -11726,6 +12110,14 @@
         },
         {
           "line": 63,
+          "count": 0
+        },
+        {
+          "line": 64,
+          "count": 0
+        },
+        {
+          "line": 65,
           "count": 0
         }
       ]
@@ -12236,7 +12628,7 @@
       "functions": [
         {
           "name": "cx",
-          "count": 951,
+          "count": 975,
           "line": 3
         }
       ],
@@ -12251,7 +12643,7 @@
         },
         {
           "line": 3,
-          "count": 951
+          "count": 975
         }
       ],
       "lines": [
@@ -12275,15 +12667,15 @@
     }
   ],
   "totals": {
-    "totalLineCount": 1802,
-    "totalBranchCount": 732,
-    "totalFunctionCount": 220,
-    "coveredLineCount": 1589,
-    "coveredBranchCount": 682,
-    "coveredFunctionCount": 213,
-    "coveredLinePercent": 88.17980022197558,
-    "coveredBranchPercent": 93.16939890710383,
-    "coveredFunctionPercent": 96.81818181818181
+    "totalLineCount": 1857,
+    "totalBranchCount": 763,
+    "totalFunctionCount": 226,
+    "coveredLineCount": 1643,
+    "coveredBranchCount": 713,
+    "coveredFunctionCount": 219,
+    "coveredLinePercent": 88.4760366182014,
+    "coveredBranchPercent": 93.44692005242464,
+    "coveredFunctionPercent": 96.90265486725663
   },
   "thresholds": {
     "line": 0,
