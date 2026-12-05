@@ -373,7 +373,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/73e11e6a43f5bafeacdff4d2e4e33321702c2b8d/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 

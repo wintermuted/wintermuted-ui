@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `73e11e6a43f5bafeacdff4d2e4e33321702c2b8d`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `8c4c9783539fe490cc7d528109fd9a34303b5fec`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -69,6 +69,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>title</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
 | <code>titleId</code> | <code>string</code> | No | Generated unique heading ID |
 | <code>closeAction</code> | <code>React.ReactNode</code> | No | Accessible Close button wired to onClose |
+| <code>bodyProps</code> | <code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot;&gt;</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
@@ -76,13 +77,13 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/73e11e6a43f5bafeacdff4d2e4e33321702c2b8d/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/73e11e6a43f5bafeacdff4d2e4e33321702c2b8d/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/8c4c9783539fe490cc7d528109fd9a34303b5fec/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
-Use `className` and `style` on `.wm-dialog`, the documented `.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including `--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states are managed by Dialog. Do not depend on generated title IDs or the internal close button's DOM arrangement.
+Use `className` and `style` on `.wm-dialog`, the documented `.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including `--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states are managed by Dialog. Do not depend on generated title IDs or the internal close button's DOM arrangement. Optional `bodyProps` forwards native div attributes and merges its className with `.wm-dialog-body`. Body roles, naming and tab stops remain opt-in; ordinary Dialog defaults are unchanged.
 
 ## Keyboard and accessibility
 
