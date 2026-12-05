@@ -15,6 +15,8 @@ import { documentationSearchAssets, documentationSearchIndex, docsSearchPlugin, 
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { prepareArticles, searchArticles } from "../packages/showcase/src/examples/docs-search.js";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
+import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
+import { JSDOM } from "jsdom";
 
 const pagesRoot = fileURLToPath(new URL("../packages/showcase/src/pages/", import.meta.url));
 const index = documentationSearchIndex(site, pagesRoot);
@@ -76,6 +78,45 @@ test("fuzzy article search prioritizes titles and handles typos, prefixes and fu
   assert.equal(searchArticles(sample, "cafe CAFE")[0].title, "Caf\u00e9");
   assert.equal(searchArticles(sample, "resume")[0].title, "Caf\u00e9");
   assert.equal(searchArticles(sample, "butons")[0].title, "Other");
+});
+
+test("exact canonical names outrank title and content hits without dropping fuzzy discovery", () => {
+  for (const name of ["Button", "FieldGroup", "MultiSelect"]) {
+    assert.equal(searchArticles(articles, name)[0].component.name, name);
+  }
+  assert.equal(searchArticles(articles, "--wm-layer-tooltip")[0].url, "./agent-docs/theme.md");
+  assert.ok(searchArticles(articles, "SSR").some(article => article.url === "./installation.html"));
+  assert.ok(searchArticles(articles, "hydration mismatch").some(article => article.url === "./agent-docs/recipes/dark-mode-ssr.md"));
+  assert.ok(searchArticles(articles, "Build a complete settings form").some(article => article.kind === "recipe"));
+  const fixtures = prepareArticles([
+    { title: "Other", component: { name: "FieldGroup" }, headings: "", text: "", url: "./reference-field-group.html" },
+    { title: "FieldGroup", headings: "", text: "FieldGroup", url: "./forms.html" },
+  ]);
+  assert.equal(searchArticles(fixtures, "FieldGroup")[0].url, "./reference-field-group.html");
+  assert.deepEqual(searchArticles(fixtures, "FieldGroup"), searchArticles([...fixtures].reverse(), "FieldGroup"));
+});
+
+test("dedicated and popover search share one form while static navigation remains available", () => {
+  const render = file => new JSDOM(renderPage(readFileSync(resolve(pagesRoot, site.pages.find(page => page.file === file).source), "utf8"), file, site));
+  const page = render("search.html"), docs = render("cards.html");
+  try {
+    for (const dom of [page, docs]) {
+      const document = dom.window.document;
+      assert.equal(document.querySelectorAll("#docs-search-panel").length, 1);
+      assert.equal(document.querySelector("#docs-search-form").getAttribute("action"), "./search.html");
+      assert.equal(document.querySelector("#docs-search-query").name, "q");
+      assert.equal(document.querySelector("#docs-search-status").getAttribute("aria-live"), "polite");
+      assert.equal(document.querySelector("#docs-search-fallback").getAttribute("href"), "./search.html");
+      assert.equal(document.querySelector("#docs-search-fallback").hidden, false);
+    }
+    assert.equal(page.window.document.querySelector("#docs-search-panel").hasAttribute("popover"), false);
+    assert.equal(docs.window.document.querySelector("#docs-search-panel").hasAttribute("popover"), true);
+    assert.ok(page.window.document.querySelector('a[href="./components.html"]'));
+    assert.ok(page.window.document.querySelector('a[href="./llms.txt"]'));
+  } finally {
+    page.window.close();
+    docs.window.close();
+  }
 });
 
 test("the development endpoint and static output share an automatically generated index", () => {
@@ -212,6 +253,7 @@ test("canonical component imports, leaf recipes and token declarations are inclu
   assert.ok(!index.some(record => record.url === "./agent-docs/recipes.md"));
   const theme = index.find(record => record.url === "./agent-docs/theme.md");
   const tokens = readFileSync(resolve(pagesRoot, "../../../ui-theme/styles/tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.deepEqual(theme.tokenNames, [...new Set([...tokens.matchAll(/(--wm-[\w-]+)\s*:/g)].map(match => match[1]))].sort());
   for (const [, token] of tokens.matchAll(/(--wm-[\w-]+)\s*:/g)) assert.ok(theme.text.includes(token), token);
   assert.ok(index.every(record => !/AGENTS\.md|docs\/adr|releases\.md|llms\.txt/.test(record.source)));
 });

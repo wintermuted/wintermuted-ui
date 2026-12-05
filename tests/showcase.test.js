@@ -380,7 +380,8 @@ test("every registered source page expands its slots and retains its content", (
     const content = output.window.document.querySelector(selector).cloneNode(true);
     content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
     content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
-    assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->/g, ""), page.file);
+    content.querySelectorAll(".docs-search-page").forEach(search => search.remove());
+    assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->|<!-- site:search -->/g, ""), page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
     if (docs && page.file !== "index.html" && !["blog", "about"].includes(page.section)) {
       const details = output.window.document.querySelector(".docs-version-details");

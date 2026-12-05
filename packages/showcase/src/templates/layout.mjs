@@ -179,6 +179,20 @@ function renderNavigation(site, page, pages) {
   }).join("")}${page.section === "blog" ? "" : `<details class="docs-nav-section"><summary class="docs-nav-label">${heading({ label: "Resources", icon: "book" })}</summary><div class="docs-nav-section-body"><a class="docs-nav-link" href="../storybook/">Storybook</a></div></details>`}</nav>`;
 }
 
+function renderSearch(pageMode = false) {
+  return `<section id="docs-search-panel" class="${pageMode ? "docs-search-page" : "docs-search-panel"}" ${pageMode ? "" : "popover hidden"} role="search" aria-label="Documentation articles">
+      <form id="docs-search-form" action="./search.html" aria-label="Documentation keyword search">
+        <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label>${pageMode ? "" : '<button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button>'}</div>
+        <input id="docs-search-query" name="q" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" />
+        <div class="docs-search-controls"><button class="btn btn-secondary" type="submit">Search</button><button id="docs-search-clear" class="btn btn-secondary" type="button" disabled>Clear search</button>${pageMode ? "" : '<a id="docs-search-permalink" href="./search.html">Open search page</a>'}</div>
+      </form>
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true">Enable JavaScript to search, or browse the references below.</p>
+      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
+      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+      <button id="docs-search-more" class="btn btn-secondary" type="button" hidden>Show more results</button>
+    </section>`;
+}
+
 function renderDocsOpen(site, page, pages) {
   const repositoryUrl = `https://github.com/${site.repository}`;
   const reactTheme = page.themeOwner === "react";
@@ -197,6 +211,7 @@ function renderDocsOpen(site, page, pages) {
         ].map(([section, label, file]) => `<a class="docs-topbar-link${!home && (page.section ?? "docs") === section ? " is-active" : ""}" href="./${file}"${!home && (page.section ?? "docs") === section ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</nav>
         <span class="docs-topbar-page-title">${escapeHtml(currentLabel)}</span>
         <div class="docs-topbar-actions">
+          <a id="docs-search-fallback" class="docs-search-trigger" href="./search.html" aria-label="Search documentation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></a>
           <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
           ${home || ["blog", "about"].includes(page.section) ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <details class="docs-version-details">
@@ -215,13 +230,7 @@ function renderDocsOpen(site, page, pages) {
         </div>
       </div>
     </header>
-    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
-      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
-      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
-      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
-      <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
-      <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
-    </section>
+    ${page.file === "search.html" ? "" : renderSearch()}
     <div class="docs-shell${home ? " docs-shell-home" : ""}">
       ${home ? "" : `<aside id="docs-sidebar" class="docs-sidebar wm-card card">
         <div class="docs-nav-filter" hidden>
@@ -255,6 +264,7 @@ export function renderPage(html, file, site) {
     if (count !== 1) fail(`${file} requires exactly one ${marker}; found ${count}`);
     html = html.replace(marker, () => markup);
   }
+  html = html.replace("<!-- site:search -->", () => renderSearch(true));
   html = html.replace(/<!-- site:section-icon:([^>]+) -->/g, (_, label) => {
     const section = pageNavigation(site, page).find(section => section.label === label);
     if (!section?.icon) fail(`Missing navigation section icon for ${label} in ${file}`);

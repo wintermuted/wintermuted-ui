@@ -32,6 +32,8 @@ export function prepareArticles(articles) {
   return articles.map(article => ({
     ...article,
     titleWords: words(article.title),
+    nameWords: words(article.component?.name ?? ""),
+    tokens: article.tokenNames ?? [],
     headingWords: words(article.headings),
     textWords: words(article.text),
   }));
@@ -61,15 +63,18 @@ export function searchArticles(articles, query) {
     return best;
   }
   return articles.flatMap(article => {
-    let score = normalize(article.title) === normalize(query) ? 100 : 0;
+    const exactName = normalize(article.component?.name ?? "") === normalize(query);
+    let score = article.tokens.some(token => normalize(token) === normalize(query)) ? 3000
+      : exactName ? 2000 : normalize(article.title) === normalize(query) ? 1000 : 0;
     for (const term of terms) {
-      const relevance = Math.max(match(term, article.titleWords) * 12,
+      const relevance = Math.max(match(term, article.nameWords) * 12, match(term, article.titleWords) * 12,
         match(term, article.headingWords) * 5, match(term, article.textWords));
       if (!relevance) return [];
       score += relevance;
     }
     return [{ article, score }];
-  }).sort((left, right) => right.score - left.score || left.article.title.localeCompare(right.article.title))
+  }).sort((left, right) => right.score - left.score || (left.article.title < right.article.title ? -1
+    : left.article.title > right.article.title ? 1 : left.article.url < right.article.url ? -1 : left.article.url > right.article.url ? 1 : 0))
     .map(result => result.article);
 }
 
@@ -104,30 +109,42 @@ function excerpt(article, query) {
 
 export function initDocsSearch(document, window) {
   const trigger = document.getElementById("docs-search-trigger");
-  if (!trigger || !("showPopover" in window.HTMLElement.prototype)) return;
+  const pageMode = Boolean(document.getElementById("docs-search-page"));
+  if (!pageMode && (!trigger || !("showPopover" in window.HTMLElement.prototype))) return;
   const panel = document.getElementById("docs-search-panel");
   const input = document.getElementById("docs-search-query");
   const status = document.getElementById("docs-search-status");
   const results = document.getElementById("docs-search-results");
   const retry = document.getElementById("docs-search-retry");
+  const clear = document.getElementById("docs-search-clear");
+  const more = document.getElementById("docs-search-more");
+  const permalink = document.getElementById("docs-search-permalink");
+  const form = document.getElementById("docs-search-form");
   const indexUrl = new URL("./search-index.json", window.location.href);
   const topbar = document.querySelector(".docs-topbar-global");
   function positionPanel() {
     panel.style.setProperty("--docs-search-top", `${topbar.getBoundingClientRect().bottom + 8}px`);
   }
-  new window.ResizeObserver(positionPanel).observe(topbar);
+  if (!pageMode) new window.ResizeObserver(positionPanel).observe(topbar);
   let articles;
   let pending;
   let failed = false;
+  let visible = 20;
 
   function render() {
     results.replaceChildren();
+    more.hidden = true;
+    const searchUrl = new URL("./search.html", window.location.href);
+    if (input.value) searchUrl.searchParams.set("q", input.value);
+    if (permalink) permalink.href = `${searchUrl.pathname}${searchUrl.search}`;
+    if (pageMode) window.history.replaceState(null, "", `${searchUrl.pathname}${searchUrl.search}${window.location.hash}`);
     if (!articles) return;
     const matches = searchArticles(articles, input.value);
     status.textContent = !words(input.value).length ? `Search ${articles.length} documentation articles by title or content. Typos are okay.`
-      : matches.length ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found.`
+      : matches.length ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found. Showing ${Math.min(visible, matches.length)}.`
         : "No articles found. Try fewer words or another term.";
-    for (const article of matches) {
+    more.hidden = matches.length <= visible;
+    for (const article of matches.slice(0, visible)) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.href = article.url;
@@ -147,7 +164,12 @@ export function initDocsSearch(document, window) {
       appendHighlighted(title, article.title, input.value);
       const description = document.createElement("span");
       appendHighlighted(description, excerpt(article, input.value), input.value);
-      copy.append(title, description);
+      const type = document.createElement("small");
+      const token = article.tokens.find(token => normalize(token) === normalize(input.value));
+      type.textContent = token ? `Token reference · ${token}`
+        : `${({ component: "Component", recipe: "Recipe", guide: "Guide" })[article.kind]
+          ?? (["Getting started", "Foundations"].includes(article.section) ? "Guide" : "Article")} · ${article.section}`;
+      copy.append(title, type, description);
       link.append(icon, copy);
       item.append(link);
       results.append(item);
@@ -160,8 +182,10 @@ export function initDocsSearch(document, window) {
     retry.hidden = true;
     status.textContent = "Loading documentation search...";
     panel.setAttribute("aria-busy", "true");
-    pending = window.fetch(indexUrl, { headers: { Accept: "application/json" } });
+    const controller = new window.AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
+      pending = window.fetch(indexUrl, { headers: { Accept: "application/json" }, signal: controller.signal });
       const response = await pending;
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
@@ -170,6 +194,8 @@ export function initDocsSearch(document, window) {
         && typeof article.section === "string" && article.section.trim()
         && typeof article.icon === "string" && Object.hasOwn(navigationIcons, article.icon)
         && typeof article.text === "string"
+        && (article.tokenNames === undefined || (Array.isArray(article.tokenNames)
+          && article.tokenNames.every(token => typeof token === "string" && /^--wm-[\w-]+$/.test(token))))
         && /^\.\/(?:[a-z0-9-]+\.html(?:#[\w-]+)?|agent-docs\/(?:theme|customization|recipes\/[a-z0-9-]+)\.md)$/.test(article.url))) {
         throw new Error("Invalid documentation index");
       }
@@ -177,22 +203,31 @@ export function initDocsSearch(document, window) {
       render();
     } catch (error) {
       failed = true;
-      status.textContent = `Documentation search could not load (${error.message}). Retry or use the Docs navigation.`;
+      status.textContent = `Documentation search could not load (${controller.signal.aborted ? "request timed out" : error.message}). Retry or use the Docs navigation.`;
       retry.hidden = false;
     } finally {
+      window.clearTimeout(timeout);
       pending = undefined;
       panel.removeAttribute("aria-busy");
     }
   }
 
-  panel.addEventListener("toggle", event => {
+  if (!pageMode) panel.addEventListener("toggle", event => {
     if (event.newState === "open") {
       positionPanel();
       input.focus();
       if (!failed) void load();
     }
   });
-  input.addEventListener("input", render);
+  input.addEventListener("input", () => { visible = 20; render(); });
+  form.addEventListener("submit", event => { event.preventDefault(); visible = 20; render(); });
+  clear.addEventListener("click", () => { input.value = ""; visible = 20; render(); input.focus(); });
+  more.addEventListener("click", () => {
+    const previous = results.querySelectorAll("a").length;
+    visible += 20;
+    render();
+    results.querySelectorAll("a")[previous]?.focus();
+  });
   panel.addEventListener("keydown", event => {
     if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
     const links = [...results.querySelectorAll("a")];
@@ -203,8 +238,20 @@ export function initDocsSearch(document, window) {
     else links[Math.min(index + (event.key === "ArrowDown" ? 1 : -1), links.length - 1)].focus();
   });
   retry.addEventListener("click", () => { input.focus(); void load(); });
+  clear.disabled = false;
   panel.hidden = false;
-  trigger.hidden = false;
+  if (pageMode) {
+    input.value = (new URL(window.location.href).searchParams.get("q") ?? "").slice(0, 160);
+    void load();
+    window.addEventListener("popstate", () => {
+      input.value = (new URL(window.location.href).searchParams.get("q") ?? "").slice(0, 160);
+      visible = 20;
+      render();
+    });
+  } else {
+    trigger.hidden = false;
+    document.getElementById("docs-search-fallback").hidden = true;
+  }
 }
 
 if (typeof window !== "undefined") initDocsSearch(document, window);

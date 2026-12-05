@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
 
-test("global documentation search supports fuzzy content, keyboard navigation, recovery and responsive headers", { timeout: 90000 }, async () => {
+test("global documentation search supports fuzzy content, keyboard navigation, recovery and responsive headers", { timeout: 240000 }, async () => {
   const prefix = "/repo/previews/pr-47/showcase/";
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
@@ -43,6 +43,10 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.equal(await results.first().evaluate(node => node === document.activeElement), true);
     await page.keyboard.press("ArrowUp");
     assert.equal(await input.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.getByRole("button", { name: "Search", exact: true }).evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     assert.equal(await results.first().evaluate(node => node === document.activeElement), true);
     await page.keyboard.press("Enter");
@@ -111,6 +115,24 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.equal(await results.first().evaluate(node => node.pathname), `${prefix}buttons.html`);
     assert.equal(attempts, 2);
 
+    await input.fill("Button");
+    await page.locator('#docs-search-results a[href="./reference-button.html"]').first().waitFor();
+    assert.match(await results.first().locator("small").textContent(), /Component/);
+    const permalink = page.getByRole("link", { name: "Open search page" });
+    assert.equal(await permalink.getAttribute("href"), `${prefix}search.html?q=Button`);
+    await permalink.click();
+    await page.waitForURL(`${base}search.html?q=Button`);
+    await page.waitForFunction(() => document.querySelector("#docs-search-results strong")?.textContent === "Button Reference");
+    assert.equal(await input.inputValue(), "Button");
+    await page.getByRole("button", { name: "Clear search" }).click();
+    assert.equal(await input.inputValue(), "");
+    assert.equal(new URL(page.url()).search, "");
+    assert.equal(await input.evaluate(node => node === document.activeElement), true);
+    await input.fill("SSR");
+    await page.locator('#docs-search-results a[href="./installation.html"]').waitFor();
+    await input.fill("hydration mismatch");
+    await page.locator('#docs-search-results a[href="./agent-docs/recipes/dark-mode-ssr.md"]').waitFor();
+
     await input.fill("Build a complete settings form");
     const recipe = page.locator('#docs-search-results a[href="./agent-docs/recipes/settings-form.md"]');
     await recipe.waitFor();
@@ -120,6 +142,21 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.match(await recipeDocument.text(), /# Build a complete settings form/);
     await input.fill("--wm-layer-tooltip");
     await page.locator('#docs-search-results a[href="./agent-docs/theme.md"]').waitFor();
+    assert.match(await results.first().locator("small").textContent(), /Token reference.*--wm-layer-tooltip/);
+    await input.fill("the");
+    const more = page.getByRole("button", { name: "Show more results" });
+    await more.waitFor();
+    assert.equal(await results.count(), 20);
+    await more.click();
+    assert.equal(await results.count(), 40);
+    assert.equal(await results.nth(20).evaluate(node => node === document.activeElement), true);
+    while (await more.isVisible()) await more.click();
+    const total = Number((await status.textContent()).match(/^(\d+)/)[1]);
+    assert.equal(await results.count(), total);
+    await input.fill("zzzxxyqq");
+    assert.equal(await results.count(), 0);
+    assert.equal(await more.isVisible(), false);
+    await page.goto(`${base}docs.html`);
 
     await page.unroute("**/search-index.json");
     await page.route("**/search-index.json", route => route.fulfill({
@@ -153,6 +190,28 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.match(await status.textContent(), /Invalid documentation index/);
     assert.equal(await results.count(), 0);
     assert.deepEqual(failures, []);
+    const noScript = await browser.newContext({ javaScriptEnabled: false });
+    const staticPage = await noScript.newPage();
+    await staticPage.goto(`${base}cards.html`);
+    await staticPage.locator("#docs-search-fallback").click();
+    await staticPage.waitForURL(`${base}search.html`);
+    await staticPage.getByRole("link", { name: "Component catalog and import details" }).waitFor();
+    await noScript.close();
+    const timeoutContext = await browser.newContext();
+    await timeoutContext.addInitScript(() => {
+      const fetch = window.fetch.bind(window), setTimeout = window.setTimeout.bind(window);
+      window.setTimeout = (callback, delay, ...args) => setTimeout(callback, delay === 15000 ? 25 : delay, ...args);
+      window.fetch = (url, options) => String(url).endsWith("search-index.json")
+        ? new Promise((resolve, reject) => options.signal.addEventListener("abort", () => reject(new Error("Request timed out"))))
+        : fetch(url, options);
+      delete HTMLElement.prototype.showPopover;
+    });
+    const timeoutPage = await timeoutContext.newPage();
+    await timeoutPage.goto(`${base}search.html?q=Button`);
+    await timeoutPage.getByRole("button", { name: "Retry search" }).waitFor();
+    assert.match(await timeoutPage.locator("#docs-search-status").textContent(), /could not load.*timed out/);
+    assert.equal(await timeoutPage.getByRole("searchbox", { name: "Search documentation", exact: true }).inputValue(), "Button");
+    await timeoutContext.close();
     await context.close();
   } finally {
     await browser?.close();
