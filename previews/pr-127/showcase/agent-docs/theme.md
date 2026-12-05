@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/0b6355c3a93288718e239ba0ef692273694d7800/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/0b6355c3a93288718e239ba0ef692273694d7800/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -50,6 +50,15 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 ```
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
+
+For complete page compositions, use the
+[Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/docs/page-templates.md).
+The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
+styles with application-owned flex/grid CSS. Only its outer shell has a viewport
+minimum; the main grows above a normal-flow footer. Opt into the existing
+`wm-sticky-bottom` utility only when the footer should stay visible while scrolling.
+Bottom alignment on short pages needs no sticky positioning or new package API.
 
 Primary buttons (`.wm-btn.wm-btn-primary` and legacy `.btn.btn-primary`) use
 accent text on the accent-soft surface. Hover blends that surface toward
@@ -554,7 +563,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/0b6355c3a93288718e239ba0ef692273694d7800/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -601,4 +610,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/0b6355c3a93288718e239ba0ef692273694d7800/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

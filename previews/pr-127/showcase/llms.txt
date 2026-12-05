@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `0b6355c3a93288718e239ba0ef692273694d7800`.
+Documentation kind: **source**. Source revision: `918b70043841448c992da1dfa86ed3f9a709d345`.
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`
@@ -42,6 +42,7 @@ Documentation kind: **source**. Source revision: `0b6355c3a93288718e239ba0ef6922
 - [Optional React diagrams: external peers or bundled ESM](./agent-docs/react-mermaid.md)
 - [Removed exports and consumer migration](./agent-docs/migration.md)
 - [Task-oriented recipes with complete imports and application-owned state](./agent-docs/recipes.md)
+- [Web page and app templates: copyable page shell, landing page, and footer variants](./agent-docs/page-templates.md)
 - [Theme preferences and SSR](./agent-docs/theming.md): Initialization, hydration, storage keys, and CSP.
 - [Generated modular CSS imports](./agent-docs/css-imports.md): Complete component snippets, transitive dependencies, and deduplicated compositions; aggregate CSS is the simpler safe alternative.
 
