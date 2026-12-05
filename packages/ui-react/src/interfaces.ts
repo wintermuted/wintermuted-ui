@@ -158,6 +158,14 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
   closeAction?: React.ReactNode;
 }
 
+export interface DrawerProps extends Omit<DialogProps, "closeAction"> {
+  closeLabel: string;
+  /** @default "end" */
+  placement?: "start" | "end";
+  /** Named visible action wired to onClose; otherwise closeLabel renders a Button. */
+  closeAction?: React.ReactElement;
+}
+
 export interface ThemeContextValue {
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;

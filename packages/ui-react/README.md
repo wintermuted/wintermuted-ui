@@ -124,6 +124,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
+| `Drawer` | Required controlled `open`, `onClose()`, `title` and `closeLabel`; optional logical `placement="start" \| "end"` (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below. |
 | `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
 | `ThemeProvider`, `useTheme`, `ThemeSelect` | See theme preferences below. |
@@ -270,6 +271,56 @@ Native modal dialog support is required; CSS overlays are not a fallback.
 The application owns controlled open state, confirmation side effects and
 recovery from failed requests. Closing does not itself save or delete data.
 <!-- /reference: Dialog -->
+
+<!-- reference: Drawer -->
+#### Modal edge panel
+
+Drawer composes Dialog directly: required controlled `open`, `onClose`, `title`
+and caller-supplied `closeLabel`. `placement="end"` (default) or `"start"` follows
+computed direction, including inherited RTL. `titleId`, native dialog attributes,
+children, className and style follow Dialog. Optional `closeAction` replaces the
+visible text Button; supply a named visible action wired to onClose.
+
+```tsx
+import { Drawer } from "@wintermuted/ui-react";
+
+<Drawer open={open} onClose={() => setOpen(false)}
+  title="Review details" closeLabel="Close details" placement="end">
+  <p>Review the draft without leaving this page.</p>
+</Drawer>
+```
+
+#### Styling hooks and states
+
+Load the aggregate theme, or tokens plus `styles/components/drawer.css`
+(which imports Dialog and Button CSS). `.wm-drawer` adds edge layout to
+`.wm-dialog`; the existing header and body slots remain theme-owned.
+`--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the
+native backdrop. The panel fits the viewport; the body scrolls independently
+with overscroll containment, keeping the header and close action visible.
+No animation delays native closing or focus restoration, including reduced motion.
+
+#### Keyboard and accessibility
+
+Native showModal supplies top-layer modality and background inertness.
+Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape
+dismissal, restoration on controlled close/unmount and StrictMode cleanup.
+Only explicit close actions and Escape request dismissal; backdrop clicks do not.
+Set open=false in onClose. Keep a surviving opener, label content controls and
+wire custom close actions. Focus outlines remain visible in forced colors.
+
+#### Limitations
+
+Overscroll containment requires browser support for `overscroll-behavior`.
+Inertness is not document scroll locking: Drawer does not change body/root
+styles or page scroll position. Body overscroll containment prevents scroll
+chaining from its own scroller, not every background/programmatic scroll.
+Applications needing document scroll locking own a nested-overlay-safe policy.
+Unlike FilterPanel (responsive non-modal filters) and persistent sidebars,
+Drawer interrupts the page with modality. Non-modal drawers, persistent panels,
+top/bottom sheets and vendor runtimes are not supported. Native dialog support
+is required, with no non-modal fallback.
+<!-- /reference: Drawer -->
 
 Shared notes below apply to the named export families; the generated reference
 combines these notes with each export's own contract, props and accessibility
