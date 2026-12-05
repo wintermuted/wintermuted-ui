@@ -373,7 +373,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/73e11e6a43f5bafeacdff4d2e4e33321702c2b8d/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 
@@ -1764,6 +1764,7 @@ export function DashboardPage() {
             </header>
             <ul className="dashboard-page__tasks">
               {group.tasks.map(task => <li key={task.id}>
+                {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Dynamic task text exceeds static inference depth; browser-tests/template-collection.test.js checks accessible names, label clicks and keyboard toggling. */}
                 <label className="dashboard-page__task">
                   <input type="checkbox" checked={completed.includes(task.id)} onChange={event => {
                     const checked = event.target.checked;

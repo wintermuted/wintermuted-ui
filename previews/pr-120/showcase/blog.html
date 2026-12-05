@@ -10,14 +10,14 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
 <link rel="apple-touch-icon" href="./logo.png" />
     <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="./assets/page-outline-DcaNLsOS.js"></script>
+    <script type="module" crossorigin src="./assets/page-outline-BE6DsnGh.js"></script>
     <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
     <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
     <script type="module" crossorigin src="./assets/prism-BdyxbwX7.js"></script>
     <script type="module" crossorigin src="./assets/runtime-integrations-CusqQPPY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/page-outline-Cuya0Twy.css">
+    <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-BV4cnYdR.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-DmAn1hEW.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -27,7 +27,8 @@
         <nav class="docs-site-nav" aria-label="Site navigation"><a class="docs-topbar-link" href="./docs.html">Docs</a><a class="docs-topbar-link" href="./examples.html">Examples</a><a class="docs-topbar-link is-active" href="./blog.html" aria-current="true">Blog</a><a class="docs-topbar-link" href="./about.html">About</a></nav>
         <span class="docs-topbar-page-title">All articles</span>
         <div class="docs-topbar-actions">
-          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          <a id="docs-search-fallback" class="docs-search-trigger" href="./search.html" aria-label="Search docs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></a>
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search docs" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
           
           <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
           <a class="docs-topbar-github" href="https://github.com/wintermuted/wintermuted-ui" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i data-lucide="github" aria-hidden="true"></i></a>
@@ -35,12 +36,16 @@
         </div>
       </div>
     </header>
-    <section id="docs-search-panel" class="docs-search-panel" popover role="search" aria-label="Documentation articles" hidden>
-      <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
-      <input id="docs-search-query" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" autofocus />
-      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="docs-search-panel" class="docs-search-panel" popover hidden role="search" aria-label="Documentation articles">
+      <form id="docs-search-form" action="./search.html" aria-label="Documentation keyword search">
+        <div class="docs-search-heading"><label for="docs-search-query">Search documentation</label><button class="docs-search-close" type="button" popovertarget="docs-search-panel" popovertargetaction="hide" aria-label="Close documentation search">Esc</button></div>
+        <input id="docs-search-query" name="q" class="wm-input" type="search" placeholder="Search all articles..." maxlength="160" autocomplete="off" spellcheck="false" aria-describedby="docs-search-status" aria-controls="docs-search-results" />
+        <div class="docs-search-controls"><button class="btn btn-secondary" type="submit">Search</button><button id="docs-search-clear" class="btn btn-secondary" type="button" disabled>Clear search</button><a id="docs-search-permalink" href="./search.html">Open search page</a></div>
+      </form>
+      <p id="docs-search-status" role="status" aria-live="polite" aria-atomic="true">Enable JavaScript to search, or browse the references below.</p>
       <button id="docs-search-retry" class="btn btn-secondary" type="button" hidden>Retry search</button>
       <ul id="docs-search-results" class="docs-search-results" aria-label="Matching articles"></ul>
+      <button id="docs-search-more" class="btn btn-secondary" type="button" hidden>Show more results</button>
     </section>
     <div class="docs-shell">
       <aside id="docs-sidebar" class="docs-sidebar wm-card card">
