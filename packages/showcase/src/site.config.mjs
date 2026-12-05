@@ -1,7 +1,7 @@
 import { referenceGuidance } from "./templates/component-catalog-data.mjs";
 
 const examplesNavigation = [
-  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html"] },
+  { label: "Examples", icon: "panels", items: ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html", "template-example.html"] },
 ];
 const blogNavigation = [
   { label: "Blog", icon: "newspaper", items: [{ page: "blog.html", label: "All articles" }] },
@@ -38,6 +38,12 @@ export const site = {
     { file: "react.html", source: "foundations/react.html", label: "React Integration", profile: "react", themeOwner: "react" },
     { file: "react-runtimes.html", source: "foundations/react-runtimes.html", label: "Optional React Runtimes", profile: "react" },
     { file: "recipes.html", source: "foundations/recipes.html", label: "Composition Recipes", profile: "react", section: "examples", navigation: examplesNavigation },
+    { file: "templates.html", source: "templates/templates.html", label: "Web page / App Templates" },
+    { file: "template-page-shell.html", source: "templates/page-shell.html", label: "Page Shell and Landing Page" },
+    { file: "template-preview-landing.html", source: "templates/landing-preview.html", label: "Landing Page Preview", layout: "standalone", profile: "standalone" },
+    { file: "template-preview-landing-react.html", source: "templates/landing-react-preview.html", label: "React Landing Page Preview", layout: "standalone", profile: "standalone" },
+    { file: "template-example.html", source: "templates/collection-guide.html", label: "Page and App Template Source" },
+    { file: "template-preview.html", source: "templates/collection-preview.html", label: "Page and App Template Preview", layout: "standalone", profile: "standalone" },
     { file: "direction-contrast.html", source: "foundations/direction-contrast.html", label: "Direction and Contrast", profile: "react" },
     { file: "typography.html", source: "foundations/typography.html", label: "Typography" },
     { file: "density.html", source: "foundations/density.html", label: "Density" },
@@ -54,11 +60,13 @@ export const site = {
     { file: "language-selector.html", source: "inputs/language-selector.html", label: "Language Selector" },
     { file: "filters.html", source: "inputs/filters.html", label: "Filters" },
     { file: "navigation.html", source: "navigation/navigation.html", label: "Navigation" },
+    { file: "pagination.html", source: "navigation/pagination.html", label: "Pagination" },
     { file: "modal.html", source: "navigation/modal.html", label: "Modal" },
     { file: "accordion.html", source: "navigation/accordion.html", label: "Accordion" },
     { file: "menu.html", source: "navigation/menu.html", label: "Menu" },
     { file: "tooltip.html", source: "navigation/tooltip.html", label: "Tooltip" },
     { file: "popover.html", source: "navigation/popover.html", label: "Popover" },
+    { file: "drawer.html", source: "navigation/drawer.html", label: "Drawer" },
     { file: "layout.html", source: "layouts/docs/layout.html", label: "Layout" },
     { file: "layout-topnav.html", source: "layouts/docs/layout-topnav.html", label: "Top Nav", title: "Top Nav Layout | Wintermuted UI Library Docs" },
     { file: "layout-app-shell.html", source: "layouts/docs/layout-app-shell.html", label: "App Shell", title: "App Shell Layout | Wintermuted UI Library Docs" },
@@ -87,11 +95,14 @@ export const site = {
   ],
   navigation: [
     { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html", "search.html"] },
+    { label: "Web page / App Templates", icon: "template", items: [
+      { page: "templates.html", label: "Overview" }, "template-page-shell.html", "template-example.html",
+    ] },
     { label: "Components", icon: "panels", items: [
       "components.html",
       { label: "Surfaces and Content", icon: "content", items: ["cards.html", "document-primitives.html"] },
       { label: "Inputs and Actions", icon: "sliders", items: ["buttons.html", "tags.html", "forms.html", "toggle.html", "slider.html", "toggle-group.html", "color-picker.html", "number-stepper.html", "language-selector.html", "filters.html"] },
-      { label: "Navigation and Structure", icon: "compass", items: ["navigation.html", "modal.html", "accordion.html", "menu.html", "tooltip.html", "popover.html"] },
+      { label: "Navigation and Structure", icon: "compass", items: ["navigation.html", "pagination.html", "modal.html", "drawer.html", "accordion.html", "menu.html", "tooltip.html", "popover.html"] },
       { label: "Layout", icon: "layout", items: [
         { page: "layout.html", label: "Overview" },
         "layout-topnav.html", "layout-app-shell.html", "layout-sidebar.html",

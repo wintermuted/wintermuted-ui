@@ -559,6 +559,14 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   outline-offset: 2px;
 }
 
+.docs-version-details[data-status="warning"] > summary {
+  color: var(--wm-color-warning-text);
+}
+
+.docs-version-details[data-status="error"] > summary {
+  color: var(--wm-color-danger);
+}
+
 .docs-version-panel {
   position: absolute;
   top: calc(100% + 0.5rem);

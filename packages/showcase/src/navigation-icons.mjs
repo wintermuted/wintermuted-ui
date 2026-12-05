@@ -1,5 +1,6 @@
 export const navigationIcons = {
   start: "M5 4h14v16H5Zm4 4 4 4-4 4m4-4h4",
+  template: "M4 3h16v18H4Zm0 5h16M8 12h8m-8 4h5",
   content: "M4 4h16v16H4Zm4 4h8m-8 4h8m-8 4h5",
   library: "M4 3v18m4-18v18m4-18v18m4-17 5 16M2 21h20",
   layers: "m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5",

@@ -14,6 +14,23 @@ See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui
 npm install @wintermuted/ui-theme
 ```
 
+## Modal Drawer
+
+Use `.wm-dialog.wm-drawer` on a native `<dialog>`, with
+`data-placement="start"` or `"end"` (default end) and the Dialog header/body
+slots. Call `showModal()`; CSS alone does not supply modality or dismissal.
+Logical edges follow computed RTL/LTR direction. The body scrolls within
+viewport bounds; the close action stays in the header. No animation or
+document scroll lock is supplied. Inert background content is not scroll locking.
+Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.
+Give `.wm-dialog-body` `role="region"`, `tabindex="0"` and `aria-labelledby`
+pointing to the dialog title so text-only content can be scrolled with keyboard
+keys. Long close labels wrap within the header at narrow widths.
+
+Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
+`dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.
+See the [runnable native and React examples](https://wintermuted.github.io/wintermuted-ui/showcase/drawer.html).
+
 ## Usage
 
 Import the complete theme through your application's bundler:
@@ -31,6 +48,15 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 ```
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
+
+For complete page compositions, use the
+[Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/page-templates.md).
+The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
+styles with application-owned flex/grid CSS. Only its outer shell has a viewport
+minimum; the main grows above a normal-flow footer. Opt into the existing
+`wm-sticky-bottom` utility only when the footer should stay visible while scrolling.
+Bottom alignment on short pages needs no sticky positioning or new package API.
 
 Primary buttons (`.wm-btn.wm-btn-primary` and legacy `.btn.btn-primary`) use
 accent text on the accent-soft surface. Hover blends that surface toward
@@ -54,6 +80,17 @@ New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.
 NumberStepper needs button and tooltip CSS when loading sheets individually.
+Pagination uses exported `pagination.css` with tokens only; neither button.css
+nor nav.css nor global base resets are required. `.wm-pagination` wraps native
+buttons; `.wm-pagination-button[aria-current="page"]` marks the selected page.
+Native disabled and focus-visible styles, inherited density and mirrored RTL
+chevrons are included. `.wm-pagination-item`, `.wm-pagination-ellipsis` and
+`.wm-pagination-icon` provide anatomy; ellipses/icons are decorative.
+CSS owns no page generation, state or callbacks. Supply navigation/button labels,
+ascending numeric DOM order, native disabled boundaries and current-page ARIA
+in HTML, or use the controlled React Pagination. Applications own records,
+count/page resets, filtering and fetching. See the
+[Pagination examples](https://wintermuted.github.io/wintermuted-ui/showcase/pagination.html).
 Color-picker and selector styles never depend on application toolbar or game selectors.
 
 PageHeader reuses `view-header.css` with additive `.wm-page-header` slots.

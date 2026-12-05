@@ -237,7 +237,7 @@ export function catalogMarkdown(catalog) {
 
 Choose a component before following its contract or examples. [Structured JSON](./component-catalog.json) contains generated package/import paths, TypeScript required props, peer dependencies, contracts, and actual Storybook exports. Check installed declarations and package versions before using an API.
 
-Select is a native control in \`@wintermuted/ui-react\`; MultiSelect is a searchable adapter in \`@wintermuted/ui-react-select\` with a required react-select peer. Accordion uses native details/summary; ActionDisclosure allows an independent sibling header action. FilterPanel is non-modal; Dialog is modal.
+Select is a native control in \`@wintermuted/ui-react\`; MultiSelect is a searchable adapter in \`@wintermuted/ui-react-select\` with a required react-select peer. Accordion uses native details/summary; ActionDisclosure allows an independent sibling header action. FilterPanel is non-modal; Dialog and its logical-edge Drawer composition are modal, unlike persistent sidebars.
 
 Load \`@wintermuted/ui-theme/index.css\` once for the simpler safe aggregate option. Copyable modular snippets below include tokens and dependencies of library-composed controls; base.css is optional. See [modular CSS imports](./css-imports.md) for document-default requirements and deduplicated compound/control compositions. Caller-supplied content may need additional sheets. Storybook links target the sibling deployment (not included in standalone showcase archives); local Storybook runs separately on port 6006.
 

@@ -156,6 +156,18 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
   titleId?: string;
   /** @default Accessible Close button wired to onClose */
   closeAction?: React.ReactNode;
+  /** Native attributes for the existing body slot; className is additive. */
+  bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
+}
+
+export interface DrawerProps extends Omit<DialogProps, "closeAction" | "bodyProps"> {
+  closeLabel: string;
+  /** @default "end" */
+  placement?: "start" | "end";
+  /** Named visible action wired to onClose; otherwise closeLabel renders a Button. */
+  closeAction?: React.ReactElement;
+  /** Additive body attributes; Drawer owns the named keyboard-scrollable region. */
+  bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "aria-label" | "aria-labelledby">;
 }
 
 export interface ThemeContextValue {
@@ -336,6 +348,20 @@ export interface BreadcrumbsProps {
   label: string;
   className?: string;
   renderLink?: (item: BreadcrumbItem & { href: string }) => React.ReactNode;
+}
+
+export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, "children" | "onChange" | "aria-label"> {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  label: string;
+  previousLabel: string;
+  nextLabel: string;
+  pageLabel: (page: number, current: boolean) => string;
+  /** @default 5 */
+  windowSize?: number;
+  /** @default false */
+  disabled?: boolean;
 }
 
 export interface PreviewImageProps {

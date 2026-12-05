@@ -165,6 +165,25 @@ The original baseline/provenance, measurement contract and every other limit
 remain unchanged. This finite approval does not authorize further increases;
 the normal enforcing workflow must still pass.
 
+### Reviewed modal Drawer aggregate growth
+
+PR #126 added a native Dialog-composed modal Drawer and its scoped edge layout.
+The [collection run 47467618317](https://github.com/wintermuted/wintermuted-ui/actions/runs/47467618317)
+at `b7f8f301f4f6aca1424874149e2ea5bf61779cd3` reproduced **115.91 KB raw,
+14.44 KB gzip and 12.47 KB Brotli** aggregate CSS. Both output sets,
+file hashes and per-file compression sizes were verified identical.
+Inspection showed intended Drawer rules and generated logical-property
+compatibility selectors, not extra copies of Dialog/Button or new dependencies.
+
+Compared with successful main [run 47459904823](https://github.com/wintermuted/wintermuted-ui/actions/runs/47459904823),
+the aggregate grew by 2.92 KB raw, 0.23 KB gzip and 0.20 KB Brotli.
+On 2026-12-04 the maintainer explicitly approved aggregate-only limits of
+**116.5 KB raw, 14.5 KB gzip and 12.625 KB Brotli**, leaving approximately
+0.59 KB, 0.06 KB and 0.16 KB of finite headroom respectively.
+The original baseline/provenance, measurement contract and every other limit
+remain unchanged. This approval does not authorize further increases;
+the normal enforcing workflow must still pass.
+
 Do not manufacture compiled artifacts locally. Run focused behavior checks
 without compilation:
 
@@ -182,3 +201,51 @@ Limitations: one locked React 19 peer set and one Vite import-cost matrix, not
 React 18/application/SSR/Webpack bundle guarantees. Those compatibility checks
 remain independent. This is not an npm download-size or browser performance
 budget, and compression models transfer size without network overhead.
+
+### Reviewed Pagination aggregate growth
+
+PR #125's [collection run 47460953280](https://github.com/wintermuted/wintermuted-ui/actions/runs/47460953280)
+at `ed6c8e0b314bb02b43acc623eb76b13d226dc217` measured **114.916 KB raw,
+14.416 KB gzip and 12.4365 KB Brotli**. Both retained reports and aggregate
+file hashes matched. Removing the single emitted Pagination block, including
+generated RTL compatibility selectors, reproduced main-base aggregate CSS
+exactly. The JavaScript entry stayed empty; no duplicate sheet, vendor runtime,
+dependency or lockfile change was introduced.
+
+Against [main-base run 47457950715](https://github.com/wintermuted/wintermuted-ui/actions/runs/47457950715)
+at `d49981779b5f0cabf36bcac4cd7fddc6be598a9c`, with the identical recorded
+environment and lockfile, aggregate growth was **1.9297 KB raw, 0.2041 KB gzip
+and 0.1689 KB Brotli**. Every other import case was unchanged except the expected
+full-core export contribution, which remained below its existing limits.
+
+On 2026-12-04 the maintainer explicitly approved the smallest rounded
+aggregate-only limits: **114.9375 KB raw, 14.4375 KB gzip and 12.4375 KB Brotli**.
+These leave only approximately 0.022 KB, 0.022 KB and 0.001 KB of rounding
+headroom. The original baseline/provenance and every other limit remain
+unchanged. Drawer is a separate deliverable; this approval does not cover it
+or authorize any future increase. Collection-only success is not an enforcing
+gate pass; the normal workflow must still pass.
+
+### Reviewed Pagination on merged Drawer main
+
+After integrating Drawer from `main`, PR #125's enforcing
+[run 47473764217](https://github.com/wintermuted/wintermuted-ui/actions/runs/47473764217)
+exceeded the existing raw/gzip aggregate limits. The deliberate
+[collection run 47474433364](https://github.com/wintermuted/wintermuted-ui/actions/runs/47474433364)
+at `c3ec2ca9d292b2c5c93368469fec4de7bc5689cf` reproduced **117.8779 KB raw,
+14.6543 KB gzip and 12.6172 KB Brotli**. Both output sets and the enforcing
+artifact had identical cases, file hashes and compression sizes.
+
+Against exact [main run 47473321829](https://github.com/wintermuted/wintermuted-ui/actions/runs/47473321829)
+at `f30b15d1541142f18b0f8bb49982b54bb631c8e1`, removing the single **1.9297 KB**
+Pagination CSS insertion reproduced main byte-for-byte. JavaScript stayed empty;
+environment and lockfile matched. Aggregate gzip/Brotli deltas were **0.2109 KB /
+0.1494 KB**. Every other case was unchanged except the expected full-core export,
+which remained within its limits. There was no duplicate stylesheet or new vendor.
+
+On 2026-12-04 the maintainer separately approved **117.9375 KB raw and 14.6875 KB
+gzip**, retaining **12.625 KB Brotli**. These are the smallest rounded raw/gzip
+limits, with approximately 0.0596 KB / 0.0332 KB of headroom. Original baseline,
+Brotli and every other limit remain unchanged. This approval covers this exact
+combined head only, not future growth; neither prior independent approval was
+treated as permission. Normal enforcing CI must pass after the update.

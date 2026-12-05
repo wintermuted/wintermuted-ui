@@ -131,7 +131,7 @@ function renderHead(site, page, profile) {
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
     profile.runtime ? `<style data-site-palettes>${renderPaletteStyles()}</style>` : "",
-    '<link rel="stylesheet" href="/styles/showcase.css?v=41" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=42" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
@@ -277,7 +277,7 @@ function renderDocsOpen(site, page, pages) {
           <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search docs" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
           ${home || ["blog", "about"].includes(page.section) ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <details class="docs-version-details">
-            <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
+            <summary aria-label="Documentation version details" aria-describedby="docs-version-status"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
             <div class="docs-version-panel">
               <p id="docs-version-kind">Documentation identity</p>
               <p id="docs-version-identity">Package identity requires JavaScript. This copy is not assumed to match an npm release.</p>

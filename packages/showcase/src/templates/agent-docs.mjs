@@ -6,6 +6,7 @@ import { catalogMarkdown, componentCatalog } from "./component-catalog.mjs";
 import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
 import { referenceMarkdown, referenceSections } from "./component-reference.mjs";
+import { pageTemplates } from "../examples/page-templates/catalog.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -25,6 +26,7 @@ const guides = [
   ["react-mermaid", "packages/ui-react-mermaid/README.md", "Optional React diagrams: external peers or bundled ESM"],
   ["migration", "docs/migration-to-v1.md", "Removed exports and consumer migration"],
   ["recipes", "docs/recipes.md", "Task-oriented recipes with complete imports and application-owned state"],
+  ["page-templates", "docs/page-templates.md", "Web page and app templates: copyable page shell, landing page, and footer variants"],
 ];
 const recipes = [
   ["settings-form", "Build a complete settings form"],
@@ -55,7 +57,7 @@ function resolveLinks(markdown, source, repositoryUrl, localLinks = {}) {
 export function agentDocumentation(root = repositoryRoot, identity) {
   const read = (source) => readFileSync(resolve(root, ...source.split("/")), "utf8").replace(/\r\n/g, "\n");
   const recipeSource = read("docs/recipes.md").replace(/<!-- recipe-source: (\w+) -->/g, (_, name) => {
-    assert.ok(["SettingsForm", "DestructiveConfirmation"].includes(name), `Unknown runnable recipe: ${name}`);
+    assert.ok(["SettingsForm", "DestructiveConfirmation", "PaginatedList"].includes(name), `Unknown runnable recipe: ${name}`);
     const source = read(`packages/showcase/src/examples/recipes/${name}.tsx`).trim();
     return `\`\`\`tsx\nimport "@wintermuted/ui-theme/index.css";\n${source}\n\`\`\``;
   });
@@ -70,14 +72,51 @@ export function agentDocumentation(root = repositoryRoot, identity) {
     const [language, filename] = sources[name];
     return `\`\`\`${language}\n${read(`packages/showcase/src/examples/customization/${filename}`).trim()}\n\`\`\``;
   });
+  const sourceBlock = (language, filename) => `\`\`\`${language}\n${read(`packages/showcase/src/examples/page-templates/${filename}`).trim()}\n\`\`\``;
+  const collectionSource = [
+    "### Shared CSS: template-base.css", sourceBlock("css", "template-base.css"),
+    "### Shared React frame: TemplateFrame.tsx", sourceBlock("tsx", "TemplateFrame.tsx"),
+    ...pageTemplates.flatMap(template => [
+      `## ${template.name}`,
+      `${template.purpose} Adapted from ${template.origin}.`,
+      `[Source guide](../packages/showcase/src/pages/templates/collection-guide.html?template=${template.id}) · [HTML preview](../packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}) · [React preview](../packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}&format=react)`,
+      `Copy \`template-base.css\`, \`${template.id}.css\`, and the HTML or React source below. React also needs \`TemplateFrame.tsx\`, React/React DOM, and \`@wintermuted/ui-react\` when imported. Load \`@wintermuted/ui-theme/index.css\` explicitly before application CSS. Mount the exported \`${template.component}\` in your app root.`,
+      "### HTML", sourceBlock("html", `${template.id}.html`),
+      ...template.behaviors.flatMap(behavior => [
+        `### HTML behavior: ${behavior}.js`,
+        `Import \`initialize\` from \`./${behavior}.js\` in a browser module and call \`initialize(document)\` after the markup exists.`,
+        sourceBlock("js", `${behavior}.js`),
+      ]),
+      `### React: ${template.component}.tsx`, sourceBlock("tsx", `${template.component}.tsx`),
+      `### Layout CSS: ${template.id}.css`, sourceBlock("css", `${template.id}.css`),
+    ]),
+  ].join("\n\n");
+  const pageTemplateSource = read("docs/page-templates.md").replace("<!-- page-template-collection -->", () => collectionSource).replace(/<!-- page-template-source: (\w+) -->/g, (_, name) => {
+    const sources = { html: ["html", "landing.html"], css: ["css", "landing.css"], react: ["tsx", "LandingPage.tsx"] };
+    assert.ok(Object.hasOwn(sources, name), `Unknown page template source: ${name}`);
+    const [language, filename] = sources[name];
+    return `\`\`\`${language}\n${read(`packages/showcase/src/examples/page-templates/${filename}`).trim()}\n\`\`\``;
+  });
   for (const [name, source] of guides) {
-    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource : read(source);
+    const content = name === "recipes" ? recipeSource : name === "customization" ? customizationSource
+      : name === "page-templates" ? pageTemplateSource : read(source);
     const localLinks = name === "customization" ? {
       ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
       "packages/showcase/src/pages/foundations/customization.html": "../customization.html",
       "packages/showcase/src/pages/foundations/theme-playground.html": "../theme-playground.html",
       "packages/showcase/src/pages/foundations/density.html": "../density.html",
       "packages/showcase/README.md": "./css-imports.md",
+    } : name === "page-templates" ? {
+      ...Object.fromEntries(guides.map(([guide, path]) => [path, `./${guide}.md`])),
+      "packages/showcase/src/pages/templates/templates.html": "../templates.html",
+      "packages/showcase/src/pages/templates/page-shell.html": "../template-page-shell.html",
+      "packages/showcase/src/pages/templates/landing-preview.html": "../template-preview-landing.html",
+      "packages/showcase/src/pages/templates/landing-react-preview.html": "../template-preview-landing-react.html",
+      ...Object.fromEntries(pageTemplates.flatMap(template => [
+        [`packages/showcase/src/pages/templates/collection-guide.html?template=${template.id}`, `../template-example.html?template=${template.id}`],
+        [`packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}`, `../template-preview.html?template=${template.id}`],
+        [`packages/showcase/src/pages/templates/collection-preview.html?template=${template.id}&format=react`, `../template-preview.html?template=${template.id}&format=react`],
+      ])),
     } : {};
     files.set(`agent-docs/${name}.md`, `${referenceNotice}\n\n${resolveLinks(content, source, repositoryUrl, localLinks).trim()}\n`);
   }

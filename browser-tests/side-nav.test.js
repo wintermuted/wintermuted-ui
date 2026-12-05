@@ -437,7 +437,8 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     await page.waitForURL(`${base}examples.html`);
     assert.equal(await siteNav.locator("[aria-current]").textContent(), "Examples");
     assert.deepEqual(await page.locator(".docs-sidebar [data-page]").allTextContents(),
-      ["Overview", "Project Gallery", "Composition Recipes"]);
+      ["Overview", "Project Gallery", "Composition Recipes", "Web page / App Templates",
+        "Page Shell and Landing Page", "Page and App Template Source"]);
     await page.locator(".docs-main").getByRole("link", { name: "Project gallery", exact: true }).click();
     await page.waitForURL(`${base}projects.html`);
     assert.equal(await page.locator(".docs-main article.component-card").count(), 5);
@@ -563,7 +564,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
         const bounds = node.getBoundingClientRect();
         return [bounds.width, bounds.height, getComputedStyle(node).transform];
       }));
-      assert.equal(sizes.length, 5);
+      assert.equal(sizes.length, 6);
       assert.ok(sizes.every(([width, height, transform]) => width === 16 && height === 16 && transform === "none"));
     };
     await checkIcons();
@@ -573,21 +574,22 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
       await page.screenshot({ path: join(artifacts, "sidebar-icons-desktop.png"), animations: "disabled" });
     }
     assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(node => node.open)),
-      [true, false, false, false, false]);
+      [true, false, false, false, false, false]);
     assert.deepEqual(await sections.first().locator("a").allTextContents(),
       ["Overview", "Installation", "Usage", "Supported Platforms", "Search documentation"]);
     await sections.first().getByRole("link", { name: "Usage", exact: true }).click();
     await page.waitForURL(`${base}usage.html`);
     await page.getByRole("heading", { name: "Usage", exact: true }).waitFor();
     await page.goto(`${base}docs.html`);
-    const inputSection = sections.nth(1).locator(":scope > summary");
+    const componentSection = sections.filter({ has: page.getByText("Components", { exact: true }) });
+    const inputSection = componentSection.locator(":scope > summary");
     await inputSection.focus();
     await page.keyboard.press("Enter");
-    assert.equal(await sections.nth(1).evaluate(node => node.open), true);
+    assert.equal(await componentSection.evaluate(node => node.open), true);
     await checkIcons();
     await inputSection.focus();
     await page.keyboard.press("Space");
-    assert.equal(await sections.nth(1).evaluate(node => node.open), false);
+    assert.equal(await componentSection.evaluate(node => node.open), false);
     const original = await state();
     await filter.fill("  lAyOuT   top ");
     assert.deepEqual(await visiblePages(), ["Top Nav"]);

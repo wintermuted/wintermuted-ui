@@ -124,6 +124,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
+| `Drawer` | Required controlled `open`, `onClose()`, `title` and `closeLabel`; optional logical `placement="start" \| "end"` (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below. |
 | `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
 | `ThemeProvider`, `useTheme`, `ThemeSelect` | See theme preferences below. |
@@ -138,6 +139,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `LanguageSelector` | Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
 | `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
+| `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
 | `FilterPanel` | Required search node, children and `labels: {toggle,panel,title,dismiss,close}`; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality. |
 
@@ -255,7 +257,9 @@ Use `className` and `style` on `.wm-dialog`, the documented
 `.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including
 `--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states
 are managed by Dialog. Do not depend on generated title IDs or the internal
-close button's DOM arrangement.
+close button's DOM arrangement. Optional `bodyProps` forwards native div
+attributes and merges its className with `.wm-dialog-body`. Body roles, naming
+and tab stops remain opt-in; ordinary Dialog defaults are unchanged.
 
 #### Keyboard and accessibility
 
@@ -270,6 +274,62 @@ Native modal dialog support is required; CSS overlays are not a fallback.
 The application owns controlled open state, confirmation side effects and
 recovery from failed requests. Closing does not itself save or delete data.
 <!-- /reference: Dialog -->
+
+<!-- reference: Drawer -->
+#### Modal edge panel
+
+Drawer composes Dialog directly: required controlled `open`, `onClose`, `title`
+and caller-supplied `closeLabel`. `placement="end"` (default) or `"start"` follows
+computed direction, including inherited RTL. `titleId`, native dialog attributes,
+children, className and style follow Dialog. Optional `bodyProps` forwards
+additive body attributes and classes; Drawer owns its role, tabIndex and name.
+Optional `closeAction` replaces the
+visible text Button; supply a named visible action wired to onClose.
+
+```tsx
+import { Drawer } from "@wintermuted/ui-react";
+
+<Drawer open={open} onClose={() => setOpen(false)}
+  title="Review details" closeLabel="Close details" placement="end">
+  <p>Review the draft without leaving this page.</p>
+</Drawer>
+```
+
+#### Styling hooks and states
+
+Load the aggregate theme, or tokens plus `styles/components/drawer.css`
+(which imports Dialog and Button CSS). `.wm-drawer` adds edge layout to
+`.wm-dialog`; the existing header and body slots remain theme-owned.
+`--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the
+native backdrop. The panel fits the viewport; the body scrolls independently
+with overscroll containment, keeping the header and close action visible.
+Long close labels wrap within the header rather than clipping at narrow widths.
+No animation delays native closing or focus restoration, including reduced motion.
+
+#### Keyboard and accessibility
+
+Native showModal supplies top-layer modality and background inertness.
+Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape
+dismissal, restoration on controlled close/unmount and StrictMode cleanup.
+The body is a focusable `region` named by the same title as the dialog.
+Tab reaches this region even for text-only children; Page Down, arrow keys
+and platform scroll-to-end keys scroll it without moving the header.
+Only explicit close actions and Escape request dismissal; backdrop clicks do not.
+Set open=false in onClose. Keep a surviving opener, label content controls and
+wire custom close actions. Focus outlines remain visible in forced colors.
+
+#### Limitations
+
+Overscroll containment requires browser support for `overscroll-behavior`.
+Inertness is not document scroll locking: Drawer does not change body/root
+styles or page scroll position. Body overscroll containment prevents scroll
+chaining from its own scroller, not every background/programmatic scroll.
+Applications needing document scroll locking own a nested-overlay-safe policy.
+Unlike FilterPanel (responsive non-modal filters) and persistent sidebars,
+Drawer interrupts the page with modality. Non-modal drawers, persistent panels,
+top/bottom sheets and vendor runtimes are not supported. Native dialog support
+is required, with no non-modal fallback.
+<!-- /reference: Drawer -->
 
 Shared notes below apply to the named export families; the generated reference
 combines these notes with each export's own contract, props and accessibility
@@ -635,6 +695,41 @@ Requires a finite value within finite bounds and a positive finite step.
 Invalid numeric contracts throw. Applications update value in onChange;
 this is not a freeform numeric text editor.
 <!-- /reference: NumberStepper -->
+
+<!-- reference: Pagination -->
+#### Styling hooks and states
+
+Load tokens.css and pagination.css; no button, nav or base stylesheet dependency.
+The aggregate theme includes both. Native nav className/style/ref and dir are
+supported. Scoped hooks are .wm-pagination, .wm-pagination-item,
+.wm-pagination-button, .wm-pagination-ellipsis and .wm-pagination-icon.
+Use aria-current="page" and native disabled states; inherited density changes
+control height/padding/gaps. The layout wraps without changing numeric DOM order.
+
+#### Keyboard and accessibility
+
+Supply label, previousLabel, nextLabel and pageLabel(page, current) in the
+application's locale. Include the visible page number in its accessible label.
+Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not
+intercept arrow keys. The current button stays focusable, but activation is a
+no-op. Stable page keys preserve a surviving button's focus after updates.
+Boundary buttons and all caller-disabled buttons are natively disabled.
+Ellipses and direction-aware chevrons are decorative. RTL inherits or uses dir;
+chevrons mirror while numeric data stays ascending. Applications own content
+announcements and any focus move when they remove the entire navigation.
+
+#### Limitations
+
+currentPage and totalPages must be safe integers, with totalPages >= 0 and
+currentPage in 1..totalPages. For zero pages, currentPage must be 1 and no
+navigation is rendered. Invalid values and windowSize outside integer 1..9
+throw RangeError, following the existing numeric-control convention.
+windowSize defaults to 5; first/last endpoints can add two numbered buttons.
+Generation is bounded by windowSize, never totalPages. No render-time callback,
+implicit correction or uncontrolled state exists. Update page/count together
+when filtering or deleting changes the count; the application owns resets,
+records, fetching, page size and summaries. Use native links/Nav for URL routing.
+<!-- /reference: Pagination -->
 
 <!-- reference: LanguageSelector -->
 #### Styling hooks and states

@@ -51,6 +51,39 @@ test("shared layouts expose palette settings before CSS while standalone preview
   }
 });
 
+test("page templates are discoverable and their previews stay local to each documentation copy", () => {
+  for (const file of ["docs.html", "examples.html", "templates.html", "layout-utilities.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./templates.html"]'), file);
+    } finally {
+      dom.window.close();
+    }
+  }
+  const dom = render("template-page-shell.html");
+  try {
+    const document = dom.window.document;
+    assert.equal(document.querySelector('.docs-sidebar a[href="./template-page-shell.html"]').getAttribute("aria-current"), "page");
+    for (const filename of ["template-preview-landing.html", "template-preview-landing-react.html"]) {
+      const standalone = document.querySelector(`.docs-main a[target="_blank"][href="./${filename}"]`);
+      assert.match(standalone.textContent, /new window/);
+      assert.equal(standalone.rel, "noopener noreferrer");
+      assert.equal(site.pages.find(page => page.file === filename).layout, "standalone");
+    }
+    const preview = document.querySelector("iframe[data-template-preview]");
+    assert.ok(preview.title);
+    for (const node of [preview, ...document.querySelectorAll('.docs-main a[href^="./template-preview-"]')]) {
+      const href = node.getAttribute("src") ?? node.getAttribute("href");
+      for (const prefix of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+        assert.ok(new URL(href, `https://example.test${prefix}template-page-shell.html`).pathname.startsWith(prefix));
+      }
+    }
+    assert.ok(document.querySelector('a[href="./agent-docs/page-templates.md"]'));
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("customization is discoverable and its documentation links remain local to each copy", () => {
   for (const file of ["installation.html", "theme-playground.html", "customization.html"]) {
     const dom = render(file);
@@ -251,7 +284,7 @@ test("site navigation separates the homepage, documentation, examples, blog and 
       assert.equal(document.querySelectorAll("[data-theme-select]").length, 1);
     } else if (["examples", "blog", "about"].includes(page.section)) {
       assert.deepEqual([...document.querySelectorAll(".docs-sidebar [data-page]")].map(link => link.dataset.page),
-        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html"] :
+        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html", "template-example.html"] :
           page.section === "about" ? ["about.html", "architecture.html"] : ["blog.html"]);
       assert.equal(document.querySelector(".docs-sidebar [aria-current=page]").dataset.page, page.file);
     }
@@ -412,7 +445,7 @@ test("every registered source page expands its slots and retains its content", (
     const source = new JSDOM(readPage(page.file));
     const output = render(page.file);
     const docs = (page.layout ?? "docs") !== "standalone";
-    const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
+    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview, body > #landing-react-preview, body > #template-preview";
     const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
     output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
       if (!heading.hasAttribute("data-docs-heading")) return;
@@ -549,6 +582,7 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     ["usage.html", ["Docs", "Getting started", "Usage"]],
     ["projects.html", ["Examples", "Project Gallery"]],
     ["recipes.html", ["Examples", "Composition Recipes"]],
+    ["template-page-shell.html", ["Docs", "Web page / App Templates", "Page Shell and Landing Page"]],
     ["architecture.html", ["About", "Architecture"]],
     ["react.html", ["Docs", "Foundations", "React Integration"]],
   ];
@@ -590,8 +624,9 @@ test("nested pages render linked breadcrumb ancestry from their navigation hiera
     dom.window.close();
   }
   const config = structuredClone(site);
-  config.navigation[1].icon = "layers";
-  config.navigation[1].items.find(item => item.label === "Layout").icon = "panels";
+  const components = config.navigation.find(section => section.label === "Components");
+  components.icon = "layers";
+  components.items.find(item => item.label === "Layout").icon = "panels";
   const customized = render("layout-topnav.html", config);
   const customDocument = customized.window.document;
   for (const label of ["Components", "Layout"]) {
@@ -720,7 +755,7 @@ test("registry errors identify invalid filenames, references, profiles and sourc
     [(config) => config.pages.find(page => page.file === "examples.html").navigation[0].items.push("missing.html"), /Unknown navigation page/],
     [(config) => config.navigation[0].items.push("missing.html"), /Unknown navigation page/],
     [(config) => config.navigation[0].icon = "missing", /Unknown navigation icon: missing/],
-    [(config) => config.navigation[1].items.find(item => item.label === "Layout").icon = "missing", /Unknown navigation icon: missing/],
+    [(config) => config.navigation.find(section => section.label === "Components").items.find(item => item.label === "Layout").icon = "missing", /Unknown navigation icon: missing/],
     [(config) => config.navigation[0].items.push("cards.html"), /Duplicate navigation page/],
     [(config) => config.navigation[0].items.push("layout-example-sidebar.html"), /Standalone page cannot appear/],
   ];

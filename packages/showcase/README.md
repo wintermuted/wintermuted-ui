@@ -20,7 +20,78 @@ script tags that Vite replaces during production builds. CI runs
 `browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
 against the existing compiled showcase to cover initialization and token styling.
 
+## Web page / App Templates
+
+`templates.html` is the documentation section for ready-to-use whole-page
+compositions, distinct from component primitives and React workflow recipes.
+`template-page-shell.html` starts it with one landing page in HTML and React.
+The overview names each template by its use case and displays a light/dark
+screenshot. Like a template gallery, each entry groups its name, intended use,
+visual preview, and separate HTML/React source and live-preview links. Entries
+stack at the full content width, with their name outside the card, an
+edge-to-edge screenshot at its top, and intended use and HTML/React links in
+the padded card body below. Both
+formats open standalone pages in a new tab or window.
+Names are plain headings marked with `data-page-heading` for the shared
+on-page outline; navigation to the source stays in each card's explicit links.
+The checked-in `public/templates/landing-light.png` and `landing-dark.png` images
+are actual 1280x800 Chromium captures of the default standalone preview with
+`theme=light` and `theme=dark`, not visual-test baselines. Refresh these documentation
+images when the template changes; retain the complete page and use the same viewport.
+`template-preview-landing.html` mounts the shared `src/examples/page-templates/landing.html`
+and `template-preview-landing-react.html` renders the shared `LandingPage.tsx`.
+Both use the same `landing.css` at real viewport size; use `footer=sticky`, `content=long`, `header=off`,
+and `theme=light|dark` query parameters to compare variants. The embedded preview
+tracks the documentation theme. These query controls belong to the showcase,
+not the copied application layout.
+
+`docs/page-templates.md` owns the integration guide. Its source markers expand
+the same HTML/CSS into `agent-docs/page-templates.md`, so no-JavaScript readers
+can copy the full HTML, React TSX, and CSS sources. `LandingPage` lives in the application
+examples, not a package export. It uses native anchors and disclosure; no extra
+React component package is necessary. Storybook's **Templates / Landing page**
+imports that same React module and CSS with default, sticky-footer, and headerless
+stories. Keep future templates in this section with matching HTML/React
+implementations, registered standalone previews, shared copyable source, and focused browser
+checks. No new public CSS utility or React component is involved.
+Run `node --test browser-tests/page-templates.test.js` for intrinsic height,
+natural scrolling, footer variants, keyboard access, source copying, HTML/React
+semantic parity, gallery screenshots, and theme propagation.
+
+The gallery also includes **Editorial article**, **Project showcase**,
+**Searchable collection**, **Overview dashboard**, **Interactive workbench**,
+**Map and results explorer**, and **Documentation portal**. Their metadata lives
+in `src/examples/page-templates/catalog.mjs`; each owns an HTML snippet, React
+component, and scoped CSS. `template-base.css` and `TemplateFrame.tsx` supply the
+shared application frame. Optional vanilla behavior modules export
+`initialize(root)` and are explicitly initialized after mounting; they work
+without React. React implementations own their own local state.
+
+`template-example.html?template=<id>` exposes every required source and import.
+`template-preview.html?template=<id>&format=html|react&theme=light|dark` opens a
+standalone page. The default format is HTML; invalid IDs/formats produce visible
+errors rather than silently showing another template. Existing landing routes
+remain stable. The original SVG map is illustrative, and the workbench is a
+local pattern editor, not a map service or simulation engine.
+
+Refresh the seven templates' documentation screenshots from an existing showcase
+server with `node scripts/capture-page-templates.mjs`. Set
+`WM_TEMPLATE_PREVIEW_URL` to its trailing-slash showcase URL if not port 4174.
+This intentionally writes 1280x800 light/dark documentation images, never
+Storybook visual baselines. Run `node --test browser-tests/template-collection.test.js`
+for both formats' navigation, source dependencies, local actions, responsive
+layout and accessibility.
+
 ## Agent-readable documentation
+
+`drawer.html` demonstrates native HTML activation and the controlled React
+Drawer composition. Its generated unified contract and discovery entry share
+the canonical Drawer example and stylesheet import graph. Drawer reuses Dialog
+for native modality and focus, unlike FilterPanel and persistent sidebars.
+The viewport-bounded body scrolls independently; document scroll locking is
+not supplied. Source checks cover Drawer/Dialog, package exports and catalog
+registration; `node --test browser-tests/drawer.test.js` covers isolated native
+focus, nesting, RTL, long content and StrictMode cleanup in three engines.
 
 `/showcase/llms.txt` links to plain Markdown installation, CSS, React, MultiSelect, migration, theming, and component guides under `agent-docs/`. `src/templates/agent-docs.mjs` generates these assets from the existing guides and React README contracts, checking that every core component export has a contract. The Vite plugin serves the same content during development and emits it into static builds and release archives. Relative index links preserve PR preview isolation; no client-side JavaScript or additional service is required.
 
@@ -43,11 +114,14 @@ Vite server and headless Chromium: `node --test browser-tests/customization.test
 Keep requirements and evidence in that guide, not a second HTML compatibility
 matrix. Relative asset links retain this copy under nested previews and releases.
 
-`recipes.html` runs settings, searchable-list, sortable-table, and destructive
+`recipes.html` runs settings, searchable-list, paginated-list, sortable-table, and destructive
 confirmation workflows from `src/examples/recipes`. Storybook's Recipes group
 imports the same modules. `docs/recipes.md` remains the recipe index and prose
 source; its settings/confirmation source markers expand to full TSX modules in
-generated Markdown. Update those modules, not emitted code. Focused source
+generated Markdown. PaginatedList's source marker also expands its complete
+public-import module; its application event resets page and query together,
+and empty results hide navigation. `pagination.html` combines static HTML
+anatomy and the generated controlled React reference. Update those modules, not emitted code. Focused source
 checks verify table/list snippet parity and application-owned behavior; Storybook
 checks cover keyboard interactions and accessibility in both themes.
 The settings save button applies the theme's neutral modifier through `className`;
@@ -623,8 +697,13 @@ The header selects documentation, not GitHub release pages. It reads this copy's
 **Source docs (not a release)** and **Released docs** remain distinct; open the
 **Documentation version details** control beside the selector to inspect
 independent theme/core/adapter/showcase versions in its compact panel.
-The panel closes on Escape or an outside click, and opens automatically when
-version loading or destination checking fails so errors and recovery stay visible.
+The panel opens only on user request and closes on Escape or an outside click.
+Warnings (no sealed snapshots or a missing destination page) color the details
+icon yellow; version-loading or other destination errors color it red.
+The icon's tooltip and accessible description expose the status without relying
+on color alone. Full messages, retry and destination-home recovery remain in
+the manually opened panel. Status changes preserve the user's open/closed state,
+and successful loading clears any warning/error color.
 Source previews retain their own selection and offer production source plus
 sealed release combinations. Releases sort newest first by showcase version,
 not by an assumed shared public-package version.

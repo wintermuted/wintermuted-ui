@@ -6,6 +6,130 @@ async function focused(locator) {
 }
 
 export const accessibilityChecks = [
+  ...[
+    ["first", "1", true, false],
+    ["last", "20", false, true],
+    ["one-page", "1", true, true],
+    ["disabled", "6", true, true],
+    ["huge-count", "4500000000000000", false, false],
+    ["comfortable", "6", false, false],
+    ["rtl", "6", false, false],
+  ].map(([story, current, previousDisabled, nextDisabled]) => ({
+    id: `components-pagination--${story}`,
+    async run(page) {
+      const nav = page.getByRole("navigation", { name: "Document pages", exact: true });
+      await nav.waitFor();
+      assert.equal(await nav.locator('[aria-current="page"]').textContent(), current);
+      assert.equal(await nav.getByRole("button", { name: "Previous page", exact: true }).isDisabled(), previousDisabled);
+      assert.equal(await nav.getByRole("button", { name: "Next page", exact: true }).isDisabled(), nextDisabled);
+      assert.ok(await nav.locator("button").count() <= 9);
+      if (story === "disabled") {
+        for (const button of await nav.locator("button").all()) assert.equal(await button.isDisabled(), true);
+      }
+      if (story === "huge-count") {
+        await page.setViewportSize({ width: 320, height: 900 });
+        assert.equal(await nav.evaluate(node => node.scrollWidth <= node.clientWidth), true);
+      }
+      await accessible(page, `${story} pagination`);
+    },
+  })),
+  {
+    id: "components-pagination--playground",
+    async run(page) {
+      const nav = page.getByRole("navigation", { name: "Document pages", exact: true });
+      await nav.waitFor();
+      await accessible(page, "controlled pagination middle window");
+      const seven = nav.getByRole("button", { name: "Page 7", exact: true });
+      await seven.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "7");
+      const currentSeven = nav.getByRole("button", { name: "Page 7, current page", exact: true });
+      await focused(currentSeven);
+      await page.keyboard.press("Space");
+      await focused(currentSeven);
+      await accessible(page, "focused updated pagination");
+      const next = nav.getByRole("button", { name: "Next page", exact: true });
+      await next.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "8");
+      await focused(next);
+      await page.locator("#storybook-root").evaluate(node => { node.dir = "rtl"; node.dataset.density = "compact"; });
+      await page.setViewportSize({ width: 320, height: 900 });
+      assert.equal(await nav.evaluate(node => node.scrollWidth <= node.clientWidth), true);
+      const pages = await nav.locator("button").allTextContents();
+      const numbers = pages.filter(text => text.trim()).map(Number);
+      assert.deepEqual(numbers, [...numbers].sort((a, b) => a - b));
+      await accessible(page, "narrow compact RTL pagination");
+    },
+  },
+  {
+    id: "recipes-composition--paginated-document-list",
+    async run(page) {
+      const next = page.getByRole("button", { name: "Next document page", exact: true });
+      await next.waitFor();
+      await next.focus();
+      await page.keyboard.press("Space");
+      await page.getByRole("status").filter({ hasText: "Page 2 of 2" }).waitFor();
+      assert.equal(await next.isDisabled(), true);
+      await accessible(page, "last document page");
+      const search = page.getByRole("searchbox", { name: "Search paginated documents", exact: true });
+      await search.fill("no matching record");
+      await page.getByRole("status").filter({ hasText: "No matching documents." }).waitFor();
+      assert.equal(await page.getByRole("navigation").count(), 0);
+      await focused(search);
+      await accessible(page, "empty paginated results");
+      await search.fill("");
+      await page.getByRole("status").filter({ hasText: "Page 1 of 2" }).waitFor();
+      await focused(search);
+      await accessible(page, "reset paginated results");
+    },
+  },
+  {
+    id: "components-drawer--long-content",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Open drawer", exact: true });
+      await trigger.waitFor();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const drawer = page.getByRole("dialog", { name: "Review details", exact: true });
+      await drawer.waitFor();
+      const close = drawer.getByRole("button", { name: "Close details", exact: true });
+      await focused(close);
+      await accessible(page, "open long modal drawer");
+      const last = drawer.getByRole("button", { name: "Done reviewing", exact: true });
+      await last.focus();
+      await page.keyboard.press("Tab");
+      await focused(close);
+      await page.keyboard.press("Shift+Tab");
+      await focused(last);
+      const nested = drawer.getByRole("button", { name: "Open confirmation", exact: true });
+      await nested.click();
+      await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor();
+      await accessible(page, "nested drawer confirmation");
+      await page.keyboard.press("Escape");
+      await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor({ state: "hidden" });
+      await focused(nested);
+      assert.equal(await drawer.isVisible(), true);
+      await page.keyboard.press("Escape");
+      await drawer.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await accessible(page, "dismissed modal drawer");
+      const readingTrigger = page.getByRole("button", { name: "Open reading drawer", exact: true });
+      await readingTrigger.focus();
+      await page.keyboard.press("Enter");
+      const reading = page.getByRole("dialog", { name: "Reading details", exact: true });
+      await reading.waitFor();
+      await page.keyboard.press("Tab");
+      const body = reading.getByRole("region", { name: "Reading details", exact: true });
+      await focused(body);
+      await page.keyboard.press("PageDown");
+      await page.waitForFunction(() => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0);
+      await accessible(page, "keyboard-scrolled text-only modal drawer");
+      await page.keyboard.press("Escape");
+      await reading.waitFor({ state: "hidden" });
+      await focused(readingTrigger);
+    },
+  },
   {
     id: "integrations-react-runtimes--editable",
     async run(page) {

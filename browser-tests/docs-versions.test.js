@@ -41,6 +41,21 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
     await page.goto(`${base}cards.html#example`);
     const select = page.getByLabel("Select documentation version", { exact: true });
     const detailsControl = page.getByLabel("Documentation version details", { exact: true });
+    const details = page.locator(".docs-version-details");
+    async function assertIconColor(token) {
+      for (const theme of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, theme) => root.dataset.theme = theme, theme);
+        await page.waitForFunction(token => {
+          const control = document.querySelector(".docs-version-details > summary");
+          const sample = document.createElement("span");
+          sample.style.color = `var(${token})`;
+          control.after(sample);
+          const matches = getComputedStyle(control).color === getComputedStyle(sample).color;
+          sample.remove();
+          return matches;
+        }, token, { timeout: 5000 });
+      }
+    }
     await page.waitForFunction(() => document.getElementById("docs-version-status").textContent === "Documentation versions ready.");
     assert.equal(await page.locator(".docs-version-details").evaluate(node => node.open), false);
     assert.equal(await page.locator("#docs-version-kind").isVisible(), false);
@@ -62,21 +77,41 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
     await page.waitForURL(`${base}cards.html#example`);
     await detailsControl.click();
     await page.getByText("Source docs (not a release)", { exact: true }).waitFor();
+    await page.keyboard.press("Escape");
 
     missing = true;
     await select.selectOption(archived);
+    await page.waitForFunction(() => document.getElementById("docs-version-status").textContent.startsWith("This page is not available"));
+    assert.equal(await details.evaluate(node => node.open), false);
+    assert.equal(await details.getAttribute("data-status"), "warning");
+    await assertIconColor("--wm-color-warning-text");
+    await detailsControl.hover();
+    await assertIconColor("--wm-color-warning-text");
+    await detailsControl.click();
+    await assertIconColor("--wm-color-warning-text");
     await page.getByText("This page is not available in showcase@1.0.0. Open its documentation home instead.", { exact: true }).waitFor();
     const fallback = page.getByRole("link", { name: "Open showcase@1.0.0 documentation home" });
     assert.equal(await fallback.getAttribute("href"), `${archived}index.html`);
     assert.equal(page.url(), `${base}cards.html#example`);
     offline = true;
     await page.reload();
+    await page.waitForFunction(() => document.getElementById("docs-version-status").textContent.includes("503"));
+    assert.equal(await details.evaluate(node => node.open), false);
+    assert.equal(await details.getAttribute("data-status"), "error");
+    await assertIconColor("--wm-color-danger");
+    assert.match(await detailsControl.getAttribute("title"), /503/);
+    assert.equal(await detailsControl.getAttribute("aria-describedby"), "docs-version-status");
+    await detailsControl.click();
+    await assertIconColor("--wm-color-danger");
     await page.getByRole("button", { name: "Retry documentation versions" }).waitFor();
     assert.equal(await select.isDisabled(), true);
     assert.match(await page.locator("#docs-version-status").textContent(), /503/);
     offline = false;
     await page.getByRole("button", { name: "Retry documentation versions" }).click();
     await page.getByText("Documentation versions ready.", { exact: true }).waitFor();
+    assert.equal(await details.getAttribute("data-status"), "ready");
+    assert.equal(await details.evaluate(node => node.open), true, "status recovery preserves the user's open panel");
+    await assertIconColor("--wm-color-text");
     assert.equal(await select.isEnabled(), true);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

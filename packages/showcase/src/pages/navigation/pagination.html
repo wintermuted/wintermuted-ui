@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main">
+      <header class="page-header">
+        <h1 class="page-title">Pagination</h1>
+        <p>Move through a bounded set of pages without handing application state to a navigation control.</p>
+      </header>
+      <!-- component-reference-links -->
+      <section id="html-pagination" aria-labelledby="html-title">
+        <h2 id="html-title">Native HTML anatomy</h2>
+        <p>This static five-page specimen shows the first-page boundary. CSS supplies
+          presentation only; application code must update the buttons, disabled
+          boundaries and aria-current when its data changes.</p>
+        <nav class="wm-pagination" aria-label="Static document pages">
+          <button type="button" class="wm-pagination-button" aria-label="Previous page" disabled>
+            <svg class="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+          <button type="button" class="wm-pagination-button" aria-label="Page 1, current page" aria-current="page">1</button>
+          <button type="button" class="wm-pagination-button" aria-label="Go to page 2">2</button>
+          <button type="button" class="wm-pagination-button" aria-label="Go to page 3">3</button>
+          <button type="button" class="wm-pagination-button" aria-label="Go to page 4">4</button>
+          <button type="button" class="wm-pagination-button" aria-label="Go to page 5">5</button>
+          <button type="button" class="wm-pagination-button" aria-label="Next page">
+            <svg class="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          </button>
+        </nav>
+        <p>For gaps use a noninteractive <code>&lt;span aria-hidden="true" class="wm-pagination-ellipsis"&gt;&amp;hellip;&lt;/span&gt;</code>.
+          Decorative SVG chevrons use <code>wm-pagination-icon</code> to mirror in RTL.
+          Keep numeric DOM order ascending; never reverse the data for RTL.</p>
+      </section>
+      <section aria-labelledby="state-title">
+        <h2 id="state-title">Controlled state and empty lists</h2>
+        <p>The React example below updates its page only in onPageChange. Zero pages
+          with currentPage=1 renders nothing. Invalid or out-of-range page/count
+          values throw RangeError rather than silently correcting state.
+          The numbered window defaults to five and is limited to nine, plus endpoints.</p>
+        <p>Applications own filtering, count changes, resets, content announcements and
+          fetching. See the <a href="./recipes.html#pagination">paginated-list composition</a>.
+          This component uses native buttons, not router links, page-size selectors or table state.</p>
+      </section>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+  </body>
+</html>
