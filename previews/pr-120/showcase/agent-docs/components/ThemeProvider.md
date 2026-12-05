@@ -2,7 +2,7 @@
 
 # ThemeProvider
 
-Documentation: source. Source revision: `2deea29bed21a1f1f9451af5b430abc65d984466`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -27,19 +27,21 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 ThemeProvider is context-only: it renders no element or visual styling. This composition demonstrates it through ThemeSelect and useTheme. Theme changes affect the document and its saved showcase preference.
 
-[Run this example](../../reference-theme-provider.html#examples).
+The integrated React guide shares its page-level ThemeProvider with this example. The standalone source below includes a provider for use on its own.
+
+[Run this example](../../react.html#react-theme-provider-examples).
 
 ```tsx
 import React from "react";
 import { ThemeProvider, ThemeSelect, useTheme } from "@wintermuted/ui-react";
 
-function Preference() {
+export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
   return <><ThemeSelect label="Reference appearance" /><p>Preference: {preference}. Resolved: {resolvedTheme}.</p></>;
 }
 
 export default function ThemeExample() {
-  return <ThemeProvider storageKey="wm-showcase-theme"><Preference /></ThemeProvider>;
+  return <ThemeProvider storageKey="wm-showcase-theme"><ThemePreference /></ThemeProvider>;
 }
 ```
 
@@ -60,9 +62,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

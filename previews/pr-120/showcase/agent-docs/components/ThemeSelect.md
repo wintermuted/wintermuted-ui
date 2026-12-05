@@ -2,7 +2,7 @@
 
 # ThemeSelect
 
-Documentation: source. Source revision: `2deea29bed21a1f1f9451af5b430abc65d984466`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -34,19 +34,21 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 This composition demonstrates ThemeSelect inside its required ThemeProvider. Theme changes affect the document and its saved showcase preference.
 
-[Run this example](../../reference-theme-select.html#examples).
+The integrated React guide shares its page-level ThemeProvider with this example. The standalone source below includes a provider for use on its own.
+
+[Run this example](../../react.html#react-theme-select-examples).
 
 ```tsx
 import React from "react";
 import { ThemeProvider, ThemeSelect, useTheme } from "@wintermuted/ui-react";
 
-function Preference() {
+export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
   return <><ThemeSelect label="Reference appearance" /><p>Preference: {preference}. Resolved: {resolvedTheme}.</p></>;
 }
 
 export default function ThemeExample() {
-  return <ThemeProvider storageKey="wm-showcase-theme"><Preference /></ThemeProvider>;
+  return <ThemeProvider storageKey="wm-showcase-theme"><ThemePreference /></ThemeProvider>;
 }
 ```
 
@@ -68,9 +70,9 @@ Inherited/delegated types: `Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

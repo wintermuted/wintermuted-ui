@@ -2,7 +2,7 @@
 
 # Select
 
-Documentation: source. Source revision: `2deea29bed21a1f1f9451af5b430abc65d984466`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -34,7 +34,7 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.
 
-[Run this example](../../reference-select.html#examples).
+[Run this example](../../forms.html#react-select-examples).
 
 ```tsx
 import React from "react";
@@ -74,9 +74,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"select">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2deea29bed21a1f1f9451af5b430abc65d984466/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b36a8ddd5e3ea21cc4255a2355998cfd1d5c5fee/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
