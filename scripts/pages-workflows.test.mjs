@@ -127,6 +127,11 @@ test("only publication holds the release lock, retaining recovery jobs without c
   assert.match(settings, /needs.compatibility.result == 'success'/);
   assert.match(settings, /needs.compatibility.result == 'skipped' && inputs.recovery_run != ''/);
   assert.doesNotMatch(workflow.slice(workflow.indexOf("\n  downstream:\n")), /concurrency:/);
+  const recovery = readWorkflow("publish-package");
+  const concurrency = recovery.match(/^concurrency:\n(?:[ \t][^\n]*(?:\n|$)|\n)*/m)?.[0] ?? "";
+  assert.match(concurrency, /^  group: auto-release$/m);
+  assert.match(concurrency, /^  cancel-in-progress: false$/m);
+  assert.match(concurrency, /^  queue: max$/m);
 });
 
 test("compatibility deadlines bound stalled tests without dropping either React peer", () => {
@@ -155,9 +160,29 @@ test("release source selection checks compatibility evidence before switching to
   const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
     release.indexOf("      - uses: actions/setup-node@v4"));
   assert.ok(selection.includes('source="$(node scripts/release-source.mjs)"'));
+  assert.ok(selection.includes("git fetch --tags origin main"));
   assert.ok(selection.indexOf("node scripts/release-source.mjs") < selection.indexOf('git checkout --detach "$source"'));
   assert.ok(selection.includes('git merge-base --is-ancestor "$source" origin/main'));
   assert.doesNotMatch(release, /git checkout --detach origin\/main/);
+});
+
+test("covered sources exit successfully before installation or preparation and cannot publish or notify", () => {
+  const workflow = readWorkflow("auto-release");
+  const selection = workflow.slice(workflow.indexOf("      - name: Select the compatibility-verified release source"),
+    workflow.indexOf("      - uses: actions/setup-node@v4"));
+  assert.match(selection, /id: source/);
+  assert.match(selection, /if \[ -z "\$source" \]; then\n            exit 0\n          fi/);
+  const preparation = workflow.slice(workflow.indexOf("      - uses: actions/setup-node@v4"),
+    workflow.indexOf("      - name: Stage public packages"));
+  for (const step of preparation.split(/^      - /m).filter(Boolean)) {
+    assert.match(step, /if: steps.source.outputs.proceed == 'true'/);
+  }
+  assert.match(workflow, /released: \$\{\{ steps.release.outputs.released \|\| 'false' \}\}/);
+  const publication = workflow.slice(workflow.indexOf("      - name: Publish and verify"),
+    workflow.indexOf("      - name: Seal and archive"));
+  assert.match(publication, /if: steps.release.outputs.projects != ''/);
+  const downstream = workflow.slice(workflow.indexOf("\n  downstream:\n"));
+  assert.match(downstream, /needs.release.outputs.theme_released == 'true'/);
 });
 
 test("release archives are sealed after publication and refreshed without workflow-token release events", () => {

@@ -185,8 +185,23 @@ atomic Git reconciliation, and GitHub finalization. Active publication is never
 automatically cancelled; `queue: max` retains up to 100 waiting release jobs
 instead of replacing a pending recovery. Normal runs still require their own
 successful compatibility gate and retain their tested triggering SHA.
+The package recovery workflow shares the same group, non-cancelling policy, and
+`queue: max`, including its read-only verification and assets-only modes.
 The release job uses the GitHub environment `wintermuted-ui-theme` for all public
 packages.
+
+Compatibility can finish out of push order. After acquiring the publication lock,
+source selection fetches current main and tags and skips a normal source already
+covered by a canonical Nx release commit on main. Evidence must be a stable
+project tag that exists on origin, contains the tested source in its ancestry,
+and matches its tagged manifest version. Ordinary tags, local prepared tags,
+unmerged releases, and main advancement alone do not establish coverage.
+The check runs inside the lock because another publisher can finish while a job
+waits. A covered run reports `released=false` without installing, preparing,
+publishing, or notifying consumers. Uncovered sources stay pinned to their tested
+SHA. Explicit recovery still validates the original run's compatibility evidence
+and is never skipped by this coverage check: npm/Git publication can have
+completed while GitHub finalization or asset upload still needs recovery.
 
 Compatibility package jobs have a 30-minute deadline, with five minutes for the
 initial source behavior checks and ten minutes for the complete unit/release
