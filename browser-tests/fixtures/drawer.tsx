@@ -2,6 +2,7 @@ import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 import "@wintermuted/ui-theme/index.css";
+import { DrawerReadingExample } from "../../packages/showcase/src/examples/reference/DrawerExample";
 
 function Example() {
   const [open, setOpen] = useState(false);
@@ -40,6 +41,7 @@ function Example() {
         <p>Return to the drawer on close.</p>
       </Dialog>
     </Drawer>}
+    <DrawerReadingExample />
   </div>;
 }
 createRoot(document.getElementById("root")!).render(<StrictMode><Example /></StrictMode>);

@@ -4,6 +4,25 @@ import { React, h, render, screen, fireEvent, act } from "./setup.js";
 const { Drawer } = await import("../../packages/ui-react/src/components/Drawer.js");
 const { Dialog } = await import("../../packages/ui-react/src/components/Dialog.js");
 
+test("Drawer exposes a named keyboard scroll region for text-only content", t => {
+  render(h(Drawer, { open: true, title: "Reading details", titleId: "reading-heading",
+    closeLabel: "Close reading details", onClose: () => {},
+    bodyProps: { className: "reading-content", "aria-describedby": "reading-help" } },
+  h("p", { id: "reading-help" }, "Use scroll keys to read this text.")));
+  const region = screen.getByRole("region", { name: "Reading details" });
+  const close = screen.getByRole("button", { name: "Close reading details" });
+  assert.equal(region.tabIndex, 0);
+  assert.equal(region.getAttribute("aria-labelledby"), "reading-heading");
+  assert.equal(region.className, "wm-dialog-body reading-content");
+  assert.equal(region.getAttribute("aria-describedby"), "reading-help");
+  for (const node of [close, region]) t.mock.method(node, "getClientRects", () => [{ width: 10, height: 10 }]);
+  region.focus();
+  fireEvent.keyDown(region, { key: "Tab" });
+  assert.equal(document.activeElement, close);
+  fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
+  assert.equal(document.activeElement, region);
+});
+
 test("Drawer delegates controlled dismissal and native props without backdrop dismissal", async t => {
   const close = t.mock.fn();
   const view = render(h(Drawer, { open: true, title: "Review", closeLabel: "Finish review", onClose: close,

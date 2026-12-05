@@ -1,6 +1,19 @@
 import { useState } from "react";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 
+export function DrawerReadingExample() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <p>Text-only content can be read with the keyboard, even with long translated close copy.</p>
+    <Button onClick={() => setOpen(true)}>Open reading drawer</Button>
+    <Drawer open={open} title="Reading details"
+      closeLabel="Close reading details and return to the previous workspace without making any changes"
+      onClose={() => setOpen(false)}>
+      {Array.from({ length: 30 }, (_, index) => <p key={index}>Reading section {index + 1}: Focus the named content region with Tab, then use Page Down or arrow keys to read the remaining text. Escape returns to the opener.</p>)}
+    </Drawer>
+  </>;
+}
+
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);
   const [nested, setNested] = useState(false);
@@ -24,5 +37,6 @@ export default function DrawerExample() {
         <p>Escape returns to Open confirmation; the drawer remains modal.</p>
       </Dialog>
     </Drawer>
+    <DrawerReadingExample />
   </>;
 }

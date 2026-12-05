@@ -23,6 +23,9 @@ Logical edges follow computed RTL/LTR direction. The body scrolls within
 viewport bounds; the close action stays in the header. No animation or
 document scroll lock is supplied. Inert background content is not scroll locking.
 Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.
+Give `.wm-dialog-body` `role="region"`, `tabindex="0"` and `aria-labelledby`
+pointing to the dialog title so text-only content can be scrolled with keyboard
+keys. Long close labels wrap within the header at narrow widths.
 
 Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
 `dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.

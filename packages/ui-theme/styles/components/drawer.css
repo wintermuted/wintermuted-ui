@@ -27,6 +27,7 @@
 
 .wm-drawer > .wm-dialog-header {
   flex: 0 0 auto;
+  flex-wrap: wrap;
   min-inline-size: 0;
 }
 
@@ -37,7 +38,8 @@
 }
 
 .wm-drawer > .wm-dialog-header > :last-child {
-  flex-shrink: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .wm-drawer > .wm-dialog-body {

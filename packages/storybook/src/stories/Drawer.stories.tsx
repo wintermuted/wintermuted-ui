@@ -3,6 +3,7 @@ import { useArgs, useState } from "storybook/preview-api";
 import { expect, fn, waitFor } from "storybook/test";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 import type { DrawerProps } from "@wintermuted/ui-react";
+import { DrawerReadingExample } from "../../../showcase/src/examples/reference/DrawerExample";
 
 function Example(args: DrawerProps) {
   const [, updateArgs] = useArgs<DrawerProps>();
@@ -20,6 +21,7 @@ function Example(args: DrawerProps) {
         <p>Escape closes only this active modal and restores focus inside the drawer.</p>
       </Dialog>
     </Drawer>
+    <DrawerReadingExample />
   </>;
 }
 
@@ -40,6 +42,9 @@ export const Playground: Story = {};
 export const Start: Story = { args: { placement: "start" } };
 export const LongContent: Story = {
   args: { children: Array.from({ length: 24 }, (_, index) => <p key={index}>Review section {index + 1}: Long content scrolls within the body while the close action stays visible.</p>) },
+};
+export const TextOnlyLongCloseLabel: Story = {
+  render: () => <DrawerReadingExample />,
 };
 export const RightToLeft: Story = {
   decorators: [(Story) => <div dir="rtl"><Story /></div>],

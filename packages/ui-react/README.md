@@ -256,7 +256,9 @@ Use `className` and `style` on `.wm-dialog`, the documented
 `.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including
 `--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states
 are managed by Dialog. Do not depend on generated title IDs or the internal
-close button's DOM arrangement.
+close button's DOM arrangement. Optional `bodyProps` forwards native div
+attributes and merges its className with `.wm-dialog-body`. Body roles, naming
+and tab stops remain opt-in; ordinary Dialog defaults are unchanged.
 
 #### Keyboard and accessibility
 
@@ -278,7 +280,9 @@ recovery from failed requests. Closing does not itself save or delete data.
 Drawer composes Dialog directly: required controlled `open`, `onClose`, `title`
 and caller-supplied `closeLabel`. `placement="end"` (default) or `"start"` follows
 computed direction, including inherited RTL. `titleId`, native dialog attributes,
-children, className and style follow Dialog. Optional `closeAction` replaces the
+children, className and style follow Dialog. Optional `bodyProps` forwards
+additive body attributes and classes; Drawer owns its role, tabIndex and name.
+Optional `closeAction` replaces the
 visible text Button; supply a named visible action wired to onClose.
 
 ```tsx
@@ -298,6 +302,7 @@ Load the aggregate theme, or tokens plus `styles/components/drawer.css`
 `--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the
 native backdrop. The panel fits the viewport; the body scrolls independently
 with overscroll containment, keeping the header and close action visible.
+Long close labels wrap within the header rather than clipping at narrow widths.
 No animation delays native closing or focus restoration, including reduced motion.
 
 #### Keyboard and accessibility
@@ -305,6 +310,9 @@ No animation delays native closing or focus restoration, including reduced motio
 Native showModal supplies top-layer modality and background inertness.
 Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape
 dismissal, restoration on controlled close/unmount and StrictMode cleanup.
+The body is a focusable `region` named by the same title as the dialog.
+Tab reaches this region even for text-only children; Page Down, arrow keys
+and platform scroll-to-end keys scroll it without moving the header.
 Only explicit close actions and Escape request dismissal; backdrop clicks do not.
 Set open=false in onClose. Keep a surviving opener, label content controls and
 wire custom close actions. Focus outlines remain visible in forced colors.

@@ -36,6 +36,20 @@ export const accessibilityChecks = [
       await drawer.waitFor({ state: "hidden" });
       await focused(trigger);
       await accessible(page, "dismissed modal drawer");
+      const readingTrigger = page.getByRole("button", { name: "Open reading drawer", exact: true });
+      await readingTrigger.focus();
+      await page.keyboard.press("Enter");
+      const reading = page.getByRole("dialog", { name: "Reading details", exact: true });
+      await reading.waitFor();
+      await page.keyboard.press("Tab");
+      const body = reading.getByRole("region", { name: "Reading details", exact: true });
+      await focused(body);
+      await page.keyboard.press("PageDown");
+      await page.waitForFunction(() => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0);
+      await accessible(page, "keyboard-scrolled text-only modal drawer");
+      await page.keyboard.press("Escape");
+      await reading.waitFor({ state: "hidden" });
+      await focused(readingTrigger);
     },
   },
   {

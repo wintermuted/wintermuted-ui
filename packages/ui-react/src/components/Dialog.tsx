@@ -4,7 +4,7 @@ import type { DialogProps } from "../interfaces.js";
 import { cx, useClientLayoutEffect } from "../utils.js";
 import { Button } from "./Button.js";
 
-export function Dialog({ open, onClose, title, titleId, closeAction, children, className, ...props }: DialogProps) {
+export function Dialog({ open, onClose, title, titleId, closeAction, bodyProps, children, className, ...props }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const restoreTarget = useRef<HTMLElement | SVGElement | null>(null);
   const internalCloses = useRef(0);
@@ -74,6 +74,6 @@ export function Dialog({ open, onClose, title, titleId, closeAction, children, c
         ? <Button variant="ghost" onClick={onClose} aria-label="Close dialog">Close</Button>
         : closeAction}
     </header>
-    <div className="wm-dialog-body">{children}</div>
+    <div {...bodyProps} className={cx("wm-dialog-body", bodyProps?.className)}>{children}</div>
   </dialog>;
 }

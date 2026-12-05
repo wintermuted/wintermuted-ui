@@ -55,6 +55,74 @@ test("Drawer native HTML and unified React showcase examples are runnable", { ti
 });
 
 for (const engine of engines) {
+  test(`${engine.name()}: text-only Drawer scroll keys and long close copy at 320px`, { timeout: 90000 }, async t => {
+    const server = await createServer({
+      configFile: false, root: fileURLToPath(new URL("../", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0 },
+    });
+    let browser;
+    try {
+      await listenTestServer(server);
+      browser = await launchEngine(engine, t);
+      const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+      await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/browser-tests/fixtures/drawer.html`);
+      const trigger = page.getByRole("button", { name: "Open reading drawer", exact: true });
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const drawer = page.getByRole("dialog", { name: "Reading details", exact: true });
+      const close = drawer.getByRole("button", { name: /^Close reading details/ });
+      assert.equal(await close.evaluate(node => {
+        const box = node.getBoundingClientRect();
+        return box.left >= 0 && box.right <= innerWidth && node.scrollWidth <= node.clientWidth;
+      }), true, "Long caller close copy is fully inside the viewport without text clipping");
+      await page.keyboard.press("Tab");
+      const body = drawer.getByRole("region", { name: "Reading details", exact: true });
+      assert.equal(await body.evaluate(node => node === document.activeElement), true);
+      assert.equal(await body.evaluate(node => node.scrollTop), 0);
+      const backgroundScroll = await page.evaluate(() => scrollY);
+      await page.keyboard.press("PageDown");
+      await page.waitForFunction(() => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0);
+      assert.equal(await page.evaluate(() => scrollY), backgroundScroll);
+      await page.keyboard.press(engine.name() === "webkit" ? "End" : "Control+End");
+      await page.waitForFunction(() => {
+        const body = document.querySelector(".wm-drawer[open] > .wm-dialog-body");
+        return body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
+      });
+      assert.equal(await close.evaluate(node => node.getBoundingClientRect().top >= 0), true);
+      await page.keyboard.press("Tab");
+      assert.equal(await close.evaluate(node => node === document.activeElement), true);
+      await page.keyboard.press("Shift+Tab");
+      assert.equal(await body.evaluate(node => node === document.activeElement), true);
+      await page.keyboard.press("Escape");
+      await drawer.waitFor({ state: "hidden" });
+      assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+      for (const direction of ["ltr", "rtl"]) {
+        await page.keyboard.press("Enter");
+        await drawer.evaluate((node, direction) => node.setAttribute("dir", direction), direction);
+        assert.equal(await close.evaluate(node => {
+          const box = node.getBoundingClientRect();
+          const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+          return box.left >= 0 && box.right <= innerWidth && node.scrollWidth <= node.clientWidth
+            && node.contains(hit);
+        }), true, `Complete close copy remains visible and hit-testable in ${direction}`);
+        await close.click();
+        await drawer.waitFor({ state: "hidden" });
+        assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+      }
+      const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
+      if (artifacts && engine.name() === "chromium") {
+        await mkdir(artifacts, { recursive: true });
+        await trigger.focus();
+        await page.keyboard.press("Enter");
+        await drawer.evaluate(node => node.setAttribute("dir", "ltr"));
+        await page.keyboard.press("Tab");
+        await page.screenshot({ path: join(artifacts, "drawer-reading-long-close-320.png") });
+      }
+    } finally {
+      await browser?.close();
+      await server.close();
+    }
+  });
   test(`${engine.name()}: Drawer native focus, nesting, RTL, scrolling and StrictMode lifecycle`, { timeout: 120000 }, async t => {
     const server = await createServer({
       configFile: false, root: fileURLToPath(new URL("../", import.meta.url)),
