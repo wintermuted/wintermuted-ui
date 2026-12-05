@@ -2,7 +2,7 @@
 
 # RankedBarList
 
-Documentation: source. Source revision: `495afe577ba529ff0b0ca20263371a9589937edd`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `76eeeae6b4f144280793053ba77bd3f9071bde4d`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -34,7 +34,7 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.
 
-[Run this example](../../reference-ranked-bar-list.html#examples).
+[Run this example](../../ranked-bar-list.html#react-ranked-bar-list-examples).
 
 ```tsx
 import React, { useState } from "react";
@@ -82,9 +82,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/495afe577ba529ff0b0ca20263371a9589937edd/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/76eeeae6b4f144280793053ba77bd3f9071bde4d/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/495afe577ba529ff0b0ca20263371a9589937edd/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/76eeeae6b4f144280793053ba77bd3f9071bde4d/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

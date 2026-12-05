@@ -2,7 +2,7 @@
 
 # ProgressBar
 
-Documentation: source. Source revision: `495afe577ba529ff0b0ca20263371a9589937edd`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `76eeeae6b4f144280793053ba77bd3f9071bde4d`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -34,7 +34,7 @@ Required peers: `react: ^18.3.0 || ^19.0.0`, `react-dom: ^18.3.0 || ^19.0.0`.
 
 This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.
 
-[Run this example](../../reference-progress-bar.html#examples).
+[Run this example](../../feedback.html#react-progress-bar-examples).
 
 ```tsx
 import React, { useState } from "react";
@@ -79,9 +79,9 @@ Inherited/delegated types: `React.ProgressHTMLAttributes<HTMLProgressElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/495afe577ba529ff0b0ca20263371a9589937edd/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/76eeeae6b4f144280793053ba77bd3f9071bde4d/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/495afe577ba529ff0b0ca20263371a9589937edd/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/76eeeae6b4f144280793053ba77bd3f9071bde4d/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
