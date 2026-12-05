@@ -54,6 +54,16 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
         assert.ok(layout.sidebar.right <= layout.main.left && layout.main.right <= layout.outline.left,
           `${width}px article is between the sidebar and outline`);
         assert.ok(layout.main.width > layout.outline.width, `${width}px article owns the wide column`);
+        assert.ok(Math.abs(layout.sidebar.top - layout.outline.top) < 1,
+          `${width}px outline and sidebar share the same sticky top`);
+        await page.evaluate(() => scrollTo({ top: 700, behavior: "instant" }));
+        const scrolled = await page.evaluate(() => ({
+          sidebar: document.querySelector(".docs-sidebar").getBoundingClientRect().top,
+          outline: document.querySelector(".docs-outline-rail").getBoundingClientRect().top,
+          header: document.querySelector(".docs-topbar").getBoundingClientRect().bottom,
+        }));
+        assert.ok(Math.abs(scrolled.sidebar - scrolled.outline) < 1 &&
+          scrolled.outline > scrolled.header, `${width}px both rails stay aligned below the header while scrolling`);
       } else {
         assert.ok(Math.abs(layout.main.left - layout.outline.left) < 1 &&
           Math.abs(layout.main.width - layout.outline.width) < 1,
@@ -72,11 +82,86 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     assert.equal(await permalink.evaluate(node => getComputedStyle(node).position), "absolute");
     await page.keyboard.press("Tab");
     assert.equal(await page.locator("#install").evaluate(node => node.contains(document.activeElement)), false);
+    await outline.locator('a[href="#design-tokens"]').click();
+    const selected = page.locator("#design-tokens");
+    const selectedMarker = selected.locator(":scope > .wm-heading-anchor");
+    await page.mouse.move(0, 0);
+    const flash = await selected.evaluate(node => {
+      const animation = node.getAnimations().find(animation => animation.animationName === "docs-heading-flash");
+      if (!animation) return null;
+      animation.pause();
+      animation.currentTime = 0;
+      const start = getComputedStyle(node).backgroundColor;
+      animation.finish();
+      return { start, end: getComputedStyle(node).backgroundColor, outline: getComputedStyle(node).outlineStyle };
+    });
+    assert.ok(flash, "Selecting a heading starts a brief highlight");
+    assert.notEqual(flash.start, flash.end);
+    assert.equal(flash.end, "rgba(0, 0, 0, 0)");
+    assert.equal(flash.outline, "none", "Selection does not leave a permanent outline");
+    assert.equal(await selectedMarker.evaluate(node => getComputedStyle(node).opacity), "1");
+    await selectedMarker.hover();
+    assert.equal(await selectedMarker.evaluate(node => getComputedStyle(node).textDecorationLine), "none");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await outline.locator('a[href="#install"]').click();
+    assert.equal(await page.locator("#install").evaluate(node => node.getAnimations().length), 0);
+    assert.equal(await permalink.evaluate(node => getComputedStyle(node).opacity), "1");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await visit("installation.html");
     await capture("installation-after");
 
+    await visit("icons.html");
+    const title = page.locator("#icons");
+    const marker = title.locator(":scope > .wm-heading-anchor");
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 1000 });
+      for (const direction of ["ltr", "rtl"]) {
+        await page.evaluate(() => { location.hash = ""; });
+        await title.evaluate((node, value) => { node.dir = value; }, direction);
+        await title.scrollIntoViewIfNeeded();
+        await page.locator(".docs-topbar a").first().focus();
+        await page.mouse.move(0, 0);
+        assert.equal(await marker.evaluate(node => getComputedStyle(node).opacity), "0");
+        const geometry = () => title.evaluate(node => {
+          const heading = node.getBoundingClientRect();
+          const anchor = node.querySelector(".wm-heading-anchor").getBoundingClientRect();
+          return {
+            gutter: node.dir === "rtl" ? anchor.left >= heading.right : anchor.right <= heading.left,
+            contained: anchor.left >= 0 && anchor.right <= innerWidth,
+            padding: getComputedStyle(node).paddingInlineStart,
+          };
+        });
+        const beforeHover = await geometry();
+        assert.deepEqual(beforeHover, { gutter: true, contained: true, padding: "0px" }, `${width}px/${direction}`);
+        await title.hover();
+        assert.equal(await marker.evaluate(node => getComputedStyle(node).opacity), "1");
+        assert.deepEqual(await geometry(), beforeHover, "Revealing the marker does not move the heading");
+        await marker.click();
+        assert.equal(new URL(page.url()).hash, "#icons");
+        await page.mouse.move(0, 0);
+        await page.locator(".docs-topbar a").first().focus();
+        await marker.focus();
+        await page.keyboard.press("Tab");
+        await page.keyboard.press("Shift+Tab");
+        assert.equal(await marker.evaluate(node => getComputedStyle(node).opacity), "1");
+        assert.equal(await marker.evaluate(node => getComputedStyle(node).outlineStyle), "solid");
+      }
+      await title.evaluate(node => { node.removeAttribute("dir"); });
+    }
+    await capture("icons-gutter-focused");
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await visit("react.html");
     await outline.locator('a[href="#appearance"]').waitFor();
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 1000 });
+      const indentation = await outline.evaluate(node => {
+        const padding = id => parseFloat(getComputedStyle(node.querySelector(`a[href="#${id}"]`)).paddingInlineStart);
+        return { title: padding("react-components"), section: padding("appearance"), peer: padding("html-counterparts") };
+      });
+      assert.ok(indentation.section > indentation.title, `${width}px sections are indented below the page title`);
+      assert.equal(indentation.section, indentation.peer, `${width}px peer headings share indentation`);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
     assert.equal(await page.getByRole("heading", { name: "React components", exact: true }).count(), 1);
     assert.equal(await page.getByRole("heading", { name: "Appearance", exact: true }).count(), 1);
     const ids = await page.locator("[data-docs-heading]").evaluateAll(nodes => nodes.map(node => node.id));

@@ -194,6 +194,7 @@ export function initDocsSearch(document, window) {
         && typeof article.section === "string" && article.section.trim()
         && typeof article.icon === "string" && Object.hasOwn(navigationIcons, article.icon)
         && typeof article.text === "string"
+        && (article.kind === undefined || ["page", "component", "recipe", "guide"].includes(article.kind))
         && (article.tokenNames === undefined || (Array.isArray(article.tokenNames)
           && article.tokenNames.every(token => typeof token === "string" && /^--wm-[\w-]+$/.test(token))))
         && /^\.\/(?:[a-z0-9-]+\.html(?:#[\w-]+)?|agent-docs\/(?:theme|customization|recipes\/[a-z0-9-]+)\.md)$/.test(article.url))) {

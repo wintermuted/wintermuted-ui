@@ -56,6 +56,9 @@ for (const [name, reference] of Object.entries(referenceGuidance)) {
   const slug = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   reference.file ??= `reference-${slug}.html`;
   reference.html ??= [`../${reference.guide}.html`, `${name} HTML/CSS anatomy and examples`];
+  reference.guideFile = reference.html[0].slice(3).split("#")[0];
+  reference.anchor = `react-${slug}`;
+  reference.url = `../${reference.guideFile}#${reference.anchor}`;
 }
 
 export const componentGuidance = {

@@ -103,7 +103,7 @@ function renderHead(site, page, profile) {
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />',
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
-    '<link rel="stylesheet" href="/styles/showcase.css?v=19" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=24" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
@@ -204,15 +204,15 @@ function renderDocsOpen(site, page, pages) {
   return `<header class="docs-topbar docs-topbar-global${home ? " docs-topbar-home" : ""}" data-site-repository="${escapeHtml(site.repository)}" data-site-theme-key="${escapeHtml(site.themeStorageKey)}" data-site-theme-owner="${reactTheme ? "react" : "classic"}">
       <div class="docs-topbar-inner">
         <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
-        <a class="docs-topbar-brand" href="./index.html" aria-label="${escapeHtml(site.brand)}"><img class="docs-topbar-brand-icon" src="/logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
+        <a class="docs-topbar-brand" href="./index.html" aria-label="${escapeHtml(site.brand)}"><img class="docs-topbar-brand-icon" src="/wintermuted-ui.svg" alt="" width="28" height="28" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
         <nav class="docs-site-nav" aria-label="Site navigation">${[
           ["docs", "Docs", "docs.html"], ["examples", "Examples", "examples.html"], ["blog", "Blog", "blog.html"],
           ["about", "About", "about.html"],
         ].map(([section, label, file]) => `<a class="docs-topbar-link${!home && (page.section ?? "docs") === section ? " is-active" : ""}" href="./${file}"${!home && (page.section ?? "docs") === section ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</nav>
         <span class="docs-topbar-page-title">${escapeHtml(currentLabel)}</span>
         <div class="docs-topbar-actions">
-          <a id="docs-search-fallback" class="docs-search-trigger" href="./search.html" aria-label="Search documentation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></a>
-          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search documentation" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
+          <a id="docs-search-fallback" class="docs-search-trigger" href="./search.html" aria-label="Search docs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></a>
+          <button id="docs-search-trigger" class="docs-search-trigger" type="button" popovertarget="docs-search-panel" aria-label="Search docs" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search docs</span></button>
           ${home || ["blog", "about"].includes(page.section) ? "" : `<select class="docs-topbar-version" aria-label="Select documentation version" aria-describedby="docs-version-identity docs-version-status" disabled><option>This documentation copy</option></select>
           <details class="docs-version-details">
             <summary aria-label="Documentation version details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></summary>
@@ -289,17 +289,24 @@ export function renderPage(html, file, site) {
     try {
       const { document } = dom.window;
       updatePageOutline(document);
+      const edits = [];
+      if (breadcrumbs) {
+        for (const kicker of document.querySelectorAll(".docs-main > .page-header > .page-kicker")) {
+          const location = dom.nodeLocation(kicker);
+          edits.push({ start: location.startOffset, end: location.endOffset, text: "" });
+        }
+      }
       const rail = document.querySelector("[data-page-outline]");
       if (rail) {
         const main = dom.nodeLocation(document.querySelector(".docs-main"));
-        const edits = [{ start: main.startOffset, end: main.startOffset, text: rail.outerHTML }];
+        edits.push({ start: main.startOffset, end: main.startOffset, text: rail.outerHTML });
         for (const heading of document.querySelectorAll("[data-docs-heading]")) {
           const location = dom.nodeLocation(heading);
           edits.push({ start: location.startOffset, end: location.endOffset, text: heading.outerHTML });
         }
-        for (const edit of edits.sort((a, b) => b.start - a.start)) {
-          html = html.slice(0, edit.start) + edit.text + html.slice(edit.end);
-        }
+      }
+      for (const edit of edits.sort((a, b) => b.start - a.start)) {
+        html = html.slice(0, edit.start) + edit.text + html.slice(edit.end);
       }
     } finally {
       dom.window.close();

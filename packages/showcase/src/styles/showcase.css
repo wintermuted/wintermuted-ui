@@ -47,8 +47,8 @@ body {
 }
 
 .docs-topbar-brand-icon {
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
 }
 
@@ -554,6 +554,7 @@ body.docs-layout-constrained .docs-shell {
   background: transparent;
   border: none;
   backdrop-filter: none;
+  overflow: visible;
 }
 
 .docs-sidebar {
@@ -751,6 +752,7 @@ body.docs-layout-constrained .docs-shell {
   color: var(--wm-color-text-secondary);
   border-left: 1px solid transparent;
   padding: 0.34rem 0.55rem 0.34rem 0.75rem;
+  padding-inline-start: calc(0.75rem + var(--docs-outline-depth, 0) * 0.75rem);
   font-size: 0.75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -824,12 +826,42 @@ body.docs-layout-constrained .docs-shell {
 }
 
 .docs-main [data-docs-heading] {
+  padding-inline-start: 0;
   scroll-margin-block-start: calc(var(--docs-topbar-height, 6rem) + 1rem);
 }
 
+.docs-main [data-docs-heading] > .wm-heading-anchor {
+  inset-inline-start: -1rem;
+  inline-size: 1rem;
+  font-size: 0.75em;
+  opacity: 0;
+  text-decoration: none;
+}
+
+.docs-main [data-docs-heading]:hover > .wm-heading-anchor,
+.docs-main [data-docs-heading]:focus-within > .wm-heading-anchor,
+.docs-main [data-docs-heading]:target > .wm-heading-anchor {
+  opacity: 1;
+}
+
 .docs-main [data-docs-heading]:target {
-  outline: 1px solid var(--wm-color-border-strong);
-  outline-offset: var(--wm-space-1);
+  animation: docs-heading-flash 1s ease-out;
+}
+
+@keyframes docs-heading-flash {
+  from {
+    background-color: color-mix(in srgb, var(--wm-color-accent) 20%, transparent);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-main [data-docs-heading]:target {
+    animation: none;
+  }
 }
 
 /* Semantic section levels retain the documentation's existing title treatment. */
@@ -846,10 +878,10 @@ body.docs-layout-constrained .docs-shell {
   min-width: 0;
   align-self: start;
   position: sticky;
-  top: 7rem;
-  max-height: calc(100vh - 8rem);
+  top: calc(var(--docs-topbar-height, 3.3rem) + 1rem);
+  max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - 2rem);
   overflow-y: auto;
-  padding: 1.15rem 0.25rem 0 0;
+  padding: 0.25rem;
 }
 
 /* Docs content sections — contain a section-title + one or more cards */

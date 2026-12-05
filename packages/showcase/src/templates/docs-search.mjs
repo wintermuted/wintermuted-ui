@@ -49,10 +49,19 @@ function articleTopic(site, page) {
   throw new Error(`Showcase search: Missing navigation section for ${page.file}`);
 }
 
+function articleContent(element) {
+  const headings = [...element.querySelectorAll("h1, h2, h3, h4, h5, h6")].map(node => node.textContent.trim()).join(" ");
+  const walker = element.ownerDocument.createTreeWalker(element, element.ownerDocument.defaultView.NodeFilter.SHOW_TEXT);
+  const text = [];
+  while (walker.nextNode()) text.push(walker.currentNode.textContent);
+  return { headings: compact(headings), text: compact(text.join(" ")) };
+}
+
 export function documentationSearchIndex(site, pagesRoot, documents = agentDocumentation(resolve(pagesRoot, "../../../.."))) {
   const catalog = JSON.parse(documents.get("agent-docs/component-catalog.json"));
   const destinations = new Map();
-  const records = site.pages.filter(page => !["home", "standalone"].includes(page.layout)).map(page => {
+  const componentRecords = [];
+  const records = site.pages.filter(page => !["home", "standalone"].includes(page.layout) && !page.file.startsWith("reference-")).map(page => {
     assert.match(page.file, /^[\w-]+\.html$/, "Showcase search: Invalid registered filename");
     assert.match(page.source, /^(?:[\w-]+\/)*[\w-]+\.html$/, "Showcase search: Invalid registered source");
     let html = readFileSync(resolve(pagesRoot, ...page.source.split("/")), "utf8");
@@ -65,24 +74,29 @@ export function documentationSearchIndex(site, pagesRoot, documents = agentDocum
       if (!main) throw new Error(`Showcase search: Missing article content in ${page.source}`);
       destinations.set(page.file, new Set([...main.querySelectorAll("[id]")].map(node => node.id)));
       main.querySelectorAll("script, style, template, noscript, nav, .component-source").forEach(node => node.remove());
-      const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map(node => node.textContent.trim()).join(" ");
-      const walker = dom.window.document.createTreeWalker(main, dom.window.NodeFilter.SHOW_TEXT);
-      const text = [];
-      while (walker.nextNode()) text.push(walker.currentNode.textContent);
       const topic = articleTopic(site, page);
-      const component = catalog.components.find(entry => entry.reference?.file === page.file);
+      const source = `packages/showcase/src/pages/${page.source}`;
+      for (const article of main.querySelectorAll("[data-component-reference]")) {
+        const entry = catalog.components.find(entry => entry.name === article.dataset.componentReference);
+        assert.ok(entry?.reference?.guideFile === page.file, `Showcase search: Invalid component destination: ${article.dataset.componentReference}`);
+        componentRecords.push({
+          id: `component:${entry.name}`, kind: "component", source,
+          url: `./${page.file}#${entry.reference.anchor}`, title: entry.name, section: topic.label, icon: topic.icon,
+          ...articleContent(article),
+          component: { name: entry.name, package: entry.package, importPath: entry.importPath },
+        });
+      }
+      main.querySelectorAll(".react-component-docs").forEach(node => node.remove());
       return {
-        id: component ? `component:${component.name}` : `page:${page.file}`,
-        kind: component ? "component" : "page",
-        source: `packages/showcase/src/pages/${page.source}`,
+        id: `page:${page.file}`, kind: "page", source,
         url: `./${page.file}`, title: page.label, section: topic.label, icon: topic.icon,
-        headings: compact(headings), text: compact(text.join(" ")),
-        ...(component ? { component: { name: component.name, package: component.package, importPath: component.importPath } } : {}),
+        ...articleContent(main),
       };
     } finally {
       dom.window.close();
     }
   });
+  records.push(...componentRecords);
   for (const entry of catalog.components) {
     assert.ok(records.some(record => record.component?.name === entry.name),
       `Showcase search: Missing component destination: ${entry.name}`);

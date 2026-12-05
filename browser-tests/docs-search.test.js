@@ -25,7 +25,7 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     page.on("pageerror", error => failures.push(error.message));
     const base = `http://127.0.0.1:${server.httpServer.address().port}${prefix}`;
     await page.goto(`${base}cards.html`);
-    const trigger = page.getByRole("button", { name: "Search documentation", exact: true });
+    const trigger = page.getByRole("button", { name: "Search docs", exact: true });
     const input = page.getByRole("searchbox", { name: "Search documentation", exact: true });
     const results = page.locator("#docs-search-results a");
     const status = page.locator("#docs-search-status");
@@ -115,14 +115,17 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     assert.equal(await results.first().evaluate(node => node.pathname), `${prefix}buttons.html`);
     assert.equal(attempts, 2);
 
+    const buttonRecord = (await (await context.request.get(`${base}search-index.json`)).json())
+      .find(record => record.component?.name === "Button");
+    assert.ok(buttonRecord);
     await input.fill("Button");
-    await page.locator('#docs-search-results a[href="./reference-button.html"]').first().waitFor();
+    await page.waitForFunction(url => document.querySelector("#docs-search-results a")?.getAttribute("href") === url, buttonRecord.url);
     assert.match(await results.first().locator("small").textContent(), /Component/);
     const permalink = page.getByRole("link", { name: "Open search page" });
     assert.equal(await permalink.getAttribute("href"), `${prefix}search.html?q=Button`);
     await permalink.click();
     await page.waitForURL(`${base}search.html?q=Button`);
-    await page.waitForFunction(() => document.querySelector("#docs-search-results strong")?.textContent === "Button Reference");
+    await page.waitForFunction(title => document.querySelector("#docs-search-results strong")?.textContent === title, buttonRecord.title);
     assert.equal(await input.inputValue(), "Button");
     await page.getByRole("button", { name: "Clear search" }).click();
     assert.equal(await input.inputValue(), "");

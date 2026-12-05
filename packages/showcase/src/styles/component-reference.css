@@ -8,11 +8,20 @@
   scroll-margin-top: 6rem;
 }
 
-.component-reference h2 {
+.component-reference h2,
+.component-reference h4 {
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: normal;
   text-transform: none;
+}
+
+.react-component-docs {
+  margin-top: calc(2 * var(--wm-space-6));
+}
+
+.react-component-docs > .component-reference {
+  margin-block: calc(2 * var(--wm-space-6));
 }
 
 .component-reference p {
