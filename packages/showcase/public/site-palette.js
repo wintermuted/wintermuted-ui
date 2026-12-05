@@ -3,6 +3,17 @@
   const key = script.dataset.paletteKey;
   const ids = JSON.parse(script.dataset.paletteIds);
   const root = document.documentElement;
+  let appearance = "system";
+  try {
+    const saved = localStorage.getItem(script.dataset.themeKey);
+    if (saved === "light" || saved === "dark") appearance = saved;
+  } catch (error) {
+    console.warn("Showcase appearance preference could not be read.", error);
+  }
+  const resolved = appearance === "system"
+    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : appearance;
+  root.dataset.theme = resolved;
+  root.style.colorScheme = resolved;
   const fontConfig = JSON.parse(script.dataset.fontConfig);
   const fontPattern = new RegExp(fontConfig.pattern, fontConfig.flags);
   const fontKey = `${key}:fonts`;
@@ -144,8 +155,10 @@
     const fontDisclosure = document.querySelector(".docs-footer-fonts");
     fontDisclosure.addEventListener("keydown", event => {
       if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
       fontDisclosure.open = false;
-      fontDisclosure.querySelector("summary").focus();
+      fontDisclosure.querySelector("summary").focus({ preventScroll: true });
     });
     function update() {
       root.dataset.sitePalette = palette;

@@ -195,13 +195,13 @@
         "SF Mono",
         "Fira Code",
         "Cascadia Code",
-        "Menlo",
+        "menlo",
         "monospace"
       ],
       "$extensions": {
         "io.github.wintermuted": {
           "cssProperty": "--wm-font-mono",
-          "cssValue": "\"SF Mono\", \"Fira Code\", \"Cascadia Code\", Menlo, monospace"
+          "cssValue": "\"SF Mono\", \"Fira Code\", \"Cascadia Code\", menlo, monospace"
         }
       }
     },

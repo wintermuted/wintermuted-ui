@@ -148,7 +148,10 @@ test("document primitives retain navigation, image retry and non-modal responsiv
         await owner.focus();
         if (dismissal === "escape") await page.keyboard.press("Escape");
         else if (dismissal === "close") await page.getByRole("button", { name: "Close document filters" }).click();
-        else await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: 842 } });
+        else {
+          const footerTop = await page.locator(".docs-site-footer").evaluate(node => node.getBoundingClientRect().top);
+          await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: footerTop - 2 } });
+        }
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");
         assert.equal(await panel.isVisible(), false);
         assert.ok(await toggle.evaluate(node => node === document.activeElement));

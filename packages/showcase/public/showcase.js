@@ -6,7 +6,7 @@
 
 
   function wireContentAnchors() {
-    const alignTarget = () => {
+    const currentTarget = () => {
       if (!window.location.hash) return;
       let id;
       try {
@@ -16,11 +16,29 @@
         return;
       }
       const target = document.getElementById(id);
-      if (!target?.closest(".docs-main")) return;
+      return target?.closest(".docs-main") ? target : undefined;
+    };
+    const alignTarget = () => {
+      const target = currentTarget();
+      if (!target) return;
       root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
       target.scrollIntoView({ block: "start", behavior: "instant" });
     };
-    const scheduleAlignment = () => window.requestAnimationFrame(alignTarget);
+    const scheduleAlignment = () => {
+      const position = scrollY;
+      window.requestAnimationFrame(() => {
+        if (scrollY === position) alignTarget();
+      });
+    };
+    let previousHeight = topbar.getBoundingClientRect().height;
+    new ResizeObserver(() => {
+      const height = topbar.getBoundingClientRect().height;
+      const target = currentTarget();
+      const gap = parseFloat(getComputedStyle(root).fontSize);
+      const wasAligned = target && Math.abs(target.getBoundingClientRect().top - previousHeight - gap) <= 1;
+      if (height !== previousHeight && wasAligned) scheduleAlignment();
+      previousHeight = height;
+    }).observe(topbar, { box: "border-box" });
     const afterLoad = () => {
       if (document.fonts) document.fonts.ready.then(scheduleAlignment);
       else scheduleAlignment();
@@ -104,7 +122,7 @@
       root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
       window.requestAnimationFrame(scrollSidebarToCurrent);
     };
-    new ResizeObserver(updateTopbarHeight).observe(topbar);
+    new ResizeObserver(updateTopbarHeight).observe(topbar, { box: "border-box" });
     updateTopbarHeight();
 
     const sidebarId = sidebar.id || "docs-sidebar";

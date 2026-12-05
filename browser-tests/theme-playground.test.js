@@ -10,6 +10,59 @@ import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { contrastRatio } from "../packages/showcase/src/examples/theme-playground-model.js";
 import { starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
 
+test("appearance bootstrap restores palettes before runtime owners and shares preferences with React", { timeout: 90000 }, async t => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "wm-appearance-vite-"));
+  t.after(() => rm(cacheDir, { recursive: true, force: true }));
+  const server = await createServer({
+    cacheDir,
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch();
+    const context = await browser.newContext({ colorScheme: "light" });
+    await context.route("https://**", route => route.fulfill({ body: "" }));
+    const page = await context.newPage();
+    const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
+    const failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    await page.goto(`${base}installation.html`);
+    await page.evaluate(() => {
+      localStorage.setItem("wm-showcase-theme", "dark");
+      localStorage.setItem("wm-showcase-theme:palette", "press-maintenance-part-one");
+    });
+    const runtimeOwner = /\/showcase\/(?:showcase\.js|examples\/react\.js)(?:\?|$)/;
+    await page.route(runtimeOwner, route => route.fulfill({ body: "", contentType: "text/javascript" }));
+    for (const file of ["installation.html", "react.html"]) {
+      await page.goto(`${base}${file}`);
+      const beforeOwners = await page.evaluate(() => ({
+        theme: document.documentElement.dataset.theme,
+        scheme: document.documentElement.style.colorScheme,
+        background: getComputedStyle(document.documentElement).getPropertyValue("--wm-color-bg").trim(),
+      }));
+      const preset = starterPresets.find(preset => preset.id === "press-maintenance-part-one");
+      assert.deepEqual(beforeOwners, { theme: "dark", scheme: "dark", background: preset.themes.dark["--wm-color-bg"] });
+    }
+    await page.unroute(runtimeOwner);
+    await page.goto(`${base}react.html`);
+    const appearance = page.getByRole("combobox", { name: "Appearance", exact: true });
+    await appearance.waitFor();
+    assert.equal(await appearance.inputValue(), "dark");
+    await appearance.selectOption("light");
+    assert.equal(await page.evaluate(() => localStorage.getItem("wm-showcase-theme")), "light");
+    await page.goto(`${base}installation.html`);
+    await page.getByRole("button", { name: "Appearance: Light", exact: true }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+    assert.deepEqual(failures, []);
+    await context.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
+
 test("footer density changes real controls, persists across pages and tabs, and reports storage failures", { timeout: 90000 }, async t => {
   const cacheDir = await mkdtemp(join(tmpdir(), "wm-density-vite-"));
   t.after(() => rm(cacheDir, { recursive: true, force: true }));

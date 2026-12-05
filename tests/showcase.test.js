@@ -39,6 +39,7 @@ test("shared layouts expose palette settings before CSS while standalone preview
       assert.ok(document.querySelector(page.themeOwner === "react" ? ".docs-site-footer #site-appearance" : ".docs-site-footer [data-theme-select]"), file);
       const bootstrap = document.querySelector("script[data-palette-key]");
       assert.equal(bootstrap.dataset.paletteKey, `${site.themeStorageKey}:palette`);
+      assert.equal(bootstrap.dataset.themeKey, site.themeStorageKey);
       assert.ok(bootstrap.compareDocumentPosition(document.querySelector('link[href="/styles/theme.css"]')) & 4);
       assert.deepEqual([...document.querySelector("#site-palette").options].map(option => option.value), JSON.parse(bootstrap.dataset.paletteIds));
       assert.ok(document.querySelector("#site-palette").disabled);
@@ -391,7 +392,9 @@ test("vanilla demo pages retain scoped roots, copyable sample slots and standalo
       assert.equal(document.querySelectorAll('script[src="/component-demos.js"]').length, 1, page.file);
       assert.ok(document.querySelector('link[href="/styles/component-demos.css"]'), page.file);
       const scripts = [...document.scripts].map(script => script.getAttribute("src"));
-      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=22"), page.file);
+      const sharedIndex = scripts.findIndex(src => src?.startsWith("/showcase.js?"));
+      assert.ok(sharedIndex >= 0, `${page.file}: shared showcase script exists`);
+      assert.ok(scripts.indexOf("/component-demos.js") > sharedIndex, page.file);
       assert.equal(new Set(demos.map(demo => demo.id)).size, demos.length, page.file);
       for (const code of document.querySelectorAll("[data-demo-markup], [data-demo-script]")) {
         const id = code.dataset.demoMarkup ?? code.dataset.demoScript;
@@ -688,7 +691,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.deepEqual(sources, ["/site-palette.js?v=3", "/showcase.js?v=26", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
+  assert.deepEqual(sources, ["/site-palette.js?v=4", "/showcase.js?v=27", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
   assert.equal(adapters.hasAttribute("data-icons"), false);

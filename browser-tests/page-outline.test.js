@@ -66,6 +66,39 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     await pin.focus();
     await page.keyboard.press("Space");
     assert.equal(await pin.getAttribute("aria-pressed"), "true", "The keyboard can dock the sidebar");
+    const fonts = page.locator(".docs-footer-fonts");
+    await fonts.locator("summary").click();
+    await fonts.locator("input").first().focus();
+    const scrollBeforeFontsEscape = await page.evaluate(() => scrollY);
+    await page.keyboard.press("Escape");
+    assert.equal(await fonts.getAttribute("open"), null);
+    assert.equal(await fonts.locator("summary").evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.evaluate(() => scrollY), scrollBeforeFontsEscape);
+    assert.equal(await pin.getAttribute("aria-pressed"), "true", "Fonts consumes Escape without unpinning the outline");
+    await page.evaluate(() => {
+      const dialog = document.createElement("dialog");
+      dialog.id = "outline-dialog-fixture";
+      dialog.innerHTML = '<button type="button">Dialog action</button>';
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+    await page.keyboard.press("Escape");
+    await page.locator("#outline-dialog-fixture").waitFor({ state: "hidden" });
+    assert.equal(await pin.getAttribute("aria-pressed"), "true", "Native dialog cancellation retains the pinned outline");
+    await page.evaluate(() => {
+      document.getElementById("outline-dialog-fixture").remove();
+      const popover = document.createElement("div");
+      popover.id = "outline-popover-fixture";
+      popover.setAttribute("popover", "auto");
+      popover.innerHTML = '<button type="button" autofocus>Popover action</button>';
+      document.body.append(popover);
+      popover.showPopover();
+    });
+    await page.keyboard.press("Escape");
+    await page.locator("#outline-popover-fixture").waitFor({ state: "hidden" });
+    assert.equal(await pin.getAttribute("aria-pressed"), "true", "Native popover dismissal retains the pinned outline");
+    await page.evaluate(() => document.getElementById("outline-popover-fixture").remove());
+    await pin.focus();
     await page.keyboard.press("Space");
     assert.equal(await list.isVisible(), false);
     assert.equal(await summary.evaluate(node => node === document.activeElement), true);
@@ -76,6 +109,14 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     await page.setViewportSize({ width: 1280, height: 844 });
     await list.waitFor({ state: "visible" });
     assert.equal(await page.locator(".docs-outline-pin").isVisible(), false);
+    await page.evaluate(() => {
+      const links = document.querySelector(".docs-outline-links");
+      for (let index = 0; index < 40; index++) links.append(links.firstElementChild.cloneNode(true));
+      document.querySelector(".docs-outline-rail").scrollTop = 100000;
+    });
+    const lastLink = await list.locator("a").last().boundingBox();
+    const footer = await page.locator(".docs-site-footer").boundingBox();
+    assert.ok(lastLink.y + lastLink.height < footer.y, "The final desktop outline link clears the footer");
     await page.setViewportSize({ width: 1100, height: 844 });
     await list.waitFor({ state: "hidden" });
     assert.deepEqual(failures, []);

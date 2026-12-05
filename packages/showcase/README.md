@@ -535,6 +535,8 @@ control moves to the left of Filter pages inside the sticky sidebar header as an
 button. The sidebar filter and icon button share a compact 2rem height in both densities.
 Focus follows the control when it moves. The article reserves gutter
 space while collapsed; expanded navigation has no rail button.
+In compact layouts, only headings reserve the right tab's gutter, keeping
+ordinary content wide enough to reflow at 320px and enlarged text.
 Hidden navigation is inert, and closing it restores any focus inside to Menu.
 Without JavaScript, the navigation remains visible and Menu stays hidden.
 Section headings use distinct, content-specific outline icons, including Layout,
@@ -602,6 +604,9 @@ In the docked sidebar, the pin sits to the right of the On this page header.
 Unpinning returns to the collapsed side tab. At 1000px and below, the pin control
 is hidden and the outline stays a slide-out so the article is not squeezed.
 Crossing these layout breakpoints resets pinning.
+Desktop outline scrolling clears the global footer. Fonts consumes its own
+Escape key; native dialogs and popovers retain their dismissal behavior without
+closing or unpinning the background outline.
 The native disclosure and
 fragments still work without JavaScript. Links use native fragment navigation:
 no scrollspy, scripted scrolling or focus trap is installed.
@@ -756,6 +761,10 @@ also has a sticky **Theme** footer with an **Appearance** control for Auto/Light
 React-owned pages portal their control from the existing provider into the same
 footer; the header no longer contains an appearance toggle. Routine palette
 status text is omitted, while storage failures remain visible.
+Classic and React pages share `wm-showcase-theme` for appearance. The synchronous
+head bootstrap resolves that preference and `color-scheme` before CSS so saved
+palettes match on first paint. React's Appearance section and fragment remain
+available as guidance pointing to the footer.
 The footer's **Density** control switches between **Comfortable** (the initial
 choice) and **Compact**, applying the theme's existing `data-density` tokens.
 It restores before CSS, persists independently under

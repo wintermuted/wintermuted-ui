@@ -170,6 +170,7 @@ test("direction-aware controls retain native behavior and visible forced-colors 
           assert.equal((await styles(slider, ["appearance"])).appearance, "none");
           for (let i = 0; i < 9; i++) await page.keyboard.press(direction === "rtl" ? "ArrowLeft" : "ArrowRight");
           assert.equal(await slider.inputValue(), "50");
+          await slider.evaluate(node => node.scrollIntoView({ block: "center", behavior: "instant" }));
           const image = (await slider.screenshot()).toString("base64");
           const pixels = await slider.evaluate(async (node, image) => {
             // Chromium does not expose native range pseudo-element computed styles.

@@ -123,7 +123,7 @@ function renderHead(site, page, profile) {
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `<title>${escapeHtml(page.title ?? `${page.label} | ${site.title}`)}</title>`,
-    profile.runtime ? `<script src="/site-palette.js?v=3" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
+    profile.runtime ? `<script src="/site-palette.js?v=4" data-theme-key="${escapeHtml(site.themeStorageKey)}" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
     profile.fonts ? [
       '<link rel="preconnect" href="https://fonts.googleapis.com" />',
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
@@ -131,7 +131,7 @@ function renderHead(site, page, profile) {
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
     profile.runtime ? `<style data-site-palettes>${renderPaletteStyles()}</style>` : "",
-    '<link rel="stylesheet" href="/styles/showcase.css?v=40" />',
+    '<link rel="stylesheet" href="/styles/showcase.css?v=41" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
@@ -312,7 +312,7 @@ export function renderPage(html, file, site) {
     head: renderHead(site, page, profile),
     vendors: "",
     scripts: [
-      profile.runtime ? '<script src="/showcase.js?v=26"></script>' : "",
+      profile.runtime ? '<script src="/showcase.js?v=27"></script>' : "",
       profile.icons || profile.prism ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
     <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",

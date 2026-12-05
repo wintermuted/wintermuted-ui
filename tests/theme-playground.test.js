@@ -236,7 +236,10 @@ test("book presets reverse all 21 source color pairs while preserving Press typo
         assert.equal(state[theme][name].value, original[theme][name].value);
       }
       for (const name of ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong"]) {
-        assert.ok(contrastRatio(state[theme]["--wm-color-text"].value, state[theme][name].value) >= 4.5);
+        for (const text of ["--wm-color-text", "--wm-color-text-secondary", "--wm-color-text-muted"]) {
+          assert.ok(contrastRatio(state[theme][text].value, state[theme][name].value) >= 4.5,
+            `${reference.label}/${theme}: ${text} on ${name}`);
+        }
       }
     }
     assert.ok(contrastRatio(state.light["--wm-color-bg"].value, "#000000") >

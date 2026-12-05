@@ -170,6 +170,7 @@ if (typeof document !== "undefined") {
   dockable.addEventListener("change", updateLayout);
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || event.defaultPrevented || !compact.matches || !group?.open) return;
+    if (event.target instanceof Element && event.target.closest("dialog, [popover]")) return;
     event.preventDefault();
     close();
     group.querySelector("summary").focus({ preventScroll: true });

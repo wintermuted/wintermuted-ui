@@ -12,6 +12,10 @@ body {
   background: var(--docs-page-bg);
 }
 
+:root:has(body > .docs-site-footer) {
+  scroll-padding-bottom: var(--docs-footer-height, 8rem);
+}
+
 body:has(> .docs-site-footer) {
   min-height: 100dvh;
   display: flex;
@@ -133,6 +137,13 @@ body:has(> .docs-site-footer) > .docs-shell {
 @media (width <= 600px) {
   .docs-site-footer {
     padding-inline: 1rem;
+  }
+
+  .docs-footer-control,
+  .docs-footer-appearance > .wm-field {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 
 }
@@ -1031,6 +1042,7 @@ body.docs-layout-constrained .docs-shell {
   flex-direction: column;
   gap: 1.1rem;
   min-width: 0;
+  overflow-wrap: anywhere;
   grid-column: 2;
   grid-row: 1;
 }
@@ -1123,7 +1135,7 @@ body.docs-layout-constrained .docs-shell {
   align-self: start;
   position: sticky;
   top: calc(var(--docs-topbar-height, 3.3rem) + 1rem);
-  max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - 2rem);
+  max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
   overflow-y: auto;
   padding: 0.25rem;
 }
@@ -1612,7 +1624,10 @@ pre.code-block {
 
   .docs-main {
     grid-row: 1;
-    padding-inline-end: 2.25rem;
+  }
+
+  .docs-main [data-docs-heading] {
+    margin-right: 2.25rem;
   }
 
   .docs-sidebar {
@@ -1727,6 +1742,7 @@ pre.code-block {
   .docs-site-nav {
     order: 3;
     flex-basis: 100%;
+    flex-wrap: wrap;
   }
 
   /* Show current page title between brand icon and actions */
@@ -2085,7 +2101,7 @@ pre.code-block {
 
 @media (max-width: 640px) {
   :root {
-    --docs-topbar-height: 10rem;
+    --docs-topbar-height: 8rem;
   }
 
   .docs-topbar-actions {

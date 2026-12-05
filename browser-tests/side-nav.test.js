@@ -205,6 +205,11 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       assert.equal(await page.locator(".docs-breadcrumbs").count(), 0);
       await assertAnchorAtTop("components");
       await page.goto(`${base}buttons.html`);
+      if (!javaScriptEnabled) {
+        await page.locator(".docs-outline-label").focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await page.locator(".docs-outline-links").isVisible(), false);
+      }
       if (javaScriptEnabled) {
         await page.addInitScript(() => window.addEventListener("load", () => {
           document.querySelector(".docs-topbar").style.paddingTop = "40px";
@@ -218,6 +223,20 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       await assertAnchorAtTop("components");
       await page.evaluate(() => { window.location.hash = "foundations"; });
       await assertAnchorAtTop("foundations");
+      if (javaScriptEnabled) {
+        await page.evaluate(() => { document.querySelector(".docs-topbar").style.paddingBottom = "24px"; });
+        await assertAnchorAtTop("foundations");
+        await page.evaluate(() => {
+          scrollTo({ top: 0, behavior: "instant" });
+          document.querySelector(".docs-topbar").style.paddingBottom = "48px";
+        });
+        await page.waitForFunction(() => {
+          const topbar = document.querySelector(".docs-topbar");
+          return Math.abs(parseFloat(document.documentElement.style.getPropertyValue("--docs-topbar-height"))
+            - topbar.getBoundingClientRect().height) < 1;
+        });
+        assert.equal(await page.evaluate(() => scrollY), 0, "Header resizing does not drag the reader back to an old fragment");
+      }
       await context.close();
     }
   } finally {

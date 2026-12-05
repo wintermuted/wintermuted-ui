@@ -57,7 +57,7 @@ function bookTheme(background, foreground) {
     "--wm-color-surface-strong": strong,
     "--wm-color-text": readableColor(foreground, surfaces, 4.5),
     "--wm-color-text-secondary": readableColor(mixColor(foreground, background, 0.05), surfaces, 4.5),
-    "--wm-color-text-muted": readableColor(mixColor(foreground, background, 0.18), [background], 4.5),
+    "--wm-color-text-muted": readableColor(mixColor(foreground, background, 0.18), surfaces, 4.5),
     "--wm-color-border": mixColor(background, foreground, 0.25),
     "--wm-color-border-strong": readableColor(mixColor(foreground, background, 0.4), [background, solid], 3),
     "--wm-color-accent": readableColor(foreground, [background, solid, accentSoft], 4.5),

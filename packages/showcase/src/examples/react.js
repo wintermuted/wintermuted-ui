@@ -14,7 +14,7 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 import { FooterAppearance, ThemePreference } from "./reference/ThemeExample.tsx";
 
-const storageKey = "wintermuted:react-showcase:theme";
+const storageKey = document.querySelector(".docs-topbar-global").dataset.siteThemeKey;
 const themeExample = document.querySelector('[data-reference-example="ThemeExample"]');
 themeExample?.replaceChildren();
 initTheme({ storageKey });
@@ -194,6 +194,8 @@ function Showcase() {
   return h(ThemeProvider, { storageKey },
     h(FooterAppearance),
     themeExample && createPortal(h(ThemePreference), themeExample),
+    section("Appearance",
+      h("p", null, "Use the global footer's Appearance control to choose Auto, Light or Dark across showcase pages.")),
     h(DocumentPrimitives),
     h(ResourceControls),
     h(FormToolkit),
