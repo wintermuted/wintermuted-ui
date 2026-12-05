@@ -11,6 +11,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Establish runtime prerequisites, tested environments, and failure recovery | [Supported platforms and integration requirements](supported-platforms.md) |
 | Implement supplied designs with existing Wintermuted APIs | [Design-to-code skill setup and usage](agent-usage.md#design-to-code-skill) |
 | Copy a complete CSS-only, React, or SSR application | [Minimal consumer starters](../starters/README.md) |
+| Copy a web page / app template with explicit footer behavior | [Page shell and landing-page templates](page-templates.md) ([runnable section](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)) |
 | Check integration code produced by agent chat | [Agent usability evaluation](agent-usability.md) |
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
 | Diagnose removed imports, peers, and package combinations | [Consumer migration diagnostics](consumer-diagnostics.md) |

@@ -6,6 +6,35 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation, agentDocsPlugin } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
+import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
+
+test("page template guides expand canonical preview sources and keep copy-local links", () => {
+  const repositoryGuide = readFileSync(new URL("../docs/page-templates.md", import.meta.url), "utf8");
+  for (const filename of ["landing.html", "LandingPage.tsx", "landing.css"]) {
+    const target = `../packages/showcase/src/examples/page-templates/${filename}`;
+    assert.ok(repositoryGuide.includes(`](${target})`), `${filename} is directly linked without generation`);
+    assert.ok(existsSync(new URL(target, new URL("../docs/page-templates.md", import.meta.url))), target);
+  }
+  const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
+  for (const kind of ["source", "release"]) {
+    const files = agentDocumentation(undefined, { ...identity, kind, releaseTag: "showcase-9.9.9" });
+    const guide = files.get("agent-docs/page-templates.md");
+    assert.ok(files.get("llms.txt").includes("](./agent-docs/page-templates.md)"));
+    assert.doesNotMatch(guide, /<!-- page-template-(?:source:|collection)/);
+    for (const filename of ["landing.html", "landing.css", "LandingPage.tsx", "TemplateFrame.tsx", "template-base.css",
+      ...pageTemplates.flatMap(template => [`${template.id}.html`, `${template.id}.css`, `${template.component}.tsx`, ...template.behaviors.map(file => `${file}.js`)])]) {
+      const source = readFileSync(new URL(`../packages/showcase/src/examples/page-templates/${filename}`, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+      assert.ok(guide.includes(source), filename);
+    }
+    for (const target of ["../templates.html", "../template-page-shell.html", "../template-preview-landing.html", "../template-preview-landing-react.html", "./recipes.md",
+      ...pageTemplates.flatMap(template => [`../template-example.html?template=${template.id}`, `../template-preview.html?template=${template.id}`, `../template-preview.html?template=${template.id}&format=react`])]) {
+      assert.ok(guide.includes(`](${target})`), target);
+      for (const prefix of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+        assert.ok(new URL(target, `https://example.test${prefix}agent-docs/page-templates.md`).pathname.startsWith(prefix));
+      }
+    }
+  }
+});
 
 test("customization expands runnable sources and retains copy-local links in source and release documentation", () => {
   const identity = JSON.parse(agentDocumentation().get("agent-docs/documentation.json"));
@@ -134,7 +163,7 @@ test("the index and component guides have resolvable Markdown links at productio
     for (const [, target] of content.matchAll(/\]\(([^)]+)\)/g)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(target)) continue;
       if (/^(?:\.\.\/)+storybook\/\?path=\/story\//.test(target)) continue;
-      const path = posix.normalize(posix.join(posix.dirname(filename), target.split("#")[0]));
+      const path = posix.normalize(posix.join(posix.dirname(filename), target.split(/[?#]/)[0]));
       assert.ok(files.has(path) || site.pages.some(page => page.file === path), `${filename} links to missing ${path}`);
       for (const base of ["https://example.test/repo/showcase/", "https://example.test/repo/previews/pr-7/showcase/",
         "https://example.test/repo/releases/showcase-1.0.0/showcase/"]) {
@@ -150,7 +179,8 @@ test("new component exports without canonical contracts fail generation", (t) =>
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-agent-docs-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const source of [
-    "docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md",
+    "docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md", "docs/page-templates.md",
+    "packages/showcase/src/examples/page-templates",
     "packages/showcase/src/examples/customization/customization.css",
     "packages/showcase/src/examples/customization/customization.html",
     "packages/showcase/src/examples/customization/CustomizationExample.tsx",
@@ -164,7 +194,7 @@ test("new component exports without canonical contracts fail generation", (t) =>
   ]) {
     const target = resolve(root, source);
     mkdirSync(dirname(target), { recursive: true });
-    cpSync(new URL(`../${source}`, import.meta.url), target);
+    cpSync(new URL(`../${source}`, import.meta.url), target, { recursive: true });
   }
   const barrel = resolve(root, "packages/ui-react/src/index.tsx");
   writeFileSync(barrel, `${readFileSync(barrel, "utf8")}\nexport { Undocumented } from "./components/Undocumented.js";\n`);

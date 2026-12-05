@@ -34,6 +34,7 @@
           "{workspaceRoot}/docs/supported-platforms.md",
           "{workspaceRoot}/docs/recipes.md",
           "{workspaceRoot}/docs/customization.md",
+          "{workspaceRoot}/docs/page-templates.md",
           "{workspaceRoot}/docs/migration-to-v1.md",
           "{workspaceRoot}/packages/storybook/src/stories/**/*"
         ]
