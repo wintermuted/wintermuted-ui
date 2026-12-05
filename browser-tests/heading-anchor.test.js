@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 const root = new URL("../packages/ui-theme/styles/", import.meta.url);
 const tokens = await readFile(new URL("tokens.css", root), "utf8");
@@ -125,7 +126,7 @@ test("typography showcase ships the real permalink CSS in both themes and narrow
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));

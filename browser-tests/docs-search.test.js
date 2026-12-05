@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
 
 test("global documentation search supports fuzzy content, keyboard navigation, recovery and responsive headers", { timeout: 90000 }, async () => {
@@ -16,7 +17,7 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("review regressions: nested Escape, unclipped filter popups, long-panel scrolling and standalone gallery sizing", { timeout: 90000 }, async () => {
     const server = await createServer({
@@ -13,7 +14,7 @@ test("review regressions: nested Escape, unclipped filter popups, long-panel scr
     });
     let browser;
     try {
-      await server.listen();
+      await listenTestServer(server);
       browser = await chromium.launch();
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       const failures = [];
@@ -82,7 +83,7 @@ test("document primitives retain navigation, image retry and non-modal responsiv
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
     const page = await context.newPage(), failures = [];

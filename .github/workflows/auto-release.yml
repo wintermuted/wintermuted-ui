@@ -15,10 +15,6 @@ permissions:
   contents: write
   id-token: write
 
-concurrency:
-  group: auto-release
-  cancel-in-progress: false
-
 jobs:
   compatibility:
     if: inputs.recovery_run == ''
@@ -29,8 +25,12 @@ jobs:
     if: ${{ !cancelled() && (needs.compatibility.result == 'success' || (needs.compatibility.result == 'skipped' && inputs.recovery_run != '')) }}
     runs-on: ubuntu-latest
     environment: wintermuted-ui-theme
+    concurrency:
+      group: auto-release
+      cancel-in-progress: false
+      queue: max
     outputs:
-      released: ${{ steps.release.outputs.released }}
+      released: ${{ steps.release.outputs.released || 'false' }}
       theme_released: ${{ steps.release.outputs.theme_released }}
       version: ${{ steps.release.outputs.version }}
       tag: ${{ steps.release.outputs.tag }}
@@ -47,27 +47,36 @@ jobs:
           node --test scripts/release-push.test.mjs scripts/release-source.test.mjs
           cp scripts/release-push.mjs "$RUNNER_TEMP/release-push.mjs"
       - name: Select the compatibility-verified release source
+        id: source
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RECOVERY_RUN: ${{ inputs.recovery_run }}
         run: |
-          git fetch origin main
+          git fetch --tags origin main
           source="$(node scripts/release-source.mjs)"
+          if [ -z "$source" ]; then
+            exit 0
+          fi
           git merge-base --is-ancestor "$source" origin/main
           git checkout --detach "$source"
       - uses: actions/setup-node@v4
+        if: steps.source.outputs.proceed == 'true'
         with:
           node-version: 22
           cache: npm
       - name: Install npm with trusted publishing support
+        if: steps.source.outputs.proceed == 'true'
         run: npm install --global npm@11.5.1 --registry=https://registry.npmjs.org
       - run: npm ci --no-audit --no-fund
+        if: steps.source.outputs.proceed == 'true'
       - name: Configure release commit identity
+        if: steps.source.outputs.proceed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
       - name: Prepare versions, changelogs, commit and tags with Nx Release
         id: release
+        if: steps.source.outputs.proceed == 'true'
         run: npm run release -- --prepare
       - name: Stage public packages with the prepared release versions
         if: steps.release.outputs.released == 'true'

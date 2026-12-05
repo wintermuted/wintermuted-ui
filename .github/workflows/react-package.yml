@@ -18,6 +18,7 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -35,6 +36,7 @@ jobs:
         if: matrix.react == 18
         run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund react@18.3.1 react-dom@18.3.1 @types/react@18 @types/react-dom@18
       - name: Run React behavior, package boundaries, and showcase tests
+        timeout-minutes: 5
         run: node --test tests/react-components.test.js tests/react.test.js tests/package.test.js tests/showcase.test.js tests/starters.test.js
       - name: Build and typecheck Nx projects
         run: npx nx run-many -t build typecheck
@@ -97,6 +99,7 @@ jobs:
             dist/published-consumer-results.json
           if-no-files-found: error
       - name: Run complete unit and release integration suite
+        timeout-minutes: 10
         run: npm test
       - name: Upload Storybook
         if: matrix.react == 19
@@ -109,6 +112,7 @@ jobs:
   visual:
     needs: package
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --ipc=host

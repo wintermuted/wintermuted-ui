@@ -177,7 +177,38 @@ flowchart TD
     Theme -->|"No"| Done["Finish without theme dispatch"]
 ```
 
-Auto Release runs on pushes to `main` and serializes releases through its concurrency group. The release job uses the GitHub environment `wintermuted-ui-theme` for all public packages.
+Auto Release runs on pushes to `main`. Compatibility checks run outside the
+`auto-release` concurrency group so a stalled test cannot prevent another run
+from checking its source or a manual recovery from starting. Only the `release`
+job holds that group, from source selection/preparation through npm publication,
+atomic Git reconciliation, and GitHub finalization. Active publication is never
+automatically cancelled; `queue: max` retains up to 100 waiting release jobs
+instead of replacing a pending recovery. Normal runs still require their own
+successful compatibility gate and retain their tested triggering SHA.
+The package recovery workflow shares the same group, non-cancelling policy, and
+`queue: max`, including its read-only verification and assets-only modes.
+The release job uses the GitHub environment `wintermuted-ui-theme` for all public
+packages.
+
+Compatibility can finish out of push order. After acquiring the publication lock,
+source selection fetches current main and tags and skips a normal source already
+covered by a canonical Nx release commit on main. Evidence must be a stable
+project tag that exists on origin, contains the tested source in its ancestry,
+and matches its tagged manifest version. Ordinary tags, local prepared tags,
+unmerged releases, and main advancement alone do not establish coverage.
+The check runs inside the lock because another publisher can finish while a job
+waits. A covered run reports `released=false` without installing, preparing,
+publishing, or notifying consumers. Uncovered sources stay pinned to their tested
+SHA. Explicit recovery still validates the original run's compatibility evidence
+and is never skipped by this coverage check: npm/Git publication can have
+completed while GitHub finalization or asset upload still needs recovery.
+
+Compatibility package jobs have a 30-minute deadline, with five minutes for the
+initial source behavior checks and ten minutes for the complete unit/release
+integration suite. Visual jobs have a 15-minute deadline. Both React peers remain
+enabled with `fail-fast: false` for independent evidence; failures and timeouts
+still block normal publication. These limits fail stalled checks rather than
+retrying or suppressing failed assertions.
 
 The wrapper has three modes:
 
@@ -326,6 +357,27 @@ replace the invalid `DOWNSTREAM_PAT` before retrying notifications. This does
 not invalidate the recovered npm packages, tags, or release assets.
 
 ### Complementary publication successes and staged conflicts
+
+On December 3, 2026, Auto Release
+[47139322420](https://github.com/wintermuted/wintermuted-ui/actions/runs/47139322420)
+from source `f41fbd9af3349936bc32409474ce6fe9dcf63441` published and verified
+theme `2.4.0`, React `2.4.0`, and select `0.5.0`, then stopped when publication
+of `@wintermuted/ui-lucide@0.1.0` returned npm `404 Not Found` / missing
+publication permission. All three original compatibility jobs passed. The
+retained `prepared-release` artifact records prepared commit
+`75bec278d566e80af5c6fa6119ecc15a5e1bf686`, its state, Git bundle, staged
+packages, and built showcase. No `2.4.0` theme/React tags were present at the
+December 4 investigation.
+
+Later preparations from newer sources failed the existing-content check for
+theme or React `2.4.0`; those are not fresh publication failures or permission to
+replace their content. Correct npm authorization for every new framework-neutral and
+React runtime adapter before recovering the original run. Prefer its retained
+prepared artifacts and exact checksums over a newer preparation. Do not bump
+versions, relax verification, or move tags to conceal the partial release.
+The documented `recovery_run` path reconstructs the original source; it does not
+automatically restore the retained artifact. Stop on any reconstruction mismatch
+and recover from the original saved state instead.
 
 Run `45313138618` prepared `1.0.1` from source commit `a8308b4e69c0f40b494baae1f0464004547f4b4e`. Its trusted attempt accepted theme `1.0.1` (SHA-1 `8c2bbaea765c35abaa76c2406972f1a431b23594`) but React required login. The blanket token retry accepted React `1.0.1` (SHA-1 `f403e5810f1825f843da249f0f04e251b6116467`) and failed on the previously accepted theme with `409 Cannot publish over previously staged version`. The failed aggregate status therefore does not mean either submission failed, and “staged” alone does not establish public availability or a required npm approval.
 

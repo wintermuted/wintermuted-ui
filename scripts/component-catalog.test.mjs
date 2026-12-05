@@ -10,7 +10,7 @@ import { loadCsf } from "storybook/internal/csf-tools";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { catalogCssImports } from "../packages/showcase/src/templates/css-imports.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
-import { referenceGuideLinks, referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { expandComponentReferences, referenceGuideLinks, referenceHtml, referenceMarkdown, replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
 import { referenceGuidance } from "../packages/showcase/src/templates/component-catalog-data.mjs";
 import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
@@ -328,7 +328,8 @@ test("every public component export has the shared reference, canonical examples
     assert.ok(guide, `${entry.name}: missing visual guide`);
     assert.ok(readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", guide.source), "utf8")
       .includes("<!-- component-reference-links -->"), `${entry.name}: missing backlink marker`);
-    assert.ok(referenceGuideLinks(guide.file, data).includes(`href="./${entry.reference.file}"`));
+    assert.ok(referenceGuideLinks(guide.file, data).includes(`href="#${entry.reference.anchor}"`));
+    assert.equal(entry.reference.url, `../${guide.file}#${entry.reference.anchor}`);
     assert.ok(markdown.includes(entry.contract), entry.name);
     if (entry.props.explicit.length) assert.match(markdown, /Unknown \(not documented\)/);
     assert.doesNotMatch(markdown, /\/blob\/main\//);
@@ -347,6 +348,46 @@ test("every public component export has the shared reference, canonical examples
     assert.doesNotMatch(sealed, /storybook\/\?path=/);
     assert.throws(() => replaceReferenceHtml("", entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
     assert.throws(() => replaceReferenceHtml(sourceHtml + sourceHtml, entry, releaseCatalog.documentation), /Missing or duplicate built reference/);
+  }
+});
+
+test("vanilla guides include every React contract with unique anchors and shared compositions", () => {
+  const data = catalog();
+  for (const file of new Set(data.components.map(entry => entry.reference.guideFile))) {
+    const page = site.pages.find(page => page.file === file);
+    const source = readFileSync(resolve(repositoryRoot, "packages/showcase/src/pages", page.source), "utf8");
+    const html = renderPage(expandComponentReferences(source, page, data), file, site);
+    const dom = new JSDOM(html);
+    try {
+      const { document } = dom.window;
+      const entries = data.components.filter(entry => entry.reference.guideFile === file);
+      assert.equal(document.querySelectorAll("[data-component-reference]").length, entries.length, file);
+      assert.equal(document.querySelectorAll('script[src="/examples/component-reference.tsx"]').length, 1, file);
+      assert.equal(document.querySelectorAll(".reference-example").length,
+        new Set(entries.map(entry => entry.reference.example)).size, file);
+      const ids = [...document.querySelectorAll("[id]")].map(node => node.id);
+      assert.equal(ids.length, new Set(ids).size, `${file}: duplicate IDs`);
+      for (const entry of entries) {
+        const heading = document.getElementById(entry.reference.anchor);
+        assert.equal(heading.tagName, "H3");
+        const article = heading.closest("[data-component-reference]");
+        assert.equal(article.dataset.componentReference, entry.name);
+        assert.equal(article.querySelectorAll("section > h4").length, 9);
+        const contractText = entry.contract.replace(/`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+        assert.ok(article.textContent.replace(/\s+/g, " ").includes(contractText.replace(/\s+/g, " ")), entry.name);
+        for (const prop of entry.props.explicit) assert.ok(article.textContent.includes(prop.name), prop.name);
+        assert.ok(document.querySelector(`[data-page-outline] a[href="#${entry.reference.anchor}"]`));
+      }
+      for (const link of document.querySelectorAll('.react-component-docs a[href^="#"], [aria-label="React components on this page"] a')) {
+        assert.ok(document.getElementById(link.hash.slice(1)), `${file}: ${link.hash}`);
+      }
+      if (file === "react.html") {
+        assert.equal(document.getElementById("react-components").tagName, "H1");
+        assert.equal(document.getElementById("react-api-and-examples").tagName, "H2");
+      }
+    } finally {
+      dom.window.close();
+    }
   }
 });
 

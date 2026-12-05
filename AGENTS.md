@@ -84,6 +84,11 @@ Storybook output checks belong to CI. For documentation-only edits, run applicab
 existing source checks or verify local links and consistency directly; no local
 build is required.
 
+Start ephemeral Vite test servers with `listenTestServer` from
+`scripts/vite-test-server.mjs`. It retries only Vite's port-probe collision for
+`port: 0`, at most twice, with a warning; fixed-port conflicts and other startup
+errors still fail immediately. Do not retry whole browser tests or assertions.
+
 ## Workflow and further reading
 
 Record significant changes to package boundaries, distribution, sources of truth,

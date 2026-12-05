@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 const themeRoot = new URL("../packages/ui-theme/styles/", import.meta.url);
 const tokens = await readFile(new URL("tokens.css", themeRoot), "utf8");
@@ -32,7 +33,7 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     for (const [width, colorScheme, javaScriptEnabled] of [[1440, "light", true], [390, "dark", true], [390, "light", false]]) {
@@ -113,7 +114,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ colorScheme: "dark" });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
@@ -228,7 +229,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
@@ -239,6 +240,17 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     const siteNav = page.getByRole("navigation", { name: "Site navigation", exact: true });
     await page.goto(base);
+    const assertBrandMarks = async () => {
+      for (const [selector, size] of [[".docs-topbar-brand-icon", 28], [".home-brand-mark", 96]]) {
+        const image = page.locator(selector);
+        await image.evaluate(node => node.decode());
+        assert.ok((await image.getAttribute("src")).endsWith("/wintermuted-ui.svg"));
+        assert.deepEqual(await image.evaluate(node => ({
+          width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height,
+        })), { width: size, height: size });
+      }
+    };
+    await assertBrandMarks();
     const npmLink = page.getByRole("link", { name: "View @wintermuted/ui-theme on npm", exact: true });
     assert.equal(await npmLink.isVisible(), true);
     assert.equal(await npmLink.getAttribute("href"), "https://www.npmjs.com/package/@wintermuted/ui-theme");
@@ -259,6 +271,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.equal(await page.getByLabel("Workspace name", { exact: true }).inputValue(), "A quieter workspace");
     await page.setViewportSize({ width: 320, height: 800 });
+    await assertBrandMarks();
     assert.equal(await npmLink.isVisible(), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     const headerRows = await page.locator(".docs-topbar-inner").evaluate(node => ({
@@ -377,7 +390,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1280, height: 600 } });
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
@@ -451,11 +464,10 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     assert.deepEqual(await state(), original);
     assert.equal(await filter.evaluate(node => node === document.activeElement), true);
 
-    for (const file of ["layout-topnav.html", "reference-toast.html", "icons.html"]) {
+    for (const file of ["layout-topnav.html", "toast.html", "icons.html"]) {
       await page.goto(`${base}${file}`);
       await filter.waitFor();
       await currentVisible();
-      if (file === "reference-toast.html") assert.ok(await sidebar.evaluate(node => node.scrollTop > 0));
       assert.equal(await page.evaluate(() => scrollY), 0);
     }
     await page.setViewportSize({ width: 390, height: 600 });
@@ -467,7 +479,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     await checkIcons();
     if (artifacts) await page.screenshot({ path: join(artifacts, "sidebar-icons-mobile.png"), animations: "disabled" });
     await filter.fill("color picker");
-    assert.deepEqual(await visiblePages(), ["Color Picker", "ColorPicker Reference"]);
+    assert.deepEqual(await visiblePages(), ["Color Picker"]);
     await filter.fill("");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("body").evaluate(node => node.classList.contains("docs-sidebar-open")), false);
@@ -485,7 +497,7 @@ test("sidebar child text aligns with section headings at each nesting level", { 
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
@@ -645,7 +657,7 @@ test("showcase nested navigation demonstrates activation, themes and narrow layo
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));

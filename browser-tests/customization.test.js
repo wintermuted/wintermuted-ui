@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async (t) => {
   // This server's virtual-entry plugin must not invalidate other tests' dependency cache.
@@ -43,7 +44,7 @@ test("customization examples preserve native state, tokens, focus, density and r
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();

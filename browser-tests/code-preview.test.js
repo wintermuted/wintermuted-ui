@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 async function assertFlush(card) {
   const geometry = await card.evaluate(node => {
@@ -77,7 +78,7 @@ test("CodePreview native and React showcase examples share flush layout and pres
       configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
       server: { host: "127.0.0.1", port: 0, open: false },
     });
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     const errors = [];
