@@ -595,8 +595,13 @@ The header selects documentation, not GitHub release pages. It reads this copy's
 **Source docs (not a release)** and **Released docs** remain distinct; open the
 **Documentation version details** control beside the selector to inspect
 independent theme/core/adapter/showcase versions in its compact panel.
-The panel closes on Escape or an outside click, and opens automatically when
-version loading or destination checking fails so errors and recovery stay visible.
+The panel opens only on user request and closes on Escape or an outside click.
+Warnings (no sealed snapshots or a missing destination page) color the details
+icon yellow; version-loading or other destination errors color it red.
+The icon's tooltip and accessible description expose the status without relying
+on color alone. Full messages, retry and destination-home recovery remain in
+the manually opened panel. Status changes preserve the user's open/closed state,
+and successful loading clears any warning/error color.
 Source previews retain their own selection and offer production source plus
 sealed release combinations. Releases sort newest first by showcase version,
 not by an assumed shared public-package version.

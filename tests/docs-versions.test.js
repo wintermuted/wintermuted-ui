@@ -34,6 +34,8 @@ function fixture(t, href = "https://example.test/repo/showcase/cards.html#usage"
     label: document.getElementById("docs-version-identity"),
     fallback: document.getElementById("docs-version-fallback"),
     retry: document.getElementById("docs-version-retry"),
+    details: document.querySelector(".docs-version-details"),
+    control: document.querySelector(".docs-version-details > summary"),
   };
 }
 const settled = () => new Promise(resolve => setImmediate(resolve));
@@ -110,6 +112,9 @@ test("a missing archived page offers an explicit version-home fallback without s
   assert.equal(ui.fallback.hidden, false);
   assert.equal(ui.fallback.href, "https://example.test/repo/releases/showcase-1.0.0/showcase/index.html");
   assert.equal(ui.select.value, "https://example.test/repo/showcase/");
+  assert.equal(ui.details.open, false);
+  assert.equal(ui.details.dataset.status, "warning");
+  assert.equal(ui.control.title, ui.status.textContent);
 });
 
 test("empty, offline and malformed indexes retain readable docs with honest status and retry", async t => {
@@ -118,14 +123,38 @@ test("empty, offline and malformed indexes retain readable docs with honest stat
   await initializeVersions(ui.window, async url => url.endsWith("documentation.json") ? Response.json(identity()) : response.clone());
   assert.equal(ui.select.disabled, true);
   assert.equal(ui.retry.hidden, false);
-  assert.equal(ui.retry.closest("details").open, true);
+  assert.equal(ui.details.open, false);
+  assert.equal(ui.details.dataset.status, "error");
+  assert.match(ui.control.title, /503/);
+  assert.equal(ui.control.getAttribute("aria-describedby"), ui.status.id);
   assert.match(ui.status.textContent, /unavailable.*503/);
   response = Response.json(index());
+  ui.details.open = true;
   ui.retry.click();
   await settled();
   assert.match(ui.status.textContent, /No sealed release snapshots/);
   assert.equal(ui.retry.hidden, true);
   assert.equal(ui.select.disabled, true);
+  assert.equal(ui.details.dataset.status, "warning");
+  assert.equal(ui.details.open, true, "an explicitly opened panel stays open on status updates");
+});
+
+test("destination request errors signal the icon without reopening a dismissed panel", async t => {
+  const ui = fixture(t);
+  let finishRequest;
+  await initializeVersions(ui.window, async url => url.endsWith(".html") ?
+    new Promise(resolve => { finishRequest = resolve; }) :
+    Response.json(url.endsWith("documentation.json") ? identity() : index("1.0.0")));
+  ui.details.open = true;
+  ui.select.selectedIndex = 1;
+  ui.select.dispatchEvent(new ui.window.Event("change"));
+  ui.details.open = false;
+  finishRequest(new Response("", { status: 503 }));
+  await settled();
+  assert.equal(ui.details.open, false);
+  assert.equal(ui.details.dataset.status, "error");
+  assert.match(ui.control.title, /503/);
+  assert.equal(ui.fallback.hidden, false);
 });
 
 test("mismatched release identity is rejected and preset fragments are not transferred across versions", async t => {

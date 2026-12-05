@@ -243,7 +243,7 @@ test("site navigation separates the homepage, documentation, examples, blog and 
       assert.equal(document.querySelectorAll("[data-theme-select]").length, 1);
     } else if (["examples", "blog", "about"].includes(page.section)) {
       assert.deepEqual([...document.querySelectorAll(".docs-sidebar [data-page]")].map(link => link.dataset.page),
-        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html"] :
+        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html", "template-example.html"] :
           page.section === "about" ? ["about.html", "architecture.html"] : ["blog.html"]);
       assert.equal(document.querySelector(".docs-sidebar [aria-current=page]").dataset.page, page.file);
     }
