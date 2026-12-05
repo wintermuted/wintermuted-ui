@@ -527,6 +527,25 @@ The current React Menu renders inside its trigger's subtree.
 
 ## Customizing tokens
 
+Typography uses `--wm-font-sans` for body text and inherited controls,
+`--wm-font-heading` for native headings, and `--wm-font-mono` for inline code
+and code blocks. The heading token is unset by default (`initial`), preserving
+inherited document and scoped typography until an explicit heading stack is chosen.
+Override these with CSS `font-family` stacks after loading the theme. For example:
+
+```css
+:root {
+  --wm-font-sans: "Helvetica Neue", Arial, sans-serif;
+  --wm-font-heading: Georgia, "Times New Roman", serif;
+  --wm-font-mono: ui-monospace, "Cascadia Code", monospace;
+}
+```
+
+Font loading, licenses, `@font-face`, CSP and fallback availability remain the
+application's responsibility; these tokens do not fetch font assets. The heading
+reset is preserved in the generated design-tool exports' `cssResets` metadata,
+not converted into a fabricated font-family value.
+
 Load CSS overrides after the theme. Set the class and `data-theme` attribute on
 the same element to scope a selected appearance, for example:
 

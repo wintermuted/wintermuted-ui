@@ -119,10 +119,12 @@ test("document primitives retain navigation, image retry and non-modal responsiv
     for (const theme of ["light", "dark"]) {
       await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       await page.setViewportSize({ width: 1440, height: 1100 });
+      await panel.waitFor({ state: "visible" });
       assert.equal(await toggle.isVisible(), false);
       assert.ok(await panel.isVisible());
       assert.equal(await owner.inputValue(), "Grace");
       await page.setViewportSize({ width: 390, height: 844 });
+      await panel.waitFor({ state: "hidden" });
       assert.ok(await toggle.isVisible());
       assert.equal(await panel.isVisible(), false);
       assert.equal(await owner.isVisible(), false);
@@ -148,7 +150,10 @@ test("document primitives retain navigation, image retry and non-modal responsiv
         await owner.focus();
         if (dismissal === "escape") await page.keyboard.press("Escape");
         else if (dismissal === "close") await page.getByRole("button", { name: "Close document filters" }).click();
-        else await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: 842 } });
+        else {
+          const footerTop = await page.locator(".docs-site-footer").evaluate(node => node.getBoundingClientRect().top);
+          await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: footerTop - 2 } });
+        }
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");
         assert.equal(await panel.isVisible(), false);
         assert.ok(await toggle.evaluate(node => node === document.activeElement));

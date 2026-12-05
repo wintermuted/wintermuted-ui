@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -25,6 +26,124 @@ const markup = `
       <li><a href="#projects">Projects</a></li>
     </ul>
   </nav>`;
+
+test("showcase left sidebar collapses independently of the outline and retains mobile navigation", { timeout: 90000 }, async t => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "wm-sidebar-vite-"));
+  t.after(() => rm(cacheDir, { recursive: true, force: true }));
+  const server = await createServer({
+    cacheDir,
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch();
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await context.route("https://**", route => route.fulfill({ body: "" }));
+    const page = await context.newPage();
+    const failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    const url = `http://127.0.0.1:${server.httpServer.address().port}/showcase/installation.html`;
+    await page.goto(url);
+    const menu = page.getByRole("button", { name: "Toggle page navigation", exact: true });
+    const sidebar = page.locator(".docs-sidebar");
+    const main = page.locator(".docs-main");
+    const width = () => main.evaluate(node => node.getBoundingClientRect().width);
+    const assertGutterToggle = async () => {
+      assert.equal(await page.locator(".docs-topbar [data-docs-sidebar-toggle]").count(), 0);
+      const bounds = await menu.boundingBox();
+      const header = await page.locator(".docs-topbar").boundingBox();
+      assert.equal(bounds.x, 0);
+      assert.ok(bounds.y >= header.y + header.height);
+      assert.equal(await menu.evaluate(node => getComputedStyle(node).position), "fixed");
+    };
+    const assertContentToggle = async () => {
+      assert.equal(await sidebar.locator("[data-docs-sidebar-toggle]").count(), 1);
+      assert.equal(await page.locator(".docs-topbar [data-docs-sidebar-toggle]").count(), 0);
+      assert.equal(await menu.evaluate(node => getComputedStyle(node).position), "static");
+      const filterBounds = await sidebar.getByRole("searchbox", { name: "Filter pages" }).boundingBox();
+      const buttonBounds = await menu.boundingBox();
+      assert.ok(buttonBounds.x + buttonBounds.width <= filterBounds.x,
+        "The collapse button sits to the left of the sidebar filter");
+      assert.ok(Math.abs(filterBounds.y - buttonBounds.y) < 1);
+      assert.equal(buttonBounds.height, filterBounds.height, "The filter and collapse button have matching heights");
+    };
+    const assertSeparateOutline = async () => {
+      const bounds = await page.evaluate(() => ({
+        main: document.querySelector(".docs-main").getBoundingClientRect().toJSON(),
+        outline: document.querySelector(".docs-outline-rail").getBoundingClientRect().toJSON(),
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      }));
+      assert.ok(bounds.main.right <= bounds.outline.left);
+      assert.equal(bounds.overflow, false);
+    };
+    const capture = async name => {
+      if (!process.env.WM_BROWSER_ARTIFACT_DIR) return;
+      await mkdir(process.env.WM_BROWSER_ARTIFACT_DIR, { recursive: true });
+      await page.locator(".docs-version-details").evaluate(node => node.open = false);
+      await page.screenshot({ path: join(process.env.WM_BROWSER_ARTIFACT_DIR, `${name}.png`), animations: "disabled" });
+    };
+    assert.equal(await menu.getAttribute("aria-expanded"), "true");
+    await assertContentToggle();
+    await capture("left-gutter-desktop-expanded");
+    const expandedWidth = await width();
+    await menu.click();
+    assert.equal(await sidebar.isVisible(), false);
+    assert.equal(await sidebar.evaluate(node => node.inert), true);
+    assert.equal(await menu.getAttribute("aria-expanded"), "false");
+    assert.ok(await width() > expandedWidth);
+    await assertGutterToggle();
+    await assertSeparateOutline();
+    await capture("left-sidebar-desktop-collapsed");
+    await page.keyboard.press("Enter");
+    assert.equal(await sidebar.isVisible(), true);
+    assert.equal(await width(), expandedWidth);
+    await assertContentToggle();
+    assert.equal(await menu.evaluate(node => node === document.activeElement), true);
+
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await page.locator(".docs-outline-label").hover();
+    const pin = page.getByRole("button", { name: "Pin page outline", exact: true });
+    await pin.click();
+    const dockedWidth = await width();
+    await menu.click();
+    assert.ok(await width() > dockedWidth);
+    assert.equal(await pin.getAttribute("aria-pressed"), "true");
+    await assertSeparateOutline();
+    await capture("left-sidebar-collapsed-outline-docked");
+    await pin.click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await menu.getAttribute("aria-expanded"), "false");
+    await menu.click();
+    assert.equal(await sidebar.evaluate(node => node.inert), false);
+    await page.waitForFunction(() => document.querySelector(".docs-sidebar").getBoundingClientRect().left >= 0);
+    await assertContentToggle();
+    await capture("left-sidebar-mobile-open");
+    await sidebar.getByRole("searchbox", { name: "Filter pages" }).focus();
+    await page.keyboard.press("Escape");
+    assert.equal(await sidebar.evaluate(node => node.inert), true);
+    assert.equal(await menu.evaluate(node => node === document.activeElement), true);
+    await page.setViewportSize({ width: 1100, height: 900 });
+    assert.equal(await menu.getAttribute("aria-expanded"), "false", "Desktop collapse survives a mobile visit");
+    await menu.click();
+    await page.locator(".docs-outline-label").hover();
+    await page.keyboard.press("Escape");
+    assert.equal(await menu.getAttribute("aria-expanded"), "true", "Outline dismissal does not collapse the left sidebar");
+    assert.deepEqual(failures, []);
+    await context.close();
+
+    const noJS = await browser.newContext({ javaScriptEnabled: false });
+    const staticPage = await noJS.newPage();
+    await staticPage.goto(url);
+    assert.equal(await staticPage.locator(".docs-sidebar").isVisible(), true);
+    assert.equal(await staticPage.locator("[data-docs-sidebar-toggle]").isVisible(), false);
+    await noJS.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
 
 test("showcase breadcrumbs wrap and support parent navigation with or without JavaScript", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -86,6 +205,11 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       assert.equal(await page.locator(".docs-breadcrumbs").count(), 0);
       await assertAnchorAtTop("components");
       await page.goto(`${base}buttons.html`);
+      if (!javaScriptEnabled) {
+        await page.locator(".docs-outline-label").focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await page.locator(".docs-outline-links").isVisible(), false);
+      }
       if (javaScriptEnabled) {
         await page.addInitScript(() => window.addEventListener("load", () => {
           document.querySelector(".docs-topbar").style.paddingTop = "40px";
@@ -99,6 +223,20 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       await assertAnchorAtTop("components");
       await page.evaluate(() => { window.location.hash = "foundations"; });
       await assertAnchorAtTop("foundations");
+      if (javaScriptEnabled) {
+        await page.evaluate(() => { document.querySelector(".docs-topbar").style.paddingBottom = "24px"; });
+        await assertAnchorAtTop("foundations");
+        await page.evaluate(() => {
+          scrollTo({ top: 0, behavior: "instant" });
+          document.querySelector(".docs-topbar").style.paddingBottom = "48px";
+        });
+        await page.waitForFunction(() => {
+          const topbar = document.querySelector(".docs-topbar");
+          return Math.abs(parseFloat(document.documentElement.style.getPropertyValue("--docs-topbar-height"))
+            - topbar.getBoundingClientRect().height) < 1;
+        });
+        assert.equal(await page.evaluate(() => scrollY), 0, "Header resizing does not drag the reader back to an old fragment");
+      }
       await context.close();
     }
   } finally {
@@ -133,16 +271,16 @@ test("classic showcase follows system appearance until explicitly overridden", {
     await appearance("light");
     await page.emulateMedia({ colorScheme: "dark" });
     await appearance("dark");
-    const themeButton = page.getByRole("button", { name: /^Theme: / });
+    const themeButton = page.getByRole("button", { name: /^Appearance: / });
     const choose = async (label) => {
       await themeButton.click();
       const option = page.getByRole("menuitemradio", { name: label, exact: true });
       const icon = await option.locator("svg").innerHTML();
       await option.click();
       assert.equal(await themeButton.locator("svg").first().innerHTML(), icon);
-      assert.equal(await page.locator(".docs-topbar .docs-theme-menu [aria-checked=true]").textContent(), label);
+      assert.equal(await page.locator(".docs-theme-chooser:has([data-theme-select]) .docs-theme-menu [aria-checked=true]").textContent(), label);
     };
-    assert.equal(await themeButton.getAttribute("aria-label"), "Theme: Auto");
+    assert.equal(await themeButton.getAttribute("aria-label"), "Appearance: Auto");
     assert.equal(await themeButton.locator('svg[aria-hidden="true"]').count(), 2);
     await choose("Light");
     await appearance("light");
@@ -152,7 +290,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
     await appearance("light");
     await page.goto(`${base}forms.html`);
     await appearance("light");
-    assert.equal(await themeButton.getAttribute("aria-label"), "Theme: Light");
+    assert.equal(await themeButton.getAttribute("aria-label"), "Appearance: Light");
     await themeButton.focus();
     await page.keyboard.press("ArrowDown");
     const options = page.getByRole("menuitemradio");
@@ -162,7 +300,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
     await page.keyboard.press("Home");
     await page.keyboard.press("Enter");
     await appearance("dark");
-    assert.equal(await themeButton.getAttribute("aria-label"), "Theme: Auto");
+    assert.equal(await themeButton.getAttribute("aria-label"), "Appearance: Auto");
     assert.equal(await themeButton.locator("svg").first().innerHTML(), autoIcon);
     assert.equal(await themeButton.evaluate(node => node === document.activeElement), true);
     assert.equal(await page.evaluate(() => localStorage.getItem("wm-showcase-theme")), null);
@@ -171,7 +309,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
     await page.emulateMedia({ colorScheme: "dark" });
     await appearance("dark");
     await page.reload();
-    assert.equal(await themeButton.getAttribute("aria-label"), "Theme: Auto");
+    assert.equal(await themeButton.getAttribute("aria-label"), "Appearance: Auto");
     await themeButton.click();
     await page.keyboard.press("End");
     await page.keyboard.press("Escape");
@@ -265,9 +403,9 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     }
     await page.getByRole("tab", { name: "Controls", exact: true }).click();
     await page.getByLabel("Workspace name", { exact: true }).fill("A quieter workspace");
-    await page.getByRole("button", { name: "Theme: Auto", exact: true }).click();
+    await page.getByRole("button", { name: "Appearance: Auto", exact: true }).click();
     await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
-    assert.equal(await page.getByRole("button", { name: "Theme: Dark", exact: true }).isVisible(), true);
+    assert.equal(await page.getByRole("button", { name: "Appearance: Dark", exact: true }).isVisible(), true);
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     assert.equal(await page.getByLabel("Workspace name", { exact: true }).inputValue(), "A quieter workspace");
     await page.setViewportSize({ width: 320, height: 800 });
@@ -322,7 +460,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     if (artifacts) await page.screenshot({ path: join(artifacts, "about-mobile-dark.png"), fullPage: true, animations: "disabled" });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.emulateMedia({ colorScheme: "light" });
-    await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
+    await page.getByRole("button", { name: "Appearance: Dark", exact: true }).click();
     await page.getByRole("menuitemradio", { name: "Auto", exact: true }).click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     for (const name of ["The library", "Design philosophy", "Architecture", "Start building"]) {
@@ -359,10 +497,15 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     const fallbackErrors = [];
     fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
     await fallbackPage.goto(`${base}index.html`);
-    const nativeTheme = fallbackPage.getByRole("combobox", { name: "Theme", exact: true });
+    const nativeTheme = fallbackPage.getByRole("combobox", { name: "Appearance", exact: true });
     assert.equal(await nativeTheme.isVisible(), true);
     assert.equal(await nativeTheme.isEnabled(), true);
     assert.equal(await fallbackPage.locator(".docs-theme-trigger, .docs-theme-menu").count(), 0);
+    const nativePalette = fallbackPage.getByRole("combobox", { name: "Theme", exact: true });
+    assert.equal(await nativePalette.isVisible(), true);
+    await nativePalette.selectOption("press");
+    await fallbackPage.reload();
+    assert.equal(await nativePalette.inputValue(), "press");
     assert.equal(await fallbackPage.locator("html").getAttribute("data-theme"), "dark");
     await nativeTheme.selectOption("light");
     assert.equal(await nativeTheme.inputValue(), "light");

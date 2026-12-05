@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import {
   Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter, CodePreview,
   Dialog, FieldGroup, Input, Select, ListGroup, ListItem, Menu, Nav, ProgressBar, Spinner,
-  Table, Tabs, ThemeProvider, ThemeSelect, Tooltip, ToggleGroup, FacetFilter, SortableTableHeader,
+  Table, Tabs, ThemeProvider, Tooltip, ToggleGroup, FacetFilter, SortableTableHeader,
   StatCard, RankedBarList, Toast, ColorPicker, NumberStepper, LanguageSelector,
   PageHeader, Breadcrumbs, PreviewImage, FilterPanel,
   ActionDisclosure, LoadStatus, RefreshAction,
@@ -12,9 +12,9 @@ import {
 } from "@wintermuted/ui-react";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
-import { ThemePreference } from "./reference/ThemeExample.tsx";
+import { FooterAppearance, ThemePreference } from "./reference/ThemeExample.tsx";
 
-const storageKey = "wintermuted:react-showcase:theme";
+const storageKey = document.querySelector(".docs-topbar-global").dataset.siteThemeKey;
 const themeExample = document.querySelector('[data-reference-example="ThemeExample"]');
 themeExample?.replaceChildren();
 initTheme({ storageKey });
@@ -192,8 +192,10 @@ function Showcase() {
   const [message, setMessage] = useState("Choose an action to see feedback.");
   const [stops, setStops] = useState([]);
   return h(ThemeProvider, { storageKey },
-    section("Appearance", h(ThemeSelect)),
+    h(FooterAppearance),
     themeExample && createPortal(h(ThemePreference), themeExample),
+    section("Appearance",
+      h("p", null, "Use the global footer's Appearance control to choose Auto, Light or Dark across showcase pages.")),
     h(DocumentPrimitives),
     h(ResourceControls),
     h(FormToolkit),

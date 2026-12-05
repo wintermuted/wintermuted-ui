@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { assessPair, contrastPairs, contrastRatio, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope, validateValue } from "../packages/showcase/src/examples/theme-playground-model.js";
-import { applyStarterPreset, starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
+import { applyStarterPreset, pressBookPalettes, starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
 
 function defaults() {
   const css = readFileSync(new URL("../packages/ui-theme/styles/tokens.css", import.meta.url), "utf8");
   const declarations = selector => Object.fromEntries([...css.match(selector)[1].matchAll(/(--wm-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]));
   const light = declarations(/:root\s*\{([^}]+)\}/);
+  light["--wm-font-heading"] = light["--wm-font-sans"];
   return { light, dark: { ...light, ...declarations(/\[data-theme="dark"\]\s*\{([^}]+)\}/) } };
 }
 
@@ -118,7 +119,7 @@ test("small fractional lengths stay decimal through JSON and shared-preset round
 test("invalid and incompatible presets are rejected atomically without dropping unknown data", () => {
   const state = createState(defaults()), original = exportPreset(state);
   for (const change of [
-    preset => preset.schemaVersion = 2,
+    preset => preset.schemaVersion = 3,
     preset => preset.format = "other",
     preset => preset.extra = true,
     preset => delete preset.themes.dark,
@@ -138,6 +139,50 @@ test("invalid and incompatible presets are rejected atomically without dropping 
   for (const text of ["{", "null", "[]", " ".repeat(presetLimit + 1)]) {
     assert.throws(() => importPreset(state, text));
   }
+});
+
+test("font stacks preserve family names and reject CSS injection or global keywords", () => {
+  const token = tokens.find(item => item.name === "--wm-font-heading");
+  const state = createState(defaults());
+  const stack = '"Custom Book Face", Georgia, serif';
+  editToken(state, "light", token, stack);
+  assert.equal(state.light[token.name].value, stack);
+  assert.ok(exportCss(state, "light", "class", "press").includes(`--wm-font-heading: ${stack};`));
+  for (const value of ["", "inherit", "INHERIT", "Arial, initial", "-1", "var(--other)", 'url("font.woff2")', '"Face"; color:red', "</style>", '"Bad\\escape"', "x".repeat(513)]) {
+    editToken(state, "light", token, value);
+    assert.ok(state.light[token.name].error, value);
+    assert.equal(state.light[token.name].value, stack);
+  }
+  assert.equal(validateValue(token, '"Söhne", sans-serif').value, '"Söhne", sans-serif');
+});
+
+test("version 1 palettes import with original local fonts while version 2 preserves edited fonts", () => {
+  const original = createState(defaults());
+  const press = applyStarterPreset(original, "press");
+  const current = JSON.parse(exportPreset(press));
+  assert.equal(current.schemaVersion, 2);
+  assert.equal(exportPreset(importPreset(original, JSON.stringify(current))), exportPreset(press));
+  current.schemaVersion = 1;
+  for (const theme of ["light", "dark"]) {
+    for (const token of tokens.filter(item => item.kind === "font")) delete current.themes[theme][token.name];
+  }
+  const legacy = importPreset(press, JSON.stringify(current));
+  for (const theme of ["light", "dark"]) {
+    for (const token of tokens.filter(item => item.kind === "font")) {
+      assert.equal(legacy[theme][token.name].value, original[theme][token.name].original);
+    }
+    assert.equal(legacy[theme]["--wm-color-bg"].value, press[theme]["--wm-color-bg"].value);
+  }
+  current.themes.light["--wm-font-mono"] = "monospace";
+  assert.throws(() => importPreset(original, JSON.stringify(current)), /exactly/);
+});
+
+test("CSS export preserves the preview heading stack when only the body font changes", () => {
+  const state = createState(defaults());
+  editToken(state, "light", tokens.find(token => token.name === "--wm-font-sans"), "Arial, sans-serif");
+  const css = exportCss(state, "light", "document", "");
+  assert.ok(css.includes(`--wm-font-heading: ${state.light["--wm-font-heading"].value};`));
+  assert.ok(css.includes("--wm-font-sans: Arial, sans-serif;"));
 });
 
 test("share URLs carry the same validated preset in a bounded fragment, preserving deployment paths", () => {
@@ -174,6 +219,47 @@ test("starter palettes produce portable light/dark presets meeting every named p
   }
 });
 
+test("book presets reverse all 21 source color pairs while preserving Press typography and local defaults", () => {
+  assert.equal(pressBookPalettes.length, 21);
+  const original = createState(defaults());
+  const press = starterPresets.find(preset => preset.id === "press");
+  for (const reference of pressBookPalettes) {
+    const state = applyStarterPreset(original, `press-${reference.slug}`);
+    assert.deepEqual(new Set(["light", "dark"].map(theme => state[theme]["--wm-color-bg"].value)),
+      new Set([reference.background, reference.foreground]), reference.label);
+    for (const [theme, other] of [["light", "dark"], ["dark", "light"]]) {
+      assert.equal(state[theme]["--wm-color-accent-border"].value, state[other]["--wm-color-bg"].value);
+      for (const name of ["--wm-font-sans", "--wm-font-heading", "--wm-font-mono", "--wm-radius-xs", "--wm-radius-md"]) {
+        assert.equal(state[theme][name].value, press.themes[theme][name]);
+      }
+      for (const name of ["--wm-color-success", "--wm-color-danger", "--wm-space-2", "--wm-space-4"]) {
+        assert.equal(state[theme][name].value, original[theme][name].value);
+      }
+      for (const name of ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong"]) {
+        for (const text of ["--wm-color-text", "--wm-color-text-secondary", "--wm-color-text-muted"]) {
+          assert.ok(contrastRatio(state[theme][text].value, state[theme][name].value) >= 4.5,
+            `${reference.label}/${theme}: ${text} on ${name}`);
+        }
+      }
+    }
+    assert.ok(contrastRatio(state.light["--wm-color-bg"].value, "#000000") >
+      contrastRatio(state.dark["--wm-color-bg"].value, "#000000"));
+    assert.equal(exportPreset(applyStarterPreset(state, "original")), exportPreset(original));
+  }
+});
+
+test("low-contrast book foregrounds are adjusted without replacing their original surface color pair", () => {
+  for (const slug of ["maintenance-part-one", "pieces-of-the-action"]) {
+    const reference = pressBookPalettes.find(palette => palette.slug === slug);
+    assert.ok(contrastRatio(reference.foreground, reference.background) < 4.5);
+    const state = applyStarterPreset(createState(defaults()), `press-${slug}`);
+    const theme = ["light", "dark"].find(theme => state[theme]["--wm-color-bg"].value === reference.background);
+    assert.notEqual(state[theme]["--wm-color-text"].value, reference.foreground);
+    assert.equal(state[theme]["--wm-color-accent-border"].value, reference.foreground);
+    assert.ok(contrastRatio(state[theme]["--wm-color-text"].value, reference.background) >= 4.5);
+  }
+});
+
 test("starter application replaces both drafts without stacking edits or changing reset baselines", () => {
   const state = createState(defaults()), original = exportPreset(state);
   editToken(state, "light", tokens[0], "invalid");
@@ -189,6 +275,21 @@ test("starter application replaces both drafts without stacking edits or changin
   assert.equal(oat.dark[tokens[0].name].value, starterPresets.find(item => item.id === "oat").themes.dark[tokens[0].name]);
   assert.equal(exportPreset(applyStarterPreset(oat, "original")), original);
   assert.throws(() => applyStarterPreset(oat, "unknown"), /available starter/);
+});
+
+test("Press square edges export in both appearances and do not leak into other starters", () => {
+  const original = createState(defaults());
+  const press = applyStarterPreset(original, "press");
+  const restored = applyStarterPreset(press, "herb");
+  for (const theme of ["light", "dark"]) {
+    for (const name of ["--wm-radius-xs", "--wm-radius-md"]) {
+      assert.equal(press[theme][name].value, "0");
+      assert.ok(exportCss(press, theme, "class", "press").includes(`${name}: 0;`));
+      assert.equal(restored[theme][name].value, original[theme][name].value);
+    }
+    resetTheme(press, theme);
+  }
+  assert.equal(exportPreset(press), exportPreset(original));
 });
 
 test("WCAG ratios and distinct AA thresholds use unrounded sRGB luminance", () => {

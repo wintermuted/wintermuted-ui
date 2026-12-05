@@ -249,3 +249,25 @@ limits, with approximately 0.0596 KB / 0.0332 KB of headroom. Original baseline,
 Brotli and every other limit remain unchanged. This approval covers this exact
 combined head only, not future growth; neither prior independent approval was
 treated as permission. Normal enforcing CI must pass after the update.
+
+### Reviewed Press typography on merged main
+
+PR #127's [collection run 47543401499](https://github.com/wintermuted/wintermuted-ui/actions/runs/47543401499)
+at `a36c6555feab364975d6213c13762bd8452f4472` reproduced **117.8877 KB raw,
+14.6260 KB gzip and 12.6504 KB Brotli**. Both retained reports and actual emitted
+file hashes match, including the [enforcing failure 47542518169](https://github.com/wintermuted/wintermuted-ui/actions/runs/47542518169).
+
+Against the previously approved combined-head collection run 47474433364 above,
+the recorded environment and lockfile are identical. Emitted aggregate CSS
+differs only in canonical heading/monospace font declarations and removal of
+redundant code-copy resets/fallbacks. JavaScript stays empty, with no duplicated
+sheet or vendor growth. Every other case is unchanged except the intended
+modular theme CSS, which remains within its existing limits. Aggregate growth
+is **0.0098 KB raw and 0.0332 KB Brotli**; gzip decreased by **0.0283 KB**.
+
+On 2026-12-05 the maintainer explicitly approved **only 12.6875 KB aggregate
+Brotli**, conditional on this reproducible evidence of intentional typography
+growth. This smallest rounded limit leaves approximately **0.0371 KB** of
+headroom. Raw/gzip limits, original baseline/provenance and every other case
+limit remain unchanged. This approval does not authorize future increases;
+collection-only success is not an enforcing gate pass.

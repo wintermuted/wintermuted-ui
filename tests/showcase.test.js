@@ -16,6 +16,41 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("shared layouts expose palette settings before CSS while standalone previews stay isolated", () => {
+  for (const page of site.pages) {
+    const file = page.file;
+    const dom = render(file);
+    try {
+      const document = dom.window.document;
+      const standalone = page.layout === "standalone";
+      assert.equal(document.querySelectorAll(".docs-site-footer").length, standalone ? 0 : 1, file);
+      assert.equal(document.querySelectorAll("[data-site-palettes]").length, standalone ? 0 : 1, file);
+      assert.equal(document.querySelectorAll("script[data-palette-key]").length, standalone ? 0 : 1, file);
+      if (standalone) continue;
+      assert.equal(document.querySelector(".docs-site-footer").parentElement, document.body, file);
+      assert.equal(document.querySelector('label[for="site-palette"]').textContent, "Theme", file);
+      assert.equal(document.querySelectorAll('#site-palette optgroup[label="Press"] option').length, 22, file);
+      assert.equal(document.querySelector("#site-palette-status").hidden, true, file);
+      assert.deepEqual([...document.querySelector("#site-density").options].map(option => option.value),
+        ["comfortable", "compact"], file);
+      assert.equal(document.querySelector('label[for="site-density"]').textContent, "Density", file);
+      assert.ok(document.querySelector("#site-density").disabled, file);
+      assert.equal(document.querySelector(".docs-topbar [data-theme-select]"), null, file);
+      assert.ok(document.querySelector(page.themeOwner === "react" ? ".docs-site-footer #site-appearance" : ".docs-site-footer [data-theme-select]"), file);
+      const bootstrap = document.querySelector("script[data-palette-key]");
+      assert.equal(bootstrap.dataset.paletteKey, `${site.themeStorageKey}:palette`);
+      assert.equal(bootstrap.dataset.themeKey, site.themeStorageKey);
+      assert.ok(bootstrap.compareDocumentPosition(document.querySelector('link[href="/styles/theme.css"]')) & 4);
+      assert.deepEqual([...document.querySelector("#site-palette").options].map(option => option.value), JSON.parse(bootstrap.dataset.paletteIds));
+      assert.ok(document.querySelector("#site-palette").disabled);
+      assert.equal(document.querySelector(".docs-site-footer a").getAttribute("href"), "./theme-playground.html");
+      assert.match(document.querySelector("[data-site-palettes]").textContent, /:root\[data-site-palette="press"\]\[data-theme="dark"\]/);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
 test("page templates are discoverable and their previews stay local to each documentation copy", () => {
   for (const file of ["docs.html", "examples.html", "templates.html", "layout-utilities.html"]) {
     const dom = render(file);
@@ -390,7 +425,9 @@ test("vanilla demo pages retain scoped roots, copyable sample slots and standalo
       assert.equal(document.querySelectorAll('script[src="/component-demos.js"]').length, 1, page.file);
       assert.ok(document.querySelector('link[href="/styles/component-demos.css"]'), page.file);
       const scripts = [...document.scripts].map(script => script.getAttribute("src"));
-      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=17"), page.file);
+      const sharedIndex = scripts.findIndex(src => src?.startsWith("/showcase.js?"));
+      assert.ok(sharedIndex >= 0, `${page.file}: shared showcase script exists`);
+      assert.ok(scripts.indexOf("/component-demos.js") > sharedIndex, page.file);
       assert.equal(new Set(demos.map(demo => demo.id)).size, demos.length, page.file);
       for (const code of document.querySelectorAll("[data-demo-markup], [data-demo-script]")) {
         const id = code.dataset.demoMarkup ?? code.dataset.demoScript;
@@ -689,7 +726,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.deepEqual(sources, ["/showcase.js?v=17", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
+  assert.deepEqual(sources, ["/site-palette.js?v=5", "/showcase.js?v=27", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
   const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
   assert.equal(adapters.type, "module");
   assert.equal(adapters.hasAttribute("data-icons"), false);

@@ -100,7 +100,7 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     assert.equal(await page.locator(".docs-topbar-global").count(), 1);
     assert.equal(await page.locator(".docs-sidebar .docs-nav-group").count(), 1);
     assert.ok(await page.locator(".docs-outline-link").count() > 0);
-    await page.getByRole("button", { name: /^Theme: / }).click();
+    await page.getByRole("button", { name: /^Appearance: / }).click();
     await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");

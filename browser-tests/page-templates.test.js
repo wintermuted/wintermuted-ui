@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("HTML and React templates share a gallery, copyable sources, layout and native behavior", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -14,7 +15,7 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
@@ -66,6 +67,7 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
     await page.goto(`${base}templates.html`);
     const headings = page.locator(".page-template-entry h2");
     assert.equal(await headings.count(), 8);
+    await page.locator(".docs-outline-label").press("Enter");
     for (const heading of await headings.all()) {
       const name = (await heading.textContent()).replace(/^#/, "").trim();
       const outlineLink = page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name, exact: true });
@@ -73,6 +75,7 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
       assert.equal(await outlineLink.getAttribute("href"), `#${await heading.getAttribute("id")}`);
       assert.equal(await heading.locator("a:not(.wm-heading-anchor)").count(), 0, "template names are normal headings, not guide links");
     }
+    await page.locator(".docs-outline-label").press("Enter");
     const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Landing page", exact: true }) });
     assert.match(await card.textContent(), /personal sites, product introductions, and small app homepages/);
     for (const theme of ["light", "dark"]) {
