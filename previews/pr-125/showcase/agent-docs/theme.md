@@ -4,17 +4,34 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/0bad64d09bcf03e12e9c621bca58927179204efe/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/0bad64d09bcf03e12e9c621bca58927179204efe/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
 ```sh
 npm install @wintermuted/ui-theme
 ```
+
+## Modal Drawer
+
+Use `.wm-dialog.wm-drawer` on a native `<dialog>`, with
+`data-placement="start"` or `"end"` (default end) and the Dialog header/body
+slots. Call `showModal()`; CSS alone does not supply modality or dismissal.
+Logical edges follow computed RTL/LTR direction. The body scrolls within
+viewport bounds; the close action stays in the header. No animation or
+document scroll lock is supplied. Inert background content is not scroll locking.
+Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.
+Give `.wm-dialog-body` `role="region"`, `tabindex="0"` and `aria-labelledby`
+pointing to the dialog title so text-only content can be scrolled with keyboard
+keys. Long close labels wrap within the header at narrow widths.
+
+Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
+`dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.
+See the [runnable native and React examples](https://wintermuted.github.io/wintermuted-ui/showcase/drawer.html).
 
 ## Usage
 
@@ -518,7 +535,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/0bad64d09bcf03e12e9c621bca58927179204efe/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -565,4 +582,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/0bad64d09bcf03e12e9c621bca58927179204efe/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
