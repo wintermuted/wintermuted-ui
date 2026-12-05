@@ -4,10 +4,10 @@
 
 `@wintermuted/ui-theme` 1.0.0 is a CSS-only package with no React dependencies or peers. The original 1.0 split moved React components and helpers to `@wintermuted/ui-react`. The later adapter split moves MultiSelect to `@wintermuted/ui-react-select` and removes `ui-react/select`; native Select stays in ui-react. Both splits require consumers to migrate removed imports.
 
-For the package boundaries behind this change, see [Architecture](https://github.com/wintermuted/wintermuted-ui/blob/9a5cd5f7d20846a3f62023f691e294f0750ffdcd/docs/architecture.md). Maintainers should follow the [release runbook](https://github.com/wintermuted/wintermuted-ui/blob/9a5cd5f7d20846a3f62023f691e294f0750ffdcd/docs/releases.md) before announcing availability.
+For the package boundaries behind this change, see [Architecture](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/docs/architecture.md). Maintainers should follow the [release runbook](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/docs/releases.md) before announcing availability.
 
 For actionable read-only import/peer diagnostics, use [consumer migration
-diagnostics](https://github.com/wintermuted/wintermuted-ui/blob/9a5cd5f7d20846a3f62023f691e294f0750ffdcd/docs/consumer-diagnostics.md). Historical version examples below describe
+diagnostics](https://github.com/wintermuted/wintermuted-ui/blob/d5ba4030b6a83c56e321d5fbd47db94bee79fe9c/docs/consumer-diagnostics.md). Historical version examples below describe
 the original split, not current installed compatibility or npm availability;
 the diagnostic reports distinguish source references from submitted installed manifests.
 
