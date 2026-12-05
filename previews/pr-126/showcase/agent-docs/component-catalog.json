@@ -302,7 +302,7 @@
         "inherited": [
           "Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, \"title\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "AccordionProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -433,7 +433,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -441,7 +441,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -555,13 +555,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Accordion.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Accordion.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Accordion.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Accordion.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Accordion.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -664,7 +664,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ActionDisclosureProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -837,7 +837,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -845,7 +845,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -970,13 +970,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ActionDisclosure.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ActionDisclosure.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ActionDisclosure.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ActionDisclosure.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ActionDisclosure.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1017,7 +1017,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLDivElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "AlertProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1148,7 +1148,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -1156,7 +1156,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -1286,13 +1286,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Alert.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Alert.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Alert.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Alert.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Alert.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1341,7 +1341,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLSpanElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "BadgeProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1472,7 +1472,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -1480,7 +1480,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -1598,13 +1598,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Badge.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Badge.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Badge.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Badge.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Badge.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1669,7 +1669,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "BreadcrumbsProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -1806,7 +1806,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -1814,7 +1814,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -1923,13 +1923,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Breadcrumbs.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Breadcrumbs.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Breadcrumbs.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Breadcrumbs.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Breadcrumbs.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -1976,7 +1976,7 @@
         "inherited": [
           "React.ButtonHTMLAttributes<HTMLButtonElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ButtonProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -2117,7 +2117,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -2125,7 +2125,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -2247,13 +2247,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Button.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Button.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Button.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Button.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Button.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2291,7 +2291,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"section\">"
         ],
@@ -2424,7 +2424,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -2432,7 +2432,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -2562,13 +2562,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Card.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Card.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Card.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2614,7 +2614,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"div\">"
         ],
@@ -2747,7 +2747,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -2755,7 +2755,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -2873,13 +2873,13 @@
         "name": "React examples"
       },
       "documentation": "./components/CardBody.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CardBody.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CardBody.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -2925,7 +2925,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"footer\">"
         ],
@@ -3058,7 +3058,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -3066,7 +3066,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -3184,13 +3184,13 @@
         "name": "React examples"
       },
       "documentation": "./components/CardFooter.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CardFooter.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CardFooter.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -3236,7 +3236,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"header\">"
         ],
@@ -3369,7 +3369,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -3377,7 +3377,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -3502,13 +3502,13 @@
         "name": "React examples"
       },
       "documentation": "./components/CardHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CardHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CardHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -3554,7 +3554,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"p\">"
         ],
@@ -3687,7 +3687,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -3695,7 +3695,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -3813,13 +3813,13 @@
         "name": "React examples"
       },
       "documentation": "./components/CardText.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CardText.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CardText.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -3865,7 +3865,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"h3\">"
         ],
@@ -3998,7 +3998,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -4006,7 +4006,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -4131,13 +4131,13 @@
         "name": "React examples"
       },
       "documentation": "./components/CardTitle.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CardTitle.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CardTitle.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Card.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Card.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -4178,7 +4178,7 @@
         "inherited": [
           "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "CheckboxProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -4302,7 +4302,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -4310,7 +4310,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -4423,13 +4423,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Checkbox.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Checkbox.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Checkbox.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Checkbox.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Checkbox.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -4482,7 +4482,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "CodePreviewProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -4618,7 +4618,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -4626,7 +4626,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -4746,13 +4746,13 @@
         "name": "Preview and source composition"
       },
       "documentation": "./components/CodePreview.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/CodePreview.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/CodePreview.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/CodePreview.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/CodePreview.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -4929,7 +4929,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ColorPickerProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -5138,7 +5138,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -5146,7 +5146,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -5264,13 +5264,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ColorPicker.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ColorPicker.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ColorPicker.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ColorPicker.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ColorPicker.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -5348,7 +5348,7 @@
         "inherited": [
           "Omit<React.DialogHTMLAttributes<HTMLDialogElement>, \"open\" | \"onClose\" | \"title\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "DialogProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -5501,7 +5501,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -5509,7 +5509,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -5634,13 +5634,13 @@
         "name": "Destructive confirmation workflow"
       },
       "documentation": "./components/Dialog.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Dialog.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Dialog.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Dialog.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Dialog.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -5741,7 +5741,7 @@
           "Omit<DialogProps, \"closeAction\">",
           "Omit<React.DialogHTMLAttributes<HTMLDialogElement>, \"open\" | \"onClose\" | \"title\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "DrawerProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -5907,7 +5907,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -5915,7 +5915,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -6046,13 +6046,13 @@
         "name": "Native and React modal drawer examples"
       },
       "documentation": "./components/Drawer.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Drawer.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Drawer.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Drawer.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Drawer.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -6188,7 +6188,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "FacetFilterProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -6355,7 +6355,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -6363,7 +6363,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -6481,13 +6481,13 @@
         "name": "React examples"
       },
       "documentation": "./components/FacetFilter.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/FacetFilter.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/FacetFilter.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/FacetFilter.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/FacetFilter.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -6582,7 +6582,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "FieldGroupProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -6753,7 +6753,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -6761,7 +6761,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -6871,13 +6871,13 @@
         "name": "React examples"
       },
       "documentation": "./components/FieldGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/FieldGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/FieldGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/FieldGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/FieldGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -6971,7 +6971,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "FilterPanelProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -7126,7 +7126,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -7134,7 +7134,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -7271,13 +7271,13 @@
         "name": "React examples"
       },
       "documentation": "./components/FilterPanel.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/FilterPanel.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/FilterPanel.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/FilterPanel.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/FilterPanel.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -7319,7 +7319,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"input\">"
         ],
@@ -7452,7 +7452,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -7460,7 +7460,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -7578,13 +7578,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Input.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Input.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Input.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Input.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Input.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -7671,7 +7671,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "LanguageSelectorProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -7820,7 +7820,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -7828,7 +7828,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -7953,13 +7953,13 @@
         "name": "React examples"
       },
       "documentation": "./components/LanguageSelector.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/LanguageSelector.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/LanguageSelector.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/LanguageSelector.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/LanguageSelector.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -7997,7 +7997,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"ul\">"
         ],
@@ -8130,7 +8130,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -8138,7 +8138,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -8256,13 +8256,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ListGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ListGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ListGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ListGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ListGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -8296,7 +8296,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"li\">"
         ],
@@ -8429,7 +8429,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -8437,7 +8437,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -8550,13 +8550,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ListItem.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ListItem.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ListItem.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ListGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ListGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -8649,7 +8649,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "LoadStatusProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -8810,7 +8810,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -8818,7 +8818,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -8963,13 +8963,13 @@
         "name": "Loading and recovery workflow"
       },
       "documentation": "./components/LoadStatus.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/LoadStatus.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/LoadStatus.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/LoadStatus.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/LoadStatus.stories.tsx",
         "examples": [
           {
             "name": "Idle",
@@ -9038,7 +9038,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "MenuProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -9175,7 +9175,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -9183,7 +9183,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -9300,13 +9300,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Menu.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Menu.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Menu.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Menu.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Menu.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -9333,7 +9333,7 @@
           "react-select Props<Option, IsMulti, Group>"
         ],
         "type": "MultiSelectProps",
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react-select/src/components/MultiSelect.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react-select/src/components/MultiSelect.tsx",
         "note": "No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control."
       },
       "kind": "component",
@@ -9454,7 +9454,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react-select/src/components/MultiSelect.tsx"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react-select/src/components/MultiSelect.tsx"
                   ]
                 ]
               },
@@ -9462,7 +9462,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react-select/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react-select/README.md"
                   ]
                 ]
               }
@@ -9585,14 +9585,14 @@
         "name": "Searchable selection example"
       },
       "documentation": "./components/MultiSelect.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react-select/src/components/MultiSelect.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react-select/src/components/MultiSelect.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0",
         "react-select": "^5.8.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/MultiSelect.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/MultiSelect.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -9626,7 +9626,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"nav\">"
         ],
@@ -9759,7 +9759,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -9767,7 +9767,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -9877,13 +9877,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Nav.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Nav.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Nav.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Nav.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Nav.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -10039,7 +10039,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "NumberStepperProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -10230,7 +10230,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -10238,7 +10238,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -10361,13 +10361,13 @@
         "name": "React examples"
       },
       "documentation": "./components/NumberStepper.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/NumberStepper.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/NumberStepper.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/NumberStepper.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/NumberStepper.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -10446,7 +10446,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "PageHeaderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -10595,7 +10595,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -10603,7 +10603,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -10729,13 +10729,13 @@
         "name": "React examples"
       },
       "documentation": "./components/PageHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/PageHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/PageHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/PageHeader.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/PageHeader.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -10864,7 +10864,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "PopoverProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -11049,7 +11049,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -11057,7 +11057,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -11191,13 +11191,13 @@
         "name": "Interactive popover example"
       },
       "documentation": "./components/Popover.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Popover.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Popover.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Popover.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Popover.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -11299,7 +11299,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "PreviewImageProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -11454,7 +11454,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -11462,7 +11462,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -11571,13 +11571,13 @@
         "name": "React examples"
       },
       "documentation": "./components/PreviewImage.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/PreviewImage.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/PreviewImage.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/PreviewImage.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/PreviewImage.stories.tsx",
         "examples": [
           {
             "name": "Missing",
@@ -11624,7 +11624,7 @@
         "inherited": [
           "React.ProgressHTMLAttributes<HTMLProgressElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ProgressBarProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -11767,7 +11767,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -11775,7 +11775,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -11888,13 +11888,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ProgressBar.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ProgressBar.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ProgressBar.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ProgressBar.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ProgressBar.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -11982,7 +11982,7 @@
         "inherited": [
           "Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, \"children\" | \"defaultValue\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "RadioGroupProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -12149,7 +12149,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -12157,7 +12157,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -12275,13 +12275,13 @@
         "name": "React examples"
       },
       "documentation": "./components/RadioGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/RadioGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/RadioGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/RadioGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/RadioGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -12368,7 +12368,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "RankedBarListProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -12517,7 +12517,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -12525,7 +12525,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -12643,13 +12643,13 @@
         "name": "React examples"
       },
       "documentation": "./components/RankedBarList.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/RankedBarList.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/RankedBarList.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/RankedBarList.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/RankedBarList.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -12746,7 +12746,7 @@
           "Omit<ButtonProps, \"children\" | \"onClick\" | \"type\">",
           "React.ButtonHTMLAttributes<HTMLButtonElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "RefreshActionProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -12913,7 +12913,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -12921,7 +12921,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -13043,13 +13043,13 @@
         "name": "React examples"
       },
       "documentation": "./components/RefreshAction.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/RefreshAction.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/RefreshAction.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/RefreshAction.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/RefreshAction.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -13087,7 +13087,7 @@
           }
         ],
         "required": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "inherited": [
           "React.ComponentPropsWithRef<\"select\">"
         ],
@@ -13220,7 +13220,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -13228,7 +13228,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -13347,13 +13347,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Select.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Select.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Select.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Select.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Select.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -13442,7 +13442,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "SkeletonProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -13603,7 +13603,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -13611,7 +13611,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -13729,13 +13729,13 @@
         "name": "Skeleton and loading continuity example"
       },
       "documentation": "./components/Skeleton.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Skeleton.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Skeleton.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Skeleton.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Skeleton.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -13764,7 +13764,7 @@
         "inherited": [
           "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "SliderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -13888,7 +13888,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -13896,7 +13896,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -14018,13 +14018,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Slider.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Slider.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Slider.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Slider.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Slider.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -14145,7 +14145,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "SortableTableHeaderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -14306,7 +14306,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -14314,7 +14314,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -14420,13 +14420,13 @@
         "name": "React examples"
       },
       "documentation": "./components/SortableTableHeader.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/SortableTableHeader.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/SortableTableHeader.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/SortableTableHeader.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/SortableTableHeader.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -14463,7 +14463,7 @@
         "inherited": [
           "React.HTMLAttributes<HTMLSpanElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "SpinnerProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -14594,7 +14594,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -14602,7 +14602,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -14712,13 +14712,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Spinner.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Spinner.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Spinner.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Spinner.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Spinner.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -14785,7 +14785,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "StatCardProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -14934,7 +14934,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -14942,7 +14942,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -15064,13 +15064,13 @@
         "name": "React examples"
       },
       "documentation": "./components/StatCard.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/StatCard.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/StatCard.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/StatCard.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/StatCard.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -15112,7 +15112,7 @@
           "Omit<CheckboxProps, \"role\">",
           "Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "SwitchProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -15243,7 +15243,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -15251,7 +15251,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -15364,13 +15364,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Switch.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Switch.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Switch.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Switch.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Switch.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -15407,7 +15407,7 @@
         "inherited": [
           "React.TableHTMLAttributes<HTMLTableElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "TableProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -15538,7 +15538,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -15546,7 +15546,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -15672,13 +15672,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Table.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Table.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Table.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Table.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Table.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -15760,7 +15760,7 @@
         "inherited": [
           "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "TabsProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -15915,7 +15915,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -15923,7 +15923,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -16053,13 +16053,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Tabs.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Tabs.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Tabs.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Tabs.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Tabs.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -16100,7 +16100,7 @@
         "inherited": [
           "React.TextareaHTMLAttributes<HTMLTextAreaElement>"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "TextareaProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -16224,7 +16224,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -16232,7 +16232,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -16345,13 +16345,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Textarea.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Textarea.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Textarea.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Textarea.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Textarea.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -16398,7 +16398,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ThemeProviderProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -16518,7 +16518,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -16526,7 +16526,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -16615,13 +16615,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ThemeProvider.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ThemeProvider.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ThemeProvider.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ThemeProvider.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ThemeProvider.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -16650,7 +16650,7 @@
         "inherited": [
           "Omit<React.SelectHTMLAttributes<HTMLSelectElement>, \"value\" | \"defaultValue\" | \"onChange\">"
         ],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ThemeSelectProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -16783,7 +16783,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -16791,7 +16791,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -16905,13 +16905,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ThemeSelect.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ThemeSelect.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ThemeSelect.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ThemeSelect.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ThemeSelect.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -16994,7 +16994,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ToastProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -17143,7 +17143,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -17151,7 +17151,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -17269,13 +17269,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Toast.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Toast.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Toast.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Toast.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Toast.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -17383,7 +17383,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "ToggleGroupProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -17550,7 +17550,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -17558,7 +17558,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -17688,13 +17688,13 @@
         "name": "React examples"
       },
       "documentation": "./components/ToggleGroup.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/ToggleGroup.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/ToggleGroup.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/ToggleGroup.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/ToggleGroup.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -17764,7 +17764,7 @@
           }
         ],
         "inherited": [],
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts",
         "type": "TooltipProps",
         "note": "Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations."
       },
@@ -17895,7 +17895,7 @@
                 "links": [
                   [
                     "Canonical prop declarations",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/interfaces.ts"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts"
                   ]
                 ]
               },
@@ -17903,7 +17903,7 @@
                 "links": [
                   [
                     "Installed-package integration contract",
-                    "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/README.md"
+                    "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md"
                   ]
                 ]
               }
@@ -18017,13 +18017,13 @@
         "name": "React examples"
       },
       "documentation": "./components/Tooltip.md",
-      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react/src/components/Tooltip.tsx",
+      "implementation": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/components/Tooltip.tsx",
       "peers": {
         "react": "^18.3.0 || ^19.0.0",
         "react-dom": "^18.3.0 || ^19.0.0"
       },
       "stories": {
-        "source": "https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/storybook/src/stories/Tooltip.stories.tsx",
+        "source": "https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/storybook/src/stories/Tooltip.stories.tsx",
         "examples": [
           {
             "name": "Playground",
@@ -18040,7 +18040,7 @@
   "documentation": {
     "schemaVersion": 1,
     "kind": "source",
-    "sourceRevision": "5ae49ef79e14326840b6e06ae447735b89a5095f",
+    "sourceRevision": "73420d9daa8c63b9d3299bcfc05e88d898f7fde3",
     "sourceDirty": false,
     "packages": {
       "@wintermuted/ui-theme": {
