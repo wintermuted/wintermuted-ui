@@ -5,7 +5,7 @@
 Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fb20d3125759215a297f80e9f4daa30db46072e1/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/5ae49ef79e14326840b6e06ae447735b89a5095f/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select
