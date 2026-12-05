@@ -29,10 +29,6 @@
   cursor: pointer;
 }
 
-.wm-pagination-button:hover:not(:disabled) {
-  background: var(--wm-color-surface-strong);
-}
-
 .wm-pagination-button[aria-current="page"] {
   border-color: var(--wm-color-accent);
   background: var(--wm-color-accent-soft);
@@ -48,6 +44,10 @@
 .wm-pagination-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.wm-pagination-button:hover:not(:disabled) {
+  background: var(--wm-color-surface-strong);
 }
 
 .wm-pagination-ellipsis {
