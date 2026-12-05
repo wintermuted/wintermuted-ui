@@ -1,0 +1,1 @@
+import{t as e}from"./primitive-B0EyQzTi.js";var t=e(`header`,`wm-card-header`),n=e(`h3`,`wm-card-title`),r=e(`p`,`wm-card-text`),i=e(`footer`,`wm-card-footer`);export{t as i,r as n,n as r,i as t};
