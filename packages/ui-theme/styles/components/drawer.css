@@ -4,8 +4,7 @@
 .wm-dialog.wm-drawer {
   position: fixed;
   inset-block: 0;
-  inset-inline-start: auto;
-  inset-inline-end: 0;
+  inset-inline: auto 0;
   margin: 0;
   inline-size: min(var(--wm-dialog-width), 100%);
   max-inline-size: 100%;
@@ -18,8 +17,7 @@
 }
 
 .wm-dialog.wm-drawer[data-placement="start"] {
-  inset-inline-start: 0;
-  inset-inline-end: auto;
+  inset-inline: 0 auto;
 }
 
 .wm-drawer[open] {
