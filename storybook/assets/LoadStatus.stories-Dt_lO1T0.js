@@ -1,0 +1,36 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{n as t}from"./iframe-CBxCLuhI.js";import{n,t as r}from"./Button-zXjSYDCK.js";import{n as i,t as a}from"./LoadStatus-BO1zTmLi.js";import{n as o,t as s}from"./Tooltip-CmjmGHUk.js";var c,l,u,d,f,p,m,h,g,_,v;function y(){return(y=e((()=>{n(),i(),o(),c=t(),{fn:l}=__STORYBOOK_MODULE_TEST__,u={title:`Components/Feedback/LoadStatus`,id:`components-loadstatus`,component:a,args:{issues:[],warnings:[],loading:!1,labels:{retry:`Retry records`,loading:`Loading records`}},argTypes:{loading:{control:`boolean`},issues:{control:!1},warnings:{control:`object`},labels:{control:`object`},renderHelp:{control:!1},retryIcon:{control:!1},loadingIcon:{control:!1}},parameters:{docs:{description:{component:`Context-free loading, error and warning announcements. The host supplies messages, retries and optional help positioning. Retry does not bubble into surrounding disclosures.`}}}},d={},f={args:{loading:!0}},p={args:{warnings:[`Some records are incomplete.`]}},m={args:{loading:!0,warnings:[`Some records are incomplete.`]}},h={args:{issues:[{message:`Records could not be loaded.`,retry:l()}]}},g={args:{loading:!0,issues:[{message:`Records could not be loaded.`,retry:l()}]}},_={args:{warnings:[`Archived records are excluded.`],renderHelp:({message:e})=>(0,c.jsx)(s,{text:e,children:(0,c.jsx)(r,{variant:`ghost`,"aria-label":`About excluded records`,children:`?`})})}},v=[`Idle`,`Loading`,`Warning`,`LoadingWithWarning`,`ErrorWithRetry`,`Recovering`,`WithHelp`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{}`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{
+  args: {
+    loading: true
+  }
+}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+  args: {
+    warnings: ["Some records are incomplete."]
+  }
+}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+  args: {
+    loading: true,
+    warnings: ["Some records are incomplete."]
+  }
+}`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{
+  args: {
+    issues: [{
+      message: "Records could not be loaded.",
+      retry: fn()
+    }]
+  }
+}`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+  args: {
+    loading: true,
+    issues: [{
+      message: "Records could not be loaded.",
+      retry: fn()
+    }]
+  }
+}`,...g.parameters?.docs?.source}}},_.parameters={..._.parameters,docs:{..._.parameters?.docs,source:{originalSource:`{
+  args: {
+    warnings: ["Archived records are excluded."],
+    renderHelp: ({
+      message
+    }) => <Tooltip text={message}><Button variant="ghost" aria-label="About excluded records">?</Button></Tooltip>
+  }
+}`,..._.parameters?.docs?.source}}}})))()}y();export{h as ErrorWithRetry,d as Idle,f as Loading,m as LoadingWithWarning,g as Recovering,p as Warning,_ as WithHelp,v as __namedExportsOrder,u as default};
