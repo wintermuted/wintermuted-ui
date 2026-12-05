@@ -154,7 +154,7 @@
     });
     const fontDisclosure = document.querySelector(".docs-footer-fonts");
     fontDisclosure.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || !fontDisclosure.open) return;
       event.preventDefault();
       event.stopPropagation();
       fontDisclosure.open = false;

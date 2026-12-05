@@ -75,6 +75,11 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     assert.equal(await fonts.locator("summary").evaluate(node => node === document.activeElement), true);
     assert.equal(await page.evaluate(() => scrollY), scrollBeforeFontsEscape);
     assert.equal(await pin.getAttribute("aria-pressed"), "true", "Fonts consumes Escape without unpinning the outline");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".docs-outline-pin").getAttribute("aria-pressed"), "false",
+      "Closed Fonts leaves Escape available to the outline");
+    await summary.press("Enter");
+    await pin.press("Space");
     await page.evaluate(() => {
       const dialog = document.createElement("dialog");
       dialog.id = "outline-dialog-fixture";

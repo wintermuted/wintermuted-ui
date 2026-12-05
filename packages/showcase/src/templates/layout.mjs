@@ -123,7 +123,7 @@ function renderHead(site, page, profile) {
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `<title>${escapeHtml(page.title ?? `${page.label} | ${site.title}`)}</title>`,
-    profile.runtime ? `<script src="/site-palette.js?v=4" data-theme-key="${escapeHtml(site.themeStorageKey)}" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
+    profile.runtime ? `<script src="/site-palette.js?v=5" data-theme-key="${escapeHtml(site.themeStorageKey)}" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
     profile.fonts ? [
       '<link rel="preconnect" href="https://fonts.googleapis.com" />',
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',

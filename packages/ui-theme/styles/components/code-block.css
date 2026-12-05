@@ -46,13 +46,11 @@
   padding: 0 0.75rem;
   font-size: 0.65rem;
   font-weight: 500;
-  font-family: var(--wm-font-sans, 'Inter', sans-serif);
+  font-family: var(--wm-font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--wm-color-text-muted);
-  border: none;
   border-left: 1px solid var(--wm-color-border);
-  border-radius: 0;
   background: transparent;
   cursor: pointer;
   line-height: 2rem;
