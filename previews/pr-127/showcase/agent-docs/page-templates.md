@@ -59,7 +59,7 @@ Keep one main landmark and unique IDs.
 
 ### HTML
 
-[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/showcase/src/examples/page-templates/landing.html)
+[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/29d5c9947f2532bbb1c25a8b8612a1f32d54349d/packages/showcase/src/examples/page-templates/landing.html)
 
 ```html
 <div class="landing-page">
@@ -139,7 +139,7 @@ if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(<LandingPage />);
 ```
 
-[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/showcase/src/examples/page-templates/LandingPage.tsx)
+[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/29d5c9947f2532bbb1c25a8b8612a1f32d54349d/packages/showcase/src/examples/page-templates/LandingPage.tsx)
 
 ```tsx
 interface LandingPageProps {
@@ -216,7 +216,7 @@ Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
 
-[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/showcase/src/examples/page-templates/landing.css)
+[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/29d5c9947f2532bbb1c25a8b8612a1f32d54349d/packages/showcase/src/examples/page-templates/landing.css)
 
 ```css
 .landing-page {
@@ -379,7 +379,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/29d5c9947f2532bbb1c25a8b8612a1f32d54349d/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 
@@ -413,7 +413,7 @@ overview; Overworld's Nearby map/results view; and this documentation shell.
 Sample copy, product illustration and map are purpose-built for these examples.
 No application data, service credentials or third-party map assets are included.
 
-Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/918b70043841448c992da1dfa86ed3f9a709d345/packages/showcase/src/examples/page-templates/)
+Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/29d5c9947f2532bbb1c25a8b8612a1f32d54349d/packages/showcase/src/examples/page-templates/)
 for each template's HTML, React, CSS, and optional behavior module, including
 `TemplateFrame.tsx` and `template-base.css`.
 
