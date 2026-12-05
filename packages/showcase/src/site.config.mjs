@@ -23,6 +23,7 @@ export const site = {
   pages: [
     { file: "index.html", source: "foundations/index.html", label: "Home", title: "Wintermuted UI", layout: "home" },
     { file: "docs.html", source: "foundations/docs.html", label: "Overview", title: "Documentation | Wintermuted UI" },
+    { file: "search.html", source: "foundations/search.html", label: "Search documentation" },
     { file: "examples.html", source: "foundations/examples.html", label: "Overview", title: "Examples | Wintermuted UI", section: "examples", navigation: examplesNavigation },
     { file: "blog.html", source: "foundations/blog.html", label: "Blog", title: "Blog | Wintermuted UI", section: "blog", navigation: blogNavigation },
     { file: "about.html", source: "foundations/about.html", label: "About", title: "About | Wintermuted UI", section: "about", navigation: aboutNavigation },
@@ -85,7 +86,7 @@ export const site = {
     { file: "layout-example-topnav.html", source: "layouts/examples/layout-example-topnav.html", label: "Top Nav Mock Page", title: "Top Nav Mock Page | Wintermuted UI Library", layout: "standalone", profile: "standalone" },
   ],
   navigation: [
-    { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html"] },
+    { label: "Getting started", icon: "start", items: ["docs.html", "installation.html", "usage.html", "supported-platforms.html", "search.html"] },
     { label: "Components", icon: "panels", items: [
       "components.html",
       { label: "Surfaces and Content", icon: "content", items: ["cards.html", "document-primitives.html"] },

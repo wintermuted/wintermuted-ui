@@ -124,6 +124,7 @@ export function documentationSearchIndex(site, pagesRoot, documents = agentDocum
       url: `./${file}`, title: documentTitles.get(file), section: recipe ? "Recipes" : "Foundations", icon: recipe ? "panels" : "book",
       headings: compact(headings.join(" ")),
       text: compact(`${body.replace(/<!--[\s\S]*?-->/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")} ${tokens.join(" ")}`),
+      ...(tokens.length ? { tokenNames: tokens } : {}),
     });
   }
   for (const file of ["agent-docs/theme.md", "agent-docs/customization.md"]) {
