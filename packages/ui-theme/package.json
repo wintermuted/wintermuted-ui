@@ -85,6 +85,7 @@
     "./styles/components/menu.css": "./styles/components/menu.css",
     "./styles/components/tooltip.css": "./styles/components/tooltip.css",
     "./styles/components/popover.css": "./styles/components/popover.css",
+    "./styles/components/drawer.css": "./styles/components/drawer.css",
     "./styles/components/dialog.css": "./styles/components/dialog.css",
     "./styles/components/search-select.css": "./styles/components/search-select.css",
     "./styles/components/color-picker.css": "./styles/components/color-picker.css",

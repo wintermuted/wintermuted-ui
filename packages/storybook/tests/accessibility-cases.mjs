@@ -85,6 +85,52 @@ export const accessibilityChecks = [
     },
   },
   {
+    id: "components-drawer--long-content",
+    async run(page) {
+      const trigger = page.getByRole("button", { name: "Open drawer", exact: true });
+      await trigger.waitFor();
+      await trigger.focus();
+      await page.keyboard.press("Enter");
+      const drawer = page.getByRole("dialog", { name: "Review details", exact: true });
+      await drawer.waitFor();
+      const close = drawer.getByRole("button", { name: "Close details", exact: true });
+      await focused(close);
+      await accessible(page, "open long modal drawer");
+      const last = drawer.getByRole("button", { name: "Done reviewing", exact: true });
+      await last.focus();
+      await page.keyboard.press("Tab");
+      await focused(close);
+      await page.keyboard.press("Shift+Tab");
+      await focused(last);
+      const nested = drawer.getByRole("button", { name: "Open confirmation", exact: true });
+      await nested.click();
+      await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor();
+      await accessible(page, "nested drawer confirmation");
+      await page.keyboard.press("Escape");
+      await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor({ state: "hidden" });
+      await focused(nested);
+      assert.equal(await drawer.isVisible(), true);
+      await page.keyboard.press("Escape");
+      await drawer.waitFor({ state: "hidden" });
+      await focused(trigger);
+      await accessible(page, "dismissed modal drawer");
+      const readingTrigger = page.getByRole("button", { name: "Open reading drawer", exact: true });
+      await readingTrigger.focus();
+      await page.keyboard.press("Enter");
+      const reading = page.getByRole("dialog", { name: "Reading details", exact: true });
+      await reading.waitFor();
+      await page.keyboard.press("Tab");
+      const body = reading.getByRole("region", { name: "Reading details", exact: true });
+      await focused(body);
+      await page.keyboard.press("PageDown");
+      await page.waitForFunction(() => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0);
+      await accessible(page, "keyboard-scrolled text-only modal drawer");
+      await page.keyboard.press("Escape");
+      await reading.waitFor({ state: "hidden" });
+      await focused(readingTrigger);
+    },
+  },
+  {
     id: "integrations-react-runtimes--editable",
     async run(page) {
       await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();

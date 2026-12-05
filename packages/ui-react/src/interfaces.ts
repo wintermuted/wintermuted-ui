@@ -156,6 +156,18 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
   titleId?: string;
   /** @default Accessible Close button wired to onClose */
   closeAction?: React.ReactNode;
+  /** Native attributes for the existing body slot; className is additive. */
+  bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
+}
+
+export interface DrawerProps extends Omit<DialogProps, "closeAction" | "bodyProps"> {
+  closeLabel: string;
+  /** @default "end" */
+  placement?: "start" | "end";
+  /** Named visible action wired to onClose; otherwise closeLabel renders a Button. */
+  closeAction?: React.ReactElement;
+  /** Additive body attributes; Drawer owns the named keyboard-scrollable region. */
+  bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "aria-label" | "aria-labelledby">;
 }
 
 export interface ThemeContextValue {

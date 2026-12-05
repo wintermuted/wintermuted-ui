@@ -112,6 +112,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
 | Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
+| Drawer | Native Dialog composition, logical start/end including RTL, long scrolling body, controlled reopening, nested modal dismissal and keyboard/axe coverage |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
@@ -289,7 +290,7 @@ and focus. Emulation does not replace manual Windows contrast-theme checks.
 
 ### Expanded axe coverage
 
-`tests/accessibility-cases.mjs` adds **22 canonical Canvas IDs (44 executions
+`tests/accessibility-cases.mjs` adds **23 canonical Canvas IDs (46 executions
 across light/dark)** to the existing interaction matrix. It does not replace
 any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual check:
 
