@@ -15,13 +15,13 @@
     <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
     <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
     <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-    <script type="module" crossorigin src="./assets/component-reference-B2oWwGZD.js"></script>
+    <script type="module" crossorigin src="./assets/component-reference-8TYUFXp8.js"></script>
     <script type="module" crossorigin src="./assets/prism-BdyxbwX7.js"></script>
     <script type="module" crossorigin src="./assets/runtime-integrations-CusqQPPY.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-Cq5484w4.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-ZqTOO3VP.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -71,7 +71,7 @@
       <article class="component-reference" data-component-reference="Drawer">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="drawer" aria-label="Drawer" data-docs-heading="Drawer"><a class="wm-heading-anchor" href="#drawer" aria-label="Link to Drawer">#</a>Drawer</h1>
-<p>Documentation: source. Source revision: <code>73420d9daa8c63b9d3299bcfc05e88d898f7fde3</code>. Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>cd17cabbf04deb6325b65aee63c891c741367fe1</code>. Manifest versions alone do not prove npm publication.</p>
 <p><a href="./drawer.html#react-drawer">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/Drawer.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -91,6 +91,19 @@ import &quot;@wintermuted/ui-theme/styles/components/drawer.css&quot;;</code></p
 <div class="reference-example" data-reference-example="DrawerExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import { useState } from &quot;react&quot;;
 import { Button, Dialog, Drawer } from &quot;@wintermuted/ui-react&quot;;
+
+export function DrawerReadingExample() {
+  const [open, setOpen] = useState(false);
+  return &lt;&gt;
+    &lt;p&gt;Text-only content can be read with the keyboard, even with long translated close copy.&lt;/p&gt;
+    &lt;Button onClick={() =&gt; setOpen(true)}&gt;Open reading drawer&lt;/Button&gt;
+    &lt;Drawer open={open} title=&quot;Reading details&quot;
+      closeLabel=&quot;Close reading details and return to the previous workspace without making any changes&quot;
+      onClose={() =&gt; setOpen(false)}&gt;
+      {Array.from({ length: 30 }, (_, index) =&gt; &lt;p key={index}&gt;Reading section {index + 1}: Focus the named content region with Tab, then use Page Down or arrow keys to read the remaining text. Escape returns to the opener.&lt;/p&gt;)}
+    &lt;/Drawer&gt;
+  &lt;/&gt;;
+}
 
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);
@@ -115,23 +128,24 @@ export default function DrawerExample() {
         &lt;p&gt;Escape returns to Open confirmation; the drawer remains modal.&lt;/p&gt;
       &lt;/Dialog&gt;
     &lt;/Drawer&gt;
+    &lt;DrawerReadingExample /&gt;
   &lt;/&gt;;
 }</code></pre>
 <p><a href="drawer.html#native-drawer">Native modal edge panel</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
 <p>Required controlled <code>open</code>, <code>onClose()</code>, <code>title</code> and <code>closeLabel</code>; optional logical <code>placement=&quot;start&quot; \| &quot;end&quot;</code> (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below.</p>
 <p>Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.</p>
-<div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for Drawer</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>closeLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;start&quot; | &quot;end&quot;</code></td><td>No</td><td>&quot;end&quot;</td></tr><tr><td><code>closeAction</code></td><td><code>React.ReactElement</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>open</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onClose</code></td><td><code>() =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>title</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>titleId</code></td><td><code>string</code></td><td>No</td><td>Generated unique heading ID</td></tr></tbody></table></div>
+<div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for Drawer</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>closeLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;start&quot; | &quot;end&quot;</code></td><td>No</td><td>&quot;end&quot;</td></tr><tr><td><code>closeAction</code></td><td><code>React.ReactElement</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>bodyProps</code></td><td><code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot; | &quot;role&quot; | &quot;tabIndex&quot; | &quot;aria-label&quot; | &quot;aria-labelledby&quot;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>open</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onClose</code></td><td><code>() =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>title</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>titleId</code></td><td><code>string</code></td><td>No</td><td>Generated unique heading ID</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
-<p>Inherited/delegated types: <code>Omit&lt;DialogProps, &quot;closeAction&quot;&gt;</code>, <code>Omit&lt;React.DialogHTMLAttributes&lt;HTMLDialogElement&gt;, &quot;open&quot; | &quot;onClose&quot; | &quot;title&quot;&gt;</code>.</p>
+<p>Inherited/delegated types: <code>Omit&lt;DialogProps, &quot;closeAction&quot; | &quot;bodyProps&quot;&gt;</code>, <code>Omit&lt;React.DialogHTMLAttributes&lt;HTMLDialogElement&gt;, &quot;open&quot; | &quot;onClose&quot; | &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
-<p>Load the aggregate theme, or tokens plus <code>styles/components/drawer.css</code> (which imports Dialog and Button CSS). <code>.wm-drawer</code> adds edge layout to <code>.wm-dialog</code>; the existing header and body slots remain theme-owned. <code>--wm-dialog-width</code> bounds the inline size and <code>--wm-dialog-backdrop</code> colors the native backdrop. The panel fits the viewport; the body scrolls independently with overscroll containment, keeping the header and close action visible. No animation delays native closing or focus restoration, including reduced motion.</p></section>
+<p>Load the aggregate theme, or tokens plus <code>styles/components/drawer.css</code> (which imports Dialog and Button CSS). <code>.wm-drawer</code> adds edge layout to <code>.wm-dialog</code>; the existing header and body slots remain theme-owned. <code>--wm-dialog-width</code> bounds the inline size and <code>--wm-dialog-backdrop</code> colors the native backdrop. The panel fits the viewport; the body scrolls independently with overscroll containment, keeping the header and close action visible. Long close labels wrap within the header rather than clipping at narrow widths. No animation delays native closing or focus restoration, including reduced motion.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>
-<p>Native showModal supplies top-layer modality and background inertness. Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape dismissal, restoration on controlled close/unmount and StrictMode cleanup. Only explicit close actions and Escape request dismissal; backdrop clicks do not. Set open=false in onClose. Keep a surviving opener, label content controls and wire custom close actions. Focus outlines remain visible in forced colors.</p>
-<p>Supply title, closeLabel and onClose that sets open=false. Name and wire custom closeAction. Native Dialog manages modality and focus; body scrolling is not document scroll locking.</p></section>
+<p>Native showModal supplies top-layer modality and background inertness. Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape dismissal, restoration on controlled close/unmount and StrictMode cleanup. The body is a focusable <code>region</code> named by the same title as the dialog. Tab reaches this region even for text-only children; Page Down, arrow keys and platform scroll-to-end keys scroll it without moving the header. Only explicit close actions and Escape request dismissal; backdrop clicks do not. Set open=false in onClose. Keep a surviving opener, label content controls and wire custom close actions. Focus outlines remain visible in forced colors.</p>
+<p>Supply title, closeLabel and onClose that sets open=false. Name and wire custom closeAction. Native Dialog manages modality and focus. Tab reaches the title-named body region for keyboard scrolling, including text-only content; body scrolling is not document scroll locking.</p></section>
 <section id="reference-6"><h2 id="reference-heading-6" data-page-heading="" aria-label="Limitations" data-docs-heading="Limitations" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-6" aria-label="Link to Limitations">#</a>Limitations</h2>
 <p>Overscroll containment requires browser support for <code>overscroll-behavior</code>. Inertness is not document scroll locking: Drawer does not change body/root styles or page scroll position. Body overscroll containment prevents scroll chaining from its own scroller, not every background/programmatic scroll. Applications needing document scroll locking own a nested-overlay-safe policy. Unlike FilterPanel (responsive non-modal filters) and persistent sidebars, Drawer interrupts the page with modality. Non-modal drawers, persistent panels, top/bottom sheets and vendor runtimes are not supported. Native dialog support is required, with no non-modal fallback.</p>
 <p><a href="agent-docs/supported-platforms.md">Platform requirements and recovery</a></p></section>
@@ -139,7 +153,7 @@ export default function DrawerExample() {
 <p><a href="agent-docs/components/Dialog.md">Dialog</a> | <a href="agent-docs/components/FilterPanel.md">FilterPanel</a></p></section>
 <section id="reference-8"><h2 id="reference-heading-8" data-page-heading="" aria-label="Storybook" data-docs-heading="Storybook" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-8" aria-label="Link to Storybook">#</a>Storybook</h2>
 <p>Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.</p>
-<p><a href="../storybook/?path=/story/components-drawer--playground">Playground</a> | <a href="../storybook/?path=/story/components-drawer--start">Start</a> | <a href="../storybook/?path=/story/components-drawer--long-content">LongContent</a> | <a href="../storybook/?path=/story/components-drawer--right-to-left">RightToLeft</a> | <a href="../storybook/?path=/story/components-drawer--open-and-close">OpenAndClose</a></p></section></article>
+<p><a href="../storybook/?path=/story/components-drawer--playground">Playground</a> | <a href="../storybook/?path=/story/components-drawer--start">Start</a> | <a href="../storybook/?path=/story/components-drawer--long-content">LongContent</a> | <a href="../storybook/?path=/story/components-drawer--text-only-long-close-label">TextOnlyLongCloseLabel</a> | <a href="../storybook/?path=/story/components-drawer--right-to-left">RightToLeft</a> | <a href="../storybook/?path=/story/components-drawer--open-and-close">OpenAndClose</a></p></section></article>
     </main>
     </div>
     

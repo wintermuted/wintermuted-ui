@@ -4,11 +4,11 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -25,6 +25,9 @@ Logical edges follow computed RTL/LTR direction. The body scrolls within
 viewport bounds; the close action stays in the header. No animation or
 document scroll lock is supplied. Inert background content is not scroll locking.
 Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.
+Give `.wm-dialog-body` `role="region"`, `tabindex="0"` and `aria-labelledby`
+pointing to the dialog title so text-only content can be scrolled with keyboard
+keys. Long close labels wrap within the header at narrow widths.
 
 Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
 `dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.
@@ -521,7 +524,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -568,4 +571,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.

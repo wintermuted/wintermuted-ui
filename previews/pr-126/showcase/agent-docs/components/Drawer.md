@@ -2,7 +2,7 @@
 
 # Drawer
 
-Documentation: source. Source revision: `73420d9daa8c63b9d3299bcfc05e88d898f7fde3`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `cd17cabbf04deb6325b65aee63c891c741367fe1`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -40,6 +40,19 @@ This live React composition imports the public package and includes this export 
 import { useState } from "react";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 
+export function DrawerReadingExample() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <p>Text-only content can be read with the keyboard, even with long translated close copy.</p>
+    <Button onClick={() => setOpen(true)}>Open reading drawer</Button>
+    <Drawer open={open} title="Reading details"
+      closeLabel="Close reading details and return to the previous workspace without making any changes"
+      onClose={() => setOpen(false)}>
+      {Array.from({ length: 30 }, (_, index) => <p key={index}>Reading section {index + 1}: Focus the named content region with Tab, then use Page Down or arrow keys to read the remaining text. Escape returns to the opener.</p>)}
+    </Drawer>
+  </>;
+}
+
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);
   const [nested, setNested] = useState(false);
@@ -63,6 +76,7 @@ export default function DrawerExample() {
         <p>Escape returns to Open confirmation; the drawer remains modal.</p>
       </Dialog>
     </Drawer>
+    <DrawerReadingExample />
   </>;
 }
 ```
@@ -80,6 +94,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>closeLabel</code> | <code>string</code> | Yes | Unknown (not documented) |
 | <code>placement</code> | <code>&quot;start&quot; &#124; &quot;end&quot;</code> | No | &quot;end&quot; |
 | <code>closeAction</code> | <code>React.ReactElement</code> | No | Unknown (not documented) |
+| <code>bodyProps</code> | <code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot; &#124; &quot;role&quot; &#124; &quot;tabIndex&quot; &#124; &quot;aria-label&quot; &#124; &quot;aria-labelledby&quot;&gt;</code> | No | Unknown (not documented) |
 | <code>open</code> | <code>boolean</code> | Yes | Unknown (not documented) |
 | <code>onClose</code> | <code>() =&gt; void</code> (callback) | Yes | Unknown (not documented) |
 | <code>title</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
@@ -87,23 +102,23 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
-Inherited/delegated types: `Omit<DialogProps, "closeAction">`, `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "title">`.
+Inherited/delegated types: `Omit<DialogProps, "closeAction" | "bodyProps">`, `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "title">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/73420d9daa8c63b9d3299bcfc05e88d898f7fde3/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/cd17cabbf04deb6325b65aee63c891c741367fe1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
-Load the aggregate theme, or tokens plus `styles/components/drawer.css` (which imports Dialog and Button CSS). `.wm-drawer` adds edge layout to `.wm-dialog`; the existing header and body slots remain theme-owned. `--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the native backdrop. The panel fits the viewport; the body scrolls independently with overscroll containment, keeping the header and close action visible. No animation delays native closing or focus restoration, including reduced motion.
+Load the aggregate theme, or tokens plus `styles/components/drawer.css` (which imports Dialog and Button CSS). `.wm-drawer` adds edge layout to `.wm-dialog`; the existing header and body slots remain theme-owned. `--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the native backdrop. The panel fits the viewport; the body scrolls independently with overscroll containment, keeping the header and close action visible. Long close labels wrap within the header rather than clipping at narrow widths. No animation delays native closing or focus restoration, including reduced motion.
 
 ## Keyboard and accessibility
 
-Native showModal supplies top-layer modality and background inertness. Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape dismissal, restoration on controlled close/unmount and StrictMode cleanup. Only explicit close actions and Escape request dismissal; backdrop clicks do not. Set open=false in onClose. Keep a surviving opener, label content controls and wire custom close actions. Focus outlines remain visible in forced colors.
+Native showModal supplies top-layer modality and background inertness. Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape dismissal, restoration on controlled close/unmount and StrictMode cleanup. The body is a focusable `region` named by the same title as the dialog. Tab reaches this region even for text-only children; Page Down, arrow keys and platform scroll-to-end keys scroll it without moving the header. Only explicit close actions and Escape request dismissal; backdrop clicks do not. Set open=false in onClose. Keep a surviving opener, label content controls and wire custom close actions. Focus outlines remain visible in forced colors.
 
-Supply title, closeLabel and onClose that sets open=false. Name and wire custom closeAction. Native Dialog manages modality and focus; body scrolling is not document scroll locking.
+Supply title, closeLabel and onClose that sets open=false. Name and wire custom closeAction. Native Dialog manages modality and focus. Tab reaches the title-named body region for keyboard scrolling, including text-only content; body scrolling is not document scroll locking.
 
 ## Limitations
 
@@ -119,4 +134,4 @@ Overscroll containment requires browser support for `overscroll-behavior`. Inert
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-drawer--playground) | [Start](../../../storybook/?path=/story/components-drawer--start) | [LongContent](../../../storybook/?path=/story/components-drawer--long-content) | [RightToLeft](../../../storybook/?path=/story/components-drawer--right-to-left) | [OpenAndClose](../../../storybook/?path=/story/components-drawer--open-and-close)
+[Playground](../../../storybook/?path=/story/components-drawer--playground) | [Start](../../../storybook/?path=/story/components-drawer--start) | [LongContent](../../../storybook/?path=/story/components-drawer--long-content) | [TextOnlyLongCloseLabel](../../../storybook/?path=/story/components-drawer--text-only-long-close-label) | [RightToLeft](../../../storybook/?path=/story/components-drawer--right-to-left) | [OpenAndClose](../../../storybook/?path=/story/components-drawer--open-and-close)
