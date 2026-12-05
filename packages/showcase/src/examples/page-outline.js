@@ -59,7 +59,7 @@ export function updatePageOutline(document) {
     rail.className = "docs-outline-rail";
     rail.dataset.pageOutline = "";
     rail.setAttribute("aria-label", "On this page");
-    rail.innerHTML = '<details class="docs-outline-group" open><summary class="docs-outline-label">On this page</summary><ol class="docs-outline-links"></ol></details>';
+    rail.innerHTML = '<details class="docs-outline-group" open><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"/></svg></button><ol class="docs-outline-links"></ol></div></details>';
     main.before(rail);
   }
   const list = rail.querySelector(".docs-outline-links");
@@ -106,6 +106,89 @@ export function updatePageOutline(document) {
 }
 
 if (typeof document !== "undefined") {
-  updatePageOutline(document);
-  document.addEventListener("wm-showcase-content", () => updatePageOutline(document));
+  const compact = window.matchMedia("(max-width: 1200px)");
+  const dockable = window.matchMedia("(min-width: 1001px) and (max-width: 1200px)");
+  let group;
+  let hoverOpened = false;
+  let pinned = false;
+  let pin;
+  const setPinned = value => {
+    pinned = value;
+    pin.setAttribute("aria-pressed", String(value));
+    pin.title = value ? "Unpin page outline" : "Pin page outline";
+  };
+  const close = () => {
+    hoverOpened = false;
+    setPinned(false);
+    group.open = false;
+  };
+  const update = () => {
+    updatePageOutline(document);
+    const next = document.querySelector(".docs-outline-group");
+    if (next === group) return;
+    group = next;
+    hoverOpened = false;
+    if (!group) return;
+    pin = group.querySelector(".docs-outline-pin");
+    pin.hidden = !dockable.matches;
+    setPinned(false);
+    group.open = !compact.matches;
+    pin.addEventListener("click", () => {
+      setPinned(!pinned);
+      hoverOpened = false;
+      group.open = pinned;
+      if (!pinned) group.querySelector("summary").focus({ preventScroll: true });
+    });
+    const rail = group.closest(".docs-outline-rail");
+    rail.addEventListener("pointerenter", event => {
+      if (group !== next || !compact.matches || event.pointerType === "touch" || group.open) return;
+      hoverOpened = true;
+      group.open = true;
+    });
+    rail.addEventListener("pointerleave", event => {
+      if (group !== next || !compact.matches || event.pointerType === "touch" || !hoverOpened) return;
+      const focused = group.contains(document.activeElement);
+      if (focused && document.activeElement.matches(":focus-visible")) return;
+      close();
+      if (focused) group.querySelector("summary").focus({ preventScroll: true });
+    });
+    group.addEventListener("focusout", event => {
+      if (group === next && compact.matches && hoverOpened
+        && !rail.matches(":hover") && !group.contains(event.relatedTarget)) close();
+    });
+  };
+  const updateLayout = () => {
+    hoverOpened = false;
+    if (!group) return;
+    pin.hidden = !dockable.matches;
+    setPinned(false);
+    const focused = group.contains(document.activeElement);
+    group.open = !compact.matches;
+    if (compact.matches && focused) group.querySelector("summary").focus({ preventScroll: true });
+  };
+  compact.addEventListener("change", updateLayout);
+  dockable.addEventListener("change", updateLayout);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || event.defaultPrevented || !compact.matches || !group?.open) return;
+    event.preventDefault();
+    close();
+    group.querySelector("summary").focus({ preventScroll: true });
+  });
+  document.addEventListener("click", event => {
+    if (!compact.matches || !group || !(event.target instanceof Element) || !group.contains(event.target)) return;
+    if (event.target.closest(".docs-outline-link")) {
+      if (!pinned) close();
+    } else if (event.target.closest(".docs-outline-label")) {
+      if (pinned) {
+        event.preventDefault();
+        close();
+        group.querySelector("summary").focus({ preventScroll: true });
+      } else if (hoverOpened && event.detail > 0) {
+        event.preventDefault();
+      }
+      hoverOpened = false;
+    }
+  });
+  update();
+  document.addEventListener("wm-showcase-content", update);
 }

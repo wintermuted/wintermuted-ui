@@ -95,7 +95,7 @@ test("customization examples preserve native state, tokens, focus, density and r
       assert.ok(colors.height >= 48);
       for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 900 });
-        for (const selector of [".docs-topbar-menu", ".docs-topbar-github", ".docs-theme-trigger"]) {
+        for (const selector of [".docs-sidebar-toggle", ".docs-topbar-github", ".docs-theme-chooser:has([data-theme-select]) .docs-theme-trigger", "#site-palette-trigger"]) {
           const icon = page.locator(`${selector} svg`).first();
           await icon.waitFor({ state: "attached" });
           if (await page.locator(selector).isVisible()) {

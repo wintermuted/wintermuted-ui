@@ -4,7 +4,9 @@ const defaults = {};
 for (const theme of ["light", "dark"]) {
   document.documentElement.dataset.theme = theme;
   const styles = getComputedStyle(document.documentElement);
-  defaults[theme] = Object.fromEntries(tokens.map(token => [token.name, styles.getPropertyValue(token.name).trim()]));
+  defaults[theme] = Object.fromEntries(tokens.map(token => [token.name,
+    styles.getPropertyValue(token.name).trim() || (token.name === "--wm-font-heading" ? styles.getPropertyValue("--wm-font-sans").trim() : ""),
+  ]));
 }
 document.documentElement.dataset.theme = "light";
 createState(defaults);

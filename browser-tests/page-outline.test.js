@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -7,8 +8,114 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
-test("page outlines support native fragments, keyboard, no-JS, dynamic updates and narrow layouts", { timeout: 120000 }, async () => {
+test("compact page outlines support hover, explicit pinning, keyboard and touch without a React mount", { timeout: 90000 }, async t => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "wm-compact-outline-vite-"));
+  t.after(() => rm(cacheDir, { recursive: true, force: true }));
   const server = await createServer({
+    cacheDir,
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch();
+    const url = `http://127.0.0.1:${server.httpServer.address().port}/showcase/installation.html`;
+    const context = await browser.newContext({ viewport: { width: 1100, height: 844 } });
+    await context.route("https://**", route => route.fulfill({ body: "" }));
+    const page = await context.newPage();
+    const failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    await page.goto(url);
+    const summary = page.locator(".docs-outline-label");
+    const list = page.locator(".docs-outline-links");
+    const pin = page.getByRole("button", { name: "Pin page outline", exact: true });
+    const articleWidth = await page.locator(".docs-main").evaluate(node => node.getBoundingClientRect().width);
+    assert.equal(await list.isVisible(), false);
+    await summary.hover();
+    await list.waitFor({ state: "visible" });
+    await list.locator("a").first().hover();
+    assert.equal(await list.isVisible(), true);
+    await pin.click();
+    assert.equal(await pin.getAttribute("aria-pressed"), "true");
+    const docked = await page.evaluate(() => ({
+      main: document.querySelector(".docs-main").getBoundingClientRect().toJSON(),
+      rail: document.querySelector(".docs-outline-rail").getBoundingClientRect().toJSON(),
+      position: getComputedStyle(document.querySelector(".docs-outline-rail")).position,
+    }));
+    assert.equal(docked.position, "sticky", "Pinning restores the real sidebar, not a fixed popover");
+    assert.ok(docked.main.width < articleWidth && docked.main.right <= docked.rail.left);
+    const headerBounds = await summary.boundingBox();
+    const pinBounds = await pin.boundingBox();
+    assert.ok(Math.abs(headerBounds.y - pinBounds.y) < 1 &&
+      Math.abs(headerBounds.y + headerBounds.height / 2 - pinBounds.y - pinBounds.height / 2) < 1,
+    "The pin is aligned with the docked header");
+    assert.ok(pinBounds.x >= headerBounds.x + headerBounds.width - pinBounds.width - 1,
+      "The pin sits at the right edge of the header");
+    await page.mouse.move(0, 0);
+    assert.equal(await list.isVisible(), true);
+    await list.locator('a[href="#design-tokens"]').click();
+    assert.equal(new URL(page.url()).hash, "#design-tokens");
+    assert.equal(await list.isVisible(), true);
+    await pin.click();
+    await page.mouse.move(0, 0);
+    await list.waitFor({ state: "hidden" });
+    assert.equal(await page.locator(".docs-main").evaluate(node => node.getBoundingClientRect().width), articleWidth);
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await pin.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await pin.getAttribute("aria-pressed"), "true", "The keyboard can dock the sidebar");
+    await page.keyboard.press("Space");
+    assert.equal(await list.isVisible(), false);
+    assert.equal(await summary.evaluate(node => node === document.activeElement), true);
+    await summary.hover();
+    await list.waitFor({ state: "visible" });
+    await page.keyboard.press("Escape");
+    assert.equal(await list.isVisible(), false);
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await list.waitFor({ state: "visible" });
+    assert.equal(await page.locator(".docs-outline-pin").isVisible(), false);
+    await page.setViewportSize({ width: 1100, height: 844 });
+    await list.waitFor({ state: "hidden" });
+    assert.deepEqual(failures, []);
+    await context.close();
+
+    const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    await touch.route("https://**", route => route.fulfill({ body: "" }));
+    const touchPage = await touch.newPage();
+    await touchPage.goto(url);
+    const touchList = touchPage.locator(".docs-outline-links");
+    assert.equal(await touchList.isVisible(), false);
+    await touchPage.locator(".docs-outline-label").tap();
+    assert.equal(await touchPage.getByRole("button", { name: "Pin page outline", exact: true }).count(), 0);
+    assert.equal(await touchList.isVisible(), true, "Phones retain the touch-operated slide-out");
+    await touchList.locator('a[href="#design-tokens"]').tap();
+    assert.equal(await touchList.isVisible(), false);
+    assert.equal(new URL(touchPage.url()).hash, "#design-tokens");
+    await touch.close();
+    const noJS = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    await noJS.route("https://**", route => route.fulfill({ body: "" }));
+    const staticPage = await noJS.newPage();
+    await staticPage.goto(url);
+    await staticPage.locator(".docs-outline-label").focus();
+    await staticPage.keyboard.press("Enter");
+    assert.equal(await staticPage.locator(".docs-outline-links").isVisible(), false);
+    await staticPage.keyboard.press("Enter");
+    assert.equal(await staticPage.locator(".docs-outline-links").isVisible(), true);
+    assert.equal(await staticPage.locator(".docs-outline-pin").isVisible(), false);
+    await noJS.close();
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
+
+test("page outlines support native fragments, keyboard, no-JS, dynamic updates and narrow layouts", { timeout: 120000 }, async t => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "wm-page-outline-vite-"));
+  t.after(() => rm(cacheDir, { recursive: true, force: true }));
+  const server = await createServer({
+    cacheDir,
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
     server: { host: "127.0.0.1", port: 0 },
   });
@@ -41,12 +148,17 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     await visit("installation.html#design-tokens");
     await page.waitForFunction(() => document.getElementById("design-tokens").getBoundingClientRect().top < innerHeight);
     await assertClearTarget("design-tokens");
+    const outline = page.getByRole("navigation", { name: "On this page", exact: true });
+    const disclosure = outline.locator("summary");
     for (const width of [1440, 1280, 1100, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
+      await page.waitForFunction(() => document.querySelector(".docs-outline-group").open
+        === !matchMedia("(max-width: 1200px)").matches);
       const layout = await page.evaluate(() => {
         const bounds = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
         return {
           sidebar: bounds(".docs-sidebar"), main: bounds(".docs-main"), outline: bounds(".docs-outline-rail"),
+          viewportWidth: document.documentElement.clientWidth,
           overflow: document.documentElement.scrollWidth > innerWidth,
         };
       });
@@ -66,13 +178,49 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
         assert.ok(Math.abs(scrolled.sidebar - scrolled.outline) < 1 &&
           scrolled.outline > scrolled.header, `${width}px both rails stay aligned below the header while scrolling`);
       } else {
-        assert.ok(Math.abs(layout.main.left - layout.outline.left) < 1 &&
-          Math.abs(layout.main.width - layout.outline.width) < 1,
-          `${width}px inline outline shares the article column`);
+        assert.ok(layout.outline.width < 50 && Math.abs(layout.outline.right - layout.viewportWidth) < 1,
+          `${width}px collapsed outline is a right-edge tab`);
+        assert.equal(await outline.locator("ol").isVisible(), false);
+        await page.locator(".docs-topbar a").first().focus();
+        await disclosure.hover();
+        assert.equal(await outline.locator("ol").isVisible(), true, "Hovering the tab reveals its links");
+        await outline.locator("ol a").first().hover();
+        assert.equal(await outline.locator("ol").isVisible(), true, "The revealed panel remains hoverable");
+        await page.mouse.move(0, 0);
+        assert.equal(await outline.locator("ol").isVisible(), false, "Leaving an unpinned panel closes it");
+        if (width > 1000) {
+          await disclosure.hover();
+          const pin = outline.getByRole("button", { name: "Pin page outline", exact: true });
+          assert.equal(await pin.getAttribute("aria-pressed"), "false");
+          await pin.click();
+          assert.equal(await pin.getAttribute("aria-pressed"), "true");
+          await page.mouse.move(0, 0);
+          assert.equal(await outline.locator("ol").isVisible(), true, "The pin button shows the docked sidebar");
+          await outline.locator("ol a").first().click();
+          assert.equal(await outline.locator("ol").isVisible(), true, "Pinned navigation stays open after selecting a section");
+          await pin.click();
+          assert.equal(await outline.locator(".docs-outline-pin").getAttribute("aria-pressed"), "false");
+          await page.mouse.move(0, 0);
+          assert.equal(await outline.locator("ol").isVisible(), false, "Unpinning restores the collapsed tab");
+        }
+        await disclosure.click();
+        await page.mouse.move(0, 0);
+        assert.equal(await outline.locator("ol").isVisible(), true, "Clicking keeps the disclosure open");
+        const panel = await outline.locator("ol").boundingBox();
+        assert.ok(panel.x >= 0 && panel.x + panel.width <= width && panel.y >= 0 &&
+          panel.y + panel.height <= 1000, `${width}px side panel fits the viewport`);
+        assert.equal(await page.locator(".docs-main").evaluate(node => node.getBoundingClientRect().width),
+          layout.main.width, "Opening the side panel does not resize the article");
+        await page.evaluate(() => document.dispatchEvent(new Event("wm-showcase-content")));
+        assert.equal(await outline.locator("details").evaluate(node => node.open), true,
+          "Dynamic heading updates preserve the user's expanded state");
+        await page.keyboard.press("Escape");
+        assert.equal(await outline.locator("ol").isVisible(), false);
+        assert.equal(await disclosure.evaluate(node => node === document.activeElement), true);
       }
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
-    const outline = page.getByRole("navigation", { name: "On this page", exact: true });
+    await outline.locator("ol").waitFor({ state: "visible" });
     const install = outline.getByRole("link", { name: "Install", exact: true });
     await install.focus();
     await page.keyboard.press("Enter");
@@ -152,7 +300,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     await capture("icons-gutter-focused");
     await page.setViewportSize({ width: 1440, height: 1000 });
     await visit("react.html");
-    await outline.locator('a[href="#appearance"]').waitFor();
+    await outline.locator('a[href="#appearance"]').waitFor({ state: "attached" });
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 });
       const indentation = await outline.evaluate(node => {
@@ -217,16 +365,22 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     });
     assert.equal(await outline.locator('a[href="#duplicate-2"]').count(), 0);
     await visit("react.html");
-    await outline.locator('a[href="#appearance"]').waitFor();
+    await outline.locator('a[href="#appearance"]').waitFor({ state: "attached" });
     await capture("react-after");
 
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
+      await outline.locator("ol").waitFor({ state: "hidden" });
       assert.equal(await outline.isVisible(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px document overflow`);
+      await disclosure.focus();
+      await page.keyboard.press("Enter");
+      await outline.locator("ol").waitFor({ state: "visible" });
+      assert.equal(await outline.getByRole("button", { name: "Pin page outline", exact: true }).count(), 0);
       const link = outline.locator('a[href="#html-counterparts"]');
       await link.focus();
       await page.keyboard.press("Enter");
+      assert.equal(await outline.locator("ol").isVisible(), false, "Selecting a fragment closes the compact panel");
       await assertClearTarget("html-counterparts");
       const target = page.locator("#html-counterparts");
       const rect = await target.boundingBox();
@@ -247,6 +401,13 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     await staticLink.focus();
     await staticPage.keyboard.press("Enter");
     assert.equal(new URL(staticPage.url()).hash, "#dark-mode");
+    await staticPage.setViewportSize({ width: 390, height: 844 });
+    const staticDisclosure = staticPage.locator(".docs-outline-label");
+    await staticDisclosure.focus();
+    await staticPage.keyboard.press("Enter");
+    assert.equal(await staticPage.locator(".docs-outline-links").isVisible(), false);
+    await staticPage.keyboard.press("Enter");
+    assert.equal(await staticPage.locator(".docs-outline-links").isVisible(), true);
     await noJS.close();
   } finally {
     await browser?.close();

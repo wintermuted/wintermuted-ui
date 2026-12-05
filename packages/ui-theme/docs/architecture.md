@@ -83,7 +83,13 @@ coverage, size-variant exclusions, and DOM/portal inheritance.
 
 The package being React-free does **not** mean the complete stylesheet is free of global CSS effects. A consumer that wants tokens and selected component styles without the document defaults can choose modular imports and omit `base.css`.
 
-The font token defines a stack; loading CSS does not download fonts. Applications own any web-font assets and font-loading policy.
+The body (`--wm-font-sans`) and code (`--wm-font-mono`) tokens define stacks;
+`--wm-font-heading` is an optional heading override. Its canonical `initial`
+reset leaves native headings inheriting their actual parent's typography,
+including scoped overrides, rather than freezing a root font alias. The exporter
+preserves this reset in `cssResets` metadata alongside the density resets.
+Loading CSS does not download fonts. Applications own web-font assets,
+licenses and font-loading policy.
 
 ### Component styles
 

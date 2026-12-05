@@ -525,6 +525,18 @@ Every sidebar section, including Resources and the nested Layout group, uses a
 native keyboard-accessible disclosure. Getting started starts expanded; the current
 page's section and nested group also open automatically. On page load and when
 opening the mobile menu, only the sidebar scrolls to reveal the selected link.
+With JavaScript, the left-gutter Menu button also collapses and restores the entire
+left sidebar on desktop, reclaiming its article space without changing the right
+outline. Desktop starts expanded and retains its toggle state across viewport
+changes within the page; phones start with the existing closed slide-out.
+When collapsed, a fixed left-edge Menu tab sits below the header, mirroring
+the right-edge outline tab without occupying the header. When expanded, the same
+control moves to the left of Filter pages inside the sticky sidebar header as an icon
+button. The sidebar filter and icon button share a compact 2rem height in both densities.
+Focus follows the control when it moves. The article reserves gutter
+space while collapsed; expanded navigation has no rail button.
+Hidden navigation is inert, and closing it restores any focus inside to Menu.
+Without JavaScript, the navigation remains visible and Menu stays hidden.
 Section headings use distinct, content-specific outline icons, including Layout,
 Resources, Examples, and Blog. These decorative inline SVGs inherit the heading
 color, remain separate from disclosure chevrons, and work without JavaScript or
@@ -574,9 +586,25 @@ reduced-motion preferences disable the flash. This override does not change stan
 CSS also owns the outline rail, wrapping, fragment clearance and responsive
 layout. On desktop the outline and sidebar share the same top padding and
 header-aware sticky offset, keeping them aligned before and after scrolling.
-The native disclosure remains inline on narrow screens, with a bounded
-scrollable list that does not overlay the document. Links use native fragment
-navigation: no scrollspy, scripted scrolling or focus trap is installed.
+At 1200px and below, the outline becomes a fixed right-edge disclosure tab with
+a bounded, scrollable side panel instead of an inline block above the article.
+It automatically collapses on entering this compact layout and expands on
+returning to desktop; manual toggles persist within the same layout breakpoint
+and across dynamic heading updates. Escape closes the compact panel and restores
+focus to its tab; choosing a link closes an unpinned panel. Pointer hover opens the compact
+panel and keeps it available while hovering its links; leaving closes an
+unpinned panel unless keyboard focus is inside it. Clicking the tab keeps the
+disclosure open, while keyboard and touch retain native toggling. From 1001px to
+1200px, a labeled pin icon button docks the outline as a real right-hand sidebar,
+reserving a separate grid column instead of holding the floating panel open.
+Its pressed state reflects docking; selecting a section keeps the sidebar shown.
+In the docked sidebar, the pin sits to the right of the On this page header.
+Unpinning returns to the collapsed side tab. At 1000px and below, the pin control
+is hidden and the outline stays a slide-out so the article is not squeezed.
+Crossing these layout breakpoints resets pinning.
+The native disclosure and
+fragments still work without JavaScript. Links use native fragment navigation:
+no scrollspy, scripted scrolling or focus trap is installed.
 Historical release archives retain their original navigation.
 
 Source checks: `node --test tests/page-outline.test.js tests/showcase.test.js`.
@@ -654,13 +682,68 @@ Import validates the complete document before replacing either appearance;
 unknown/missing tokens, extra fields, unsupported versions and unsafe/out-of-range
 values fail without changing existing drafts. Reset still uses the receiving
 page's computed originals, and contrast guidance is recalculated from imported
-values. CSS export remains changed-only for the selected appearance.
+values. CSS export includes changed tokens for the selected appearance, plus an
+explicit heading stack when needed to preserve the preview after a body-font change.
 
 The **Starter preset** selector offers Wintermuted defaults plus Inventory-inspired
 **Herb**, **Citrus**, **Tomato**, and **Oat** palettes. Selection describes the palette;
 **Apply starter preset** explicitly replaces both appearances, including unfinished
 drafts. Each application starts from this page's original values, not the previous
-preset or edits. Success/danger colors, spacing and radii retain those originals.
+preset or edits. Success/danger colors and spacing retain those originals.
+The **Press** preset takes ink/ivory surfaces, monochrome accents and square
+control/card edges from [Stripe Press](https://stripe.press/cart). Its dark
+appearance follows the reference's black and ivory surface variables; light
+is a companion interpretation. Its typography follows the reference's roles:
+Georgia-based serif headings, Helvetica/Arial body text, and a system monospace
+stack for navigation labels and code. It does not load Stripe's fonts, assets
+or content, and is not a reproduction of its cart.
+The **Press** section in both the Theme menu and playground contains the base
+Press preset and a preset for each of the 21 Stripe Press books inspected on
+2026-12-04. These use the book-detail **Noon** surface/foreground pairs listed
+below, not sampled cover-image colors. The lighter source color becomes the
+light background and the darker one the dark background; their roles reverse
+between appearances. Both source hues remain exact in the background/accent
+border roles. Body text and control borders receive minimal tonal adjustments
+where required for contrast, with derived card surfaces. All book presets retain
+Press typography and square edges; semantic success/danger colors and spacing
+remain the receiving page's defaults. They are companion interpretations, not
+copies of Stripe Press's Morning/Night modes. Theme selectors use the short names
+below; descriptions retain the book titles, and unchanged palette IDs preserve
+saved selections.
+The enhanced footer Theme menu previews each preset's own page background,
+readable primary text color and heading/display font in the current appearance, independently
+of the selected palette or custom font overrides. Hover and keyboard focus use
+the item's foreground outline; the selected item retains its marker. Appearance
+controls and native-select fallbacks keep their existing treatment. Keyboard
+navigation scrolls only the menu, not the article.
+Presets without a dedicated heading font use their own body-font fallback.
+
+| Book reference | Theme name | Source background | Source foreground |
+| --- | --- | --- | --- |
+| [Nomad Letters](https://stripe.press/book/nomad-letters) | Nomad | `#e2e9f0` | `#1c1b19` |
+| [Built to Grow](https://stripe.press/book/built-to-grow) | Grow | `#292432` | `#dbc895` |
+| [Maintenance](https://stripe.press/book/maintenance-part-one) | Maintenance | `#6e665b` | `#dfc78e` |
+| [The Art of Doing Science and Engineering](https://stripe.press/book/the-art-of-doing-science-and-engineering) | Science | `#303328` | `#f9c350` |
+| [The Origins of Efficiency](https://stripe.press/book/origins-of-efficiency) | Efficiency | `#0d121f` | `#d0d1d4` |
+| [Poor Charlie's Almanack](https://stripe.press/book/poor-charlies-almanack) | Almanack | `#18185e` | `#c1b676` |
+| [The Making of Prince of Persia](https://stripe.press/book/the-making-of-prince-of-persia) | Persia | `#2328a0` | `#ef9e40` |
+| [The Scaling Era](https://stripe.press/book/scaling) | Scaling Era | `#e2e2e2` | `#504f4f` |
+| [Boom](https://stripe.press/book/boom) | Boom | `#4d1a28` | `#ebadcb` |
+| [Scaling People](https://stripe.press/book/scaling-people) | Scaling People | `#143199` | `#dee6ff` |
+| [Where Is My Flying Car?](https://stripe.press/book/where-is-my-flying-car) | Flying Car | `#96dced` | `#3d3d3d` |
+| [The Big Score](https://stripe.press/book/the-big-score) | Big Score | `#442c25` | `#e48244` |
+| [Pieces of the Action](https://stripe.press/book/pieces-of-the-action) | Action | `#93935f` | `#333032` |
+| [Working in Public](https://stripe.press/book/working-in-public) | Public | `#ffb55e` | `#0b1743` |
+| [Scientific Freedom](https://stripe.press/book/scientific-freedom) | Scientific Freedom | `#222222` | `#ff4445` |
+| [Get Together](https://stripe.press/book/get-together) | Get Together | `#ff9e5a` | `#452121` |
+| [An Elegant Puzzle](https://stripe.press/book/an-elegant-puzzle) | Elegant Puzzle | `#2f2f2f` | `#dbdbdb` |
+| [The Revolt of the Public](https://stripe.press/book/the-revolt-of-the-public) | Revolt | `#201e8e` | `#f366ff` |
+| [Stubborn Attachments](https://stripe.press/book/stubborn-attachments) | Stubborn Attachments | `#ffa6a6` | `#222222` |
+| [The Dream Machine](https://stripe.press/book/the-dream-machine) | Dream Machine | `#e2e9f0` | `#222222` |
+| [High Growth Handbook](https://stripe.press/book/high-growth-handbook) | High Growth | `#353f54` | `#0aeb9a` |
+
+Inventory-inspired presets retain the original radii; Press explicitly sets
+the editable control and card radii to zero in both appearances.
 Control-boundary colors are adapted for the playground's named 3:1 contrast pairs;
 all named text/boundary checks are covered for both appearances of each alternative.
 This limited check is not full accessibility certification or a pixel-identical
@@ -668,13 +751,54 @@ Inventory theme. The preview remains isolated, Reset keeps its original meaning,
 and every starter can be edited, exported, imported and shared in the same format.
 These are private showcase examples, not new public package themes or token modes.
 
-The version 1 format is
-`{ "schemaVersion": 1, "format": "wintermuted-theme-preset", "themes": { "light": { ... }, "dark": { ... } } }`,
+Every shared showcase page (Home, Docs, Examples, Blog, About and React references)
+also has a sticky **Theme** footer with an **Appearance** control for Auto/Light/Dark.
+React-owned pages portal their control from the existing provider into the same
+footer; the header no longer contains an appearance toggle. Routine palette
+status text is omitted, while storage failures remain visible.
+The footer's **Density** control switches between **Comfortable** (the initial
+choice) and **Compact**, applying the theme's existing `data-density` tokens.
+It restores before CSS, persists independently under
+`wm-showcase-theme:palette:density`, and synchronizes across tabs. Choosing
+Comfortable clears the saved override. Local density scopes and standalone
+previews remain independent; storage failures are reported visibly.
+Theme and Density use the same compact pill trigger and keyboard-accessible popover menu as
+the classic Appearance control, with a native select fallback in older browsers.
+Shared footer styles and initialization
+use versioned asset URLs so navigation does not retain pre-footer cached assets. Choose
+Wintermuted defaults, Press, any named book, Herb, Citrus, Tomato or Oat to apply that palette
+to the document without changing the existing Auto/Light/Dark preference.
+The palette uses a separate `wm-showcase-theme:palette` storage key, restores
+before styles load, and synchronizes between tabs. Selecting defaults removes
+the override. Storage failures are reported in the footer and console.
+Root-scoped palette rules are generated from the same starter presets; there
+is no second palette catalog. Standalone previews remain isolated, and
+explicitly themed examples keep their local overrides. The footer stays at the
+viewport bottom while scrolling and retains its space in document flow, so it
+does not cover the end of the document.
+
+The footer's **Fonts** disclosure offers built-in stack suggestions and custom
+body, heading and code stacks. Changes commit on blur/change, apply across pages,
+and persist separately under `wm-showcase-theme:palette:fonts`; explicit font
+choices override the selected palette. **Use palette fonts** clears those
+choices. Invalid drafts keep the last valid stack and show an error. The Theme
+Playground exposes the same three roles in its isolated preview, CSS export
+and portable presets. Neither surface downloads fonts: custom faces must already
+be installed or loaded by the application. Names are limited to 512 characters
+per stack; functions, escapes and arbitrary CSS declarations are rejected.
+
+The version 2 format is
+`{ "schemaVersion": 2, "format": "wintermuted-theme-preset", "themes": { "light": { ... }, "dark": { ... } } }`,
 with exactly the curated CSS-property names in each appearance. JSON text is
 limited to 16,384 characters; uploaded JSON files are additionally limited to
 16 KB. Values use the same hex/length restrictions as the editor, never arbitrary
 CSS. Paste JSON as a manual alternative to file import; downloaded JSON and
 generated share links remain selectable when clipboard access fails.
+Version 1 color/shape presets and links remain importable with their original
+exact token set; the three font roles use the receiving page's original defaults.
+New exports use version 2 and include all font roles.
+CSS exports also pin the preview's heading stack when a body-font change would
+otherwise change the theme's inherited heading fallback.
 
 Shared fragments load after the preview initializes, and changing a preset
 fragment imports it again. Opening a share link replaces both in-memory drafts;

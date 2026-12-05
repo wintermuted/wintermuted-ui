@@ -116,7 +116,7 @@ export function designTokenFiles(css = readFileSync(new URL("styles/tokens.css",
     const tokens = {};
     for (const [property, value] of declarations) {
       if (value === "initial") {
-        assert.ok(mode.density === "default", `Unsupported reset outside default density: ${property}`);
+        assert.ok(mode.density === "default" || property === "--wm-font-heading", `Unsupported reset outside default density: ${property}`);
         cssResets[property] = value;
       } else {
         tokens[property.slice("--wm-".length)] = token(property, value);

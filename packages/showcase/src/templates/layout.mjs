@@ -1,6 +1,9 @@
 import { navigationIcons } from "../navigation-icons.mjs";
 import { JSDOM } from "jsdom";
 import { updatePageOutline } from "../examples/page-outline.js";
+import { starterPresetGroups, starterPresets } from "../examples/theme-playground-presets.js";
+import { fontRoles, fontStacks, fontStackLimit, fontStackPattern } from "../examples/theme-fonts.js";
+import { designTokenFiles } from "../../../../scripts/export-design-tokens.mjs";
 
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
@@ -92,24 +95,84 @@ export function validateSite(site, sourceFiles) {
   return pages;
 }
 
+function renderPaletteStyles() {
+  const defaults = designTokenFiles();
+  const roots = starterPresets.filter(preset => preset.id !== "original").flatMap(preset =>
+    ["light", "dark"].map(theme => `:root[data-site-palette="${preset.id}"][data-theme="${theme}"] {\n${Object.entries(preset.themes[theme]).map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}`)
+  );
+  const previews = ["light", "dark"].flatMap(theme => {
+    const { wm } = JSON.parse(defaults.get(`${theme}.tokens.json`));
+    const properties = [
+      ["--docs-palette-bg", "--wm-color-bg"],
+      ["--docs-palette-text", "--wm-color-text"],
+    ];
+    return starterPresets.map(preset => {
+      const heading = preset.themes[theme]["--wm-font-heading"] ?? wm["font-heading"]?.$extensions["io.github.wintermuted"].cssValue;
+      const font = heading && heading !== "initial" ? heading
+        : preset.themes[theme]["--wm-font-sans"] ?? wm["font-sans"].$extensions["io.github.wintermuted"].cssValue;
+      return `[data-theme="${theme}"] #site-palette-menu [data-value="${preset.id}"] {\n${properties.map(([name, token]) =>
+        `  ${name}: ${preset.themes[theme][token] ?? wm[token.slice(5)].$extensions["io.github.wintermuted"].cssValue};`
+      ).join("\n")}\n  --docs-palette-font: ${font};\n}`;
+    });
+  });
+  return [...roots, ...previews].join("\n");
+}
+
 function renderHead(site, page, profile) {
   return [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `<title>${escapeHtml(page.title ?? `${page.label} | ${site.title}`)}</title>`,
+    profile.runtime ? `<script src="/site-palette.js?v=3" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
     profile.fonts ? [
       '<link rel="preconnect" href="https://fonts.googleapis.com" />',
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />',
     ].join("\n") : "",
     '<link rel="stylesheet" href="/styles/theme.css" />',
-    '<link rel="stylesheet" href="/styles/showcase.css?v=24" />',
+    profile.runtime ? `<style data-site-palettes>${renderPaletteStyles()}</style>` : "",
+    '<link rel="stylesheet" href="/styles/showcase.css?v=40" />',
     profile.runtime ? '<link rel="stylesheet" href="/styles/docs-search.css" />' : "",
     profile.favicon ? [
       '<link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />',
       '<link rel="apple-touch-icon" href="/logo.png" />',
     ].join("\n") : "",
   ].filter(Boolean).join("\n    ");
+}
+
+function renderFooter(page) {
+  return `<footer class="docs-site-footer" aria-label="Showcase theme settings">
+      <div class="docs-footer-control">
+        <label for="site-palette">Theme</label>
+        <select id="site-palette" class="docs-topbar-toggle" aria-describedby="site-palette-status" disabled>${starterPresetGroups.map(group => {
+          const options = group.presets.map(preset => `<option value="${escapeHtml(preset.id)}">${escapeHtml(preset.label)}</option>`).join("");
+          return group.label ? `<optgroup label="${escapeHtml(group.label)}">${options}</optgroup>` : options;
+        }).join("")}</select>
+      </div>
+      ${page.themeOwner === "react" ? '<div id="site-appearance" class="docs-footer-appearance"></div>' : `<div class="docs-footer-control">
+        <label for="site-appearance-select">Appearance</label>
+        <select id="site-appearance-select" class="docs-topbar-toggle" data-theme-select disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </div>`}
+      <div class="docs-footer-control">
+        <label for="site-density">Density</label>
+        <select id="site-density" class="docs-topbar-toggle" aria-describedby="site-density-status" disabled><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+      </div>
+      <p id="site-density-status" role="status" aria-live="polite" hidden></p>
+      <p id="site-palette-status" role="status" aria-live="polite" hidden></p>
+      <details class="docs-footer-fonts">
+        <summary>Fonts</summary>
+        <div class="docs-footer-font-panel">
+          <p id="site-font-hint">Choose a suggested stack or enter font-family names. Leave blank to follow the palette. Fonts must be installed or loaded by your application.</p>
+          <datalist id="site-font-stacks">${fontStacks.map(stack => `<option value="${escapeHtml(stack.value)}">${escapeHtml(stack.label)}</option>`).join("")}</datalist>
+          ${fontRoles.map(role => `<label for="site-${role.name.slice(5)}">${escapeHtml(role.label)}</label>
+          <input id="site-${role.name.slice(5)}" data-site-font="${role.name}" class="wm-input" list="site-font-stacks" maxlength="${fontStackLimit}" placeholder="From selected palette" aria-describedby="site-font-hint site-${role.name.slice(5)}-error" spellcheck="false" disabled>
+          <p id="site-${role.name.slice(5)}-error" class="docs-font-error"></p>`).join("")}
+          <button id="site-font-reset" type="button" class="wm-btn wm-btn-secondary" disabled>Use palette fonts</button>
+          <p id="site-font-status" role="status" aria-live="polite">Enable JavaScript to change fonts.</p>
+        </div>
+      </details>
+      <a href="./theme-playground.html">Customize</a>
+    </footer>`;
 }
 
 function renderNavigationIcon(icon, className) {
@@ -203,7 +266,6 @@ function renderDocsOpen(site, page, pages) {
   const currentLabel = currentItem ? (typeof currentItem === "string" ? page.label : currentItem.label ?? page.label) : "";
   return `<header class="docs-topbar docs-topbar-global${home ? " docs-topbar-home" : ""}" data-site-repository="${escapeHtml(site.repository)}" data-site-theme-key="${escapeHtml(site.themeStorageKey)}" data-site-theme-owner="${reactTheme ? "react" : "classic"}">
       <div class="docs-topbar-inner">
-        <button class="docs-topbar-menu" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span></button>
         <a class="docs-topbar-brand" href="./index.html" aria-label="${escapeHtml(site.brand)}"><img class="docs-topbar-brand-icon" src="/wintermuted-ui.svg" alt="" width="28" height="28" aria-hidden="true" /><span>${escapeHtml(site.brand)}</span></a>
         <nav class="docs-site-nav" aria-label="Site navigation">${[
           ["docs", "Docs", "docs.html"], ["examples", "Examples", "examples.html"], ["blog", "Blog", "blog.html"],
@@ -226,17 +288,18 @@ function renderDocsOpen(site, page, pages) {
           </details>`}
           <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
           <a class="docs-topbar-github" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${reactTheme ? "GitHub" : '<i data-lucide="github" aria-hidden="true"></i>'}</a>
-          ${reactTheme ? "" : '<select class="docs-topbar-toggle" data-theme-select aria-label="Theme" disabled><option value="system">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>'}
         </div>
       </div>
     </header>
     ${page.file === "search.html" ? "" : renderSearch()}
+    ${home ? "" : '<button class="docs-sidebar-toggle" type="button" data-docs-sidebar-toggle aria-label="Toggle page navigation" aria-expanded="false" aria-controls="docs-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span>Menu</span></button>'}
     <div class="docs-shell${home ? " docs-shell-home" : ""}">
       ${home ? "" : `<aside id="docs-sidebar" class="docs-sidebar wm-card card">
+        <div class="docs-sidebar-header">
         <div class="docs-nav-filter" hidden>
           <input id="docs-nav-query" class="wm-input" type="search" placeholder="Filter pages" aria-label="Filter pages" aria-controls="docs-page-navigation" />
           <p class="docs-nav-filter-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>${renderNavigation(site, page, pages)}</aside>`}`;
+        </div></div>${renderNavigation(site, page, pages)}</aside>`}`;
 }
 
 export function renderPage(html, file, site) {
@@ -249,14 +312,14 @@ export function renderPage(html, file, site) {
     head: renderHead(site, page, profile),
     vendors: "",
     scripts: [
-      profile.runtime ? '<script src="/showcase.js?v=17"></script>' : "",
+      profile.runtime ? '<script src="/showcase.js?v=26"></script>' : "",
       profile.icons || profile.prism ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
     <script type="module" src="/examples/runtime-integrations.ts"></script>` : "",
       profile.runtime ? '<script type="module" src="/examples/docs-versions.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/docs-search.js"></script>' : "",
       profile.runtime ? '<script type="module" src="/examples/page-outline.js"></script>' : "",
     ].filter(Boolean).join("\n    "),
-    ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": "</div>" } : {}),
+    ...(docs ? { "docs-open": renderDocsOpen(site, page, pages), "docs-close": `</div>${renderFooter(page)}` } : {}),
   };
   for (const [slot, markup] of Object.entries(slots)) {
     const marker = `<!-- site:${slot} -->`;

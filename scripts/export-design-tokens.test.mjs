@@ -59,6 +59,9 @@ test("dimensions retain rem/px, font stacks retain order, and shadows are DTCG c
   assert.deepEqual(wm["font-sans"].$value, [
     "Inter", "Sohne", "Söhne", "system-ui", "-apple-system", "Segoe UI", "helvetica", "arial", "sans-serif",
   ]);
+  assert.equal(wm["font-heading"], undefined);
+  assert.equal(metadata(documents(css).get("light.tokens.json")).cssResets["--wm-font-heading"], "initial");
+  assert.deepEqual(wm["font-mono"].$value, ["SF Mono", "Fira Code", "Cascadia Code", "Menlo", "monospace"]);
   assert.equal(wm["layer-popup"].$type, "number");
   assert.equal(wm["layer-popup"].$value, 20);
   assert.equal(wm["shadow-soft"].$type, "shadow");

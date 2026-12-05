@@ -1,4 +1,75 @@
-import { importPreset, tokens } from "./theme-playground-model.js";
+import { contrastRatio, importPreset, tokens } from "./theme-playground-model.js";
+import { fontStacks } from "./theme-fonts.js";
+
+// Book-detail "Noon" surface/foreground pairs inspected on Stripe Press, 2026-12-04.
+export const pressBookPalettes = [
+  ["nomad-letters", "Nomad Letters", "Nomad", "#e2e9f0", "#1c1b19"],
+  ["built-to-grow", "Built to Grow", "Grow", "#292432", "#dbc895"],
+  ["maintenance-part-one", "Maintenance", "Maintenance", "#6e665b", "#dfc78e"],
+  ["the-art-of-doing-science-and-engineering", "The Art of Doing Science and Engineering", "Science", "#303328", "#f9c350"],
+  ["origins-of-efficiency", "The Origins of Efficiency", "Efficiency", "#0d121f", "#d0d1d4"],
+  ["poor-charlies-almanack", "Poor Charlie's Almanack", "Almanack", "#18185e", "#c1b676"],
+  ["the-making-of-prince-of-persia", "The Making of Prince of Persia", "Persia", "#2328a0", "#ef9e40"],
+  ["scaling", "The Scaling Era", "Scaling Era", "#e2e2e2", "#504f4f"],
+  ["boom", "Boom", "Boom", "#4d1a28", "#ebadcb"],
+  ["scaling-people", "Scaling People", "Scaling People", "#143199", "#dee6ff"],
+  ["where-is-my-flying-car", "Where Is My Flying Car?", "Flying Car", "#96dced", "#3d3d3d"],
+  ["the-big-score", "The Big Score", "Big Score", "#442c25", "#e48244"],
+  ["pieces-of-the-action", "Pieces of the Action", "Action", "#93935f", "#333032"],
+  ["working-in-public", "Working in Public", "Public", "#ffb55e", "#0b1743"],
+  ["scientific-freedom", "Scientific Freedom", "Scientific Freedom", "#222222", "#ff4445"],
+  ["get-together", "Get Together", "Get Together", "#ff9e5a", "#452121"],
+  ["an-elegant-puzzle", "An Elegant Puzzle", "Elegant Puzzle", "#2f2f2f", "#dbdbdb"],
+  ["the-revolt-of-the-public", "The Revolt of the Public", "Revolt", "#201e8e", "#f366ff"],
+  ["stubborn-attachments", "Stubborn Attachments", "Stubborn Attachments", "#ffa6a6", "#222222"],
+  ["the-dream-machine", "The Dream Machine", "Dream Machine", "#e2e9f0", "#222222"],
+  ["high-growth-handbook", "High Growth Handbook", "High Growth", "#353f54", "#0aeb9a"],
+].map(([slug, title, label, background, foreground]) => ({
+  slug, title, label, background, foreground, url: `https://stripe.press/book/${slug}`,
+}));
+
+function mixColor(from, to, amount) {
+  const channels = color => color.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
+  const a = channels(from), b = channels(to);
+  return `#${a.map((channel, index) => Math.round(channel + (b[index] - channel) * amount).toString(16).padStart(2, "0")).join("")}`;
+}
+
+function readableColor(color, backgrounds, minimum) {
+  const worstRatio = candidate => Math.min(...backgrounds.map(background => contrastRatio(candidate, background)));
+  const target = worstRatio("#000000") > worstRatio("#ffffff") ? "#000000" : "#ffffff";
+  for (let step = 0; step <= 100; step += 1) {
+    const candidate = mixColor(color, target, step / 100);
+    if (worstRatio(candidate) >= minimum) return candidate;
+  }
+  throw new Error(`Cannot derive ${minimum}:1 contrast for ${color} on ${backgrounds.join(", ")}.`);
+}
+
+function bookTheme(background, foreground) {
+  const solid = mixColor(background, foreground, 0.04);
+  const muted = mixColor(background, foreground, 0.07);
+  const strong = mixColor(background, foreground, 0.1);
+  const surfaces = [background, solid, muted, strong];
+  const accentSoft = mixColor(background, foreground, 0.08);
+  return {
+    "--wm-color-bg": background,
+    "--wm-color-surface-solid": solid,
+    "--wm-color-surface-muted": muted,
+    "--wm-color-surface-strong": strong,
+    "--wm-color-text": readableColor(foreground, surfaces, 4.5),
+    "--wm-color-text-secondary": readableColor(mixColor(foreground, background, 0.05), surfaces, 4.5),
+    "--wm-color-text-muted": readableColor(mixColor(foreground, background, 0.18), [background], 4.5),
+    "--wm-color-border": mixColor(background, foreground, 0.25),
+    "--wm-color-border-strong": readableColor(mixColor(foreground, background, 0.4), [background, solid], 3),
+    "--wm-color-accent": readableColor(foreground, [background, solid, accentSoft], 4.5),
+    "--wm-color-accent-soft": accentSoft,
+    "--wm-color-accent-border": foreground,
+    "--wm-radius-xs": "0",
+    "--wm-radius-md": "0",
+    "--wm-font-sans": fontStacks[1].value,
+    "--wm-font-heading": fontStacks[2].value,
+    "--wm-font-mono": fontStacks[3].value,
+  };
+}
 
 export const starterPresets = [
   {
@@ -6,6 +77,60 @@ export const starterPresets = [
     description: "The original neutral surfaces and blue accents from this documentation copy.",
     themes: { light: {}, dark: {} },
   },
+  {
+    id: "press", label: "Press", group: "Press",
+    description: "Stripe Press-inspired ink and ivory, serif headings, clean sans body text and monospace labels. Uses local fallback fonts, not Stripe's font files.",
+    themes: {
+      light: {
+        "--wm-color-bg": "#f7f7ef",
+        "--wm-color-surface-solid": "#fffff8",
+        "--wm-color-surface-muted": "#eeeee5",
+        "--wm-color-surface-strong": "#deded3",
+        "--wm-color-text": "#171714",
+        "--wm-color-text-secondary": "#41413b",
+        "--wm-color-text-muted": "#64645b",
+        "--wm-color-border": "#c4c4b9",
+        "--wm-color-border-strong": "#858579",
+        "--wm-color-accent": "#171714",
+        "--wm-color-accent-soft": "#e5e5da",
+        "--wm-color-accent-border": "#858579",
+        "--wm-radius-xs": "0",
+        "--wm-radius-md": "0",
+        "--wm-font-sans": fontStacks[1].value,
+        "--wm-font-heading": fontStacks[2].value,
+        "--wm-font-mono": fontStacks[3].value,
+      },
+      dark: {
+        "--wm-color-bg": "#000000",
+        "--wm-color-surface-solid": "#10100e",
+        "--wm-color-surface-muted": "#191916",
+        "--wm-color-surface-strong": "#292925",
+        "--wm-color-text": "#f7f7ef",
+        "--wm-color-text-secondary": "#d4d4cc",
+        "--wm-color-text-muted": "#c1c1ba",
+        "--wm-color-border": "#565654",
+        "--wm-color-border-strong": "#808078",
+        "--wm-color-accent": "#f7f7ef",
+        "--wm-color-accent-soft": "#292925",
+        "--wm-color-accent-border": "#808078",
+        "--wm-radius-xs": "0",
+        "--wm-radius-md": "0",
+        "--wm-font-sans": fontStacks[1].value,
+        "--wm-font-heading": fontStacks[2].value,
+        "--wm-font-mono": fontStacks[3].value,
+      },
+    },
+  },
+  ...pressBookPalettes.map(reference => {
+    const { background, foreground } = reference;
+    const [light, dark] = contrastRatio(background, "#000000") > contrastRatio(foreground, "#000000")
+      ? [background, foreground] : [foreground, background];
+    return {
+      id: `press-${reference.slug}`, label: reference.label, group: "Press", reference,
+      description: `Stripe Press's ${reference.title} color pair (${background} / ${foreground}), reversed between light and dark with contrast-adjusted text and borders.`,
+      themes: { light: bookTheme(light, dark), dark: bookTheme(dark, light) },
+    };
+  }),
   {
     id: "herb", label: "Herb",
     description: "Fresh green surfaces with leafy accents and a deep forest dark appearance.",
@@ -144,6 +269,16 @@ export const starterPresets = [
   },
 ];
 
+export const starterPresetGroups = starterPresets.reduce((groups, preset) => {
+  let group = groups.at(-1);
+  if (!group || group.label !== preset.group) {
+    group = { label: preset.group, presets: [] };
+    groups.push(group);
+  }
+  group.presets.push(preset);
+  return groups;
+}, []);
+
 export function applyStarterPreset(state, id) {
   const preset = starterPresets.find(item => item.id === id);
   if (!preset) throw new Error("Choose an available starter preset.");
@@ -152,5 +287,5 @@ export function applyStarterPreset(state, id) {
       token.name, preset.themes[theme][token.name] ?? state[theme][token.name].original,
     ])),
   ]));
-  return importPreset(state, JSON.stringify({ schemaVersion: 1, format: "wintermuted-theme-preset", themes }));
+  return importPreset(state, JSON.stringify({ schemaVersion: 2, format: "wintermuted-theme-preset", themes }));
 }
