@@ -63,7 +63,9 @@ function attribute(element, name) {
   return value?.type === "JSXExpressionContainer" ? value.expression : value ?? { type: "BooleanLiteral", value: true };
 }
 
-function text(element) {
+function text(element, control) {
+  if (element.children.some(child => child !== control && child.type !== "JSXText" &&
+      !(child.type === "JSXExpressionContainer" && child.expression.type === "StringLiteral"))) return undefined;
   return element.children.map(child => child.type === "JSXText" ? child.value
     : child.type === "JSXExpressionContainer" && child.expression.type === "StringLiteral" ? child.expression.value : "").join("").trim();
 }
@@ -73,6 +75,20 @@ function literal(node) {
   if (node?.type === "ArrayExpression") return node.elements.every(literal);
   if (node?.type === "ObjectExpression") return node.properties.every(prop => prop.type === "ObjectProperty" && !prop.computed && literal(prop.value));
   return false;
+}
+
+function result(taskId, findings) {
+  const manualReview = findings.some(finding => finding.check === "unsupported");
+  // Inconclusive prerequisites cannot establish downstream contract defects.
+  const supportedFindings = manualReview
+    ? findings.filter(finding => !["accessible-name", "controlled-state", "task-contract"].includes(finding.check))
+    : findings;
+  return {
+    taskId,
+    staticChecksPassed: supportedFindings.length === 0,
+    outcome: manualReview ? "manual-review" : supportedFindings.length ? "static-findings" : "supported-static-pass",
+    findings: supportedFindings,
+  };
 }
 
 // Parse only: candidate imports, callbacks, and JSX are never loaded or executed.
@@ -86,7 +102,7 @@ export function evaluate(taskId, candidate) {
     program = syntax(candidate);
   } catch (error) {
     if (error.code !== "BABEL_PARSER_SYNTAX_ERROR") throw error;
-    return { taskId, staticChecksPassed: false, findings: [{ check: "syntax", message: error.message }] };
+    return result(taskId, [{ check: "syntax", message: error.message }]);
   }
   const imports = new Map();
   let css = false;
@@ -109,28 +125,50 @@ export function evaluate(taskId, candidate) {
     }
     for (const specifier of node.specifiers) {
       if (node.importKind !== "type" && specifier.importKind !== "type") {
-        imports.set(specifier.local.name, { path, name: specifier.imported?.name });
+        imports.set(specifier.local.name, { path, name: specifier.imported?.name, kind: specifier.type });
       }
     }
   }
   if (!css) fail("css", "Load the aggregate theme with a side-effect root or index.css import. Modular CSS needs manual dependency review.");
+  const values = new Map();
+  const bindings = new Set(imports.keys());
+  const bind = id => {
+    if (id?.type === "ArrayPattern") {
+      id.elements.forEach(bind);
+    } else if (id?.type === "Identifier") {
+      if (bindings.has(id.name)) fail("unsupported", `Ambiguous or shadowed binding: ${id.name}`);
+      bindings.add(id.name);
+    }
+  };
   const functions = [];
   for (const node of program.body) {
     const declaration = node.type.startsWith("Export") ? node.declaration : node;
     if (declaration?.type === "FunctionDeclaration" && node.type.startsWith("Export")) functions.push(declaration);
-    else if (node.type !== "ImportDeclaration" && !["TSTypeAliasDeclaration", "TSInterfaceDeclaration"].includes(declaration?.type)) {
-      fail("unsupported", "Use one exported function with local state and a direct JSX return; other top-level code needs manual review.");
+    else if (declaration?.type === "VariableDeclaration" && declaration.kind === "const") {
+      for (const item of declaration.declarations) {
+        if (item.id.type === "Identifier" && literal(item.init)) values.set(item.id.name, item.init);
+        else fail("unsupported", "Top-level constants must have literal initializers; computed or imported values need manual review.");
+        bind(item.id);
+      }
+    } else if (node.type !== "ImportDeclaration" && !["TSTypeAliasDeclaration", "TSInterfaceDeclaration"].includes(declaration?.type)) {
+      fail("unsupported", "Use one exported function, literal constants and a direct JSX return; other top-level code needs manual review.");
     }
   }
   if (functions.length !== 1) {
     fail("unsupported", "Exactly one exported function component is required by this evaluator.");
-    return { taskId, staticChecksPassed: false, findings };
+    return result(taskId, findings);
   }
   const fn = functions[0];
   if (fn.params.length || fn.async || fn.generator) fail("unsupported", "Component parameters, async functions, and generators need manual review.");
   const states = new Map();
-  const values = new Map();
-  const bindings = new Set(imports.keys());
+  bind(fn.id);
+  const hook = (callee, name) => {
+    if (callee?.type === "Identifier") return imports.get(callee.name)?.path === "react" && imports.get(callee.name)?.name === name;
+    const imported = imports.get(callee?.object?.name);
+    return callee?.type === "MemberExpression" && !callee.computed && callee.object.type === "Identifier" &&
+      callee.property.name === name && imported?.path === "react" &&
+      ["ImportDefaultSpecifier", "ImportNamespaceSpecifier"].includes(imported.kind);
+  };
   const returns = [];
   for (const statement of fn.body.body) {
     if (statement.type === "ReturnStatement") {
@@ -145,20 +183,19 @@ export function evaluate(taskId, candidate) {
       const init = declaration.init;
       if (declaration.id.type === "ArrayPattern" && declaration.id.elements.length === 2 &&
           declaration.id.elements.every(node => node?.type === "Identifier") &&
-          init?.type === "CallExpression" && imports.get(init.callee.name)?.path === "react" &&
-          imports.get(init.callee.name)?.name === "useState" && init.arguments.length === 1 && literal(init.arguments[0])) {
+          init?.type === "CallExpression" && hook(init.callee, "useState") &&
+          init.arguments.length === 1 && literal(init.arguments[0])) {
         const [state, setter] = declaration.id.elements;
         states.set(state.name, { setter: setter.name, initial: init.arguments[0] });
       } else if (declaration.id.type === "Identifier" && literal(init)) {
         values.set(declaration.id.name, init);
+      } else if (declaration.id.type === "Identifier" && init?.type === "CallExpression" &&
+          hook(init.callee, "useId") && init.arguments.length === 0) {
+        values.set(declaration.id.name, { type: "GeneratedId", value: declaration.id.name });
       } else {
-        fail("unsupported", "State must use imported useState with a literal initializer; other const declarations must be literals.");
+        fail("unsupported", "Const declarations must be literals, React useState with literal initialization, or React useId without arguments.");
       }
-      walk(declaration.id, node => {
-        if (node.type !== "Identifier") return;
-        if (bindings.has(node.name)) fail("unsupported", `Ambiguous or shadowed binding: ${node.name}`);
-        bindings.add(node.name);
-      });
+      bind(declaration.id);
     }
   }
   if (returns.length !== 1 || !["JSXElement", "JSXFragment"].includes(returns[0]?.type)) {
@@ -177,18 +214,60 @@ export function evaluate(taskId, candidate) {
     }
   });
   const controls = elements.filter(element => imports.get(element.openingElement.name.name)?.name === task.component);
+  const resolveValue = node => node?.type === "Identifier" ? values.get(node.name) : node;
+  const fieldGroup = element => elements.find(item => imports.get(item.openingElement.name.name)?.path === "@wintermuted/ui-react" &&
+    imports.get(item.openingElement.name.name)?.name === "FieldGroup" && item.children.includes(element));
+  const controlId = element => {
+    const group = fieldGroup(element);
+    const supplied = attribute(group ?? element, "htmlFor");
+    if (group && supplied) return resolveValue(supplied);
+    const adapter = imports.get(element.openingElement.name.name)?.name === "MultiSelect";
+    const id = group || adapter ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id");
+    return resolveValue(id);
+  };
+  const sameId = (left, right) => ["StringLiteral", "GeneratedId"].includes(left?.type) &&
+    left.type === right?.type && left.value === right.value;
+  for (const group of elements.filter(item => imports.get(item.openingElement.name.name)?.path === "@wintermuted/ui-react" &&
+      imports.get(item.openingElement.name.name)?.name === "FieldGroup")) {
+    const children = group.children.filter(child => child.type !== "JSXText" || child.value.trim());
+    if (children.length !== 1 || !controls.includes(children[0]) ||
+        (attribute(group, "labelMode") && resolveValue(attribute(group, "labelMode"))?.value !== "control") ||
+        resolveValue(attribute(group, "htmlFor"))?.value === "" ||
+        resolveValue(attribute(group, "label"))?.type !== "StringLiteral") {
+      fail("unsupported", "FieldGroup needs one direct control, a literal label and control label mode; other composition needs manual review.");
+    }
+  }
   if (controls.length !== 1) fail("package-selection", `Render exactly one ${task.component} from ${task.package}.`);
   for (const element of controls) {
     const imported = imports.get(element.openingElement.name.name);
     if (imported.path !== task.package) fail("package-selection", `${task.component} belongs to ${task.package}, not ${imported.path}.`);
-    const id = task.component === "MultiSelect" ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id");
-    const named = attribute(element, "aria-label")?.value === task.label ||
-      (id?.type === "StringLiteral" && elements.filter(item => attribute(item, "id")?.value === id.value || attribute(item, "inputId")?.value === id.value).length === 1 &&
-        elements.some(item => item.openingElement.name.name === "label" && attribute(item, "htmlFor")?.value === id.value && text(item) === task.label)) ||
-      (task.component !== "MultiSelect" && elements.some(item => item.openingElement.name.name === "label" && text(item) === task.label && item.children.includes(element)));
-    if (!named) fail("accessible-name", `Provide the static name "${task.label}" via aria-label or an associated label.`);
+    const group = fieldGroup(element);
+    const id = group ? controlId(element) : resolveValue(task.component === "MultiSelect"
+      ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id"));
+    const uniqueId = !id || elements.filter(item => sameId(id, controlId(item))).length === 1;
+    const ariaLabel = attribute(element, "aria-label");
+    if (ariaLabel && resolveValue(ariaLabel)?.type !== "StringLiteral") fail("unsupported", "Computed accessible names need manual review.");
+    if ((attribute(element, "id") || ((group || task.component === "MultiSelect") && attribute(element, "inputId")) ||
+        (group && attribute(group, "htmlFor"))) &&
+        !["StringLiteral", "GeneratedId"].includes(id?.type)) fail("unsupported", "Unresolved control IDs need manual review.");
+    for (const label of elements.filter(item => item.openingElement.name.name === "label")) {
+      if ((attribute(label, "htmlFor") && !["StringLiteral", "GeneratedId"].includes(resolveValue(attribute(label, "htmlFor"))?.type)) ||
+          text(label, element) === undefined) fail("unsupported", "Computed label associations or text need manual review.");
+    }
+    const named = ariaLabel ? resolveValue(ariaLabel)?.value === task.label :
+      (group && uniqueId && resolveValue(attribute(group, "label"))?.value === task.label) ||
+      (uniqueId && elements.some(item => item.openingElement.name.name === "label" &&
+        sameId(resolveValue(attribute(item, "htmlFor")), id) && text(item) === task.label)) ||
+      (task.component !== "MultiSelect" && elements.some(item => item.openingElement.name.name === "label" && text(item, element) === task.label && item.children.includes(element)));
+    if (!named) fail("accessible-name", `Provide the static name "${task.label}" via aria-label, an associated label or supported FieldGroup composition.`);
     const state = states.get(attribute(element, "value")?.name);
+    const valueBinding = attribute(element, "value");
+    if (valueBinding && !state && !(literal(valueBinding) ||
+        (valueBinding.type === "Identifier" && values.has(valueBinding.name)))) {
+      fail("unsupported", "Unresolved controlled value needs manual review.");
+    }
     const callback = attribute(element, "onChange");
+    if (callback?.type === "Identifier" && !bindings.has(callback.name)) fail("unsupported", "Unresolved change handler needs manual review.");
     let wired = callback?.type === "Identifier" && callback.name === state?.setter && task.component === "MultiSelect";
     if (callback?.type === "ArrowFunctionExpression" && callback.params.length === 1 && callback.params[0].type === "Identifier") {
       let body = callback.body;
@@ -206,7 +285,6 @@ export function evaluate(taskId, candidate) {
     }
     if (!state || !wired) fail("controlled-state", "value must reference local useState and onChange must update that same state with the native event value or adapter selection.");
     const initial = state?.initial;
-    const resolveValue = node => node?.type === "Identifier" ? values.get(node.name) : node;
     for (const name of ["disabled", "readOnly", "isDisabled", "isMulti", "isSearchable", "multiple", "type"]) {
       const supplied = attribute(element, name);
       const value = resolveValue(supplied);
@@ -223,13 +301,19 @@ export function evaluate(taskId, candidate) {
     }
     if (task.component === "Select") {
       const options = element.children.filter(child => child.type === "JSXElement" && child.openingElement.name.name === "option");
+      if (element.children.some(child => child.type === "JSXExpressionContainer" && child.expression.type !== "JSXEmptyExpression") ||
+          options.some(option => text(option) === undefined || !literal(attribute(option, "value")))) {
+        fail("unsupported", "Computed native options need manual review.");
+      }
       if (initial?.type !== "StringLiteral" || initial.value !== "open" || resolveValue(attribute(element, "multiple"))?.value === true ||
           !["Open", "Closed"].every(label => options.some(option => text(option) === label && attribute(option, "value")?.value === label.toLowerCase()))) {
         fail("task-contract", "Native Select needs Open/open and Closed/closed options and initial value open.");
       }
     }
     if (task.component === "MultiSelect") {
-      const options = resolveValue(attribute(element, "options"));
+      const suppliedOptions = attribute(element, "options");
+      const options = resolveValue(suppliedOptions);
+      if (suppliedOptions && !literal(options)) fail("unsupported", "Computed or unresolved options need manual review.");
       if (initial?.type !== "ArrayExpression" || initial.elements.length !== 0 || resolveValue(attribute(element, "isMulti"))?.value === false ||
           resolveValue(attribute(element, "isSearchable"))?.value === false ||
           options?.type !== "ArrayExpression" || !["Engineering", "Design"].every(label =>
@@ -240,7 +324,7 @@ export function evaluate(taskId, candidate) {
       }
     }
   }
-  return { taskId, staticChecksPassed: findings.length === 0, findings };
+  return result(taskId, findings);
 }
 
 export function evaluateSubmission(submission) {
@@ -257,7 +341,7 @@ export function evaluateSubmission(submission) {
     return { id: sample.id, ...evaluate(sample.taskId, sample.candidate) };
   });
   return {
-    evaluatorVersion: 1,
+    evaluatorVersion: 2,
     evidence: submission.kind === "fixture" ? "Deterministic fixture verification; not agent performance." : "User-supplied agent samples; provenance is not independently verified.",
     limitations: "Static subset checks only. No candidate execution, typechecking, DOM interaction, security guarantee, or causal documentation-performance claim.",
     submission,
