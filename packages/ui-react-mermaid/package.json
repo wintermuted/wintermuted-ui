@@ -21,7 +21,7 @@
   "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
   "peerDependencies": { "react": "^18.3.0 || ^19.0.0", "@wintermuted/ui-mermaid": "^0.1.0" },
   "peerDependenciesMeta": { "@wintermuted/ui-mermaid": { "optional": true } },
-  "devDependencies": { "@wintermuted/ui-mermaid": "0.1.0", "mermaid": "^11.0.0" },
+  "devDependencies": { "@wintermuted/ui-mermaid": "0.1.0", "mermaid": "^12.4.1" },
   "nx": {
     "name": "ui-react-mermaid",
     "tags": ["type:library"],

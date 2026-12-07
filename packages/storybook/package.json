@@ -15,7 +15,7 @@
     "@wintermuted/ui-react-mermaid": "*",
     "lucide": "0.475.0",
     "prismjs": "1.29.0",
-    "mermaid": "^11.0.0",
+    "mermaid": "^12.4.1",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-select": "^5.10.2"
