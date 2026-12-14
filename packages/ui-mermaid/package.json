@@ -7,7 +7,10 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": { "types": "./src/index.ts", "default": "./src/index.ts" },
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
     "./standalone/global.js": "./standalone/global.js"
   },
   "files": [
@@ -28,36 +31,51 @@
     "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
     "directory": "packages/ui-mermaid"
   },
-  "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
   "dependencies": {
     "@wintermuted/ui-theme": "^2.3.0",
     "type-fest": "^4.41.0"
   },
   "peerDependencies": {
-    "mermaid": "^11.0.0"
+    "mermaid": "^12.4.1"
   },
   "nx": {
     "name": "ui-mermaid",
-    "tags": ["type:library"],
+    "tags": [
+      "type:library"
+    ],
     "release": {
-      "version": { "fallbackCurrentVersionResolver": "disk" }
+      "version": {
+        "fallbackCurrentVersionResolver": "disk"
+      }
     },
     "targets": {
       "build": {
         "command": "node scripts/stage-runtime.mjs ui-mermaid",
-        "outputs": ["{workspaceRoot}/dist/packages/ui-mermaid"]
+        "outputs": [
+          "{workspaceRoot}/dist/packages/ui-mermaid"
+        ]
       },
       "typecheck": {
         "command": "tsc --project packages/ui-mermaid/tsconfig.json --noEmit"
       },
       "pack": {
-        "dependsOn": ["build"],
+        "dependsOn": [
+          "build"
+        ],
         "command": "npm pack ./dist/packages/ui-mermaid"
       },
       "nx-release-publish": {
         "executor": "@nx/js:release-publish",
-        "dependsOn": ["build"],
-        "options": { "packageRoot": "dist/packages/ui-mermaid" }
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "packageRoot": "dist/packages/ui-mermaid"
+        }
       }
     }
   }
