@@ -1,11 +1,11 @@
 # 0016: Include React contracts in the HTML/CSS component guides
 
 - Status: Proposed
-- Recorded: 2026-12-04
-- Kind: New decision
-- Implementation evidence: This change
+- Date: 2026-12-04
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This change
 
 ## Context
 
@@ -30,7 +30,7 @@ Seal both embedded and compatibility articles from the same release model,
 preserving heading IDs, shared-example links, assets and surrounding markup.
 No public package or component behavior changes.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 - Keeping separate references preserves shorter pages but retains the navigation split.
 - Copying React prose and examples into each guide would introduce a second source of truth.

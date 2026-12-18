@@ -1,11 +1,11 @@
 # 0013: Isolate framework-neutral third-party runtime adapters
 
 - Status: Proposed
-- Recorded: 2026-12-02
-- Kind: New decision
-- Implementation evidence: This change
+- Date: 2026-12-02
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This change
 
 ## Context
 
@@ -32,7 +32,7 @@ styles belong to the adapter. Prism uses explicitly registered local grammars,
 not a remote autoloader. Mermaid defaults to strict security and explicit
 asynchronous rendering; applications request theme rerenders.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 A single integrations package reduces package count but couples unrelated vendor
 requirements and releases. Core optional peers obscure installation boundaries.

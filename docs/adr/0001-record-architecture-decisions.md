@@ -1,11 +1,11 @@
 # 0001: Record significant architecture decisions in the repository
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: New decision
-- Implementation evidence: This documentation change; effective on merge
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This documentation change; effective on merge
 
 ## Context
 
@@ -26,7 +26,7 @@ today's date separately from historical implementation dates and label
 reconstructed rationale and alternatives. Do not invent historical approvals.
 The [ADR guide](README.md) defines the workflow and selection criteria.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Commit messages and PR discussions alone retain useful evidence but scatter the
 decision across implementation details. Expanding only the architecture guide

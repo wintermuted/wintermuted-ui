@@ -8,6 +8,8 @@ are automatically loaded; read the relevant architecture/workspace guide before
 editing that area. Public package-local `AGENTS.md` files are consumer references,
 not substitutes for repository contributor guidance.
 
+Architecture decisions: see the Architecture Decision Records section in [AGENTS.md](../AGENTS.md#architecture-decision-records).
+
 For Copilot app setup and manual development scripts, follow the
 [repository setup guide](../README.md#setup) and `.github/github-app.yml`.
 Keep shared contributor rules in the root guide rather than duplicating them here.

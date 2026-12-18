@@ -1,5 +1,7 @@
 # Architecture decision records
 
+This repository records significant architecture decisions following the
+[wintermuted ADR standard](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md).
 ADRs explain **why** significant architectural choices were made. The
 [architecture guide](../architecture.md) describes the current system; package
 READMEs define public contracts; the [release runbook](../releases.md) describes
@@ -8,8 +10,11 @@ details into a decision record.
 
 ## When to write an ADR
 
-Add or supersede an ADR when changing package ownership or dependency direction,
-public distribution contracts, sources of truth, release/deployment trust
+Add or supersede an ADR for the decisions the standard lists, including runtime,
+hosting or persistence choices, trust boundaries, package boundaries, and
+significant dependencies. In this repository that also covers changing package
+ownership or dependency direction, public distribution contracts, sources of
+truth, release/deployment trust
 boundaries, or the long-lived documentation and validation strategy. Record
 choices with meaningful alternatives and consequences, especially when reversal
 would be expensive or a future contributor might reasonably question them.
@@ -20,25 +25,35 @@ boundaries. ADRs are not task plans, incident reports, or a duplicate changelog.
 
 ## Workflow
 
-1. Copy [template.md](template.md) to `NNNN-short-decision-title.md`. Use the next
-   unused four-digit number in this index; resolve number collisions before
-   merging. Numbers identify records, not historical decision order.
-2. Set status to **Proposed**, use the actual recording date, and explain context,
-   decision, alternatives, consequences, and evidence. Open the ADR for review
-   before or with the implementation PR; link the relevant code and guides.
-3. Use normal repository PR review to accept or reject the decision; no separate
-   committee or tooling is required. Set **Accepted** or **Rejected** in the PR
-   that records the outcome. A new accepted record takes effect when merged.
-   Update this index and any affected architecture or consumer documentation.
-4. Preserve an accepted record's decision and original context. Correct typos,
-   repair links, and add clearly dated evidence notes, but do not rewrite history
-   to describe a different decision. For a material reversal, add a new ADR,
-   link it to the old one, then mark the old record **Superseded** and link back
-   once the replacement is accepted. Keep rejected and superseded records.
+Follow the [wintermuted ADR standard](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md)
+for file naming, metadata, section order, statuses, supersession and this index.
+[ADR 0017](0017-adopt-wintermuted-adr-standard.md) records its adoption.
 
-Statuses are **Proposed**, **Accepted**, **Rejected**, and **Superseded**.
-The index and record status must agree. Reference ADRs in implementation PRs
-when they explain a non-obvious constraint.
+1. Copy [template.md](template.md) to `NNNN-kebab-case-title.md`. It is the
+   [wintermuted ADR template](https://github.com/wintermuted/corpo/blob/main/adr/template.md)
+   with this repository's `Kind` and `Implementation evidence` bullets and
+   `Evidence and references` section. Use the next unused four-digit number in
+   this index and resolve number collisions before merging. Numbers identify
+   records, not historical decision order.
+2. Set `Status: Proposed`, set `Date:` to the recording date, and explain the
+   context, decision, alternatives, consequences, and evidence. Open the ADR for
+   review before or with the implementation PR and link the relevant code and
+   guides.
+3. Use normal repository PR review to agree the decision; no separate committee
+   or tooling is required. Once agreed, set `Status: Accepted` and update `Date:`
+   and this index in the same PR before merging. A rejected proposal is usually
+   not merged; if the rejection is worth recording, merge it as `Deprecated` and
+   explain why in `Consequences`. Update affected architecture or consumer
+   documentation alongside the record.
+4. Do not rewrite an accepted record's context, decision, or consequences. Fix
+   typos and broken links, and use an optional `Status note:` bullet for detail
+   the status cannot express. For a material reversal, add a new ADR that
+   supersedes the old one in the same PR, then set the old record's `Status`,
+   `Date` and `Superseded by` metadata. Keep superseded and deprecated records.
+
+Statuses are `Proposed`, `Accepted`, `Superseded`, and `Deprecated`. The index
+and record status must agree. Link to ADR files or headings, not line anchors.
+Reference ADRs in implementation PRs when they explain a non-obvious constraint.
 
 ## Retrospective records
 
@@ -56,24 +71,26 @@ decision date. The initial backfill is selective, not an exhaustive history.
 
 ## Decision index
 
-All initial records were recorded on 2026-12-01. Implementation dates below are
-from local Git history, not inferred approval dates.
+Each record's `Date` is its recording date. Retrospective records also list
+dated `Implementation evidence` from local Git history; those dates are not
+inferred approval dates.
 
-| ADR | Status | Implementation evidence | Decision |
-| --- | --- | --- | --- |
-| [0001](0001-record-architecture-decisions.md) | Accepted | This change | Record significant architecture decisions in the repository |
-| [0002](0002-nx-workspaces-and-independent-releases.md) | Accepted | 2026-11-22 to 2026-11-23 | Use Nx, npm workspaces, and independent releases |
-| [0003](0003-framework-independent-css-theme.md) | Accepted | 2026-11-22 | Keep the CSS theme independent of React |
-| [0004](0004-canonical-typescript-and-compiled-react-packages.md) | Accepted | 2026-11-23 | Author canonical TypeScript and publish compiled React artifacts |
-| [0005](0005-standalone-react-select-adapter.md) | Accepted | 2026-11-28 | Isolate react-select in a standalone adapter |
-| [0006](0006-complementary-showcase-and-storybook.md) | Accepted | 2026-11-23 to 2026-11-24 | Keep the static showcase and interactive Storybook complementary |
-| [0007](0007-verified-publication-and-source-preserving-recovery.md) | Accepted | 2026-11-23 to 2026-12-01 | Verify publication and preserve source identity during recovery |
-| [0008](0008-layered-accessibility-and-visual-validation.md) | Accepted | 2026-11-29 | Layer static, behavioral, browser, accessibility, and visual checks |
-| [0009](0009-generated-and-versioned-agent-documentation.md) | Accepted | 2026-11-28 to 2026-11-29 | Generate agent documentation and preserve verified release snapshots |
-| [0010](0010-css-authoritative-design-token-exports.md) | Accepted | 2026-12-01 | Generate one-way design-token exports from canonical CSS |
-| [0011](0011-portable-skill-and-isolated-published-consumers.md) | Accepted | 2026-12-01 | Distribute a portable skill and verify isolated published consumers |
-| [0012](0012-reviewable-public-api-change-reports.md) | Proposed | This change | Report bounded public API changes against published release contracts |
-| [0013](0013-framework-neutral-runtime-adapters.md) | Proposed | This change | Isolate framework-neutral runtime adapters with npm and standalone delivery |
-| [0014](0014-optional-react-runtime-transports.md) | Proposed | This change | Isolate optional React runtimes with external and bundled ESM |
-| [0015](0015-unified-component-reference-pilots.md) | Proposed | This change | Generate unified component reference pilots from the existing catalog |
-| [0016](0016-integrated-component-documentation.md) | Proposed | This change | Include React contracts in the HTML/CSS component guides |
+| ADR | Title | Status |
+| --- | --- | --- |
+| [0001](0001-record-architecture-decisions.md) | Record significant architecture decisions in the repository | Accepted |
+| [0002](0002-nx-workspaces-and-independent-releases.md) | Use Nx, npm workspaces, and independent releases | Accepted |
+| [0003](0003-framework-independent-css-theme.md) | Keep the CSS theme independent of React | Accepted |
+| [0004](0004-canonical-typescript-and-compiled-react-packages.md) | Author canonical TypeScript and publish compiled React artifacts | Accepted |
+| [0005](0005-standalone-react-select-adapter.md) | Isolate react-select in a standalone adapter | Accepted |
+| [0006](0006-complementary-showcase-and-storybook.md) | Keep the static showcase and interactive Storybook complementary | Accepted |
+| [0007](0007-verified-publication-and-source-preserving-recovery.md) | Verify publication and preserve source identity during recovery | Accepted |
+| [0008](0008-layered-accessibility-and-visual-validation.md) | Layer static, behavioral, browser, accessibility, and visual checks | Accepted |
+| [0009](0009-generated-and-versioned-agent-documentation.md) | Generate agent documentation and preserve verified release snapshots | Accepted |
+| [0010](0010-css-authoritative-design-token-exports.md) | Generate one-way design-token exports from canonical CSS | Accepted |
+| [0011](0011-portable-skill-and-isolated-published-consumers.md) | Distribute a portable skill and verify isolated published consumers | Accepted |
+| [0012](0012-reviewable-public-api-change-reports.md) | Reviewable public API change reports | Proposed |
+| [0013](0013-framework-neutral-runtime-adapters.md) | Isolate framework-neutral third-party runtime adapters | Proposed |
+| [0014](0014-optional-react-runtime-transports.md) | Optional React runtime packages with external and bundled ESM | Proposed |
+| [0015](0015-unified-component-reference-pilots.md) | Generate unified component references from the existing catalog | Proposed |
+| [0016](0016-integrated-component-documentation.md) | Include React contracts in the HTML/CSS component guides | Proposed |
+| [0017](0017-adopt-wintermuted-adr-standard.md) | Adopt the wintermuted ADR standard | Accepted |

@@ -1,11 +1,11 @@
 # 0003: Keep the CSS theme independent of React
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-22
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-22
 
 ## Context
 
@@ -27,7 +27,7 @@ Non-React applications can set theme attributes without a runtime helper.
 Preserve existing modular CSS paths and selector aliases. Do not restore removed
 theme React paths as forwarding shims.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, keeping optional React exports in the theme would reduce upgrade
 work but retain the mixed package contract. Automatic style injection would
