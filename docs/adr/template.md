@@ -1,35 +1,55 @@
-# NNNN: Short decision title
+# NNNN: Title of the decision
 
 - Status: Proposed
-- Recorded: YYYY-MM-DD
+- Date: YYYY-MM-DD
+- Supersedes: None
+- Superseded by: None
 - Kind: New decision / Retrospective
 - Implementation evidence: Not yet implemented / dated commits
-- Supersedes: None / linked ADR
-- Superseded by: None / linked ADR
+
+<!--
+Copy this file to docs/adr/NNNN-kebab-case-title.md, using the next unused
+four-digit number. Follow the wintermuted ADR standard:
+https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md
+This is the wintermuted ADR template with this repository's Kind and
+Implementation evidence bullets and Evidence and references section.
+
+Status is one of: Proposed, Accepted, Superseded, Deprecated. Open the PR
+with Proposed and change it to Accepted (updating Date and the index) once
+the decision is agreed, before merging.
+Link Supersedes / Superseded by to other ADRs, for example
+[0002](0002-example-title.md), or write None.
+Optionally add "- Status note: ..." after Superseded by for detail the
+status cannot express, such as partial implementation.
+For a retrospective, separate documented facts from reconstructed rationale,
+state what is unknown, and do not use Date as an invented historical approval
+date.
+Add the new ADR to docs/adr/README.md. Delete this comment.
+-->
 
 ## Context
 
-Describe the problem, constraints, and decision drivers. For a retrospective,
-separate documented facts from reconstructed rationale and state what is unknown.
-Do not use the recording date as an invented historical approval date.
+What problem, constraint or forces require a decision? Describe the current
+situation and why it needs to change. For a backfilled decision, note when it
+was originally implemented and label any reconstructed rationale.
 
 ## Decision
 
-State the chosen approach and the boundaries it establishes.
+State the decision in the active voice: "We will ...". Keep it concise and
+specific enough that a contributor can tell whether a change follows it.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
-Describe meaningful alternatives and why the chosen approach fits the constraints.
-For a retrospective, label this as present-day analysis unless historical sources
-explicitly record the original deliberation.
+Optional. List the options that were rejected and the trade-offs that led to
+the decision. For a retrospective, label this as present-day analysis unless
+historical sources record the original deliberation.
 
 ## Consequences
 
-Describe benefits, costs, risks, and obligations for future changes, including
-migration implications where relevant.
+What becomes easier or harder as a result? Include positive and negative
+effects, follow-up work, and anything contributors must now maintain.
 
 ## Evidence and references
 
 Link relevant commits/PRs, implementation paths, related ADRs, and living guides.
 Distinguish source implementation from publication or deployment evidence.
-Replace placeholders and remove these instructions before review.

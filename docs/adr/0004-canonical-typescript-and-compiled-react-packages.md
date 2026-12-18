@@ -1,11 +1,11 @@
 # 0004: Author canonical TypeScript and publish compiled React artifacts
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-23
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-23
 
 ## Context
 
@@ -26,7 +26,7 @@ Pack and publish those directories, not the source workspaces; retain the
 source prepack guard. Generate declarations from implementation rather than
 maintain parallel hand-authored declarations or legacy component copies.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, publishing TSX would shift compiler requirements to consumers.
 Handwritten declarations could drift from JavaScript behavior. Bundling React

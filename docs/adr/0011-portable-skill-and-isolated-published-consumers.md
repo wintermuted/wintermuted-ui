@@ -1,11 +1,11 @@
 # 0011: Distribute a portable skill and verify isolated published consumers
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-12-01
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-12-01
 
 ## Context
 
@@ -29,7 +29,7 @@ verified official release assets only as an explicit alternate transport, never
 an automatic fallback. Match sealed documentation to the installed combination
 or disclose the missing match.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, requiring a full checkout would couple consumers to development
 setup. Copying documentation into the skill would create drift. Workspace-only

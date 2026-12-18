@@ -1,11 +1,11 @@
 # 0009: Generate agent documentation and preserve verified release snapshots
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-28 to 2026-11-29
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-28 to 2026-11-29
 
 ## Context
 
@@ -29,7 +29,7 @@ references to the archived commit. Omit unsealed historical archives rather than
 reconstruct past documentation from today's source. Do not treat live Storybook
 as immutable release evidence.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Latest-only documentation is easier to host but can mislead installed consumers.
 Handwritten agent copies can drift. Rebuilding old sites from current source

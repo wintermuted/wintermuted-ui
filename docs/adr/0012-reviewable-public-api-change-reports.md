@@ -1,11 +1,11 @@
 # 0012: Reviewable public API change reports
 
 - Status: Proposed
-- Recorded: 2026-12-01
-- Kind: New decision
-- Implementation evidence: This change
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This change
 
 ## Context
 
@@ -27,7 +27,7 @@ Missing baselines and unsupported evidence are explicit, nonzero outcomes, not
 successful compatibility assertions. The report needs only read permissions and
 never mutates baselines, tags or versions.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 A source-only comparison would avoid downloads but compare TSX rather than the
 published declaration contract. Rebuilding historical releases would execute
