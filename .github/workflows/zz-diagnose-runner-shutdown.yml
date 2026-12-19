@@ -1,0 +1,49 @@
+name: Diagnose runner shutdowns (temporary)
+
+on:
+  push:
+    branches: [jnyeholt-microsoft-diag-runner-shutdown]
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.24.0", "22.23.5"]
+        attempt: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Run React coverage tests repeatedly while sampling memory
+        run: |
+          node --version
+          nproc
+          free -m
+          cat /proc/sys/vm/overcommit_memory
+          systemctl is-active systemd-oomd || true
+          (
+            while sleep 1; do
+              mem="$(free -m | awk 'NR==2{printf "used=%sMB avail=%sMB", $3, $7}')"
+              top="$(ps -eo rss=,pid=,args= --sort=-rss | head -3 | awk '{printf "%dMB pid %s %s %s %s | ", $1/1024, $2, $3, $4, $5}')"
+              echo "MEM $(date +%T) $mem procs=$(ps -e --no-headers | wc -l) top: $top"
+            done
+          ) &
+          monitor=$!
+          status=0
+          for run in 1 2 3 4 5; do
+            echo "=== coverage run $run started $(date +%T)"
+            set -o pipefail
+            timeout 240 npm run test:coverage 2>&1 | grep --line-buffered -E '^(✔|✖|ℹ (tests|pass|fail))' || { status=$?; echo "coverage run $run exited $status"; }
+            echo "=== coverage run $run finished $(date +%T)"
+          done
+          kill $monitor
+          exit $status
