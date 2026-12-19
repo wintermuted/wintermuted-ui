@@ -758,6 +758,9 @@ test("registry errors identify invalid filenames, references, profiles and sourc
     [(config) => config.navigation.find(section => section.label === "Components").items.find(item => item.label === "Layout").icon = "missing", /Unknown navigation icon: missing/],
     [(config) => config.navigation[0].items.push("cards.html"), /Duplicate navigation page/],
     [(config) => config.navigation[0].items.push("layout-example-sidebar.html"), /Standalone page cannot appear/],
+    [(config) => delete config.url, /Described page requires a site url for its link preview: index.html/],
+    [(config) => config.url = "http://example.test/showcase", /absolute https directory URL/],
+    [(config) => config.pages[0].description = " ", /Empty description for index.html/],
   ];
   for (const [change, expected] of cases) {
     const config = structuredClone(site);
@@ -789,6 +792,37 @@ test("site and page metadata cannot inject markup or alter template substitution
   assert.equal(document.querySelectorAll("[onerror], [onmouseover]").length, 0);
   assert.equal(document.querySelector("[data-page='cards.html']").textContent, config.pages.find((page) => page.file === "cards.html").label);
   dom.window.close();
+});
+
+test("only the homepage publishes the product title, description and link-preview tags", () => {
+  const title = "Wintermuted UI | CSS theme and React components";
+  const description = "Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook.";
+  const url = "https://wintermuted.github.io/wintermuted-ui/showcase/";
+  const previewTags = 'meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"]';
+  const home = render("index.html");
+  const { head } = home.window.document;
+  const values = (selector) => [...head.querySelectorAll(selector)].map(element => element.getAttribute("content") ?? element.getAttribute("href"));
+  assert.deepEqual([...head.querySelectorAll("title")].map(element => element.textContent), [title]);
+  for (const [selector, expected] of [
+    ['meta[name="description"]', description], ['link[rel="canonical"]', url],
+    ['meta[property="og:type"]', "website"], ['meta[property="og:site_name"]', "Wintermuted UI"],
+    ['meta[property="og:title"]', title], ['meta[property="og:description"]', description], ['meta[property="og:url"]', url],
+    ['meta[name="twitter:card"]', "summary"], ['meta[name="twitter:title"]', title], ['meta[name="twitter:description"]', description],
+  ]) assert.deepEqual(values(selector), [expected], selector);
+  assert.equal(head.querySelectorAll(previewTags).length, 10);
+  home.window.close();
+  for (const page of site.pages.filter(page => page.file !== "index.html")) {
+    const dom = render(page.file);
+    assert.equal(dom.window.document.head.querySelectorAll(previewTags).length, 0, page.file);
+    dom.window.close();
+  }
+  const config = structuredClone(site);
+  config.pages[0].description = '"><script>alert(1)</script>';
+  const injected = render("index.html", config);
+  assert.deepEqual([...injected.window.document.head.querySelectorAll('meta[name$="description"], meta[property="og:description"]')]
+    .map(element => element.getAttribute("content")), Array(3).fill(config.pages[0].description));
+  assert.ok(![...injected.window.document.scripts].some(script => script.textContent.includes("alert(1)")));
+  injected.window.close();
 });
 
 test("Vite serves expanded layouts for every page and the directory index", async () => {

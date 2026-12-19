@@ -19,9 +19,14 @@ export const site = {
   title: "Wintermuted UI Library Docs",
   brand: "Wintermuted UI",
   repository: "wintermuted/wintermuted-ui",
+  url: "https://wintermuted.github.io/wintermuted-ui/showcase/",
   themeStorageKey: "wm-showcase-theme",
   pages: [
-    { file: "index.html", source: "foundations/index.html", label: "Home", title: "Wintermuted UI", layout: "home" },
+    {
+      file: "index.html", source: "foundations/index.html", label: "Home", layout: "home",
+      title: "Wintermuted UI | CSS theme and React components",
+      description: "Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook.",
+    },
     { file: "docs.html", source: "foundations/docs.html", label: "Overview", title: "Documentation | Wintermuted UI" },
     { file: "search.html", source: "foundations/search.html", label: "Search documentation" },
     { file: "examples.html", source: "foundations/examples.html", label: "Overview", title: "Examples | Wintermuted UI", section: "examples", navigation: examplesNavigation },

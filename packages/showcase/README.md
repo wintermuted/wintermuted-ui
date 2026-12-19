@@ -995,7 +995,7 @@ Create an HTML file in the appropriate category, such as `src/pages/foundations/
 </html>
 ```
 
-Add `{ file: "example.html", source: "foundations/example.html", label: "Example" }` to `site.pages`, then add `"example.html"` to the appropriate `site.navigation` section if it should appear in the sidebar. Titles default to `label | site.title`; use `title` to override. Navigation disclosures use `{ label: "Group", items: ["example.html"] }`; a link can override its label with `{ page: "example.html", label: "Overview" }`. Vite creates build inputs from the registry and recursively checks that every page source is registered. Restart the server after adding, moving, or removing page files.
+Add `{ file: "example.html", source: "foundations/example.html", label: "Example" }` to `site.pages`, then add `"example.html"` to the appropriate `site.navigation` section if it should appear in the sidebar. Titles default to `label | site.title`; use `title` to override. A `description` adds the meta description, a canonical URL and Open Graph and Twitter card tags. Their URL comes from `site.url`, the published showcase address, so PR previews and release snapshots point at production. Only the homepage has one: it carries the product's link-preview copy. Navigation disclosures use `{ label: "Group", items: ["example.html"] }`; a link can override its label with `{ page: "example.html", label: "Overview" }`. Vite creates build inputs from the registry and recursively checks that every page source is registered. Restart the server after adding, moving, or removing page files.
 
 ### Layouts, assets, and slots
 
