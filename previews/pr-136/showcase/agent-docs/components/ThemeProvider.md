@@ -2,7 +2,7 @@
 
 # ThemeProvider
 
-Documentation: source. Source revision: `4cec2f0a02f0205b2f0e16ad8b03c331da46ea6b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `a20142d95ef410422fc3c75c93d44799217b21c2`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,9 +68,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/4cec2f0a02f0205b2f0e16ad8b03c331da46ea6b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a20142d95ef410422fc3c75c93d44799217b21c2/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/4cec2f0a02f0205b2f0e16ad8b03c331da46ea6b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a20142d95ef410422fc3c75c93d44799217b21c2/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
