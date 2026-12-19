@@ -36,6 +36,9 @@ export function validateSite(site, sourceFiles) {
   for (const field of ["title", "brand", "repository", "themeStorageKey"]) {
     if (typeof site[field] !== "string" || !site[field].trim()) fail(`Site requires a nonempty ${field}`);
   }
+  if (site.url !== undefined && (typeof site.url !== "string" || !/^https:\/\/[^\s"'<>]+\/$/.test(site.url))) {
+    fail(`Site url must be an absolute https directory URL: ${site.url}`);
+  }
   const pages = new Map();
   const sources = new Set();
   for (const page of site.pages) {
@@ -53,6 +56,10 @@ export function validateSite(site, sourceFiles) {
     }
     if (!["classic", "react"].includes(page.themeOwner ?? "classic")) fail(`Unknown theme owner for ${page.file}: ${page.themeOwner}`);
     if (!["docs", "examples", "blog", "about"].includes(page.section ?? "docs")) fail(`Unknown site section for ${page.file}: ${page.section}`);
+    if (page.description !== undefined) {
+      if (typeof page.description !== "string" || !page.description.trim()) fail(`Empty description for ${page.file}`);
+      if (!site.url) fail(`Described page requires a site url for its link preview: ${page.file}`);
+    }
     pages.set(page.file, page);
   }
   const navigationPages = new Set();
@@ -118,11 +125,64 @@ function renderPaletteStyles() {
   return [...roots, ...previews].join("\n");
 }
 
+function pageTitle(site, page) {
+  return page.title ?? `${page.label} | ${site.title}`;
+}
+
+// Described pages declare their published URL as canonical, including from PR previews and release snapshots.
+function renderLinkPreview(site, page) {
+  if (!page.description) return "";
+  const title = escapeHtml(pageTitle(site, page));
+  const description = escapeHtml(page.description);
+  const url = escapeHtml(new URL(page.file === "index.html" ? "" : page.file, site.url).href);
+  return [
+    `<meta name="description" content="${description}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:site_name" content="${escapeHtml(site.brand)}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    '<meta name="twitter:card" content="summary" />',
+    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
+  ].join("\n    ");
+}
+
+// The Pages deployment root sends visitors to the showcase homepage and previews exactly like it when shared.
+export function renderPagesRoot(site) {
+  const home = validateSite(site).get("index.html");
+  if (!home?.description) fail("The Pages root requires a described index.html");
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>${escapeHtml(pageTitle(site, home))}</title>
+    ${renderLinkPreview(site, home)}
+    <meta http-equiv="refresh" content="0; url=./showcase/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./showcase/logo.png" />
+    <style>body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }</style>
+  </head>
+  <body>
+    <main>
+      <img src="./showcase/wintermuted-ui.svg" alt="" width="64" height="64" />
+      <h1>${escapeHtml(site.brand)}</h1>
+      <p>${escapeHtml(home.description)}</p>
+      <p><a href="./showcase/">Open the ${escapeHtml(site.brand)} showcase</a></p>
+    </main>
+  </body>
+</html>
+`;
+}
+
 function renderHead(site, page, profile) {
   return [
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-    `<title>${escapeHtml(page.title ?? `${page.label} | ${site.title}`)}</title>`,
+    `<title>${escapeHtml(pageTitle(site, page))}</title>`,
+    renderLinkPreview(site, page),
     profile.runtime ? `<script src="/site-palette.js?v=5" data-theme-key="${escapeHtml(site.themeStorageKey)}" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map(preset => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>` : "",
     profile.fonts ? [
       '<link rel="preconnect" href="https://fonts.googleapis.com" />',

@@ -913,7 +913,8 @@ category label during rendering. Pages without breadcrumbs and labels inside
 examples retain their authored content.
 
 The shared sidebar links to the interactive Storybook catalog under Resources;
-the React page also introduces its docs, controls, and examples. These links use
+the React page also introduces its docs, controls, and examples, and the
+homepage links to it beside the theme playground. These links use
 `../storybook/` so production and PR previews open the sibling catalog from the
 same deployment. Standalone showcase archives do not include Storybook. During
 local development, run `npm run storybook:serve` and open its separate port 6006.
@@ -995,7 +996,7 @@ Create an HTML file in the appropriate category, such as `src/pages/foundations/
 </html>
 ```
 
-Add `{ file: "example.html", source: "foundations/example.html", label: "Example" }` to `site.pages`, then add `"example.html"` to the appropriate `site.navigation` section if it should appear in the sidebar. Titles default to `label | site.title`; use `title` to override. Navigation disclosures use `{ label: "Group", items: ["example.html"] }`; a link can override its label with `{ page: "example.html", label: "Overview" }`. Vite creates build inputs from the registry and recursively checks that every page source is registered. Restart the server after adding, moving, or removing page files.
+Add `{ file: "example.html", source: "foundations/example.html", label: "Example" }` to `site.pages`, then add `"example.html"` to the appropriate `site.navigation` section if it should appear in the sidebar. Titles default to `label | site.title`; use `title` to override. A `description` adds the meta description, a canonical URL and Open Graph and Twitter card tags. Their URL comes from `site.url`, the published showcase address, so PR previews and release snapshots point at production. Only the homepage has one: it carries the product's link-preview copy. Navigation disclosures use `{ label: "Group", items: ["example.html"] }`; a link can override its label with `{ page: "example.html", label: "Overview" }`. Vite creates build inputs from the registry and recursively checks that every page source is registered. Restart the server after adding, moving, or removing page files.
 
 ### Layouts, assets, and slots
 
