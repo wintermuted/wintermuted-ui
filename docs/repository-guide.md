@@ -209,6 +209,8 @@ npm run test:browser
 
 `test:pack` requires compiled output for both React packages from CI; it never builds locally. `test:consumers` additionally runs TypeScript 7 bundler/NodeNext, Vite 8, and Webpack 5 consumer checks in CI, including core React usage without react-select or the standalone adapter package. Node behavior tests transform TSX source directly, and Vite resolves workspace source during showcase development.
 
+Every browser test declares a timeout, and `test:browser` runs with `--test-force-exit`: when a test times out, node:test skips its `finally` cleanup, so the forced exit is what closes its browser and Vite server and lets the run fail promptly. Add the same flag when running a browser test file directly in CI. To wait for theme or layout transitions before measuring or running axe, use `settleAnimations` from `browser-tests/helpers/animations.js`. It polls each finite animation's `playState` with a time limit, because Chromium can leave an animation's `finished` promise pending after the animation ends.
+
 Native overlay checks run headlessly in Chromium, Firefox, and WebKit in both
 React compatibility lanes, alongside the existing Chromium Storybook keyboard/axe
 and pinned visual gates. Run the focused source checks without a local build:

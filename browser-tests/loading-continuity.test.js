@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 test("Skeleton stays visible with reduced motion and refresh/retry retain useful content", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -57,11 +58,7 @@ test("Skeleton stays visible with reduced motion and refresh/retry retain useful
         async function accessible() {
           await page.waitForFunction(() => [...document.querySelectorAll("#loading-continuity-root button:not(:disabled)")]
             .every(node => getComputedStyle(node).opacity === "1"));
-          await page.evaluate(async () => {
-            const finite = document.getAnimations()
-              .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
-            await Promise.allSettled(finite.map(animation => animation.finished));
-          });
+          await settleAnimations(page);
           const violations = await example.evaluate(async node => (await window.axe.run(node, {
             runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
           })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
