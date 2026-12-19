@@ -164,8 +164,11 @@ test("document primitives retain navigation, image retry and non-modal responsiv
       assert.equal(await page.locator(".wm-filter-panel-scrim").isVisible(), false);
       assert.equal(await owner.inputValue(), "Grace");
       await page.setViewportSize({ width: 390, height: 844 });
+      // Media-query listeners run on the next frame; until then the page outline can claim Escape.
+      await page.evaluate(() => new Promise(requestAnimationFrame));
       await owner.focus();
       await page.keyboard.press("Escape");
+      assert.equal(await toggle.getAttribute("aria-expanded"), "false");
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1100 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

@@ -12,7 +12,7 @@ const tokens = await readFile(new URL("styles/tokens.css", theme), "utf8");
 const labels = await readFile(new URL("styles/components/editorial-label.css", theme), "utf8");
 const base = await readFile(new URL("styles/base.css", theme), "utf8");
 
-test("editorial labels wrap, scale and retain readable light/dark text without owning layout or semantics", async () => {
+test("editorial labels wrap, scale and retain readable light/dark text without owning layout or semantics", { timeout: 60000 }, async () => {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 900 } });

@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 test("HTML and React templates share a gallery, copyable sources, layout and native behavior", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -80,7 +81,7 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
     assert.match(await card.textContent(), /personal sites, product introductions, and small app homepages/);
     for (const theme of ["light", "dark"]) {
       await page.locator("html").evaluate((root, theme) => root.dataset.theme = theme, theme);
-      await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
+      await settleAnimations(page);
       const image = card.locator(`.page-template-image-${theme}`);
       assert.equal(await image.isVisible(), true);
       assert.equal(await card.locator(`.page-template-image-${theme === "light" ? "dark" : "light"}`).isVisible(), false);

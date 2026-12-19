@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async (t) => {
   // This server's virtual-entry plugin must not invalidate other tests' dependency cache.
@@ -79,12 +80,8 @@ test("customization examples preserve native state, tokens, focus, density and r
     const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
     await page.addScriptTag({ content: axe });
     for (const theme of ["light", "dark"]) {
-      await page.locator("html").evaluate(async (node, value) => {
-        node.dataset.theme = value;
-        const finite = document.getAnimations()
-          .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity);
-        await Promise.allSettled(finite.map(animation => animation.finished));
-      }, theme);
+      await page.locator("html").evaluate((node, value) => node.dataset.theme = value, theme);
+      await settleAnimations(page);
       const colors = await button.evaluate(node => {
         const style = getComputedStyle(node);
         const root = getComputedStyle(document.documentElement);

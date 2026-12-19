@@ -143,16 +143,36 @@ test("compatibility deadlines bound stalled tests without dropping either React 
   assert.match(settings, /react: \[18, 19\]/);
   for (const [name, maximum] of [
     ["Run React behavior, package boundaries, and showcase tests", 5],
+    ["Run native browser behavior tests", 15],
     ["Run complete unit and release integration suite", 10],
   ]) {
     const step = packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
     const minutes = Number(step.match(/^        timeout-minutes: (\d+)$/m)?.[1]);
     assert.ok(minutes > 0 && minutes <= maximum, `${name} must time out within ${maximum} minutes`);
-    assert.match(step, /run: (?:node --test|npm test)/);
+    assert.match(step, /run: (?:node --test|npm test|npm run test:browser)/);
+  }
+  const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts;
+  assert.match(scripts["test:browser"], /^node --test --test-force-exit /, "a timed-out browser test must not keep its browser and server alive");
+  for (const run of packageJob.match(/run: node --test [^\n]*browser-tests\/[^\n]*/g)) {
+    assert.match(run, /--test-force-exit/, run);
   }
   const visual = workflow.slice(workflow.indexOf("\n  visual:\n"));
   assert.match(visual, /^    timeout-minutes: 15$/m);
   assert.match(visual, /^    needs: package$/m);
+});
+
+test("both React peers run the browser suite with the lockfile's Playwright", () => {
+  const workflow = readWorkflow("react-package");
+  const packageJob = workflow.slice(workflow.indexOf("\n  package:\n"), workflow.indexOf("\n  visual:\n"));
+  const step = (name) => packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
+  const react18 = step("Use React 18 peers for source behavior and declarations");
+  assert.match(react18, /packages\['node_modules\/playwright'\]\.version/);
+  assert.match(react18, /npm install [^\n]*react@18\.3\.1[^\n]* "playwright@\$playwright"/);
+  const confirm = step("Confirm the lockfile's Playwright version is installed");
+  assert.doesNotMatch(confirm, /^        if:/m, "both React peers must confirm the installed Playwright");
+  assert.match(confirm, /if \(installed !== locked\) process\.exit\(1\)/);
+  assert.ok(packageJob.indexOf(react18) < packageJob.indexOf(confirm));
+  assert.ok(packageJob.indexOf(confirm) < packageJob.indexOf("npx playwright install"));
 });
 
 test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
