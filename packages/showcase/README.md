@@ -913,7 +913,8 @@ category label during rendering. Pages without breadcrumbs and labels inside
 examples retain their authored content.
 
 The shared sidebar links to the interactive Storybook catalog under Resources;
-the React page also introduces its docs, controls, and examples. These links use
+the React page also introduces its docs, controls, and examples, and the
+homepage links to it beside the theme playground. These links use
 `../storybook/` so production and PR previews open the sibling catalog from the
 same deployment. Standalone showcase archives do not include Storybook. During
 local development, run `npm run storybook:serve` and open its separate port 6006.

@@ -670,7 +670,7 @@ test("React and standalone profiles preserve their assets and theme ownership", 
   defaultMock.window.close();
 });
 
-test("docs navigation and React introduction link to the sibling Storybook deployment", () => {
+test("docs navigation, the homepage and React introduction link to the sibling Storybook deployment", () => {
   for (const page of site.pages) {
     const dom = render(page.file);
     const document = dom.window.document;
@@ -690,6 +690,16 @@ test("docs navigation and React introduction link to the sibling Storybook deplo
       assert.ok(link);
       assert.match(link.closest("section").textContent, /editable prop controls/);
       assert.match(link.closest("section").textContent, /Game of Life, Icon Builder, and Overworld/);
+    }
+    if (page.file === "index.html") {
+      assert.deepEqual([...document.querySelectorAll(".home-theming .home-actions a")].map(link => [link.textContent, link.getAttribute("href")]), [
+        ["Open theme playground", "./theme-playground.html"],
+        ["Try composition recipes", "./recipes.html"],
+        ["Browse React components in Storybook", "../storybook/"],
+      ]);
+      for (const prefix of ["/wintermuted-ui/", "/wintermuted-ui/previews/pr-48/"]) {
+        assert.equal(new URL("../storybook/", `https://wintermuted.github.io${prefix}showcase/index.html`).pathname, `${prefix}storybook/`);
+      }
     }
     dom.window.close();
   }
