@@ -1,0 +1,1 @@
+import{t as e}from"./primitive-B0EyQzTi.js";var t=e(`section`,`wm-card`),n=e(`div`,`wm-card-body`);export{t as n,n as t};
