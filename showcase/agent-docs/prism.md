@@ -8,7 +8,7 @@ Generic code-block layout and typography remain in `@wintermuted/ui-theme`.
 
 Use this adapter for explicit highlighting or direct grammar control. In a
 React tree, prefer the separately installed
-[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react-prism/README.md),
+[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/64a76e4875d3ed1d53c13b79273fce0581446bb5/packages/ui-react-prism/README.md),
 which owns initialization and prop updates. Do not batch-highlight its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
@@ -16,7 +16,7 @@ examples below describe intended use after publication.
 ## npm / ESM
 
 ```sh
-npm install @wintermuted/ui-prism @wintermuted/ui-theme prismjs@~1.29.0
+npm install @wintermuted/ui-prism @wintermuted/ui-theme prismjs@~1.30.0
 ```
 
 ```js
@@ -44,8 +44,9 @@ try {
 </article>
 ```
 
-The required peer is Prism **1.29.x**, interoperated through its CommonJS default
-export. `@types/prismjs` is a package dependency because the public `Grammar`
+The required peer is Prism **1.29.x or 1.30.x**; use 1.30.x, which fixes a
+DOM-clobbering vulnerability in 1.29.x. The peer is interoperated through its
+CommonJS default export. `@types/prismjs` is a package dependency because the public `Grammar`
 type references its declarations. Importing this package is safe without
 `window` or `document`. The first
 `initPrism()` explicitly loads the peer and local grammars and switches upstream
