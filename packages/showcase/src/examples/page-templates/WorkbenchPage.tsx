@@ -4,6 +4,7 @@ import { TemplateFrame } from "./TemplateFrame";
 
 const initialCells = Array.from({ length: 36 }, (_, index) => [8, 15, 20, 21, 22].includes(index));
 
+/** Shows a workbench template with an editable grid of cells and an inspector that resizes it. */
 export function WorkbenchPage() {
   const [cells, setCells] = useState(initialCells);
   const [size, setSize] = useState(85);

@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Button } from "@wintermuted/ui-react";
 import "./customization.css";
 
+/**
+ * Shows a review workspace whose buttons are customized with native props, an inline style and
+ * application CSS.
+ */
 export function CustomizationExample() {
   const [reviewed, setReviewed] = useState(false);
   return (

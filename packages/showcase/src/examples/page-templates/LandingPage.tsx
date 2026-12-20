@@ -1,9 +1,14 @@
+/** Props for {@link LandingPage}. */
 interface LandingPageProps {
+  /** Whether the header with the primary navigation is shown. Defaults to `true`. */
   showHeader?: boolean;
+  /** Whether the footer stays at the bottom of the viewport on scroll. Defaults to `false`. */
   stickyFooter?: boolean;
+  /** Whether the page notes start expanded, which makes the page longer. Defaults to `false`. */
   longContent?: boolean;
 }
 
+/** Shows a landing page template with an optional header, a hero, page notes and a footer. */
 export function LandingPage({ showHeader = true, stickyFooter = false, longContent = false }: LandingPageProps) {
   return <div className="landing-page">
     <a className="landing-page__skip" href="#main-content">Skip to content</a>

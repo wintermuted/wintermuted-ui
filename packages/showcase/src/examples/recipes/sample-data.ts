@@ -1,3 +1,4 @@
+/** The sample documents shown by the document recipes. */
 export const documents = [
   { id: "getting-started", title: "Getting started with your workspace", category: "guide" },
   { id: "sharing", title: "Sharing a reading list", category: "guide" },
@@ -5,6 +6,7 @@ export const documents = [
   { id: "preferences", title: "Notification preferences reference", category: "reference" },
 ] as const;
 
+/** The sample invoices shown by the invoice table recipe, with totals in US dollars. */
 export const invoices = [
   { id: "inv-104", customer: "Willow Studio", total: 240 },
   { id: "inv-102", customer: "Cedar Workshop", total: 85.5 },

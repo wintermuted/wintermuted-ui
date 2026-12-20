@@ -1,35 +1,71 @@
 import type { Mermaid, MermaidConfig } from "mermaid";
 
+/** The color theme a diagram is rendered with, mapped to Mermaid's `default` or `dark` theme. */
 export type MermaidTheme = "light" | "dark";
 
 /** The supported Mermaid 11 API; an engine can be supplied for testing or isolation. */
 export type MermaidEngine = Pick<Mermaid, "initialize" | "render"> &
   Partial<Pick<Mermaid, "startOnLoad">>;
 
+/**
+ * Mermaid 11 configuration accepted by a renderer.
+ *
+ * The renderer enforces `startOnLoad`, `securityLevel`, `suppressErrorRendering`, `secure`
+ * and `theme` itself, so they can't be set here. Treat nested objects as immutable.
+ */
 export type MermaidRendererConfig = Omit<
   MermaidConfig,
   "startOnLoad" | "securityLevel" | "suppressErrorRendering" | "secure" | "theme"
 >;
 
+/** Settings for {@link createMermaidRenderer}. */
 export interface MermaidRendererOptions {
+  /** The theme used when a render call doesn't pass one. Defaults to `"light"`. */
   theme?: MermaidTheme;
+  /** Extra Mermaid configuration. Defaults to Mermaid's own defaults. */
   config?: MermaidRendererConfig;
+  /** The Mermaid engine to use. Defaults to dynamically importing the `mermaid` package. */
   engine?: MermaidEngine;
 }
 
+/** Settings for a single {@link MermaidRenderer.render} call. */
 export interface MermaidRenderOptions {
   /** Omit to reuse the original text, including after a successful SVG render. */
   source?: string;
+  /** The theme for this render. Defaults to the renderer's theme. */
   theme?: MermaidTheme;
 }
 
+/**
+ * The outcome of a render call.
+ *
+ * - `rendered`: the SVG was applied to the target; `id` is the unique diagram id.
+ * - `stale`: the work was superseded, cleaned up, destroyed or disconnected, and nothing was
+ *   applied.
+ */
 export type MermaidRenderResult =
   | { status: "rendered"; id: string; svg: string }
   | { status: "stale" };
 
+/** A lifecycle owner that renders Mermaid diagrams into the elements it is given. */
 export interface MermaidRenderer {
   /** Optionally preload and initialize Mermaid. render() also initializes it. */
   initialize(): Promise<void>;
+  /**
+   * Renders the diagram source of a connected element and replaces its content with the SVG.
+   *
+   * The first call captures `target.textContent` as the source; later calls reuse it. Calls are
+   * queued, because Mermaid's configuration is global. When rendering fails, the target shows
+   * its source followed by an alert.
+   *
+   * @param target - The connected element to render into.
+   * @param options - The new source and theme. Defaults to the current source and the
+   *   renderer's theme.
+   * @returns The render result, which is `stale` when newer work or cleanup replaced this call.
+   * @throws `TypeError` if `target` is not an element.
+   * @throws `Error` if the renderer was destroyed, the target is not connected, or the diagram
+   *   can't be rendered.
+   */
   render(target: HTMLElement, options?: MermaidRenderOptions): Promise<MermaidRenderResult>;
   /** Invalidate pending work, restore source text, and release this target. */
   cleanup(target: HTMLElement): void;
@@ -37,8 +73,11 @@ export interface MermaidRenderer {
   destroy(): void;
 }
 
+/** The source text and latest render revision of a target element. */
 interface DiagramState {
+  /** The diagram source restored on cleanup and used when a render passes no source. */
   source: string;
+  /** The number of the latest render; older pending renders become stale. */
   revision: number;
 }
 
@@ -47,12 +86,14 @@ let queue: Promise<unknown> = Promise.resolve();
 let nextRenderer = 0;
 const owners = new WeakMap<HTMLElement, DiagramState>();
 
+/** Runs an operation after every previously queued one has settled, sharing one global queue. */
 function serialized<T>(operation: () => Promise<T>): Promise<T> {
   const result = queue.then(operation);
   queue = result.catch(() => undefined);
   return result;
 }
 
+/** Returns a readable message for an error thrown by Mermaid, which may not be an `Error`. */
 function describeError(cause: unknown): string {
   if (cause instanceof Error) return cause.message;
   if (typeof cause === "string") return cause;
@@ -60,6 +101,15 @@ function describeError(cause: unknown): string {
   return "Unknown Mermaid error.";
 }
 
+/**
+ * Creates an independent Mermaid renderer that owns the targets it renders.
+ *
+ * Mermaid is not loaded until `initialize()` or `render()` is called, so this is safe to call
+ * without a DOM.
+ *
+ * @param options - The default theme, extra configuration and engine. Defaults to the light
+ *   theme and the `mermaid` package.
+ */
 export function createMermaidRenderer(options: MermaidRendererOptions = {}): MermaidRenderer {
   const defaultTheme = options.theme ?? "light";
   const config = { ...options.config };

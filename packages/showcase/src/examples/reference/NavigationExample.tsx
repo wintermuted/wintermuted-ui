@@ -1,6 +1,10 @@
 import React from "react";
 import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from "@wintermuted/ui-react";
 
+/**
+ * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
+ * group.
+ */
 export default function NavigationExample() {
   return <>
     <Breadcrumbs label="Reference trail" items={[

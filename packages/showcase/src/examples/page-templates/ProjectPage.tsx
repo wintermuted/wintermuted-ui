@@ -1,5 +1,9 @@
 import { TemplateFrame } from './TemplateFrame';
 
+/**
+ * Shows a project template for a fictional field notebook, with its overview, architecture and
+ * roadmap.
+ */
 export function ProjectPage() {
   return (
     <TemplateFrame brand="Fieldwork studio">

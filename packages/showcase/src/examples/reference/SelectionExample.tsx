@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from "@wintermuted/ui-react";
 
+/**
+ * Shows the selection components: a toggle group, a language selector, and a filter panel with a
+ * facet filter.
+ */
 export default function SelectionExample() {
   const [view, setView] = useState("list");
   const [selected, setSelected] = useState<string[]>([]);

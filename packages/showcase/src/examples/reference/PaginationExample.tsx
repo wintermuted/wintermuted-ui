@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pagination } from "@wintermuted/ui-react";
 
+/** Shows pagination through 20 pages, starting on page 6, and the selected page. */
 export default function PaginationExample() {
   const [currentPage, setCurrentPage] = useState(6);
   return <>

@@ -8,6 +8,7 @@ const places = [
   { id: "gardens", name: "Community gardens", description: "A quiet green space with a walking loop.", x: 300, y: 360 },
 ];
 
+/** Shows a map explorer template with sample places and a map that marks the selected one. */
 export function MapExplorerPage() {
   const [selected, setSelected] = useState("riverside");
   const place = places.find(item => item.id === selected)!;
