@@ -1,13 +1,23 @@
 import { useState } from "react";
 import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
 
+/** The category a document belongs to. */
 type Category = "guide" | "reference";
-type DocumentRecord = { id: string; title: string; category: Category };
+/** A document that can be searched and filtered. */
+type DocumentRecord = {
+  /** The unique id of the document. */
+  id: string;
+  /** The document title, which the search matches against. */
+  title: string;
+  /** The category the document is filtered by. */
+  category: Category;
+};
 const categories: readonly { value: Category; label: string }[] = [
   { value: "guide", label: "Guides" },
   { value: "reference", label: "References" },
 ];
 
+/** Lets the user search documents by title and filter them by category, and shows the matches. */
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);

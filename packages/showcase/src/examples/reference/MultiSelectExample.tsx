@@ -8,6 +8,7 @@ const options = [
   { value: "research", label: "Research" },
 ];
 
+/** Shows a labeled multi-select of teams and the number of teams selected. */
 export default function MultiSelectExample() {
   const [selected, setSelected] = useState<readonly (typeof options)[number][]>([]);
   return <div>

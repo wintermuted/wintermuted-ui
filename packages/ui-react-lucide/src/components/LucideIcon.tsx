@@ -3,10 +3,18 @@ import { createElement, forwardRef, type SVGProps } from "react";
 /** Trusted application-supplied Lucide icon data, not arbitrary user markup. */
 export type LucideIconNode = [tag: string, attributes: Record<string, string | number>][];
 
+/** Props for {@link LucideIcon}. Other SVG attributes are passed to the `svg` element. */
 export interface LucideIconProps extends Omit<SVGProps<SVGSVGElement>, "children" | "dangerouslySetInnerHTML"> {
+  /** The icon to draw, such as an entry of the Lucide `icons` catalog. */
   icon: LucideIconNode;
 }
 
+/**
+ * Shows a Lucide icon as an inline SVG.
+ *
+ * The icon is hidden from assistive technology unless it gets an `aria-label` or
+ * `aria-labelledby`, in which case it is exposed as an image.
+ */
 export const LucideIcon = forwardRef<SVGSVGElement, LucideIconProps>(function LucideIcon(
   { icon, className, "aria-label": label, "aria-labelledby": labelledBy, ...props }, ref,
 ) {

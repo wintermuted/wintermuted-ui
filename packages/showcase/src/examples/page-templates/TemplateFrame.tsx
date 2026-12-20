@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 
+/**
+ * Shows the frame shared by the page templates: a skip link, a header with the `brand` name and
+ * primary navigation, the `children` in `main`, and a sample-content footer.
+ */
 export function TemplateFrame({ brand, children }: { brand: string; children: ReactNode }) {
   return <div className="template-page">
     <a className="template-skip" href="#template-main">Skip to content</a>

@@ -1,5 +1,6 @@
 import { TemplateFrame } from './TemplateFrame';
 
+/** Shows an editorial article template, with an outline of the article's sections beside it. */
 export function EditorialPage() {
   return (
     <TemplateFrame brand="Fieldwork journal">

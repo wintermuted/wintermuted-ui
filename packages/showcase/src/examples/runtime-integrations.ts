@@ -9,6 +9,11 @@ const renderer = createMermaidRenderer();
 const highlighter = profile?.dataset.prism === "true" ? initPrism() : undefined;
 let renderedTheme: string | undefined;
 
+/**
+ * Logs a failed runtime integration and shows the error in an alert at the top of `main`.
+ *
+ * Each integration name has one alert, which later failures update.
+ */
 function report(name: string, error: unknown) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`Showcase ${name}: ${message}`, error);
@@ -22,6 +27,13 @@ function report(name: string, error: unknown) {
   notice.textContent = `${name} unavailable: ${message}`;
 }
 
+/**
+ * Replaces icon placeholders, highlights code and renders Mermaid diagrams on the page, as the
+ * `data-runtime-integrations` element enables them.
+ *
+ * Diagrams are rendered again only when the document theme has changed. Failures are reported on
+ * the page rather than thrown.
+ */
 async function enhance() {
   if (profile?.dataset.icons === "true") {
     try { enhanceIcons(document, icons); } catch (error) { report("Icons", error); }

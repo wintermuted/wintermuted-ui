@@ -1,5 +1,6 @@
 import type { ViewportMap } from "storybook/viewport";
 
+/** The Storybook viewport presets, including sizes on each side of the `FilterPanel` breakpoint. */
 export const viewports = {
   narrow: {
     name: "Narrow (390 x 844)",

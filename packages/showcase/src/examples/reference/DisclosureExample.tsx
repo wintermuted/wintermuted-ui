@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from "@wintermuted/ui-react";
 
+/** Shows the disclosure components, with actions that count recorded reviews. */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
   return <>

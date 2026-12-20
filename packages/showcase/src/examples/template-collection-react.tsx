@@ -17,6 +17,13 @@ const templates = {
   documentation: DocumentationPage,
 };
 
+/**
+ * Renders a React page template into an element.
+ *
+ * @param root - The element to render into. It becomes a new React root.
+ * @param id - The template's identifier, such as `dashboard` or `map-explorer`.
+ * @throws `Error` if `id` isn't a known template.
+ */
 export function mountReactTemplate(root: HTMLElement, id: string) {
   if (!Object.hasOwn(templates, id)) throw new Error(`Unknown React template: ${id}`);
   const Template = templates[id as keyof typeof templates];

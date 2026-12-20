@@ -1,6 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Alert, Button, Dialog } from "@wintermuted/ui-react";
 
+/**
+ * Lets the user delete a demo reading list after confirming in a dialog, and shows an error
+ * in the dialog if deletion fails.
+ *
+ * `onDelete` is called with the list id and defaults to resolving immediately.
+ */
 export function DestructiveConfirmation({ onDelete = async () => {} }: {
   onDelete?: (id: string) => Promise<void>;
 }) {

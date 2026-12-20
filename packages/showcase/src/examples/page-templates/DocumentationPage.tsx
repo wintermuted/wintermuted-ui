@@ -1,5 +1,6 @@
 import { TemplateFrame } from './TemplateFrame';
 
+/** Shows a documentation template with topic navigation, a guide article and its outline. */
 export function DocumentationPage() {
   return (
     <TemplateFrame brand="Wintermuted field guide">

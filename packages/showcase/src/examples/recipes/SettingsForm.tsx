@@ -1,11 +1,27 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, Checkbox, FieldGroup, Input, Select } from "@wintermuted/ui-react";
 
-export type Settings = { workspace: string; email: string; digest: string; notifications: boolean };
+/** The workspace settings edited by {@link SettingsForm}. */
+export type Settings = {
+  /** The workspace name shown in the workspace header. */
+  workspace: string;
+  /** The email address notifications are sent to. */
+  email: string;
+  /** How often the digest is sent: `daily` or `weekly`. */
+  digest: string;
+  /** Whether activity notifications are turned on. */
+  notifications: boolean;
+};
 const defaults: Settings = {
   workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
 };
 
+/**
+ * Lets the user edit and save workspace settings, validating the name and email on submit.
+ *
+ * `onSave` is called with the trimmed settings and defaults to resolving immediately. When it
+ * rejects, the changes are kept and an error is shown.
+ */
 export function SettingsForm({ onSave = async () => {} }: {
   onSave?: (settings: Settings) => Promise<void>;
 }) {
