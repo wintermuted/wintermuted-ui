@@ -2,7 +2,7 @@
 
 # Pagination
 
-Documentation: source. Source revision: `23848c9f6d63c4877f7b58f50b96583f4970a00b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `bec6d2d5cddd474b34051cbaa299acf442ecf149`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,8 +68,8 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>previousLabel</code> | <code>string</code> | Yes | Unknown (not documented) |
 | <code>nextLabel</code> | <code>string</code> | Yes | Unknown (not documented) |
 | <code>pageLabel</code> | <code>(page: number, current: boolean) =&gt; string</code> (callback) | Yes | Unknown (not documented) |
-| <code>windowSize</code> | <code>number</code> | No | Unknown (not documented) |
-| <code>disabled</code> | <code>boolean</code> | No | Unknown (not documented) |
+| <code>windowSize</code> | <code>number</code> | No | 5 |
+| <code>disabled</code> | <code>boolean</code> | No | false |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
@@ -77,9 +77,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLElement>, "children" |
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/23848c9f6d63c4877f7b58f50b96583f4970a00b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/bec6d2d5cddd474b34051cbaa299acf442ecf149/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/23848c9f6d63c4877f7b58f50b96583f4970a00b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/bec6d2d5cddd474b34051cbaa299acf442ecf149/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

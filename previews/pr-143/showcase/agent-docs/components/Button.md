@@ -2,7 +2,7 @@
 
 # Button
 
-Documentation: source. Source revision: `23848c9f6d63c4877f7b58f50b96583f4970a00b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `bec6d2d5cddd474b34051cbaa299acf442ecf149`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -61,7 +61,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 
 | Explicit library prop | Type / callback | Required | Documented default |
 | --- | --- | --- | --- |
-| <code>variant</code> | <code>&quot;primary&quot; &#124; &quot;secondary&quot; &#124; &quot;ghost&quot; &#124; &quot;danger&quot; &#124; &quot;success&quot; &#124; &quot;warning&quot; &#124; &quot;link&quot;</code> | No | Unknown (not documented) |
+| <code>variant</code> | <code>&quot;primary&quot; &#124; &quot;secondary&quot; &#124; &quot;ghost&quot; &#124; &quot;danger&quot; &#124; &quot;success&quot; &#124; &quot;warning&quot; &#124; &quot;link&quot;</code> | No | &quot;primary&quot; |
 | <code>size</code> | <code>&quot;sm&quot;</code> | No | Unknown (not documented) |
 | <code>icon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
 
@@ -71,9 +71,9 @@ Inherited/delegated types: `React.ButtonHTMLAttributes<HTMLButtonElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/23848c9f6d63c4877f7b58f50b96583f4970a00b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/bec6d2d5cddd474b34051cbaa299acf442ecf149/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/23848c9f6d63c4877f7b58f50b96583f4970a00b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/bec6d2d5cddd474b34051cbaa299acf442ecf149/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
