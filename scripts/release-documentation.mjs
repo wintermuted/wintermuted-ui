@@ -5,7 +5,11 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
 import { documentationIdentity } from "../packages/showcase/src/templates/documentation-identity.mjs";
+import { replaceReferenceHtml } from "../packages/showcase/src/templates/component-reference.mjs";
+import { documentationSearchAssets } from "../packages/showcase/src/templates/docs-search.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
 import { inspectPublication } from "./release-publication.mjs";
+import { publicProjects } from "./public-packages.mjs";
 
 export async function sealDocumentation(root, {
   inspect = inspectPublication,
@@ -18,7 +22,7 @@ export async function sealDocumentation(root, {
   const tag = `showcase@${version}`;
   const revision = execFileSync("git", ["rev-parse", `${tag}^{commit}`], { cwd: root, encoding: "utf8" }).trim();
   assert.equal(revision, identity.sourceRevision, "Showcase tag must identify the archived source");
-  for (const project of ["ui-theme", "ui-react", "ui-react-select"]) {
+  for (const project of publicProjects.filter(project => identity.packages[`@wintermuted/${project}`])) {
     const name = `@wintermuted/${project}`;
     const data = identity.packages[name];
     const published = await inspect(name, data.version);
@@ -33,10 +37,23 @@ export async function sealDocumentation(root, {
   Object.assign(identity, { kind: "release", releaseTag: tag });
   const output = resolve(root, "dist/packages/showcase/showcase");
   const built = JSON.parse(readFileSync(resolve(output, "agent-docs/documentation.json"), "utf8"));
+  assert.equal(built.kind, "source", "Refusing to rewrite already sealed documentation");
   assert.equal(built.sourceRevision, identity.sourceRevision, "Built showcase has stale revision metadata");
   assert.deepEqual(built.packages, Object.fromEntries(Object.entries(identity.packages).map(([name, data]) =>
     [name, { version: data.version }])), "Built showcase has stale package versions");
-  for (const [filename, content] of agentDocumentation(root, identity)) {
+  const documents = agentDocumentation(root, identity);
+  for (const [filename, content] of documentationSearchAssets(site, resolve(root, "packages/showcase/src/pages"), documents)) {
+    documents.set(filename, content);
+  }
+  const catalog = JSON.parse(documents.get("agent-docs/component-catalog.json"));
+  for (const entry of catalog.components.filter(entry => entry.reference)) {
+    const html = readFileSync(resolve(output, entry.reference.file), "utf8");
+    documents.set(entry.reference.file, replaceReferenceHtml(html, entry, identity));
+    const guide = entry.reference.guideFile;
+    const guideHtml = documents.get(guide) ?? readFileSync(resolve(output, guide), "utf8");
+    documents.set(guide, replaceReferenceHtml(guideHtml, entry, identity));
+  }
+  for (const [filename, content] of documents) {
     const path = resolve(output, filename);
     mkdirSync(resolve(path, ".."), { recursive: true });
     writeFileSync(path, content);

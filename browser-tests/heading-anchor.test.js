@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 const root = new URL("../packages/ui-theme/styles/", import.meta.url);
 const tokens = await readFile(new URL("tokens.css", root), "utf8");
@@ -125,12 +126,12 @@ test("typography showcase ships the real permalink CSS in both themes and narrow
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/typography.html`);
-    const outlineLink = page.getByRole("navigation", { name: "Page outline" })
+    const outlineLink = page.getByRole("navigation", { name: "On this page" })
       .getByRole("link", { name: "Heading permalinks", exact: true });
     assert.equal(await outlineLink.count(), 1, "The permalink example is discoverable in the page outline");
     assert.equal(await outlineLink.getAttribute("href"), "#heading-permalinks");

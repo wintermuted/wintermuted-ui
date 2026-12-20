@@ -5,6 +5,8 @@ import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
 import { checkStorybook, stagePages } from "./stage-pages.mjs";
+import { site } from "../packages/showcase/src/site.config.mjs";
+import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(resolve(tmpdir(), "wintermuted-pages-"));
@@ -100,6 +102,32 @@ test("missing showcase and empty Storybook indexes do not replace production", (
   rmSync(resolve(options.showcaseDir, "showcase/index.html"));
   assert.throws(() => stagePages(options), /Missing built showcase/);
   assert.equal(readFileSync(resolve(options.pagesDir, "storybook/index.html"), "utf8"), "production");
+});
+
+test("the Pages root lands on the showcase and previews like its homepage at both deployment depths", (t) => {
+  const options = fixture(t);
+  const tags = (document) => [...document.head.querySelectorAll('title, meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"]')]
+    .map(element => element.outerHTML);
+  const home = site.pages.find(page => page.file === "index.html");
+  const source = readFileSync(new URL(`../packages/showcase/src/pages/${home.source}`, import.meta.url), "utf8");
+  const showcase = new JSDOM(renderPage(source, "index.html", site));
+  const expected = tags(showcase.window.document);
+  showcase.window.close();
+  assert.equal(expected.length, 11);
+  for (const previewNumber of [7, undefined]) {
+    stagePages({ ...options, previewNumber });
+    if (previewNumber) assert.ok(!existsSync(resolve(options.pagesDir, "index.html")), "Previews must not publish the production root");
+    const target = previewNumber === undefined ? options.pagesDir : resolve(options.pagesDir, "previews/pr-7");
+    const dom = new JSDOM(readFileSync(resolve(target, "index.html"), "utf8"));
+    const { document } = dom.window;
+    assert.deepEqual(tags(document), expected);
+    assert.equal(document.querySelector('meta[http-equiv="refresh"]').getAttribute("content"), "0; url=./showcase/");
+    assert.equal(document.querySelector("main a").getAttribute("href"), "./showcase/");
+    assert.ok(existsSync(resolve(target, "showcase/index.html")));
+    assert.equal(document.querySelector("h1").textContent, "Wintermuted UI");
+    assert.equal(document.querySelector("main p").textContent, home.description);
+    dom.window.close();
+  }
 });
 
 test("PR numbers cannot escape the preview directory", (t) => {

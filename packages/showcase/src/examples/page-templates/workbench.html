@@ -1,0 +1,42 @@
+<div class="template-page">
+  <a class="template-skip" href="#template-main">Skip to content</a>
+  <header class="template-topbar">
+    <a class="template-brand" href="./templates.html">Cell studio</a>
+    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+  </header>
+  <main id="template-main" tabindex="-1" class="template-body">
+    <header><h1>Pattern workbench</h1><p class="template-muted">An editable workspace with a live inspector. Changes stay in this page.</p></header>
+    <div class="workbench-layout">
+      <section class="template-panel template-stack" aria-labelledby="board-title">
+        <div class="template-toolbar"><h2 id="board-title">Pattern canvas</h2>
+          <button class="wm-btn wm-btn-secondary" type="button" data-invert>Invert cells</button>
+          <button class="wm-btn wm-btn-secondary" type="button" data-clear>Clear</button>
+        </div>
+        <div class="workbench-surface">
+          <div class="workbench-board" role="group" aria-label="Editable pattern" style="width: 85%">
+            <input type="checkbox" aria-label="Cell row 1 column 1"><input type="checkbox" aria-label="Cell row 1 column 2"><input type="checkbox" aria-label="Cell row 1 column 3"><input type="checkbox" aria-label="Cell row 1 column 4"><input type="checkbox" aria-label="Cell row 1 column 5"><input type="checkbox" aria-label="Cell row 1 column 6">
+            <input type="checkbox" aria-label="Cell row 2 column 1"><input type="checkbox" aria-label="Cell row 2 column 2"><input type="checkbox" aria-label="Cell row 2 column 3" checked><input type="checkbox" aria-label="Cell row 2 column 4"><input type="checkbox" aria-label="Cell row 2 column 5"><input type="checkbox" aria-label="Cell row 2 column 6">
+            <input type="checkbox" aria-label="Cell row 3 column 1"><input type="checkbox" aria-label="Cell row 3 column 2"><input type="checkbox" aria-label="Cell row 3 column 3"><input type="checkbox" aria-label="Cell row 3 column 4" checked><input type="checkbox" aria-label="Cell row 3 column 5"><input type="checkbox" aria-label="Cell row 3 column 6">
+            <input type="checkbox" aria-label="Cell row 4 column 1"><input type="checkbox" aria-label="Cell row 4 column 2"><input type="checkbox" aria-label="Cell row 4 column 3" checked><input type="checkbox" aria-label="Cell row 4 column 4" checked><input type="checkbox" aria-label="Cell row 4 column 5" checked><input type="checkbox" aria-label="Cell row 4 column 6">
+            <input type="checkbox" aria-label="Cell row 5 column 1"><input type="checkbox" aria-label="Cell row 5 column 2"><input type="checkbox" aria-label="Cell row 5 column 3"><input type="checkbox" aria-label="Cell row 5 column 4"><input type="checkbox" aria-label="Cell row 5 column 5"><input type="checkbox" aria-label="Cell row 5 column 6">
+            <input type="checkbox" aria-label="Cell row 6 column 1"><input type="checkbox" aria-label="Cell row 6 column 2"><input type="checkbox" aria-label="Cell row 6 column 3"><input type="checkbox" aria-label="Cell row 6 column 4"><input type="checkbox" aria-label="Cell row 6 column 5"><input type="checkbox" aria-label="Cell row 6 column 6">
+          </div>
+        </div>
+        <p>Toggle a cell with a click, or Tab to it and press Space.</p>
+      </section>
+      <aside class="template-stack" aria-label="Workspace inspector">
+        <section class="template-panel template-stack">
+          <h2>Inspector</h2><label for="board-size">Board size</label>
+          <input class="wm-input" id="board-size" type="range" min="50" max="100" value="85">
+          <output for="board-size">85%</output>
+          <button class="wm-btn wm-btn-primary" type="button" data-reset>Reset workspace</button>
+        </section>
+        <section class="template-panel"><h2>Diagnostics</h2>
+          <p role="status" data-active-count>5 active cells</p><p class="template-muted">6 by 6 grid. No simulation is running.</p>
+        </section>
+        <details class="template-panel"><summary>Integration notes</summary><p>Replace this local pattern editor with your canvas, diagram, or simulation. Keep controls keyboard accessible.</p></details>
+      </aside>
+    </div>
+  </main>
+  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+</div>

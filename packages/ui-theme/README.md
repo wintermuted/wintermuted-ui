@@ -14,6 +14,23 @@ See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui
 npm install @wintermuted/ui-theme
 ```
 
+## Modal Drawer
+
+Use `.wm-dialog.wm-drawer` on a native `<dialog>`, with
+`data-placement="start"` or `"end"` (default end) and the Dialog header/body
+slots. Call `showModal()`; CSS alone does not supply modality or dismissal.
+Logical edges follow computed RTL/LTR direction. The body scrolls within
+viewport bounds; the close action stays in the header. No animation or
+document scroll lock is supplied. Inert background content is not scroll locking.
+Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.
+Give `.wm-dialog-body` `role="region"`, `tabindex="0"` and `aria-labelledby`
+pointing to the dialog title so text-only content can be scrolled with keyboard
+keys. Long close labels wrap within the header at narrow widths.
+
+Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
+`dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.
+See the [runnable native and React examples](https://wintermuted.github.io/wintermuted-ui/showcase/drawer.html).
+
 ## Usage
 
 Import the complete theme through your application's bundler:
@@ -32,11 +49,25 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
 
+For complete page compositions, use the
+[Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/page-templates.md).
+The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
+styles with application-owned flex/grid CSS. Only its outer shell has a viewport
+minimum; the main grows above a normal-flow footer. Opt into the existing
+`wm-sticky-bottom` utility only when the footer should stay visible while scrolling.
+Bottom alignment on short pages needs no sticky positioning or new package API.
+
 Primary buttons (`.wm-btn.wm-btn-primary` and legacy `.btn.btn-primary`) use
 accent text on the accent-soft surface. Hover blends that surface toward
 `--wm-color-bg`, rather than fixed white, to keep accent text readable in dark
 mode while preserving the default light treatment. Review normal, hover and
 focus contrast in both appearances when overriding these color tokens.
+
+Button-styled anchors (`<a class="wm-btn wm-btn-primary" href="...">`) retain
+native link semantics without text underlines, including on hover and focus.
+Ordinary text links and the explicit `.wm-btn-link` / `.btn-link` treatment
+remain underlined.
 
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
@@ -49,6 +80,17 @@ New public component sheets are `color-picker.css`, `number-stepper.css`,
 `language-selector.css` and `ranked-bar-list.css` under `styles/components/`.
 They are also included in the aggregate theme and use the existing tokens.
 NumberStepper needs button and tooltip CSS when loading sheets individually.
+Pagination uses exported `pagination.css` with tokens only; neither button.css
+nor nav.css nor global base resets are required. `.wm-pagination` wraps native
+buttons; `.wm-pagination-button[aria-current="page"]` marks the selected page.
+Native disabled and focus-visible styles, inherited density and mirrored RTL
+chevrons are included. `.wm-pagination-item`, `.wm-pagination-ellipsis` and
+`.wm-pagination-icon` provide anatomy; ellipses/icons are decorative.
+CSS owns no page generation, state or callbacks. Supply navigation/button labels,
+ascending numeric DOM order, native disabled boundaries and current-page ARIA
+in HTML, or use the controlled React Pagination. Applications own records,
+count/page resets, filtering and fetching. See the
+[Pagination examples](https://wintermuted.github.io/wintermuted-ui/showcase/pagination.html).
 Color-picker and selector styles never depend on application toolbar or game selectors.
 
 PageHeader reuses `view-header.css` with additive `.wm-page-header` slots.
@@ -89,6 +131,68 @@ Controls retain native semantics and visible focus/invalid/disabled states;
 toggle and slider transitions respect reduced motion.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
+
+## Preview and source
+
+Load tokens and `styles/components/code-preview.css`, or the complete theme.
+The sheet imports `code-block.css`. `.wm-code-preview` joins a padded
+`.wm-code-preview-demo` with an edge-to-edge `.wm-code-preview-source` under
+one border. A direct `.code-sample` in the source slot loses its own margin,
+border and corner radius, retaining its language header and copy-button styles.
+
+```html
+<div class="wm-code-preview">
+  <div class="wm-code-preview-demo">
+    <a class="wm-btn wm-btn-primary" href="/start">Start a project</a>
+  </div>
+  <div class="wm-code-preview-source">
+    <div class="code-sample" data-lang="html">
+      <pre class="code-block" tabindex="0" role="region" aria-label="Link source"><code>&lt;a class="wm-btn wm-btn-primary" href="/start"&gt;Start a project&lt;/a&gt;</code></pre>
+    </div>
+  </div>
+</div>
+```
+
+Load the styles for preview controls separately (`button.css` above).
+Both slots stay mounted and preserve normal document/focus order. Code scrolls
+horizontally rather than widening the card; applications can limit its height.
+Base resets are optional. Source must be escaped text inside semantic `pre/code`;
+CSS does not generate source, initialize Prism, add line numbers or perform
+clipboard operations. Applications own those enhancements and their accessible
+labels, status/error feedback and source updates. React consumers can use the
+matching `CodePreview` component from `@wintermuted/ui-react`.
+
+## Two-column tab choices (opt-in)
+
+Add `.wm-tabs-grid` to the `.wm-tabs` wrapper for a two-column grid of
+individually bordered choices. Its direct `.wm-tab-bar` child and direct
+`.wm-tab-btn` children reuse `styles/components/tab-bar.css`, already included
+in the complete theme. Modular consumers need only tokens and that sheet;
+base resets are optional.
+
+```html
+<div class="wm-tabs wm-tabs-grid">
+  <div class="wm-tab-bar" role="tablist" aria-label="Component examples">
+    <button class="wm-tab-btn wm-tab-btn-active" type="button" role="tab"
+      id="choice-buttons" aria-controls="example-buttons" aria-selected="true">Buttons</button>
+    <button class="wm-tab-btn" type="button" role="tab"
+      id="choice-fields" aria-controls="example-fields" aria-selected="false" tabindex="-1">Fields</button>
+  </div>
+  <div class="wm-tab-panel" id="example-buttons" role="tabpanel"
+    aria-labelledby="choice-buttons" tabindex="0">Button examples</div>
+  <div class="wm-tab-panel" id="example-fields" role="tabpanel"
+    aria-labelledby="choice-fields" tabindex="0" hidden>Field examples</div>
+</div>
+```
+
+The grid keeps two equal columns at narrow widths, wraps long labels, and leaves
+an odd last choice in its normal cell. Source order runs across each row and
+respects `dir`. Keep the tablist horizontal: Left/Right moves through source
+order (reversed in RTL), and Home/End selects the first/last enabled tab.
+CSS does not supply these interactions, selection or panel visibility; use the
+React `Tabs` component or an application-owned controller. React consumers can
+pass `className="wm-tabs-grid"` to `Tabs` without changing its props or behavior.
+Default segmented bars and nested tabsets remain unchanged.
 
 ## Editorial labels (opt-in)
 
@@ -422,6 +526,25 @@ parent. Apply the same density attribute to a portal container when needed.
 The current React Menu renders inside its trigger's subtree.
 
 ## Customizing tokens
+
+Typography uses `--wm-font-sans` for body text and inherited controls,
+`--wm-font-heading` for native headings, and `--wm-font-mono` for inline code
+and code blocks. The heading token is unset by default (`initial`), preserving
+inherited document and scoped typography until an explicit heading stack is chosen.
+Override these with CSS `font-family` stacks after loading the theme. For example:
+
+```css
+:root {
+  --wm-font-sans: "Helvetica Neue", Arial, sans-serif;
+  --wm-font-heading: Georgia, "Times New Roman", serif;
+  --wm-font-mono: ui-monospace, "Cascadia Code", monospace;
+}
+```
+
+Font loading, licenses, `@font-face`, CSP and fallback availability remain the
+application's responsibility; these tokens do not fetch font assets. The heading
+reset is preserved in the generated design-tool exports' `cssResets` metadata,
+not converted into a fabricated font-family value.
 
 Load CSS overrides after the theme. Set the class and `data-theme` attribute on
 the same element to scope a selected appearance, for example:

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { fileURLToPath } from "node:url";
 
 const styles = new URL("../packages/ui-theme/styles/", import.meta.url);
@@ -126,7 +127,7 @@ test("showcase density chooser preserves values, nested scopes and menu keyboard
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const errors = [];

@@ -1,11 +1,11 @@
 # 0005: Isolate react-select in a standalone adapter
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-28
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-28
 
 ## Context
 
@@ -24,7 +24,7 @@ Preserve upstream option/group generics, prop contracts, controlled
 state, styling overrides, and portal behavior. Reuse shared theme tokens rather
 than fork react-select's option/state model or a second palette.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, an optional core peer or subpath would retain one package name
 but blur installation requirements. A homegrown searchable select would remove

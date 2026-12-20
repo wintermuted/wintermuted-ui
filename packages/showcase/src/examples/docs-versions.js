@@ -7,7 +7,10 @@ function packageSummary(identity) {
       packageNames.some(name => !versionPattern.test(identity.packages?.[`@wintermuted/${name}`]?.version))) {
     throw new Error("Invalid documentation identity.");
   }
-  return packageNames.map(name => `${name} ${identity.packages[`@wintermuted/${name}`].version}`).join("; ");
+  const entries = Object.entries(identity.packages);
+  if (entries.some(([name, data]) => !/^@wintermuted\/(?:ui-[a-z-]+|showcase)$/.test(name) ||
+      !versionPattern.test(data?.version))) throw new Error("Invalid documentation package identity.");
+  return entries.map(([name, data]) => `${name.replace("@wintermuted/", "")} ${data.version}`).join("; ");
 }
 
 export function documentationPaths(href) {
@@ -29,8 +32,8 @@ export function releaseChoices(index, indexUrl) {
     if (snapshot.kind !== "release" || snapshot.sourceDirty !== false ||
         snapshot.releaseTag !== `showcase@${version}` ||
         snapshot.path !== `./showcase-${version}/showcase/llms.txt` || tags.has(snapshot.releaseTag) ||
-        packageNames.slice(0, 3).some(name => {
-          const entry = snapshot.packages[`@wintermuted/${name}`];
+        Object.entries(snapshot.packages).some(([name, entry]) => {
+          if (name === "@wintermuted/showcase") return false;
           return entry.registry !== "https://registry.npmjs.org" ||
             !/^[a-f0-9]{40}$/.test(entry.shasum) || !/^sha512-[A-Za-z0-9+/]+=*$/.test(entry.integrity);
         })) {
@@ -53,6 +56,23 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
   const status = document.getElementById("docs-version-status");
   const fallback = document.getElementById("docs-version-fallback");
   const retry = document.getElementById("docs-version-retry");
+  const details = document.querySelector(".docs-version-details");
+  const control = details.querySelector("summary");
+  function setStatus(message, state) {
+    status.textContent = message;
+    details.dataset.status = state;
+    control.title = message;
+  }
+  document.addEventListener("click", event => {
+    if (!details.contains(event.target)) details.open = false;
+  });
+  details.addEventListener("keydown", event => {
+    if (event.key === "Escape" && details.open) {
+      details.open = false;
+      details.querySelector("summary").focus();
+      event.stopPropagation();
+    }
+  });
   let paths, currentIdentity, choices = [];
   async function request(url, json = true) {
     const response = await fetcher(url.href ?? url, {
@@ -70,7 +90,7 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
     retry.hidden = true;
     fallback.hidden = true;
     select.disabled = true;
-    status.textContent = "Loading documentation versions...";
+    setStatus("Loading documentation versions...", "loading");
     try {
       paths = documentationPaths(window.location.href);
       currentIdentity = await request(new URL("agent-docs/documentation.json", paths.current));
@@ -101,9 +121,10 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
       }));
       select.value = paths.current.href;
       select.disabled = choices.length < 2;
-      status.textContent = releases.length ? "Documentation versions ready." : "No sealed release snapshots are available yet.";
+      setStatus(releases.length ? "Documentation versions ready." : "No sealed release snapshots are available yet.",
+        releases.length ? "ready" : "warning");
     } catch (failure) {
-      status.textContent = `Documentation versions unavailable: ${failure.message}`;
+      setStatus(`Documentation versions unavailable: ${failure.message}`, "error");
       retry.hidden = false;
     }
   }
@@ -112,7 +133,7 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
     if (!choice || choice.url === paths.current.href) return;
     select.disabled = true;
     fallback.hidden = true;
-    status.textContent = `Checking ${choice.label}...`;
+    setStatus(`Checking ${choice.label}...`, "loading");
     const page = new URL(window.location.href).pathname.split("/").pop() || "index.html";
     const destination = new URL(page, choice.url);
     try {
@@ -124,9 +145,10 @@ export async function initializeVersions(window, fetcher = window.fetch.bind(win
       fallback.href = new URL("index.html", choice.url).href;
       fallback.textContent = `Open ${choice.label} documentation home`;
       fallback.hidden = false;
-      status.textContent = failure.status === 404 ?
+      setStatus(failure.status === 404 ?
         `This page is not available in ${choice.label}. Open its documentation home instead.` :
-        `Could not check the page in ${choice.label}: ${failure.message} Retry selecting it or open its documentation home.`;
+        `Could not check the page in ${choice.label}: ${failure.message} Retry selecting it or open its documentation home.`,
+      failure.status === 404 ? "warning" : "error");
     } finally {
       select.value = paths.current.href;
       select.disabled = choices.length < 2;

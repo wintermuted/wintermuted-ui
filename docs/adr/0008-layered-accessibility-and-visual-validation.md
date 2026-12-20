@@ -1,11 +1,11 @@
 # 0008: Layer static, behavioral, browser, accessibility, and visual checks
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-29
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-29
 
 ## Context
 
@@ -27,7 +27,7 @@ and fictional DOM mappings. Scope suppressions narrowly, explain limitations,
 and retain runtime coverage. Leave repository lint, typecheck, and builds to CI;
 run the smallest applicable behavioral check locally.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, static lint alone cannot establish focus, native checked state,
 contrast, or caller-supplied accessible names. DOM emulation alone cannot prove
@@ -46,6 +46,6 @@ and human review; component changes must preserve native semantics.
 - [Keyboard and accessibility gate](https://github.com/wintermuted/wintermuted-ui/commit/537aeb4cc62ebde8bd24db27c506a0cc87ac1fea)
 - [Deterministic visual coverage](https://github.com/wintermuted/wintermuted-ui/commit/c273160541fc560350ae2c8e993b081dd1766658)
 - [Static accessibility gate](https://github.com/wintermuted/wintermuted-ui/commit/36757ec6046c3da65cf46f85d2820bd9a1369a43)
-- [Static accessibility scope](../../README.md#static-accessibility)
+- [Static accessibility scope](../repository-guide.md#static-accessibility)
 - [Storybook validation and baseline procedure](../../packages/storybook/README.md)
 - [Contributor validation responsibilities](../../AGENTS.md#focused-validation)

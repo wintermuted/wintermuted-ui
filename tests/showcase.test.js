@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage, validateSite } from "../packages/showcase/src/templates/layout.mjs";
+import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
 import { discoverPages, showcaseSite } from "../packages/showcase/src/templates/vite-plugin.mjs";
 import viteConfig from "../packages/showcase/vite.config.mjs";
 
@@ -14,8 +16,227 @@ const root = new URL("src/pages/", packageRoot);
 const readPage = (file) => readFileSync(new URL(site.pages.find((page) => page.file === file).source, root), "utf8");
 const render = (file, config = site) => new JSDOM(renderPage(readPage(file), file, config));
 
+test("shared layouts expose palette settings before CSS while standalone previews stay isolated", () => {
+  for (const page of site.pages) {
+    const file = page.file;
+    const dom = render(file);
+    try {
+      const document = dom.window.document;
+      const standalone = page.layout === "standalone";
+      assert.equal(document.querySelectorAll(".docs-site-footer").length, standalone ? 0 : 1, file);
+      assert.equal(document.querySelectorAll("[data-site-palettes]").length, standalone ? 0 : 1, file);
+      assert.equal(document.querySelectorAll("script[data-palette-key]").length, standalone ? 0 : 1, file);
+      if (standalone) continue;
+      assert.equal(document.querySelector(".docs-site-footer").parentElement, document.body, file);
+      assert.equal(document.querySelector('label[for="site-palette"]').textContent, "Theme", file);
+      assert.equal(document.querySelectorAll('#site-palette optgroup[label="Press"] option').length, 22, file);
+      assert.equal(document.querySelector("#site-palette-status").hidden, true, file);
+      assert.deepEqual([...document.querySelector("#site-density").options].map(option => option.value),
+        ["comfortable", "compact"], file);
+      assert.equal(document.querySelector('label[for="site-density"]').textContent, "Density", file);
+      assert.ok(document.querySelector("#site-density").disabled, file);
+      assert.equal(document.querySelector(".docs-topbar [data-theme-select]"), null, file);
+      assert.ok(document.querySelector(page.themeOwner === "react" ? ".docs-site-footer #site-appearance" : ".docs-site-footer [data-theme-select]"), file);
+      const bootstrap = document.querySelector("script[data-palette-key]");
+      assert.equal(bootstrap.dataset.paletteKey, `${site.themeStorageKey}:palette`);
+      assert.equal(bootstrap.dataset.themeKey, site.themeStorageKey);
+      assert.ok(bootstrap.compareDocumentPosition(document.querySelector('link[href="/styles/theme.css"]')) & 4);
+      assert.deepEqual([...document.querySelector("#site-palette").options].map(option => option.value), JSON.parse(bootstrap.dataset.paletteIds));
+      assert.ok(document.querySelector("#site-palette").disabled);
+      assert.equal(document.querySelector(".docs-site-footer a").getAttribute("href"), "./theme-playground.html");
+      assert.match(document.querySelector("[data-site-palettes]").textContent, /:root\[data-site-palette="press"\]\[data-theme="dark"\]/);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
+test("page templates are discoverable and their previews stay local to each documentation copy", () => {
+  for (const file of ["docs.html", "examples.html", "templates.html", "layout-utilities.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./templates.html"]'), file);
+    } finally {
+      dom.window.close();
+    }
+  }
+  const dom = render("template-page-shell.html");
+  try {
+    const document = dom.window.document;
+    assert.equal(document.querySelector('.docs-sidebar a[href="./template-page-shell.html"]').getAttribute("aria-current"), "page");
+    for (const filename of ["template-preview-landing.html", "template-preview-landing-react.html"]) {
+      const standalone = document.querySelector(`.docs-main a[target="_blank"][href="./${filename}"]`);
+      assert.match(standalone.textContent, /new window/);
+      assert.equal(standalone.rel, "noopener noreferrer");
+      assert.equal(site.pages.find(page => page.file === filename).layout, "standalone");
+    }
+    const preview = document.querySelector("iframe[data-template-preview]");
+    assert.ok(preview.title);
+    for (const node of [preview, ...document.querySelectorAll('.docs-main a[href^="./template-preview-"]')]) {
+      const href = node.getAttribute("src") ?? node.getAttribute("href");
+      for (const prefix of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+        assert.ok(new URL(href, `https://example.test${prefix}template-page-shell.html`).pathname.startsWith(prefix));
+      }
+    }
+    assert.ok(document.querySelector('a[href="./agent-docs/page-templates.md"]'));
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("customization is discoverable and its documentation links remain local to each copy", () => {
+  for (const file of ["installation.html", "theme-playground.html", "customization.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('a[href="./customization.html"]'), file);
+      if (file !== "customization.html") continue;
+      assert.equal(dom.window.document.querySelector('.docs-sidebar a[href="./customization.html"]').getAttribute("aria-current"), "page");
+      for (const target of ["./agent-docs/customization.md", "./agent-docs/css-imports.md", "./theme-playground.html", "./density.html"]) {
+        assert.ok(dom.window.document.querySelector(`a[href="${target}"]`), target);
+        for (const base of ["/showcase/", "/repo/previews/pr-8/showcase/", "/repo/releases/showcase-9.9.9/showcase/"]) {
+          assert.ok(new URL(target, `https://example.test${base}customization.html`).pathname.startsWith(base));
+        }
+      }
+      assert.ok(dom.window.document.querySelector('script[type="module"][src="/examples/customization.tsx"]'));
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
+test("responsive threshold reference stays aligned with canonical component CSS", () => {
+  const dom = render("layout.html");
+  try {
+    const styles = new URL("../packages/ui-theme/styles/components/", import.meta.url);
+    const actual = readdirSync(styles).filter(file => file.endsWith(".css")).flatMap(file =>
+      [...readFileSync(new URL(file, styles), "utf8").matchAll(/@media \(width <= ([^)]+)\)/g)]
+        .map(match => `${file}:${match[1]}`));
+    const documented = [...dom.window.document.querySelectorAll("[data-responsive-source]")].map(row => {
+      const { responsiveSource: source, responsiveThreshold: threshold } = row.dataset;
+      assert.equal(row.querySelector("td code").textContent, threshold);
+      assert.equal(row.querySelector("a").getAttribute("href"),
+        `https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/${source}`);
+      return `${source}:${threshold}`;
+    });
+    assert.ok(actual.length > 0);
+    assert.deepEqual(documented.sort(), actual.sort());
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("responsive composition links keep existing local destinations and preview-relative identity", () => {
+  const dom = render("layout.html");
+  try {
+    const guide = dom.window.document.getElementById("responsive-composition");
+    assert.ok(guide);
+    for (const link of guide.querySelectorAll('a[href^="./"]')) {
+      const href = link.getAttribute("href");
+      if (href.startsWith("./agent-docs/")) continue;
+      const [file, fragment] = href.slice(2).split("#");
+      assert.ok(site.pages.some(page => page.file === file), href);
+      const destination = render(file);
+      if (fragment) assert.ok(destination.window.document.getElementById(fragment), href);
+      destination.window.close();
+      for (const prefix of ["/showcase/", "/wintermuted-ui/previews/pr-115/showcase/", "/wintermuted-ui/releases/showcase-1.0.0/showcase/"]) {
+        assert.equal(new URL(href, `https://example.com${prefix}layout.html`).pathname, `${prefix}${file}`);
+      }
+    }
+    const examples = guide.querySelectorAll("[data-responsive-demo]");
+    assert.equal(examples.length, 2);
+    assert.equal(examples[0].querySelector(".wm-content-grid").innerHTML,
+      examples[1].querySelector(".wm-content-grid").innerHTML);
+    assert.equal(guide.querySelector("#responsive-table").getAttribute("tabindex"), "0");
+    assert.ok(guide.querySelector("#responsive-table caption"));
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("React selection guidance uses the standalone adapter while retaining migration warnings", () => {
+  const dom = render("react.html");
+  try {
+    const section = dom.window.document.getElementById("html-counterparts").parentElement;
+    assert.match(section.textContent, /MultiSelect\s+export from @wintermuted\/ui-react-select wraps react-select/);
+    assert.doesNotMatch(section.textContent, /ui-react\/select/);
+    assert.match(dom.window.document.querySelector(".docs-main").textContent,
+      /@wintermuted\/ui-react\/select.*entry point is removed/);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("button guidance distinguishes React props from CSS-only treatments without stale counts", () => {
+  const buttons = render("buttons.html"), discovery = render("components.html");
+  try {
+    const document = buttons.window.document;
+    const contract = document.getElementById("react-button-contract");
+    assert.ok(contract);
+    assert.match(contract.nextElementSibling.textContent, /size="sm".*omit it for the default size/s);
+    assert.match(contract.nextElementSibling.nextElementSibling.textContent,
+      /CSS choices, not additional React\s+variant or size values/);
+    const reference = contract.nextElementSibling.querySelector("a");
+    assert.equal(reference.getAttribute("href"),
+      "https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md#component-contracts");
+    assert.ok(document.querySelector('button.btn:not([class*="btn-"])'));
+    assert.doesNotMatch(document.querySelector(".docs-main").textContent, /\.btn-neutral|default pill radius/);
+    const overview = document.querySelector(".page-lead").textContent;
+    const card = discovery.window.document.querySelector('.docs-main a[href="./buttons.html"] p').textContent;
+    for (const text of [overview, card]) {
+      assert.match(text, /compact sizing/i);
+      assert.doesNotMatch(text, /five|two size/i);
+    }
+  } finally {
+    buttons.window.close();
+    discovery.window.close();
+  }
+});
+
+test("gallery discovery and installation links describe existing package content", () => {
+  const data = render("data-display.html"), installation = render("installation.html");
+  try {
+    const description = data.window.document.querySelector('.docs-main a[href="./gallery.html"] p').textContent;
+    assert.match(description, /Image grid, caption overlays, and lightbox/);
+    assert.doesNotMatch(description, /pagination/i);
+    const entryLink = installation.window.document.querySelector(".component-source a");
+    const prefix = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
+    assert.equal(entryLink.getAttribute("href"), `${prefix}packages/ui-theme/index.css`);
+    assert.ok(readFileSync(new URL("../packages/ui-theme/index.css", import.meta.url)).length > 0);
+  } finally {
+    data.window.close();
+    installation.window.close();
+  }
+});
+
+test("platform requirements are discoverable and retain copy-relative guide links", () => {
+  for (const file of ["installation.html", "react.html", "modal.html", "popover.html"]) {
+    const dom = render(file);
+    try {
+      assert.ok(dom.window.document.querySelector('.docs-main a[href="./supported-platforms.html"]'), file);
+    } finally {
+      dom.window.close();
+    }
+  }
+  const dom = render("supported-platforms.html");
+  try {
+    const document = dom.window.document;
+    assert.ok(document.querySelector('.docs-sidebar a[href="./supported-platforms.html"]'));
+    const guide = document.querySelector('.docs-main a[href="./agent-docs/supported-platforms.md"]');
+    assert.ok(guide);
+    for (const prefix of ["/showcase/", "/repo/previews/pr-7/showcase/",
+      "/repo/releases/showcase-1.0.0/showcase/"]) {
+      assert.equal(new URL(guide.getAttribute("href"), `https://example.test${prefix}supported-platforms.html`).pathname,
+        `${prefix}agent-docs/supported-platforms.md`);
+    }
+    assert.match(document.querySelector(".docs-main").textContent, /single reference/);
+    assert.equal(document.querySelectorAll(".docs-main table").length, 0, "Requirements stay in canonical Markdown");
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("theme playground discovery uses a separate unlisted standalone preview", () => {
-  for (const file of ["index.html", "installation.html", "theme-playground.html"]) {
+  for (const file of ["docs.html", "installation.html", "theme-playground.html"]) {
     const dom = render(file);
     assert.ok(dom.window.document.querySelector('a[href="./theme-playground.html"]'), file);
     dom.window.close();
@@ -30,6 +251,119 @@ test("theme playground discovery uses a separate unlisted standalone preview", (
   }
   editor.window.close();
   preview.window.close();
+});
+
+test("site navigation separates the homepage, documentation, examples, blog and about", () => {
+  for (const page of site.pages.filter(page => page.layout !== "standalone")) {
+    const dom = render(page.file);
+    const document = dom.window.document;
+    const navigation = document.querySelector('[aria-label="Site navigation"]');
+    assert.deepEqual([...navigation.querySelectorAll("a")].map(link => link.textContent), ["Docs", "Examples", "Blog", "About"]);
+    assert.equal(document.querySelector(".docs-topbar-brand").getAttribute("href"), "./index.html");
+    const mark = document.querySelector(".docs-topbar-brand-icon");
+    assert.equal(mark.getAttribute("src"), "/wintermuted-ui.svg");
+    assert.equal(mark.getAttribute("alt"), "");
+    assert.equal(mark.getAttribute("width"), "28");
+    assert.equal(mark.getAttribute("height"), "28");
+    const npmLink = document.querySelector('.docs-topbar-actions a[aria-label="View @wintermuted/ui-theme on npm"]');
+    assert.equal(npmLink.textContent, "npm", page.file);
+    assert.equal(npmLink.href, "https://www.npmjs.com/package/@wintermuted/ui-theme", page.file);
+    assert.equal(npmLink.target, "_blank", page.file);
+    assert.equal(npmLink.rel, "noopener noreferrer", page.file);
+    const current = navigation.querySelector("[aria-current]");
+    assert.equal(current?.textContent, page.layout === "home" ? undefined :
+      page.section === "examples" ? "Examples" : page.section === "blog" ? "Blog" : page.section === "about" ? "About" : "Docs");
+    for (const prefix of ["/showcase/", "/repo/previews/pr-70/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+      const urls = [...navigation.querySelectorAll("a")].map(link =>
+        new URL(link.getAttribute("href"), `https://example.test${prefix}${page.file}`).pathname);
+      assert.deepEqual(urls, ["docs.html", "examples.html", "blog.html", "about.html"].map(file => `${prefix}${file}`));
+    }
+    if (page.layout === "home") {
+      assert.equal(document.querySelectorAll(".docs-sidebar, .docs-topbar-version").length, 0);
+      assert.ok(document.querySelector("[data-home-workbench]"));
+      assert.equal(document.querySelectorAll("[data-theme-select]").length, 1);
+    } else if (["examples", "blog", "about"].includes(page.section)) {
+      assert.deepEqual([...document.querySelectorAll(".docs-sidebar [data-page]")].map(link => link.dataset.page),
+        page.section === "examples" ? ["examples.html", "projects.html", "recipes.html", "templates.html", "template-page-shell.html", "template-example.html"] :
+          page.section === "about" ? ["about.html", "architecture.html"] : ["blog.html"]);
+      assert.equal(document.querySelector(".docs-sidebar [aria-current=page]").dataset.page, page.file);
+    }
+    dom.window.close();
+  }
+  const docs = render("docs.html");
+  assert.match(docs.window.document.querySelector(".docs-main").textContent, /Design System Documentation/);
+  docs.window.close();
+});
+
+test("homepage provides native examples, relative documentation links and shared inline icons before enhancement", () => {
+  const dom = render("index.html");
+  const document = dom.window.document;
+  const heroMark = document.querySelector(".home-hero .home-brand-mark");
+  assert.equal(heroMark.getAttribute("src"), "/wintermuted-ui.svg");
+  assert.equal(heroMark.getAttribute("alt"), "Wintermuted UI");
+  assert.equal(heroMark.getAttribute("width"), heroMark.getAttribute("height"));
+  assert.equal(document.querySelector("[data-home-views]").hidden, true);
+  assert.equal(document.querySelector(".home-copy .wm-btn-primary").textContent, "Get started");
+  assert.equal(document.querySelector("[data-runtime-integrations]").dataset.prism, "true");
+  assert.equal(document.querySelector("[data-home-component-code]").className, "language-html");
+  assert.equal(document.querySelector("[data-home-theme-code]").className, "language-css");
+  assert.equal(document.querySelectorAll("[data-home-code-sample]").length, 2);
+  for (const sample of document.querySelectorAll("[data-home-code-sample]")) {
+    const copy = sample.querySelector("[data-home-copy-code]");
+    assert.equal(copy.hidden, true);
+    assert.ok(copy.getAttribute("aria-label"));
+    assert.equal(document.getElementById(copy.getAttribute("aria-describedby")).getAttribute("role"), "status");
+    assert.equal(sample.querySelector(".home-code-lines").getAttribute("aria-hidden"), "true");
+    assert.ok(sample.querySelector("pre.code-block > code"));
+  }
+  assert.equal(document.querySelectorAll("[data-home-panel]:not([hidden])").length, 3);
+  assert.equal(document.querySelector("[data-home-update]").disabled, true);
+  assert.equal(document.querySelector("[data-home-copy]").hidden, true);
+  assert.equal(document.querySelector("[data-home-theme-options]").hidden, true);
+  assert.equal(document.querySelector("[data-home-component-tabs]").hidden, true);
+  assert.equal(document.querySelector("[data-home-component-source]").hidden, true);
+  assert.equal(document.querySelectorAll("[data-home-component-panel]:not([hidden])").length, 5);
+  assert.equal(document.querySelector(".wm-tabs-grid > .home-component-tabs").getAttribute("aria-orientation"), "horizontal");
+  assert.ok(document.querySelector("#home-component-fields label[for='home-example-email']"));
+  assert.equal(document.querySelector("#home-component-tables caption").textContent, "Illustrative project status");
+  assert.equal(document.querySelectorAll("[data-home-theme]").length, 2);
+  assert.equal(document.querySelectorAll('[data-home-theme][aria-pressed="true"]').length, 1);
+  assert.ok(document.querySelector("#home-theme-preview .wm-card .wm-input"));
+  assert.match(document.querySelector("[data-home-theme-code]").textContent, /@import "@wintermuted\/ui-theme\/index.css"/);
+  for (const control of document.querySelectorAll("[data-home-theme]")) {
+    for (const id of control.getAttribute("aria-controls").split(" ")) assert.ok(document.getElementById(id));
+  }
+  const gallery = render("projects.html");
+  const projectLinks = [...document.querySelectorAll(".home-project-logos a")];
+  assert.equal(projectLinks.length, 5);
+  for (const [index, card] of [...gallery.window.document.querySelectorAll(".project-card-heading")].entries()) {
+    assert.equal(projectLinks[index].href, card.querySelector("a").href);
+    assert.equal(projectLinks[index].textContent, card.querySelector("a").textContent);
+    assert.equal(projectLinks[index].querySelector("img").getAttribute("src"), card.querySelector("img").getAttribute("src"));
+    assert.equal(projectLinks[index].querySelector("img").alt, "");
+  }
+  gallery.window.close();
+  for (const [index, icon] of ["layers", "sliders", "wrench"].entries()) {
+    const svg = document.querySelectorAll(".home-foundation-title svg")[index];
+    assert.equal(svg.getAttribute("aria-hidden"), "true");
+    assert.equal(svg.getAttribute("focusable"), "false");
+    assert.equal(svg.querySelector("path").getAttribute("d"), navigationIcons[icon]);
+  }
+  for (const link of document.querySelectorAll('.home-main a[href^="./"]')) {
+    const [file, hash] = link.getAttribute("href").slice(2).split("#");
+    if (file === "llms.txt") continue;
+    assert.ok(site.pages.some(page => page.file === file), file);
+    if (hash) {
+      const target = render(file);
+      assert.ok(target.window.document.getElementById(hash), `${file}#${hash}`);
+      target.window.close();
+    }
+    for (const prefix of ["/showcase/", "/repo/previews/pr-70/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+      assert.equal(new URL(link.getAttribute("href"), `https://example.test${prefix}index.html`).pathname, `${prefix}${file}`);
+    }
+  }
+  assert.throws(() => renderPage(readPage("index.html").replace("site:icon:layers", "site:icon:missing"), "index.html", site), /Unknown content icon: missing/);
+  dom.window.close();
 });
 
 test("every React component has a registered HTML counterpart or explicit context-only exception", () => {
@@ -56,6 +390,32 @@ test("every React component has a registered HTML counterpart or explicit contex
   dom.window.close();
 });
 
+test("optional React runtime install and usage samples match the package README recipes", () => {
+  const dom = render("react-runtimes.html");
+  try {
+    for (const name of ["lucide", "prism", "mermaid"]) {
+      const markdown = readFileSync(new URL(`../packages/ui-react-${name}/README.md`, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+      for (const [mode, heading] of [["external", "External vendor (default)"], ["bundled", "Vendor included"]]) {
+        const start = markdown.indexOf(`## ${heading}\n`);
+        assert.ok(start >= 0, `${name}: missing ${heading} recipe`);
+        const end = markdown.indexOf("\n## ", start + 1);
+        const recipe = markdown.slice(start, end < 0 ? undefined : end);
+        const command = recipe.match(/```sh\n([\s\S]*?)```/);
+        const example = recipe.match(/```tsx\n([\s\S]*?)```/);
+        assert.ok(command && example, `${name}: ${mode} needs an install and a complete TSX example`);
+        const section = dom.window.document.getElementById(`${name}-${mode}`);
+        assert.ok(section, `${name}: missing ${mode} showcase section`);
+        const samples = section.parentElement.querySelectorAll("pre code");
+        assert.equal(samples.length, 2);
+        assert.equal(samples[0].textContent.trim(), command[1].trim(), `${name}: ${mode} install`);
+        assert.equal(samples[1].textContent.trim(), example[1].trim(), `${name}: ${mode} usage`);
+      }
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
 test("vanilla demo pages retain scoped roots, copyable sample slots and standalone script ordering", () => {
   for (const page of site.pages) {
     const dom = render(page.file);
@@ -65,7 +425,9 @@ test("vanilla demo pages retain scoped roots, copyable sample slots and standalo
       assert.equal(document.querySelectorAll('script[src="/component-demos.js"]').length, 1, page.file);
       assert.ok(document.querySelector('link[href="/styles/component-demos.css"]'), page.file);
       const scripts = [...document.scripts].map(script => script.getAttribute("src"));
-      assert.ok(scripts.indexOf("/component-demos.js") > scripts.indexOf("/showcase.js?v=10"), page.file);
+      const sharedIndex = scripts.findIndex(src => src?.startsWith("/showcase.js?"));
+      assert.ok(sharedIndex >= 0, `${page.file}: shared showcase script exists`);
+      assert.ok(scripts.indexOf("/component-demos.js") > sharedIndex, page.file);
       assert.equal(new Set(demos.map(demo => demo.id)).size, demos.length, page.file);
       for (const code of document.querySelectorAll("[data-demo-markup], [data-demo-script]")) {
         const id = code.dataset.demoMarkup ?? code.dataset.demoScript;
@@ -82,12 +444,34 @@ test("every registered source page expands its slots and retains its content", (
   for (const page of site.pages) {
     const source = new JSDOM(readPage(page.file));
     const output = render(page.file);
-    const docs = (page.layout ?? "docs") === "docs";
-    const selector = docs ? ".docs-main" : "body > main, body > .app-shell";
-    assert.equal(output.window.document.querySelector(selector).innerHTML, source.window.document.querySelector(selector).innerHTML, page.file);
+    const docs = (page.layout ?? "docs") !== "standalone";
+    const selector = docs ? ".docs-main" : "body > main, body > .app-shell, body > #landing-preview, body > #landing-react-preview, body > #template-preview";
+    const sourceHeadings = [...source.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+    output.window.document.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading, index) => {
+      if (!heading.hasAttribute("data-docs-heading")) return;
+      const original = sourceHeadings[index];
+      if (!original.querySelector(":scope > .wm-heading-anchor")) heading.querySelector(":scope > .wm-heading-anchor").remove();
+      heading.removeAttribute("data-docs-heading");
+      if (!original.hasAttribute("aria-label")) heading.removeAttribute("aria-label");
+      if (!original.hasAttribute("id")) heading.removeAttribute("id");
+      if (!original.classList.contains("wm-heading")) heading.classList.remove("wm-heading");
+      if (!original.hasAttribute("class")) heading.removeAttribute("class");
+    });
+    const content = output.window.document.querySelector(selector).cloneNode(true);
+    if (content.querySelector(".docs-breadcrumbs")) {
+      source.window.document.querySelectorAll(".docs-main > .page-header > .page-kicker").forEach(kicker => kicker.remove());
+    }
+    content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
+    content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
+    content.querySelectorAll(".docs-search-page").forEach(search => search.remove());
+    assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->|<!-- site:search -->/g, ""), page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
-    if (docs) {
-      assert.equal(output.window.document.querySelector(".docs-version-details").parentElement.className, "docs-topbar docs-topbar-global", page.file);
+    if (docs && page.file !== "index.html" && !["blog", "about"].includes(page.section)) {
+      const details = output.window.document.querySelector(".docs-version-details");
+      assert.equal(details.parentElement.className, "docs-topbar-actions", page.file);
+      assert.equal(details.open, false, page.file);
+      assert.equal(details.querySelector("summary").getAttribute("aria-label"), "Documentation version details");
+      assert.ok(details.querySelector(".docs-version-panel #docs-version-kind"), page.file);
     }
     assert.ok(!/<!--\s*site:/.test(output.serialize()), page.file);
     assert.ok(output.window.document.title.length > 0, page.file);
@@ -97,26 +481,180 @@ test("every registered source page expands its slots and retains its content", (
 });
 
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
-  for (const file of ["cards.html", "layout-topnav.html", "components.html"]) {
+  assert.equal(site.navigation[0].label, "Getting started");
+  assert.deepEqual(site.navigation[0].items.slice(0, 3), ["docs.html", "installation.html", "usage.html"]);
+  const componentSection = site.navigation.find(section => section.label === "Components");
+  assert.ok(componentSection.items.some(item => item.label === "Inputs and Actions"));
+  assert.ok(!componentSection.items.some(item => item.label === "References"));
+  for (const file of ["cards.html", "layout-topnav.html", "components.html", "reference-card.html"]) {
     const dom = render(file);
     const document = dom.window.document;
     const active = document.querySelectorAll(".docs-sidebar [aria-current=page]");
-    assert.equal(active.length, 1);
+    assert.equal(active.length, file.startsWith("reference-") ? 0 : 1);
     if (active.length) assert.equal(active[0].getAttribute("href"), `./${file}`);
-    const disclosure = document.querySelector(".docs-nav-disclosure");
+    const disclosure = document.querySelector('[data-page="layout-topnav.html"]').closest(".docs-nav-disclosure");
     assert.equal(disclosure.open, file === "layout-topnav.html");
     assert.equal(disclosure.classList.contains("has-active"), disclosure.open);
+    const sections = [...document.querySelectorAll(".docs-nav-section")];
+    assert.equal(sections.length, site.navigation.length + 1);
+    for (const [index, section] of sections.entries()) {
+      assert.equal(section.open, index === 0 || Boolean(section.querySelector('[aria-current="page"]')));
+      assert.ok(section.querySelector(":scope > summary"));
+    }
+    assert.equal(document.querySelector(".docs-nav-filter").hidden, true);
+    const filter = document.querySelector("#docs-nav-query");
+    assert.equal(document.querySelector('label[for="docs-nav-query"]'), null);
+    assert.equal(filter.getAttribute("placeholder"), "Filter pages");
+    assert.equal(filter.getAttribute("aria-label"), "Filter pages");
+    assert.equal(document.querySelector('[data-page="reference-card.html"]'), null);
     assert.equal(document.querySelectorAll('[data-page="components.html"]').length, 1);
     assert.equal(document.querySelectorAll('[data-page^="layout-example-"]').length, 0);
     dom.window.close();
   }
 });
 
+test("sidebar sections have distinct decorative icons without changing their text or requiring icon scripts", () => {
+  for (const file of ["docs.html", "react.html", "examples.html", "recipes.html", "blog.html"]) {
+    const dom = render(file);
+    const document = dom.window.document;
+    const summaries = [...document.querySelectorAll(".docs-sidebar summary")];
+    const paths = [];
+    for (const summary of summaries) {
+      const icon = summary.querySelector(":scope > svg.docs-nav-section-icon");
+      assert.ok(icon, `${file}: ${summary.textContent}`);
+      assert.equal(icon.getAttribute("aria-hidden"), "true");
+      assert.equal(icon.getAttribute("focusable"), "false");
+      assert.equal(icon.getAttribute("stroke"), "currentColor");
+      assert.equal(icon.querySelectorAll("title, text").length, 0);
+      assert.equal(summary.textContent, summary.querySelector(".docs-nav-section-title").textContent);
+      assert.equal(summary.querySelectorAll(":scope > .docs-nav-disclosure-icon").length, 1);
+      paths.push(icon.querySelector("path").getAttribute("d"));
+    }
+    assert.ok(paths.length > 0, file);
+    assert.equal(new Set(paths).size, paths.length, file);
+    dom.window.close();
+  }
+});
+
+test("introduction section headings reuse the sidebar icons without JavaScript", () => {
+  const config = structuredClone(site);
+  config.navigation[0].icon = "book";
+  const dom = render("docs.html", config);
+  const document = dom.window.document;
+  const headings = [...document.querySelectorAll(".docs-section-heading")];
+  assert.deepEqual(headings.map(heading => heading.textContent), config.navigation.map(section => section.label));
+  for (const heading of headings) {
+    const sidebarHeading = [...document.querySelectorAll(".docs-nav-label")]
+      .find(summary => summary.textContent === heading.textContent);
+    const icon = heading.querySelector(".docs-section-icon");
+    assert.equal(icon.querySelector("path").getAttribute("d"), sidebarHeading.querySelector(".docs-nav-section-icon path").getAttribute("d"));
+    assert.equal(icon.getAttribute("aria-hidden"), "true");
+    assert.equal(icon.getAttribute("focusable"), "false");
+    assert.equal(icon.getAttribute("stroke"), "currentColor");
+  }
+  assert.throws(() => renderPage(readPage("docs.html").replace("site:section-icon:Foundations", "site:section-icon:Missing"), "docs.html", site), /Missing navigation section icon/);
+  dom.window.close();
+});
+
+test("page kickers remain authored when breadcrumbs do not replace them", () => {
+  for (const file of ["index.html", "docs.html", "cards.html"]) {
+    const source = readPage(file).replace("</main>",
+      '<section data-demo><span class="page-kicker">Example label</span></section></main>');
+    const authored = new JSDOM(source);
+    const rendered = new JSDOM(renderPage(source, file, site));
+    const document = rendered.window.document;
+    const selector = ".docs-main > .page-header > .page-kicker";
+    assert.equal(document.querySelectorAll(selector).length,
+      document.querySelector(".docs-breadcrumbs") ? 0 : authored.window.document.querySelectorAll(selector).length,
+      file);
+    assert.equal(document.querySelector("[data-demo] .page-kicker").textContent, "Example label");
+    authored.window.close();
+    rendered.window.close();
+  }
+});
+
+test("nested pages render linked breadcrumb ancestry from their navigation hierarchy", () => {
+  const cases = [
+    ["navigation.html", ["Docs", "Components", "Navigation and Structure", "Navigation"]],
+    ["layout-topnav.html", ["Docs", "Components", "Layout", "Top Nav"]],
+    ["layout.html", ["Docs", "Components", "Layout"]],
+    ["installation.html", ["Docs", "Getting started", "Installation"]],
+    ["usage.html", ["Docs", "Getting started", "Usage"]],
+    ["projects.html", ["Examples", "Project Gallery"]],
+    ["recipes.html", ["Examples", "Composition Recipes"]],
+    ["template-page-shell.html", ["Docs", "Web page / App Templates", "Page Shell and Landing Page"]],
+    ["architecture.html", ["About", "Architecture"]],
+    ["react.html", ["Docs", "Foundations", "React Integration"]],
+  ];
+  for (const [file, labels] of cases) {
+    const dom = render(file);
+    const document = dom.window.document;
+    const trail = document.querySelector('.docs-main > nav[aria-label="Breadcrumb"]');
+    assert.ok(trail.classList.contains("wm-breadcrumbs"));
+    assert.equal(document.querySelector(".docs-main > .page-header > .page-kicker"), null,
+      `${file}: breadcrumbs replace the redundant category kicker`);
+    assert.equal(document.querySelector(".docs-main").firstElementChild, trail);
+    assert.deepEqual([...trail.querySelectorAll("li")].map(item => item.textContent), labels);
+    assert.equal(trail.querySelectorAll('[aria-current="page"]').length, 1);
+    assert.equal(trail.querySelector('[aria-current="page"]').tagName, "SPAN");
+    assert.equal(trail.querySelector('[aria-current="page"] svg'), null);
+    for (const crumb of [...trail.querySelectorAll("li")].slice(0, -1)) {
+      const icon = crumb.querySelector(".docs-breadcrumb-icon");
+      assert.ok(icon, `${file}: ${crumb.textContent}`);
+      assert.equal(icon.getAttribute("aria-hidden"), "true");
+      assert.equal(icon.getAttribute("focusable"), "false");
+      assert.equal(icon.getAttribute("stroke"), "currentColor");
+      const sidebarHeading = [...document.querySelectorAll(".docs-sidebar summary")]
+        .find(summary => summary.textContent === crumb.textContent);
+      if (sidebarHeading) {
+        assert.equal(icon.querySelector("path").getAttribute("d"), sidebarHeading.querySelector(".docs-nav-section-icon path").getAttribute("d"));
+      }
+    }
+    for (const link of trail.querySelectorAll("a")) {
+      const [target, hash] = link.getAttribute("href").replace(/^\.\//, "").split("#");
+      assert.notEqual(target, file);
+      const destination = render(target);
+      if (hash) assert.ok(destination.window.document.getElementById(hash), `${file}: ${hash}`);
+      destination.window.close();
+      for (const prefix of ["/showcase/", "/repo/previews/pr-70/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+        const url = new URL(link.getAttribute("href"), `https://example.test${prefix}${file}`);
+        assert.equal(url.pathname, `${prefix}${target}`);
+      }
+    }
+    dom.window.close();
+  }
+  const config = structuredClone(site);
+  const components = config.navigation.find(section => section.label === "Components");
+  components.icon = "layers";
+  components.items.find(item => item.label === "Layout").icon = "panels";
+  const customized = render("layout-topnav.html", config);
+  const customDocument = customized.window.document;
+  for (const label of ["Components", "Layout"]) {
+    const crumb = [...customDocument.querySelectorAll(".docs-breadcrumbs li")].find(item => item.textContent === label);
+    const summary = [...customDocument.querySelectorAll(".docs-sidebar summary")].find(item => item.textContent === label);
+    assert.equal(crumb.querySelector("path").getAttribute("d"), summary.querySelector(".docs-nav-section-icon path").getAttribute("d"));
+  }
+  customized.window.close();
+  for (const file of ["index.html", "docs.html", "examples.html", "blog.html", "about.html", "layout-example-sidebar.html"]) {
+    const dom = render(file);
+    assert.equal(dom.window.document.querySelector(".docs-breadcrumbs"), null, file);
+    dom.window.close();
+  }
+});
+
 test("React and standalone profiles preserve their assets and theme ownership", () => {
+  for (const file of ["reference-theme-provider.html", "reference-theme-select.html", "reference-card.html"]) {
+    const reference = render(file);
+    const document = reference.window.document;
+    const reactOwned = file !== "reference-card.html";
+    assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, reactOwned ? "react" : "classic", file);
+    assert.equal(document.querySelectorAll("[data-theme-select]").length, reactOwned ? 0 : 1, file);
+    reference.window.close();
+  }
   const react = render("react.html");
   const document = react.window.document;
   assert.equal(document.querySelector(".docs-topbar-global").dataset.siteThemeOwner, "react");
-  assert.equal(document.querySelectorAll("[data-theme-toggle]").length, 0);
+  assert.equal(document.querySelectorAll("[data-theme-select]").length, 0);
   assert.ok(document.querySelector('link[href="/styles/react.css"]'));
   assert.ok(document.querySelector('script[type="module"][src="/examples/react.js"]'));
   assert.equal(document.querySelectorAll("script[src*=prism], script[src*=lucide]").length, 0);
@@ -132,14 +670,14 @@ test("React and standalone profiles preserve their assets and theme ownership", 
   defaultMock.window.close();
 });
 
-test("docs navigation and React introduction link to the sibling Storybook deployment", () => {
+test("docs navigation, the homepage and React introduction link to the sibling Storybook deployment", () => {
   for (const page of site.pages) {
     const dom = render(page.file);
     const document = dom.window.document;
     const docs = (page.layout ?? "docs") === "docs";
     const links = document.querySelectorAll('.docs-sidebar a[href="../storybook/"]');
-    assert.equal(links.length, docs ? 1 : 0, page.file);
-    if (docs) {
+    assert.equal(links.length, docs && page.section !== "blog" ? 1 : 0, page.file);
+    if (docs && page.section !== "blog") {
       assert.equal(links[0].textContent, "Storybook");
       assert.equal(links[0].hasAttribute("aria-current"), false);
       for (const prefix of ["/wintermuted-ui/", "/wintermuted-ui/previews/pr-48/"]) {
@@ -152,6 +690,16 @@ test("docs navigation and React introduction link to the sibling Storybook deplo
       assert.ok(link);
       assert.match(link.closest("section").textContent, /editable prop controls/);
       assert.match(link.closest("section").textContent, /Game of Life, Icon Builder, and Overworld/);
+    }
+    if (page.file === "index.html") {
+      assert.deepEqual([...document.querySelectorAll(".home-theming .home-actions a")].map(link => [link.textContent, link.getAttribute("href")]), [
+        ["Open theme playground", "./theme-playground.html"],
+        ["Try composition recipes", "./recipes.html"],
+        ["Browse React components in Storybook", "../storybook/"],
+      ]);
+      for (const prefix of ["/wintermuted-ui/", "/wintermuted-ui/previews/pr-48/"]) {
+        assert.equal(new URL("../storybook/", `https://wintermuted.github.io${prefix}showcase/index.html`).pathname, `${prefix}storybook/`);
+      }
     }
     dom.window.close();
   }
@@ -178,23 +726,25 @@ test("project gallery exposes consumer sites and evidence without client-side re
   }
   assert.equal(document.querySelector(".docs-sidebar [aria-current=page]").getAttribute("href"), "./projects.html");
   assert.ok(document.querySelector('a[href="https://github.com/wintermuted/wintermuted-ui/issues/new"]'));
-  const introduction = render("index.html");
+  const introduction = render("docs.html");
   assert.ok(introduction.window.document.querySelector('.docs-main a[href="./projects.html"]'));
   assert.equal(site.pages.find((page) => page.file === "gallery.html").source, "data/gallery.html");
   introduction.window.close();
   dom.window.close();
 });
 
-test("shared vendors stay before page dependencies and runtime, and local head content survives", () => {
+test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
-  assert.ok(sources[0].includes("prism-core"));
-  assert.ok(sources[1].includes("prism-autoloader"));
-  assert.ok(sources[2].includes("mermaid"));
-  assert.ok(sources[3].includes("lucide"));
-  assert.equal(sources[4], "/showcase.js?v=10");
-  assert.equal(sources[5], "/examples/docs-versions.js");
-  assert.equal(sources[6], "inline");
+  assert.deepEqual(sources, ["/site-palette.js?v=5", "/showcase.js?v=27", "/examples/runtime-integrations.ts", "/examples/docs-versions.js", "/examples/docs-search.js", "/examples/page-outline.js", "inline"]);
+  const adapters = gallery.window.document.querySelector('script[src="/examples/runtime-integrations.ts"]');
+  assert.equal(adapters.type, "module");
+  assert.equal(adapters.hasAttribute("data-icons"), false);
+  const profile = gallery.window.document.querySelector("[data-runtime-integrations]");
+  assert.equal(profile.hidden, true);
+  assert.equal(profile.dataset.icons, "true");
+  assert.equal(profile.dataset.prism, "true");
+  assert.ok(sources.every(source => !/^https?:/.test(source)), "Vendors must be local workspace dependencies");
   gallery.window.close();
   const modal = render("modal.html");
   assert.ok(Array.from(modal.window.document.head.querySelectorAll("style")).some((style) => style.textContent.includes(".modal-demo-wrap")));
@@ -211,9 +761,16 @@ test("registry errors identify invalid filenames, references, profiles and sourc
     [(config) => config.pages[0].profile = "unknown", /Unknown asset profile/],
     [(config) => config.pages[0].profile = "standalone", /Asset profile does not match layout/],
     [(config) => config.pages[0].themeOwner = "unknown", /Unknown theme owner/],
+    [(config) => config.pages[0].section = "unknown", /Unknown site section/],
+    [(config) => config.pages.find(page => page.file === "examples.html").navigation[0].items.push("missing.html"), /Unknown navigation page/],
     [(config) => config.navigation[0].items.push("missing.html"), /Unknown navigation page/],
+    [(config) => config.navigation[0].icon = "missing", /Unknown navigation icon: missing/],
+    [(config) => config.navigation.find(section => section.label === "Components").items.find(item => item.label === "Layout").icon = "missing", /Unknown navigation icon: missing/],
     [(config) => config.navigation[0].items.push("cards.html"), /Duplicate navigation page/],
     [(config) => config.navigation[0].items.push("layout-example-sidebar.html"), /Standalone page cannot appear/],
+    [(config) => delete config.url, /Described page requires a site url for its link preview: index.html/],
+    [(config) => config.url = "http://example.test/showcase", /absolute https directory URL/],
+    [(config) => config.pages[0].description = " ", /Empty description for index.html/],
   ];
   for (const [change, expected] of cases) {
     const config = structuredClone(site);
@@ -247,13 +804,44 @@ test("site and page metadata cannot inject markup or alter template substitution
   dom.window.close();
 });
 
+test("only the homepage publishes the product title, description and link-preview tags", () => {
+  const title = "Wintermuted UI | CSS theme and React components";
+  const description = "Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook.";
+  const url = "https://wintermuted.github.io/wintermuted-ui/showcase/";
+  const previewTags = 'meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"]';
+  const home = render("index.html");
+  const { head } = home.window.document;
+  const values = (selector) => [...head.querySelectorAll(selector)].map(element => element.getAttribute("content") ?? element.getAttribute("href"));
+  assert.deepEqual([...head.querySelectorAll("title")].map(element => element.textContent), [title]);
+  for (const [selector, expected] of [
+    ['meta[name="description"]', description], ['link[rel="canonical"]', url],
+    ['meta[property="og:type"]', "website"], ['meta[property="og:site_name"]', "Wintermuted UI"],
+    ['meta[property="og:title"]', title], ['meta[property="og:description"]', description], ['meta[property="og:url"]', url],
+    ['meta[name="twitter:card"]', "summary"], ['meta[name="twitter:title"]', title], ['meta[name="twitter:description"]', description],
+  ]) assert.deepEqual(values(selector), [expected], selector);
+  assert.equal(head.querySelectorAll(previewTags).length, 10);
+  home.window.close();
+  for (const page of site.pages.filter(page => page.file !== "index.html")) {
+    const dom = render(page.file);
+    assert.equal(dom.window.document.head.querySelectorAll(previewTags).length, 0, page.file);
+    dom.window.close();
+  }
+  const config = structuredClone(site);
+  config.pages[0].description = '"><script>alert(1)</script>';
+  const injected = render("index.html", config);
+  assert.deepEqual([...injected.window.document.head.querySelectorAll('meta[name$="description"], meta[property="og:description"]')]
+    .map(element => element.getAttribute("content")), Array(3).fill(config.pages[0].description));
+  assert.ok(![...injected.window.document.scripts].some(script => script.textContent.includes("alert(1)")));
+  injected.window.close();
+});
+
 test("Vite serves expanded layouts for every page and the directory index", async () => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("vite.config.mjs", packageRoot)),
     server: { host: "127.0.0.1", port: 0 },
   });
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     for (const file of ["", ...site.pages.map((page) => page.file)]) {
       const response = await fetch(`${base}${file}`);
@@ -261,7 +849,7 @@ test("Vite serves expanded layouts for every page and the directory index", asyn
       const html = await response.text();
       assert.ok(!/<!--\s*site:/.test(html), file);
       const page = site.pages.find(page => page.file === (file || "index.html"));
-      assert.equal(html.includes('class="docs-topbar docs-topbar-global"'), (page.layout ?? "docs") === "docs", file);
+      assert.equal(html.includes("docs-topbar docs-topbar-global"), (page.layout ?? "docs") !== "standalone", file);
     }
     for (const page of site.pages) {
       const response = await fetch(`${base}pages/${page.source}?preview=1`, { redirect: "manual" });

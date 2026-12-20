@@ -6,10 +6,9 @@ import { join } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { stripVTControlCharacters } from "node:util";
+import { packageRoots, publicTagPattern } from "./public-packages.mjs";
 
 const registry = "https://registry.npmjs.org";
-const packageRoots = { "ui-theme": "packages/ui-theme", "ui-react": "dist/packages/ui-react",
-  "ui-react-select": "dist/packages/ui-react-select" };
 
 class TarballNotVisibleError extends Error {
   constructor(name, version, shasum) {
@@ -98,7 +97,7 @@ export async function publishProject({ name, version, shasum }, { inspect, trust
 async function main() {
   if (process.argv[2] === "--inspect") {
     const tag = process.argv[3];
-    const match = /^(ui-theme|ui-react|ui-react-select)@(\d+\.\d+\.\d+)$/.exec(tag || "");
+    const match = publicTagPattern.exec(tag || "");
     if (!match) throw new Error("Inspection requires a public package tag: ui-theme, ui-react, or ui-react-select@X.Y.Z");
     const result = await inspectPublication(`@wintermuted/${match[1]}`, match[2]);
     if (!result) throw new Error(`${tag} is not visible in the registry`);

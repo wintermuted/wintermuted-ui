@@ -1,0 +1,133 @@
+.collection-page {
+  display: grid;
+  gap: var(--wm-space-6);
+}
+
+.collection-page h1,
+.collection-page h2,
+.collection-page h3,
+.collection-page p {
+  margin: 0;
+}
+
+.collection-page__header,
+.collection-page__filters,
+.collection-page__form,
+.collection-page__card {
+  display: grid;
+  gap: var(--wm-space-3);
+}
+
+.collection-page__workspace {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--wm-space-6);
+  align-items: start;
+}
+
+.collection-page__filters {
+  padding: var(--wm-space-5);
+  border: 1px solid var(--wm-color-border);
+  background: var(--wm-color-surface-muted);
+  border-radius: var(--wm-radius-base);
+}
+
+.collection-page__field {
+  display: grid;
+  gap: var(--wm-space-2);
+}
+
+.collection-page__field :is(input, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.collection-page__results {
+  display: grid;
+  gap: var(--wm-space-4);
+  min-inline-size: 0;
+}
+
+.collection-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wm-space-3);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.collection-page__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wm-space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.collection-page__items[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.collection-page__card {
+  height: 100%;
+  padding: var(--wm-space-5);
+  border: 1px solid var(--wm-color-border);
+  border-radius: var(--wm-radius-base);
+  background: var(--wm-color-surface-solid);
+  overflow-wrap: anywhere;
+}
+
+.collection-page__card h3 {
+  font-size: 1.125rem;
+}
+
+.collection-page__category {
+  color: var(--wm-color-accent);
+  font-size: var(--wm-text-sm);
+}
+
+.collection-page__card button {
+  justify-self: start;
+  align-self: end;
+}
+
+.collection-page__status {
+  color: var(--wm-color-text-secondary);
+  font-size: var(--wm-text-sm);
+}
+
+.collection-page__empty {
+  border: 1px dashed var(--wm-color-border-strong);
+  padding: var(--wm-space-6);
+}
+
+.collection-page__add {
+  border-block-start: 1px solid var(--wm-color-border);
+  padding-block-start: var(--wm-space-4);
+}
+
+.collection-page__add summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.collection-page__form {
+  margin-block-start: var(--wm-space-4);
+  max-inline-size: 30rem;
+}
+
+.collection-page__form button {
+  justify-self: start;
+}
+
+.collection-page [hidden] {
+  display: none;
+}
+
+@media (max-width: 46rem) {
+  .collection-page__workspace,
+  .collection-page__items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

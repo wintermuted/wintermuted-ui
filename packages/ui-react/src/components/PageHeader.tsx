@@ -1,6 +1,7 @@
 import type { PageHeaderProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 
+/** Shows the page title as an `h1`, with an optional eyebrow, icon, description and action. */
 export function PageHeader({ title, eyebrow, description, icon, action, classNames = {} }: PageHeaderProps) {
   return <header className={cx("wm-view-header", "wm-page-header", classNames.root)}>
     <div>

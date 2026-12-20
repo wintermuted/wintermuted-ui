@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 const axeSource = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
@@ -16,7 +18,7 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
     const page = await context.newPage();
@@ -78,7 +80,7 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
+      await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1100 });
@@ -93,9 +95,7 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
         await page.keyboard.press("Tab");
         await page.keyboard.press("Shift+Tab");
         assert.equal(await terms.evaluate(node => getComputedStyle(node).outlineStyle), "solid");
-        await section.evaluate(async node => {
-          await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
-        });
+        await settleAnimations(page, { within: section });
         const violations = await page.evaluate(async () => (await window.axe.run("#form-toolkit", {
           runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
         })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));

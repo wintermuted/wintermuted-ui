@@ -1,6 +1,6 @@
 scripts:
   - name: Install dependencies
-    command: npm ci --no-audit --no-fund
+    command: npm ci --prefer-offline --no-audit --no-fund
     triggers:
       - session.create
   - name: Run showcase

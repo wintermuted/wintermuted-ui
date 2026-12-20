@@ -3,7 +3,7 @@
 Start here when changing this repository, regardless of coding agent. Read the
 linked architecture or workspace guide before editing that area; linked files
 are not assumed to load automatically. Package-local `AGENTS.md` files in the
-three public packages are shipped **consumer integration references**, not
+public packages are shipped **consumer integration references**, not
 repository contribution instructions or permission to execute tools.
 
 ## Source ownership
@@ -15,6 +15,8 @@ This is a private Nx monorepo with npm workspaces and one root lockfile.
 | `packages/ui-theme` | Plain CSS, `--wm-*` tokens, base/component styles, and CSS exports |
 | `packages/ui-react/src` | Canonical core React TSX components and React-free TypeScript theme helpers |
 | `packages/ui-react-select/src` | Standalone typed react-select adapter |
+| `packages/ui-lucide`, `packages/ui-prism`, `packages/ui-mermaid` | Framework-neutral vendor adapters, explicit initialization, and standalone browser entries |
+| `packages/ui-react-lucide`, `packages/ui-react-prism`, `packages/ui-react-mermaid` | Optional React runtime components, external-vendor and vendor-inclusive ESM |
 | `packages/showcase` | Private, independently versioned Vite HTML documentation and runnable examples |
 | `packages/storybook` | Private interactive React stories; excluded from release and npm publishing |
 | `scripts`, `tests`, `browser-tests` | Packaging/release tooling and behavioral regression checks |
@@ -26,11 +28,32 @@ or [React architecture](packages/ui-react/docs/architecture.md) for implementati
 
 - Keep the theme React-free: its root loads only CSS, without JavaScript initialization. React packages depend on the theme, never the reverse; components do not inject global CSS.
 - Keep react-select imports and its required peer exclusively in `ui-react-select`, not core `ui-react`. Preserve existing public CSS exports, selector aliases, props, refs, and controlled-state behavior.
+- Keep Lucide, Prism, and Mermaid out of the theme/core React. Their adapters own vendor-specific styles and require explicit initialization and CSS loading; generic CSS stays in the theme.
+- Optional React runtime wrappers live only in their own packages. Their `/bundled` entries include vendors, never React/React DOM/JSX runtimes; keep public declarations free of optional vendor types. Read [their transport decision](docs/adr/0014-optional-react-runtime-transports.md) before changing this boundary.
 - Use scoped component styles and existing `--wm-*` tokens from `packages/ui-theme/styles/tokens.css`. Register new styles in both `styles/components.css` and the theme manifest's `exports`.
 - After changing canonical tokens, run `npm run tokens:export` and commit the generated `packages/ui-theme/tokens/*.tokens.json` files. CSS remains authoritative; never hand-edit the design-tool exports.
 - Put each main-entry React component in `src/components/*.tsx`, shared interfaces in `src/interfaces.ts`, and only re-exports in `src/index.tsx`. Internal modules import dependencies directly, not through the barrel.
-- Publish compiled JavaScript and generated `.d.ts` declarations, never TSX or bundled peers. Do not edit generated output or restore removed theme React exports; canonical implementations stay in the React source packages.
-- Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React source workspaces or bypass their prepack guard.
+- Publish compiled JavaScript and generated `.d.ts` declarations, never TypeScript sources or peers bundled into npm ESM. Runtime standalone bundles intentionally include vendors and license notices. Do not edit generated output or restore removed theme React exports; canonical implementations stay in their source packages.
+- Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React or runtime adapter source workspaces or bypass their prepack guard.
+
+## Architecture Decision Records
+
+This repository records significant architecture decisions as ADRs in `docs/adr/`, following the [wintermuted ADR standard](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md).
+
+- Before making an architectural change, read `docs/adr/README.md` and the relevant ADRs. Follow decisions with status `Accepted`. If a change would contradict an accepted ADR, say so and propose a superseding ADR instead of silently diverging.
+- Propose a new ADR, in the same pull request as the change, when the change:
+  - introduces a new runtime, infrastructure or hosting choice;
+  - changes the data ownership or persistence model;
+  - changes authentication, authorization or trust boundaries;
+  - changes package or module boundaries;
+  - adopts or removes a significant dependency or framework;
+  - is otherwise expensive to reverse.
+- Routine refactors, bug fixes, dependency version bumps and per-feature plans do not need an ADR.
+- To write an ADR, copy the [ADR template](https://github.com/wintermuted/corpo/blob/main/adr/template.md) to `docs/adr/NNNN-kebab-case-title.md` using the next unused four-digit number, set `Status: Proposed`, and add it to the index in `docs/adr/README.md`. Change it to `Accepted` in the same pull request once the decision is agreed.
+- Use the four statuses only (`Proposed`, `Accepted`, `Superseded`, `Deprecated`); put extra detail such as partial implementation in an optional `Status note:` bullet.
+- Link to ADR files or headings, not line anchors such as `#L13`.
+- Do not rewrite accepted ADRs. To change direction, add a new ADR that supersedes the old one, and update the old ADR's `Status`, `Date` and `Superseded by` metadata and the index.
+- Exception: when conforming existing ADRs to the standard during adoption, you may change their location, file name, title format, metadata and section order, but never the decision text, and keep their original `Date`. See [Conforming existing ADRs](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md#conforming-existing-adrs).
 
 ## Components and documentation
 
@@ -42,6 +65,28 @@ copied implementations.
 - [Showcase guide](packages/showcase/README.md): HTML lives in `src/pages`, layouts in `src/templates`, styles in `src/styles`, and React examples in `src/examples`. Register every HTML source in `src/site.config.mjs`; preserve stable public filenames, nested preview URLs, assets, and `public/showcase.js`. Navigation tiles use `.component-index` and `.component-card`.
 - [Storybook guide](packages/storybook/README.md): add typed `src/stories/*.stories.tsx` using public workspace imports, accessible labels, and stable component/story IDs. Keep production CSS in the theme; preserve theme-example isolation and workspace-linked dependencies. Storybook complements, not replaces, showcase pages.
 - Give every React component a dedicated `tests/react/<Component>.test.js`, registered in `tests/react-components.test.js`. Reuse shared DOM setup and retain cross-component integration coverage.
+
+## Doc comments
+
+This repository documents its TypeScript code with JSDoc comments, following the [wintermuted JSDoc standard](https://github.com/wintermuted/corpo/blob/main/jsdoc/STANDARD.md). When you add or change TypeScript code, write or update the doc comments for the declarations you add or change, in the same change.
+
+- Document every module-level function, class, interface, type alias and enum, exported or not; every exported constant; and every non-private member of those classes, interfaces and object types. Functions include arrow functions assigned to constants.
+- Comments are not required for tests, stories, config files, `.d.ts` files, generated code, private class members, nested functions, inline callbacks and inline object types. JavaScript files are out of scope.
+- Use `/** */` comments with no `{type}` annotations. TypeScript already has the types.
+- Start with a one-sentence summary that ends with a period. Use a verb phrase for functions, methods, hooks and components ("Returns ...", "Creates ...", "Shows ..."), and a noun phrase for classes, types, constants and properties ("The ..."). Start booleans with "Whether" and callbacks with "Called when". Don't start with the name, "This function" or "Helper".
+- Say what the declaration is for and what the signature doesn't show: units, valid ranges, special values such as `undefined`, side effects and errors. Don't repeat the name or the type, describe the implementation, or mention tickets or history. When the summary says everything, stop there.
+- Tags, in this order:
+  - `@param name - Description.` when a parameter has something its name and type don't show. If you write one, write one for every parameter, in order. Don't write one for a destructured parameter.
+  - `@returns Description.` when the summary doesn't say what is returned or misses cases. Never for `void` or React components.
+  - ``@throws `ErrorClass` if condition.`` for each error the function throws itself.
+  - `@example` only when the way to call it isn't obvious.
+  - `@deprecated Use {@link Replacement} instead.` on anything callers should stop using.
+  - Don't use `@type`, `@typedef`, `@property`, `@default`, `@template` or other tags that repeat what TypeScript knows.
+- Overloads: comment each overload signature, not the implementation.
+- React: comment the component with what the user sees or can do, and document every prop on its props type. Don't write `@param props` or `@returns` on a component.
+- Existing comments: keep accurate ones, fix wrong or out-of-date ones, and remove `{type}` annotations.
+- When the task is to add doc comments to existing code, change comments only: no code changes, renames or formatting changes. Mention any bugs you find in the pull request description instead of fixing them.
+- Check the files you changed with `npx oxlint -c .oxlintrc.jsdoc.json -A all <path>`, or `npx eslint -c eslint.jsdoc.config.js <path>` in repositories that lint with ESLint, and add any missing comments it reports.
 
 ## Focused validation
 
@@ -58,8 +103,8 @@ Static inference cannot prove spread props, caller-supplied labels, FieldGroup
 associations, dynamic `as`, native checked state, focus, or contrast. Preserve
 behavioral/browser/axe/visual checks and public contracts. Any suppression must
 be one rule at the smallest location, explain the limitation and reference its
-runtime coverage; unused suppressions fail CI. See the root
-[static accessibility guide](README.md#static-accessibility).
+runtime coverage; unused suppressions fail CI. See the
+[static accessibility guide](docs/repository-guide.md#static-accessibility).
 
 | Change | Targeted check from repository root |
 | --- | --- |
@@ -69,6 +114,7 @@ runtime coverage; unused suppressions fail CI. See the root
 | Showcase page registration/navigation | `node --test tests/showcase.test.js` |
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
 | Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js` (isolated fixtures only, not repository lint) |
+| JSDoc lint configuration or local plugin | `node --test tools/jsdoc-lint.test.mjs` (fixtures only; check source paths with the command in Doc comments) |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
 | Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 | Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
@@ -80,14 +126,17 @@ Storybook output checks belong to CI. For documentation-only edits, run applicab
 existing source checks or verify local links and consistency directly; no local
 build is required.
 
+Start ephemeral Vite test servers with `listenTestServer` from
+`scripts/vite-test-server.mjs`. It retries only Vite's port-probe collision for
+`port: 0`, at most twice, with a warning; fixed-port conflicts and other startup
+errors still fail immediately. Do not retry whole browser tests or assertions.
+
 ## Workflow and further reading
 
-Record significant changes to package boundaries, distribution, sources of truth,
-release/deployment trust, or validation/documentation strategy in an
-[architecture decision record](docs/adr/README.md) before or alongside the
-implementation. Follow the ADR template and index; supersede accepted decisions
-rather than rewriting their rationale. Routine changes within existing decisions
-do not need an ADR.
+Follow [Architecture Decision Records](#architecture-decision-records) for
+decisions. In this repository, significant changes also include distribution
+contracts, sources of truth, release/deployment trust, and validation/documentation
+strategy; see the [ADR index](docs/adr/README.md) for local criteria.
 
 Use conventional commits. Nx Release owns versions, changelogs, and tags; do not
 manually bump versions. Breaking contracts need migration guidance and a breaking
@@ -96,6 +145,6 @@ recovery, not as a routine component-development checklist.
 
 If a branch or PR has already merged, start fresh from current `main` unless
 explicitly asked otherwise. Keep changes scoped and preserve unrelated work.
-The [repository README](README.md) covers setup and local consumer linking; the
+The [repository guide](docs/repository-guide.md) covers setup and local consumer linking; the
 [documentation index](docs/README.md) distinguishes architecture, operational,
 and consumer guides.

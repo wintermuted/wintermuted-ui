@@ -2,7 +2,7 @@
 
 Private React component development and interactive documentation alongside the [showcase](../showcase/README.md). Stories consume the canonical workspace exports and theme CSS; they do not copy components or change published package contents.
 
-CI also applies the pinned [static JSX accessibility gate](../../README.md#static-accessibility)
+CI also applies the pinned [static JSX accessibility gate](../../docs/repository-guide.md#static-accessibility)
 to all TSX stories, recipes, CSS-only renderers, foundations, decorators and
 preview configuration. This complements the rendered keyboard/axe and visual
 checks; MDX and remote composed catalogs are outside the static gate. Leave
@@ -74,6 +74,12 @@ integration are also checked by the existing CI Storybook build.
 
 ## Component coverage
 
+**Integrations / Optional React runtimes** demonstrates separately installed
+LucideIcon, PrismCodeBlock and MermaidDiagram, shared with the showcase.
+Its keyboard/axe case covers edits, visible diagram errors and recovery in both
+themes. The bundled ESM transport is exercised by isolated CI consumer checks;
+workspace `/bundled` resolution deliberately uses the same canonical source.
+
 All public React components are represented in the component groups below. Card's six primitives share one Docs page and named slot examples; ListGroup and ListItem are documented together. The ThemeProvider example also demonstrates the `useTheme` hook.
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.
@@ -87,8 +93,10 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Accordion | Native disclosure and initially expanded content |
 | Alert, Badge | Semantic tones, status, warning, and error content |
 | Card, CardHeader, CardBody, CardTitle, CardText, CardFooter | Complete composition and individual slot examples |
+| CodePreview | Padded preview and flush source slots, interactive preview state and caller-owned code updates |
 | ListGroup, ListItem | Native and ordered lists, plus an item with status |
 | Nav | Active-section links without leaving Storybook |
+| Pagination | Controlled first/middle/last/one/zero/disabled/huge-count windows, RTL, compact/comfortable density and narrow Canvas |
 | Input | Labeled native input with synchronized value controls |
 | Textarea | Multiline editing, disabled and invalid states with FieldGroup |
 | Checkbox | Controlled native checked state and uncontrolled form reset |
@@ -104,6 +112,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
 | Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
 | Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
+| Drawer | Native Dialog composition, logical start/end including RTL, long scrolling body, controlled reopening, nested modal dismissal and keyboard/axe coverage |
 | MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
@@ -117,8 +126,9 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
 **Recipes / Composition** adds complete settings forms, searchable document
-lists, sortable invoice tables, and destructive confirmations. It imports shared
-showcase modules using public components, not copies. Empty-list/table and
+lists, paginated lists, sortable invoice tables, and destructive confirmations.
+It imports shared showcase modules using public components, not copies.
+Paginated lists demonstrate application-owned count resets and zero-result recovery. Empty-list/table and
 save/delete-failure stories expose recovery states. Demo state is application-owned
 and resets on remount; no network or persistent storage is used. See
 [`docs/recipes.md`](../../docs/recipes.md) for complete sources and integration limits.
@@ -128,9 +138,36 @@ registered explicitly in `.storybook/main.ts`; do not relax component coverage
 guards to treat private compositions as public exports. Build/typecheck inputs
 include the shared recipe modules.
 
+**Templates / Page and app layouts** imports the showcase's seven additional
+components directly: editorial, project, collection, dashboard, workbench,
+map/results and documentation. These use the same application CSS as their
+standalone HTML counterparts, including the shared page frame. The theme toolbar
+applies to every layout; local controls run without services. They are recipes,
+not new public components. Source/interaction coverage lives in
+`browser-tests/template-collection.test.js`; complete copyable dependencies live
+in the showcase gallery and generated page-template guide.
+
+**Templates / Landing page** imports the showcase's `LandingPage.tsx` and shared
+`landing.css`, rather than maintaining a second implementation. Stable Canvas
+IDs start with `templates-landing-page`: **BottomAligned**, **StickyFooter**
+(expanded notes), and **WithoutHeader**. Use fullscreen Canvas for viewport
+behavior and the theme toolbar for appearance. The matching HTML source and
+standalone HTML/React previews are documented in
+[`docs/page-templates.md`](../../docs/page-templates.md). These are application
+compositions, not new public components. Shared template modules participate in
+the Storybook build/typecheck cache inputs alongside recipe modules.
+
 The Accessibility panel supports manual inspection. The [automated checks](#automated-interaction-and-accessibility-checks) below gate representative local stories in CI; existing unit, native browser, packed-consumer, and [visual regression](#visual-regression-checks) tests remain complementary coverage. Paid visual regression services remain deferred.
 
 ## CSS-only examples
+
+The separate **Integrations / Runtime adapters** stories demonstrate the public
+framework-neutral Lucide, Prism, and Mermaid packages. These use explicit npm
+initialization and production adapter CSS, not showcase globals or production
+React wrappers. Examples live under `src/integrations`, outside the public React
+component catalog. The caller observes toolbar theme changes and requests diagram
+rerenders. Standalone script-tag usage is documented in each adapter README and
+the matching showcase pages.
 
 The **CSS-only** group documents existing theme surfaces without public React
 counterparts: **Tags** (neutral/accent metadata and a native linked reference),
@@ -279,12 +316,15 @@ and focus. Emulation does not replace manual Windows contrast-theme checks.
 
 ### Expanded axe coverage
 
-`tests/accessibility-cases.mjs` adds **12 canonical Canvas IDs (24 executions
+`tests/accessibility-cases.mjs` adds **23 canonical Canvas IDs (46 executions
 across light/dark)** to the existing interaction matrix. It does not replace
 any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual check:
 
 | Stable Canvas ID | Additional scanned states |
 | --- | --- |
+| `components-pagination--first`, `--last`, `--one-page`, `--disabled`, `--huge-count`, `--comfortable`, `--rtl`, `--playground` | Eight controlled states covering native boundaries, bounded windows, focused updates, narrow compact RTL and both appearances |
+| `recipes-composition--paginated-document-list` | Last-page keyboard activation, empty results, filtering reset and surviving search focus |
+| `integrations-react-runtimes--editable` | Code edits, readable diagram errors and recovery |
 | `components-button--playground` | Focused primary button and settled pointer hover, with actual foreground/background diagnostics |
 | `components-popover--contextual-form` | Closed trigger, open edited form, saved result, reopened saved value with Escape focus return |
 | `components-popover--nested` | Outer open, both popovers open with edited note, surviving outer after inner Escape |

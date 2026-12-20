@@ -2,6 +2,12 @@ import type { ReactElement } from "react";
 
 import type { RankedBarListProps } from "../interfaces.js";
 
+/**
+ * Shows a list of items, each with a horizontal bar sized by its value relative to `maximum`.
+ *
+ * Items are shown in the order given. Throws a `RangeError` when `maximum` or a value is negative
+ * or not finite, or when `minimumWidthPercent` is outside `0` to `100`.
+ */
 export function RankedBarList({
   items,
   label,

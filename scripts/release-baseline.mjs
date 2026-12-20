@@ -1,7 +1,10 @@
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { publicProjects, optionalRuntimeProjects } from "./public-packages.mjs";
 
 export function latestPublicReleaseTag(project, cwd = process.cwd()) {
-  if (!["ui-theme", "ui-react", "ui-react-select"].includes(project)) {
+  if (!publicProjects.includes(project)) {
     throw new Error(`Unknown public release project: ${project}`);
   }
   const tags = execFileSync("git", ["tag", "--merged", "HEAD", "--list", `${project}@*`,
@@ -59,7 +62,21 @@ export async function withThemeBaseline(run, cwd = process.cwd()) {
       if (!initial) throw new Error("No react-select package history exists. Fetch full release history before running Nx Release.");
       baselines["ui-react-select"] = git("rev-list", "--parents", "-n", "1", initial).split(" ")[1] || initial;
     }
-    return await run({ from, baseline, baselines, firstShowcaseRelease, firstSelectRelease });
+    const firstRuntimeReleases = [];
+    for (const project of optionalRuntimeProjects) {
+      // Older history/fixtures may predate these packages entirely.
+      if (!existsSync(join(cwd, "packages", project, "package.json"))) continue;
+      const released = latestPublicReleaseTag(project, cwd);
+      if (released) {
+        baselines[project] = git("rev-list", "-n", "1", released);
+      } else {
+        const initial = git("log", "--reverse", "--diff-filter=A", "--format=%H", "--", `packages/${project}/package.json`).split("\n")[0];
+        if (!initial) throw new Error(`No ${project} package history exists. Commit the new package before previewing a release.`);
+        baselines[project] = git("rev-list", "--parents", "-n", "1", initial).split(" ")[1] || initial;
+        firstRuntimeReleases.push(project);
+      }
+    }
+    return await run({ from, baseline, baselines, firstShowcaseRelease, firstSelectRelease, firstRuntimeReleases });
   } finally {
     for (const tag of temporaryTags.reverse()) git("tag", "--delete", tag);
   }

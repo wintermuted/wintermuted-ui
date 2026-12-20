@@ -40,6 +40,12 @@ flowchart LR
 
 The main entry must not import or re-export the select adapter. Ordinary components should remain usable without installing react-select.
 
+The same boundary applies to optional `ui-react-lucide`, `ui-react-prism`, and
+`ui-react-mermaid`. They own their wrappers, cleanup and dependency transports;
+core must not import or re-export them. Default entries use external peers;
+`/bundled` includes vendors but always externalizes React. See
+[ADR 0014](../../../docs/adr/0014-optional-react-runtime-transports.md).
+
 `theme.ts` imports no React and is safe to import on the server. That describes this entry point's runtime implementation, not the package's dependency metadata: installing the React integration still brings its theme dependency and React peer requirements.
 
 ## Rendering and style ownership
@@ -140,7 +146,7 @@ Independent React changes can release without changing the theme. Theme releases
 4. Keep presentation in the theme and update shared class/variant contracts there when required.
 5. Add focused behavior cases to the existing React tests, update showcase examples and relevant [Storybook stories](../../storybook/README.md#adding-stories), and document the public contract.
 
-Every component has a dedicated unit test in `tests/react/<Component>.test.js`, including the standalone `MultiSelect` adapter. `tests/react-components.test.js` includes these tests in the existing `npm test` command. Shared DOM setup and primitive contract assertions live alongside the tests; individual files can also run independently with Node's test runner.
+Every component has a dedicated unit test in `tests/react/<Component>.test.js`, including the standalone `MultiSelect` adapter. `tests/react-components.test.js` includes these tests in the existing `npm test` command through `registerTestModules`, which holds every test until all modules have registered so Node's once-only root `after` hook cannot close the shared jsdom window early. Shared DOM setup and primitive contract assertions live alongside the tests; individual files can also run independently with Node's test runner. The setup also routes strict `node:assert` equality checks with DOM node operands through compact identity labels: a failing comparison of two jsdom nodes otherwise inspects and diffs the entire window graph and can exhaust a CI runner's memory.
 
 The React package compatibility workflow runs `npm test` on every pull request and every push to `main`, including merges. Its unit/integration step includes the complete component suite before build, typecheck, browser, and packed-consumer checks; no path filters exclude component or test changes.
 

@@ -4,7 +4,14 @@ import type { DialogProps } from "../interfaces.js";
 import { cx, useClientLayoutEffect } from "../utils.js";
 import { Button } from "./Button.js";
 
-export function Dialog({ open, onClose, title, titleId, closeAction, children, className, ...props }: DialogProps) {
+/**
+ * Shows a modal dialog with a title, a close action and a body.
+ *
+ * It opens with the native `showModal` while `open` is `true`, keeps Tab focus inside the dialog,
+ * and returns focus to the previously focused element when it closes or unmounts. Escape calls
+ * `onClose` unless an `onCancel` handler prevents the default.
+ */
+export function Dialog({ open, onClose, title, titleId, closeAction, bodyProps, children, className, ...props }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const restoreTarget = useRef<HTMLElement | SVGElement | null>(null);
   const internalCloses = useRef(0);
@@ -74,6 +81,6 @@ export function Dialog({ open, onClose, title, titleId, closeAction, children, c
         ? <Button variant="ghost" onClick={onClose} aria-label="Close dialog">Close</Button>
         : closeAction}
     </header>
-    <div className="wm-dialog-body">{children}</div>
+    <div {...bodyProps} className={cx("wm-dialog-body", bodyProps?.className)}>{children}</div>
   </dialog>;
 }

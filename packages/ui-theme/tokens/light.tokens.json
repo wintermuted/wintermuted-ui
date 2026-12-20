@@ -7,7 +7,9 @@
         ":root"
       ],
       "appearance": "light",
-      "cssResets": {}
+      "cssResets": {
+        "--wm-font-heading": "initial"
+      }
     }
   },
   "wm": {
@@ -183,6 +185,22 @@
         "io.github.wintermuted": {
           "cssProperty": "--wm-font-sans",
           "cssValue": "\"Inter\", \"Sohne\", \"Söhne\", system-ui, -apple-system, \"Segoe UI\",\n    helvetica, arial, sans-serif"
+        }
+      }
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "SF Mono",
+        "Fira Code",
+        "Cascadia Code",
+        "menlo",
+        "monospace"
+      ],
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-font-mono",
+          "cssValue": "\"SF Mono\", \"Fira Code\", \"Cascadia Code\", menlo, monospace"
         }
       }
     },

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { transformWithOxc } from "vite";
 
-const sources = ["ui-react", "ui-react-select"].map(
+const sources = ["ui-react", "ui-react-select", "ui-react-lucide", "ui-react-prism", "ui-react-mermaid", "ui-lucide", "ui-prism", "ui-mermaid"].map(
   project => new URL(`../packages/${project}/src/`, import.meta.url).href,
 );
 

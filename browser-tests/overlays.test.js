@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { engines, launchEngine } from "./helpers/engines.js";
 
 for (const engine of engines) {
@@ -12,7 +13,7 @@ for (const engine of engines) {
     });
     let browser;
     try {
-      await server.listen();
+      await listenTestServer(server);
       browser = await launchEngine(engine, t);
       const page = await browser.newPage({ viewport: { width: 1000, height: 900 } });
       const errors = [];

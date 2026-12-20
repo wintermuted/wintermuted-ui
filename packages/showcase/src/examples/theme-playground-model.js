@@ -1,3 +1,5 @@
+import { fontRoles, validateFontStack } from "./theme-fonts.js";
+
 export const tokens = [
   ["--wm-color-bg", "Page background", "Surfaces"],
   ["--wm-color-surface-solid", "Solid card surface", "Surfaces"],
@@ -21,9 +23,11 @@ export const tokens = [
   ["--wm-radius-md", "Card radius", "Spacing and shape", "length"],
   ["--wm-space-2", "Small gap", "Spacing and shape", "length"],
   ["--wm-space-4", "Content padding", "Spacing and shape", "length"],
-].map(([name, label, group, kind = "color"]) => ({ name, label, group, kind }));
+].map(([name, label, group, kind = "color"]) => ({ name, label, group, kind }))
+  .concat(fontRoles.map(role => ({ ...role, group: "Typography", kind: "font" })));
 
 export function validateValue(token, draft) {
+  if (token.kind === "font") return validateFontStack(draft);
   if (typeof draft !== "string") return { error: "Enter a text value." };
   const value = draft.trim().toLowerCase();
   if (token.kind === "color") {
@@ -87,7 +91,9 @@ export function exportCss(state, theme, target, scope) {
   const selector = target === "document" ? ":root" : `.${scope}`;
   const declarations = tokens.filter(token => {
     const entry = state[theme][token.name];
-    return entry.value !== entry.original;
+    const body = state[theme]["--wm-font-sans"];
+    const preserveHeading = token.name === "--wm-font-heading" && body.value !== body.original && entry.value !== body.value;
+    return entry.value !== entry.original || preserveHeading;
   }).map(token => `  ${token.name}: ${state[theme][token.name].value};`);
   return `${selector}[data-theme="${theme}"] {\n${declarations.length ? declarations.join("\n") : "  /* No token overrides. */"}\n}\n`;
 }
@@ -110,7 +116,7 @@ export function exportPreset(state) {
       return [token.name, entry.value];
     }));
   }
-  return `${JSON.stringify({ schemaVersion: 1, format: "wintermuted-theme-preset", themes }, null, 2)}\n`;
+  return `${JSON.stringify({ schemaVersion: 2, format: "wintermuted-theme-preset", themes }, null, 2)}\n`;
 }
 
 export function importPreset(state, text) {
@@ -124,16 +130,18 @@ export function importPreset(state, text) {
     throw new Error("Preset is not valid JSON. Paste or choose an exported preset.");
   }
   exactKeys(preset, ["schemaVersion", "format", "themes"], "Preset");
-  if (preset.schemaVersion !== 1 || preset.format !== "wintermuted-theme-preset") {
-    throw new Error("Unsupported preset format or schema version. Use a Wintermuted theme preset version 1.");
+  if (![1, 2].includes(preset.schemaVersion) || preset.format !== "wintermuted-theme-preset") {
+    throw new Error("Unsupported preset format or schema version. Use a Wintermuted theme preset version 1 or 2.");
   }
   exactKeys(preset.themes, ["light", "dark"], "Preset appearances");
   const next = {};
   for (const theme of ["light", "dark"]) {
-    exactKeys(preset.themes[theme], tokens.map(token => token.name), `${theme} tokens`);
+    const expected = tokens.filter(token => preset.schemaVersion === 2 || token.kind !== "font");
+    exactKeys(preset.themes[theme], expected.map(token => token.name), `${theme} tokens`);
     next[theme] = {};
     for (const token of tokens) {
-      const result = validateValue(token, preset.themes[theme][token.name]);
+      const result = validateValue(token, preset.schemaVersion === 1 && token.kind === "font"
+        ? state[theme][token.name].original : preset.themes[theme][token.name]);
       if (result.error) throw new Error(`${theme} ${token.name}: ${result.error}`);
       next[theme][token.name] = { ...state[theme][token.name], value: result.value, draft: result.value, error: null };
     }

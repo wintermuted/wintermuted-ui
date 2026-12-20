@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main component-reference-main">
+      <h1 class="page-title">Modal Drawer</h1>
+      <p>A focused task at a logical viewport edge, composed from native Dialog.
+        Use FilterPanel for non-modal filters or sidebar layouts for persistent navigation.</p>
+      <section id="native-drawer">
+        <h2>Native HTML</h2>
+        <p>Only Close or Escape dismisses this panel; backdrop clicks do not.
+          Its body scrolls independently. Background inertness is not document scroll locking.</p>
+        <button type="button" class="wm-btn" id="open-native-drawer">Open native drawer</button>
+        <dialog class="wm-dialog wm-drawer" data-placement="start" id="native-review" aria-labelledby="native-review-title">
+          <header class="wm-dialog-header">
+            <h3 id="native-review-title">Native review</h3>
+            <button type="button" class="wm-btn wm-btn-ghost" id="close-native-drawer">Close native review</button>
+          </header>
+          <div class="wm-dialog-body" role="region" tabindex="0" aria-labelledby="native-review-title"><p>Native showModal provides modality. Applications own native dialog activation and close actions.</p>
+            <label>Native note <input /></label>
+          </div>
+        </dialog>
+      </section>
+      <!-- component-reference-links -->
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/native-drawer.js"></script>
+  </body>
+</html>

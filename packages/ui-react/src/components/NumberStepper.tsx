@@ -4,11 +4,22 @@ import type { NumberStepperProps } from "../interfaces.js";
 import { Button } from "./Button.js";
 import { Tooltip } from "./Tooltip.js";
 
+/**
+ * Returns the number of digits after the decimal point in a number, including numbers written in
+ * exponent form such as `1e-7`.
+ */
 function decimalPlaces(value: number): number {
   const [coefficient, exponent = "0"] = String(value).split("e");
   return Math.max(0, (coefficient.split(".")[1]?.length ?? 0) - Number(exponent));
 }
 
+/**
+ * Shows a value with buttons that decrease and increase it by one step.
+ *
+ * New values are clamped to `min` and `max` and rounded to the precision of `value` and `step`, so
+ * steps such as `0.1` don't add floating-point noise. Throws a `RangeError` when a number isn't
+ * finite, `min` is greater than `max`, `step` isn't positive, or `value` is outside the range.
+ */
 export function NumberStepper({
   value,
   min,

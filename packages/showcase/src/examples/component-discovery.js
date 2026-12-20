@@ -56,6 +56,7 @@ export async function initializeComponentDiscovery(window, fetcher = window.fetc
     article.append(element("p", entry.accessibility));
     const references = element("p", undefined, "component-result-links");
     references.append(link("Component contract", entry.documentation), link(`Run example: ${entry.showcase.name}`, entry.showcase.url));
+    if (entry.reference) references.append(link("Unified reference", entry.reference.url));
     article.append(references);
     const stories = element("details");
     stories.append(element("summary", catalog.documentation.kind === "release" ? "Storybook source (not archived)" : "Storybook examples (separate site)"));

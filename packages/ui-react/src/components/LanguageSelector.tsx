@@ -2,6 +2,12 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactEleme
 
 import type { LanguageSelectorProps } from "../interfaces.js";
 
+/**
+ * Lets the user pick a language, either from a native dropdown or from a menu that opens upward.
+ *
+ * The `dropup` menu supports the arrow keys, Home, End, Escape and Tab, skips disabled options, and
+ * closes on a click outside it.
+ */
 export function LanguageSelector({
   options,
   value,

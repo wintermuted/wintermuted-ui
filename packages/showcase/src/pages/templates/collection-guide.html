@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- site:head -->
+  </head>
+  <body>
+    <!-- site:docs-open -->
+    <main class="docs-main" data-template-guide>
+      <header class="page-header">
+        <h1 class="page-title">Page and app template source</h1>
+        <p class="page-lead" data-template-purpose>Choose HTML or React and adapt the application-owned example to your project.</p>
+        <p><a href="./templates.html">All templates</a> &middot; <a href="./agent-docs/page-templates.md">Complete offline-readable source guide</a></p>
+      </header>
+      <section class="docs-section">
+        <h2 class="section-title">Open the complete page</h2>
+        <p><a class="wm-btn wm-btn-primary" data-template-format="html" href="./template-preview.html" target="_blank" rel="noopener noreferrer">HTML preview (new window)</a>
+          <a class="wm-btn wm-btn-secondary" data-template-format="react" href="./template-preview.html?format=react" target="_blank" rel="noopener noreferrer">React preview (new window)</a></p>
+        <p>Previews open without documentation chrome. Browser preferences may open a tab.
+          Append <code>&amp;theme=dark</code> or <code>&amp;theme=light</code> to compare appearances.
+          All sample records and actions are local; no API, persistence, map provider, or account is connected.</p>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Use the HTML version</h2>
+        <p>Copy the HTML, shared <code>template-base.css</code>, template-specific CSS, and
+          the JavaScript module below when present. In a bundler-based app, load the theme first:</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="HTML template entry"><code class="language-javascript" data-template-html-entry></code></pre></div>
+        <p>For plain HTML, link your locally served theme CSS, base CSS, and template CSS instead.
+          Load behavior modules with <code>type="module"</code> and call their exported
+          <code>initialize(document)</code> after the markup exists. Layouts and native links/disclosures
+          work without React; the richer demo controls require their JavaScript.</p>
+        <p>Wrap the snippet in a document with a doctype, language, charset, title, and responsive viewport meta.
+          Replace sample routes with your own. Keep one main landmark and unique IDs.</p>
+        <h3 id="html-template">HTML template</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Complete HTML template"><code class="language-html"></code></pre></div>
+        <div data-template-behavior>
+          <h3>HTML behavior module</h3>
+          <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML template behavior"><code class="language-javascript"></code></pre></div>
+        </div>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Use the React version</h2>
+        <p>Install React, React DOM, <code>@wintermuted/ui-theme</code>, and
+          <code>@wintermuted/ui-react</code> when imported by the chosen component.
+          Copy the component and <code>TemplateFrame.tsx</code> alongside both CSS files.
+          Mount inside <code>&lt;div id="root"&gt;&lt;/div&gt;</code> in a bundler-based React app:</p>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="React template entry"><code class="language-tsx" data-template-entry></code></pre></div>
+        <h3 id="react-template">React template</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Complete React template"><code class="language-tsx"></code></pre></div>
+        <h3>Shared React frame: TemplateFrame.tsx</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Shared React frame"><code class="language-tsx" data-template-frame></code></pre></div>
+      </section>
+      <section class="docs-section">
+        <h2 class="section-title">Shared styling</h2>
+        <p>Both formats use the same CSS. The outer page alone owns the viewport minimum;
+          content grows naturally. Application-owned <code>template-*</code> classes are not public theme exports.
+          Theme preference, routing, authorization, asynchronous failures and real data remain application responsibilities.</p>
+        <h3>template-base.css</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Shared template CSS"><code class="language-css" data-template-base-css></code></pre></div>
+        <h3>Template-specific CSS</h3>
+        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre class="code-block" tabindex="0" role="region" aria-label="Template-specific CSS"><code class="language-css" data-template-css></code></pre></div>
+      </section>
+      <noscript>Source slots need JavaScript. Use the <a href="./agent-docs/page-templates.md">complete Markdown guide</a> for every template and dependency.</noscript>
+    </main>
+    <!-- site:docs-close -->
+    <!-- site:vendors -->
+    <!-- site:scripts -->
+    <script type="module" src="/examples/template-collection-guide.js"></script>
+  </body>
+</html>

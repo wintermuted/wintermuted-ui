@@ -3,6 +3,13 @@ import type * as React from "react";
 import type { TabItem, TabsProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 
+/**
+ * Shows a row of tabs with the panel of the selected tab below them.
+ *
+ * The selection is controlled when `value` is given and internal otherwise. When the requested tab
+ * is missing or disabled, the first enabled tab is selected. The arrow keys, which follow the text
+ * direction, Home and End move between enabled tabs and select them.
+ */
 export function Tabs({ items, value, defaultValue, onValueChange, label, className, ...props }: TabsProps) {
   const prefix = useId();
   const [internal, setInternal] = useState(defaultValue);

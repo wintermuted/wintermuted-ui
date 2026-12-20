@@ -4,6 +4,13 @@ import type { MenuProps } from "../interfaces.js";
 import { cx, useClientLayoutEffect } from "../utils.js";
 import { Button } from "./Button.js";
 
+/**
+ * Shows a button that opens a menu of actions or links.
+ *
+ * The menu supports the arrow keys, Home, End, Escape and Tab, skips disabled items, and closes on
+ * a pointer press outside it or when focus leaves it. Picking an item closes the menu and returns
+ * focus to the button.
+ */
 export function Menu({ label, items, className, ...props }: MenuProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
