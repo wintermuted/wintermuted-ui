@@ -28,10 +28,10 @@
     "@wintermuted/ui-theme": "^2.3.0"
   },
   "peerDependencies": {
-    "prismjs": "1.29.x"
+    "prismjs": ">=1.29.0 <1.31.0"
   },
   "devDependencies": {
-    "prismjs": "~1.29.0"
+    "prismjs": "~1.30.0"
   },
   "nx": {
     "name": "ui-prism",
