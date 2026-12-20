@@ -1,0 +1,1 @@
+import{t as e}from"./primitive-B0EyQzTi.js";var t=e(`select`,`wm-select`);export{t};
