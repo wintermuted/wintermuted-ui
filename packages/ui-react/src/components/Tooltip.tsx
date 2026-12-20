@@ -3,6 +3,12 @@ import type * as React from "react";
 import type { TooltipProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 
+/**
+ * Shows a text tooltip next to its child while the child is hovered or focused.
+ *
+ * The tooltip describes the child with `aria-describedby` while it is visible. Escape hides it
+ * until the child is hovered or focused again.
+ */
 export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
   const id = useId();
   const [hovered, setHovered] = useState(false);

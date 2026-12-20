@@ -5,6 +5,13 @@ import { Button } from "./Button.js";
 
 const headings = { 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
 
+/**
+ * Shows a collapsible section with a heading button that toggles it and an optional action button
+ * beside the heading.
+ *
+ * The section starts expanded unless `defaultExpanded` is `false`. Using the action expands the
+ * section before calling the action's `onClick`.
+ */
 export function ActionDisclosure({
   title, children, headingLevel = 3, headingId, defaultExpanded = true,
   onCollapse, indicator, action, className, classNames,

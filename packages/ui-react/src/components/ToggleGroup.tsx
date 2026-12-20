@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import type { ToggleGroupProps } from "../interfaces.js";
 
+/** Shows a group of toggle buttons that pick one value, with the selected one pressed. */
 export function ToggleGroup<Value extends string>({
   options,
   value,

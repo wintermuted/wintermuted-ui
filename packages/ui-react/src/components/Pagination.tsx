@@ -2,6 +2,14 @@ import { forwardRef } from "react";
 import type { PaginationProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 
+/**
+ * Shows previous and next buttons and a window of page buttons, with the first and last pages
+ * always shown.
+ *
+ * Renders nothing when there are no pages. Throws a `RangeError` when the page numbers aren't safe
+ * integers, `currentPage` is outside `1` to `totalPages` (or isn't `1` when there are no pages), or
+ * `windowSize` isn't an integer from `1` to `9`.
+ */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination({
   currentPage, totalPages, onPageChange, label, previousLabel, nextLabel, pageLabel,
   windowSize = 5, disabled = false, className, ...props

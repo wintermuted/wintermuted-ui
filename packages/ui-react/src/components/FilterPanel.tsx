@@ -3,6 +3,13 @@ import type { FilterPanelProps } from "../interfaces.js";
 import { Button } from "./Button.js";
 import { cx } from "../utils.js";
 
+/**
+ * Shows a filter toolbar with a search field, a button that opens a panel of filter controls, and
+ * an optional summary.
+ *
+ * The panel closes with its close button, a click on the scrim behind it, or Escape while focus is
+ * in the toolbar, and focus returns to the toggle button.
+ */
 export function FilterPanel({ children, search, summary, labels, toggleIcon, closeIcon, classNames = {} }: FilterPanelProps) {
   const controlsId = useId();
   const [expanded, setExpanded] = useState(false);

@@ -2,6 +2,13 @@ import { forwardRef, useId } from "react";
 import type { RadioGroupProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 
+/**
+ * Shows a group of radio buttons with an optional legend.
+ *
+ * The selection is controlled when `value` is given and native otherwise. The group's
+ * `aria-describedby` and `aria-invalid` are passed on to every option. Throws an `Error` when two
+ * options have the same value.
+ */
 export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(function RadioGroup({
   name, options, label, value, defaultValue, required, onValueChange, className, ...props
 }, ref) {

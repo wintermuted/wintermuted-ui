@@ -3,6 +3,17 @@ import { normalizeHex } from "./colorValue.js";
 
 import type { ColorPickerProps } from "../interfaces.js";
 
+/**
+ * Shows a color swatch button that opens a panel for picking a color from preset groups, the
+ * browser's color input or a typed hex value.
+ *
+ * The panel closes on Escape, on a click outside it, after a preset is picked, and after a valid
+ * hex value is applied with Enter. A typed hex value is also applied, without calling `onCommit`,
+ * when the field loses focus. Invalid hex values show `invalidLabel` and aren't applied.
+ *
+ * The hex field's draft is internal unless `draftValue` and `onDraftChange` are given; throws an
+ * `Error` if only one of them is.
+ */
 export function ColorPicker({
   value,
   groups,
