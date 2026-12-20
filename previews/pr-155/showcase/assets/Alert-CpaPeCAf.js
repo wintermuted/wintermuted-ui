@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t,t as n}from"./jsx-runtime-C3cWAN_r.js";import{t as r}from"./utils-BhZXO4KH.js";var i=e(t(),1),a=n(),o=(0,i.forwardRef)(function({tone:e=`info`,className:t,role:n=`status`,...i},o){return(0,a.jsx)(`div`,{...i,ref:o,role:n,className:r(`wm-alert`,`wm-alert-${e}`,t)})});export{o as t};
