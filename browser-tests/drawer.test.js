@@ -9,6 +9,7 @@ import { engines, launchEngine } from "./helpers/engines.js";
 import { axeOptions } from "./helpers/axe.js";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { chromium } from "playwright";
+import { externalRequests } from "./helpers/network.js";
 
 test("Drawer native HTML and unified React showcase examples are runnable", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -22,7 +23,7 @@ test("Drawer native HTML and unified React showcase examples are runnable", { ti
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/drawer.html`);
     const trigger = page.getByRole("button", { name: "Open native drawer", exact: true });
     await trigger.focus();

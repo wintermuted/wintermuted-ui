@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 async function focused(locator) {
   assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
@@ -29,7 +30,7 @@ test("direction-aware controls retain native behavior and visible forced-colors 
     browser = await chromium.launch();
     const page = await browser.newPage();
     page.setDefaultTimeout(10000);
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/direction-contrast.html`);

@@ -9,6 +9,7 @@ import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { contrastRatio } from "../packages/showcase/src/examples/theme-playground-model.js";
 import { starterPresets } from "../packages/showcase/src/examples/theme-playground-presets.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("appearance bootstrap restores palettes before runtime owners and shares preferences with React", { timeout: 90000 }, async t => {
   const cacheDir = await mkdtemp(join(tmpdir(), "wm-appearance-vite-"));
@@ -23,7 +24,7 @@ test("appearance bootstrap restores palettes before runtime owners and shares pr
     await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ colorScheme: "light" });
-    await context.route("https://**", route => route.fulfill({ body: "" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     const page = await context.newPage();
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     const failures = [];
@@ -76,7 +77,7 @@ test("footer density changes real controls, persists across pages and tabs, and 
     await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await context.route("https://**", route => route.fulfill({ body: "" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     const page = await context.newPage(), other = await context.newPage();
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     const key = "wm-showcase-theme:palette:density";
@@ -118,7 +119,7 @@ test("footer density changes real controls, persists across pages and tabs, and 
     await context.close();
 
     const denied = await browser.newContext();
-    await denied.route("https://**", route => route.fulfill({ body: "" }));
+    await denied.route(externalRequests, route => route.fulfill({ body: "" }));
     await denied.addInitScript(() => {
       Storage.prototype.setItem = () => { throw new DOMException("Storage denied", "SecurityError"); };
     });

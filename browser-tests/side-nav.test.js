@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 const themeRoot = new URL("../packages/ui-theme/styles/", import.meta.url);
 const tokens = await readFile(new URL("tokens.css", themeRoot), "utf8");
@@ -40,7 +41,7 @@ test("showcase left sidebar collapses independently of the outline and retains m
     await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await context.route("https://**", route => route.fulfill({ body: "" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
@@ -157,7 +158,7 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     for (const [width, colorScheme, javaScriptEnabled] of [[1440, "light", true], [390, "dark", true], [390, "light", false]]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, javaScriptEnabled });
-      await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+      await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
       await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
       const page = await context.newPage();
       const assertAnchorAtTop = async (id, step) => {
@@ -186,6 +187,8 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
         }
       };
       await page.goto(`${base}layout-topnav.html`);
+      assert.equal(await page.evaluate(() => document.fonts.size), 0,
+        "External font stylesheets stay stubbed, so fragment and reload positions don't depend on font download timing");
       const trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
       await trail.scrollIntoViewIfNeeded();
       assert.deepEqual(await trail.locator("li").allTextContents(), ["Docs", "Components", "Layout", "Top Nav"]);
@@ -271,7 +274,7 @@ test("classic showcase follows system appearance until explicitly overridden", {
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ colorScheme: "dark" });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
@@ -386,7 +389,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
     const page = await context.newPage();
     const failures = [];
@@ -494,7 +497,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     assert.equal(await page.locator(".docs-sidebar").count(), 0);
     assert.deepEqual(failures, []);
     const plain = await browser.newContext({ javaScriptEnabled: false });
-    await plain.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await plain.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const staticPage = await plain.newPage();
     await staticPage.goto(`${base}examples.html`);
     assert.equal(await staticPage.locator(".docs-sidebar [aria-current=page]").textContent(), "Overview");
@@ -508,7 +511,7 @@ test("site areas keep an interactive homepage and focused accessible navigation"
     await plain.close();
     const fallback = await browser.newContext({ colorScheme: "dark" });
     await fallback.addInitScript(() => { delete HTMLElement.prototype.showPopover; });
-    await fallback.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await fallback.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const fallbackPage = await fallback.newPage();
     const fallbackErrors = [];
     fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
@@ -553,7 +556,7 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1280, height: 600 } });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
@@ -661,7 +664,7 @@ test("sidebar child text aligns with section headings at each nesting level", { 
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
     const page = await context.newPage();
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;

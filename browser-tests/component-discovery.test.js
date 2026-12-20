@@ -8,6 +8,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("component discovery supports keyboard intents, runnable destinations, recovery and responsive browsing", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -20,7 +21,7 @@ test("component discovery supports keyboard intents, runnable destinations, reco
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage(), failures = [];
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`${base}components.html`);

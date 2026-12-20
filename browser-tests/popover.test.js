@@ -8,6 +8,7 @@ import { engines, launchEngine } from "./helpers/engines.js";
 import { axeOptions } from "./helpers/axe.js";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 for (const engine of engines) {
 test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containment, viewport placement and scoped styles`, { timeout: 120000 }, async t => {
@@ -22,7 +23,7 @@ test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containme
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     await page.goto(`${base}popover.html`);
