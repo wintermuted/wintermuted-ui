@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 const axeSource = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
@@ -94,9 +95,7 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
         await page.keyboard.press("Tab");
         await page.keyboard.press("Shift+Tab");
         assert.equal(await terms.evaluate(node => getComputedStyle(node).outlineStyle), "solid");
-        await section.evaluate(async node => {
-          await Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished));
-        });
+        await settleAnimations(page, { within: section });
         const violations = await page.evaluate(async () => (await window.axe.run("#form-toolkit", {
           runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
         })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));

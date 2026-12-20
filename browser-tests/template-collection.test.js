@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
+import { settleAnimations } from "./helpers/animations.js";
 
 const normalize = text => text.replace(/\r\n/g, "\n").trim();
 
@@ -101,7 +102,7 @@ test("seven paired templates expose complete sources and working accessible stan
         for (const [theme, width] of [["light", 1440], ["dark", 390]]) {
           await page.setViewportSize({ width, height: 900 });
           await page.locator("html").evaluate((root, theme) => root.dataset.theme = theme, theme);
-          await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
+          await settleAnimations(page);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${template.id}/${format}/${theme} horizontal overflow`);
           await page.addScriptTag({ content: axe });
           assert.deepEqual(await page.evaluate(async () => (await window.axe.run({
