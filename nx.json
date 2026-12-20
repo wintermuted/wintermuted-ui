@@ -36,7 +36,7 @@
     },
     "lint:a11y": {
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"]
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json", "{workspaceRoot}/.oxlintrc.a11y.json"]
     },
     "typecheck": {
       "cache": true,

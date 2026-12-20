@@ -10,6 +10,7 @@ before making changes, or return to the [documentation index](README.md).
 - [Setup](#setup)
 - [Package usage](#package-usage)
 - [Nx tasks and behavioral checks](#nx-tasks)
+- [Accessibility](#accessibility)
 - [Static accessibility](#static-accessibility)
 - [Local consumer linking](#local-consumer-linking)
 - [Pages deployments](#pages-deployments)
@@ -232,6 +233,46 @@ disabled-item navigation, selection, outside dismissal, owner-vetoed cancellatio
 programmatic closure, and unmount. They use public components through Vite source
 resolution; no copied implementation or visual baseline is involved.
 
+## Accessibility
+
+This repository follows the
+[wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md):
+**WCAG 2.2 Level AA**. [ADR 0008](adr/0008-layered-accessibility-and-visual-validation.md)
+records the layered checks and [ADR 0018](adr/0018-adopt-wintermuted-accessibility-standard.md)
+records the standard's adoption. Any failing layer fails CI.
+
+| Layer | What CI checks | Where | Workflow |
+| --- | --- | --- | --- |
+| Static JSX lint | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility) | Lint: `npm run test:lint-a11y`, `npm run lint:a11y` |
+| Storybook | Keyboard interactions and axe scans of the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks), in light and dark themes | `packages/storybook/tests` | React package compatibility: `npm run test:storybook` |
+| Showcase pages | axe scans of selected showcase pages and sections across themes, viewports and, for overlays, Chromium, Firefox and WebKit | `browser-tests/*.test.js`, using `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:browser` |
+| Behavior | Accessible names, keyboard behavior and native state in source tests for each React component | `tests/react/*.test.js` | React package compatibility |
+| Visual | Reviewed screenshot baselines of selected stories | `packages/storybook/visual` | React package compatibility: `npm run test:visual` |
+
+Every axe scan selects the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
+`wcag22aa`, and explicitly enables `target-size` (2.5.8), which axe-core 4.14.1
+leaves off by default. axe-core has no `wcag22a` rules. Violations fail the
+check; results axe marks incomplete are logged for manual review, not counted
+as passes.
+
+**Not checked automatically.** Screen reader output, keyboard use outside the
+scripted paths, 200% zoom, Windows contrast themes and usability need a person.
+So do the WCAG 2.2 criteria axe has no rule for, including focus not obscured
+(2.4.11), dragging movements (2.5.7), consistent help (3.2.6), redundant entry
+(3.3.7) and accessible authentication (3.3.8). Static lint can't see spread
+props, caller-supplied labels, focus or contrast, and doesn't read HTML pages,
+MDX or consumer code. Before a public release, check keyboard-only use, a screen
+reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
+
+**Known gaps.**
+
+- Page scans cover the showcase pages and sections that have a browser test,
+  not every page registered in `packages/showcase/src/site.config.mjs`. New
+  pages need their own axe check.
+- The Storybook gate scans the stories listed in its coverage tables, not every
+  story; a new story is checked once a case for it is added.
+- Static lint runs only on JSX. The showcase's HTML pages rely on the page scans.
+
 ## Static accessibility
 
 The Lint workflow runs existing CSS Stylelint unchanged, then the isolated gate
@@ -241,11 +282,16 @@ manual dispatch for branch validation without opening a PR. The root pins
 `showcase/src/examples`, and Storybook's complete `src` and `.storybook` trees.
 These are JSX syntax checks (including TSX), not HTML/MDX, generated output,
 CSS, consumer code, typechecking, or a replacement for runtime accessibility.
-Nx cache inputs include the config and root dependency lockfile.
+Nx cache inputs include both lint configs and the root dependency lockfile.
 
-`.oxlintrc.json` enables only the native `jsx-a11y` plugin and these **27 error
-rules**; Oxlint's default correctness category is off so unrelated lint behavior
-does not change:
+`.oxlintrc.json` extends `.oxlintrc.a11y.json`, an unchanged copy of the
+[wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md)'s
+shared Oxlint config. That file enables only the native `jsx-a11y` plugin and
+these **27 error rules**; to change them, copy the updated corpo file rather
+than editing it. `.oxlintrc.json` keeps this repository's wrapper mappings and
+`controlComponents`, and may configure a shared rule but not add or weaken one.
+Oxlint's default correctness category is off so unrelated lint behavior does not
+change:
 
 | Area | Rules (all prefixed `jsx-a11y/`) |
 | --- | --- |

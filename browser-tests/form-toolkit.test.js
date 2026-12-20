@@ -8,6 +8,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
+import { axeOptions } from "./helpers/axe.js";
 
 const axeSource = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
@@ -96,9 +97,8 @@ test("form toolkit preserves native keyboard, validation, reset and light/dark r
         await page.keyboard.press("Shift+Tab");
         assert.equal(await terms.evaluate(node => getComputedStyle(node).outlineStyle), "solid");
         await settleAnimations(page, { within: section });
-        const violations = await page.evaluate(async () => (await window.axe.run("#form-toolkit", {
-          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+        const violations = await page.evaluate(async options => (await window.axe.run("#form-toolkit", options))
+          .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
         assert.deepEqual(violations, [], `Form toolkit axe findings (${theme}, ${width})`);
         if (artifacts) await section.screenshot({ path: join(artifacts, `form-toolkit-${theme}-${width}.png`) });
       }
