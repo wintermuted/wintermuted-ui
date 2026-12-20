@@ -4,11 +4,11 @@
 
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/92f681b5a8197d3170bf4d819124e176669ed6ce/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/92f681b5a8197d3170bf4d819124e176669ed6ce/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -19,8 +19,25 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
+See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/docs/supported-platforms.md)
+for exact peer ranges, native Dialog/Popover prerequisites, tested toolchains,
+SSR/CSP and storage-failure recovery. Source guidance is not npm release evidence.
+
+Icons, syntax highlighting and diagrams are also opt-in:
+`@wintermuted/ui-react-lucide`, `@wintermuted/ui-react-prism`, and
+`@wintermuted/ui-react-mermaid`. Each has external-peer default ESM and an explicit
+vendor-inclusive `/bundled` entry; React stays external. None is a dependency or
+re-export of core. See the [optional React runtime examples](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+and each package README for installation and stylesheet requirements.
+Prefer default imports to share dependencies or tree-shake selected icons.
+"External" means our package does not embed the vendor; your application's
+bundler can still include it. Choose `/bundled` for prebuilt vendor-inclusive
+ESM, not a script-tag global. Each wrapper handles initialization, updates and
+cleanup without requiring core `ui-react` or its ThemeProvider. The six new
+runtime/React-runtime packages are not yet published.
+
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/92f681b5a8197d3170bf4d819124e176669ed6ce/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -29,7 +46,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/92f681b5a8197d3170bf4d819124e176669ed6ce/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -92,6 +109,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `ActionDisclosure` | Required `title` and children; optional `headingLevel` 2-6 (default 3), `headingId`, `defaultExpanded` (default true), `onCollapse()`, decorative `indicator`, `className`, `classNames: {header?,heading?,action?}`. Stable unique panel IDs; keyboard heading button toggles mounted hidden children. Optional `action: {label,icon?,buttonRef?,onClick}` is a sibling Button, never nested in the trigger. Collapse callback runs before scheduling hiding; the action schedules expansion then calls its callback. Post-render focus and domain cleanup belong to the host. |
 | `Badge`, `Alert` | `tone`: neutral, info, success, warning, danger. Alert defaults to `role="status"`; opt into `role="alert"` for urgent messages. |
 | `Card`, `CardHeader`, `CardBody`, `CardTitle`, `CardText`, `CardFooter` | Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. |
+| `CodePreview` | Required preview `children` and rendered `code` node. Native div props and ref forward to the root, with additive `className`. Keeps both slots mounted in preview-then-code order; source fills the card's lower section without commentary or inset borders. Uses `code-preview.css` (which imports code-block CSS). No source generation, Prism initialization, line-number or clipboard behavior is imposed; callers supply those in the code node and preserve accessible labels/feedback. |
 | `ListGroup`, `ListItem`, `Nav` | Semantic ul/li/nav; `as` supports other elements or router links without a router dependency. Label navigation regions and use `aria-current="page"` on active links. Compose grid/flex layout in your application. |
 | `Input`, `Select` | Native input/select attributes and refs, including controlled or default values. Select takes native option children. |
 | `Textarea` | Native textarea attributes and textarea ref, controlled `value`/`onChange` or uncontrolled `defaultValue`; supports rows, maxLength, required, disabled, readOnly, name and form. Uses field CSS and vertical resizing. |
@@ -108,6 +126,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
+| `Drawer` | Required controlled `open`, `onClose()`, `title` and `closeLabel`; optional logical `placement="start" \| "end"` (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below. |
 | `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
 | `ThemeProvider`, `useTheme`, `ThemeSelect` | See theme preferences below. |
@@ -122,6 +141,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `LanguageSelector` | Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
 | `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
+| `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
 | `FilterPanel` | Required search node, children and `labels: {toggle,panel,title,dismiss,close}`; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality. |
 
@@ -131,6 +151,677 @@ They are transferred from the tested staging contracts in
 [Game of Life revision eef23c2](https://github.com/wintermuted/game-of-life/commit/eef23c2f3d68a52b3afadb6524c1e8b5aab212b2);
 game-specific adapters were not transferred. Existing Tabs, Dialog and Menu APIs are unchanged.
 Public option/props interfaces are exported from the main barrel and emitted as declarations by CI.
+
+### Preview and source
+
+```tsx
+import { Button, CodePreview } from "@wintermuted/ui-react";
+
+const source = '<button class="wm-btn wm-btn-primary" type="button">Start a project</button>';
+
+<CodePreview code={
+  <div className="code-sample" data-lang="html">
+    <pre className="code-block" tabIndex={0} role="region" aria-label="Button source">
+      <code>{source}</code>
+    </pre>
+  </div>
+}>
+  <Button>Start a project</Button>
+</CodePreview>;
+```
+
+Load the complete theme or tokens plus `code-preview.css` and styles for the
+preview's controls. The `code` slot accepts any rendered node, including an
+optional `PrismCodeBlock` from `@wintermuted/ui-react-prism`; install and load
+that adapter's CSS separately when choosing highlighting. Core React does not
+depend on Prism or another vendor. Applications own matching source, live preview
+state, source scrolling labels, copy controls and status/error messages.
+
+### Unified component references
+
+The showcase's generated references cover every core component export and combine these
+contracts with all explicit TypeScript props, documented `@default` values and
+runnable examples. Unknown defaults are displayed as unknown, not inferred from
+optional props or Storybook args. Inherited native attributes stay linked to
+React/native documentation and installed declarations, not an exhaustive table.
+The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/packages/showcase/README.md#unified-component-references)
+describes the generation and extension path.
+
+<!-- reference: CodePreview -->
+#### Styling hooks and states
+
+Use the additive native `className` and `style` props with theme tokens.
+`.wm-code-preview` owns the frame, `.wm-code-preview-demo` the padded preview,
+and `.wm-code-preview-source` the edge-to-edge code pane. Load the code-preview
+stylesheet explicitly, alongside styles for composed controls and optional vendors.
+
+#### Keyboard and accessibility
+
+The wrapper adds no keyboard interaction. Preview controls keep their native
+focus and keyboard behavior. Supply a label and keyboard scrolling for overflowing
+source, meaningful preview labels, and live feedback for caller-owned copy actions.
+
+#### Limitations
+
+CodePreview does not generate matching source, highlight code, copy text or
+manage preview state. Both slots stay mounted. Applications own those behaviors;
+optional Prism integration remains in its separate adapter.
+<!-- /reference: CodePreview -->
+
+<!-- reference: Button -->
+#### Styling hooks and states
+
+Use the documented `variant`, `size`, `className` and `style` APIs with theme
+tokens. The theme's button classes support CSS-only HTML; neutral and shape
+modifiers are CSS choices, not extra React variant values. Native `disabled`,
+hover and focus-visible states retain button semantics. Inner icon markup is
+incidental, not a supported styling slot.
+
+#### Keyboard and accessibility
+
+Tab focuses an enabled button; Enter and Space activate it. Keep a visible
+focus indicator and supply an accessible name when the content is only an icon.
+
+#### Limitations
+
+Button performs no persistence, routing or asynchronous state management.
+It renders a native button, not a polymorphic link. Use a native anchor for
+navigation. The native `type` defaults to button; select submit explicitly.
+<!-- /reference: Button -->
+
+<!-- reference: FieldGroup -->
+#### Styling hooks and states
+
+Use `className` and `style` on the wrapper with theme tokens. The documented
+`.wm-field`, `.wm-field-label`, `.wm-field-hint` and `.wm-field-error` hooks
+support scoped styling. Error content sets the child's `aria-invalid` state;
+disabled state belongs to the child control. Other descendant selectors and
+generated IDs are implementation details, not styling hooks.
+
+#### Keyboard and accessibility
+
+FieldGroup adds no keyboard interaction. The child keeps its native keyboard
+behavior and must forward ID and ARIA props. Use group label mode for a
+RadioGroup rather than label-for on a fieldset. Error announcement policy
+belongs to the application; hint and error can both describe the control.
+
+#### Limitations
+
+Exactly one React control element is required. FieldGroup does not validate,
+submit, or store field values. It cannot repair custom controls that discard
+the supplied association props.
+<!-- /reference: FieldGroup -->
+
+<!-- reference: Dialog -->
+#### Styling hooks and states
+
+Use `className` and `style` on `.wm-dialog`, the documented
+`.wm-dialog-header` and `.wm-dialog-body` slots, and theme tokens including
+`--wm-dialog-width` and `--wm-dialog-backdrop`. Native open and backdrop states
+are managed by Dialog. Do not depend on generated title IDs or the internal
+close button's DOM arrangement. Optional `bodyProps` forwards native div
+attributes and merges its className with `.wm-dialog-body`. Body roles, naming
+and tab stops remain opt-in; ordinary Dialog defaults are unchanged.
+
+#### Keyboard and accessibility
+
+Opening moves focus into the native modal; Tab and Shift+Tab wrap inside it.
+Escape requests controlled closure. Supply a title, update open to false in
+onClose, and keep a surviving opener for focus restoration. Name and wire
+custom close actions.
+
+#### Limitations
+
+Native modal dialog support is required; CSS overlays are not a fallback.
+The application owns controlled open state, confirmation side effects and
+recovery from failed requests. Closing does not itself save or delete data.
+<!-- /reference: Dialog -->
+
+<!-- reference: Drawer -->
+#### Modal edge panel
+
+Drawer composes Dialog directly: required controlled `open`, `onClose`, `title`
+and caller-supplied `closeLabel`. `placement="end"` (default) or `"start"` follows
+computed direction, including inherited RTL. `titleId`, native dialog attributes,
+children, className and style follow Dialog. Optional `bodyProps` forwards
+additive body attributes and classes; Drawer owns its role, tabIndex and name.
+Optional `closeAction` replaces the
+visible text Button; supply a named visible action wired to onClose.
+
+```tsx
+import { Drawer } from "@wintermuted/ui-react";
+
+<Drawer open={open} onClose={() => setOpen(false)}
+  title="Review details" closeLabel="Close details" placement="end">
+  <p>Review the draft without leaving this page.</p>
+</Drawer>
+```
+
+#### Styling hooks and states
+
+Load the aggregate theme, or tokens plus `styles/components/drawer.css`
+(which imports Dialog and Button CSS). `.wm-drawer` adds edge layout to
+`.wm-dialog`; the existing header and body slots remain theme-owned.
+`--wm-dialog-width` bounds the inline size and `--wm-dialog-backdrop` colors the
+native backdrop. The panel fits the viewport; the body scrolls independently
+with overscroll containment, keeping the header and close action visible.
+Long close labels wrap within the header rather than clipping at narrow widths.
+No animation delays native closing or focus restoration, including reduced motion.
+
+#### Keyboard and accessibility
+
+Native showModal supplies top-layer modality and background inertness.
+Dialog owns initial focus, Tab/Shift+Tab containment, active nested Escape
+dismissal, restoration on controlled close/unmount and StrictMode cleanup.
+The body is a focusable `region` named by the same title as the dialog.
+Tab reaches this region even for text-only children; Page Down, arrow keys
+and platform scroll-to-end keys scroll it without moving the header.
+Only explicit close actions and Escape request dismissal; backdrop clicks do not.
+Set open=false in onClose. Keep a surviving opener, label content controls and
+wire custom close actions. Focus outlines remain visible in forced colors.
+
+#### Limitations
+
+Overscroll containment requires browser support for `overscroll-behavior`.
+Inertness is not document scroll locking: Drawer does not change body/root
+styles or page scroll position. Body overscroll containment prevents scroll
+chaining from its own scroller, not every background/programmatic scroll.
+Applications needing document scroll locking own a nested-overlay-safe policy.
+Unlike FilterPanel (responsive non-modal filters) and persistent sidebars,
+Drawer interrupts the page with modality. Non-modal drawers, persistent panels,
+top/bottom sheets and vendor runtimes are not supported. Native dialog support
+is required, with no non-modal fallback.
+<!-- /reference: Drawer -->
+
+Shared notes below apply to the named export families; the generated reference
+combines these notes with each export's own contract, props and accessibility
+obligations. Composition examples include semantic parents and related controls
+rather than rendering slots out of context.
+
+<!-- reference: Card slots -->
+#### Styling hooks and states
+
+Card and its header, body, title, text and footer slots accept native className
+and style. Use card.css with theme tokens; slot elements have no selected or
+disabled state of their own.
+
+#### Keyboard and accessibility
+
+The slots add no keyboard behavior. CardTitle defaults to h3; choose as to fit
+the surrounding hierarchy. CardText is a paragraph by default; keep block
+content outside it. Name interactive descendants independently.
+
+#### Limitations
+
+These are semantic layout slots, not a clickable-card or layout-grid API.
+Changing as changes native attributes and required props. Applications own
+layout and action behavior; composed controls require their own styles.
+<!-- /reference: Card slots -->
+
+<!-- reference: Lists and navigation -->
+#### Styling hooks and states
+
+ListGroup, ListItem and Nav accept native className and style through their
+polymorphic API. Load list-group.css for lists and nav.css for navigation.
+Use aria-current on current links, not color alone.
+
+#### Keyboard and accessibility
+
+ListGroup/ListItem default to ul/li; preserve valid list structure when changing
+as. Label Nav landmarks. Anchors retain native Tab and Enter behavior; these
+components do not implement a menu's arrow-key model.
+
+#### Limitations
+
+No routing, active-route detection, selection or data virtualization is supplied.
+Custom as components must preserve native semantics, props and refs.
+<!-- /reference: Lists and navigation -->
+
+<!-- reference: Native form controls -->
+#### Styling hooks and states
+
+Input, Select, Textarea, Checkbox, RadioGroup, Switch and Slider preserve
+native control styling APIs. Use field.css, toggle.css for Switch and
+slider.css for Slider, plus field.css for composed FieldGroup labels/hints.
+Keep focus, disabled, checked and invalid states legible in both themes.
+
+#### Keyboard and accessibility
+
+Use visible associated labels. Native input, textarea, select, checkbox, switch,
+range and radio keyboard/form-reset semantics remain authoritative.
+RadioGroup uses a legend or group label, distinct names for unrelated groups
+and unique option values. Slider needs meaningful bounds; display formatted
+values separately. Errors need associated descriptions and an application-owned
+announcement policy.
+
+#### Limitations
+
+No validation engine, submission or persistence is supplied. Select uses native
+option children, not searchable vendor options; use MultiSelect for search.
+Controlled values/checked state require caller updates; do not combine them
+with their default counterparts. RadioGroup forwards native option props, not
+an arbitrary child layout. Slider defaults follow the browser, not a generated
+library default.
+<!-- /reference: Native form controls -->
+
+<!-- reference: Loading feedback -->
+#### Styling hooks and states
+
+RefreshAction uses Button's variant/size/native styling APIs. LoadStatus exposes
+className; Spinner accepts native span styling. Skeleton accepts dimensions,
+shape, animated, className and style; explicit dimensions win over style.
+ProgressBar accepts native progress styling. Use each reference's generated
+modular CSS plan; load-status.css includes spinner.css transitively.
+
+#### Keyboard and accessibility
+
+RefreshAction and retry buttons keep native keyboard activation and disable
+during loading. Name loading/retry controls in context. LoadStatus errors
+announce as alerts and warnings as status; name help controls independently.
+Skeleton is always decorative and hidden from assistive technology: provide
+one separate loading status. Reduced motion retains the static footprint.
+ProgressBar requires an accessible label and meaningful numeric bounds.
+
+#### Limitations
+
+Applications own requests, retries and retaining useful stale content.
+LoadStatus renders nothing when idle; it does not fetch or deduplicate requests.
+Skeleton requires known dimensions and cannot contain interactive children.
+ProgressBar represents finite bounded progress, not an indeterminate request;
+invalid values/scales throw. Use Spinner for unknown duration.
+<!-- /reference: Loading feedback -->
+
+<!-- reference: Status feedback -->
+#### Styling hooks and states
+
+Badge and Alert support tone plus native className/style; Toast supports its
+documented tone and controlled open state. Use badge.css, alert.css or toast.css
+respectively. Keep status text readable independently of tonal color.
+
+#### Keyboard and accessibility
+
+Badges add no live announcement. Alert defaults to a polite status; reserve
+role=alert for urgent content. Toast is a polite status with a named dismiss
+button; supply enough time to read and operate optional actions.
+
+#### Limitations
+
+These components do not manage notification queues or timers. Hidden Toast
+content is hidden and inert. Applications own message priority, dismissal,
+navigation and recovery; a status message does not perform an action.
+<!-- /reference: Status feedback -->
+
+<!-- reference: ActionDisclosure -->
+#### Styling hooks and states
+
+Use className and additive classNames header/heading/action slots with
+action-disclosure.css and button.css. Expanded state controls a mounted panel;
+do not use generated panel IDs as styling hooks.
+
+#### Keyboard and accessibility
+
+Enter/Space on the heading button toggles the panel. Keep title noninteractive;
+the optional independent action is a sibling button. Match headingLevel to the
+document. Applications own post-render focus after action-driven expansion.
+
+#### Limitations
+
+No modal behavior, focus trap or automatic cleanup of application state is
+provided. onCollapse runs before hiding is scheduled; the action schedules
+expansion before its callback. Use Accordion for native details/summary.
+<!-- /reference: ActionDisclosure -->
+
+<!-- reference: Accordion -->
+#### Styling hooks and states
+
+Use native className/style and details open state with accordion.css.
+Keep summary focus visible and expanded/collapsed content understandable.
+
+#### Keyboard and accessibility
+
+Native summary supports Tab and Enter/Space. Keep the summary title
+noninteractive; independently actionable header controls need ActionDisclosure.
+
+#### Limitations
+
+Accordion is native details/summary, not an exclusive accordion group or a
+modal surface. Applications own content and any controlled open policy.
+<!-- /reference: Accordion -->
+
+<!-- reference: Tabs -->
+#### Styling hooks and states
+
+Use native wrapper className/style and tab-bar.css. Selected, disabled and
+focus-visible states must remain distinct; generated tab/panel IDs are not hooks.
+
+#### Keyboard and accessibility
+
+Supply a tablist label and unique stable IDs. Left/Right follow computed
+direction, wrap and skip disabled tabs. Home/End select enabled endpoints in
+source order. Only the active tab participates in the tablist's Tab stop.
+
+#### Limitations
+
+Inactive panels remain mounted and hidden. Controlled selection requires
+onValueChange-driven updates. Tabs switch local panels, not routes.
+<!-- /reference: Tabs -->
+
+<!-- reference: Menu -->
+#### Styling hooks and states
+
+Use native wrapper className/style and menu.css plus button.css for the trigger.
+Preserve visible enabled, disabled and focused item states.
+
+#### Keyboard and accessibility
+
+Name trigger and items. Up/Down and Home/End move among enabled items;
+Escape/Tab dismiss. Selection, outside clicks and focus leaving also dismiss.
+
+#### Limitations
+
+Applications own action side effects and routing. Menu is a transient action
+or link menu, not persistent site navigation; use Nav for ordinary links.
+<!-- /reference: Menu -->
+
+<!-- reference: Tooltip -->
+#### Styling hooks and states
+
+Use documented text and placement with tooltip.css. The child owns its own
+styling. Tooltip exposes no className/style or interactive-content slot.
+
+#### Keyboard and accessibility
+
+Focus or hover reveals the description; Escape dismisses it. Supply one
+focusable child that forwards ARIA props. Keep an independent accessible name.
+
+#### Limitations
+
+Tooltip cannot contain interactive content and is never the only name of a
+control. Use FieldGroup for persistent hints or Popover for interactive content.
+<!-- /reference: Tooltip -->
+
+<!-- reference: Popover -->
+#### Styling hooks and states
+
+Use triggerProps and panelProps className/style with popover.css and button.css
+for the default trigger. Placement and alignment are preferences constrained by
+the viewport, not guaranteed coordinates. Keep panel focus visible.
+
+#### Keyboard and accessibility
+
+Supply a meaningful label and independently labeled children. Escape and trigger
+dismissal restore trigger focus; focus leaving dismisses without a trap.
+Custom triggers must forward the supplied button props and ref.
+
+#### Limitations
+
+Native Popover API and ResizeObserver are required. Controlled open requires
+onOpenChange; do not mix controlled and uncontrolled modes. No modality, scroll
+lock or support for arbitrary externally portaled children is supplied.
+See the full Popover contract for ancestor closure and positioning constraints.
+<!-- /reference: Popover -->
+
+<!-- reference: Theme context -->
+#### Styling hooks and states
+
+ThemeProvider is context-only and renders no DOM element, className or own CSS.
+ThemeSelect uses field.css through its FieldGroup/Select composition and
+preserves native select styling props. Theme changes apply document-level tokens.
+
+#### Keyboard and accessibility
+
+ThemeSelect keeps native labeled select keyboard behavior. useTheme reads
+preference/resolvedTheme and exposes setPreference; the hook renders no control.
+Other core controls need no provider.
+
+#### Limitations
+
+Use one document-level provider, with the same storageKey as pre-CSS
+initialization/SSR bootstrap. ThemeSelect and useTheme require that provider;
+useTheme throws outside it. No nested scoped-theme isolation or application-data
+theme updates are implied. Storage failures warn and retain in-memory changes.
+<!-- /reference: Theme context -->
+
+<!-- reference: ToggleGroup -->
+#### Styling hooks and states
+
+Use appearance, orientation, fullWidth and className with toggle-group.css.
+Selected, disabled and focus-visible buttons must remain distinct. Name swatches
+with text, not color alone.
+
+#### Keyboard and accessibility
+
+Supply group and option labels. Buttons use native Tab/Enter/Space activation;
+there is no arrow-key radio model.
+
+#### Limitations
+
+This is controlled single-value selection, not a multi-select or router.
+Applications update value in onChange and own any persistence.
+<!-- /reference: ToggleGroup -->
+
+<!-- reference: FacetFilter -->
+#### Styling hooks and states
+
+Use checkbox-filter.css and theme tokens. FacetFilter has no className/style
+prop; compose application layout outside it rather than targeting private markup.
+Selected, unavailable, hidden and expanded options have distinct meanings.
+
+#### Keyboard and accessibility
+
+Supply all group, reset, empty and expansion labels. Keep selected zero-count
+options enabled and visible when users must remove them. Native controls keep
+keyboard activation; readable counts supplement labels.
+
+#### Limitations
+
+Counts, availability, selected values and reset behavior are application-owned.
+No filtering engine or remote loading is supplied; all is an ordinary value,
+not an implicit reset option.
+<!-- /reference: FacetFilter -->
+
+<!-- reference: Tables -->
+#### Styling hooks and states
+
+Table supports native className/style and responsive overflow with table.css.
+SortableTableHeader supplies independent sort/direction controls; it has no
+className/style prop. Direction icon is decorative; aria-sort conveys order.
+
+#### Keyboard and accessibility
+
+Supply a caption or table name, native thead/tbody and scoped headers.
+SortableTableHeader renders th directly inside tr, never inside another th.
+Name direction actions; native buttons keep Tab/Enter/Space behavior.
+
+#### Limitations
+
+No row sorting, pagination, selection or virtualization is supplied.
+Applications reorder rows and update active/direction state. Overflow does not
+replace valid table semantics.
+<!-- /reference: Tables -->
+
+<!-- reference: Metrics -->
+#### Styling hooks and states
+
+StatCard supports variant, tone and className with stat-card.css.
+RankedBarList uses ranked-bar-list.css and per-item color; it has no wrapper
+className/style prop. Values need readable labels regardless of color.
+
+#### Keyboard and accessibility
+
+Static metrics add no keyboard interaction. Supply meaningful metric/group
+labels, stable item IDs, formatted value labels and a useful empty state.
+
+#### Limitations
+
+Applications rank and format values. RankedBarList requires a finite
+nonnegative maximum and values; invalid scales throw. Widths clamp to 100%;
+zero maximum gives zero widths. It is not a general charting runtime.
+<!-- /reference: Metrics -->
+
+<!-- reference: ColorPicker -->
+#### Styling hooks and states
+
+Use className, triggerClassName and placement with color-picker.css.
+Keep swatch selection, invalid draft, disabled and focus states legible.
+Use named colors as well as color chips.
+
+#### Keyboard and accessibility
+
+Supply trigger, input, hex and invalid labels. Enter commits a valid draft;
+blur normalizes without onCommit. Escape returns focus to the trigger;
+outside click and swatch selection dismiss.
+
+#### Limitations
+
+Only six-digit hex colors are supported. Applications own palette and value.
+Supply draftValue/onDraftChange together to retain unfinished text across
+unmounts; invalid drafts remain visible with an associated error.
+<!-- /reference: ColorPicker -->
+
+<!-- reference: NumberStepper -->
+#### Styling hooks and states
+
+Load number-stepper.css, button.css and tooltip.css. Use documented disabled
+and tooltipPlacement APIs and an application wrapper for layout; no
+className/style prop is exposed.
+
+#### Keyboard and accessibility
+
+Supply group, value, increase/decrease labels and decorative icons.
+Native buttons support Tab/Enter/Space; boundary buttons disable when clamped.
+
+#### Limitations
+
+Requires a finite value within finite bounds and a positive finite step.
+Invalid numeric contracts throw. Applications update value in onChange;
+this is not a freeform numeric text editor.
+<!-- /reference: NumberStepper -->
+
+<!-- reference: Pagination -->
+#### Styling hooks and states
+
+Load tokens.css and pagination.css; no button, nav or base stylesheet dependency.
+The aggregate theme includes both. Native nav className/style/ref and dir are
+supported. Scoped hooks are .wm-pagination, .wm-pagination-item,
+.wm-pagination-button, .wm-pagination-ellipsis and .wm-pagination-icon.
+Use aria-current="page" and native disabled states; inherited density changes
+control height/padding/gaps. The layout wraps without changing numeric DOM order.
+
+#### Keyboard and accessibility
+
+Supply label, previousLabel, nextLabel and pageLabel(page, current) in the
+application's locale. Include the visible page number in its accessible label.
+Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not
+intercept arrow keys. The current button stays focusable, but activation is a
+no-op. Stable page keys preserve a surviving button's focus after updates.
+Boundary buttons and all caller-disabled buttons are natively disabled.
+Ellipses and direction-aware chevrons are decorative. RTL inherits or uses dir;
+chevrons mirror while numeric data stays ascending. Applications own content
+announcements and any focus move when they remove the entire navigation.
+
+#### Limitations
+
+currentPage and totalPages must be safe integers, with totalPages >= 0 and
+currentPage in 1..totalPages. For zero pages, currentPage must be 1 and no
+navigation is rendered. Invalid values and windowSize outside integer 1..9
+throw RangeError, following the existing numeric-control convention.
+windowSize defaults to 5; first/last endpoints can add two numbered buttons.
+Generation is bounded by windowSize, never totalPages. No render-time callback,
+implicit correction or uncontrolled state exists. Update page/count together
+when filtering or deleting changes the count; the application owns resets,
+records, fetching, page size and summaries. Use native links/Nav for URL routing.
+<!-- /reference: Pagination -->
+
+<!-- reference: LanguageSelector -->
+#### Styling hooks and states
+
+Use variant and className with language-selector.css and field.css.
+Native and dropup treatments preserve visible focus and disabled options.
+
+#### Keyboard and accessibility
+
+Supply a group label and meaningful locale names. Dropup Up/Down and Home/End
+skip disabled options; Escape, Tab, selection and outside click dismiss.
+The trigger name includes the selected option.
+
+#### Limitations
+
+Applications own locale normalization, translations and controlled updates.
+Choosing an option does not translate page content automatically.
+<!-- /reference: LanguageSelector -->
+
+<!-- reference: PageHeader -->
+#### Styling hooks and states
+
+Use additive classNames root/eyebrow/title/action slots with view-header.css
+and theme tokens. Icons are decorative; actions own their control styles.
+
+#### Keyboard and accessibility
+
+Title renders h1. Applications own the document heading hierarchy and must
+name supplied action controls. PageHeader adds no keyboard interaction.
+
+#### Limitations
+
+No routing, breadcrumbs or page-state management is supplied. There is no
+polymorphic title-level prop; use semantic native headings when h1 is unsuitable.
+<!-- /reference: PageHeader -->
+
+<!-- reference: Breadcrumbs -->
+#### Styling hooks and states
+
+Use additive className with nav.css. Preserve readable links and a
+distinguishable current item without relying only on color.
+
+#### Keyboard and accessibility
+
+Supply a navigation label and stable unique IDs. Native anchors keep
+Tab/Enter behavior. The final non-link has aria-current=page; custom
+renderLink implementations own current-link semantics.
+
+#### Limitations
+
+Applications supply the trail and routing. renderLink receives an item with
+a guaranteed href, but the library does not detect current routes.
+<!-- /reference: Breadcrumbs -->
+
+<!-- reference: PreviewImage -->
+#### Styling hooks and states
+
+Use className/fallbackClassName with gallery.css and application-owned sizing.
+Image and fallback share gallery sizing defaults; preserve layout during failure.
+
+#### Keyboard and accessibility
+
+Supply meaningful alt and fallbackLabel text. The fallback is a labeled image
+role, not an interactive control. Name any surrounding link independently.
+
+#### Limitations
+
+Missing/empty or failed URLs show the supplied fallback. A changed source
+retries; an unchanged failed source does not. Applications own URLs, sizing
+and retry policy; no image fetch service or upload control is included.
+<!-- /reference: PreviewImage -->
+
+<!-- reference: FilterPanel -->
+#### Styling hooks and states
+
+Use documented additive classNames slots with filter-panel.css, view-header.css
+and button.css. Controls are inline above 48rem; below that, collapsed controls
+are CSS-hidden but mounted. Allow document scrolling and child popups.
+
+#### Keyboard and accessibility
+
+Supply all panel/toggle/dismiss labels and label search/child controls.
+Close, scrim and handled Escape restore toggle focus. Independent instances
+dismiss independently; handled child Escape is respected.
+
+#### Limitations
+
+No focus trap, initial focus move or scroll lock is supplied. Use Dialog for
+modality. Applications own filtering, counts and search behavior.
+<!-- /reference: FilterPanel -->
 
 ### Direction and contrast
 
@@ -379,7 +1070,7 @@ CI generates and checks all public declarations and packed React 18/19 consumers
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/92f681b5a8197d3170bf4d819124e176669ed6ce/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/aae69d1a680382de2f99d7a22f32d6d1b4c3bfe8/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";
