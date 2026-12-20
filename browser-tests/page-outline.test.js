@@ -270,7 +270,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     const install = outline.getByRole("link", { name: "Install", exact: true });
     await install.focus();
     await page.keyboard.press("Enter");
-    assert.equal(new URL(page.url()).hash, "#install");
+    await page.waitForURL((url) => url.hash === "#install");
     await assertClearTarget("install");
     const permalink = page.getByRole("link", { name: "Link to Install", exact: true });
     await permalink.focus();
@@ -404,7 +404,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
       "Removing a preceding section retains focus on the surviving outline link");
     assert.deepEqual(await page.evaluate(() => ({ x: scrollX, y: scrollY })), scrollBefore);
     await page.keyboard.press("Enter");
-    assert.equal(new URL(page.url()).hash, "#duplicate-3");
+    await page.waitForURL((url) => url.hash === "#duplicate-3");
     await page.evaluate(() => {
       document.getElementById("dynamic-outline-fixture").remove();
       document.dispatchEvent(new Event("wm-showcase-content"));
@@ -446,7 +446,8 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     const staticLink = staticPage.locator('[data-page-outline] a[href="#dark-mode"]');
     await staticLink.focus();
     await staticPage.keyboard.press("Enter");
-    assert.equal(new URL(staticPage.url()).hash, "#dark-mode");
+    // Keyboard activation commits the fragment navigation asynchronously.
+    await staticPage.waitForURL((url) => url.hash === "#dark-mode");
     await staticPage.setViewportSize({ width: 390, height: 844 });
     const staticDisclosure = staticPage.locator(".docs-outline-label");
     await staticDisclosure.focus();

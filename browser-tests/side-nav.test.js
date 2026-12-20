@@ -160,14 +160,30 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
       await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
       const page = await context.newPage();
-      const assertAnchorAtTop = async (id) => {
-        await page.waitForFunction(({ id, javaScriptEnabled }) => {
-          const target = document.getElementById(id);
-          const header = document.querySelector(".docs-topbar");
-          const gap = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
-          const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-          return javaScriptEnabled ? gap >= 12 && (gap <= 20 || atEnd) : gap >= 0 && (gap <= 64 || atEnd);
-        }, { id, javaScriptEnabled });
+      const assertAnchorAtTop = async (id, step) => {
+        try {
+          await page.waitForFunction(({ id, javaScriptEnabled }) => {
+            const target = document.getElementById(id);
+            const header = document.querySelector(".docs-topbar");
+            const gap = target.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+            const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+            return javaScriptEnabled ? gap >= 12 && (gap <= 20 || atEnd) : gap >= 0 && (gap <= 64 || atEnd);
+          }, { id, javaScriptEnabled });
+        } catch (error) {
+          // Report the final geometry so an intermittent CI misalignment can be diagnosed from the log alone.
+          const state = await page.evaluate((id) => {
+            const target = document.getElementById(id)?.getBoundingClientRect();
+            const header = document.querySelector(".docs-topbar")?.getBoundingClientRect();
+            return {
+              url: location.href, scrollY, innerHeight, scrollHeight: document.documentElement.scrollHeight,
+              targetTop: target?.top, headerBottom: header?.bottom, headerHeight: header?.height,
+              gap: target && header ? target.top - header.bottom : undefined,
+              topbarHeightVariable: document.documentElement.style.getPropertyValue("--docs-topbar-height")
+            };
+          }, id).catch((stateError) => ({ stateError: stateError.message }));
+          assert.fail(`#${id} was not aligned ${step} at ${width}px ${colorScheme} with JavaScript ` +
+            `${javaScriptEnabled ? "enabled" : "disabled"}: ${JSON.stringify(state)}\n${error.message}`);
+        }
       };
       await page.goto(`${base}layout-topnav.html`);
       const trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
@@ -203,7 +219,7 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       await page.waitForURL(`${base}docs.html#components`);
       assert.equal(await page.locator("#components").count(), 1);
       assert.equal(await page.locator(".docs-breadcrumbs").count(), 0);
-      await assertAnchorAtTop("components");
+      await assertAnchorAtTop("components", "after parent breadcrumb navigation");
       await page.goto(`${base}buttons.html`);
       if (!javaScriptEnabled) {
         await page.locator(".docs-outline-label").focus();
@@ -218,14 +234,14 @@ test("showcase breadcrumbs wrap and support parent navigation with or without Ja
       await page.getByRole("navigation", { name: "Breadcrumb", exact: true })
         .getByRole("link", { name: "Components", exact: true }).click();
       await page.waitForURL(`${base}docs.html#components`);
-      await assertAnchorAtTop("components");
+      await assertAnchorAtTop("components", "after cross-page breadcrumb navigation");
       await page.reload();
-      await assertAnchorAtTop("components");
+      await assertAnchorAtTop("components", "after reload");
       await page.evaluate(() => { window.location.hash = "foundations"; });
-      await assertAnchorAtTop("foundations");
+      await assertAnchorAtTop("foundations", "after a same-page hash change");
       if (javaScriptEnabled) {
         await page.evaluate(() => { document.querySelector(".docs-topbar").style.paddingBottom = "24px"; });
-        await assertAnchorAtTop("foundations");
+        await assertAnchorAtTop("foundations", "after the header grew");
         await page.evaluate(() => {
           scrollTo({ top: 0, behavior: "instant" });
           document.querySelector(".docs-topbar").style.paddingBottom = "48px";
