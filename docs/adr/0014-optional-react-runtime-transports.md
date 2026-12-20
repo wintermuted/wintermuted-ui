@@ -1,11 +1,11 @@
 # 0014: Optional React runtime packages with external and bundled ESM
 
 - Status: Proposed
-- Recorded: 2026-12-02
-- Kind: New decision
-- Implementation evidence: This change, PR #107
+- Date: 2026-12-02
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This change, PR #107
 
 ## Context
 
@@ -32,7 +32,7 @@ Prism and Mermaid reuse framework-neutral behavior. Wrappers preserve escaped SS
 source, report current failures visibly and via callbacks, invalidate stale work,
 and release diagram ownership on cleanup. Theme selection stays caller-owned.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Putting wrappers in core would make optional integrations part of the default
 dependency/API surface. Separate bundled package names would multiply release

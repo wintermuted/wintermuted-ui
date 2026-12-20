@@ -36,6 +36,25 @@ or [React architecture](packages/ui-react/docs/architecture.md) for implementati
 - Publish compiled JavaScript and generated `.d.ts` declarations, never TypeScript sources or peers bundled into npm ESM. Runtime standalone bundles intentionally include vendors and license notices. Do not edit generated output or restore removed theme React exports; canonical implementations stay in their source packages.
 - Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React or runtime adapter source workspaces or bypass their prepack guard.
 
+## Architecture Decision Records
+
+This repository records significant architecture decisions as ADRs in `docs/adr/`, following the [wintermuted ADR standard](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md).
+
+- Before making an architectural change, read `docs/adr/README.md` and the relevant ADRs. Follow decisions with status `Accepted`. If a change would contradict an accepted ADR, say so and propose a superseding ADR instead of silently diverging.
+- Propose a new ADR, in the same pull request as the change, when the change:
+  - introduces a new runtime, infrastructure or hosting choice;
+  - changes the data ownership or persistence model;
+  - changes authentication, authorization or trust boundaries;
+  - changes package or module boundaries;
+  - adopts or removes a significant dependency or framework;
+  - is otherwise expensive to reverse.
+- Routine refactors, bug fixes, dependency version bumps and per-feature plans do not need an ADR.
+- To write an ADR, copy the [ADR template](https://github.com/wintermuted/corpo/blob/main/adr/template.md) to `docs/adr/NNNN-kebab-case-title.md` using the next unused four-digit number, set `Status: Proposed`, and add it to the index in `docs/adr/README.md`. Change it to `Accepted` in the same pull request once the decision is agreed.
+- Use the four statuses only (`Proposed`, `Accepted`, `Superseded`, `Deprecated`); put extra detail such as partial implementation in an optional `Status note:` bullet.
+- Link to ADR files or headings, not line anchors such as `#L13`.
+- Do not rewrite accepted ADRs. To change direction, add a new ADR that supersedes the old one, and update the old ADR's `Status`, `Date` and `Superseded by` metadata and the index.
+- Exception: when conforming existing ADRs to the standard during adoption, you may change their location, file name, title format, metadata and section order, but never the decision text, and keep their original `Date`. See [Conforming existing ADRs](https://github.com/wintermuted/corpo/blob/main/adr/STANDARD.md#conforming-existing-adrs).
+
 ## Components and documentation
 
 Update the public package README contract, showcase examples/navigation, and
@@ -114,12 +133,10 @@ errors still fail immediately. Do not retry whole browser tests or assertions.
 
 ## Workflow and further reading
 
-Record significant changes to package boundaries, distribution, sources of truth,
-release/deployment trust, or validation/documentation strategy in an
-[architecture decision record](docs/adr/README.md) before or alongside the
-implementation. Follow the ADR template and index; supersede accepted decisions
-rather than rewriting their rationale. Routine changes within existing decisions
-do not need an ADR.
+Follow [Architecture Decision Records](#architecture-decision-records) for
+decisions. In this repository, significant changes also include distribution
+contracts, sources of truth, release/deployment trust, and validation/documentation
+strategy; see the [ADR index](docs/adr/README.md) for local criteria.
 
 Use conventional commits. Nx Release owns versions, changelogs, and tags; do not
 manually bump versions. Breaking contracts need migration guidance and a breaking

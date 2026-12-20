@@ -1,11 +1,11 @@
 # 0007: Verify publication and preserve source identity during recovery
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-23 to 2026-12-01
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-23 to 2026-12-01
 
 ## Context
 
@@ -30,7 +30,7 @@ compatibility evidence and recover the original prepared content. Reconcile
 newer main changes without moving immutable package tags or relabeling source.
 Follow the living runbook for exact gates and recovery operations.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, blindly retrying the whole release would be simpler but could
 resubmit uncertain writes. Rebuilding from latest main would change identity

@@ -1,11 +1,11 @@
 # 0015: Generate unified component references from the existing catalog
 
 - Status: Proposed
-- Recorded: 2026-12-03
-- Kind: New decision
-- Implementation evidence: This change
+- Date: 2026-12-03
 - Supersedes: None
 - Superseded by: None
+- Kind: New decision
+- Implementation evidence: This change
 
 ## Context
 
@@ -37,7 +37,7 @@ The same Vite transform renders them in development and production. Preserve
 documentation identity and revision-pin source links; sealed references link
 to Storybook source, never to an unarchived live story.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 - Handwritten pages and prop tables are simple initially but drift independently.
 - A second API extraction tool duplicates the catalog parser and its boundaries.

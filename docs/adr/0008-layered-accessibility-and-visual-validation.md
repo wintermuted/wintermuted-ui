@@ -1,11 +1,11 @@
 # 0008: Layer static, behavioral, browser, accessibility, and visual checks
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-29
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-29
 
 ## Context
 
@@ -27,7 +27,7 @@ and fictional DOM mappings. Scope suppressions narrowly, explain limitations,
 and retain runtime coverage. Leave repository lint, typecheck, and builds to CI;
 run the smallest applicable behavioral check locally.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, static lint alone cannot establish focus, native checked state,
 contrast, or caller-supplied accessible names. DOM emulation alone cannot prove

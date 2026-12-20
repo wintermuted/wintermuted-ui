@@ -1,11 +1,11 @@
 # 0002: Use Nx, npm workspaces, and independent releases
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-22 to 2026-11-23
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-22 to 2026-11-23
 
 ## Context
 
@@ -25,7 +25,7 @@ package-specific tags from conventional commits. Include the private showcase
 as an independently versioned static archive; exclude Storybook from release
 and npm publication. Do not manually maintain versions or nested lockfiles.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Separate repositories would isolate ownership but require cross-repository
 coordination for shared CSS/React changes. Lockstep versions would simplify the
