@@ -18,6 +18,7 @@ permissions:
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -33,8 +34,19 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Use React 18 peers for source behavior and declarations
         if: matrix.react == 18
-        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund react@18.3.1 react-dom@18.3.1 @types/react@18 @types/react-dom@18
+        run: |
+          playwright="$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")"
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund react@18.3.1 react-dom@18.3.1 @types/react@18 @types/react-dom@18 "playwright@$playwright"
+      - name: Confirm the lockfile's Playwright version is installed
+        run: |
+          node -e '
+            const locked = require("./package-lock.json").packages["node_modules/playwright"].version;
+            const installed = require("playwright/package.json").version;
+            console.log(`Playwright ${installed} installed; lockfile ${locked}`);
+            if (installed !== locked) process.exit(1);
+          '
       - name: Run React behavior, package boundaries, and showcase tests
+        timeout-minutes: 5
         run: node --test tests/react-components.test.js tests/react.test.js tests/package.test.js tests/showcase.test.js tests/starters.test.js
       - name: Build and typecheck Nx projects
         run: npx nx run-many -t build typecheck
@@ -53,11 +65,34 @@ jobs:
       - name: Preview Nx Release without publishing
         run: npm run release -- --dry-run
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Verify runtime adapters in the built showcase
+        run: node --test --test-force-exit browser-tests/runtime-integrations.test.js
+        env:
+          WM_RUNTIME_BUILT_SITE: "true"
       - name: Check Storybook keyboard interactions and accessibility
         run: npm run test:storybook
-      - run: npm run test:browser
+      - name: Run native browser behavior tests
+        timeout-minutes: 15
+        run: npm run test:browser
       - name: Verify packed packages, copied starter builds and SSR hydration, and bundler/NodeNext consumers
         run: npm run test:consumers -- --react-major=${{ matrix.react }}
+      - name: Verify packed runtime adapters and standalone browser scripts
+        run: node --test tests/runtime-packed.test.mjs
+      - name: Verify optional React adapters with external and bundled dependencies
+        run: node --test tests/react-runtime-packed.test.mjs
+      - name: Retain verified runtime distributions for review and local consumers
+        if: always() && matrix.react == 19
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-adapter-packages-${{ github.sha }}
+          path: |
+            dist/packages/ui-lucide
+            dist/packages/ui-prism
+            dist/packages/ui-mermaid
+            dist/packages/ui-react-lucide
+            dist/packages/ui-react-prism
+            dist/packages/ui-react-mermaid
+          if-no-files-found: error
       - name: Verify pinned published packages in an isolated rendered, declaration and bundler consumer
         if: matrix.react == 19
         env:
@@ -76,6 +111,7 @@ jobs:
             dist/published-consumer-results.json
           if-no-files-found: error
       - name: Run complete unit and release integration suite
+        timeout-minutes: 10
         run: npm test
       - name: Upload Storybook
         if: matrix.react == 19
@@ -88,6 +124,7 @@ jobs:
   visual:
     needs: package
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --ipc=host

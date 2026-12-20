@@ -1,9 +1,10 @@
-import React, { createElement as h, useState } from "react";
+import React, { createElement as h, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { createPortal } from "react-dom";
 import {
-  Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter,
+  Accordion, Alert, Badge, Button, Card, CardHeader, CardBody, CardTitle, CardText, CardFooter, CodePreview,
   Dialog, FieldGroup, Input, Select, ListGroup, ListItem, Menu, Nav, ProgressBar, Spinner,
-  Table, Tabs, ThemeProvider, ThemeSelect, Tooltip, ToggleGroup, FacetFilter, SortableTableHeader,
+  Table, Tabs, ThemeProvider, Tooltip, ToggleGroup, FacetFilter, SortableTableHeader,
   StatCard, RankedBarList, Toast, ColorPicker, NumberStepper, LanguageSelector,
   PageHeader, Breadcrumbs, PreviewImage, FilterPanel,
   ActionDisclosure, LoadStatus, RefreshAction,
@@ -11,16 +12,29 @@ import {
 } from "@wintermuted/ui-react";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
+import { FooterAppearance, ThemePreference } from "./reference/ThemeExample.tsx";
 
-const storageKey = "wintermuted:react-showcase:theme";
+const storageKey = document.querySelector(".docs-topbar-global").dataset.siteThemeKey;
+const themeExample = document.querySelector('[data-reference-example="ThemeExample"]');
+themeExample?.replaceChildren();
 initTheme({ storageKey });
-const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h3", null, title), ...children);
+const section = (title, ...children) => h("section", { className: "react-doc-section" }, h("h2", null, title), ...children);
+
+function PreviewExample() {
+  const [clicks, setClicks] = useState(0);
+  return section("Preview and source",
+    h(CodePreview, { "data-react-code-preview": true, code:
+      h("div", { className: "code-sample", "data-lang": "html" },
+        h("pre", { className: "code-block", tabIndex: 0, role: "region", "aria-label": "Live button source" },
+          h("code", null, `<button class="wm-btn wm-btn-primary" type="button">Preview clicks: ${clicks}</button>`))) },
+    h(Button, { onClick: () => setClicks(value => value + 1) }, `Preview clicks: ${clicks}`)));
+}
 
 function FormToolkit() {
   const [volume, setVolume] = useState(25);
   const [saved, setSaved] = useState("");
   return h("section", { className: "react-doc-section", id: "form-toolkit" },
-    h("h3", null, "Form toolkit"),
+    h("h2", null, "Form toolkit"),
     h("p", null, "Native fields keep keyboard behavior, form values and reset. Your application owns validation and controlled state."),
     h("form", {
       onSubmit: event => {
@@ -170,12 +184,18 @@ function ReusableControls() {
 }
 
 function Showcase() {
+  useEffect(() => {
+    document.dispatchEvent(new Event("wm-showcase-content"));
+  }, []);
   const [dialog, setDialog] = useState(false);
   const [nestedDialog, setNestedDialog] = useState(false);
   const [message, setMessage] = useState("Choose an action to see feedback.");
   const [stops, setStops] = useState([]);
   return h(ThemeProvider, { storageKey },
-    section("Appearance", h(ThemeSelect)),
+    h(FooterAppearance),
+    themeExample && createPortal(h(ThemePreference), themeExample),
+    section("Appearance",
+      h("p", null, "Use the global footer's Appearance control to choose Auto, Light or Dark across showcase pages.")),
     h(DocumentPrimitives),
     h(ResourceControls),
     h(FormToolkit),
@@ -196,7 +216,7 @@ function Showcase() {
         h(Badge, { tone: "success" }, "Live"), h(Badge, { tone: "warning" }, "Delayed"),
         h(Badge, { tone: "danger" }, "Cancelled"), h(Spinner, { label: "Fetching arrivals" })),
       h(ProgressBar, { value: 65, label: "Refresh progress" })),
-    h("section", { className: "react-doc-section", id: "searchable-selection" }, h("h3", null, "Fields"),
+    h("section", { className: "react-doc-section", id: "searchable-selection" }, h("h2", null, "Fields"),
       h("div", { className: "react-demo-fields" },
         h(FieldGroup, { label: "Stop name", hint: "Enter part of a stop name." }, h(Input, { placeholder: "e.g. Main Street" })),
         h(FieldGroup, { label: "Direction" }, h(Select, null,
@@ -212,6 +232,7 @@ function Showcase() {
         h(CardBody, null, h(CardText, null, "Keep content semantic and compose only the slots you need.")),
         h(ListGroup, null, h(ListItem, null, "North at Main"), h(ListItem, null, "South at Main")),
         h(CardFooter, null, h(Button, { size: "sm", variant: "secondary", onClick: () => setDialog(true) }, "View details")))),
+    h(PreviewExample),
     section("Navigation and disclosure",
       h(Nav, { "aria-label": "Example links" }, h("a", { href: "./react.html", "aria-current": "page" }, "React"),
         h("a", { href: "./components.html" }, "CSS components")),

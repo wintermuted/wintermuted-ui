@@ -3,6 +3,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
+import { site } from "../packages/showcase/src/site.config.mjs";
+import { renderPagesRoot } from "../packages/showcase/src/templates/layout.mjs";
 
 export function checkStorybook(directory) {
   for (const page of ["index.html", "iframe.html"]) {
@@ -39,6 +41,8 @@ export function stagePages({ showcaseDir, storybookDir, pagesDir, previewNumber 
   mkdirSync(target, { recursive: true });
   cpSync(showcaseDir, target, { recursive: true });
   cpSync(storybookDir, resolve(target, "storybook"), { recursive: true });
+  // Generated here, not in the showcase build, so sealed release archives keep only `.nojekyll` and `showcase/`.
+  writeFileSync(resolve(target, "index.html"), renderPagesRoot(site));
   writeFileSync(resolve(pagesDir, ".nojekyll"), "");
 }
 

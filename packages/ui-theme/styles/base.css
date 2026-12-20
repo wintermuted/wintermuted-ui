@@ -82,6 +82,7 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--wm-font-heading, inherit);
   margin: 0;
   line-height: 1.2;
   font-weight: 500;
@@ -135,7 +136,7 @@ th {
 }
 
 :not(pre) > code {
-  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, monospace;
+  font-family: var(--wm-font-mono);
   font-size: 0.8em;
   background: var(--wm-color-surface-strong);
   color: var(--wm-color-accent);

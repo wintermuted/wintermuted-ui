@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("the registered composition page runs all four shared recipes on desktop and mobile", { timeout: 120000 }, async () => {
   const server = await createServer({
@@ -11,7 +12,7 @@ test("the registered composition page runs all four shared recipes on desktop an
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     for (const width of [1440, 375]) {

@@ -4,6 +4,10 @@ These compositions use public `@wintermuted/ui-react` APIs and explicit `@winter
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
+For framework-neutral whole-page structure rather than React workflows, use
+the [Web page / App Templates](page-templates.md): a viewport-minimum shell,
+landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
+
 ## Run the composition examples
 
 The [showcase composition page](https://wintermuted.github.io/wintermuted-ui/showcase/recipes.html)
@@ -37,6 +41,25 @@ safe user-facing error handling. The demo callback is intentionally local.
 The existing validated contact form below remains a smaller callback-driven recipe.
 
 <!-- recipe-source: SettingsForm -->
+
+## Build a paginated list
+
+The [PaginatedList.tsx source](../packages/showcase/src/examples/recipes/PaginatedList.tsx)
+composes FieldGroup, Input, ListGroup/ListItem and Pagination. The application
+owns the two-record page size, search, slicing and result announcement.
+Pagination owns only labeled native buttons and bounded page generation.
+The showcase's **Paginated document list** and Storybook's
+**Recipes / Composition / Paginated Document List** use this same module.
+
+Search resets currentPage to 1 in the same event that updates query, so a
+smaller result count never transiently renders an invalid controlled page.
+Zero results uses totalPages=0/currentPage=1 and no navigation. Other invalid
+or out-of-range contracts throw RangeError; do not depend on implicit clamping
+or render-time callbacks. Reset after deletes/count changes in the application
+as well. Server pagination needs its own loading/error/request policy; this
+local example performs no fetching and is not table-specific state.
+
+<!-- recipe-source: PaginatedList -->
 
 ## Build a validated form
 

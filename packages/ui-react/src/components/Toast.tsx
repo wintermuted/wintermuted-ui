@@ -2,6 +2,12 @@ import type { ReactElement } from "react";
 
 import type { ToastProps } from "../interfaces.js";
 
+/**
+ * Shows a short status message with an optional action and a dismiss button.
+ *
+ * While `open` is `false` the toast is hidden, inert and hidden from screen readers. It doesn't
+ * close itself; the parent closes it in `onDismiss` or on a timer.
+ */
 export function Toast({
   open,
   message,

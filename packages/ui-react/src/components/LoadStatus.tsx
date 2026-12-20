@@ -2,6 +2,14 @@ import type { LoadStatusProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 import { Button } from "./Button.js";
 
+/**
+ * Shows the load state of a piece of data: errors with a retry button, warnings, or a loading
+ * indicator.
+ *
+ * Renders nothing when there are no issues or warnings and nothing is loading. Errors are announced
+ * as alerts and warnings as status messages. Retry calls every issue's `retry`. Clicks and key
+ * presses don't propagate past it, so it can sit inside a clickable element.
+ */
 export function LoadStatus({
   issues, warnings = [], loading = false, labels, renderHelp, retryIcon, loadingIcon, className,
 }: LoadStatusProps) {

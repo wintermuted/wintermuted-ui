@@ -38,6 +38,14 @@ export function stageReleaseSnapshot({ archiveDir, pagesDir, tag, releaseUrl, ar
     assert.match(data.integrity, /^sha512-[A-Za-z0-9+/]+=*$/);
     assert.equal(data.registry, "https://registry.npmjs.org");
   }
+  for (const [name, data] of Object.entries(identity.packages)) {
+    if (name === "@wintermuted/showcase") continue;
+    assert.match(name, /^@wintermuted\/ui-[a-z-]+$/);
+    assert.match(data.version, /^\d+\.\d+\.\d+$/);
+    assert.match(data.shasum, /^[a-f0-9]{40}$/);
+    assert.match(data.integrity, /^sha512-[A-Za-z0-9+/]+=*$/);
+    assert.equal(data.registry, "https://registry.npmjs.org");
+  }
   const files = tree(archiveDir);
   assert.ok(files.some(([file]) => file === "showcase/llms.txt"), "Missing snapshot index");
   const root = join(pagesDir, "releases");

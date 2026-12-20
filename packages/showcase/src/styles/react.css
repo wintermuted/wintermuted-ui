@@ -5,8 +5,6 @@
   min-width: 0;
 }
 
-.docs-topbar-menu span { display: inline; }
-
 .docs-topbar-github {
   width: auto;
   padding-inline: var(--wm-space-2);

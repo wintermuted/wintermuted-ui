@@ -1,0 +1,7 @@
+.customization-guide {
+  min-width: 0;
+}
+
+.customization-guide :is(p, td, th) {
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SettingsForm } from "../../../showcase/src/examples/recipes/SettingsForm";
 import { DocumentFilters } from "../../../showcase/src/examples/recipes/DocumentFilters";
+import { PaginatedList } from "../../../showcase/src/examples/recipes/PaginatedList";
 import { InvoiceTable } from "../../../showcase/src/examples/recipes/InvoiceTable";
 import { DestructiveConfirmation } from "../../../showcase/src/examples/recipes/DestructiveConfirmation";
 import { documents, invoices } from "../../../showcase/src/examples/recipes/sample-data";
@@ -24,6 +25,7 @@ export const SettingsSaveFailure: Story = {
   render: () => <SettingsForm onSave={async () => { throw new Error("Demo save failure"); }} />,
 };
 export const SearchableList: Story = { render: () => <DocumentFilters documents={documents} /> };
+export const PaginatedDocumentList: Story = { render: () => <PaginatedList /> };
 export const EmptyList: Story = { render: () => <DocumentFilters documents={[]} /> };
 export const SortableTable: Story = { render: () => <InvoiceTable invoices={invoices} /> };
 export const EmptyTable: Story = { render: () => <InvoiceTable invoices={[]} /> };

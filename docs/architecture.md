@@ -39,6 +39,33 @@ For implementation detail, use the nested [theme architecture](../packages/ui-th
 
 ## CSS theme
 
+### Optional third-party runtimes
+
+`@wintermuted/ui-lucide`, `@wintermuted/ui-prism`, and
+`@wintermuted/ui-mermaid` are framework-neutral adapters with direct theme
+dependencies and vendor peers. They are not dependencies or re-exports of the
+theme, core React, or each other. `ui-react-select` remains the separate React
+adapter. Charts currently use plain SVG/DOM, not an installed charting runtime.
+
+Each runtime adapter ships compiled ESM/declarations for npm and a self-contained
+`standalone/global.js` classic script with bundled vendor notices. Scripts expose
+`WintermutedLucide`, `WintermutedPrism`, and `WintermutedMermaid`, respectively.
+Initialization and stylesheet loading are explicit. Prism grammars are local;
+Mermaid defaults to strict security. See [ADR 0013](adr/0013-framework-neutral-runtime-adapters.md)
+and the owning package READMEs for contracts.
+
+React consumers can independently install `ui-react-lucide` (`LucideIcon`),
+`ui-react-prism` (`PrismCodeBlock`), and `ui-react-mermaid` (`MermaidDiagram`).
+Default ESM keeps vendor/adapter peers external; explicit `/bundled` ESM embeds
+them and their notices while keeping React/JSX runtimes external. Optional peer
+metadata permits vendor-free bundled installs, not missing peers on the default
+entry. Public declarations have no vendor-type requirements. Core imports and
+depends on none of these. See [ADR 0014](adr/0014-optional-react-runtime-transports.md).
+
+`scripts/stage-runtime.mjs` stages these packages separately from the React
+compiler: it bundles the browser transport, compiles ESM/declarations, and retains
+vendor notices. Build/typecheck/lint remain CI-owned.
+
 The theme root is deliberately small:
 
 ```text
@@ -141,16 +168,21 @@ The private package is release-managed by Nx, starting at `0.1.0`, with independ
 
 The private `packages/storybook` workspace complements the showcase with interactive React documentation. It builds to `dist/packages/storybook` and uses relative Vite assets, including under query-based story/Docs deep links. Production is served at `/wintermuted-ui/storybook/` and PR previews at `/wintermuted-ui/previews/pr-<number>/storybook/`. Storybook is excluded from Nx Release and npm publishing.
 
-The documentation Pages workflow builds both sites and runs `scripts/stage-pages.mjs` to check Storybook entry-point assets and assemble one shared tree. Production replacement preserves `.git`, `previews/`, and immutable `releases/`; a PR replaces only `previews/pr-<number>/`, containing both `showcase/` and `storybook/`. Preview comments link to both sites only after Pages succeeds. The cleanup workflow deletes the closed PR's whole tree and republishes the remaining artifact so removal takes effect on the live site. It republishes even when that directory is already absent, making retries reconcile live Pages after a successful branch update but failed publication. Both workflows share the `pages` concurrency group with `queue: max` to retain up to 100 pending runs instead of replacing an earlier cleanup.
+The documentation Pages workflow builds both sites and runs `scripts/stage-pages.mjs` to check Storybook entry-point assets and assemble one shared tree. Production replacement preserves `.git`, `previews/`, and immutable `releases/`; a PR replaces only `previews/pr-<number>/`, containing both `showcase/` and `storybook/`. Staging also writes the deployment root's `index.html`. It sends visitors straight to `showcase/` and has the showcase homepage's title, description, canonical URL and link-preview tags, so a shared root link previews like the homepage. It is generated during staging, not in the showcase build, so release archives keep only `.nojekyll` and `showcase/`. Preview comments link to both sites only after Pages succeeds. The cleanup workflow deletes the closed PR's whole tree and republishes the remaining artifact so removal takes effect on the live site. It republishes even when that directory is already absent, making retries reconcile live Pages after a successful branch update but failed publication. Both workflows share the `pages` concurrency group with `queue: max` to retain up to 100 pending runs instead of replacing an earlier cleanup.
 
 Agent documentation records independent package versions and the actual source commit. Production and PR previews remain source documentation. Release sealing verifies all three prepared public artifacts against downloadable npm content before adding release identity/checksums to the existing showcase archive. Pages imports sealed archives at `releases/showcase-X.Y.Z/showcase/`, with a discoverable Markdown/JSON combination index. Imports verify the tag's commit and reject mutations; unsealed historical archives are omitted. A successful Auto Release `workflow_run` refreshes Pages even though release commits skip CI and workflow-token release events do not trigger workflows. No historical documentation is synthesized, and Storybook itself is not archived.
 
-Closed PRs targeting `main` trigger cleanup through `pull_request_target` in the
-trusted default-branch context. Cleanup explicitly checks out the default branch
+Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
+(`pull_request`, no permissions, no checkout). Its completion triggers cleanup
+through `workflow_run` in the trusted default-branch context. GitHub has blocked
+`pull_request_target` by default in public repositories since December 2, 2026,
+so cleanup no longer listens for it directly and needs no event-policy exception.
+Cleanup explicitly checks out the default branch
 and never builds, checks out, or executes PR contents, so Pages publication uses
 the allowed context without changing `github-pages` environment protections.
-Cleanup rejects other branch contexts, validates the PR number, and checks its
-current state through the repository API; reopened PRs keep their previews.
+Cleanup rejects other branch contexts and fork relays, validates the PR number
+from the relay's run name, and checks the PR's current state, head commit, and
+head repository through the repository API; reopened PRs keep their previews.
 The branch-update job has only `contents: write` and `pull-requests: read`.
 Pages configuration and publication run in a separate job with only `pages: write`
 and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.

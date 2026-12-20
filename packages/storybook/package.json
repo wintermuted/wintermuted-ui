@@ -7,6 +7,15 @@
     "@wintermuted/ui-react": "*",
     "@wintermuted/ui-react-select": "*",
     "@wintermuted/ui-theme": "*",
+    "@wintermuted/ui-lucide": "*",
+    "@wintermuted/ui-prism": "*",
+    "@wintermuted/ui-mermaid": "*",
+    "@wintermuted/ui-react-lucide": "*",
+    "@wintermuted/ui-react-prism": "*",
+    "@wintermuted/ui-react-mermaid": "*",
+    "lucide": "0.475.0",
+    "prismjs": "1.29.0",
+    "mermaid": "^11.0.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-select": "^5.10.2"
@@ -36,13 +45,13 @@
         "cache": false
       },
       "build": {
-        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*"],
+        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*", "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*", "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx"],
         "command": "storybook build --output-dir ../../dist/packages/storybook --disable-telemetry",
         "options": { "cwd": "packages/storybook" },
         "outputs": ["{workspaceRoot}/dist/packages/storybook"]
       },
       "typecheck": {
-        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*"],
+        "inputs": ["default", "^default", "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*", "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*", "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx"],
         "command": "tsc --project packages/storybook/tsconfig.json --noEmit"
       }
     }

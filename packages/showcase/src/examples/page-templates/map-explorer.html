@@ -1,0 +1,39 @@
+<div class="template-page">
+  <a class="template-skip" href="#template-main">Skip to content</a>
+  <header class="template-topbar"><a class="template-brand" href="./templates.html">Neighborhood atlas</a>
+    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+  </header>
+  <main id="template-main" tabindex="-1" class="template-body">
+    <header><h1>Explore nearby</h1><p class="template-muted">A map-and-results layout for places, transit, or local discovery.</p></header>
+    <div class="map-explorer-layout" data-selected="riverside">
+      <aside class="template-stack" aria-label="Nearby results">
+        <section class="template-panel"><h2>Places to explore</h2><p>Three sample locations</p>
+          <div class="map-place-list">
+            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="true" data-place="riverside">Riverside stop</button>
+            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="false" data-place="market">Market square</button>
+            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="false" data-place="gardens">Community gardens</button>
+          </div>
+        </section>
+        <section class="template-panel" aria-live="polite" aria-atomic="true">
+          <h2 data-place-name>Riverside stop</h2><p data-place-description>Frequent service beside the river. Step-free boarding.</p>
+        </section>
+        <details class="template-panel"><summary>Location and integration</summary>
+          <p>This illustration does not request your location or fetch map tiles. Connect your map provider and handle permission, loading, and error states in your app.</p>
+        </details>
+      </aside>
+      <figure class="map-illustration">
+        <svg viewBox="0 0 600 460" role="img" aria-label="Illustrative neighborhood map. Selected: Riverside stop">
+          <rect class="map-ground" width="600" height="460"></rect>
+          <path class="map-water" d="M70 0 Q210 140 110 250 T130 460 H0 V0Z"></path>
+          <path class="map-street" d="M170 0V460M300 0V460M430 0V460M130 120H600M130 220H600M130 360H600"></path>
+          <path class="map-route" d="M190 120H390V220L300 360"></path>
+          <circle class="map-pin is-selected" data-pin="riverside" cx="190" cy="120" r="12"></circle><text x="208" y="102">Riverside stop</text>
+          <circle class="map-pin" data-pin="market" cx="390" cy="220" r="12"></circle><text x="408" y="202">Market square</text>
+          <circle class="map-pin" data-pin="gardens" cx="300" cy="360" r="12"></circle><text x="318" y="342">Community gardens</text>
+        </svg>
+        <figcaption>Illustrative map, not live geography. Select a place in the results to highlight it.</figcaption>
+      </figure>
+    </div>
+  </main>
+  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+</div>

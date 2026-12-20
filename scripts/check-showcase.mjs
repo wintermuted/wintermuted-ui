@@ -4,16 +4,14 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { site } from "../packages/showcase/src/site.config.mjs";
-import { validateSite } from "../packages/showcase/src/templates/layout.mjs";
+import { pageNavigation, validateSite } from "../packages/showcase/src/templates/layout.mjs";
 import { discoverPages } from "../packages/showcase/src/templates/vite-plugin.mjs";
 import { agentDocumentation } from "../packages/showcase/src/templates/agent-docs.mjs";
+import { documentationSearchAssets } from "../packages/showcase/src/templates/docs-search.mjs";
 
 const source = fileURLToPath(new URL("../packages/showcase/src/pages/", import.meta.url));
 const registry = validateSite(site, discoverPages(source));
 const pages = site.pages.map((page) => page.file);
-const navigationFiles = site.navigation.flatMap((section) => section.items.flatMap((item) =>
-  typeof item === "object" && item.items ? item.items : [item]
-)).map((item) => typeof item === "string" ? item : item.page);
 
 export function checkShowcase(output) {
   for (const page of pages) {
@@ -23,7 +21,11 @@ export function checkShowcase(output) {
     assert.ok(!/<!--\s*site:/.test(html), `Unexpanded template slot in ${page}`);
     const dom = new JSDOM(html);
     const docs = (registry.get(page).layout ?? "docs") === "docs";
-    assert.equal(dom.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, `Incorrect layout for ${page}`);
+    const shared = (registry.get(page).layout ?? "docs") !== "standalone";
+    const navigationFiles = pageNavigation(site, registry.get(page)).flatMap((section) => section.items.flatMap((item) =>
+      typeof item === "object" && item.items ? item.items : [item]
+    )).map((item) => typeof item === "string" ? item : item.page);
+    assert.equal(dom.window.document.querySelectorAll(".docs-topbar-global").length, shared ? 1 : 0, `Incorrect layout for ${page}`);
     assert.equal(dom.window.document.querySelectorAll(".docs-sidebar .docs-nav-group").length, docs ? 1 : 0, `Missing or duplicate static navigation in ${page}`);
     const links = Array.from(dom.window.document.querySelectorAll(".docs-sidebar [data-page]"));
     assert.deepEqual(links.map((link) => link.getAttribute("data-page")), docs ? navigationFiles : [], `Incorrect static navigation entries in ${page}`);
@@ -49,6 +51,9 @@ export function checkShowcase(output) {
   assert.ok(existsSync(resolve(output, "logo.png")), "Missing logo used by the shared script's runtime header image");
   for (const [filename, content] of agentDocumentation()) {
     assert.equal(readFileSync(resolve(output, filename), "utf8"), content, `Missing or stale agent documentation: ${filename}`);
+  }
+  for (const [filename, content] of documentationSearchAssets(site, source)) {
+    assert.equal(readFileSync(resolve(output, filename), "utf8"), content, `Missing or stale search asset: ${filename}`);
   }
   return pages.length;
 }

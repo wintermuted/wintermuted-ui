@@ -1,11 +1,11 @@
 # 0006: Keep the static showcase and interactive Storybook complementary
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-11-23 to 2026-11-24
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-11-23 to 2026-11-24
 
 ## Context
 
@@ -27,7 +27,7 @@ theme CSS, not copied implementations. Keep workspace-linked library dependencie
 Publish both surfaces in shared production/PR Pages trees while keeping their
 URLs distinct. Showcase releases static archives; Storybook is not released.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Retrospectively, replacing the showcase with Storybook would concentrate tooling
 but lose the established HTML-first surface and stable pages. Showcase alone

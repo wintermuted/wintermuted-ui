@@ -1,4 +1,68 @@
 // Only selection intent, caller obligations, stylesheet ownership, and showcase destinations are curated here.
+export const referenceGuidance = {
+  CodePreview: { example: "CodePreviewExample", guide: "code-block" },
+  Button: { file: "reference-button.html", example: "ButtonExample", html: ["../buttons.html", "Native HTML button examples"] },
+  FieldGroup: { file: "reference-field-group.html", example: "FieldGroupExample", html: ["../forms.html#form-toolkit", "Native HTML form examples"] },
+  Dialog: { file: "reference-dialog.html", example: "DialogExample", html: ["../modal.html", "CSS overlay anatomy (not native modal behavior)"] },
+  Drawer: { example: "DrawerExample", guide: "drawer", html: ["../drawer.html#native-drawer", "Native modal edge panel"] },
+  MultiSelect: { file: "reference-multi-select.html", example: "MultiSelectExample", html: ["../forms.html", "Native HTML forms (not searchable MultiSelect)"] },
+  Card: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardHeader: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardBody: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardTitle: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardText: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  CardFooter: { example: "CardExample", guide: "cards", notes: "Card slots" },
+  ListGroup: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  ListItem: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  Nav: { example: "NavigationExample", guide: "navigation", notes: "Lists and navigation" },
+  Input: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Textarea: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Checkbox: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  RadioGroup: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  Switch: { example: "FormControlsExample", guide: "toggle", notes: "Native form controls" },
+  Slider: { example: "FormControlsExample", guide: "slider", notes: "Native form controls" },
+  Select: { example: "FormControlsExample", guide: "forms", notes: "Native form controls" },
+  RefreshAction: { example: "FeedbackExample", guide: "loading-actions", notes: "Loading feedback" },
+  LoadStatus: { example: "FeedbackExample", guide: "loading-continuity", notes: "Loading feedback" },
+  ActionDisclosure: { example: "DisclosureExample", guide: "loading-actions", notes: "ActionDisclosure" },
+  Badge: { example: "FeedbackExample", guide: "feedback", notes: "Status feedback" },
+  Alert: { example: "FeedbackExample", guide: "feedback", notes: "Status feedback" },
+  Spinner: { example: "FeedbackExample", guide: "feedback", notes: "Loading feedback" },
+  Skeleton: { example: "FeedbackExample", guide: "loading-continuity", notes: "Loading feedback" },
+  ProgressBar: { example: "FeedbackExample", guide: "feedback", notes: "Loading feedback" },
+  Table: { example: "DataExample", guide: "tables", notes: "Tables" },
+  Accordion: { example: "DisclosureExample", guide: "accordion", notes: "Accordion" },
+  Tabs: { example: "DisclosureExample", guide: "navigation", notes: "Tabs" },
+  Menu: { example: "DisclosureExample", guide: "menu", notes: "Menu" },
+  Tooltip: { example: "DisclosureExample", guide: "tooltip", notes: "Tooltip" },
+  Popover: { example: "DisclosureExample", guide: "popover", notes: "Popover" },
+  ThemeProvider: { example: "ThemeExample", html: ["../react.html", "Theme initialization and context examples (React)"], notes: "Theme context" },
+  ThemeSelect: { example: "ThemeExample", html: ["../react.html", "Theme initialization and context examples (React)"], notes: "Theme context" },
+  ToggleGroup: { example: "SelectionExample", guide: "toggle-group", notes: "ToggleGroup" },
+  FacetFilter: { example: "SelectionExample", guide: "filters", notes: "FacetFilter" },
+  SortableTableHeader: { example: "DataExample", guide: "tables", notes: "Tables" },
+  StatCard: { example: "DataExample", guide: "data-display", notes: "Metrics" },
+  RankedBarList: { example: "DataExample", guide: "ranked-bar-list", notes: "Metrics" },
+  Toast: { example: "FeedbackExample", guide: "toast", notes: "Status feedback" },
+  ColorPicker: { example: "ValueControlsExample", guide: "color-picker", notes: "ColorPicker" },
+  NumberStepper: { example: "ValueControlsExample", guide: "number-stepper", notes: "NumberStepper" },
+  LanguageSelector: { example: "SelectionExample", guide: "language-selector", notes: "LanguageSelector" },
+  PageHeader: { example: "NavigationExample", guide: "document-primitives", notes: "PageHeader" },
+  Breadcrumbs: { example: "NavigationExample", guide: "navigation", notes: "Breadcrumbs" },
+  Pagination: { example: "PaginationExample", guide: "pagination" },
+  PreviewImage: { example: "DataExample", guide: "gallery", notes: "PreviewImage" },
+  FilterPanel: { example: "SelectionExample", guide: "filters", notes: "FilterPanel" },
+};
+
+for (const [name, reference] of Object.entries(referenceGuidance)) {
+  const slug = name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  reference.file ??= `reference-${slug}.html`;
+  reference.html ??= [`../${reference.guide}.html`, `${name} HTML/CSS anatomy and examples`];
+  reference.guideFile = reference.html[0].slice(3).split("#")[0];
+  reference.anchor = `react-${slug}`;
+  reference.url = `../${reference.guideFile}#${reference.anchor}`;
+}
+
 export const componentGuidance = {
   Card: ["Group related content in a semantic section.", "Keep section headings meaningful.", ["card"], ["ListGroup", "StatCard"]],
   CardHeader: ["Provide a card's header slot.", "Preserve the surrounding heading hierarchy.", ["card"], ["PageHeader"]],
@@ -6,6 +70,7 @@ export const componentGuidance = {
   CardTitle: ["Provide a card heading (h3 by default).", "Use as to match the document's heading hierarchy.", ["card"], ["PageHeader"]],
   CardText: ["Provide paragraph copy within a card.", "Do not place block-level content inside the default paragraph.", ["card"], []],
   CardFooter: ["Group a card's footer content and actions.", "Name each action; load styles for composed controls separately.", ["card"], []],
+  CodePreview: ["Pair a live preview with an edge-to-edge source pane.", "Supply semantic labeled code, and own highlighting, copy feedback and matching source. Preview children keep their native interaction.", ["code-preview"], ["Card"], ["../code-block.html#code-preview", "Preview and source composition"]],
   ListGroup: ["Group divided list rows.", "Preserve ul/ol and li semantics when using as.", ["list-group"], ["Table", "Card"]],
   ListItem: ["Provide an item in a ListGroup.", "Use inside an appropriate list; name interactive children.", ["list-group"], ["Card"]],
   Nav: ["Contain navigation links without owning routing.", "Label navigation landmarks and mark the current link with aria-current.", ["nav"], ["Breadcrumbs", "Menu"]],
@@ -33,6 +98,7 @@ export const componentGuidance = {
   Tooltip: ["Describe a focusable trigger on hover or focus.", "One child must forward ARIA props. Never use as the only accessible name or include interactive tooltip content.", ["tooltip"], ["FieldGroup", "Dialog"]],
   Popover: ["Edit interactive anchored content without modality.", "Supply a meaningful label and labeled children; controlled open requires onOpenChange. Custom triggers must forward the supplied native button props and ref. Native Popover API and ResizeObserver are required.", ["popover", "button"], ["Tooltip", "Menu", "Dialog"], ["../popover.html", "Interactive popover example"]],
   Dialog: ["Present a controlled native modal dialog for destructive confirmation or focused tasks.", "Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.", ["dialog", "button"], ["FilterPanel", "ActionDisclosure"], ["../recipes.html#confirmation", "Destructive confirmation workflow"]],
+  Drawer: ["Present a modal side drawer for a focused task at a logical viewport edge.", "Supply title, closeLabel and onClose that sets open=false. Name and wire custom closeAction. Native Dialog manages modality and focus. Tab reaches the title-named body region for keyboard scrolling, including text-only content; body scrolling is not document scroll locking.", ["drawer"], ["Dialog", "FilterPanel"], ["../drawer.html", "Native and React modal drawer examples"]],
   ThemeProvider: ["Synchronize React theme preference context.", "Keep storage keys aligned with initialization; this context-only component renders no landmark or controls.", [], []],
   ThemeSelect: ["Choose light, dark, or system through theme context.", "Use within ThemeProvider; supply a meaningful label when the default is insufficient.", ["field"], ["Select", "LanguageSelector"]],
   ToggleGroup: ["Choose one controlled value using segmented, outlined, or swatch buttons.", "Supply group and option labels; do not rely on swatch color alone.", ["toggle-group"], ["Select", "ColorPicker"]],
@@ -46,6 +112,7 @@ export const componentGuidance = {
   LanguageSelector: ["Choose an application-owned locale with native or dropup presentation.", "Supply a group label and meaningful option labels; caller owns translation updates.", ["language-selector", "field"], ["Select", "Menu"]],
   PageHeader: ["Present a page title and optional description/actions.", "Title renders h1; applications own the document heading hierarchy.", ["view-header"], ["CardTitle", "CardHeader"]],
   Breadcrumbs: ["Present an ordered navigation trail with optional router adaptation.", "Supply navigation label and unique stable IDs; custom link renderers own current-link ARIA.", ["nav"], ["Nav"]],
+  Pagination: ["Move through bounded numbered pages of an application-owned list.", "Supply navigation and page/button labels; own one-based controlled state and count resets. Safe integer counts, zero-page and invalid-state contracts apply. Native buttons, not routing links.", ["pagination"], ["Nav", "NumberStepper"], ["../recipes.html#pagination", "Paginated document list"]],
   PreviewImage: ["Show an image or a labeled fallback after a missing/failed source.", "Supply alt and fallbackLabel; caller owns meaningful descriptions and image sizing.", ["gallery"], ["Card"]],
   FilterPanel: ["Disclose responsive non-modal filters while retaining mounted controls.", "Supply all labels and labeled search/child controls. No focus trap, initial focus move, or scroll lock; use Dialog for modality.", ["filter-panel", "view-header", "button"], ["Dialog", "Accordion", "FacetFilter"]],
   MultiSelect: ["Use searchable typed single/multiple selection through the standalone react-select adapter.", "Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.", ["search-select"], ["Select", "FacetFilter", "ToggleGroup"], ["../react.html#searchable-selection", "Searchable selection example"]],

@@ -42,4 +42,9 @@ For SSR, emit `getThemeScript(storageKey)` in a synchronous head script before C
 
 ## Further reference
 
+Read [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/supported-platforms.md)
+for native Dialog/Popover features, CI coverage versus requirements, and CSS,
+SSR/CSP, storage and migration recovery. Verify against installed contracts;
+source documentation does not establish npm availability.
+
 Use the [consumer installation guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/agent-usage.md) for package selection and links to task examples. Check examples against your installed exports/declarations; transfer history and release procedures are not integration requirements.

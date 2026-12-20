@@ -3,6 +3,27 @@ import assert from "node:assert/strict";
 import { h, render, screen, fireEvent, act } from "./setup.js";
 const { Dialog } = await import("../../packages/ui-react/src/components/Dialog.js");
 
+test("Dialog body attributes are opt-in and never change default semantics or leak onto the dialog", () => {
+  const props = { open: true, title: "Reading dialog", onClose: () => {} };
+  const view = render(h(Dialog, props, h("p", null, "Plain content")));
+  const dialog = screen.getByRole("dialog", { name: "Reading dialog" });
+  const body = dialog.querySelector(".wm-dialog-body");
+  assert.equal(body.hasAttribute("role"), false);
+  assert.equal(body.hasAttribute("tabindex"), false);
+  view.rerender(h(Dialog, { ...props, bodyProps: {
+    role: "region", tabIndex: 0, "aria-label": "Reading content", className: "reading-content",
+  } }, h("p", null, "Plain content")));
+  assert.equal(screen.getByRole("region", { name: "Reading content" }), body);
+  assert.equal(body.tabIndex, 0);
+  assert.equal(body.className, "wm-dialog-body reading-content");
+  assert.equal(dialog.hasAttribute("bodyprops"), false);
+  assert.equal(dialog.getAttribute("role"), null);
+  assert.equal(dialog.tabIndex, -1);
+  view.rerender(h(Dialog, props, h("p", null, "Plain content")));
+  assert.equal(body.hasAttribute("role"), false);
+  assert.equal(body.hasAttribute("tabindex"), false);
+});
+
 test("Dialog wraps Tab focus around enabled visible controls", async t => {
   render(h(Dialog, { open: true, title: "Settings", onClose: () => {} },
     h("input", { "aria-label": "Name" }), h("button", null, "Save"),

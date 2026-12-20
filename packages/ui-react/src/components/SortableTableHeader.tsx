@@ -2,6 +2,12 @@ import type { ReactElement } from "react";
 
 import type { SortableTableHeaderProps } from "../interfaces.js";
 
+/**
+ * Shows a table column header with a button that sorts by the column and a button that switches the
+ * sort direction.
+ *
+ * The header's `aria-sort` reflects the direction while the column is active.
+ */
 export function SortableTableHeader<Key extends string>({
   column,
   label,

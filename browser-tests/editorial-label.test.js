@@ -5,13 +5,14 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 const theme = new URL("../packages/ui-theme/", import.meta.url);
 const tokens = await readFile(new URL("styles/tokens.css", theme), "utf8");
 const labels = await readFile(new URL("styles/components/editorial-label.css", theme), "utf8");
 const base = await readFile(new URL("styles/base.css", theme), "utf8");
 
-test("editorial labels wrap, scale and retain readable light/dark text without owning layout or semantics", async () => {
+test("editorial labels wrap, scale and retain readable light/dark text without owning layout or semantics", { timeout: 60000 }, async () => {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 900 } });
@@ -92,7 +93,7 @@ test("registered typography specimen uses aggregate CSS in both themes and narro
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
     await page.route("https://api.github.com/**", route => route.fulfill({ json: [] }));

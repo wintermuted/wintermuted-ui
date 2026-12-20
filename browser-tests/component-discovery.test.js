@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("component discovery supports keyboard intents, runnable destinations, recovery and responsive browsing", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -14,7 +15,7 @@ test("component discovery supports keyboard intents, runnable destinations, reco
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();

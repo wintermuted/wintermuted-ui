@@ -1,0 +1,93 @@
+.editorial-template__heading {
+  max-inline-size: 58rem;
+  margin-block-end: calc(var(--wm-space-6) * 2);
+}
+
+.editorial-template__heading h1 {
+  max-inline-size: 20ch;
+  margin-block: 0 var(--wm-space-5);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.editorial-template__heading > p:first-of-type {
+  max-inline-size: 58ch;
+  font-size: 1.25rem;
+  color: var(--wm-color-text-secondary);
+}
+
+.editorial-template__outline {
+  display: grid;
+  gap: var(--wm-space-3);
+}
+
+.editorial-template__outline h2 {
+  margin: 0 0 var(--wm-space-2);
+  font-size: 1rem;
+}
+
+.editorial-template__article {
+  line-height: 1.8;
+}
+
+.editorial-template__article > p:first-child {
+  margin-block-start: 0;
+}
+
+.editorial-template__lead {
+  font-size: 1.125rem;
+}
+
+.editorial-template__article h2 {
+  margin-block: calc(var(--wm-space-6) * 1.5) var(--wm-space-3);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  scroll-margin-block-start: var(--wm-space-6);
+}
+
+.editorial-template__article blockquote {
+  margin: var(--wm-space-6) 0;
+  padding: var(--wm-space-4) var(--wm-space-5);
+  border-inline-start: 1px solid var(--wm-color-accent);
+  background: var(--wm-color-surface-muted);
+  font-size: 1.125rem;
+}
+
+.editorial-template__article blockquote p {
+  margin: 0;
+}
+
+.editorial-template__metadata summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.editorial-template__metadata dt {
+  margin-block-start: var(--wm-space-4);
+  color: var(--wm-color-text-secondary);
+  font-size: var(--wm-text-sm);
+}
+
+.editorial-template__metadata dd {
+  margin: var(--wm-space-1) 0 0;
+}
+
+.editorial-template__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--wm-space-5);
+  margin-block-start: calc(var(--wm-space-6) * 2);
+  padding-block-start: var(--wm-space-5);
+  border-block-start: 1px solid var(--wm-color-border);
+}
+
+.editorial-template__pagination a {
+  display: grid;
+  gap: var(--wm-space-1);
+}
+
+.editorial-template__pagination span {
+  font-size: var(--wm-text-sm);
+}

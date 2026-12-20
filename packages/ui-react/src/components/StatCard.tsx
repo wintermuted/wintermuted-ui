@@ -2,6 +2,11 @@ import type { ReactElement } from "react";
 
 import type { StatCardProps } from "../interfaces.js";
 
+/**
+ * Shows a statistic as a card with a label and a large value.
+ *
+ * The label is under the value by default and above it in the `compact` variant.
+ */
 export function StatCard({
   label,
   value,

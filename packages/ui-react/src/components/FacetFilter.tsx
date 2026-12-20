@@ -2,6 +2,12 @@ import { useState, type ReactElement } from "react";
 
 import type { FacetFilterProps } from "../interfaces.js";
 
+/**
+ * Shows a group of checkboxes that filter a list by one facet, with a count beside each option.
+ *
+ * The first checkbox is the reset option. Options marked `hidden` stay out of view until the user
+ * shows more.
+ */
 export function FacetFilter<Value extends string>({
   label,
   options,

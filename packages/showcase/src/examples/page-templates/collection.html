@@ -1,0 +1,59 @@
+<div class="template-page">
+  <a class="template-skip" href="#template-main">Skip to content</a>
+  <header class="template-topbar">
+    <a class="template-brand" href="./templates.html">Cedar kitchen</a>
+    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+  </header>
+  <main id="template-main" tabindex="-1" class="template-body">
+    <div class="collection-page" data-collection>
+      <header class="collection-page__header">
+        <h1>Kitchen collection</h1>
+        <p class="template-muted">A little order for everything you cook with.</p>
+        <p class="template-muted">Local demo. Changes last only until you reload this page.</p>
+      </header>
+      <div class="collection-page__workspace">
+        <aside class="collection-page__filters" aria-labelledby="collection-filter-title">
+          <h2 id="collection-filter-title">Find an item</h2>
+          <label class="collection-page__field" for="collection-search">Search collection
+            <input class="wm-input" id="collection-search" type="search" placeholder="Name or location" data-search>
+          </label>
+          <label class="collection-page__field" for="collection-category">Category
+            <select class="wm-select" id="collection-category" data-category><option value="all">All categories</option><option>Ingredients</option><option>Leftovers</option><option>Tools</option></select>
+          </label>
+          <button class="wm-btn wm-btn-secondary" type="button" data-clear>Clear filters</button>
+          <p class="template-muted">Search by item name, storage location, or note.</p>
+        </aside>
+        <section class="collection-page__results" aria-labelledby="collection-results-title">
+          <div class="collection-page__toolbar">
+            <div><h2 id="collection-results-title">Your items</h2><p role="status" data-count>6 of 6 items</p></div>
+            <label class="collection-page__field" for="collection-sort">Sort by
+              <select class="wm-select" id="collection-sort" data-sort><option value="name">Name A–Z</option><option value="category">Category, then name</option></select>
+            </label>
+            <label class="collection-page__field" for="collection-view">View
+              <select class="wm-select" id="collection-view" data-view-control><option value="grid">Grid</option><option value="list">List</option></select>
+            </label>
+          </div>
+          <ul class="collection-page__items" data-view="grid" data-items aria-label="Collection items">
+            <li data-item data-category="Ingredients"><article class="collection-page__card"><p class="collection-page__category">Ingredients</p><h3>Arborio rice</h3><p class="template-muted" data-note>Pantry · 500 g</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Arborio rice">Mark unavailable</button></article></li>
+            <li data-item data-category="Ingredients"><article class="collection-page__card"><p class="collection-page__category">Ingredients</p><h3>Baby spinach</h3><p class="template-muted" data-note>Fridge · 1 bag</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Baby spinach">Mark unavailable</button></article></li>
+            <li data-item data-category="Tools"><article class="collection-page__card"><p class="collection-page__category">Tools</p><h3>Cast iron skillet</h3><p class="template-muted" data-note>Hanging rail · 26 cm</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Cast iron skillet">Mark unavailable</button></article></li>
+            <li data-item data-category="Tools"><article class="collection-page__card"><p class="collection-page__category">Tools</p><h3>Digital kitchen scale</h3><p class="template-muted" data-note>Pantry · Battery needed</p><p class="collection-page__status" data-status>Unavailable</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark available: Digital kitchen scale">Mark available</button></article></li>
+            <li data-item data-category="Leftovers"><article class="collection-page__card"><p class="collection-page__category">Leftovers</p><h3>Lemon lentils</h3><p class="template-muted" data-note>Freezer · 3 portions</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Lemon lentils">Mark unavailable</button></article></li>
+            <li data-item data-category="Leftovers"><article class="collection-page__card"><p class="collection-page__category">Leftovers</p><h3>Roasted tomato soup</h3><p class="template-muted" data-note>Fridge · 2 portions</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Roasted tomato soup">Mark unavailable</button></article></li>
+          </ul>
+          <div class="collection-page__empty" data-empty hidden><h3>No matching items</h3><p>Try another name or location, or clear the filters.</p></div>
+          <details class="collection-page__add">
+            <summary>Add an item</summary>
+            <form class="collection-page__form" data-add-form>
+              <label class="collection-page__field" for="collection-new-name">Item name<input class="wm-input" id="collection-new-name" name="itemName" required maxlength="80"></label>
+              <label class="collection-page__field" for="collection-new-category">Item category<select class="wm-select" id="collection-new-category" name="itemCategory"><option>Ingredients</option><option>Leftovers</option><option>Tools</option></select></label>
+              <button class="wm-btn wm-btn-primary" type="submit">Add to collection</button>
+            </form>
+          </details>
+          <p class="template-muted" role="status" data-message></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+</div>

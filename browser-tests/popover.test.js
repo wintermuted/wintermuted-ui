@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { engines, launchEngine } from "./helpers/engines.js";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 for (const engine of engines) {
 test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containment, viewport placement and scoped styles`, { timeout: 120000 }, async t => {
@@ -15,7 +16,7 @@ test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containme
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await launchEngine(engine, t);
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];

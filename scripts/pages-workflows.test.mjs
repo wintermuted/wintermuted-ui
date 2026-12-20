@@ -93,7 +93,7 @@ test("Pages watches every library consumed by showcase and Storybook for product
 test("agent guide changes invalidate the showcase build and trigger both deployment types", () => {
   const manifest = JSON.parse(readFileSync(new URL("../packages/showcase/package.json", import.meta.url), "utf8"));
   const workflow = readWorkflow("deploy-showcase-pages");
-  for (const source of ["docs/agent-usage.md", "docs/migration-to-v1.md", "docs/recipes.md"]) {
+  for (const source of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md", "docs/page-templates.md"]) {
     assert.ok(manifest.nx.targets.build.inputs.includes(`{workspaceRoot}/${source}`));
     for (const event of ["push", "pull_request"]) {
       const trigger = workflow.split(`  ${event}:\n`)[1].split(/^  \w/m)[0];
@@ -113,14 +113,96 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   assert.doesNotMatch(publishJob, /always\(\)/);
 });
 
+test("only publication holds the release lock, retaining recovery jobs without cancelling active publication", () => {
+  const workflow = readWorkflow("auto-release");
+  assert.doesNotMatch(workflow, /^concurrency:/m);
+  const compatibility = workflow.slice(workflow.indexOf("\n  compatibility:\n"), workflow.indexOf("\n  release:\n"));
+  assert.doesNotMatch(compatibility, /concurrency:/);
+  assert.match(compatibility, /if: inputs.recovery_run == ''/);
+  assert.match(compatibility, /uses: \.\/\.github\/workflows\/react-package.yml/);
+  const release = workflow.slice(workflow.indexOf("\n  release:\n"), workflow.indexOf("\n  downstream:\n"));
+  const settings = release.slice(0, release.indexOf("\n    steps:\n"));
+  assert.match(settings, /^    concurrency:\n      group: auto-release\n      cancel-in-progress: false\n      queue: max$/m);
+  assert.match(settings, /^    needs: compatibility$/m);
+  assert.match(settings, /needs.compatibility.result == 'success'/);
+  assert.match(settings, /needs.compatibility.result == 'skipped' && inputs.recovery_run != ''/);
+  assert.doesNotMatch(workflow.slice(workflow.indexOf("\n  downstream:\n")), /concurrency:/);
+  const recovery = readWorkflow("publish-package");
+  const concurrency = recovery.match(/^concurrency:\n(?:[ \t][^\n]*(?:\n|$)|\n)*/m)?.[0] ?? "";
+  assert.match(concurrency, /^  group: auto-release$/m);
+  assert.match(concurrency, /^  cancel-in-progress: false$/m);
+  assert.match(concurrency, /^  queue: max$/m);
+});
+
+test("compatibility deadlines bound stalled tests without dropping either React peer", () => {
+  const workflow = readWorkflow("react-package");
+  const packageJob = workflow.slice(workflow.indexOf("\n  package:\n"), workflow.indexOf("\n  visual:\n"));
+  const settings = packageJob.slice(0, packageJob.indexOf("\n    steps:\n"));
+  assert.match(settings, /^    timeout-minutes: 30$/m);
+  assert.match(settings, /fail-fast: false/);
+  assert.match(settings, /react: \[18, 19\]/);
+  for (const [name, maximum] of [
+    ["Run React behavior, package boundaries, and showcase tests", 5],
+    ["Run native browser behavior tests", 15],
+    ["Run complete unit and release integration suite", 10],
+  ]) {
+    const step = packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
+    const minutes = Number(step.match(/^        timeout-minutes: (\d+)$/m)?.[1]);
+    assert.ok(minutes > 0 && minutes <= maximum, `${name} must time out within ${maximum} minutes`);
+    assert.match(step, /run: (?:node --test|npm test|npm run test:browser)/);
+  }
+  const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts;
+  assert.match(scripts["test:browser"], /^node --test --test-force-exit /, "a timed-out browser test must not keep its browser and server alive");
+  for (const run of packageJob.match(/run: node --test [^\n]*browser-tests\/[^\n]*/g)) {
+    assert.match(run, /--test-force-exit/, run);
+  }
+  const visual = workflow.slice(workflow.indexOf("\n  visual:\n"));
+  assert.match(visual, /^    timeout-minutes: 15$/m);
+  assert.match(visual, /^    needs: package$/m);
+});
+
+test("both React peers run the browser suite with the lockfile's Playwright", () => {
+  const workflow = readWorkflow("react-package");
+  const packageJob = workflow.slice(workflow.indexOf("\n  package:\n"), workflow.indexOf("\n  visual:\n"));
+  const step = (name) => packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
+  const react18 = step("Use React 18 peers for source behavior and declarations");
+  assert.match(react18, /packages\['node_modules\/playwright'\]\.version/);
+  assert.match(react18, /npm install [^\n]*react@18\.3\.1[^\n]* "playwright@\$playwright"/);
+  const confirm = step("Confirm the lockfile's Playwright version is installed");
+  assert.doesNotMatch(confirm, /^        if:/m, "both React peers must confirm the installed Playwright");
+  assert.match(confirm, /if \(installed !== locked\) process\.exit\(1\)/);
+  assert.ok(packageJob.indexOf(react18) < packageJob.indexOf(confirm));
+  assert.ok(packageJob.indexOf(confirm) < packageJob.indexOf("npx playwright install"));
+});
+
 test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
   const release = readWorkflow("auto-release");
   const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
     release.indexOf("      - uses: actions/setup-node@v4"));
   assert.ok(selection.includes('source="$(node scripts/release-source.mjs)"'));
+  assert.ok(selection.includes("git fetch --tags origin main"));
   assert.ok(selection.indexOf("node scripts/release-source.mjs") < selection.indexOf('git checkout --detach "$source"'));
   assert.ok(selection.includes('git merge-base --is-ancestor "$source" origin/main'));
   assert.doesNotMatch(release, /git checkout --detach origin\/main/);
+});
+
+test("covered sources exit successfully before installation or preparation and cannot publish or notify", () => {
+  const workflow = readWorkflow("auto-release");
+  const selection = workflow.slice(workflow.indexOf("      - name: Select the compatibility-verified release source"),
+    workflow.indexOf("      - uses: actions/setup-node@v4"));
+  assert.match(selection, /id: source/);
+  assert.match(selection, /if \[ -z "\$source" \]; then\n            exit 0\n          fi/);
+  const preparation = workflow.slice(workflow.indexOf("      - uses: actions/setup-node@v4"),
+    workflow.indexOf("      - name: Stage public packages"));
+  for (const step of preparation.split(/^      - /m).filter(Boolean)) {
+    assert.match(step, /if: steps.source.outputs.proceed == 'true'/);
+  }
+  assert.match(workflow, /released: \$\{\{ steps.release.outputs.released \|\| 'false' \}\}/);
+  const publication = workflow.slice(workflow.indexOf("      - name: Publish and verify"),
+    workflow.indexOf("      - name: Seal and archive"));
+  assert.match(publication, /if: steps.release.outputs.projects != ''/);
+  const downstream = workflow.slice(workflow.indexOf("\n  downstream:\n"));
+  assert.match(downstream, /needs.release.outputs.theme_released == 'true'/);
 });
 
 test("release archives are sealed after publication and refreshed without workflow-token release events", () => {
@@ -194,21 +276,32 @@ test("cleanup limits Pages and OIDC permissions to the publication job", () => {
   assert.ok(publishJob.indexOf("actions/configure-pages@v5") < publishJob.indexOf("actions/deploy-pages@v4"));
 });
 
-test("cleanup uses only trusted close events or default-branch dispatches and gates mutation", () => {
-  assert.match(cleanup, /pull_request_target:\n    types: \[closed\]\n    branches: \[main\]/);
+test("cleanup uses only trusted relay completions or default-branch dispatches and gates mutation", () => {
+  assert.match(cleanup, /workflow_run:\n    workflows: \["Pull Request Closed"\]\n    types: \[completed\]\n  workflow_dispatch:/);
   assert.match(cleanup, /workflow_dispatch:\n    inputs:\n      pr_number:/);
-  assert.doesNotMatch(cleanup, /^  pull_request:/m);
-  assert.match(cleanup, /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)$/m);
+  assert.doesNotMatch(cleanup, /^  pull_request(_target)?:/m);
+  assert.match(cleanup, /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\) && \(github.event_name == 'workflow_dispatch' \|\| \(github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository\)\)$/m);
   assert.match(cleanup, /uses: actions\/checkout@v4\n        with:\n          ref: \$\{\{ github.event.repository.default_branch \}\}/);
   for (const name of ["Checkout", "Configure git identity", "Remove preview directory from gh-pages"]) {
     const step = cleanup.slice(cleanup.indexOf(`      - name: ${name}\n`)).split("\n      - name: ")[0];
     assert.ok(step.includes("if: steps.validate.outputs.pr_number != ''"), name);
   }
-  assert.doesNotMatch(removalStep, /github\.event\.pull_request|inputs\.pr_number|git push --force/);
+  assert.doesNotMatch(removalStep, /github\.event\.(pull_request|workflow_run)|inputs\.pr_number|git push --force/);
   assert.match(removalStep, /PR_NUMBER: \$\{\{ steps.validate.outputs.pr_number \}\}/);
   assert.doesNotMatch(cleanupScript, /\$\{\{/);
   assert.doesNotMatch(cleanup, /pull_request\.head|head_ref|npm |download-artifact|actions: write/);
   assert.ok(cleanup.indexOf("Verify closed pull request") < cleanup.indexOf("      - name: Checkout"));
+});
+
+test("the close relay is unprivileged and only names the closed pull request", () => {
+  const relay = readWorkflow("pull-request-closed");
+  assert.match(relay, /^name: Pull Request Closed$/m);
+  assert.match(relay, /^run-name: "Pull request #\$\{\{ github\.event\.pull_request\.number \}\} closed"$/m);
+  assert.match(relay, /^on:\n  pull_request:\n    types: \[closed\]\n    branches: \[main\]\n\n/m);
+  assert.match(relay, /^permissions: \{\}$/m);
+  const steps = relay.slice(relay.indexOf("    steps:\n"));
+  assert.doesNotMatch(steps, /uses:|\$\{\{|secrets\./);
+  assert.doesNotMatch(relay.replace(/^\s*#.*\n/gm, ""), /pull_request_target|workflow_run|actions\/checkout|upload-artifact/);
 });
 
 test("cleanup validates numbers before API access and leaves open PRs untouched", async () => {
@@ -233,16 +326,44 @@ test("cleanup validates numbers before API access and leaves open PRs untouched"
     assert.deepEqual(outputs, state === "closed" ? [["pr_number", "7"]] : []);
     if (state === "open") assert.match(messages[0], /leaving its preview untouched/);
   }
+  const relay = (overrides = {}) => ({
+    event: "pull_request",
+    display_title: "Pull request #7 closed",
+    head_sha: "abc123",
+    head_repository: { full_name: "owner/repo" },
+    ...overrides,
+  });
+  const closedPull = { state: "closed", merged: true, head: { sha: "abc123", repo: { full_name: "owner/repo" } } };
   const eventOutputs = [];
   await validate(
     { rest: { pulls: { get: async ({ pull_number }) => {
       assert.equal(pull_number, 7);
-      return { data: { state: "closed", merged: true } };
+      return { data: closedPull };
     } } } },
-    { eventName: "pull_request_target", repo: {}, payload: { pull_request: { number: 7, head: { ref: "untrusted" } } } },
+    { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay() } },
     { setOutput: (...args) => eventOutputs.push(args) },
   );
   assert.deepEqual(eventOutputs, [["pr_number", "7"]]);
+  for (const display_title of ["Pull request #0 closed", "Pull request #7; echo unsafe closed", "Pull request #7 reopened", "Cleanup"]) {
+    await assert.rejects(validate(
+      { rest: { pulls: { get: () => assert.fail("Invalid relay title reached the API") } } },
+      { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay({ display_title }) } }, {},
+    ), /positive safe integer/);
+  }
+  for (const spoofed of [{ head_sha: "other" }, { head_repository: { full_name: "fork/repo" } }]) {
+    await assert.rejects(validate(
+      { rest: { pulls: { get: async () => ({ data: closedPull }) } } },
+      { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay(spoofed) } },
+      { setOutput: () => assert.fail("A relay for another head authorized cleanup") },
+    ), /does not match the head of PR #7/);
+  }
+  const reopened = [];
+  await validate(
+    { rest: { pulls: { get: async () => ({ data: { ...closedPull, state: "open", head: { sha: "newer" } } }) } } },
+    { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay() } },
+    { setOutput: () => assert.fail("A reopened PR lost its preview"), info: (message) => reopened.push(message) },
+  );
+  assert.match(reopened[0], /leaving its preview untouched/);
   await assert.rejects(validate(
     { rest: { pulls: { get: async () => { throw new Error("API unavailable"); } } } },
     { payload: { inputs: { pr_number: "7" } } },

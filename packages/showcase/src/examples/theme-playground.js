@@ -1,5 +1,6 @@
 import { assessPair, contrastPairs, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope } from "./theme-playground-model.js";
-import { applyStarterPreset, starterPresets } from "./theme-playground-presets.js";
+import { applyStarterPreset, starterPresetGroups, starterPresets } from "./theme-playground-presets.js";
+import { fontStacks, fontStackLimit } from "./theme-fonts.js";
 
 const frame = document.getElementById("theme-preview");
 const appearance = document.getElementById("preview-theme");
@@ -79,6 +80,14 @@ function render() {
 function initializeControls() {
   const root = document.getElementById("token-controls");
   root.replaceChildren();
+  const fontList = element("datalist");
+  fontList.id = "playground-font-stacks";
+  for (const stack of fontStacks) {
+    const option = element("option", stack.label);
+    option.value = stack.value;
+    fontList.append(option);
+  }
+  root.append(fontList);
   const groups = new Map();
   for (const token of tokens) {
     if (!groups.has(token.group)) {
@@ -98,7 +107,8 @@ function initializeControls() {
     input.type = "text";
     input.spellcheck = false;
     input.autocomplete = "off";
-    input.maxLength = 80;
+    input.maxLength = token.kind === "font" ? fontStackLimit : 80;
+    if (token.kind === "font") input.setAttribute("list", fontList.id);
     input.setAttribute("aria-describedby", `${id}-original ${id}-error`);
     const original = element("small");
     original.id = `${id}-original`;
@@ -131,7 +141,14 @@ window.addEventListener("message", event => {
       return;
     }
     initializeControls();
-    starter.replaceChildren(...starterPresets.map(preset => new Option(preset.label, preset.id)));
+    starter.replaceChildren(...starterPresetGroups.flatMap(group => {
+      const options = group.presets.map(preset => new Option(preset.label, preset.id));
+      if (!group.label) return options;
+      const optgroup = document.createElement("optgroup");
+      optgroup.label = group.label;
+      optgroup.append(...options);
+      return [optgroup];
+    }));
     describeStarter();
     window.clearTimeout(loadTimeout);
     appearance.disabled = false;

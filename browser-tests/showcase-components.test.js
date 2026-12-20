@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("non-React showcase counterparts render, copy independently and retain their interaction contracts", { timeout: 240000 }, async t => {
   const server = await createServer({
@@ -13,7 +14,7 @@ test("non-React showcase counterparts render, copy independently and retain thei
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     await context.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
@@ -303,22 +304,26 @@ test("non-React showcase counterparts render, copy independently and retain thei
       assert.equal(await select.inputValue(), "dark");
       await select.selectOption("system");
       await page.emulateMedia({ colorScheme: "light" });
-      await page.waitForFunction(() => !document.documentElement.hasAttribute("data-theme"));
+      await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "light");
       await page.emulateMedia({ colorScheme: "dark" });
       await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "dark");
-      const toolbar = page.locator("[data-theme-toggle]").first();
+      const toolbar = page.getByRole("button", { name: /^Appearance: / });
+      assert.equal(await toolbar.getAttribute("aria-label"), "Appearance: Auto");
       await toolbar.click();
+      await page.getByRole("menuitemradio", { name: "Light", exact: true }).click();
       assert.equal(await select.inputValue(), "light");
       await page.emulateMedia({ colorScheme: "light" });
       await page.emulateMedia({ colorScheme: "dark" });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      assert.equal(await page.locator("html").getAttribute("data-theme"), null);
+      assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
       assert.equal(await page.evaluate(() => localStorage.getItem("wm-showcase-theme")), "light");
 
       await select.selectOption("system");
       await page.emulateMedia({ colorScheme: "light" });
-      await page.waitForFunction(() => !document.documentElement.hasAttribute("data-theme"));
+      await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "light");
+      assert.equal(await toolbar.getAttribute("aria-label"), "Appearance: Auto");
       await toolbar.click();
+      await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
       assert.equal(await select.inputValue(), "dark");
       await page.emulateMedia({ colorScheme: "dark" });
       await page.emulateMedia({ colorScheme: "light" });
@@ -326,7 +331,8 @@ test("non-React showcase counterparts render, copy independently and retain thei
       assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
       assert.equal(await page.evaluate(() => localStorage.getItem("wm-showcase-theme")), "dark");
       await select.selectOption("light");
-      assert.equal(await page.locator("html").getAttribute("data-theme"), null);
+      assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+      assert.equal(await toolbar.getAttribute("aria-label"), "Appearance: Light");
     });
 
     await t.test("desktop/mobile light/dark examples remain readable without horizontal page overflow", async () => {

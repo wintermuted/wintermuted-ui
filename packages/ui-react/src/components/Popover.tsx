@@ -8,6 +8,20 @@ const overlays = new WeakMap<Document, HTMLDivElement[]>();
 // React 18 forwards this native attribute but does not declare it in JSX types.
 const nativePopoverProps = { popover: "manual" as const };
 
+/**
+ * Shows a button that opens a non-modal panel anchored to it, using the native Popover API.
+ *
+ * The panel flips above or below the button to fit the viewport and repositions as the page
+ * scrolls or resizes. It closes on Escape, a pointer press outside, focus leaving it, or a second
+ * press of the button, and focus returns to the button after Escape or the button closes it.
+ * Nested popovers and dialogs close before their parent.
+ *
+ * Open state is internal unless `open` is given, in which case `onOpenChange` is required. Throws
+ * an `Error` when `open` is given without `onOpenChange`, when `open` and `defaultOpen` are both
+ * given or the state mode changes, when the trigger isn't a native button, when the browser lacks
+ * the Popover API or `ResizeObserver`, or when `initialFocusRef` doesn't point to a visible,
+ * enabled, focusable element in the panel.
+ */
 export function Popover({
   label, children, open: controlledOpen, defaultOpen, onOpenChange,
   placement = "below", align = "start", initialFocusRef, triggerRef,

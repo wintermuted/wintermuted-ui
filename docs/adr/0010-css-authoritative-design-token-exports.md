@@ -1,11 +1,11 @@
 # 0010: Generate one-way design-token exports from canonical CSS
 
 - Status: Accepted
-- Recorded: 2026-12-01
-- Kind: Retrospective
-- Implementation evidence: 2026-12-01
+- Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None
+- Kind: Retrospective
+- Implementation evidence: 2026-12-01
 
 ## Context
 
@@ -27,7 +27,7 @@ parity. Ship the exports alongside CSS without importing them into the runtime.
 Document importer limitations; JSON exports do not imply native Figma mappings
 or a working bidirectional design-tool synchronization.
 
-## Alternatives and trade-offs
+## Alternatives considered
 
 Making JSON authoritative would require a new CSS generation pipeline. A
 hand-maintained design palette or bidirectional synchronization would create

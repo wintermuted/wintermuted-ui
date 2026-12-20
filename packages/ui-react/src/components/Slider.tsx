@@ -2,6 +2,12 @@ import { forwardRef, useImperativeHandle, useRef } from "react";
 import type { SliderProps } from "../interfaces.js";
 import { cx, useClientLayoutEffect } from "../utils.js";
 
+/**
+ * Sets the `--wm-slider-progress` custom property on a range input to its value as a percentage of
+ * its range, which the theme uses to fill the track.
+ *
+ * A missing or invalid `min` counts as `0` and `max` as `100`.
+ */
 function syncProgress(input: HTMLInputElement) {
   const min = input.min === "" || !Number.isFinite(Number(input.min)) ? 0 : Number(input.min);
   const max = input.max === "" || !Number.isFinite(Number(input.max)) ? 100 : Number(input.max);
@@ -9,6 +15,11 @@ function syncProgress(input: HTMLInputElement) {
   input.style.setProperty("--wm-slider-progress", `${progress}%`);
 }
 
+/**
+ * Shows a themed range input whose track fills up to the current value.
+ *
+ * The fill follows user input, prop changes and form resets.
+ */
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider({ className, onInput, ...props }, ref) {
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current!);

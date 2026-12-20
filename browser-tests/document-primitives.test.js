@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 test("review regressions: nested Escape, unclipped filter popups, long-panel scrolling and standalone gallery sizing", { timeout: 90000 }, async () => {
     const server = await createServer({
@@ -13,7 +14,7 @@ test("review regressions: nested Escape, unclipped filter popups, long-panel scr
     });
     let browser;
     try {
-      await server.listen();
+      await listenTestServer(server);
       browser = await chromium.launch();
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       const failures = [];
@@ -82,7 +83,7 @@ test("document primitives retain navigation, image retry and non-modal responsiv
   });
   let browser;
   try {
-    await server.listen();
+    await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
     const page = await context.newPage(), failures = [];
@@ -116,12 +117,14 @@ test("document primitives retain navigation, image retry and non-modal responsiv
     await owner.evaluate(node => { node.dataset.mounted = "original"; });
 
     for (const theme of ["light", "dark"]) {
-      await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
+      await page.getByRole("combobox", { name: "Appearance", exact: true }).selectOption(theme);
       await page.setViewportSize({ width: 1440, height: 1100 });
+      await panel.waitFor({ state: "visible" });
       assert.equal(await toggle.isVisible(), false);
       assert.ok(await panel.isVisible());
       assert.equal(await owner.inputValue(), "Grace");
       await page.setViewportSize({ width: 390, height: 844 });
+      await panel.waitFor({ state: "hidden" });
       assert.ok(await toggle.isVisible());
       assert.equal(await panel.isVisible(), false);
       assert.equal(await owner.isVisible(), false);
@@ -147,7 +150,10 @@ test("document primitives retain navigation, image retry and non-modal responsiv
         await owner.focus();
         if (dismissal === "escape") await page.keyboard.press("Escape");
         else if (dismissal === "close") await page.getByRole("button", { name: "Close document filters" }).click();
-        else await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: 842 } });
+        else {
+          const footerTop = await page.locator(".docs-site-footer").evaluate(node => node.getBoundingClientRect().top);
+          await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: footerTop - 2 } });
+        }
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");
         assert.equal(await panel.isVisible(), false);
         assert.ok(await toggle.evaluate(node => node === document.activeElement));
@@ -158,8 +164,11 @@ test("document primitives retain navigation, image retry and non-modal responsiv
       assert.equal(await page.locator(".wm-filter-panel-scrim").isVisible(), false);
       assert.equal(await owner.inputValue(), "Grace");
       await page.setViewportSize({ width: 390, height: 844 });
+      // Media-query listeners run on the next frame; until then the page outline can claim Escape.
+      await page.evaluate(() => new Promise(requestAnimationFrame));
       await owner.focus();
       await page.keyboard.press("Escape");
+      assert.equal(await toggle.getAttribute("aria-expanded"), "false");
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 1100 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
