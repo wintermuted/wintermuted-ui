@@ -233,7 +233,7 @@ test("TypeScript changes update required props including inherited and omitted l
   const root = fixture(t);
   const path = "packages/ui-react/src/interfaces.ts";
   change(root, path, 'variant?: "primary"', 'newRequired: string; onClick: React.MouseEventHandler<HTMLButtonElement>; variant?: "primary"');
-  change(root, path, "title: React.ReactNode;\n  children: React.ReactNode;", "title?: React.ReactNode;\n  children: React.ReactNode;");
+  change(root, path, "toggles the section. */\n  title: React.ReactNode;", "toggles the section. */\n  title?: React.ReactNode;");
   change(root, path, "{ as?: Default }", "{ as?: Default; primitiveRequired: string }");
   const data = catalog(root);
   assert.deepEqual(required(data, "Button"), ["newRequired", "onClick"]);
@@ -459,7 +459,7 @@ test("unsupported optional props and missing README reference sections fail visi
   const cases = [
     ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[key: string]: unknown;', /Unsupported props member/],
     ["packages/ui-react/src/interfaces.ts", 'size?: "sm";', '[computed]?: string;', /Unsupported computed props key/],
-    ["packages/ui-react/src/interfaces.ts", '/** @default "primary" */', '/** @default "primary"\n   * @default "ghost" */', /Duplicate default/],
+    ["packages/ui-react/src/interfaces.ts", '@default "primary"', '@default "primary"\n   * @default "ghost"', /Duplicate default/],
     ["packages/ui-react/README.md", "<!-- reference: Button -->", "<!-- removed: Button -->", /Missing or duplicate reference notes: Button/],
     ["packages/ui-react-select/README.md", "### Styling hooks and states", "### Removed styling section", /Missing reference section: MultiSelect/],
     ["packages/ui-react-select/src/components/MultiSelect.tsx", "}: MultiSelectProps<Option, IsMulti, Group>)",

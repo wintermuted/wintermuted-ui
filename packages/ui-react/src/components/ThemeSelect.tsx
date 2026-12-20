@@ -5,6 +5,11 @@ import { useTheme } from "../useTheme.js";
 import { FieldGroup } from "./FieldGroup.js";
 import { Select } from "./Select.js";
 
+/**
+ * Lets the user choose the system, light or dark theme from a labeled dropdown.
+ *
+ * It must be inside a {@link ThemeProvider}.
+ */
 export function ThemeSelect({ label = "Appearance", id, ...props }: ThemeSelectProps) {
   const generated = useId();
   const { preference, setPreference } = useTheme();

@@ -7,6 +7,12 @@ import type { ThemeProviderProps } from "../interfaces.js";
 import { ThemeContext } from "../ThemeContext.js";
 import { useClientLayoutEffect } from "../utils.js";
 
+/**
+ * Provides the current theme to {@link useTheme} and applies it to the page.
+ *
+ * It reads the preference from `localStorage`, follows changes to the system color scheme and to
+ * the preference in other tabs, and saves new preferences to `localStorage`.
+ */
 export function ThemeProvider({ children, storageKey = DEFAULT_THEME_KEY }: ThemeProviderProps) {
   const [preference, setPreferenceState] = useState(() => readThemePreference(storageKey));
   const currentPreference = useRef(preference);
