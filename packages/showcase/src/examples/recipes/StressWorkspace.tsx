@@ -9,8 +9,14 @@ const records = Array.from({ length: 12 }, (_, index) => ({
   total: [240, 85.5, 120][index % 3],
 }));
 
+/**
+ * Shows a long-content review workspace that combines a searchable invoice table with a dialog,
+ * nested popovers and local drafts, to stress layout, density and layered focus handling.
+ */
 export function StressWorkspace({ narrow = false, compact = false }: {
+  /** Whether to constrain the workspace to 320 px to simulate a narrow container. */
   narrow?: boolean;
+  /** Whether to mark the workspace with compact density. */
   compact?: boolean;
 }) {
   const [query, setQuery] = useState("");
