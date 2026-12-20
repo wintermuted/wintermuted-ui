@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { inspectPublication, isPreSubmissionAuthRejection, publishProject } from "./release-publication.mjs";
+import { inspectPublication, isPreSubmissionAuthRejection, packageExists, publicationOrder, publishProject } from "./release-publication.mjs";
 
 const packageIdentity = { name: "@wintermuted/ui-theme", version: "1.0.1", shasum: "same-content" };
 const loginRejection = () => Object.assign(new Error("npm exited with status 1"), {
@@ -57,10 +57,49 @@ test("an exact existing version is skipped, but different content and registry e
   });
   await assert.rejects(publishProject(packageIdentity, {
     inspect: async () => ({ shasum: "different-content" }), trusted: publish, fallback: publish
-  }), /registry content differs/);
+  }), /registry content differs.*recover that original run/);
   await assert.rejects(publishProject(packageIdentity, {
     inspect: async () => { throw new Error("Registry unavailable"); }, trusted: publish, fallback: publish
   }), /Registry unavailable/);
+});
+
+test("first-time package names publish before existing names so missing authorization consumes no existing version", async () => {
+  const existing = new Set(["@wintermuted/ui-theme", "@wintermuted/ui-react", "@wintermuted/ui-react-select"]);
+  const order = await publicationOrder(["ui-theme", "ui-react", "ui-react-select", "ui-lucide", "ui-react-lucide"],
+    async (name) => existing.has(name));
+  assert.deepEqual(order, ["ui-lucide", "ui-react-lucide", "ui-theme", "ui-react", "ui-react-select"]);
+  const published = [];
+  await assert.rejects((async () => {
+    for (const project of order) {
+      await publishProject({ ...packageIdentity, name: `@wintermuted/${project}` }, {
+        inspect: async () => null,
+        trusted: async () => { throw loginRejection(); },
+        fallback: async () => {
+          if (!existing.has(`@wintermuted/${project}`)) throw new Error("404 Not Found - PUT");
+          published.push(project);
+        }
+      });
+    }
+  })(), /404 Not Found/);
+  assert.deepEqual(published, []);
+  await assert.rejects(publicationOrder(["ui-theme"], async () => { throw new Error("Registry lookup failed"); }),
+    /Registry lookup failed/);
+});
+
+test("package name lookup treats only an explicit 404 as a first-time name", async () => {
+  const urls = [];
+  const lookup = (status) => async (url, options) => {
+    urls.push(String(url));
+    assert.equal(options.headers.accept, "application/vnd.npm.install-v1+json");
+    return new Response("{}", { status });
+  };
+  assert.equal(await packageExists("@wintermuted/ui-lucide", lookup(404)), false);
+  assert.equal(await packageExists("@wintermuted/ui-theme", lookup(200)), true);
+  assert.deepEqual(urls, ["https://registry.npmjs.org/%40wintermuted%2Fui-lucide", "https://registry.npmjs.org/%40wintermuted%2Fui-theme"]);
+  for (const status of [401, 429, 500]) {
+    await assert.rejects(packageExists("@wintermuted/ui-theme", lookup(status)), /Registry lookup failed/);
+  }
+  await assert.rejects(packageExists("@wintermuted/ui-theme", async () => { throw new Error("TLS failed"); }), /TLS failed/);
 });
 
 test("a failed trusted command that submitted the package is verified without fallback", async () => {

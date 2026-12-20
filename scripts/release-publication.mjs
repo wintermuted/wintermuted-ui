@@ -54,6 +54,30 @@ export async function inspectPublication(name, version, request = fetch, { inclu
     ...(includeTarball ? { bytes } : {}) };
 }
 
+export async function packageExists(name, request = fetch) {
+  const response = await request(`${registry}/${encodeURIComponent(name)}`, {
+    headers: { accept: "application/vnd.npm.install-v1+json" },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (response.status === 404) return false;
+  if (!response.ok) throw new Error(`Registry lookup failed for ${name}: HTTP ${response.status}`);
+  return true;
+}
+
+// A first-time name needs its own npm authorization. Publishing those names first lets missing
+// authorization stop the release before it consumes any version of an already-published package.
+export async function publicationOrder(projects, exists) {
+  const existing = new Map();
+  for (const project of projects) existing.set(project, await exists(`@wintermuted/${project}`));
+  return [...projects.filter((project) => !existing.get(project)), ...projects.filter((project) => existing.get(project))];
+}
+
+function reuseRefusal(name, version) {
+  return new Error(`Refusing to reuse ${name}@${version}: registry content differs from the prepared package. ` +
+    "If an earlier release published this version without pushing its tags, recover that original run " +
+    "(docs/releases.md, \"Recovering a partial release before its tags were pushed\") instead of releasing newer source.");
+}
+
 export async function publishProject({ name, version, shasum }, { inspect, trusted, fallback, sleep = setTimeout }) {
   const verify = async (submissionSucceeded = false) => {
     let published;
@@ -61,14 +85,10 @@ export async function publishProject({ name, version, shasum }, { inspect, trust
       published = await inspect(name, version);
     } catch (error) {
       if (!submissionSucceeded || !(error instanceof TarballNotVisibleError)) throw error;
-      if (error.shasum !== shasum) {
-        throw new Error(`Refusing to reuse ${name}@${version}: registry content differs from the prepared package`);
-      }
+      if (error.shasum !== shasum) throw reuseRefusal(name, version);
       return null;
     }
-    if (published && published.shasum !== shasum) {
-      throw new Error(`Refusing to reuse ${name}@${version}: registry content differs from the prepared package`);
-    }
+    if (published && published.shasum !== shasum) throw reuseRefusal(name, version);
     return published;
   };
   if (await verify()) return;
@@ -120,7 +140,11 @@ async function main() {
       });
     }
   };
-  for (const project of projects) {
+  const ordered = await publicationOrder(projects, (name) => packageExists(name));
+  if (ordered.some((project, index) => project !== projects[index])) {
+    console.log(`Publishing first-time package names before existing packages: ${ordered.join(", ")}`);
+  }
+  for (const project of ordered) {
     const root = packageRoots[project];
     const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
     const [packed] = JSON.parse(execFileSync("npm", ["pack", `./${root}`, "--dry-run", "--ignore-scripts", "--json"], {
