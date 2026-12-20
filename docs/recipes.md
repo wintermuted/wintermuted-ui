@@ -159,10 +159,26 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { SortableTableHeader, Table } from "@wintermuted/ui-react";
 
-type Invoice = { id: string; customer: string; total: number };
+/** An invoice row in the table. */
+type Invoice = {
+  /** The unique invoice id, used to order rows with equal sort values. */
+  id: string;
+  /** The customer name. */
+  customer: string;
+  /** The invoice total, in US dollars. */
+  total: number;
+};
+/** The column the table can be sorted by. */
 type SortKey = "customer" | "total";
-type Sort = { key: SortKey; direction: "asc" | "desc" };
+/** The current sort of the table. */
+type Sort = {
+  /** The column the rows are sorted by. */
+  key: SortKey;
+  /** The sort order: ascending (`asc`) or descending (`desc`). */
+  direction: "asc" | "desc";
+};
 
+/** Shows invoices in a table that the user can sort by customer or total. */
 export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
@@ -216,13 +232,23 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
 
+/** The category a document belongs to. */
 type Category = "guide" | "reference";
-type DocumentRecord = { id: string; title: string; category: Category };
+/** A document that can be searched and filtered. */
+type DocumentRecord = {
+  /** The unique id of the document. */
+  id: string;
+  /** The document title, which the search matches against. */
+  title: string;
+  /** The category the document is filtered by. */
+  category: Category;
+};
 const categories: readonly { value: Category; label: string }[] = [
   { value: "guide", label: "Guides" },
   { value: "reference", label: "References" },
 ];
 
+/** Lets the user search documents by title and filter them by category, and shows the matches. */
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);

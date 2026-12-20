@@ -1,15 +1,29 @@
 import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 import { createMermaidRenderer } from "@wintermuted/ui-mermaid";
 
+/** Props for {@link MermaidDiagram}. Other attributes are passed to the `figure` element. */
 export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "onError" | "dangerouslySetInnerHTML"> {
+  /** The Mermaid diagram source. It is shown as text while rendering and when rendering fails. */
   source: string;
+  /** The accessible name of the rendered diagram. */
   label: string;
-  /** Caller-controlled appearance; does not require the core React theme provider. */
+  /**
+   * Caller-controlled appearance; does not require the core React theme provider. Defaults to
+   * `"light"`.
+   */
   theme?: "light" | "dark";
+  /** Called when the diagram can't be rendered, with the error shown to the user. */
   onError?: (error: Error) => void;
+  /** Called when the diagram has been rendered for the current source and theme. */
   onRender?: () => void;
 }
 
+/**
+ * Shows a Mermaid diagram rendered from its source, re-rendering when the source or theme
+ * changes.
+ *
+ * The source is shown as text until rendering finishes, and with an alert if it fails.
+ */
 export function MermaidDiagram({ source, label, theme = "light", onError, onRender, ...props }: MermaidDiagramProps) {
   const target = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onError, onRender });

@@ -2,10 +2,15 @@ import { useId } from "react";
 import ReactSelect, { mergeStyles } from "react-select";
 import type { GroupBase, Props, StylesConfig } from "react-select";
 
+/** Props for {@link MultiSelect}: the react-select props, with `isMulti` defaulting to `true`. */
 export type MultiSelectProps<Option = unknown, IsMulti extends boolean = true,
   Group extends GroupBase<Option> = GroupBase<Option>> = Props<Option, IsMulti, Group>;
 
-// Inline values are CSS variables so open menus follow a theme change immediately.
+/**
+ * Returns react-select styles that use the Wintermuted theme tokens.
+ *
+ * Inline values are CSS variables so open menus follow a theme change immediately.
+ */
 function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(): StylesConfig<Option, IsMulti, Group> {
   return {
   control: (base, state) => ({ ...base,
@@ -34,6 +39,13 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
   };
 }
 
+/**
+ * Lets the user search and pick options in a themed react-select control, allowing several
+ * selections unless `isMulti` is `false`.
+ *
+ * The `id` prop sets the input's id when `inputId` is not given. Custom `styles` are merged
+ * over the theme styles.
+ */
 export function MultiSelect<Option = unknown, IsMulti extends boolean = true,
   Group extends GroupBase<Option> = GroupBase<Option>>({
   styles: overrides, isMulti, id, className, ...props

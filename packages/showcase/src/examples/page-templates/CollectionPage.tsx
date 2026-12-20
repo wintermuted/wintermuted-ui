@@ -2,8 +2,21 @@ import { useState, type FormEvent } from "react";
 import { Button, Input, Select } from "@wintermuted/ui-react";
 import { TemplateFrame } from "./TemplateFrame";
 
+/** The category of a kitchen collection item. */
 type Category = "Ingredients" | "Leftovers" | "Tools";
-type Item = { id: number; name: string; category: Category; note: string; available: boolean };
+/** An item in the kitchen collection. */
+type Item = {
+  /** The item's identifier, unique in the collection. */
+  id: number;
+  /** The item's name, which the search matches. */
+  name: string;
+  /** The category the item is filtered and sorted by. */
+  category: Category;
+  /** Where the item is stored and other details, shown under the name and matched by the search. */
+  note: string;
+  /** Whether the item is available. The user can toggle it. */
+  available: boolean;
+};
 const initialItems: Item[] = [
   { id: 1, name: "Arborio rice", category: "Ingredients", note: "Pantry · 500 g", available: true },
   { id: 2, name: "Roasted tomato soup", category: "Leftovers", note: "Fridge · 2 portions", available: true },
@@ -13,6 +26,10 @@ const initialItems: Item[] = [
   { id: 6, name: "Digital kitchen scale", category: "Tools", note: "Pantry · Battery needed", available: false },
 ];
 
+/**
+ * Shows a kitchen collection template where the user can search, filter, sort and add items and
+ * mark them available. Changes last until the page reloads.
+ */
 export function CollectionPage() {
   const [items, setItems] = useState(initialItems);
   const [query, setQuery] = useState("");

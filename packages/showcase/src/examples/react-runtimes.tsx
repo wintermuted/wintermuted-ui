@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ReactRuntimeExamples } from "./react-runtime-examples";
 
+/** Shows the React runtime examples, following the document's `data-theme` as it changes. */
 function App() {
   const readTheme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   const [theme, setTheme] = useState<"light" | "dark">(readTheme);

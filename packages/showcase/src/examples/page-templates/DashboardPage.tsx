@@ -28,6 +28,10 @@ const groups = [
   },
 ];
 
+/**
+ * Shows a kitchen dashboard template with inventory counts and checklists of food to use soon and
+ * tasks that need attention. Checked items aren't saved.
+ */
 export function DashboardPage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [activity, setActivity] = useState("No changes yet. Start by planning a meal or resolving a task.");

@@ -3,6 +3,16 @@ import baseCss from "@wintermuted/ui-theme/styles/base.css?raw";
 
 export { tokenCss, baseCss };
 
+/**
+ * Returns the `--wm-*` custom properties declared in a CSS rule, keyed by property name.
+ *
+ * Comments are ignored. Only the first rule whose selector matches exactly is read.
+ *
+ * @param css - The style sheet text to search.
+ * @param selector - The exact selector of the rule, such as `:root`.
+ * @returns The trimmed values of the rule's `--wm-*` declarations.
+ * @throws `Error` if the rule is missing or declares no `--wm-*` properties.
+ */
 export function readTokenRule(css: string, selector: string): Record<string, string> {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const body = new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`).exec(
@@ -14,14 +24,23 @@ export function readTokenRule(css: string, selector: string): Record<string, str
   return Object.fromEntries(entries.map(([, name, value]) => [name, value.trim()]));
 }
 
+/** The canonical light-theme token values, keyed by custom property name. */
 export const lightTokens = readTokenRule(tokenCss, ":root");
+/** The canonical dark-theme token values: the light tokens with the dark overrides applied. */
 export const darkTokens = { ...lightTokens, ...readTokenRule(tokenCss, '[data-theme="dark"]') };
+/** The token values declared for each density (`default`, `compact`, `comfortable`). */
 export const densityTokens = Object.fromEntries(
   ["default", "compact", "comfortable"].map(density => [
     density, readTokenRule(tokenCss, `[data-density="${density}"]`),
   ]),
 );
 
+/**
+ * Shows a table of the canonical tokens of one kind, with their values for each theme or
+ * density.
+ *
+ * Colors get a swatch for each theme and spacing gets a bar of the token's width.
+ */
 export function TokenCatalog({ kind }: { kind: "colors" | "typography" | "spacing" | "density" }) {
   const names = kind === "density" ? Object.keys(densityTokens.compact) : Object.keys(lightTokens).filter(name =>
     kind === "colors" ? name.startsWith("--wm-color-") || /^--wm-control-(on|off|thumb)$/.test(name)

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "@wintermuted/ui-theme/index.css";
 import { Button, Dialog } from "@wintermuted/ui-react";
 
+/** Shows a button that opens a dialog, which closes without saving anything. */
 export default function DialogExample() {
   const [open, setOpen] = useState(false);
   return <div>

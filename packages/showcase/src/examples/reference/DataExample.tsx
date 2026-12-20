@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { PreviewImage, RankedBarList, SortableTableHeader, StatCard, Table } from "@wintermuted/ui-react";
 
+/**
+ * Shows the data components: a stat card, a sortable table, a ranked bar list and an image
+ * fallback.
+ */
 export default function DataExample() {
   const [direction, setDirection] = useState<"asc" | "desc">("asc");
   const rows = direction === "asc" ? ["Atlas", "Beacon"] : ["Beacon", "Atlas"];

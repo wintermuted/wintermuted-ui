@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Alert, Badge, Button, LoadStatus, ProgressBar, RefreshAction, Skeleton, Spinner, Toast } from "@wintermuted/ui-react";
 
+/** Shows the feedback components, including a failed load that can be retried and a toast. */
 export default function FeedbackExample() {
   const [failed, setFailed] = useState(true);
   const [notice, setNotice] = useState(false);

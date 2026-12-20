@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 import { initPrism } from "@wintermuted/ui-prism";
 
+/** Props for {@link PrismCodeBlock}. Other attributes are passed to the wrapping `div`. */
 export interface PrismCodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "onError" | "dangerouslySetInnerHTML"> {
+  /** The source code to show. */
   source: string;
+  /** The Prism language name, such as `tsx` or `json`. Unknown languages show as plain text. */
   language: string;
+  /** Called when Prism can't be loaded or highlighting fails, with the error shown to the user. */
   onError?: (error: Error) => void;
 }
 
+/**
+ * Shows a block of source code with Prism syntax highlighting.
+ *
+ * The code is shown as plain text until Prism has loaded, and with an alert if highlighting
+ * fails.
+ */
 export function PrismCodeBlock({ source, language, onError, className, ...props }: PrismCodeBlockProps) {
   const [result, setResult] = useState<{ source: string; language: string; html?: string; error?: Error }>();
   const report = useRef(onError);
