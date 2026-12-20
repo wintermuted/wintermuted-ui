@@ -269,7 +269,12 @@ reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
 
 - Page scans cover the showcase pages and sections that have a browser test,
   not every page registered in `packages/showcase/src/site.config.mjs`. New
-  pages need their own axe check.
+  pages need their own axe check. A one-off scan of every registered page with
+  this policy found violations on 33 pages that have no browser test: overflowing
+  code samples that keyboard users can't scroll, light-theme warning text and
+  other text below 4.5:1 contrast, unlabeled slider demos, and a few smaller
+  name, structure and target-size problems. Issues labeled `accessibility`
+  track them.
 - The Storybook gate scans the stories listed in its coverage tables, not every
   story; a new story is checked once a case for it is added.
 - Static lint runs only on JSX. The showcase's HTML pages rely on the page scans.
