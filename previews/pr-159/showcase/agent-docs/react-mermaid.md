@@ -3,7 +3,7 @@
 # `@wintermuted/ui-react-mermaid`
 
 Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/42a6f09b5d94347e9d07870b72da7b9cefd65185/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/2f48417e4ca45904b00fe96f2ceed29b5fa59d03/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Use this component when React owns a diagram: it handles initialization, prop

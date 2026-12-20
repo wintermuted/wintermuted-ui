@@ -2,7 +2,7 @@
 
 # Drawer
 
-Documentation: source. Source revision: `42a6f09b5d94347e9d07870b72da7b9cefd65185`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `2f48417e4ca45904b00fe96f2ceed29b5fa59d03`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -111,9 +111,9 @@ Inherited/delegated types: `Omit<DialogProps, "closeAction" | "bodyProps">`, `Om
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/42a6f09b5d94347e9d07870b72da7b9cefd65185/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2f48417e4ca45904b00fe96f2ceed29b5fa59d03/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/42a6f09b5d94347e9d07870b72da7b9cefd65185/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2f48417e4ca45904b00fe96f2ceed29b5fa59d03/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
