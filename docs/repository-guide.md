@@ -251,9 +251,10 @@ records the standard's adoption. Any failing layer fails CI.
 
 Every axe scan selects the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
 `wcag22aa`, and explicitly enables `target-size` (2.5.8), which axe-core 4.14.1
-leaves off by default. axe-core has no `wcag22a` rules. Violations fail the
-check; results axe marks incomplete are logged for manual review, not counted
-as passes.
+leaves off by default. axe-core has no `wcag22a` rules.
+`tests/storybook-accessibility.test.js` fails if the page and Storybook policies
+differ. Violations fail the check; results axe marks incomplete are logged for
+manual review, not counted as passes.
 
 **Not checked automatically.** Screen reader output, keyboard use outside the
 scripted paths, 200% zoom, Windows contrast themes and usability need a person.
