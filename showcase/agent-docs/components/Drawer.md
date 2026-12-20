@@ -2,7 +2,7 @@
 
 # Drawer
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -40,6 +40,7 @@ This live React composition imports the public package and includes this export 
 import { useState } from "react";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 
+/** Shows a button that opens a drawer of long text that can be read with the keyboard. */
 export function DrawerReadingExample() {
   const [open, setOpen] = useState(false);
   return <>
@@ -53,6 +54,10 @@ export function DrawerReadingExample() {
   </>;
 }
 
+/**
+ * Shows a drawer with a selectable edge and a nested confirmation dialog, followed by the reading
+ * drawer example.
+ */
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);
   const [nested, setNested] = useState(false);
@@ -106,9 +111,9 @@ Inherited/delegated types: `Omit<DialogProps, "closeAction" | "bodyProps">`, `Om
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

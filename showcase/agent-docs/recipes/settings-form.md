@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
@@ -26,11 +26,27 @@ import "@wintermuted/ui-theme/index.css";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, Checkbox, FieldGroup, Input, Select } from "@wintermuted/ui-react";
 
-export type Settings = { workspace: string; email: string; digest: string; notifications: boolean };
+/** The workspace settings edited by {@link SettingsForm}. */
+export type Settings = {
+  /** The workspace name shown in the workspace header. */
+  workspace: string;
+  /** The email address notifications are sent to. */
+  email: string;
+  /** How often the digest is sent: `daily` or `weekly`. */
+  digest: string;
+  /** Whether activity notifications are turned on. */
+  notifications: boolean;
+};
 const defaults: Settings = {
   workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
 };
 
+/**
+ * Lets the user edit and save workspace settings, validating the name and email on submit.
+ *
+ * `onSave` is called with the trimmed settings and defaults to resolving immediately. When it
+ * rejects, the changes are kept and an error is shown.
+ */
 export function SettingsForm({ onSave = async () => {} }: {
   onSave?: (settings: Settings) => Promise<void>;
 }) {

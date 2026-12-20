@@ -2,7 +2,7 @@
 
 # ThemeProvider
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -36,16 +36,22 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { ThemeProvider, ThemeSelect, useTheme } from "@wintermuted/ui-react";
 
+/** Shows a theme selector in the site footer's `#site-appearance` element, if the page has one. */
 export function FooterAppearance() {
   const container = document.getElementById("site-appearance");
   return container ? createPortal(<ThemeSelect id="site-appearance-select" />, container) : null;
 }
 
+/** Shows a theme selector with the current preference and resolved theme. */
 export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
   return <><ThemeSelect label="Reference appearance" /><p>Preference: {preference}. Resolved: {resolvedTheme}.</p></>;
 }
 
+/**
+ * Shows the theme selectors inside a theme provider that stores the preference under
+ * `wm-showcase-theme`.
+ */
 export default function ThemeExample() {
   return <ThemeProvider storageKey="wm-showcase-theme"><FooterAppearance /><ThemePreference /></ThemeProvider>;
 }
@@ -68,9 +74,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

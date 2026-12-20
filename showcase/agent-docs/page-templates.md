@@ -59,7 +59,7 @@ Keep one main landmark and unique IDs.
 
 ### HTML
 
-[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/page-templates/landing.html)
+[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/page-templates/landing.html)
 
 ```html
 <div class="landing-page">
@@ -139,15 +139,20 @@ if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(<LandingPage />);
 ```
 
-[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/page-templates/LandingPage.tsx)
+[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/page-templates/LandingPage.tsx)
 
 ```tsx
+/** Props for {@link LandingPage}. */
 interface LandingPageProps {
+  /** Whether the header with the primary navigation is shown. Defaults to `true`. */
   showHeader?: boolean;
+  /** Whether the footer stays at the bottom of the viewport on scroll. Defaults to `false`. */
   stickyFooter?: boolean;
+  /** Whether the page notes start expanded, which makes the page longer. Defaults to `false`. */
   longContent?: boolean;
 }
 
+/** Shows a landing page template with an optional header, a hero, page notes and a footer. */
 export function LandingPage({ showHeader = true, stickyFooter = false, longContent = false }: LandingPageProps) {
   return <div className="landing-page">
     <a className="landing-page__skip" href="#main-content">Skip to content</a>
@@ -216,7 +221,7 @@ Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
 
-[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/page-templates/landing.css)
+[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/page-templates/landing.css)
 
 ```css
 .landing-page {
@@ -379,7 +384,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 
@@ -413,7 +418,7 @@ overview; Overworld's Nearby map/results view; and this documentation shell.
 Sample copy, product illustration and map are purpose-built for these examples.
 No application data, service credentials or third-party map assets are included.
 
-Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/page-templates/)
+Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/page-templates/)
 for each template's HTML, React, CSS, and optional behavior module, including
 `TemplateFrame.tsx` and `template-base.css`.
 
@@ -578,6 +583,10 @@ for each template's HTML, React, CSS, and optional behavior module, including
 ```tsx
 import type { ReactNode } from "react";
 
+/**
+ * Shows the frame shared by the page templates: a skip link, a header with the `brand` name and
+ * primary navigation, the `children` in `main`, and a sample-content footer.
+ */
 export function TemplateFrame({ brand, children }: { brand: string; children: ReactNode }) {
   return <div className="template-page">
     <a className="template-skip" href="#template-main">Skip to content</a>
@@ -676,6 +685,7 @@ Copy `template-base.css`, `editorial.css`, and the HTML or React source below. R
 ```tsx
 import { TemplateFrame } from './TemplateFrame';
 
+/** Shows an editorial article template, with an outline of the article's sections beside it. */
 export function EditorialPage() {
   return (
     <TemplateFrame brand="Fieldwork journal">
@@ -930,6 +940,10 @@ Copy `template-base.css`, `project.css`, and the HTML or React source below. Rea
 ```tsx
 import { TemplateFrame } from './TemplateFrame';
 
+/**
+ * Shows a project template for a fictional field notebook, with its overview, architecture and
+ * roadmap.
+ */
 export function ProjectPage() {
   return (
     <TemplateFrame brand="Fieldwork studio">
@@ -1342,8 +1356,21 @@ import { useState, type FormEvent } from "react";
 import { Button, Input, Select } from "@wintermuted/ui-react";
 import { TemplateFrame } from "./TemplateFrame";
 
+/** The category of a kitchen collection item. */
 type Category = "Ingredients" | "Leftovers" | "Tools";
-type Item = { id: number; name: string; category: Category; note: string; available: boolean };
+/** An item in the kitchen collection. */
+type Item = {
+  /** The item's identifier, unique in the collection. */
+  id: number;
+  /** The item's name, which the search matches. */
+  name: string;
+  /** The category the item is filtered and sorted by. */
+  category: Category;
+  /** Where the item is stored and other details, shown under the name and matched by the search. */
+  note: string;
+  /** Whether the item is available. The user can toggle it. */
+  available: boolean;
+};
 const initialItems: Item[] = [
   { id: 1, name: "Arborio rice", category: "Ingredients", note: "Pantry · 500 g", available: true },
   { id: 2, name: "Roasted tomato soup", category: "Leftovers", note: "Fridge · 2 portions", available: true },
@@ -1353,6 +1380,10 @@ const initialItems: Item[] = [
   { id: 6, name: "Digital kitchen scale", category: "Tools", note: "Pantry · Battery needed", available: false },
 ];
 
+/**
+ * Shows a kitchen collection template where the user can search, filter, sort and add items and
+ * mark them available. Changes last until the page reloads.
+ */
 export function CollectionPage() {
   const [items, setItems] = useState(initialItems);
   const [query, setQuery] = useState("");
@@ -1748,6 +1779,10 @@ const groups = [
   },
 ];
 
+/**
+ * Shows a kitchen dashboard template with inventory counts and checklists of food to use soon and
+ * tasks that need attention. Checked items aren't saved.
+ */
 export function DashboardPage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [activity, setActivity] = useState("No changes yet. Start by planning a meal or resolving a task.");
@@ -2084,6 +2119,7 @@ import { TemplateFrame } from "./TemplateFrame";
 
 const initialCells = Array.from({ length: 36 }, (_, index) => [8, 15, 20, 21, 22].includes(index));
 
+/** Shows a workbench template with an editable grid of cells and an inspector that resizes it. */
 export function WorkbenchPage() {
   const [cells, setCells] = useState(initialCells);
   const [size, setSize] = useState(85);
@@ -2273,6 +2309,7 @@ const places = [
   { id: "gardens", name: "Community gardens", description: "A quiet green space with a walking loop.", x: 300, y: 360 },
 ];
 
+/** Shows a map explorer template with sample places and a map that marks the selected one. */
 export function MapExplorerPage() {
   const [selected, setSelected] = useState("riverside");
   const place = places.find(item => item.id === selected)!;
@@ -2486,6 +2523,7 @@ import './documentation.css';</code></pre>
 ```tsx
 import { TemplateFrame } from './TemplateFrame';
 
+/** Shows a documentation template with topic navigation, a guide article and its outline. */
 export function DocumentationPage() {
   return (
     <TemplateFrame brand="Wintermuted field guide">

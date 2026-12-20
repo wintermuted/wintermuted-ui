@@ -267,16 +267,22 @@ import &quot;@wintermuted/ui-theme/index.css&quot;;</code></pre>
 import { createPortal } from &quot;react-dom&quot;;
 import { ThemeProvider, ThemeSelect, useTheme } from &quot;@wintermuted/ui-react&quot;;
 
+/** Shows a theme selector in the site footer&#39;s `#site-appearance` element, if the page has one. */
 export function FooterAppearance() {
   const container = document.getElementById(&quot;site-appearance&quot;);
   return container ? createPortal(&lt;ThemeSelect id=&quot;site-appearance-select&quot; /&gt;, container) : null;
 }
 
+/** Shows a theme selector with the current preference and resolved theme. */
 export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
   return &lt;&gt;&lt;ThemeSelect label=&quot;Reference appearance&quot; /&gt;&lt;p&gt;Preference: {preference}. Resolved: {resolvedTheme}.&lt;/p&gt;&lt;/&gt;;
 }
 
+/**
+ * Shows the theme selectors inside a theme provider that stores the preference under
+ * `wm-showcase-theme`.
+ */
 export default function ThemeExample() {
   return &lt;ThemeProvider storageKey=&quot;wm-showcase-theme&quot;&gt;&lt;FooterAppearance /&gt;&lt;ThemePreference /&gt;&lt;/ThemeProvider&gt;;
 }</code></pre>
@@ -287,8 +293,8 @@ export default function ThemeExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for ThemeProvider</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>storageKey</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-theme-provider-reference-4"><h4 id="react-theme-provider-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>ThemeProvider is context-only and renders no DOM element, className or own CSS. ThemeSelect uses field.css through its FieldGroup/Select composition and preserves native select styling props. Theme changes apply document-level tokens.</p></section>
 <section id="react-theme-provider-reference-5"><h4 id="react-theme-provider-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-provider-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>
@@ -327,8 +333,8 @@ import &quot;@wintermuted/ui-theme/styles/components/field.css&quot;;</code></pr
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.SelectHTMLAttributes&lt;HTMLSelectElement&gt;, &quot;value&quot; | &quot;defaultValue&quot; | &quot;onChange&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-theme-select-reference-4"><h4 id="react-theme-select-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-select-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>ThemeProvider is context-only and renders no DOM element, className or own CSS. ThemeSelect uses field.css through its FieldGroup/Select composition and preserves native select styling props. Theme changes apply document-level tokens.</p></section>
 <section id="react-theme-select-reference-5"><h4 id="react-theme-select-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-theme-select-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

@@ -2,12 +2,12 @@
 
 # Task-oriented React recipes
 
-These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
+These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
 For framework-neutral whole-page structure rather than React workflows, use
-the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/docs/page-templates.md): a viewport-minimum shell,
+the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/docs/page-templates.md): a viewport-minimum shell,
 landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
 
 ## Run the composition examples
@@ -25,7 +25,7 @@ the demo changes only mounted application state. Remounting resets it.
 
 ## Build a complete settings form
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
@@ -47,11 +47,27 @@ import "@wintermuted/ui-theme/index.css";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, Checkbox, FieldGroup, Input, Select } from "@wintermuted/ui-react";
 
-export type Settings = { workspace: string; email: string; digest: string; notifications: boolean };
+/** The workspace settings edited by {@link SettingsForm}. */
+export type Settings = {
+  /** The workspace name shown in the workspace header. */
+  workspace: string;
+  /** The email address notifications are sent to. */
+  email: string;
+  /** How often the digest is sent: `daily` or `weekly`. */
+  digest: string;
+  /** Whether activity notifications are turned on. */
+  notifications: boolean;
+};
 const defaults: Settings = {
   workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
 };
 
+/**
+ * Lets the user edit and save workspace settings, validating the name and email on submit.
+ *
+ * `onSave` is called with the trimmed settings and defaults to resolving immediately. When it
+ * rejects, the changes are kept and an error is shown.
+ */
 export function SettingsForm({ onSave = async () => {} }: {
   onSave?: (settings: Settings) => Promise<void>;
 }) {
@@ -137,7 +153,7 @@ export function SettingsForm({ onSave = async () => {} }: {
 
 ## Build a paginated list
 
-The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/PaginatedList.tsx)
+The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/PaginatedList.tsx)
 composes FieldGroup, Input, ListGroup/ListItem and Pagination. The application
 owns the two-record page size, search, slicing and result announcement.
 Pagination owns only labeled native buttons and bounded page generation.
@@ -158,6 +174,7 @@ import { useState } from "react";
 import { FieldGroup, Input, ListGroup, ListItem, Pagination } from "@wintermuted/ui-react";
 import { documents } from "./sample-data";
 
+/** Lets the user search the sample documents and page through the results, two at a time. */
 export function PaginatedList() {
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -259,10 +276,26 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { SortableTableHeader, Table } from "@wintermuted/ui-react";
 
-type Invoice = { id: string; customer: string; total: number };
+/** An invoice row in the table. */
+type Invoice = {
+  /** The unique invoice id, used to order rows with equal sort values. */
+  id: string;
+  /** The customer name. */
+  customer: string;
+  /** The invoice total, in US dollars. */
+  total: number;
+};
+/** The column the table can be sorted by. */
 type SortKey = "customer" | "total";
-type Sort = { key: SortKey; direction: "asc" | "desc" };
+/** The current sort of the table. */
+type Sort = {
+  /** The column the rows are sorted by. */
+  key: SortKey;
+  /** The sort order: ascending (`asc`) or descending (`desc`). */
+  direction: "asc" | "desc";
+};
 
+/** Shows invoices in a table that the user can sort by customer or total. */
 export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
@@ -316,13 +349,23 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
 
+/** The category a document belongs to. */
 type Category = "guide" | "reference";
-type DocumentRecord = { id: string; title: string; category: Category };
+/** A document that can be searched and filtered. */
+type DocumentRecord = {
+  /** The unique id of the document. */
+  id: string;
+  /** The document title, which the search matches against. */
+  title: string;
+  /** The category the document is filtered by. */
+  category: Category;
+};
 const categories: readonly { value: Category; label: string }[] = [
   { value: "guide", label: "Guides" },
   { value: "reference", label: "References" },
 ];
 
+/** Lets the user search documents by title and filter them by category, and shows the matches. */
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);
@@ -359,10 +402,10 @@ export function DocumentFilters({ documents }: { documents: readonly DocumentRec
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
 
-The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
-and [table source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
 the documented snippets (apart from the entry's explicit CSS import).
-The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/sample-data.ts)
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/sample-data.ts)
 include duplicate customer names and numeric totals to make tie-breaking observable.
 Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
 and include a clear-all action and no-results state. Filtering remains synchronous
@@ -370,7 +413,7 @@ and local; server search, pagination, loading, and failure policy belong to the 
 
 ## Confirm a destructive action
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 
@@ -387,6 +430,12 @@ import "@wintermuted/ui-theme/index.css";
 import { useEffect, useId, useRef, useState } from "react";
 import { Alert, Button, Dialog } from "@wintermuted/ui-react";
 
+/**
+ * Lets the user delete a demo reading list after confirming in a dialog, and shows an error
+ * in the dialog if deletion fails.
+ *
+ * `onDelete` is called with the list id and defaults to resolving immediately.
+ */
 export function DestructiveConfirmation({ onDelete = async () => {} }: {
   onDelete?: (id: string) => Promise<void>;
 }) {

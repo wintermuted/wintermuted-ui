@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -47,6 +47,7 @@ const options = [
   { value: "research", label: "Research" },
 ];
 
+/** Shows a labeled multi-select of teams and the number of teams selected. */
 export default function MultiSelectExample() {
   const [selected, setSelected] = useState<readonly (typeof options)[number][]>([]);
   return <div>
@@ -83,9 +84,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 

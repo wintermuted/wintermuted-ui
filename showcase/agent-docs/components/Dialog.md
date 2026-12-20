@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -42,6 +42,7 @@ import React, { useState } from "react";
 import "@wintermuted/ui-theme/index.css";
 import { Button, Dialog } from "@wintermuted/ui-react";
 
+/** Shows a button that opens a dialog, which closes without saving anything. */
 export default function DialogExample() {
   const [open, setOpen] = useState(false);
   return <div>
@@ -77,9 +78,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

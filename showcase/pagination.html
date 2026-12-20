@@ -132,6 +132,7 @@ import &quot;@wintermuted/ui-theme/styles/components/pagination.css&quot;;</code
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import { useState } from &quot;react&quot;;
 import { Pagination } from &quot;@wintermuted/ui-react&quot;;
 
+/** Shows pagination through 20 pages, starting on page 6, and the selected page. */
 export default function PaginationExample() {
   const [currentPage, setCurrentPage] = useState(6);
   return &lt;&gt;
@@ -149,8 +150,8 @@ export default function PaginationExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.HTMLAttributes&lt;HTMLElement&gt;, &quot;children&quot; | &quot;onChange&quot; | &quot;aria-label&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-pagination-reference-4"><h4 id="react-pagination-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-pagination-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Load tokens.css and pagination.css; no button, nav or base stylesheet dependency. The aggregate theme includes both. Native nav className/style/ref and dir are supported. Scoped hooks are .wm-pagination, .wm-pagination-item, .wm-pagination-button, .wm-pagination-ellipsis and .wm-pagination-icon. Use aria-current=&quot;page&quot; and native disabled states; inherited density changes control height/padding/gaps. The layout wraps without changing numeric DOM order.</p></section>
 <section id="react-pagination-reference-5"><h4 id="react-pagination-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-pagination-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

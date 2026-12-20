@@ -2,7 +2,7 @@
 
 # LanguageSelector
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -41,6 +41,10 @@ This live React composition imports the public package and includes this export 
 import React, { useState } from "react";
 import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from "@wintermuted/ui-react";
 
+/**
+ * Shows the selection components: a toggle group, a language selector, and a filter panel with a
+ * facet filter.
+ */
 export default function SelectionExample() {
   const [view, setView] = useState("list");
   const [selected, setSelected] = useState<string[]>([]);
@@ -83,9 +87,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

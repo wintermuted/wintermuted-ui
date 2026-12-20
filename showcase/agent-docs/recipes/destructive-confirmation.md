@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 
@@ -21,6 +21,12 @@ import "@wintermuted/ui-theme/index.css";
 import { useEffect, useId, useRef, useState } from "react";
 import { Alert, Button, Dialog } from "@wintermuted/ui-react";
 
+/**
+ * Lets the user delete a demo reading list after confirming in a dialog, and shows an error
+ * in the dialog if deletion fails.
+ *
+ * `onDelete` is called with the list id and defaults to resolving immediately.
+ */
 export function DestructiveConfirmation({ onDelete = async () => {} }: {
   onDelete?: (id: string) => Promise<void>;
 }) {

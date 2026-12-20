@@ -2,7 +2,7 @@
 
 # PreviewImage
 
-Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d254046d9452c040445177bf2751037f1309cfa4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -40,6 +40,10 @@ This live React composition imports the public package and includes this export 
 import React, { useState } from "react";
 import { PreviewImage, RankedBarList, SortableTableHeader, StatCard, Table } from "@wintermuted/ui-react";
 
+/**
+ * Shows the data components: a stat card, a sortable table, a ranked bar list and an image
+ * fallback.
+ */
 export default function DataExample() {
   const [direction, setDirection] = useState<"asc" | "desc">("asc");
   const rows = direction === "asc" ? ["Atlas", "Beacon"] : ["Beacon", "Atlas"];
@@ -83,9 +87,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d254046d9452c040445177bf2751037f1309cfa4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
