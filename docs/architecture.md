@@ -172,12 +172,17 @@ The documentation Pages workflow builds both sites and runs `scripts/stage-pages
 
 Agent documentation records independent package versions and the actual source commit. Production and PR previews remain source documentation. Release sealing verifies all three prepared public artifacts against downloadable npm content before adding release identity/checksums to the existing showcase archive. Pages imports sealed archives at `releases/showcase-X.Y.Z/showcase/`, with a discoverable Markdown/JSON combination index. Imports verify the tag's commit and reject mutations; unsealed historical archives are omitted. A successful Auto Release `workflow_run` refreshes Pages even though release commits skip CI and workflow-token release events do not trigger workflows. No historical documentation is synthesized, and Storybook itself is not archived.
 
-Closed PRs targeting `main` trigger cleanup through `pull_request_target` in the
-trusted default-branch context. Cleanup explicitly checks out the default branch
+Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
+(`pull_request`, no permissions, no checkout). Its completion triggers cleanup
+through `workflow_run` in the trusted default-branch context. GitHub has blocked
+`pull_request_target` by default in public repositories since December 2, 2026,
+so cleanup no longer listens for it directly and needs no event-policy exception.
+Cleanup explicitly checks out the default branch
 and never builds, checks out, or executes PR contents, so Pages publication uses
 the allowed context without changing `github-pages` environment protections.
-Cleanup rejects other branch contexts, validates the PR number, and checks its
-current state through the repository API; reopened PRs keep their previews.
+Cleanup rejects other branch contexts and fork relays, validates the PR number
+from the relay's run name, and checks the PR's current state, head commit, and
+head repository through the repository API; reopened PRs keep their previews.
 The branch-update job has only `contents: write` and `pull-requests: read`.
 Pages configuration and publication run in a separate job with only `pages: write`
 and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.

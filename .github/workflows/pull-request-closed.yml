@@ -1,0 +1,21 @@
+name: Pull Request Closed
+# Unprivileged relay for "Cleanup Documentation PR Preview". GitHub blocks
+# pull_request_target in public repositories by default, so the trusted
+# default-branch cleanup listens for this run through workflow_run instead.
+# The run name is the only data cleanup reads; it is validated against the
+# pull request's state and head through the repository API before any mutation.
+run-name: "Pull request #${{ github.event.pull_request.number }} closed"
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hand off to trusted preview cleanup
+        run: echo "Cleanup Documentation PR Preview removes this pull request's preview from main."

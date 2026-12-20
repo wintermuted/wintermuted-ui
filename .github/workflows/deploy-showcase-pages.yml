@@ -44,6 +44,7 @@ on:
       - "package*.json"
       - ".github/workflows/deploy-showcase-pages.yml"
       - ".github/workflows/cleanup-showcase-preview.yml"
+      - ".github/workflows/pull-request-closed.yml"
   pull_request:
     branches:
       - main
@@ -81,6 +82,7 @@ on:
       - "package*.json"
       - ".github/workflows/deploy-showcase-pages.yml"
       - ".github/workflows/cleanup-showcase-preview.yml"
+      - ".github/workflows/pull-request-closed.yml"
   workflow_dispatch:
   workflow_run:
     workflows: ["Auto Release"]

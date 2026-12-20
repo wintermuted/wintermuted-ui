@@ -2,9 +2,11 @@ name: Cleanup Documentation PR Preview
 
 on:
   # Trusted default-branch workflow only; never execute pull-request contents.
-  pull_request_target:
-    types: [closed]
-    branches: [main]
+  # GitHub blocks pull_request_target in public repositories by default, so the
+  # unprivileged "Pull Request Closed" relay reports closed pull requests.
+  workflow_run:
+    workflows: ["Pull Request Closed"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr_number:
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   cleanup:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -35,8 +37,9 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const input = context.eventName === 'pull_request_target'
-              ? String(context.payload.pull_request.number)
+            const relay = context.eventName === 'workflow_run' ? context.payload.workflow_run : undefined;
+            const input = relay
+              ? /^Pull request #(\S+) closed$/.exec(relay.display_title ?? '')?.[1] ?? ''
               : context.payload.inputs.pr_number;
             const number = Number(input);
             if (!/^[1-9]\d*$/.test(input) || !Number.isSafeInteger(number)) {
@@ -49,6 +52,10 @@ jobs:
             if (pull.state !== 'closed') {
               core.info(`PR #${number} is open; leaving its preview untouched.`);
               return;
+            }
+            // The relay's run name is untrusted; GitHub sets its head commit and repository.
+            if (relay && (pull.head.sha !== relay.head_sha || pull.head.repo?.full_name !== relay.head_repository?.full_name)) {
+              throw new Error(`Relay run for ${relay.head_sha} does not match the head of PR #${number}`);
             }
             core.setOutput('pr_number', String(number));
 
