@@ -2,7 +2,7 @@
 
 # Toast
 
-Documentation: source. Source revision: `2fbc889edcbcfedc4e2ebdc8bb7c5b9d56a2da32`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `147294dd636fbd42f70f50ebbb0a653b2794d7cb`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -80,9 +80,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/2fbc889edcbcfedc4e2ebdc8bb7c5b9d56a2da32/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/2fbc889edcbcfedc4e2ebdc8bb7c5b9d56a2da32/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/147294dd636fbd42f70f50ebbb0a653b2794d7cb/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
