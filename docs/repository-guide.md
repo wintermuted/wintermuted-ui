@@ -244,7 +244,7 @@ records the standard's adoption. Any failing layer fails CI.
 | Layer | What CI checks | Where | Workflow |
 | --- | --- | --- | --- |
 | Static JSX lint | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility) | Lint: `npm run test:lint-a11y`, `npm run lint:a11y` |
-| Storybook | Keyboard interactions and axe scans of the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks), in light and dark themes | `packages/storybook/tests` | React package compatibility: `npm run test:storybook` |
+| Storybook | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks) | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan | React package compatibility: `npm run test:storybook` |
 | Showcase pages | axe scans of selected showcase pages and sections across themes, viewports and, for overlays, Chromium, Firefox and WebKit | `browser-tests/*.test.js`, using `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:browser` |
 | Behavior | Accessible names, keyboard behavior and native state in source tests for each React component | `tests/react/*.test.js` | React package compatibility |
 | Visual | Reviewed screenshot baselines of selected stories | `packages/storybook/visual` | React package compatibility: `npm run test:visual` |
@@ -255,6 +255,15 @@ leaves off by default. axe-core has no `wcag22a` rules.
 `tests/storybook-accessibility.test.js` fails if the page and Storybook policies
 differ. Violations fail the check; results axe marks incomplete are logged for
 manual review, not counted as passes.
+
+**Storybook layer.** The standard's Storybook layer is met by the Playwright
+axe run over every built story, not by the a11y addon's `test: 'error'`
+setting. `packages/storybook/tests/every-story.test.mjs` reads every story
+from the built `index.json`, waits for each render, play function and addon
+check to finish, and scans it in light and dark themes; a story that pins its
+own theme is scanned in that theme. Any violation fails the React package
+compatibility workflow. The a11y addon's panel stays available to authors in the
+Storybook UI with its default rules; it is a development aid, not the gate.
 
 **Not checked automatically.** Screen reader output, keyboard use outside the
 scripted paths, 200% zoom, Windows contrast themes and usability need a person.
@@ -273,10 +282,11 @@ reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
   this policy found violations on 33 pages that have no browser test: overflowing
   code samples that keyboard users can't scroll, light-theme warning text and
   other text below 4.5:1 contrast, unlabeled slider demos, and a few smaller
-  name, structure and target-size problems. Issues labeled `accessibility`
-  track them.
-- The Storybook gate scans the stories listed in its coverage tables, not every
-  story; a new story is checked once a case for it is added.
+  name, structure and target-size problems. Follow-up issues track them.
+- In the dark theme, an unstyled native `<button>` gets the browser's dark
+  button background with inherited text color, about 4:1 contrast. Use
+  `Button` or `.wm-btn` for actions; stories and examples should not use bare
+  buttons.
 - Static lint runs only on JSX. The showcase's HTML pages rely on the page scans.
 
 ## Static accessibility

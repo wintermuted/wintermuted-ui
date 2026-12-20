@@ -14,8 +14,9 @@ JSX lint, rendered Storybook keyboard and axe checks, native browser tests with
 axe scans of showcase pages, and reviewed visual baselines. It did not name a
 conformance target, and the 27 `jsx-a11y` error rules lived only in this
 repository's `.oxlintrc.json`, so other wintermuted repositories could not share
-them. Storybook scans selected the WCAG 2.2 AA tags, but most showcase page scans
-stopped at WCAG 2.1 AA.
+them. Storybook scans selected the WCAG 2.2 AA tags but covered only the stories
+listed in their coverage tables, and most showcase page scans stopped at WCAG
+2.1 AA.
 
 The [wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md)
 now sets one target and one shared lint rule set for every wintermuted
@@ -39,6 +40,10 @@ We will run every axe scan, in Storybook and in browser tests, with the tags
 `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `wcag22aa`, and explicitly enable
 `target-size`, which the pinned axe release leaves off by default.
 
+We will meet the standard's Storybook layer with a Playwright axe scan of every
+story in the built Storybook index, in light and dark themes, that fails CI on
+any violation. The curated keyboard and state cases stay in place on top of it.
+
 ## Alternatives considered
 
 - Keep the rule list only in `.oxlintrc.json`: rejected because the shared copy
@@ -47,6 +52,10 @@ We will run every axe scan, in Storybook and in browser tests, with the tags
   describe this repository's components.
 - Keep WCAG 2.1 AA for page scans: rejected because the standard targets 2.2 and
   the Storybook gate already does.
+- Set the a11y addon's `test` parameter to `error` and run stories through the
+  Storybook test runner: rejected because it adds a second runner and policy
+  for the same check. The Playwright scan already covers every story with the
+  shared policy and fails CI on violations.
 
 ## Consequences
 
@@ -54,6 +63,8 @@ Updating the rule list means copying the new corpo file unchanged; the lint
 configuration test fails if a local entry adds or weakens a rule. Nx caches the
 `lint:a11y` targets on both config files. Page scans now check target size, so
 new controls must meet the 24 by 24 CSS pixel minimum or one of its exceptions.
+A new story is scanned as soon as it is built, so it must pass in both themes
+before it merges.
 Passing the automated checks still isn't proof of accessibility; the manual
 checks in the standard remain required before a public release.
 
