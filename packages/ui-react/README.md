@@ -926,7 +926,7 @@ native reset alone does not reset the application's state. Uncontrolled controls
 reset to their native defaults without a form framework.
 
 ```tsx
-import { Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@wintermuted/ui-react";
+import { Button, Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@wintermuted/ui-react";
 
 <form>
   <FieldGroup label="Notes" hint="Add context."><Textarea name="notes" rows={4} /></FieldGroup>
@@ -938,7 +938,7 @@ import { Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@win
   </FieldGroup>
   <Switch label="Email notifications" name="notify" defaultChecked />
   <FieldGroup label="Volume"><Slider name="volume" min={0} max={100} step={5} defaultValue={25} /></FieldGroup>
-  <button type="reset">Reset preferences</button>
+  <Button type="reset" variant="secondary">Reset preferences</Button>
 </form>;
 ```
 
@@ -967,7 +967,7 @@ Inventory composition CSS were not transferred.
 | FilterPanel | `FilterPanel` with staged slots/labels and canonical responsive CSS | Replace staging import in `libs/feature-inventory/src/lib/filter-panel.tsx`; retain local search/filter/summary content, labels, icons and composition classes. |
 
 ```tsx
-import { Alert, Breadcrumbs, FilterPanel, PageHeader, PreviewImage, Spinner } from "@wintermuted/ui-react";
+import { Alert, Breadcrumbs, Button, FilterPanel, PageHeader, PreviewImage, Spinner } from "@wintermuted/ui-react";
 
 <Breadcrumbs label="Document trail" items={[
   { id: "library", label: "Library", href: "/library" },
@@ -977,7 +977,7 @@ import { Alert, Breadcrumbs, FilterPanel, PageHeader, PreviewImage, Spinner } fr
 <PreviewImage src={null} alt="Document cover" fallbackLabel="Cover unavailable" fallback="No cover" />;
 <Spinner label="Reading documents" />;
 <Alert role="status" tone="neutral" className="wm-empty-state"><p>Reading documents</p></Alert>;
-<Alert role="alert" tone="danger"><h2>Connection lost</h2><p>Cannot read documents.</p><button>Retry</button></Alert>;
+<Alert role="alert" tone="danger"><h2>Connection lost</h2><p>Cannot read documents.</p><Button variant="secondary">Retry</Button></Alert>;
 <FilterPanel
   labels={{ toggle: "Refine", panel: "Document filters", title: "Refine documents",
     dismiss: "Dismiss refinement", close: "Close refinement" }}
