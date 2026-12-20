@@ -24,7 +24,11 @@ export interface Primitive<Default extends React.ElementType> {
 
 /** Props for `Button`. Other props go to the native `button`. */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** The button's visual style. Defaults to `primary`. */
+  /**
+   * The button's visual style. Defaults to `primary`.
+   *
+   * @default "primary"
+   */
   variant?: "primary" | "secondary" | "ghost" | "danger" | "success" | "warning" | "link";
   /** The button's size. `sm` is the compact size; leave it out for the regular size. */
   size?: "sm";
@@ -246,6 +250,8 @@ export interface FieldGroupProps extends Omit<React.HTMLAttributes<HTMLDivElemen
    * - `control`: a `label` element for the control.
    * - `group`: a plain element that names the control with `aria-labelledby`, for groups such as
    *   radio buttons.
+   *
+   * @default "control"
    */
   labelMode?: "control" | "group";
   /** The single form control the group labels and describes. */
@@ -379,11 +385,17 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
   onClose: () => void;
   /** The dialog's title, shown in its header and used as its accessible name. */
   title: React.ReactNode;
-  /** The `id` of the title heading. Defaults to a generated unique ID. */
+  /**
+   * The `id` of the title heading. Defaults to a generated unique ID.
+   *
+   * @default Generated unique heading ID
+   */
   titleId?: string;
   /**
    * The action shown at the end of the header. Defaults to an accessible Close button that calls
    * `onClose`. Pass `null` for no action.
+   *
+   * @default Accessible Close button wired to onClose
    */
   closeAction?: React.ReactNode;
   /** Native attributes for the existing body slot; className is additive. */
@@ -394,7 +406,11 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
 export interface DrawerProps extends Omit<DialogProps, "closeAction" | "bodyProps"> {
   /** The text of the default close button. */
   closeLabel: string;
-  /** The side the drawer opens from, following the text direction. Defaults to `end`. */
+  /**
+   * The side the drawer opens from, following the text direction. Defaults to `end`.
+   *
+   * @default "end"
+   */
   placement?: "start" | "end";
   /** Named visible action wired to onClose; otherwise closeLabel renders a Button. */
   closeAction?: React.ReactElement;
@@ -770,9 +786,15 @@ export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>,
   /**
    * The number of consecutive page buttons shown around the current page, from `1` to `9`.
    * Defaults to `5`. The first and last pages are shown as well.
+   *
+   * @default 5
    */
   windowSize?: number;
-  /** Whether every button is disabled. Defaults to `false`. */
+  /**
+   * Whether every button is disabled. Defaults to `false`.
+   *
+   * @default false
+   */
   disabled?: boolean;
 }
 
