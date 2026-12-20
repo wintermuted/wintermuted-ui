@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{n as t}from"./jsx-runtime-C3cWAN_r.js";import{t as n}from"./utils-BhZXO4KH.js";var r=e(t(),1);function i(e,t){return(0,r.forwardRef)(function({as:i=e,className:a,...o},s){return(0,r.createElement)(i,{...o,ref:s,className:n(t,a)})})}export{i as t};
