@@ -2,7 +2,7 @@
 
 # FilterPanel
 
-Documentation: source. Source revision: `96f8f80686c348935f5fa37134edc5ec5a0d8aad`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `3b25451cd6393a153b3384ce5f80462490f72ac7`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -89,9 +89,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/96f8f80686c348935f5fa37134edc5ec5a0d8aad/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/3b25451cd6393a153b3384ce5f80462490f72ac7/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/96f8f80686c348935f5fa37134edc5ec5a0d8aad/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/3b25451cd6393a153b3384ce5f80462490f72ac7/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
