@@ -31,7 +31,7 @@
     "prismjs": "1.29.x"
   },
   "devDependencies": {
-    "prismjs": "~1.29.0"
+    "prismjs": "~1.30.0"
   },
   "nx": {
     "name": "ui-prism",
