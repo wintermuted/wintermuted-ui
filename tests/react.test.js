@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { React, h, dom, render, screen, fireEvent, act, userEvent, theme, setSystemTheme } from "./react/setup.js";
 
 const ui = await import("@wintermuted/ui-react");
@@ -206,4 +208,24 @@ test("Progress clamps range and feedback has accessible names", () => {
   assert.equal(screen.getByRole("progressbar", { name: "Refresh" }).value, 100);
   assert.equal(screen.getByRole("status").textContent, "Fetching arrivals");
   assert.equal(screen.getByRole("alert").textContent, "Request failed");
+});
+
+test("shared setup compares DOM nodes by identity and reports compact labels", () => {
+  const first = document.createElement("button");
+  const twin = document.createElement("button");
+  assert.equal(first, first);
+  assert.notEqual(first, twin);
+  assert.deepEqual([first, { node: twin }], [first, { node: twin }]);
+  assert.notDeepEqual([first], [twin]);
+  assert.throws(() => assert.equal(first, twin), (error) =>
+    error.message.length < 500 && /DOM node #\d+: <button><\/button>/.test(error.message));
+});
+
+test("aggregated test modules registered late still use the open shared window", () => {
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const fixture = fileURLToPath(new URL("./fixtures/react-late-registration.mjs", import.meta.url));
+  const result = spawnSync(process.execPath, ["--test-reporter=tap", fixture], { encoding: "utf8", env });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /^# pass 2$/m);
 });

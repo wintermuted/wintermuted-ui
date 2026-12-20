@@ -239,6 +239,8 @@ If upload or Pages publication fails after npm/Git finalization, inspect the exi
 For failed closed-PR preview cleanup, first ensure the default-branch cleanup
 workflow fix is on `main`. Do not rerun an old `pull_request` cleanup run:
 its PR ref remains disallowed by the protected `github-pages` environment.
+Runs that ended in `startup_failure` from the retired `pull_request_target`
+trigger cannot be rerun either.
 Dispatch cleanup on `main` with the closed PR number instead:
 
 ```powershell

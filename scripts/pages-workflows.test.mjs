@@ -276,21 +276,32 @@ test("cleanup limits Pages and OIDC permissions to the publication job", () => {
   assert.ok(publishJob.indexOf("actions/configure-pages@v5") < publishJob.indexOf("actions/deploy-pages@v4"));
 });
 
-test("cleanup uses only trusted close events or default-branch dispatches and gates mutation", () => {
-  assert.match(cleanup, /pull_request_target:\n    types: \[closed\]\n    branches: \[main\]/);
+test("cleanup uses only trusted relay completions or default-branch dispatches and gates mutation", () => {
+  assert.match(cleanup, /workflow_run:\n    workflows: \["Pull Request Closed"\]\n    types: \[completed\]\n  workflow_dispatch:/);
   assert.match(cleanup, /workflow_dispatch:\n    inputs:\n      pr_number:/);
-  assert.doesNotMatch(cleanup, /^  pull_request:/m);
-  assert.match(cleanup, /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)$/m);
+  assert.doesNotMatch(cleanup, /^  pull_request(_target)?:/m);
+  assert.match(cleanup, /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\) && \(github.event_name == 'workflow_dispatch' \|\| \(github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository\)\)$/m);
   assert.match(cleanup, /uses: actions\/checkout@v4\n        with:\n          ref: \$\{\{ github.event.repository.default_branch \}\}/);
   for (const name of ["Checkout", "Configure git identity", "Remove preview directory from gh-pages"]) {
     const step = cleanup.slice(cleanup.indexOf(`      - name: ${name}\n`)).split("\n      - name: ")[0];
     assert.ok(step.includes("if: steps.validate.outputs.pr_number != ''"), name);
   }
-  assert.doesNotMatch(removalStep, /github\.event\.pull_request|inputs\.pr_number|git push --force/);
+  assert.doesNotMatch(removalStep, /github\.event\.(pull_request|workflow_run)|inputs\.pr_number|git push --force/);
   assert.match(removalStep, /PR_NUMBER: \$\{\{ steps.validate.outputs.pr_number \}\}/);
   assert.doesNotMatch(cleanupScript, /\$\{\{/);
   assert.doesNotMatch(cleanup, /pull_request\.head|head_ref|npm |download-artifact|actions: write/);
   assert.ok(cleanup.indexOf("Verify closed pull request") < cleanup.indexOf("      - name: Checkout"));
+});
+
+test("the close relay is unprivileged and only names the closed pull request", () => {
+  const relay = readWorkflow("pull-request-closed");
+  assert.match(relay, /^name: Pull Request Closed$/m);
+  assert.match(relay, /^run-name: "Pull request #\$\{\{ github\.event\.pull_request\.number \}\} closed"$/m);
+  assert.match(relay, /^on:\n  pull_request:\n    types: \[closed\]\n    branches: \[main\]\n\n/m);
+  assert.match(relay, /^permissions: \{\}$/m);
+  const steps = relay.slice(relay.indexOf("    steps:\n"));
+  assert.doesNotMatch(steps, /uses:|\$\{\{|secrets\./);
+  assert.doesNotMatch(relay.replace(/^\s*#.*\n/gm, ""), /pull_request_target|workflow_run|actions\/checkout|upload-artifact/);
 });
 
 test("cleanup validates numbers before API access and leaves open PRs untouched", async () => {
@@ -315,16 +326,44 @@ test("cleanup validates numbers before API access and leaves open PRs untouched"
     assert.deepEqual(outputs, state === "closed" ? [["pr_number", "7"]] : []);
     if (state === "open") assert.match(messages[0], /leaving its preview untouched/);
   }
+  const relay = (overrides = {}) => ({
+    event: "pull_request",
+    display_title: "Pull request #7 closed",
+    head_sha: "abc123",
+    head_repository: { full_name: "owner/repo" },
+    ...overrides,
+  });
+  const closedPull = { state: "closed", merged: true, head: { sha: "abc123", repo: { full_name: "owner/repo" } } };
   const eventOutputs = [];
   await validate(
     { rest: { pulls: { get: async ({ pull_number }) => {
       assert.equal(pull_number, 7);
-      return { data: { state: "closed", merged: true } };
+      return { data: closedPull };
     } } } },
-    { eventName: "pull_request_target", repo: {}, payload: { pull_request: { number: 7, head: { ref: "untrusted" } } } },
+    { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay() } },
     { setOutput: (...args) => eventOutputs.push(args) },
   );
   assert.deepEqual(eventOutputs, [["pr_number", "7"]]);
+  for (const display_title of ["Pull request #0 closed", "Pull request #7; echo unsafe closed", "Pull request #7 reopened", "Cleanup"]) {
+    await assert.rejects(validate(
+      { rest: { pulls: { get: () => assert.fail("Invalid relay title reached the API") } } },
+      { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay({ display_title }) } }, {},
+    ), /positive safe integer/);
+  }
+  for (const spoofed of [{ head_sha: "other" }, { head_repository: { full_name: "fork/repo" } }]) {
+    await assert.rejects(validate(
+      { rest: { pulls: { get: async () => ({ data: closedPull }) } } },
+      { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay(spoofed) } },
+      { setOutput: () => assert.fail("A relay for another head authorized cleanup") },
+    ), /does not match the head of PR #7/);
+  }
+  const reopened = [];
+  await validate(
+    { rest: { pulls: { get: async () => ({ data: { ...closedPull, state: "open", head: { sha: "newer" } } }) } } },
+    { eventName: "workflow_run", repo: {}, payload: { workflow_run: relay() } },
+    { setOutput: () => assert.fail("A reopened PR lost its preview"), info: (message) => reopened.push(message) },
+  );
+  assert.match(reopened[0], /leaving its preview untouched/);
   await assert.rejects(validate(
     { rest: { pulls: { get: async () => { throw new Error("API unavailable"); } } } },
     { payload: { inputs: { pr_number: "7" } } },
