@@ -35,6 +35,7 @@ or [React architecture](packages/ui-react/docs/architecture.md) for implementati
 - Put each main-entry React component in `src/components/*.tsx`, shared interfaces in `src/interfaces.ts`, and only re-exports in `src/index.tsx`. Internal modules import dependencies directly, not through the barrel.
 - Publish compiled JavaScript and generated `.d.ts` declarations, never TypeScript sources or peers bundled into npm ESM. Runtime standalone bundles intentionally include vendors and license notices. Do not edit generated output or restore removed theme React exports; canonical implementations stay in their source packages.
 - Declare dependencies in their owning workspace manifests. Install with `npm ci` at the root; do not create nested lockfiles. Never pack/publish React or runtime adapter source workspaces or bypass their prepack guard.
+- After any `npm install` or dependency change, run `npm run lockfile:normalize` before committing. A private registry mirror can write its own URLs into `package-lock.json`, and CI's `npm run lockfile:check` rejects lockfiles that resolve from anywhere other than the public npm registry.
 
 ## Architecture Decision Records
 
