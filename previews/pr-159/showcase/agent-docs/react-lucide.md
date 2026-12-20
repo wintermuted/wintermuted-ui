@@ -3,7 +3,7 @@
 # `@wintermuted/ui-react-lucide`
 
 Optional React icons, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/65c0019d485891a87a7ad2733828f3891b81d18e/packages/ui-react-lucide/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/42a6f09b5d94347e9d07870b72da7b9cefd65185/packages/ui-react-lucide/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Use this component when React owns the icon's DOM. For plain HTML or explicit
