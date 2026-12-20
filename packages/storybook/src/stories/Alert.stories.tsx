@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Alert } from "@wintermuted/ui-react";
+import { Alert, Button } from "@wintermuted/ui-react";
 
 const meta = {
   title: "Components/Feedback/Alert",
@@ -23,4 +23,4 @@ export const Error: Story = { args: { tone: "danger", role: "alert", children: "
 export const LoadingState: Story = { args: { tone: "neutral", className: "wm-empty-state",
   children: <><span aria-hidden="true">...</span><p>Reading documents</p></> } };
 export const ErrorState: Story = { args: { tone: "danger", role: "alert",
-  children: <><h2>Connection lost</h2><p>Cannot read documents.</p><button type="button">Retry</button></> } };
+  children: <><h2>Connection lost</h2><p>Cannot read documents.</p><Button variant="secondary">Retry</Button></> } };

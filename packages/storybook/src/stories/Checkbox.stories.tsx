@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
-import { Checkbox, FieldGroup, type CheckboxProps } from "@wintermuted/ui-react";
+import { Button, Checkbox, FieldGroup, type CheckboxProps } from "@wintermuted/ui-react";
 
 function Example(args: CheckboxProps) {
   const [, updateArgs] = useArgs<CheckboxProps>();
@@ -23,6 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Disabled: Story = { args: { checked: true, disabled: true } };
 export const Uncontrolled: Story = {
-  render: () => <form><FieldGroup label="Accept terms"><Checkbox name="terms" defaultChecked /></FieldGroup>
-    <button type="reset">Reset preference</button></form>,
+  render: () => <form style={{ display: "grid", gap: "var(--wm-space-3)", justifyItems: "start" }}>
+    <FieldGroup label="Accept terms"><Checkbox name="terms" defaultChecked /></FieldGroup>
+    <Button type="reset" variant="secondary">Reset preference</Button></form>,
 };
