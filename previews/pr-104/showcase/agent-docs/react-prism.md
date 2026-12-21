@@ -3,7 +3,7 @@
 # `@wintermuted/ui-react-prism`
 
 Optional `PrismCodeBlock`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/e41d0ce8736563c6c6a36431002063d0f8f63ae2/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/383f0f12bc109e44015c32553f556d6c85a20a1d/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Use this component for React-owned code blocks: it manages initialization and
@@ -19,7 +19,7 @@ your application entry; neither mode injects it.
 ## External vendor (default)
 
 ```sh
-npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.29.0 @wintermuted/ui-theme react react-dom
+npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.30.0 @wintermuted/ui-theme react react-dom
 ```
 
 ```tsx

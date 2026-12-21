@@ -2,7 +2,7 @@
 
 # Alert
 
-Documentation: source. Source revision: `e41d0ce8736563c6c6a36431002063d0f8f63ae2`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `383f0f12bc109e44015c32553f556d6c85a20a1d`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -78,9 +78,9 @@ Inherited/delegated types: `React.HTMLAttributes<HTMLDivElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/e41d0ce8736563c6c6a36431002063d0f8f63ae2/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/383f0f12bc109e44015c32553f556d6c85a20a1d/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/e41d0ce8736563c6c6a36431002063d0f8f63ae2/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/383f0f12bc109e44015c32553f556d6c85a20a1d/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
