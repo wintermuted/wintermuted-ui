@@ -2,7 +2,7 @@
 
 # Skeleton
 
-Documentation: source. Source revision: `383f0f12bc109e44015c32553f556d6c85a20a1d`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `e5c86836d04725259d25949d6ffdf015cc76733c`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -83,9 +83,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/383f0f12bc109e44015c32553f556d6c85a20a1d/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/e5c86836d04725259d25949d6ffdf015cc76733c/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/383f0f12bc109e44015c32553f556d6c85a20a1d/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/e5c86836d04725259d25949d6ffdf015cc76733c/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
