@@ -21,13 +21,18 @@ function run(...args) {
   return result;
 }
 
+// These fixtures check accessibility only, so the i18n rule's reports on their English text are
+// dropped; tests/lint-i18n.test.js covers that rule.
 async function check(name, source) {
   const file = join(fixtures, `${name}.tsx`);
   await writeFile(file, source);
-  const result = run("-c", join(root, ".oxlintrc.json"), "--format=json", file);
-  const report = JSON.parse(result.stdout);
+  const raw = run("-c", join(root, ".oxlintrc.json"), "--format=json", file);
+  const report = JSON.parse(raw.stdout);
   assert.equal(report.number_of_files, 1, "The fixture must actually be checked");
-  return { result, report };
+  const reported = report.diagnostics.length;
+  report.diagnostics = report.diagnostics.filter(diagnostic => diagnostic.code !== "react(jsx-no-literals)");
+  const onlyI18n = reported > 0 && report.diagnostics.length === 0;
+  return { result: { ...raw, status: onlyI18n ? 0 : raw.status }, report };
 }
 
 test("pinned native rule metadata and effective config keep this an accessibility-only gate", async () => {
@@ -48,7 +53,8 @@ test("pinned native rule metadata and effective config keep this an accessibilit
   const effective = run("-c", join(root, ".oxlintrc.json"), "--print-config");
   assert.equal(effective.status, 0, effective.stderr);
   const printed = JSON.parse(effective.stdout);
-  const enabled = Object.entries(printed.rules).filter(([, value]) => !["off", "allow", 0].includes(severity(value)));
+  const enabled = Object.entries(printed.rules).filter(([, value]) => !["off", "allow", 0].includes(severity(value)))
+    .filter(([name]) => name !== "react/jsx-no-literals");
   assert.equal(enabled.length, Object.keys(shared.rules).length);
   assert.ok(enabled.every(([name]) => name.startsWith("jsx_a11y/")));
   const [, label] = printed.rules["jsx_a11y/label-has-associated-control"];
@@ -175,7 +181,7 @@ test("all JSX-owning workspaces and CI use the same uncircumvented config", asyn
     assert.ok(rootManifest.scripts["lint:a11y"].includes(name));
   }
   const nx = JSON.parse(await readFile(join(root, "nx.json"), "utf8"));
-  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json"]) {
+  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json", ".oxlintrc.i18n.json"]) {
     assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes(`{workspaceRoot}/${input}`), input);
   }
   for (const [name, tag] of Object.entries(config.settings["jsx-a11y"].components)) {
