@@ -29,7 +29,11 @@ export function resolveLocale(locale?: string): string | undefined {
 }
 
 /**
- * Formats a number for display in a locale, keeping every significant fraction digit.
+ * Formats a number for display in a locale, keeping every significant digit.
+ *
+ * It keeps the digits of the shortest representation that reads back as the same number, as
+ * `String(value)` does. Nonzero values smaller than 1e-6 use the locale's scientific notation, so a
+ * tiny value never displays as 0.
  *
  * @param value - The number to format.
  * @param locale - The BCP 47 locale. Defaults to the document's `lang`; see {@link resolveLocale}.
@@ -38,5 +42,12 @@ export function resolveLocale(locale?: string): string | undefined {
  * @throws `RangeError` if `locale` isn't a valid language tag.
  */
 export function formatNumber(value: number, locale?: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(resolveLocale(locale), { maximumFractionDigits: 20, ...options }).format(value);
+  if (!Number.isFinite(value)) return new Intl.NumberFormat(resolveLocale(locale), options).format(value);
+  const significant = value.toExponential().split("e")[0].replace(/[^0-9]/g, "").length;
+  const tiny = value !== 0 && Math.abs(value) < 1e-6;
+  return new Intl.NumberFormat(resolveLocale(locale), {
+    maximumSignificantDigits: significant,
+    ...(tiny ? { notation: "scientific" as const } : {}),
+    ...options,
+  }).format(value);
 }
