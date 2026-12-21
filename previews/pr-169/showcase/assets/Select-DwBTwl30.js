@@ -1,0 +1,1 @@
+import{t as e}from"./primitive-Dl42ppOC.js";var t=e(`select`,`wm-select`);export{t};
