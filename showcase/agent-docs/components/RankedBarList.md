@@ -2,7 +2,7 @@
 
 # RankedBarList
 
-Documentation: source. Source revision: `21b7873f4b597778b8188bf90514237f0b541ba8`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d884031a21f2832aba262aa8fa255f470ed91a92`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -86,9 +86,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d884031a21f2832aba262aa8fa255f470ed91a92/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d884031a21f2832aba262aa8fa255f470ed91a92/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
