@@ -14,7 +14,7 @@ examples below describe intended use after publication.
 ## npm / ESM
 
 ```sh
-npm install @wintermuted/ui-prism @wintermuted/ui-theme prismjs@~1.29.0
+npm install @wintermuted/ui-prism @wintermuted/ui-theme prismjs@~1.30.0
 ```
 
 ```js
@@ -42,8 +42,9 @@ try {
 </article>
 ```
 
-The required peer is Prism **1.29.x**, interoperated through its CommonJS default
-export. `@types/prismjs` is a package dependency because the public `Grammar`
+The required peer is Prism **1.29.x or 1.30.x**; use 1.30.x, which fixes a
+DOM-clobbering vulnerability in 1.29.x. The peer is interoperated through its
+CommonJS default export. `@types/prismjs` is a package dependency because the public `Grammar`
 type references its declarations. Importing this package is safe without
 `window` or `document`. The first
 `initPrism()` explicitly loads the peer and local grammars and switches upstream

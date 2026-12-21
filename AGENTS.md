@@ -88,6 +88,17 @@ This repository documents its TypeScript code with JSDoc comments, following the
 - When the task is to add doc comments to existing code, change comments only: no code changes, renames or formatting changes. Mention any bugs you find in the pull request description instead of fixing them.
 - Check the files you changed with `npx oxlint -c .oxlintrc.jsdoc.json -A all <path>`, or `npx eslint -c eslint.jsdoc.config.js <path>` in repositories that lint with ESLint, and add any missing comments it reports.
 
+## Accessibility
+
+This repo follows the wintermuted accessibility standard: WCAG 2.2 Level AA, described in `accessibility/STANDARD.md` in wintermuted/corpo.
+
+- Keep the shared accessibility lint config (`.oxlintrc.a11y.json`, or `eslint.a11y.config.js` in ESLint repos) identical to the corpo copy. Put repo-specific component mappings and rule options in this repo's own lint config.
+- Don't turn off a jsx-a11y rule, a Storybook a11y test or an axe rule to make CI pass. Fix the barrier, or scope the exclusion as narrowly as possible with a reason and a link to an issue labeled `accessibility`.
+- Give every new page a Playwright axe check. Where this repo has Storybook, give every new component a story so the a11y addon tests it.
+- Passing the automated checks doesn't prove a page is accessible. Before a public release, still check keyboard-only use, a screen reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
+
+The [accessibility coverage](docs/repository-guide.md#accessibility) lists what CI checks here, what it doesn't, and the known gaps.
+
 ## Focused validation
 
 Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
@@ -95,7 +106,7 @@ check covering the change; source tests do not require a package build.
 
 CI's Lint workflow preserves Stylelint and separately runs the pinned native
 Oxlint `jsx-a11y` gate through `npm run lint:a11y`. Keep the explicit error rule
-set and semantic wrapper mappings in `.oxlintrc.json`; do not enable unrelated
+set from the shared `.oxlintrc.a11y.json` and the semantic wrapper mappings in `.oxlintrc.json`; do not enable unrelated
 default categories, add ESLint, or map compound controls to fictitious DOM
 elements. Core React, the select adapter, showcase React examples, and Storybook
 TSX (including preview/decorators) are covered by cache-aware Nx targets.

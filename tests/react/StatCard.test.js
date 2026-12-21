@@ -8,7 +8,7 @@ test("StatCard retains zero values and composes compact dashboard content", () =
     h(RankedBarList, { label: "Departments", maximum: 10, items: [], empty: "No departments" })));
   assert.equal(screen.getByRole("article").firstChild.textContent, "Orders");
   assert.ok(screen.getByText("0"));
-  assert.ok(screen.getByRole("list", { name: "Departments" }));
+  assert.ok(screen.getByRole("group", { name: "Departments" }));
   assert.match(screen.getByRole("article").className, /wm-stat-card-success/);
   view.rerender(h(StatCard, { label: "Orders", value: 12 }));
   assert.equal(screen.getByRole("article").firstChild.textContent, "12");

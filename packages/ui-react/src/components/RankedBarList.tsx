@@ -5,8 +5,9 @@ import type { RankedBarListProps } from "../interfaces.js";
 /**
  * Shows a list of items, each with a horizontal bar sized by its value relative to `maximum`.
  *
- * Items are shown in the order given. Throws a `RangeError` when `maximum` or a value is negative
- * or not finite, or when `minimumWidthPercent` is outside `0` to `100`.
+ * Items are shown in the order given. With no items, it shows `empty` in a group named by `label`
+ * rather than an empty list. Throws a `RangeError` when `maximum` or a value is negative or not
+ * finite, or when `minimumWidthPercent` is outside `0` to `100`.
  */
 export function RankedBarList({
   items,
@@ -31,7 +32,7 @@ export function RankedBarList({
     throw new RangeError("RankedBarList values must be finite and nonnegative.");
   }
   return (
-    <div className="wm-ranked-list" role="list" aria-label={label}>
+    <div className="wm-ranked-list" role={items.length === 0 ? "group" : "list"} aria-label={label}>
       {heading && <p className="wm-ranked-heading">{heading}</p>}
       {items.length === 0 ? (
         <p className="wm-ranked-empty">{empty}</p>

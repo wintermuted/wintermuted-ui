@@ -31,6 +31,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Install packages and choose external or bundled integration modes | [Package usage](repository-guide.md#package-usage) |
 | Set up the monorepo, showcase, Storybook and Copilot app | [Repository setup](repository-guide.md#setup) |
 | Run focused behavior checks or inspect Nx tasks | [Tasks and validation](repository-guide.md#nx-tasks) |
+| Understand the accessibility target, what CI checks and the known gaps | [Accessibility](repository-guide.md#accessibility) |
 | Understand static JSX accessibility scope and exceptions | [Static accessibility](repository-guide.md#static-accessibility) |
 | Link the theme into a local consumer | [Local consumer linking](repository-guide.md#local-consumer-linking) |
 | Understand production, preview and cleanup deployments | [Pages deployments](repository-guide.md#pages-deployments) |

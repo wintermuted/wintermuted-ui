@@ -43,6 +43,8 @@ and human review; component changes must preserve native semantics.
 
 ## Evidence and references
 
+- [Wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md),
+  which these layers check; [ADR 0018](0018-adopt-wintermuted-accessibility-standard.md) records its adoption
 - [Keyboard and accessibility gate](https://github.com/wintermuted/wintermuted-ui/commit/537aeb4cc62ebde8bd24db27c506a0cc87ac1fea)
 - [Deterministic visual coverage](https://github.com/wintermuted/wintermuted-ui/commit/c273160541fc560350ae2c8e993b081dd1766658)
 - [Static accessibility gate](https://github.com/wintermuted/wintermuted-ui/commit/36757ec6046c3da65cf46f85d2820bd9a1369a43)
