@@ -5,7 +5,7 @@
 Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select
@@ -37,6 +37,16 @@ The adapter provides a stable generated instance ID, the `wm-search-select` clas
 and CSS-variable styles that follow Wintermuted theme changes, including open
 menus. Consumer `styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
+
+### Translated text
+
+The adapter adds no text of its own, but react-select has English defaults:
+the "Select..." placeholder, "No options", "Loading...", its screen-reader live
+messages and each value's "Remove" button name. Pass translated
+`placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
+`screenReaderStatus`, and a `components.MultiValueRemove` with a translated
+`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+set react-select's `isRtl` as well so its menu and keyboard handling match.
 
 ## Unified reference pilot
 

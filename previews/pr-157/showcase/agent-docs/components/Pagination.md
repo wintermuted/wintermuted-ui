@@ -2,7 +2,7 @@
 
 # Pagination
 
-Documentation: source. Source revision: `fc590e2d966b4ac6338903f2056c9d265251c25f`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -56,7 +56,7 @@ export default function PaginationExample() {
 
 ## API
 
-One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements.
+One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Optional `locale` writes page numbers in that locale's digits (ungrouped), defaulting to the document's `lang`. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -71,6 +71,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>pageLabel</code> | <code>(page: number, current: boolean) =&gt; string</code> (callback) | Yes | Unknown (not documented) |
 | <code>windowSize</code> | <code>number</code> | No | 5 |
 | <code>disabled</code> | <code>boolean</code> | No | false |
+| <code>locale</code> | <code>string</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
@@ -78,9 +79,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLElement>, "children" |
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -88,7 +89,7 @@ Load tokens.css and pagination.css; no button, nav or base stylesheet dependency
 
 ## Keyboard and accessibility
 
-Supply label, previousLabel, nextLabel and pageLabel(page, current) in the application's locale. Include the visible page number in its accessible label. Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not intercept arrow keys. The current button stays focusable, but activation is a no-op. Stable page keys preserve a surviving button's focus after updates. Boundary buttons and all caller-disabled buttons are natively disabled. Ellipses and direction-aware chevrons are decorative. RTL inherits or uses dir; chevrons mirror while numeric data stays ascending. Applications own content announcements and any focus move when they remove the entire navigation.
+Supply label, previousLabel, nextLabel and pageLabel(page, current) in the application's locale, and `locale` (or the document's `lang`) for page digits. Include the visible page number in its accessible label. Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not intercept arrow keys. The current button stays focusable, but activation is a no-op. Stable page keys preserve a surviving button's focus after updates. Boundary buttons and all caller-disabled buttons are natively disabled. Ellipses and direction-aware chevrons are decorative. RTL inherits or uses dir; chevrons mirror while numeric data stays ascending. Applications own content announcements and any focus move when they remove the entire navigation.
 
 Supply navigation and page/button labels; own one-based controlled state and count resets. Safe integer counts, zero-page and invalid-state contracts apply. Native buttons, not routing links.
 
@@ -106,4 +107,4 @@ currentPage and totalPages must be safe integers, with totalPages >= 0 and curre
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-pagination--playground) | [First](../../../storybook/?path=/story/components-pagination--first) | [Last](../../../storybook/?path=/story/components-pagination--last) | [OnePage](../../../storybook/?path=/story/components-pagination--one-page) | [ZeroPages](../../../storybook/?path=/story/components-pagination--zero-pages) | [Disabled](../../../storybook/?path=/story/components-pagination--disabled) | [HugeCount](../../../storybook/?path=/story/components-pagination--huge-count) | [RTL](../../../storybook/?path=/story/components-pagination--rtl) | [Compact](../../../storybook/?path=/story/components-pagination--compact) | [Comfortable](../../../storybook/?path=/story/components-pagination--comfortable) | [Narrow](../../../storybook/?path=/story/components-pagination--narrow)
+[Playground](../../../storybook/?path=/story/components-pagination--playground) | [First](../../../storybook/?path=/story/components-pagination--first) | [Last](../../../storybook/?path=/story/components-pagination--last) | [OnePage](../../../storybook/?path=/story/components-pagination--one-page) | [ZeroPages](../../../storybook/?path=/story/components-pagination--zero-pages) | [Disabled](../../../storybook/?path=/story/components-pagination--disabled) | [HugeCount](../../../storybook/?path=/story/components-pagination--huge-count) | [RTL](../../../storybook/?path=/story/components-pagination--rtl) | [ArabicDigits](../../../storybook/?path=/story/components-pagination--arabic-digits) | [Compact](../../../storybook/?path=/story/components-pagination--compact) | [Comfortable](../../../storybook/?path=/story/components-pagination--comfortable) | [Narrow](../../../storybook/?path=/story/components-pagination--narrow)

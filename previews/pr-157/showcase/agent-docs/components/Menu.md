@@ -2,7 +2,7 @@
 
 # Menu
 
-Documentation: source. Source revision: `fc590e2d966b4ac6338903f2056c9d265251c25f`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -64,13 +64,14 @@ export default function DisclosureExample() {
 
 ## API
 
-`label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav.
+`label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`; optional `menuLabel` names the open menu (defaults to a string `label`, otherwise the English default Actions). Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
 | Explicit library prop | Type / callback | Required | Documented default |
 | --- | --- | --- | --- |
 | <code>label</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
+| <code>menuLabel</code> | <code>string</code> | No | Unknown (not documented) |
 | <code>items</code> | <code>MenuItem[]</code> | Yes | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
@@ -79,9 +80,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

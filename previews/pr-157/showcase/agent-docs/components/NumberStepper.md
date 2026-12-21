@@ -2,7 +2,7 @@
 
 # NumberStepper
 
-Documentation: source. Source revision: `fc590e2d966b4ac6338903f2056c9d265251c25f`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -64,7 +64,7 @@ export default function ValueControlsExample() {
 
 ## API
 
-Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right.
+Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`; it keeps every significant digit and uses scientific notation below 1e-6.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -83,14 +83,15 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>decreaseIcon</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
 | <code>increaseIcon</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
 | <code>tooltipPlacement</code> | <code>&quot;above&quot; &#124; &quot;right&quot;</code> | No | Unknown (not documented) |
+| <code>locale</code> | <code>string</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -116,4 +117,4 @@ Requires a finite value within finite bounds and a positive finite step. Invalid
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-numberstepper--playground) | [Fractional](../../../storybook/?path=/story/components-numberstepper--fractional) | [AtMaximum](../../../storybook/?path=/story/components-numberstepper--at-maximum) | [Disabled](../../../storybook/?path=/story/components-numberstepper--disabled)
+[Playground](../../../storybook/?path=/story/components-numberstepper--playground) | [Fractional](../../../storybook/?path=/story/components-numberstepper--fractional) | [AtMaximum](../../../storybook/?path=/story/components-numberstepper--at-maximum) | [Disabled](../../../storybook/?path=/story/components-numberstepper--disabled) | [GermanFormat](../../../storybook/?path=/story/components-numberstepper--german-format)

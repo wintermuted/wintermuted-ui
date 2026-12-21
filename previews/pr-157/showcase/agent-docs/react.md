@@ -4,11 +4,11 @@
 
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -19,7 +19,7 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
-See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/docs/supported-platforms.md)
+See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/docs/supported-platforms.md)
 for exact peer ranges, native Dialog/Popover prerequisites, tested toolchains,
 SSR/CSP and storage-failure recovery. Source guidance is not npm release evidence.
 
@@ -37,7 +37,7 @@ cleanup without requiring core `ui-react` or its ThemeProvider. The six new
 runtime/React-runtime packages are not yet published.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -46,7 +46,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -118,30 +118,30 @@ Switch uses native checkbox checked state, not a separately maintained
 | `Slider` | Native range input and input ref; controlled value/onChange or uncontrolled defaultValue, native min/max/step, disabled, name/form and keyboard behavior. Defaults follow the browser (0-100, midpoint); callbacks receive native events and numeric value is available as event.currentTarget.valueAsNumber. Existing slider CSS's filled track follows the actual native value on input, rerender and uncancelled form reset. Supply FieldGroup or a native label/ARIA name; display formatted values separately. |
 | `RadioGroup` | Native fieldset with role=radiogroup and fieldset ref; required name and readonly options with unique string value and React-node label. Options accept native radio attributes including id, disabled, required, form and callbacks, except type/name/checked/defaultChecked. Optional visible legend via label, or use FieldGroup labelMode=group/ARIA name. Controlled value or uncontrolled defaultValue, onValueChange(value,event), and native bubbling fieldset onChange; native exclusivity, arrow-key behavior, required validation and form reset. Fieldset disabled disables all radios; option disabled disables one. Group descriptions/errors propagate to each radio, merging option descriptions. Applications must use a distinct name for unrelated groups in the same form. |
 | `FieldGroup` | Required `label` and one control element; optional `htmlFor`, `hint`, `error`, `hintId`, `errorId`, `labelMode` (control by default). Control mode associates a native label with the input. Group mode renders a noninteractive label and merges its ID into the child's aria-labelledby; use for RadioGroup, not label-for on a fieldset. Hint and error render independently and simultaneously; both rendered IDs merge with existing aria-describedby. Omitted IDs are generated. Errors set aria-invalid; otherwise the control's value is preserved. Custom controls must forward the supplied ID/ARIA props. Error content can supply alert semantics; no live region is imposed. |
-| `Table` | Native table attributes/ref, optional `responsive` overflow region. Provide a caption or `aria-label`, and native thead/tbody/th scope markup. |
+| `Table` | Native table attributes/ref, optional `responsive` overflow region named by `regionLabel`, then `aria-label`, then the English default Scrollable table. Provide a caption or `aria-label`, and native thead/tbody/th scope markup. |
 | `Spinner` | `label` defaults to Loading; status text stays available with reduced motion. |
 | `Skeleton` | Decorative native span with forwarded ref. Required `width` and `height` accept CSS sizes (numeric values are pixels); `shape` is `"rectangle"` (default) or `"circle"` (use equal dimensions), `animated` defaults true. Supports `id`, `title`, `className`, `style`; explicit dimensions override width/height in style. Always `aria-hidden`, empty and noninteractive: no children, role, live region or focus props. Reduced motion disables the pulse without hiding the static footprint. |
 | `ProgressBar` | Native progress element, numeric `value`/`max` (defaults 0/100), accessible `label` or native label/ARIA association. Values clamp to range; nonfinite inputs or nonpositive max throw. |
 | `Accordion` | Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior. |
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
-| `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`. Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
+| `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`; optional `menuLabel` names the open menu (defaults to a string `label`, otherwise the English default Actions). Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
 | `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
 | `Drawer` | Required controlled `open`, `onClose()`, `title` and `closeLabel`; optional logical `placement="start" \| "end"` (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below. |
 | `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
-| `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
+| `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeLabel` replaces the default button's English text and name (Close, announced as Close dialog). Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
 | `ThemeProvider`, `useTheme`, `ThemeSelect` | See theme preferences below. |
 | `ToggleGroup<Value>` | Controlled `value`, `onChange(value)` and typed `options` with labels, icons, swatches and disabled flags. `appearance`: segmented (default), outline, swatches (separated buttons with round color chips); `orientation`: horizontal or vertical; optional `fullWidth`. Uses canonical toggle-group CSS. |
 | `FacetFilter<Value>` | Supplied `options: {value,label,count,disabled?,hidden?}[]`, `selected`, `onChange(values)`, availability and empty/expansion copy. Separate `reset: {label,count,selected,onSelect}`: `all` is an ordinary value. Callers compute counts and keep selected zero-count options enabled/visible if they should remain removable. |
 | `SortableTableHeader<Key>` | Renders a `th` with `scope="col"` and `aria-sort`; do not nest it in another header. Supply `column`, `label`, `active`, `direction`, independent `onSort(column)`/`onDirection(column)`, `directionLabel` and decorative `directionIcon`. Callers sort the rows. |
 | `StatCard` | `label`, optional `value` (including zero), children, `tone` and `className`. Default uses the existing centered value-first stat card. `variant="compact"` is a label-first, left-aligned metric with value-only tone. |
-| `RankedBarList` | Supplied ordered `items: {id,label,value,valueLabel,color?}[]`, accessible `label`, optional `heading`, `empty`, `maximum`, and `minimumWidthPercent` (default 0). Stable unique IDs required. Widths clamp to 100%; zero maximum gives zero widths. Nonfinite/negative scales or values and minimum widths outside 0-100 throw. Callers rank and format data. |
+| `RankedBarList` | Supplied ordered `items: {id,label,value,valueLabel,color?}[]`, accessible `label`, optional `heading`, `empty`, `maximum`, and `minimumWidthPercent` (default 0). With no items, `empty` is shown in a group named by `label` instead of an empty list. Stable unique IDs required. Widths clamp to 100%; zero maximum gives zero widths. Nonfinite/negative scales or values and minimum widths outside 0-100 throw. Callers rank and format data. |
 | `Toast` | Controlled `open`, supplied `message`, optional action node, `tone` (success default), `onDismiss()` and `dismissLabel`. Hidden notices are hidden and inert; applications own dismissal timers and navigation. |
 | `ColorPicker` | Controlled six-digit hex `value`, labeled `groups`/choices, `onSelect(value,groupId,index)`, `onChange(value)`, optional Enter-only `onCommit(value)`. Required `label`, `inputLabel`, `hexLabel`, `invalidLabel`; optional unique `inputId`, `disabled`, `placement` (above/right), `className`, `triggerClassName`. Supply `draftValue` and `onDraftChange` together to retain unfinished drafts across unmounts. Invalid drafts stay visible with an associated error; valid blur normalizes without firing `onCommit`. Escape, outside click and swatch selection close the popup. |
-| `NumberStepper` | Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. |
-| `LanguageSelector` | Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
+| `NumberStepper` | Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`; it keeps every significant digit and uses scientific notation below 1e-6. |
+| `LanguageSelector` | Supplied `options: {value,label,lang?,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. Each option's `lang` marks its name for pronunciation and `translate="no"`. The popup trigger's accessible name includes the selected label, joined by `formatTriggerLabel(label, selected)` (default `{label}: {selected}`); when the selected option has a `lang`, the name is instead `label` followed by the endonym through `aria-labelledby`, so the endonym keeps its `lang` and `translate="no"`. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
 | `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
-| `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
+| `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Optional `locale` writes page numbers in that locale's digits (ungrouped), defaulting to the document's `lang`. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
 | `FilterPanel` | Required search node, children and `labels: {toggle,panel,title,dismiss,close}`; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality. |
 
@@ -184,7 +184,7 @@ contracts with all explicit TypeScript props, documented `@default` values and
 runnable examples. Unknown defaults are displayed as unknown, not inferred from
 optional props or Storybook args. Inherited native attributes stay linked to
 React/native documentation and installed declarations, not an exhaustive table.
-The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/showcase/README.md#unified-component-references)
+The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/showcase/README.md#unified-component-references)
 describes the generation and extension path.
 
 <!-- reference: CodePreview -->
@@ -267,8 +267,8 @@ and tab stops remain opt-in; ordinary Dialog defaults are unchanged.
 
 Opening moves focus into the native modal; Tab and Shift+Tab wrap inside it.
 Escape requests controlled closure. Supply a title, update open to false in
-onClose, and keep a surviving opener for focus restoration. Name and wire
-custom close actions.
+onClose, and keep a surviving opener for focus restoration. Translate the
+default button with `closeLabel`, or name and wire custom close actions.
 
 #### Limitations
 
@@ -711,7 +711,7 @@ control height/padding/gaps. The layout wraps without changing numeric DOM order
 #### Keyboard and accessibility
 
 Supply label, previousLabel, nextLabel and pageLabel(page, current) in the
-application's locale. Include the visible page number in its accessible label.
+application's locale, and `locale` (or the document's `lang`) for page digits. Include the visible page number in its accessible label.
 Native Tab/Shift+Tab, Enter and Space apply; this is not a tablist and does not
 intercept arrow keys. The current button stays focusable, but activation is a
 no-op. Stable page keys preserve a surviving button's focus after updates.
@@ -741,9 +741,11 @@ Native and dropup treatments preserve visible focus and disabled options.
 
 #### Keyboard and accessibility
 
-Supply a group label and meaningful locale names. Dropup Up/Down and Home/End
-skip disabled options; Escape, Tab, selection and outside click dismiss.
-The trigger name includes the selected option.
+Supply a group label and meaningful locale names, with each option's `lang`
+when its name is in another language. Dropup Up/Down and Home/End skip disabled
+options; Escape, Tab, selection and outside click dismiss. The trigger name
+includes the selected option through `formatTriggerLabel`, or, when that option
+has a `lang`, the label followed by the endonym in its own language.
 
 #### Limitations
 
@@ -845,6 +847,46 @@ CI runs source behavior, generated declarations, native browser interactions and
 against React 18.3 and 19, with TypeScript bundler/NodeNext resolution and no required react-select.
 The React showcase includes all nine controls with neutral invoice/department data.
 
+## Internationalization
+
+The components contain no i18n library and no message catalogs. Applications
+translate text with their own library, such as i18next, and pass the result in.
+The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/docs/adr/0019-library-neutral-internationalization-contract.md).
+
+- **Text:** every visible or announced string is a prop. Most are required.
+  The few built-in strings are English defaults you can replace:
+
+  | Component | Prop | English default |
+  | --- | --- | --- |
+  | `Dialog` | `closeLabel` | Close (announced as Close dialog) |
+  | `Menu` | `menuLabel` | the string `label`, otherwise Actions |
+  | `Spinner` | `label` | Loading |
+  | `Table` | `regionLabel` | `aria-label`, otherwise Scrollable table |
+  | `ThemeSelect` | `label`, `optionLabels` | Appearance; System, Light, Dark |
+  | `LanguageSelector` | `formatTriggerLabel` | `{label}: {selected}`; `{label} {endonym}` when the option has a `lang` |
+
+  `MultiSelect` passes react-select's own text props through: `placeholder`,
+  `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages`, `screenReaderStatus`,
+  and `components.MultiValueRemove` for the Remove label. Supply them all in
+  non-English apps.
+- **Composed text:** callbacks such as `pageLabel(page, current)` and
+  `formatTriggerLabel(label, selected)` let your catalog interpolate whole
+  messages, including plurals, rather than the component joining fragments.
+- **Numbers:** `Pagination` and `NumberStepper` take a BCP 47 `locale` and
+  format with `Intl.NumberFormat`. Without one they use the document's
+  `<html lang>`, then the runtime's default. Server rendering has no document,
+  so pass `locale` explicitly to keep server and client markup identical. Other
+  components show values you have already formatted, such as `valueLabel`.
+- **Language names:** give `LanguageSelector` options a `lang` when the name is
+  written in its own language. The name then gets that `lang` for screen readers
+  and `translate="no"` so page translators leave it as written.
+- **Direction:** set `dir` on `<html>` or a container. Components inherit it;
+  see [Direction and contrast](#direction-and-contrast). Directional icons that
+  the theme draws mirror, and so does the `ActionDisclosure` indicator; other
+  icons you supply are not mirrored for you.
+- **Developer errors:** messages thrown for invalid props, such as `RangeError`,
+  are English diagnostics for developers and are not translated.
+
 ## Popover
 
 Use Popover for a contextual form or richer interactive control, Tooltip for a
@@ -928,7 +970,7 @@ native reset alone does not reset the application's state. Uncontrolled controls
 reset to their native defaults without a form framework.
 
 ```tsx
-import { Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@wintermuted/ui-react";
+import { Button, Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@wintermuted/ui-react";
 
 <form>
   <FieldGroup label="Notes" hint="Add context."><Textarea name="notes" rows={4} /></FieldGroup>
@@ -940,7 +982,7 @@ import { Checkbox, FieldGroup, RadioGroup, Slider, Switch, Textarea } from "@win
   </FieldGroup>
   <Switch label="Email notifications" name="notify" defaultChecked />
   <FieldGroup label="Volume"><Slider name="volume" min={0} max={100} step={5} defaultValue={25} /></FieldGroup>
-  <button type="reset">Reset preferences</button>
+  <Button type="reset" variant="secondary">Reset preferences</Button>
 </form>;
 ```
 
@@ -969,7 +1011,7 @@ Inventory composition CSS were not transferred.
 | FilterPanel | `FilterPanel` with staged slots/labels and canonical responsive CSS | Replace staging import in `libs/feature-inventory/src/lib/filter-panel.tsx`; retain local search/filter/summary content, labels, icons and composition classes. |
 
 ```tsx
-import { Alert, Breadcrumbs, FilterPanel, PageHeader, PreviewImage, Spinner } from "@wintermuted/ui-react";
+import { Alert, Breadcrumbs, Button, FilterPanel, PageHeader, PreviewImage, Spinner } from "@wintermuted/ui-react";
 
 <Breadcrumbs label="Document trail" items={[
   { id: "library", label: "Library", href: "/library" },
@@ -979,7 +1021,7 @@ import { Alert, Breadcrumbs, FilterPanel, PageHeader, PreviewImage, Spinner } fr
 <PreviewImage src={null} alt="Document cover" fallbackLabel="Cover unavailable" fallback="No cover" />;
 <Spinner label="Reading documents" />;
 <Alert role="status" tone="neutral" className="wm-empty-state"><p>Reading documents</p></Alert>;
-<Alert role="alert" tone="danger"><h2>Connection lost</h2><p>Cannot read documents.</p><button>Retry</button></Alert>;
+<Alert role="alert" tone="danger"><h2>Connection lost</h2><p>Cannot read documents.</p><Button variant="secondary">Retry</Button></Alert>;
 <FilterPanel
   labels={{ toggle: "Refine", panel: "Document filters", title: "Refine documents",
     dismiss: "Dismiss refinement", close: "Close refinement" }}
@@ -1070,7 +1112,7 @@ CI generates and checks all public declarations and packed React 18/19 consumers
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/fc590e2d966b4ac6338903f2056c9d265251c25f/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/4e1f4f56789c023d2faaac9fe7c3b4b96466f1c4/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";
@@ -1091,4 +1133,4 @@ The adapter preserves react-select `Props<Option, IsMulti, Group>` inference, op
 
 For client rendering, call `initTheme({ storageKey })` from the React-free `@wintermuted/ui-react/theme` entry before mounting React. For SSR or first paint of server HTML, emit `getThemeScript(storageKey)` in a synchronous inline head script before styles, with the appropriate CSP nonce. The helper safely escapes `<` in serialized keys; never interpolate an unsanitized key into your own script.
 
-Hydration markup should not branch on the client preference on the server; theme-dependent UI should render after mount. Importing the React-free helper on the server is safe. Only `document.documentElement.dataset.theme` and `style.colorScheme` are updated; map styles, tile sources, and application state are unchanged. Use one document-level provider per app. `ThemeSelect` defaults to label Appearance with System, Light, and Dark options and must be inside a provider.
+Hydration markup should not branch on the client preference on the server; theme-dependent UI should render after mount. Importing the React-free helper on the server is safe. Only `document.documentElement.dataset.theme` and `style.colorScheme` are updated; map styles, tile sources, and application state are unchanged. Use one document-level provider per app. `ThemeSelect` defaults to label Appearance with System, Light, and Dark options, which `label` and `optionLabels` replace, and must be inside a provider.
