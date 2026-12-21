@@ -73,8 +73,7 @@
 .wm-gallery-item-caption {
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   padding: 0.4rem 0.6rem;
   font-size: 0.75rem;
   color: var(--wm-color-text);
@@ -235,7 +234,7 @@
 .wm-gallery-lightbox-close {
   position: absolute;
   top: 1.25rem;
-  right: 1.5rem;
+  inset-inline-end: 1.5rem;
   background: none;
   border: none;
   color: #fff;
@@ -288,20 +287,21 @@
 
 .gallery-lightbox-nav-prev,
 .wm-gallery-lightbox-nav-prev {
-  left: 1rem;
+  inset-inline-start: 1rem;
 }
 
 .gallery-lightbox-nav-next,
 .wm-gallery-lightbox-nav-next {
-  right: 1rem;
+  inset-inline-end: 1rem;
 }
 
 .gallery-lightbox-status,
 .wm-gallery-lightbox-status {
   position: absolute;
   bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
   padding: 0.2rem 0.55rem;
   border-radius: var(--wm-radius-pill);
   background: color-mix(in srgb, black 42%, transparent);
@@ -435,6 +435,8 @@
   width: 0.95rem;
   height: 0.95rem;
   border-top: 2px solid currentcolor;
+
+  /* stylelint-disable-next-line property-disallowed-list -- Draws a fixed chevron glyph; the whole glyph mirrors right to left below. */
   border-right: 2px solid currentcolor;
 }
 
@@ -444,6 +446,11 @@
 
 .wm-gallery-lightbox-nav-next .wm-gallery-lightbox-nav-icon {
   transform: translateX(-0.15rem) rotate(45deg);
+}
+
+/* Previous and next swap sides right to left, so their chevrons mirror. */
+.wm-gallery-lightbox-nav-icon:dir(rtl) {
+  scale: -1 1;
 }
 
 .wm-gallery-lightbox-viewer .wm-gallery-lightbox-status {

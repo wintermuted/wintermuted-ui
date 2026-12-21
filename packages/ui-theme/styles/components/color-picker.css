@@ -126,6 +126,8 @@
   top: 50%;
   bottom: auto;
   inset-inline-start: auto;
+
+  /* stylelint-disable-next-line property-disallowed-list -- Explicitly named right placement stays physical in both directions; see the README. */
   left: calc(100% + 0.35rem);
   transform: translateY(-50%);
 }
@@ -155,6 +157,7 @@
   .wm-color-picker-right .wm-color-picker-panel {
     top: auto;
     bottom: calc(100% + 0.3rem);
+    /* stylelint-disable-next-line property-disallowed-list -- Explicitly named right placement stays physical in both directions; see the README. */
     left: auto;
     inset-inline-start: 0;
     transform: none;
