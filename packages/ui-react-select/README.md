@@ -36,6 +36,16 @@ and CSS-variable styles that follow Wintermuted theme changes, including open
 menus. Consumer `styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
 
+### Translated text
+
+The adapter adds no text of its own, but react-select has English defaults:
+the "Select..." placeholder, "No options", "Loading...", its screen-reader live
+messages and each value's "Remove" button name. Pass translated
+`placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
+`screenReaderStatus`, and a `components.MultiValueRemove` with a translated
+`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+set react-select's `isRtl` as well so its menu and keyboard handling match.
+
 ## Unified reference pilot
 
 The showcase's generated MultiSelect reference reuses this contract and the

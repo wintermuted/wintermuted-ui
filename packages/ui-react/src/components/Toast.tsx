@@ -2,6 +2,9 @@ import type { ReactElement } from "react";
 
 import type { ToastProps } from "../interfaces.js";
 
+// A decorative glyph, not text: the button is named by dismissLabel.
+const dismissGlyph = "\u2715";
+
 /**
  * Shows a short status message with an optional action and a dismiss button.
  *
@@ -33,7 +36,7 @@ export function Toast({
         aria-label={dismissLabel}
         onClick={onDismiss}
       >
-        &#x2715;
+        {dismissGlyph}
       </button>
     </div>
   );

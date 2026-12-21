@@ -55,3 +55,15 @@ test("NumberStepper retains integer and fractional step direction and stays with
     view.rerender(h(NumberStepper, { ...props, ...range, value: changed, onChange }));
   }
 });
+
+test("NumberStepper formats the value for its locale, defaulting to the document language", t => {
+  t.after(() => { document.documentElement.lang = ""; });
+  const view = render(h(NumberStepper, { ...props, max: 2000, step: 0.5, value: 1234.5, onChange: () => {}, locale: "de-DE" }));
+  assert.equal(document.querySelector(".wm-stepper-value").textContent, "1.234,5");
+  document.documentElement.lang = "fr";
+  view.rerender(h(NumberStepper, { ...props, max: 2000, step: 0.5, value: 1234.5, onChange: () => {} }));
+  assert.equal(document.querySelector(".wm-stepper-value").textContent, "1\u202f234,5");
+  document.documentElement.lang = "not a tag";
+  view.rerender(h(NumberStepper, { ...props, value: 0.25, onChange: () => {} }));
+  assert.equal(document.querySelector(".wm-stepper-value").textContent.length > 0, true);
+});

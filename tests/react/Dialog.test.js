@@ -141,3 +141,13 @@ test("Dialog allows omitting its close action without removing the heading or Es
   fireEvent(dialog, new Event("cancel", { cancelable: true }));
   assert.equal(onClose.mock.callCount(), 1);
 });
+
+test("Dialog close label replaces the built-in English text and accessible name", () => {
+  const props = { open: true, title: "Réglages", onClose: () => {} };
+  const view = render(h(Dialog, props));
+  assert.ok(screen.getByRole("button", { name: "Close dialog" }));
+  view.rerender(h(Dialog, { ...props, closeLabel: "Fermer" }));
+  const close = screen.getByRole("button", { name: "Fermer" });
+  assert.equal(close.textContent, "Fermer");
+  assert.equal(close.hasAttribute("aria-label"), false);
+});

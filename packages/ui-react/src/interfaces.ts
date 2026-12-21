@@ -177,9 +177,14 @@ export interface ProgressBarProps extends React.ProgressHTMLAttributes<HTMLProgr
 export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
   /**
    * Whether the table scrolls sideways in a focusable region when it is too wide. Defaults to
-   * `false`. The region is named by `aria-label`, or `Scrollable table` when that is left out.
+   * `false`. The region is named by `regionLabel`.
    */
   responsive?: boolean
+  /**
+   * The accessible name of the scrolling region when `responsive` is set. Defaults to
+   * `aria-label`, or `Scrollable table` when that is left out too.
+   */
+  regionLabel?: string
 }
 
 /** The props that `FieldGroup` reads from and sets on its child control. */
@@ -308,6 +313,11 @@ export interface MenuItem {
 export interface MenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** The content of the button that opens the menu. When it is a string, it also names the menu. */
   label: React.ReactNode;
+  /**
+   * The accessible name of the open menu. Defaults to `label` when it is a string, otherwise to
+   * `Actions`.
+   */
+  menuLabel?: string;
   /** The menu items, in the order shown. */
   items: MenuItem[];
 }
@@ -398,6 +408,11 @@ export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogE
    * @default Accessible Close button wired to onClose
    */
   closeAction?: React.ReactNode;
+  /**
+   * The text and accessible name of the default close button. Defaults to `Close`, which is
+   * announced as `Close dialog`. Ignored when `closeAction` is given.
+   */
+  closeLabel?: string;
   /** Native attributes for the existing body slot; className is additive. */
   bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children">;
 }
@@ -441,6 +456,8 @@ export interface ThemeProviderProps {
 export interface ThemeSelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "value" | "defaultValue" | "onChange"> {
   /** The label shown above the dropdown. Defaults to `Appearance`. */
   label?: string;
+  /** The names of the options. Each one left out defaults to `System`, `Light` or `Dark`. */
+  optionLabels?: Partial<Record<ThemePreference, string>>;
 }
 
 /** An option in a `ToggleGroup`. `Value` is the type of the option values. */
@@ -696,14 +713,25 @@ export interface NumberStepperProps {
   increaseIcon: React.ReactNode;
   /** Where the tooltips appear. Defaults to `above`. */
   tooltipPlacement?: "above" | "right";
+  /**
+   * The BCP 47 locale the value is formatted for, such as `de-DE`. Defaults to the document's
+   * `lang`, or the runtime's default locale when that is missing or invalid.
+   */
+  locale?: string;
 }
 
 /** A language in a `LanguageSelector`. */
 export interface LanguageOption {
   /** The language's value, such as a locale code. */
   value: string;
-  /** The language's name as shown to the user. */
+  /** The language's name as shown to the user, usually written in that language. */
   label: string;
+  /**
+   * The BCP 47 language tag of `label`, such as `es`, so screen readers pronounce the name in its
+   * own language and page translators leave it as written (`translate="no"`). Leave it out when
+   * `label` is translated into the page's language.
+   */
+  lang?: string;
   /** Whether the language can't be picked. */
   disabled?: boolean;
 }
@@ -725,6 +753,12 @@ export interface LanguageSelectorProps {
    * - `dropup`: a button that opens a list of options above it.
    */
   variant?: "native" | "dropup";
+  /**
+   * Returns the accessible name of the `dropup` button from `label` and the selected language's
+   * label. Defaults to `{label}: {selected}`. Not used when the selected option has a `lang`: the
+   * name is then `label` followed by the language's own name, which keeps its `lang`.
+   */
+  formatTriggerLabel?: (label: string, selected: string) => string;
   /** Extra class names for the root element. */
   className?: string;
 }
@@ -796,6 +830,11 @@ export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>,
    * @default false
    */
   disabled?: boolean;
+  /**
+   * The BCP 47 locale whose digits the page numbers use, such as `ar-EG`. Defaults to the
+   * document's `lang`, or the runtime's default locale when that is missing or invalid.
+   */
+  locale?: string;
 }
 
 /** Props for `PreviewImage`. */

@@ -20,3 +20,11 @@ test("Table keeps its ref on the table when enabling a named scrollable region",
   view.rerender(h(Table, { responsive: true }, children));
   assert.ok(screen.getByRole("region", { name: "Scrollable table" }));
 });
+
+test("Table regionLabel names the scrolling region instead of the English fallback", () => {
+  const children = h("tbody", null, h("tr", null, h("td", null, "Llegada")));
+  const view = render(h(Table, { responsive: true }, children));
+  assert.ok(screen.getByRole("region", { name: "Scrollable table" }));
+  view.rerender(h(Table, { responsive: true, regionLabel: "Tabla desplazable" }, children));
+  assert.ok(screen.getByRole("region", { name: "Tabla desplazable" }));
+});

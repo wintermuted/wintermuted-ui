@@ -45,3 +45,13 @@ test("Menu blocks disabled links and passes selection events before restoring tr
   assert.equal(screen.queryByRole("menu"), null);
   assert.equal(document.activeElement, trigger);
 });
+
+test("Menu names the open menu with menuLabel instead of the English fallback", async () => {
+  const user = userEvent.setup();
+  const items = [{ id: "rename", label: "Renommer" }];
+  const view = render(h(Menu, { label: h("span", null, "⋯"), items }));
+  await user.click(screen.getByRole("button"));
+  assert.ok(screen.getByRole("menu", { name: "Actions" }));
+  view.rerender(h(Menu, { label: h("span", null, "⋯"), menuLabel: "Plus d’actions", items }));
+  assert.ok(screen.getByRole("menu", { name: "Plus d’actions" }));
+});

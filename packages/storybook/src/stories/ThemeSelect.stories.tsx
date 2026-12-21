@@ -25,3 +25,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
+export const Translated: Story = {
+  args: { label: "Apariencia", optionLabels: { system: "Sistema", light: "Claro", dark: "Oscuro" } },
+};

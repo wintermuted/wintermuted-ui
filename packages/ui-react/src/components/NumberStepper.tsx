@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { NumberStepperProps } from "../interfaces.js";
+import { formatNumber } from "../utils.js";
 import { Button } from "./Button.js";
 import { Tooltip } from "./Tooltip.js";
 
@@ -19,6 +20,8 @@ function decimalPlaces(value: number): number {
  * New values are clamped to `min` and `max` and rounded to the precision of `value` and `step`, so
  * steps such as `0.1` don't add floating-point noise. Throws a `RangeError` when a number isn't
  * finite, `min` is greater than `max`, `step` isn't positive, or `value` is outside the range.
+ *
+ * The value is formatted for `locale`, which defaults to the document's `lang`.
  */
 export function NumberStepper({
   value,
@@ -34,6 +37,7 @@ export function NumberStepper({
   decreaseIcon,
   increaseIcon,
   tooltipPlacement = "above",
+  locale,
 }: NumberStepperProps): ReactElement {
   if (
     ![value, min, max, step].every(Number.isFinite) ||
@@ -73,7 +77,7 @@ export function NumberStepper({
       </Tooltip>
       <Tooltip text={valueLabel} placement={tooltipPlacement}>
         <span className="wm-stepper-value" tabIndex={0} aria-label={valueLabel} aria-live="polite">
-          {value}
+          {formatNumber(value, locale)}
         </span>
       </Tooltip>
       <Tooltip text={increaseLabel} placement={tooltipPlacement}>

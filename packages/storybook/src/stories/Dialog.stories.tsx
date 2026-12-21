@@ -60,6 +60,7 @@ const meta = {
     open: { control: "boolean" },
     title: { control: "text" },
     children: { control: "text" },
+    closeLabel: { control: "text" },
   },
   parameters: {
     docs: { description: { component: "Open the dialog with its trigger or the open control. Close it with the Close button or Escape, and check focus returns to the trigger. In Docs, modal content is confined to its example iframe." }, story: { inline: false, height: "360px" } },
@@ -74,6 +75,13 @@ export const NestedDialogs: Story = {
   render: NestedExample,
   args: { title: "Workspace" },
   parameters: { docs: { description: { story: "Each controlled native dialog owns its cancel/close requests. Keyboard Escape closes only the topmost dialog, restores its opener, and leaves the parent modal active." } } },
+};
+export const Translated: Story = {
+  args: {
+    title: "Detalles del proyecto", closeLabel: "Cerrar", lang: "es",
+    children: "Este cuadro de diálogo nativo devuelve el foco al botón que lo abrió.",
+  },
+  parameters: { docs: { description: { story: "closeLabel replaces the default button's English text and accessible name. The app passes text from its own catalog." } } },
 };
 export const CustomCloseAction: Story = {
   render: CustomCloseExample,
