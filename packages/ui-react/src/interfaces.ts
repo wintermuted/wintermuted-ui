@@ -577,7 +577,7 @@ export interface RankedBarItem {
 export interface RankedBarListProps {
   /** The items, in the order shown. */
   items: readonly RankedBarItem[];
-  /** The accessible name of the list. */
+  /** The accessible name of the list, or of the group that shows `empty` when there are no items. */
   label: string;
   /** A heading shown above the list. */
   heading?: React.ReactNode;

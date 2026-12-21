@@ -15,6 +15,8 @@ test("RankedBarList scales, clamps, supplies minimum widths and keeps empty/zero
   assert.deepEqual([...view.container.querySelectorAll(".wm-ranked-fill")].map(bar => bar.style.width), ["0%", "0%", "0%"]);
   view.rerender(h(RankedBarList, { ...props, items: [] }));
   assert.ok(screen.getByText("No departments"));
+  assert.equal(screen.queryByRole("list"), null, "An empty list would require list items");
+  assert.ok(screen.getByRole("group", { name: "Departments" }).contains(screen.getByText("No departments")));
 });
 
 test("RankedBarList rejects nonfinite, negative and out-of-range numeric contracts", () => {

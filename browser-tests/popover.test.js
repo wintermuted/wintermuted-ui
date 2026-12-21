@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { engines, launchEngine } from "./helpers/engines.js";
+import { axeOptions } from "./helpers/axe.js";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
@@ -94,9 +95,8 @@ test(`${engine.name()}: Popover native focus, nested dismissal, Dialog containme
           const rect = node.getBoundingClientRect();
           return rect.left >= 8 && rect.right <= innerWidth - 8 && rect.top >= 8 && rect.bottom <= innerHeight - 8;
         }), true, `${theme} ${width} panel fits viewport`);
-        const violations = await page.evaluate(async () => (await window.axe.run("#project-popover", {
-          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        })).violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })));
+        const violations = await page.evaluate(async options => (await window.axe.run("#project-popover", options))
+          .violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })), axeOptions);
         assert.deepEqual(violations, [], `${theme} ${width} open contextual form`);
         if (artifacts) await page.screenshot({ path: join(artifacts, `popover-${engine.name()}-${theme}-${width}.png`) });
         await page.keyboard.press("Escape");

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { axeOptions } from "./helpers/axe.js";
 
 test("all unified references render canonical APIs, working compositions and deployment-relative links", { timeout: 600000 }, async () => {
   const server = await createServer({
@@ -172,9 +173,8 @@ test("all unified references render canonical APIs, working compositions and dep
           await page.setViewportSize(viewport);
           await page.waitForTimeout(200);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${entry.name}/${theme}/${viewport.width}`);
-          const violations = await page.evaluate(async () => (await window.axe.run(".component-reference", {
-            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-          })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+          const violations = await page.evaluate(async options => (await window.axe.run(".component-reference", options))
+            .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
           assert.deepEqual(violations, [], `${entry.name}/${theme}/${viewport.width}`);
           if (artifacts) {
             await page.evaluate(() => window.scrollTo(0, 0));

@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
+import { axeOptions } from "./helpers/axe.js";
 
 test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async (t) => {
   // This server's virtual-entry plugin must not invalidate other tests' dependency cache.
@@ -113,9 +114,8 @@ test("customization examples preserve native state, tokens, focus, density and r
           await page.screenshot({ path: join(artifacts, `customization-${theme}-${width}.png`), fullPage: true, animations: "disabled" });
           await page.screenshot({ path: join(artifacts, `customization-overview-${theme}-${width}.png`), animations: "disabled" });
         }
-        const violations = await page.evaluate(async () => (await window.axe.run(".docs-main", {
-          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+        const violations = await page.evaluate(async options => (await window.axe.run(".docs-main", options))
+          .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
         assert.deepEqual(violations, [], `${theme}/${width}`);
       }
     }

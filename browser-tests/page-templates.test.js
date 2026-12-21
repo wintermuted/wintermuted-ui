@@ -8,6 +8,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
+import { axeOptions } from "./helpers/axe.js";
 
 test("HTML and React templates share a gallery, copyable sources, layout and native behavior", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -118,9 +119,8 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
         }
       }
       await page.addScriptTag({ content: axe });
-      assert.deepEqual(await page.evaluate(async () => (await window.axe.run(".docs-main", {
-        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-      })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) }))), [], `overview/${theme} accessibility`);
+      assert.deepEqual(await page.evaluate(async options => (await window.axe.run(".docs-main", options))
+        .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions), [], `overview/${theme} accessibility`);
     }
     for (const [format, file] of formats) {
       const row = card.locator(".page-template-formats li").filter({ has: page.getByText(format, { exact: true }) });
@@ -188,9 +188,8 @@ test("HTML and React templates share a gallery, copyable sources, layout and nat
           assert.ok(await footer.evaluate(node => node.getBoundingClientRect().top >= 0 && node.getBoundingClientRect().bottom <= innerHeight + 1), "footer remains reachable");
 
           await page.addScriptTag({ content: axe });
-          const violations = await page.evaluate(async () => (await window.axe.run({
-            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-          })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+          const violations = await page.evaluate(async options => (await window.axe.run(options))
+            .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
           assert.deepEqual(violations, [], `${format}/${theme}/${sticky} accessibility`);
 
           await page.locator("details").evaluate(node => node.open = false);

@@ -9,6 +9,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const cli = join(root, "node_modules", "oxlint", "bin", "oxlint");
 const config = JSON.parse(await readFile(join(root, ".oxlintrc.json"), "utf8"));
+const shared = JSON.parse(await readFile(join(root, ".oxlintrc.a11y.json"), "utf8"));
+const severity = value => Array.isArray(value) ? value[0] : value;
 const fixtures = await mkdtemp(join(tmpdir(), "wintermuted-a11y-"));
 after(() => rm(fixtures, { recursive: true, force: true }));
 
@@ -32,20 +34,26 @@ test("pinned native rule metadata and effective config keep this an accessibilit
   const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   assert.equal(run("--version").stdout.trim(), `Version: ${manifest.devDependencies.oxlint}`);
   const metadata = JSON.parse(run("--rules", "--format=json").stdout);
-  for (const [name, value] of Object.entries(config.rules)) {
+  assert.ok(config.extends.includes("./.oxlintrc.a11y.json"), "The shared standard rule list must be extended");
+  assert.equal(Object.keys(shared.rules).length, 27);
+  for (const [name, value] of Object.entries(shared.rules)) {
     assert.ok(name.startsWith("jsx-a11y/"));
-    assert.equal(Array.isArray(value) ? value[0] : value, "error");
+    assert.equal(severity(value), "error");
     assert.ok(metadata.some(rule => rule.scope === "jsx_a11y" && rule.value === name.split("/")[1]), name);
+  }
+  for (const [name, value] of Object.entries(config.rules)) {
+    assert.ok(name in shared.rules, `${name}: local rules may only configure the shared standard's rules`);
+    assert.equal(severity(value), "error", `${name}: local overrides must not weaken the shared standard`);
   }
   const effective = run("-c", join(root, ".oxlintrc.json"), "--print-config");
   assert.equal(effective.status, 0, effective.stderr);
   const printed = JSON.parse(effective.stdout);
-  const enabled = Object.entries(printed.rules).filter(([, value]) => {
-    const severity = Array.isArray(value) ? value[0] : value;
-    return !["off", "allow", 0].includes(severity);
-  });
-  assert.equal(enabled.length, Object.keys(config.rules).length);
+  const enabled = Object.entries(printed.rules).filter(([, value]) => !["off", "allow", 0].includes(severity(value)));
+  assert.equal(enabled.length, Object.keys(shared.rules).length);
   assert.ok(enabled.every(([name]) => name.startsWith("jsx_a11y/")));
+  const [, label] = printed.rules["jsx_a11y/label-has-associated-control"];
+  assert.equal(label.assert, "either");
+  assert.ok(label.controlComponents.includes("MultiSelect"), "Local control components must survive the merge");
 });
 
 test("every selected rule rejects a representative defect, including mapped wrappers", async () => {
@@ -78,7 +86,7 @@ test("every selected rule rejects a representative defect, including mapped wrap
     "scope": '<div scope="col">Column</div>',
     "tabindex-no-positive": '<Button tabIndex={1}>Save</Button>',
   };
-  assert.deepEqual(Object.keys(bad).sort(), Object.keys(config.rules).map(name => name.split("/")[1]).sort());
+  assert.deepEqual(Object.keys(bad).sort(), Object.keys(shared.rules).map(name => name.split("/")[1]).sort());
   const source = Object.values(bad).map((jsx, index) => `const bad${index} = ${jsx};`).join("\n");
   const { result, report } = await check("bad", source);
   assert.equal(result.status, 1, result.stdout + result.stderr);
@@ -167,7 +175,9 @@ test("all JSX-owning workspaces and CI use the same uncircumvented config", asyn
     assert.ok(rootManifest.scripts["lint:a11y"].includes(name));
   }
   const nx = JSON.parse(await readFile(join(root, "nx.json"), "utf8"));
-  assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes("{workspaceRoot}/.oxlintrc.json"));
+  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json"]) {
+    assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes(`{workspaceRoot}/${input}`), input);
+  }
   for (const [name, tag] of Object.entries(config.settings["jsx-a11y"].components)) {
     const source = await readFile(join(root, "packages", "ui-react", "src", "components", `${name}.tsx`), "utf8");
     const primitive = source.match(/primitive\("(\w+)"/);
