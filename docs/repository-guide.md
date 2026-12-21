@@ -12,6 +12,7 @@ before making changes, or return to the [documentation index](README.md).
 - [Nx tasks and behavioral checks](#nx-tasks)
 - [Accessibility](#accessibility)
 - [Static accessibility](#static-accessibility)
+- [Static internationalization](#static-internationalization)
 - [Local consumer linking](#local-consumer-linking)
 - [Pages deployments](#pages-deployments)
 - [Releases](#nx-release)
@@ -370,6 +371,29 @@ the installed release's schema/CLI metadata, and its
 [release-tagged JSX settings](https://github.com/oxc-project/oxc/blob/oxlint_v1.94.0/crates/oxc_linter/src/config/settings/jsx_a11y.rs).
 When upgrading the pin, run the fixture check and review CI diagnostics before
 changing mappings, exceptions or the explicit rule set.
+
+## Static internationalization
+
+`.oxlintrc.json` also extends `.oxlintrc.i18n.json`, last, as an unchanged copy
+of the [wintermuted internationalization standard](https://github.com/wintermuted/corpo/blob/main/i18n/STANDARD.md)'s
+shared config. It enables `react/jsx-no-literals`, so JSX text and user-facing
+attributes such as `aria-label`, `title` and `placeholder` must come from props
+or variables. To change it, copy the updated corpo file rather than editing it.
+The same `lint:a11y` Nx targets run it, and their cache inputs include the file.
+
+Component packages follow it: built-in English defaults are default prop values,
+and decorative glyphs such as the Toast dismiss cross are named constants. The
+private showcase and Storybook are English documentation, so `.oxlintrc.json`
+turns the rule off for `packages/showcase/**` and `packages/storybook/**`. The
+shared file already exempts tests and stories. Neither documentation package
+ships, and the browser tests cover pseudo-localized component text instead; see
+[ADR 0019](adr/0019-library-neutral-internationalization-contract.md). The
+exception is tracked in [#168](https://github.com/wintermuted/wintermuted-ui/issues/168);
+any new one needs a reason and a link to an issue labeled `i18n`.
+
+```powershell
+node --test tests/lint-i18n.test.js
+```
 
 ## Local consumer linking
 

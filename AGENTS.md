@@ -99,6 +99,28 @@ This repo follows the wintermuted accessibility standard: WCAG 2.2 Level AA, des
 
 The [accessibility coverage](docs/repository-guide.md#accessibility) lists what CI checks here, what it doesn't, and the known gaps.
 
+## Internationalization
+
+This repo follows the wintermuted internationalization standard, described in `i18n/STANDARD.md` in wintermuted/corpo. The app is ready to translate: English is the source locale, and every language is a catalog.
+
+- Put all user-facing text in the i18next catalog and render it with `t()` or `<Trans>`. That includes text in JSX, the `alt`, `aria-*`, `label`, `placeholder` and `title` attributes, the page title, toasts and error messages. Use interpolation (`"Signed in as {{name}}"`), never concatenation, and plural keys (`_one`, `_other`) with `count`.
+- Add every new key to the English catalog. Give every other language the same keys and the plural forms `Intl.PluralRules` lists for it.
+- Format dates, times, numbers, currency, units, lists and relative times with `Intl` and the active locale. Never call `toLocale*String()` without a locale or hard-code `en-US`, and label a place's time with its time zone. Use locale-independent formats, such as `toISOString()`, for CSV, URLs, APIs and logs.
+- Use CSS logical properties (`margin-inline-start`, `inset-inline-end`) instead of `left` and `right`, and mirror icons that point in a direction when `dir` is `rtl`. Don't give text containers fixed widths.
+- APIs return error codes, and the UI turns each one into a message.
+- Keep the copied files unchanged: `.oxlintrc.i18n.json` (or `eslint.i18n.config.js`), `pseudo-locale.ts`, `catalog-check.ts` and `pseudo-locale-page.ts`. Don't turn off `react/jsx-no-literals`, skip a pseudo-locale page check, or add text to the helper's `allow` list to make CI pass. Translate the text, or add the narrowest exception, with a reason and a link to an issue labeled `i18n`. Mark text that's never translated, such as a product name or user input, with `translate="no"`.
+- Detect the language from `?lng=`, then the reader's saved pick, then the browser's language. Save a language only from the app's language picker; keep the detector's `caches: []`. Keep `<html lang>` and `dir` in step with the language the app shows.
+- Give every new page a Playwright check in both pseudo-locales, `en-XA` and `en-Arab`. Look at new UI with `?lng=en-XA` and `?lng=en-Arab` for clipped text and layouts that don't mirror.
+
+In this repository the components have no catalog: their text and locale come in
+as props from the app, as [ADR 0019](docs/adr/0019-library-neutral-internationalization-contract.md)
+and the [React internationalization contract](packages/ui-react/README.md#internationalization)
+describe. English defaults are default prop values. The private showcase and
+Storybook are English documentation, exempt from `react/jsx-no-literals` as the
+[static internationalization guide](docs/repository-guide.md#static-internationalization)
+records. `browser-tests/i18n.test.js` runs the shared page check against a
+pseudo-localized component fixture.
+
 ## Focused validation
 
 Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
@@ -124,9 +146,10 @@ runtime coverage; unused suppressions fail CI. See the
 | CSS exports, ownership, package files, linking | `node --test tests/package.test.js` |
 | Showcase page registration/navigation | `node --test tests/showcase.test.js` |
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
-| Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js` (isolated fixtures only, not repository lint) |
+| Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js tests/lint-i18n.test.js` (isolated fixtures and component sources, not repository lint) |
 | JSDoc lint configuration or local plugin | `node --test tools/jsdoc-lint.test.mjs` (fixtures only; check source paths with the command in Doc comments) |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
+| Built-in text, long text, right-to-left layout or locale formatting | `node --test browser-tests/i18n.test.js` (pseudo-localized fixture); requires Playwright/browser setup |
 | Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 | Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
 
