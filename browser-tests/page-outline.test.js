@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("compact page outlines support hover, explicit pinning, keyboard and touch without a React mount", { timeout: 90000 }, async t => {
   const cacheDir = await mkdtemp(join(tmpdir(), "wm-compact-outline-vite-"));
@@ -22,7 +23,7 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     browser = await chromium.launch();
     const url = `http://127.0.0.1:${server.httpServer.address().port}/showcase/installation.html`;
     const context = await browser.newContext({ viewport: { width: 1100, height: 844 } });
-    await context.route("https://**", route => route.fulfill({ body: "" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));
@@ -128,7 +129,7 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     await context.close();
 
     const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
-    await touch.route("https://**", route => route.fulfill({ body: "" }));
+    await touch.route(externalRequests, route => route.fulfill({ body: "" }));
     const touchPage = await touch.newPage();
     await touchPage.goto(url);
     const touchList = touchPage.locator(".docs-outline-links");
@@ -141,7 +142,7 @@ test("compact page outlines support hover, explicit pinning, keyboard and touch 
     assert.equal(new URL(touchPage.url()).hash, "#design-tokens");
     await touch.close();
     const noJS = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    await noJS.route("https://**", route => route.fulfill({ body: "" }));
+    await noJS.route(externalRequests, route => route.fulfill({ body: "" }));
     const staticPage = await noJS.newPage();
     await staticPage.goto(url);
     await staticPage.locator(".docs-outline-label").focus();
@@ -171,7 +172,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-    await context.route("https://**", route => route.fulfill({ body: "" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     const page = await context.newPage(), failures = [];
     page.on("pageerror", error => failures.push(error.message));
     const visit = file => page.goto(`${base}${file}`, { waitUntil: "domcontentloaded" });
@@ -438,7 +439,7 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
     await context.close();
 
     const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
-    await noJS.route("https://**", route => route.fulfill({ body: "" }));
+    await noJS.route(externalRequests, route => route.fulfill({ body: "" }));
     const staticPage = await noJS.newPage();
     await staticPage.goto(`${base}installation.html#theme-select`, { waitUntil: "domcontentloaded" });
     assert.equal(await staticPage.getByRole("navigation", { name: "On this page" }).count(), 1);

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("documentation navigation uses sealed snapshots, retains pages and recovers from missing pages and offline indexes", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -28,7 +29,7 @@ test("documentation navigation uses sealed snapshots, retains pages and recovers
     const index = { schemaVersion: 1, snapshots: [{ ...release, path: "./showcase-1.0.0/showcase/llms.txt" }] };
     browser = await chromium.launch();
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     let offline = false, missing = false;
     await context.route("**/releases/index.json", route => route.fulfill(offline ?
       { status: 503, body: "Offline" } : { json: index }));

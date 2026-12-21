@@ -10,6 +10,7 @@ import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
 import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("customization examples preserve native state, tokens, focus, density and responsive reading", { timeout: 90000 }, async (t) => {
   // This server's virtual-entry plugin must not invalidate other tests' dependency cache.
@@ -50,7 +51,7 @@ test("customization examples preserve native state, tokens, focus, density and r
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(base).origin });
     const page = await context.newPage();
     const failures = [];

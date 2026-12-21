@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("responsive layout guide demonstrates container-driven flow and keyboard table overflow", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -17,7 +18,7 @@ test("responsive layout guide demonstrates container-driven flow and keyboard ta
     await listenTestServer(server);
     browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage();
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     const failures = [];

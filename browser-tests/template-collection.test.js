@@ -9,6 +9,7 @@ import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
 import { settleAnimations } from "./helpers/animations.js";
 import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 const normalize = text => text.replace(/\r\n/g, "\n").trim();
 
@@ -23,7 +24,7 @@ test("seven paired templates expose complete sources and working accessible stan
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(base).origin });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);

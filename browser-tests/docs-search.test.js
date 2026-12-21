@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("global documentation search supports fuzzy content, keyboard navigation, recovery and responsive headers", { timeout: 240000 }, async () => {
   const prefix = "/repo/previews/pr-47/showcase/";
@@ -20,7 +21,7 @@ test("global documentation search supports fuzzy content, keyboard navigation, r
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "light" });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage();
     const failures = [];
     page.on("pageerror", error => failures.push(error.message));

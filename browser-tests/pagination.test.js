@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("Pagination modular CSS supports themes, density, RTL, focus and narrow layouts without base/button CSS", { timeout: 60000 }, async () => {
   const browser = await chromium.launch({ headless: true });
@@ -73,7 +74,7 @@ test("Pagination React showcase preserves native keyboard focus and application-
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     await page.goto(`${base}pagination.html#react-pagination`);
     const nav = page.getByRole("navigation", { name: "Example document pages" });

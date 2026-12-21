@@ -8,6 +8,7 @@ import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
 import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("Skeleton stays visible with reduced motion and refresh/retry retain useful content", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -25,7 +26,7 @@ test("Skeleton stays visible with reduced motion and refresh/retry retain useful
         const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
         const page = await context.newPage(), errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+        await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
         await page.goto(`${origin}/showcase/loading-continuity.html`);
         await page.locator("html").evaluate((node, value) => node.dataset.theme = value, theme);
         const example = page.getByRole("region", { name: "Loading continuity example" });

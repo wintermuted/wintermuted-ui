@@ -8,6 +8,7 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("all unified references render canonical APIs, working compositions and deployment-relative links", { timeout: 600000 }, async () => {
   const server = await createServer({
@@ -20,7 +21,7 @@ test("all unified references render canonical APIs, working compositions and dep
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage(), failures = [];
     page.on("pageerror", error => failures.push(error.message));
     const catalog = await (await fetch(`${base}agent-docs/component-catalog.json`)).json();
@@ -195,7 +196,7 @@ test("all unified references render canonical APIs, working compositions and dep
     assert.equal(await plain.locator(".component-reference section > h2").count(), 9);
     await plainContext.close();
     const unavailableContext = await browser.newContext();
-    await unavailableContext.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await unavailableContext.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await unavailableContext.route("**/reference/ButtonExample.tsx", route =>
       route.fulfill({ status: 503, body: "Example unavailable", contentType: "text/plain" }));
     const unavailable = await unavailableContext.newPage();
