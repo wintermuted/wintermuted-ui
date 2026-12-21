@@ -2,7 +2,7 @@
 
 # Menu
 
-Documentation: source. Source revision: `a4532da0549dd06d3e509b333f6256a30b11374f`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `06e0cff3379b74e6f7e97270d0ee08b914bedc9b`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -80,9 +80,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a4532da0549dd06d3e509b333f6256a30b11374f/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/06e0cff3379b74e6f7e97270d0ee08b914bedc9b/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a4532da0549dd06d3e509b333f6256a30b11374f/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/06e0cff3379b74e6f7e97270d0ee08b914bedc9b/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

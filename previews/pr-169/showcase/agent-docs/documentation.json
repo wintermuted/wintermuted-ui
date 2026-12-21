@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "source",
-  "sourceRevision": "a4532da0549dd06d3e509b333f6256a30b11374f",
+  "sourceRevision": "06e0cff3379b74e6f7e97270d0ee08b914bedc9b",
   "sourceDirty": false,
   "packages": {
     "@wintermuted/ui-theme": {
