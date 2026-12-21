@@ -36,7 +36,7 @@
     },
     "lint:a11y": {
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json", "{workspaceRoot}/.oxlintrc.a11y.json", "{workspaceRoot}/.oxlintrc.i18n.json"]
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json", "{workspaceRoot}/.oxlintrc.a11y.json", "{workspaceRoot}/.oxlintrc.jsdoc.json", "{workspaceRoot}/tools/jsdoc-scope-plugin.mjs", "{workspaceRoot}/.oxlintrc.i18n.json"]
     },
     "typecheck": {
       "cache": true,

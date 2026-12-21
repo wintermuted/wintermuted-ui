@@ -13,31 +13,7 @@ const ruleCodes = new Set([
   "jsdoc-scope(write-only-setters)",
 ]);
 
-test("the JSDoc rules report exactly the fixture lines marked `// flagged`", async () => {
-  const result = spawnSync(
-    process.execPath,
-    [
-      join(root, "node_modules", "oxlint", "bin", "oxlint"),
-      "-c",
-      ".oxlintrc.jsdoc.json",
-      "-A",
-      "all",
-      "-f",
-      "json",
-      fixtures,
-    ],
-    { cwd: root, encoding: "utf8" },
-  );
-  const { diagnostics } = JSON.parse(result.stdout);
-
-  // Plugin crashes and parse errors also arrive as diagnostics and would hide missed reports.
-  const otherDiagnostics = diagnostics.filter(({ code }) => !ruleCodes.has(code));
-  assert.deepEqual(otherDiagnostics, []);
-
-  // A line reported by two rules appears twice, so double reports fail too.
-  const reported = diagnostics
-    .map(({ filename, labels }) => location(resolve(root, filename), labels[0].span.line))
-    .sort();
+async function markedLines() {
   const marked = [];
   for (const entry of await readdir(fixtures, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
@@ -46,5 +22,35 @@ test("the JSDoc rules report exactly the fixture lines marked `// flagged`", asy
       if (text.trimEnd().endsWith("// flagged")) marked.push(location(file, index + 1));
     });
   }
-  assert.deepEqual(reported, marked.sort());
+  return marked.sort();
+}
+
+function lintFixtures(config, ...args) {
+  const result = spawnSync(
+    process.execPath,
+    [join(root, "node_modules", "oxlint", "bin", "oxlint"), "-c", config, ...args, "-f", "json", fixtures],
+    { cwd: root, encoding: "utf8" },
+  );
+  return JSON.parse(result.stdout).diagnostics;
+}
+
+const reportedLines = (diagnostics) => diagnostics
+  .map(({ filename, labels }) => location(resolve(root, filename), labels[0].span.line))
+  .sort();
+
+test("the JSDoc rules report exactly the fixture lines marked `// flagged`", async () => {
+  const diagnostics = lintFixtures(".oxlintrc.jsdoc.json", "-A", "all");
+
+  // Plugin crashes and parse errors also arrive as diagnostics and would hide missed reports.
+  const otherDiagnostics = diagnostics.filter(({ code }) => !ruleCodes.has(code));
+  assert.deepEqual(otherDiagnostics, []);
+
+  // A line reported by two rules appears twice, so double reports fail too.
+  assert.deepEqual(reportedLines(diagnostics), await markedLines());
+});
+
+test("the main lint configuration enforces the same JSDoc rules", async () => {
+  // The main configuration's own rules (and its unused-directive check) may add other reports here.
+  const diagnostics = lintFixtures(".oxlintrc.json").filter(({ code }) => ruleCodes.has(code));
+  assert.deepEqual(reportedLines(diagnostics), await markedLines());
 });
