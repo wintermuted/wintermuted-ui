@@ -303,9 +303,11 @@
 .wm-gallery-lightbox-status {
   position: absolute;
   bottom: 1.25rem;
-  inset-inline: 0;
-  width: fit-content;
-  margin-inline: auto;
+
+  /* Centering is symmetric, so it is the same in both directions. */
+  /* stylelint-disable-next-line property-disallowed-list -- Centered, not placed on a side. */
+  left: 50%;
+  transform: translateX(-50%);
   padding: 0.2rem 0.55rem;
   border-radius: var(--wm-radius-pill);
   background: color-mix(in srgb, black 42%, transparent);
@@ -354,7 +356,6 @@
   grid-column: 3;
   grid-row: 1;
   place-self: start center;
-  width: auto;
   min-width: 2.75rem;
   margin: 0;
   min-height: 2.75rem;
@@ -455,8 +456,11 @@
   transform: translateX(-0.15rem) rotate(45deg);
 }
 
-/* Previous and next swap sides right to left, so their chevrons mirror. */
-.wm-gallery-lightbox-nav-icon:dir(rtl) {
+/*
+ * Previous and next swap sides right to left, so their chevrons mirror. The [dir] selector avoids
+ * the lang-based fallback lists that :dir() expands to for older build targets.
+ */
+[dir="rtl"] .wm-gallery-lightbox-nav-icon {
   scale: -1 1;
 }
 
