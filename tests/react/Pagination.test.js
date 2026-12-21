@@ -122,3 +122,16 @@ test("Pagination native keyboard activation changes controlled state and preserv
   assert.equal(container.querySelector('[aria-current="page"]').textContent, "3");
   assert.deepEqual(numbers(container), [1, 2, 3]);
 });
+
+test("Pagination writes page numbers in the locale's digits, defaulting to the document language", t => {
+  t.after(() => { document.documentElement.lang = ""; });
+  const { container, rerender } = render(h(Pagination, { ...defaults, currentPage: 1, totalPages: 12, locale: "ar-EG" }));
+  assert.equal(container.querySelector('[aria-current="page"]').textContent, "١");
+  assert.equal(screen.getByRole("button", { name: "Page 12" }).textContent, "١٢");
+  document.documentElement.lang = "ar-EG";
+  rerender(h(Pagination, { ...defaults, currentPage: 1, totalPages: 12 }));
+  assert.equal(screen.getByRole("button", { name: "Page 12" }).textContent, "١٢");
+  document.documentElement.lang = "en";
+  rerender(h(Pagination, { ...defaults, currentPage: 1, totalPages: 12345 }));
+  assert.equal(screen.getByRole("button", { name: "Page 12345" }).textContent, "12345");
+});

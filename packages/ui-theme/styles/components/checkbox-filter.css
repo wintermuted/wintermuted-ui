@@ -65,7 +65,7 @@
   background: rgb(0 0 0 / 7%);
   padding: 0.05rem 0.35rem;
   border-radius: var(--wm-radius-base, 8px);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .wm-facet-filter {

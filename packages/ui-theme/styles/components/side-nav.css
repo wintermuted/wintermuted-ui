@@ -178,6 +178,8 @@
 .wm-floating-nav {
   position: fixed;
   top: 1.25rem;
+
+  /* stylelint-disable-next-line property-disallowed-list -- Floating-nav placements are physical by contract; see the README. */
   right: 1.25rem;
   z-index: 100;
   display: flex;
@@ -187,8 +189,10 @@
 
 .floating-nav-left,
 .wm-floating-nav-left {
+  /* stylelint-disable property-disallowed-list -- Floating-nav placements are physical by contract; see the README. */
   left: 1.25rem;
   right: auto;
+  /* stylelint-enable property-disallowed-list */
 }
 
 @media (forced-colors: active) {

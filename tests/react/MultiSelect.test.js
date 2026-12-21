@@ -32,3 +32,14 @@ test("MultiSelect defaults to multi-value selection and merges consumer styles o
   await user.click(screen.getByText("South"));
   assert.deepEqual(changes[0], options);
 });
+
+test("MultiSelect passes translated react-select text through instead of its English defaults", async () => {
+  const user = userEvent.setup();
+  render(h(MultiSelect, { "aria-label": "Paradas", options: [], placeholder: "Elegir…",
+    noOptionsMessage: () => "Sin opciones" }));
+  assert.ok(screen.getByText("Elegir…"));
+  await user.click(screen.getByRole("combobox", { name: "Paradas" }));
+  assert.ok(screen.getByText("Sin opciones"));
+  assert.equal(screen.queryByText("No options"), null);
+  assert.equal(screen.queryByText("Select..."), null);
+});

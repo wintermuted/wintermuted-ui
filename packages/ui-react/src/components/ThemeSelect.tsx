@@ -10,7 +10,7 @@ import { Select } from "./Select.js";
  *
  * It must be inside a {@link ThemeProvider}.
  */
-export function ThemeSelect({ label = "Appearance", id, ...props }: ThemeSelectProps) {
+export function ThemeSelect({ label = "Appearance", optionLabels, id, ...props }: ThemeSelectProps) {
   const generated = useId();
   const { preference, setPreference } = useTheme();
   const controlId = id || generated;
@@ -20,9 +20,9 @@ export function ThemeSelect({ label = "Appearance", id, ...props }: ThemeSelectP
       if (!isThemePreference(next)) throw new TypeError("Theme preference must be system, light, or dark.");
       setPreference(next);
     }}>
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
+      <option value="system">{optionLabels?.system ?? "System"}</option>
+      <option value="light">{optionLabels?.light ?? "Light"}</option>
+      <option value="dark">{optionLabels?.dark ?? "Dark"}</option>
     </Select>
   </FieldGroup>;
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./.oxlintrc.a11y.json"],
+  "extends": ["./.oxlintrc.a11y.json", "./.oxlintrc.i18n.json"],
   "plugins": ["jsx-a11y"],
   "categories": { "correctness": "off" },
   "options": { "reportUnusedDisableDirectives": "error" },
@@ -27,6 +27,12 @@
       }
     }
   },
+  "overrides": [
+    {
+      "files": ["packages/showcase/**", "packages/storybook/**"],
+      "rules": { "react/jsx-no-literals": "off" }
+    }
+  ],
   "rules": {
     "jsx-a11y/label-has-associated-control": ["error", {
       "assert": "either",

@@ -35,12 +35,14 @@
   text-transform: lowercase;
 }
 
-/* Copy button — top-right of the header bar */
+/* Copy button — at the inline end of the header bar */
 .code-copy-btn {
   all: unset;
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline-start: auto;
   height: 2rem;
   z-index: 1;
   padding: 0 0.75rem;
@@ -50,7 +52,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--wm-color-text-muted);
-  border-left: 1px solid var(--wm-color-border);
+  border-inline-start: 1px solid var(--wm-color-border);
   background: transparent;
   cursor: pointer;
   line-height: 2rem;

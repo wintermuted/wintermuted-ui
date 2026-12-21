@@ -1,0 +1,142 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { axeOptions } from "./helpers/axe.js";
+import { expectPseudoLocalized } from "./helpers/pseudo-locale-page.ts";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
+
+// Text-bearing boxes that must grow or wrap rather than let pseudo-localized text spill out.
+const textBoxes = [
+  "button", "summary", "label", ".wm-toast", ".wm-ranked-item-header", ".wm-checkbox-filter-label",
+  ".wm-breadcrumbs li", ".wm-dialog-header", ".wm-action-disclosure-header", ".wm-stepper",
+].join(", ");
+
+async function overflow(page) {
+  return page.evaluate(selector => {
+    const boxes = [...document.querySelectorAll(selector)]
+      .filter(node => node.getClientRects().length && !node.closest(".wm-table-responsive, [hidden]"));
+    return {
+      checked: boxes.length,
+      page: document.documentElement.scrollWidth - innerWidth,
+      spilled: boxes.filter(node => node.scrollWidth > node.clientWidth + 1)
+        .map(node => `${node.className || node.tagName}: ${node.textContent.trim().slice(0, 40)}`),
+    };
+  }, textBoxes);
+}
+
+const box = locator => locator.evaluate(node => {
+  const { left, right } = node.getBoundingClientRect();
+  return { left, right };
+});
+
+test("components keep pseudo-localized long text inside their boxes, mirror right to left and format for the locale", { timeout: 120000 }, async () => {
+  const server = await createServer({
+    configFile: false, root: fileURLToPath(new URL("../", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch();
+    const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    const base = `http://127.0.0.1:${server.httpServer.address().port}/browser-tests/fixtures/i18n.html`;
+    const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+
+    for (const [query, direction] of [["lng=en-XA", "ltr"], ["lng=en-Arab", "rtl"], ["lng=en-XA&dir=rtl", "rtl"]]) {
+      const rtl = direction === "rtl";
+      await page.goto(`${base}?${query}`);
+      assert.equal(await page.locator("html").getAttribute("dir"), direction);
+      await page.locator(".wm-toast").waitFor();
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        const result = await overflow(page);
+        assert.ok(result.checked >= 20, `Only ${result.checked} text boxes were checked`);
+        assert.ok(result.page <= 0, `${query} ${width}px page scrolls sideways by ${result.page}px`);
+        assert.deepEqual(result.spilled, [], `${query} ${width}px text spills out of its box`);
+      }
+      await page.setViewportSize({ width: 1280, height: 900 });
+
+      const toast = await box(page.locator(".wm-toast"));
+      assert.ok(Math.abs(toast.left - (1280 - toast.right)) <= 1, `${query} toast is centered: ${JSON.stringify(toast)}`);
+      const message = await box(page.locator(".wm-toast > span"));
+      const dismiss = await box(page.locator(".wm-toast-dismiss"));
+      assert.ok(rtl ? dismiss.right <= message.left : dismiss.left >= message.right, `${query} toast dismiss is at the inline end`);
+
+      const pagination = page.locator(".wm-pagination");
+      const previous = await box(pagination.locator(".wm-pagination-button").first());
+      const next = await box(pagination.locator(".wm-pagination-button").last());
+      assert.equal(previous.left > next.left, rtl, `${query} previous page is at the inline start`);
+      const chevron = await pagination.locator(".wm-pagination-icon").first().evaluate(node => getComputedStyle(node).transform);
+      assert.equal(chevron, rtl ? "matrix(-1, 0, 0, -1, 0, 0)" : "none");
+
+      const mirrored = rtl ? "-1 1" : "none";
+      assert.equal(await page.locator(".wm-action-disclosure-indicator").evaluate(node => getComputedStyle(node).scale), mirrored);
+      assert.equal(await page.locator(".wm-gallery-lightbox-nav-icon").evaluate(node => getComputedStyle(node).scale), mirrored);
+
+      const sample = page.locator(".code-sample");
+      const copy = await box(sample.locator(".code-copy-btn"));
+      const frame = await box(sample);
+      assert.ok(Math.abs(rtl ? copy.left - frame.left : frame.right - copy.right) <= 1, `${query} copy button is at the inline end`);
+      const count = await box(page.locator(".wm-checkbox-filter-count").first());
+      const name = await box(page.locator(".wm-checkbox-filter-name").first());
+      assert.ok(rtl ? count.right <= name.left : count.left >= name.right, `${query} facet count is at the inline end`);
+
+      const language = page.locator(".wm-language-trigger");
+      assert.equal(await language.getAttribute("aria-label"), null);
+      const [nameId, valueId] = (await language.getAttribute("aria-labelledby")).split(" ");
+      assert.match(await page.evaluate(id => document.getElementById(id).textContent, nameId), /Ŀȧƞɠŭȧɠḗ|Language/);
+      const endonym = page.locator(`[id="${valueId}"]`);
+      assert.equal(await endonym.textContent(), "Español");
+      assert.equal(await endonym.getAttribute("lang"), "es");
+      assert.equal(await endonym.getAttribute("translate"), "no");
+      await language.click();
+      assert.equal(await page.getByRole("option", { name: "العربية" }).getAttribute("lang"), "ar");
+      await page.keyboard.press("Escape");
+
+      await page.locator("[data-open-dialog]").click();
+      const dialog = page.locator("dialog.wm-dialog");
+      const close = dialog.locator(".wm-dialog-header button");
+      assert.equal(await close.getAttribute("aria-label"), null);
+      const title = await box(dialog.locator("h3"));
+      const closeBox = await box(close);
+      assert.ok(rtl ? closeBox.right <= title.left : closeBox.left >= title.right, `${query} dialog close is at the inline end`);
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.deepEqual((await overflow(page)).spilled, [], `${query} ${width}px dialog text spills out of its box`);
+      }
+      await close.click();
+      await dialog.waitFor({ state: "hidden" });
+
+      await page.addScriptTag({ content: axe });
+      const violations = await page.evaluate(async options =>
+        (await window.axe.run(document, options)).violations.map(({ id, nodes }) => `${id}: ${nodes.length}`), axeOptions);
+      assert.deepEqual(violations, [], `${query} axe violations`);
+    }
+
+    // The wintermuted i18n standard's page check: no unlocalized text, the right lang and dir, and
+    // no sideways scrolling. LanguageSelector marks its endonyms translate="no", which the check skips.
+    for (const locale of ["en-XA", "en-Arab"]) {
+      for (const width of [1280, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expectPseudoLocalized(page, base, { locale,
+          ready: ready => ready.locator(".wm-toast").waitFor() });
+      }
+    }
+
+    await page.goto(`${base}?lng=ar-EG&dir=rtl`);
+    await page.locator(".wm-toast").waitFor();
+    assert.equal(await page.locator('.wm-pagination [aria-current="page"]').textContent(), "٥");
+    assert.equal(await page.locator(".wm-stepper-value").textContent(), "١٬٢٣٤٫٥");
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});

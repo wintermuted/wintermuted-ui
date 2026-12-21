@@ -33,6 +33,14 @@
   flex: 0 0 auto;
 }
 
+/*
+ * The collapsed indicator points toward the inline end, so it mirrors right to left. The [dir]
+ * selector avoids the lang-based fallback lists that :dir() expands to for older build targets.
+ */
+[dir="rtl"] .wm-action-disclosure-indicator {
+  scale: -1 1;
+}
+
 .wm-action-disclosure-trigger[aria-expanded="true"] > .wm-action-disclosure-indicator {
   transform: rotate(90deg);
 }

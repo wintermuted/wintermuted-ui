@@ -1,10 +1,15 @@
 import { forwardRef } from "react";
 import type { PaginationProps } from "../interfaces.js";
-import { cx } from "../utils.js";
+import { cx, formatNumber } from "../utils.js";
+
+// A decorative glyph, not text: gaps are hidden from screen readers.
+const gapGlyph = "\u2026";
 
 /**
  * Shows previous and next buttons and a window of page buttons, with the first and last pages
  * always shown.
+ *
+ * Page numbers are written in the digits of `locale`, which defaults to the document's `lang`.
  *
  * Renders nothing when there are no pages. Throws a `RangeError` when the page numbers aren't safe
  * integers, `currentPage` is outside `1` to `totalPages` (or isn't `1` when there are no pages), or
@@ -12,7 +17,7 @@ import { cx } from "../utils.js";
  */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination({
   currentPage, totalPages, onPageChange, label, previousLabel, nextLabel, pageLabel,
-  windowSize = 5, disabled = false, className, ...props
+  windowSize = 5, disabled = false, locale, className, ...props
 }, ref) {
   if (!Number.isSafeInteger(totalPages) || totalPages < 0 ||
       !Number.isSafeInteger(currentPage) || currentPage < 1 ||
@@ -44,10 +49,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
       {pages.map((page, index) => (
         <span className="wm-pagination-item" key={page}>
           {index > 0 && page - pages[index - 1] > 1 &&
-            <span className="wm-pagination-ellipsis" aria-hidden="true">&#8230;</span>}
+            <span className="wm-pagination-ellipsis" aria-hidden="true">{gapGlyph}</span>}
           <button type="button" className="wm-pagination-button" aria-label={pageLabel(page, page === currentPage)}
             aria-current={page === currentPage ? "page" : undefined} disabled={disabled}
-            onClick={() => change(page)}>{page}</button>
+            onClick={() => change(page)}>{formatNumber(page, locale, { useGrouping: false })}</button>
         </span>
       ))}
       <button type="button" className="wm-pagination-button" aria-label={nextLabel}

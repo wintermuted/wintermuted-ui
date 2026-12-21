@@ -271,3 +271,43 @@ growth. This smallest rounded limit leaves approximately **0.0371 KB** of
 headroom. Raw/gzip limits, original baseline/provenance and every other case
 limit remain unchanged. This approval does not authorize future increases;
 collection-only success is not an enforcing gate pass.
+
+### Proposed internationalization aggregate growth
+
+PR #169 (closes #166) makes the theme mirror right to left. It converts the
+remaining one-sided `left`/`right` placement to logical properties, and mirrors
+the gallery navigation and action-disclosure glyphs. The enforcing check failed
+because main already sat within 0.05 KB of the aggregate limits.
+
+Size work before this proposal:
+
+- One-sided `inset-inline-start`/`-end` and `:dir(rtl)` expand into long
+  `:lang()` selector lists for older build targets. The branch uses equal inline
+  insets with an auto margin and `[dir="rtl"]` selectors instead.
+- Symmetric centering and spacing use direction-neutral shorthands, so the
+  bundler doesn't expand them into logical longhands.
+
+The [collection run 50745006058](https://github.com/wintermuted/wintermuted-ui/actions/runs/50745006058)
+at `634b51c6fcda36655644bc93486df14c02ff0c40` measured **118.2617 KB raw,
+14.7070 KB gzip and 12.6982 KB Brotli**. Both emitted aggregate CSS files
+match. Against green [main run 50703690730](https://github.com/wintermuted/wintermuted-ui/actions/runs/50703690730)
+at `a90e06a907546f08468e4da176869946d3a951c9`, the environment and lockfile
+are identical.
+
+The aggregate grew by **383 bytes raw, 83 bytes gzip and 49 bytes Brotli**.
+The emitted CSS differs only in:
+
+- logical placement for the toast, gallery, code copy, checkbox filter and
+  ranked list;
+- viewer margin resets;
+- two `[dir="rtl"]` glyph mirrors.
+
+JavaScript stays empty. The modular theme is unchanged. The core React cases
+grew only through the new optional text props, within their existing limits.
+
+**Pending maintainer approval**, the PR proposes the smallest 64-byte-rounded
+aggregate-only limits: **118.3125 KB raw, 14.75 KB gzip and 12.75 KB Brotli**.
+They leave about 0.05 KB of headroom on each metric. The original
+baseline/provenance and every other limit stay unchanged. If the proposal is
+declined, revert the budget commit and drop RTL CSS fixes instead. This
+proposal doesn't authorize future growth.

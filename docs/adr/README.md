@@ -95,3 +95,4 @@ inferred approval dates.
 | [0016](0016-integrated-component-documentation.md) | Include React contracts in the HTML/CSS component guides | Proposed |
 | [0017](0017-adopt-wintermuted-adr-standard.md) | Adopt the wintermuted ADR standard | Accepted |
 | [0018](0018-adopt-wintermuted-accessibility-standard.md) | Adopt the wintermuted accessibility standard | Accepted |
+| [0019](0019-library-neutral-internationalization-contract.md) | Keep the component packages free of an i18n library | Accepted |

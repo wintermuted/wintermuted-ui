@@ -573,10 +573,19 @@ limited guidance, not comprehensive accessibility certification.
 Set `dir="rtl"` on the document or a containing element; nested `dir="ltr"`
 regions remain independent. Tabs, segmented/toggle/button groups, side navigation,
 sidebar dividers, card accents, compact metrics, list markers, switch thumbs and
-language dropups use logical alignment. Default LTR geometry is unchanged.
+language dropups use logical alignment, as do toasts, code-block copy buttons,
+facet and ranked-list counts, and gallery captions, close and previous/next
+buttons. Default LTR geometry is unchanged.
 ColorPicker's default popup follows inline-start; explicitly named `right` popup,
-tooltip and floating-nav placements remain physical. Charts, images, code and
-application-supplied icons are not indiscriminately mirrored.
+tooltip and floating-nav placements remain physical. Directional glyphs the theme
+owns mirror right to left: pagination and gallery chevrons, expand buttons,
+side-navigation markers and the ActionDisclosure indicator (which is assumed to
+point toward the inline end, like its default triangle). Charts, images, code and
+other application-supplied icons are not indiscriminately mirrored.
+
+Stylelint rejects physical `left`/`right` properties and values in theme CSS.
+The few deliberate physical placements above carry a scoped disable comment with
+the reason.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
 tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,

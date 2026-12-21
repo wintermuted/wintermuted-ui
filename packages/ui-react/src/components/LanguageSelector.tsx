@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactEleme
 
 import type { LanguageSelectorProps } from "../interfaces.js";
 
+// A decorative glyph, not text: it is hidden from screen readers.
+const openGlyph = "\u25B4";
+
 /**
  * Lets the user pick a language, either from a native dropdown or from a menu that opens upward.
  *
@@ -14,6 +17,7 @@ export function LanguageSelector({
   onChange,
   label,
   variant = "native",
+  formatTriggerLabel = (name, selected) => `${name}: ${selected}`,
   className = "",
 }: LanguageSelectorProps): ReactElement {
   const [open, setOpen] = useState(false);
@@ -21,6 +25,8 @@ export function LanguageSelector({
   const trigger = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const listId = useId();
+  const nameId = useId();
+  const valueId = useId();
   useEffect(() => {
     if (!open) return;
     function outside(event: MouseEvent): void {
@@ -74,14 +80,16 @@ export function LanguageSelector({
         onChange={(event) => onChange(event.target.value)}
       >
         {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.disabled}>
+          <option key={option.value} value={option.value} lang={option.lang}
+            translate={option.lang ? "no" : undefined} disabled={option.disabled}>
             {option.label}
           </option>
         ))}
       </select>
     );
   }
-  const selectedLabel = options.find((option) => option.value === value)?.label;
+  const selected = options.find((option) => option.value === value);
+  const selectedLabel = selected?.label;
   return (
     <div
       ref={wrapper}
@@ -99,7 +107,10 @@ export function LanguageSelector({
         ref={trigger}
         className="wm-language-trigger"
         type="button"
-        aria-label={selectedLabel ? `${label}: ${selectedLabel}` : label}
+        aria-label={
+          selected?.lang ? undefined : selectedLabel ? formatTriggerLabel(label, selectedLabel) : label
+        }
+        aria-labelledby={selected?.lang ? `${nameId} ${valueId}` : undefined}
         aria-haspopup="listbox"
         aria-controls={listId}
         aria-expanded={open}
@@ -112,8 +123,11 @@ export function LanguageSelector({
           }
         }}
       >
-        <span>{selectedLabel}</span>
-        <span aria-hidden="true">&#x25B4;</span>
+        {selected?.lang && <span id={nameId} hidden>{label}</span>}
+        <span id={valueId} lang={selected?.lang} translate={selected?.lang ? "no" : undefined}>
+          {selectedLabel}
+        </span>
+        <span aria-hidden="true">{openGlyph}</span>
       </button>
       {open && (
         <div id={listId} className="wm-language-menu" role="listbox" aria-label={label}>
@@ -125,6 +139,8 @@ export function LanguageSelector({
               }}
               type="button"
               role="option"
+              lang={option.lang}
+              translate={option.lang ? "no" : undefined}
               aria-selected={value === option.value}
               disabled={option.disabled}
               className={`wm-language-option${value === option.value ? " is-active" : ""}`}

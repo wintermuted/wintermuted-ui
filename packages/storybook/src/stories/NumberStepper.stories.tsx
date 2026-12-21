@@ -21,6 +21,7 @@ const meta = {
     step: { control: "select", options: [0.25, 1, 2] }, disabled: { control: "boolean" },
     min: { control: false }, max: { control: false }, decreaseIcon: { control: false }, increaseIcon: { control: false },
     tooltipPlacement: { control: "select", options: ["above", "right"] },
+    locale: { control: "text" },
   },
   decorators: [(Story) => <div className="wm-storybook-tooltip-stage"><Story /></div>],
   parameters: { docs: { description: { component: "Controlled numeric stepping, bounded to 0-10 in these examples. Boundary buttons disable automatically. Change step to exercise fractional values." } } },
@@ -33,3 +34,4 @@ export const Playground: Story = {};
 export const Fractional: Story = { args: { value: 0.5, step: 0.25 } };
 export const AtMaximum: Story = { args: { value: 10 } };
 export const Disabled: Story = { args: { disabled: true } };
+export const GermanFormat: Story = { args: { value: 2.5, step: 0.25, locale: "de-DE" } };
