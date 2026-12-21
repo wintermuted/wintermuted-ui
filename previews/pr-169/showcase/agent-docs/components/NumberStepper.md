@@ -2,7 +2,7 @@
 
 # NumberStepper
 
-Documentation: source. Source revision: `06e0cff3379b74e6f7e97270d0ee08b914bedc9b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `58f84952339a056d0ef90d4607dda7709f79b70a`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -64,7 +64,7 @@ export default function ValueControlsExample() {
 
 ## API
 
-Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`.
+Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`; it keeps every significant digit and uses scientific notation below 1e-6.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -89,9 +89,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/06e0cff3379b74e6f7e97270d0ee08b914bedc9b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/58f84952339a056d0ef90d4607dda7709f79b70a/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/06e0cff3379b74e6f7e97270d0ee08b914bedc9b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/58f84952339a056d0ef90d4607dda7709f79b70a/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
