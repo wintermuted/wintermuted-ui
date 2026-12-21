@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `a90e06a907546f08468e4da176869946d3a951c9`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `21b7873f4b597778b8188bf90514237f0b541ba8`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -59,7 +59,7 @@ export default function DialogExample() {
 
 ## API
 
-Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
+Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeLabel` replaces the default button's English text and name (Close, announced as Close dialog). Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -70,6 +70,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>title</code> | <code>React.ReactNode</code> | Yes | Unknown (not documented) |
 | <code>titleId</code> | <code>string</code> | No | Generated unique heading ID |
 | <code>closeAction</code> | <code>React.ReactNode</code> | No | Accessible Close button wired to onClose |
+| <code>closeLabel</code> | <code>string</code> | No | Unknown (not documented) |
 | <code>bodyProps</code> | <code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot;&gt;</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
@@ -78,9 +79,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -88,7 +89,7 @@ Use `className` and `style` on `.wm-dialog`, the documented `.wm-dialog-header` 
 
 ## Keyboard and accessibility
 
-Opening moves focus into the native modal; Tab and Shift+Tab wrap inside it. Escape requests controlled closure. Supply a title, update open to false in onClose, and keep a surviving opener for focus restoration. Name and wire custom close actions.
+Opening moves focus into the native modal; Tab and Shift+Tab wrap inside it. Escape requests controlled closure. Supply a title, update open to false in onClose, and keep a surviving opener for focus restoration. Translate the default button with `closeLabel`, or name and wire custom close actions.
 
 Supply title and onClose that sets open=false. Custom closeAction must be named and wired to close; native dialog support is required.
 
@@ -106,4 +107,4 @@ Native modal dialog support is required; CSS overlays are not a fallback. The ap
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-dialog--playground) | [NestedDialogs](../../../storybook/?path=/story/components-dialog--nested-dialogs) | [CustomCloseAction](../../../storybook/?path=/story/components-dialog--custom-close-action) | [OpenAndClose](../../../storybook/?path=/story/components-dialog--open-and-close)
+[Playground](../../../storybook/?path=/story/components-dialog--playground) | [NestedDialogs](../../../storybook/?path=/story/components-dialog--nested-dialogs) | [Translated](../../../storybook/?path=/story/components-dialog--translated) | [CustomCloseAction](../../../storybook/?path=/story/components-dialog--custom-close-action) | [OpenAndClose](../../../storybook/?path=/story/components-dialog--open-and-close)

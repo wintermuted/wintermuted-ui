@@ -2,7 +2,7 @@
 
 # LanguageSelector
 
-Documentation: source. Source revision: `a90e06a907546f08468e4da176869946d3a951c9`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `21b7873f4b597778b8188bf90514237f0b541ba8`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -70,7 +70,7 @@ export default function SelectionExample() {
 
 ## API
 
-Supplied `options: {value,label,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. The popup trigger's accessible name includes the selected label. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates.
+Supplied `options: {value,label,lang?,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. Each option's `lang` marks its name for pronunciation and `translate="no"`. The popup trigger's accessible name includes the selected label, joined by `formatTriggerLabel(label, selected)` (default `{label}: {selected}`); when the selected option has a `lang`, the name is instead `label` followed by the endonym through `aria-labelledby`, so the endonym keeps its `lang` and `translate="no"`. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -81,15 +81,16 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>onChange</code> | <code>(value: string) =&gt; void</code> (callback) | Yes | Unknown (not documented) |
 | <code>label</code> | <code>string</code> | Yes | Unknown (not documented) |
 | <code>variant</code> | <code>&quot;native&quot; &#124; &quot;dropup&quot;</code> | No | Unknown (not documented) |
+| <code>formatTriggerLabel</code> | <code>(label: string, selected: string) =&gt; string</code> (callback) | No | Unknown (not documented) |
 | <code>className</code> | <code>string</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -97,7 +98,7 @@ Use variant and className with language-selector.css and field.css. Native and d
 
 ## Keyboard and accessibility
 
-Supply a group label and meaningful locale names. Dropup Up/Down and Home/End skip disabled options; Escape, Tab, selection and outside click dismiss. The trigger name includes the selected option.
+Supply a group label and meaningful locale names, with each option's `lang` when its name is in another language. Dropup Up/Down and Home/End skip disabled options; Escape, Tab, selection and outside click dismiss. The trigger name includes the selected option through `formatTriggerLabel`, or, when that option has a `lang`, the label followed by the endonym in its own language.
 
 Supply a group label and meaningful option labels; caller owns translation updates.
 

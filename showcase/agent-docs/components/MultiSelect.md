@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `a90e06a907546f08468e4da176869946d3a951c9`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `21b7873f4b597778b8188bf90514237f0b541ba8`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -74,6 +74,16 @@ and CSS-variable styles that follow Wintermuted theme changes, including open
 menus. Consumer `styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
 
+### Translated text
+
+The adapter adds no text of its own, but react-select has English defaults:
+the "Select..." placeholder, "No options", "Loading...", its screen-reader live
+messages and each value's "Remove" button name. Pass translated
+`placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
+`screenReaderStatus`, and a `components.MultiValueRemove` with a translated
+`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+set react-select's `isRtl` as well so its menu and keyboard handling match.
+
 No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control.
 
 
@@ -84,9 +94,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a90e06a907546f08468e4da176869946d3a951c9/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/21b7873f4b597778b8188bf90514237f0b541ba8/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 
