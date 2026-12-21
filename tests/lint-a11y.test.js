@@ -181,7 +181,7 @@ test("all JSX-owning workspaces and CI use the same uncircumvented config", asyn
     assert.ok(rootManifest.scripts["lint:a11y"].includes(name));
   }
   const nx = JSON.parse(await readFile(join(root, "nx.json"), "utf8"));
-  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json", ".oxlintrc.i18n.json"]) {
+  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json", ".oxlintrc.jsdoc.json", "tools/jsdoc-scope-plugin.mjs", ".oxlintrc.i18n.json"]) {
     assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes(`{workspaceRoot}/${input}`), input);
   }
   for (const [name, tag] of Object.entries(config.settings["jsx-a11y"].components)) {

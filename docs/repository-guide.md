@@ -299,7 +299,8 @@ manual dispatch for branch validation without opening a PR. The root pins
 `showcase/src/examples`, and Storybook's complete `src` and `.storybook` trees.
 These are JSX syntax checks (including TSX), not HTML/MDX, generated output,
 CSS, consumer code, typechecking, or a replacement for runtime accessibility.
-Nx cache inputs include both lint configs and the root dependency lockfile.
+Nx cache inputs include `.oxlintrc.json`, every config it extends, the JSDoc scope
+plugin and the root dependency lockfile.
 
 `.oxlintrc.json` extends `.oxlintrc.a11y.json`, an unchanged copy of the
 [wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md)'s
@@ -315,6 +316,12 @@ change:
 | Names and semantics | `alt-text`, `anchor-has-content`, `anchor-is-valid`, `control-has-associated-label`, `heading-has-content`, `html-has-lang`, `iframe-has-title`, `img-redundant-alt`, `label-has-associated-control`, `lang`, `scope` |
 | ARIA | `aria-activedescendant-has-tabindex`, `aria-props`, `aria-proptypes`, `aria-role`, `aria-unsupported-elements`, `no-aria-hidden-on-focusable`, `role-has-required-aria-props`, `role-supports-aria-props` |
 | Interaction and media | `autocomplete-valid`, `click-events-have-key-events`, `interactive-supports-focus`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-distracting-elements`, `tabindex-no-positive` |
+
+`.oxlintrc.json` also extends `.oxlintrc.jsdoc.json`, which applies the
+[JSDoc standard](https://github.com/wintermuted/corpo/blob/main/jsdoc/STANDARD.md)'s
+doc-comment rules to TypeScript sources only. The Lint workflow runs the combined
+config over every package with `npm run lint:jsdoc`, including the
+framework-neutral adapters that have no JSX target.
 
 Mappings identify Button and native-forwarding primitives by their JSX names,
 including Card slots, lists, Nav, Table and form controls. Literal `as` overrides

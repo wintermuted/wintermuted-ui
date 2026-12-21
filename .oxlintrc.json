@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./.oxlintrc.a11y.json", "./.oxlintrc.i18n.json"],
+  "extends": ["./.oxlintrc.a11y.json", "./.oxlintrc.jsdoc.json", "./.oxlintrc.i18n.json"],
   "plugins": ["jsx-a11y"],
   "categories": { "correctness": "off" },
   "options": { "reportUnusedDisableDirectives": "error" },

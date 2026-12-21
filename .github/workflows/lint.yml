@@ -35,3 +35,6 @@ jobs:
 
       - name: Lint React accessibility
         run: npm run lint:a11y
+
+      - name: Lint doc comments in every package
+        run: npm run lint:jsdoc

@@ -128,7 +128,10 @@ Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
 check covering the change; source tests do not require a package build.
 
 CI's Lint workflow preserves Stylelint and separately runs the pinned native
-Oxlint `jsx-a11y` gate through `npm run lint:a11y`. Keep the explicit error rule
+Oxlint `jsx-a11y` gate through `npm run lint:a11y`. `.oxlintrc.json` also extends
+`.oxlintrc.jsdoc.json`, and `npm run lint:jsdoc` applies that combined config to
+every package, so CI fails when a declaration covered by [Doc comments](#doc-comments)
+has no comment. Keep the explicit error rule
 set from the shared `.oxlintrc.a11y.json` and the semantic wrapper mappings in `.oxlintrc.json`; do not enable unrelated
 default categories, add ESLint, or map compound controls to fictitious DOM
 elements. Core React, the select adapter, showcase React examples, and Storybook
