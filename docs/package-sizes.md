@@ -314,3 +314,30 @@ They leave about 0.05 KB of headroom on each metric. The original
 baseline/provenance and every other limit stay unchanged. If the proposal is
 declined, revert the budget commit and drop RTL CSS fixes instead. This
 proposal doesn't authorize future growth.
+
+### Proposed Node 26 measurement environment
+
+The change for #173 and #174 moves every Node pin to `.nvmrc`, which holds the
+Node 26 line, as [wintermuted ADR 0002](https://github.com/wintermuted/corpo/blob/main/docs/adr/0002-node-version-policy.md)
+requires. The size job used to run on an exact `22.23.5` pin, so the enforcing
+check would fail on the environment change alone.
+
+The [collection run 50954050698](https://github.com/wintermuted/wintermuted-ui/actions/runs/50954050698)
+at `aa0cada50118553207166c671c224a647ef2787c` measured on Node `v26.13.1`.
+Against the Node `v22.23.5` [main run 50943788801](https://github.com/wintermuted/wintermuted-ui/actions/runs/50943788801)
+at `f5a93677ec0c4e089efa5e4e4eb0b3377a0f3beb`:
+
+- Every emitted file in all 10 cases has the same SHA-256, so every raw, gzip
+  and Brotli total is unchanged. The run's repeated build matches too.
+- Vite, React, React DOM, react-select, the platform and the architecture are
+  unchanged.
+- The lockfile hash and tarball hashes differ, because the branch adds `oxfmt`,
+  esbuild's optional platform binaries and `engines` fields. None of them reach
+  the measured output.
+
+**Pending maintainer approval**, the PR changes only
+`baseline.environment.node` to `v26.13.1`. The comparison checks the Node major
+line, so later Node 26 patch releases don't need a new baseline. The original
+baseline revision, totals, provenance and every limit stay unchanged. If the
+proposal is declined, the size job can't run on the `.nvmrc` line and the Node
+policy can't be met.
