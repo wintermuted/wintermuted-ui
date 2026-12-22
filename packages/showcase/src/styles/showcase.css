@@ -620,6 +620,11 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   background: var(--docs-surface-subtle);
 }
 
+.docs-topbar-github-text {
+  width: auto;
+  padding-inline: var(--wm-space-2);
+}
+
 .docs-topbar-github svg {
   width: 16px;
   height: 16px;

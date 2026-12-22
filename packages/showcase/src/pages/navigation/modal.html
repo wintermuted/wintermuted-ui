@@ -75,7 +75,7 @@
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;!-- Overlay (fixed, full viewport in production) --&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- Overlay (fixed, full viewport in production) --&gt;
 &lt;div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;
   &lt;div class="modal-panel"&gt;
 
@@ -114,7 +114,7 @@
                   <h3 id="modal-scroll-title">Detected Subscriptions</h3>
                   <button class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
                 </header>
-                <div class="modal-body" style="max-height:140px;">
+                <div class="modal-body" style="max-height:140px;" tabindex="0" role="region" aria-labelledby="modal-scroll-title">
                   <p>Netflix — $18.99/mo</p>
                   <p style="margin-top:0.5rem;">Spotify — $10.99/mo</p>
                   <p style="margin-top:0.5rem;">iCloud+ — $2.99/mo</p>
@@ -130,7 +130,9 @@
           </div>
           <p style="font-size:0.85rem;color:var(--wm-color-text-muted);">
             Set an explicit <code>max-height</code> on <code>.modal-body</code> in context (or rely on the
-            default <code>60vh</code>) to trigger scroll when content overflows.
+            default <code>60vh</code>) to trigger scroll when content overflows. A body that can scroll needs
+            <code>tabindex="0"</code>, <code>role="region"</code> and a label, here the dialog's heading,
+            so keyboard users can scroll it.
           </p>
         <hr>
 
@@ -168,11 +170,11 @@
         </div>
         <div class="code-sample" data-lang="html">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block"><code class="language-html" data-demo-markup="dialog-example"></code></pre>
+          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="dialog-example"></code></pre>
         </div>
         <div class="code-sample" data-lang="javascript">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block"><code class="language-javascript" data-demo-script="dialog-example"></code></pre>
+          <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript" data-demo-script="dialog-example"></code></pre>
         </div>
         <p>A custom close action must have an accessible name and call close. A native dialog does not dismiss
           on backdrop click by default. <a href="./filters.html">Non-modal FilterPanel</a> · <a href="./react.html">React Dialog</a>.</p>

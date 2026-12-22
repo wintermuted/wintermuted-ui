@@ -19,6 +19,11 @@ Runtime feature flags live on a persistent hidden HTML element, not on module
 script tags that Vite replaces during production builds. CI runs
 `browser-tests/runtime-integrations.test.js` with `WM_RUNTIME_BUILT_SITE=true`
 against the existing compiled showcase to cover initialization and token styling.
+It then runs `npm run test:showcase-axe`, which scans every registered page in
+light and dark themes with axe and fails on any violation; see the
+[showcase accessibility layer](../../docs/repository-guide.md#accessibility).
+Give a new page's code samples `tabindex="0" role="region"` and an
+`aria-label`, as existing samples do, so keyboard users can scroll them.
 
 ## Web page / App Templates
 

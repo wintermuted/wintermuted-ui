@@ -319,6 +319,8 @@ function renderSearch(pageMode = false) {
 function renderDocsOpen(site, page, pages) {
   const repositoryUrl = `https://github.com/${site.repository}`;
   const reactTheme = page.themeOwner === "react";
+  // Profiles without Lucide never replace an icon placeholder, so they show the name instead.
+  const githubIcon = !reactTheme && Boolean(profiles[profileName(page)].icons);
   const home = page.layout === "home";
   const currentItem = pageNavigation(site, page).flatMap((section) => section.items.flatMap((item) =>
     typeof item === "object" && item.items ? item.items : [item]
@@ -347,7 +349,7 @@ function renderDocsOpen(site, page, pages) {
             </div>
           </details>`}
           <a class="docs-topbar-link" href="https://www.npmjs.com/package/@wintermuted/ui-theme" target="_blank" rel="noopener noreferrer" aria-label="View @wintermuted/ui-theme on npm">npm</a>
-          <a class="docs-topbar-github" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${reactTheme ? "GitHub" : '<i data-lucide="github" aria-hidden="true"></i>'}</a>
+          <a class="docs-topbar-github${githubIcon ? "" : " docs-topbar-github-text"}" href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">${githubIcon ? '<i data-lucide="github" aria-hidden="true"></i>' : "GitHub"}</a>
         </div>
       </div>
     </header>

@@ -480,6 +480,32 @@ test("every registered source page expands its slots and retains its content", (
   }
 });
 
+test("authored code samples are named regions keyboard users can focus to scroll", () => {
+  for (const page of site.pages) {
+    const source = new JSDOM(readPage(page.file));
+    // Mermaid source blocks are replaced by their rendered diagram.
+    for (const pre of source.window.document.querySelectorAll("pre:not(.mermaid)")) {
+      const label = `${page.file}: ${pre.textContent.trim().split("\n")[0]}`;
+      assert.equal(pre.getAttribute("tabindex"), "0", label);
+      assert.equal(pre.getAttribute("role"), "region", label);
+      assert.ok(pre.getAttribute("aria-label")?.trim() || pre.getAttribute("aria-labelledby"), label);
+    }
+    source.window.close();
+  }
+});
+
+test("the GitHub topbar link shows its name where no icon script replaces the placeholder", () => {
+  for (const [file, icon] of [["buttons.html", true], ["react-runtimes.html", false], ["react.html", false]]) {
+    const output = render(file);
+    const link = output.window.document.querySelector(".docs-topbar-github");
+    assert.equal(link.getAttribute("aria-label"), "View on GitHub", file);
+    assert.equal(Boolean(link.querySelector('i[data-lucide="github"]')), icon, file);
+    assert.equal(link.textContent.trim(), icon ? "" : "GitHub", file);
+    assert.equal(link.classList.contains("docs-topbar-github-text"), !icon, file);
+    output.window.close();
+  }
+});
+
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
   assert.equal(site.navigation[0].label, "Getting started");
   assert.deepEqual(site.navigation[0].items.slice(0, 3), ["docs.html", "installation.html", "usage.html"]);

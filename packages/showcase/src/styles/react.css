@@ -5,11 +5,6 @@
   min-width: 0;
 }
 
-.docs-topbar-github {
-  width: auto;
-  padding-inline: var(--wm-space-2);
-}
-
 .react-doc-section > p { max-width: 72ch; }
 
 .react-demo-actions {
@@ -39,4 +34,9 @@
   border-radius: var(--wm-radius-xs);
   background: var(--wm-color-surface-muted);
   color: var(--wm-color-text);
+}
+
+.react-doc-section pre:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
 }
