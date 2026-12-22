@@ -8,6 +8,8 @@ READMEs define public contracts; the [release runbook](../releases.md) describes
 operations. Link to those documents rather than copying their implementation
 details into a decision record.
 
+The standard is kept in a private repository. In short: each ADR is a file `docs/adr/NNNN-kebab-case-title.md`, numbered in order and never renumbered. It starts with the title `# NNNN: Title` and the metadata `Status` (`Proposed`, `Accepted`, `Superseded` or `Deprecated`), `Date`, `Supersedes`, `Superseded by` and an optional `Status note`, followed by the sections Context, Decision, Alternatives considered (optional) and Consequences. An accepted ADR isn't rewritten: a new ADR supersedes it.
+
 ## When to write an ADR
 
 Add or supersede an ADR for the decisions the standard lists, including runtime,
@@ -38,7 +40,9 @@ for file naming, metadata, section order, statuses, supersession and this index.
 2. Set `Status: Proposed`, set `Date:` to the recording date, and explain the
    context, decision, alternatives, consequences, and evidence. Open the ADR for
    review before or with the implementation PR and link the relevant code and
-   guides.
+   guides. When there is no separate review step, because the repository owner
+   opens and merges the PR and merging it is the decision, file it as
+   `Accepted` instead.
 3. Use normal repository PR review to agree the decision; no separate committee
    or tooling is required. Once agreed, set `Status: Accepted` and update `Date:`
    and this index in the same PR before merging. A rejected proposal is usually
@@ -47,7 +51,9 @@ for file naming, metadata, section order, statuses, supersession and this index.
    documentation alongside the record.
 4. Do not rewrite an accepted record's context, decision, or consequences. Fix
    typos and broken links, and use an optional `Status note:` bullet for detail
-   the status cannot express. For a material reversal, add a new ADR that
+   the status cannot express. `Status note`, `Kind` and `Implementation
+   evidence` may be updated later without changing `Date`. For a material
+   reversal, add a new ADR that
    supersedes the old one in the same PR, then set the old record's `Status`,
    `Date` and `Superseded by` metadata. Keep superseded and deprecated records.
 
