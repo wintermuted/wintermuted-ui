@@ -1365,7 +1365,7 @@ pre.code-block {
 /* ── Font status ─────────────────────────────────────────────────────────────── */
 
 .font-status-warn {
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
   background: var(--wm-color-warning-soft);
   border-color: var(--wm-color-warning-border);
 }
@@ -1391,7 +1391,7 @@ pre.code-block {
 .alert.warning {
   background: var(--wm-color-warning-soft);
   border-color: var(--wm-color-warning-border);
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .alert.danger {

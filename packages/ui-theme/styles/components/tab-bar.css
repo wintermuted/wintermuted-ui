@@ -176,7 +176,7 @@
 .wm-status-toggle-btn-warning.wm-status-toggle-btn-active {
   background: var(--wm-color-warning-soft);
   border-color: var(--wm-color-warning-border);
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .status-toggle-btn-muted.status-toggle-btn-active,
@@ -202,7 +202,7 @@
 .status-toggle-btn-warning,
 .wm-status-toggle-btn-warning {
   border-color: var(--wm-color-warning-border);
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .status-toggle-btn-warning:hover,

@@ -43,7 +43,7 @@ export const densityTokens = Object.fromEntries(
  */
 export function TokenCatalog({ kind }: { kind: "colors" | "typography" | "spacing" | "density" }) {
   const names = kind === "density" ? Object.keys(densityTokens.compact) : Object.keys(lightTokens).filter(name =>
-    kind === "colors" ? name.startsWith("--wm-color-") || /^--wm-control-(on|off|thumb)$/.test(name)
+    kind === "colors" ? name.startsWith("--wm-color-") || /^--wm-control-(on|on-text|off|thumb)$/.test(name)
       : kind === "typography" ? name.startsWith("--wm-font-") || name.startsWith("--wm-text-")
         : name.startsWith("--wm-space-"),
   );

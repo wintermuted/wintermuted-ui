@@ -336,16 +336,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.5333333333333333,
-          0.5333333333333333,
-          0.5333333333333333
+          0.5647058823529412,
+          0.5647058823529412,
+          0.5647058823529412
         ],
         "alpha": 1
       },
       "$extensions": {
         "io.github.wintermuted": {
           "cssProperty": "--wm-color-text-muted",
-          "cssValue": "#888"
+          "cssValue": "#909090"
         }
       }
     },
@@ -390,16 +390,16 @@
       "$value": {
         "colorSpace": "srgb",
         "components": [
-          0.22745098039215686,
-          0.22745098039215686,
-          0.22745098039215686
+          0.4235294117647059,
+          0.4235294117647059,
+          0.4235294117647059
         ],
         "alpha": 1
       },
       "$extensions": {
         "io.github.wintermuted": {
           "cssProperty": "--wm-color-border-strong",
-          "cssValue": "#3a3a3a"
+          "cssValue": "#6c6c6c"
         }
       }
     },
@@ -670,6 +670,24 @@
         "io.github.wintermuted": {
           "cssProperty": "--wm-control-on",
           "cssValue": "#0285ff"
+        }
+      }
+    },
+    "control-on-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0392156862745098,
+          0.5411764705882353,
+          1
+        ],
+        "alpha": 1
+      },
+      "$extensions": {
+        "io.github.wintermuted": {
+          "cssProperty": "--wm-control-on-text",
+          "cssValue": "#0a8aff"
         }
       }
     },

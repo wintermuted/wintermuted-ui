@@ -1,7 +1,7 @@
 .wm-skeleton {
   display: block;
   flex: none;
-  background: var(--wm-color-border-strong);
+  background: var(--wm-control-off);
   border-radius: var(--wm-radius-xs);
 }
 

@@ -42,7 +42,7 @@
 .wm-inline-panel-warning {
   background: var(--wm-color-warning-soft);
   border: 1px solid var(--wm-color-warning-border);
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .inline-panel-danger,
