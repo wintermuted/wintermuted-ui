@@ -19,7 +19,7 @@
 .wm-spinner-indicator {
   width: var(--wm-space-5);
   height: var(--wm-space-5);
-  border: 2px solid var(--wm-color-border-strong);
+  border: 2px solid var(--wm-control-off);
   border-top-color: currentcolor;
   border-radius: 50%;
   animation: wm-spin 0.8s linear infinite;

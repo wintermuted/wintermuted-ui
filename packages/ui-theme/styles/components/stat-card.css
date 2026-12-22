@@ -55,7 +55,7 @@
 
 .stat-card-warning .stat-value,
 .wm-stat-card-warning .wm-stat-value {
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .stat-card-danger,
@@ -113,7 +113,7 @@
 }
 
 .wm-stat-card-compact.wm-stat-card-warning .wm-stat-value {
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .wm-stat-card-compact.wm-stat-card-danger .wm-stat-value {

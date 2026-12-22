@@ -86,7 +86,7 @@ function token(name, value) {
     assert.match(value, /^-?\d+$/, `Unsupported layer: ${value}`);
     converted = Number(value);
     assert.ok(Number.isSafeInteger(converted), `Invalid layer: ${value}`);
-  } else if (name.startsWith("--wm-color-") || /^--wm-control-(on|off|thumb)$/.test(name) || name === "--wm-dialog-backdrop") {
+  } else if (name.startsWith("--wm-color-") || /^--wm-control-(on|on-text|off|thumb)$/.test(name) || name === "--wm-dialog-backdrop") {
     type = "color";
     converted = color(value);
   } else {

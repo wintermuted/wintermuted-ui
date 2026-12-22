@@ -122,8 +122,9 @@ plus each composed control's stylesheet. The aggregate and modular exports
 include this sheet; application/React code owns opening, positioning and focus.
 The panel retains DOM ancestry for scoped tokens and density, uses a bounded
 scrollable surface, and has a visible keyboard focus outline.
-The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
-themes without changing the existing warning color or Button/Accordion defaults.
+`--wm-color-warning-text` supplies readable warning text in light/dark themes.
+Warning buttons, toasts, inline panels, status toggles and stat-card values use it
+for their text; `--wm-color-warning` remains their fill and border color.
 
 The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
 `.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
@@ -238,6 +239,23 @@ CSS rather than introducing another utility. Their formatting and layout remain
 local. Navigation and media-viewer labels retain their existing component APIs.
 Source documentation is not proof of publication; consumer adoption remains
 gated on a retrievable release containing this stylesheet and class.
+
+## Color contrast
+
+In both themes, each text token meets the WCAG 2.2 AA minimum of 4.5:1 on every
+surface token (`--wm-color-bg` and the `--wm-color-surface*` tokens) and on the
+tinted backgrounds it appears on. `--wm-color-border-strong`, the border of inputs,
+selects, textareas and the other bordered controls, meets 3:1 against those
+surfaces (WCAG 1.4.11). The repository's `tests/theme-contrast.test.js` checks the
+pairs, so a palette change that breaks one fails CI.
+
+- For warning text, use `--wm-color-warning-text`. For text in the active control
+  color, such as a slider's value, use `--wm-control-on-text`. `--wm-color-warning`
+  and `--wm-control-on` are fill and border colors, below 4.5:1 as light-theme text.
+- `--wm-color-text-faint` isn't covered: it's below 4.5:1, and the theme uses it
+  only for input placeholders and list markers.
+- These ratios hold for the theme's own values. Check contrast again when you
+  override a color token.
 
 ## Design-tool token exports
 

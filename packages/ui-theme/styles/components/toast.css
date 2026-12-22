@@ -100,7 +100,7 @@
 .wm-toast-warning {
   background: var(--wm-color-warning-soft);
   border-color: var(--wm-color-warning-border);
-  color: var(--wm-color-warning);
+  color: var(--wm-color-warning-text);
 }
 
 .wm-toast-info {

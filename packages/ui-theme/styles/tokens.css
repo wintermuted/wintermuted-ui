@@ -1,5 +1,9 @@
 /* Shared Wintermuted UI theme tokens. */
 
+/* In both themes, text tokens meet 4.5:1 and --wm-color-border-strong meets 3:1 on every
+   surface token; tests/theme-contrast.test.js checks the pairs. --wm-color-warning and
+   --wm-control-on are fills: use --wm-color-warning-text and --wm-control-on-text for text. */
+
 :root {
   --wm-space-1: 0.25rem;
   --wm-space-2: 0.5rem;
@@ -24,10 +28,10 @@
   --wm-color-surface-muted: #f7f7f7;
   --wm-color-surface-strong: #efefef;
   --wm-color-text-secondary: #353535;
-  --wm-color-text-muted: #6e6e6e;
+  --wm-color-text-muted: #666;
   --wm-color-text-faint: #8e8e8e;
   --wm-color-border: #e5e5e5;
-  --wm-color-border-strong: #d8d8d8;
+  --wm-color-border-strong: #888;
   --wm-color-link-underline: #d1d1d1;
   --wm-color-accent: #2a4a8a;
   --wm-color-accent-soft: #f0f4ff;
@@ -43,6 +47,7 @@
   --wm-color-danger-soft: #fce8e6;
   --wm-color-danger-border: #f4c3c1;
   --wm-control-on: #0285ff;
+  --wm-control-on-text: #0066cc;
   --wm-control-off: #d2d2d2;
   --wm-control-thumb: #fff;
   --wm-shadow-soft: 0 18px 40px -30px rgb(13 13 13 / 28%);
@@ -103,10 +108,10 @@
   --wm-color-surface-muted: #181818;
   --wm-color-surface-strong: #202020;
   --wm-color-text-secondary: #b8b8b8;
-  --wm-color-text-muted: #888;
+  --wm-color-text-muted: #909090;
   --wm-color-text-faint: #666;
   --wm-color-border: #2e2e2e;
-  --wm-color-border-strong: #3a3a3a;
+  --wm-color-border-strong: #6c6c6c;
   --wm-color-link-underline: #444;
   --wm-color-accent: #7aa0e8;
   --wm-color-accent-soft: #1a2240;
@@ -122,6 +127,7 @@
   --wm-color-danger-soft: #351615;
   --wm-color-danger-border: #5d2623;
   --wm-control-on: #0285ff;
+  --wm-control-on-text: #0a8aff;
   --wm-control-off: #414141;
   --wm-control-thumb: #dcdcdc;
 }

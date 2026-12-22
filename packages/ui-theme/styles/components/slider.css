@@ -155,7 +155,7 @@
 .wm-slider-value {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--wm-control-on);
+  color: var(--wm-control-on-text);
   min-width: 1.5rem;
   text-align: end;
 }
@@ -171,7 +171,7 @@
 
 .wm-slider-tick {
   font-size: 0.68rem;
-  color: var(--wm-color-text-faint);
+  color: var(--wm-color-text-muted);
 }
 
 @media (forced-colors: active) {
