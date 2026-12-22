@@ -651,17 +651,20 @@ const checks = [
     },
   },
   ...[
-    ["components-multiselect--grouped-options", "Product", "listbox"],
-    ["components-multiselect--no-matching-options", "No options", null],
-    ["components-multiselect--loading", "Loading...", null],
-  ].map(([id, text, role]) => ({
+    ["components-multiselect--grouped-options", "Product", "listbox", ""],
+    ["components-multiselect--no-matching-options", "No options", null, ""],
+    ["components-multiselect--no-options", "No options", null, "No options"],
+    ["components-multiselect--loading", "Loading...", null, "Loading..."],
+  ].map(([id, text, role, status]) => ({
     id,
     play: true,
     async run(page) {
       await completedPlay(page);
-      await page.getByText(text, { exact: true }).waitFor();
       const menu = page.locator("[id$='-listbox']");
+      await menu.getByText(text, { exact: true }).waitFor();
       assert.equal(await menu.getAttribute("role"), role, "only a menu with options is a list box");
+      assert.equal(await page.getByRole("status").textContent(), status,
+        "the status announces only what react-select's live region doesn't");
       const input = page.getByRole("combobox", { name: "Project teams" });
       assert.equal(await input.getAttribute("aria-controls"), await menu.getAttribute("id"));
       await accessible(page, `open menu showing ${text}`);

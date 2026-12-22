@@ -13,6 +13,9 @@ const options: Option[] = [
   { value: "documentation", label: "Documentation" },
 ];
 
+// The menu's message, not the visually hidden status that repeats it for screen readers.
+const inMenu = { selector: "[id$='-listbox'] *" };
+
 const groupedOptions = [
   { label: "Product", options: [{ value: "design", label: "Design" }, { value: "research", label: "Research" }] },
   { label: "Delivery", options: [options[1], options[2]] },
@@ -68,19 +71,31 @@ export const GroupedOptions: Story = {
   },
 };
 export const NoMatchingOptions: Story = {
-  parameters: { docs: { description: { story: "A search that matches nothing. The menu shows only its message, so it isn't exposed as a list box." } } },
+  parameters: { docs: { description: { story: "A search that matches nothing. The menu shows only its message, so it isn't exposed as a list box. react-select's own live region announces the empty results, so the status stays empty." } } },
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole("combobox", { name: "Project teams" }), "Marketing");
-    await expect(await canvas.findByText("No options")).toBeVisible();
+    await expect(await canvas.findByText("No options", inMenu)).toBeVisible();
     await expect(canvas.queryByRole("listbox")).toBeNull();
+    await expect(canvas.getByRole("status")).toHaveTextContent("");
+  },
+};
+export const NoOptions: Story = {
+  args: { options: [] },
+  parameters: { docs: { description: { story: "A source with no options. react-select doesn't announce this, so a visually hidden status repeats the menu's message for screen readers." } } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: "Project teams" }));
+    await expect(await canvas.findByText("No options", inMenu)).toBeVisible();
+    await expect(canvas.queryByRole("listbox")).toBeNull();
+    await expect(canvas.getByRole("status")).toHaveTextContent("No options");
   },
 };
 export const Loading: Story = {
   args: { options: [], isLoading: true },
-  parameters: { docs: { description: { story: "Options that are still loading. The menu shows only its loading message, so it isn't exposed as a list box." } } },
+  parameters: { docs: { description: { story: "Options that are still loading. The menu shows only its loading message, so it isn't exposed as a list box, and a visually hidden status announces it." } } },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("combobox", { name: "Project teams" }));
-    await expect(await canvas.findByText("Loading...")).toBeVisible();
+    await expect(await canvas.findByText("Loading...", inMenu)).toBeVisible();
     await expect(canvas.queryByRole("listbox")).toBeNull();
+    await expect(canvas.getByRole("status")).toHaveTextContent("Loading...");
   },
 };
