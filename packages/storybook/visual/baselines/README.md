@@ -46,3 +46,32 @@ byte-identical and were not touched.
 The implementing agent compared every changed PNG with the committed image in
 cropped side-by-side sheets. Every difference is one of the token changes
 above. This is not independent human design approval.
+
+## Solid theme page background
+
+Source revision `efc793c00d72863b313c9a4ef17bb182d1b4720c` replaced the
+theme's body gradient with a solid `--wm-color-bg` and added a dark-theme
+background and border for unclassed buttons. Candidates came from
+[CI run 51024732184](https://github.com/wintermuted/wintermuted-ui/actions/runs/51024732184)
+in the same pinned container. Storybook screenshots cover the whole viewport,
+and the preview wrapper paints only its own box, so the gradient showed around
+almost every story. 118 of the 134 PNGs changed, all below the 0.2 threshold.
+The other 16 are the forced-colors stories, where the browser already ignores
+the gradient; they are byte-identical and were not touched.
+
+- 57.9 million of the 62.9 million changed pixels now equal `--wm-color-bg`
+  (`#fff` light, `#141414` dark) exactly.
+- The rest, in 33 images, are translucent layers composited over the old
+  gradient: dialog and drawer scrims (Dialog, the destructive confirmation
+  flow, FilterPanel narrow open), shadows under Popover, MultiSelect and Menu
+  panels, a 13-pixel strip in SearchableList filtered, and one anti-aliased
+  pixel at the Slider thumb. No channel moved by more than 23 of 255.
+
+An earlier candidate run also gave the unclassed-button rule a border radius.
+That rounded the focused dark-theme Menu item, the only change above the
+threshold, so the radius was removed before these candidates were generated.
+
+The implementing agent compared every changed PNG with the committed image,
+classified each changed pixel as above, and inspected cropped side-by-side
+sheets of the non-background changes. This is not independent human design
+approval.
