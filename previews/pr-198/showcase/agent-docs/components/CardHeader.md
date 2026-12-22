@@ -2,7 +2,7 @@
 
 # CardHeader
 
-Documentation: source. Source revision: `25266f58318d7b20029e8214b454c26ecb75871d`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `f38d84e62a7a65bd49adc074ff5b43ff85e88903`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,9 +68,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"header">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/25266f58318d7b20029e8214b454c26ecb75871d/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/f38d84e62a7a65bd49adc074ff5b43ff85e88903/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/25266f58318d7b20029e8214b454c26ecb75871d/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/f38d84e62a7a65bd49adc074ff5b43ff85e88903/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
