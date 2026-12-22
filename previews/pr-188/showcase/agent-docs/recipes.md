@@ -2,12 +2,12 @@
 
 # Task-oriented React recipes
 
-These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
+These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
 For framework-neutral whole-page structure rather than React workflows, use
-the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/docs/page-templates.md): a viewport-minimum shell,
+the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/docs/page-templates.md): a viewport-minimum shell,
 landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
 
 ## Run the composition examples
@@ -27,7 +27,7 @@ the demo changes only mounted application state. Remounting resets it.
 
 The same page's **Composition stress** section and Storybook's
 **Recipes / Content stress** narrow-container, dense-layout and nested-overlay
-stories share [StressWorkspace.tsx](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/StressWorkspace.tsx)
+stories share [StressWorkspace.tsx](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/StressWorkspace.tsx)
 and its private scoped table-layout CSS. Reuse the existing public form/overlay
 components and InvoiceTable rather than copying their implementations.
 
@@ -40,13 +40,13 @@ The named, focusable table region intentionally scrolls horizontally, while
 surrounding actions and copy wrap. Keep popup triggers outside that scroller.
 
 Existing long-translation and 200% rem-enlargement stories complement these
-compositions. See the [stress guide](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/storybook/content-stress.md)
+compositions. See the [stress guide](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/storybook/content-stress.md)
 for measured conditions, automated keyboard/axe coverage and manual-review
 limits. Root-font enlargement is not browser zoom or accessibility certification.
 
 ## Build a complete settings form
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
@@ -174,7 +174,7 @@ export function SettingsForm({ onSave = async () => {} }: {
 
 ## Build a paginated list
 
-The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/PaginatedList.tsx)
+The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/PaginatedList.tsx)
 composes FieldGroup, Input, ListGroup/ListItem and Pagination. The application
 owns the two-record page size, search, slicing and result announcement.
 Pagination owns only labeled native buttons and bounded page generation.
@@ -423,10 +423,10 @@ export function DocumentFilters({ documents }: { documents: readonly DocumentRec
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
 
-The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
-and [table source](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
 the documented snippets (apart from the entry's explicit CSS import).
-The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/sample-data.ts)
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/sample-data.ts)
 include duplicate customer names and numeric totals to make tie-breaking observable.
 Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
 and include a clear-all action and no-results state. Filtering remains synchronous
@@ -434,7 +434,7 @@ and local; server search, pagination, loading, and failure policy belong to the 
 
 ## Confirm a destructive action
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a9f9a274a15703b6b3c242d6817bb6c4832b14e7/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/46aa8b2f5b27640a82f1fc1ed529cab32f2cbcc8/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 
