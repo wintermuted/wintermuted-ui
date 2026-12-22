@@ -15,25 +15,40 @@ const tokensCss = readFileSync(join(root, "packages/ui-theme/styles/tokens.css")
 function declarations(selector) {
   const block = tokensCss.match(selector);
   assert.ok(block, `tokens.css has no ${selector} block`);
-  return Object.fromEntries([...block[1].matchAll(/(--wm-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]));
+  return Object.fromEntries(
+    [...block[1].matchAll(/(--wm-[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [
+      name,
+      value.trim(),
+    ]),
+  );
 }
 
 const light = declarations(/:root\s*\{([^}]+)\}/);
-const themes = { light, dark: { ...light, ...declarations(/\[data-theme="dark"\]\s*\{([^}]+)\}/) } };
+const themes = {
+  light,
+  dark: { ...light, ...declarations(/\[data-theme="dark"\]\s*\{([^}]+)\}/) },
+};
 
 function parse(value) {
   const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(value);
   if (hex) {
-    const digits = hex[1].length === 3 ? [...hex[1]].map(digit => digit + digit).join("") : hex[1];
-    return { rgb: [0, 2, 4].map(index => Number.parseInt(digits.slice(index, index + 2), 16)), alpha: 1 };
+    const digits =
+      hex[1].length === 3 ? [...hex[1]].map((digit) => digit + digit).join("") : hex[1];
+    return {
+      rgb: [0, 2, 4].map((index) => Number.parseInt(digits.slice(index, index + 2), 16)),
+      alpha: 1,
+    };
   }
   const rgb = /^rgb\((\d+)\s+(\d+)\s+(\d+)(?:\s*\/\s*([\d.]+)%)?\)$/.exec(value);
   assert.ok(rgb, `Unsupported color syntax: ${value}`);
-  return { rgb: rgb.slice(1, 4).map(Number), alpha: rgb[4] === undefined ? 1 : Number(rgb[4]) / 100 };
+  return {
+    rgb: rgb.slice(1, 4).map(Number),
+    alpha: rgb[4] === undefined ? 1 : Number(rgb[4]) / 100,
+  };
 }
 
 function luminance(rgb) {
-  const [r, g, b] = rgb.map(channel => {
+  const [r, g, b] = rgb.map((channel) => {
     const srgb = channel / 255;
     return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
   });
@@ -53,7 +68,9 @@ function resolve(theme, name, beneath) {
   if (color.alpha === 1) return color.rgb;
   assert.ok(beneath, `${name} is translucent; name the color it is composited over`);
   const under = resolve(theme, beneath);
-  return color.rgb.map((channel, index) => channel * color.alpha + under[index] * (1 - color.alpha));
+  return color.rgb.map(
+    (channel, index) => channel * color.alpha + under[index] * (1 - color.alpha),
+  );
 }
 
 // The page gradient runs from surface-muted to bg, so translucent surfaces are checked over both.
@@ -65,7 +82,12 @@ const surfaces = [
   ["--wm-color-surface", "--wm-color-bg"],
   ["--wm-color-surface", "--wm-color-surface-muted"],
 ];
-const tinted = ["--wm-color-accent-soft", "--wm-color-success-soft", "--wm-color-warning-soft", "--wm-color-danger-soft"];
+const tinted = [
+  "--wm-color-accent-soft",
+  "--wm-color-success-soft",
+  "--wm-color-warning-soft",
+  "--wm-color-danger-soft",
+];
 
 // Every token the theme uses for text, with the tinted backgrounds it appears on besides the surfaces.
 // Neutral text appears inside tinted cards and alerts (stat-card labels, for example).
@@ -90,11 +112,13 @@ function failures(theme, foregrounds, minimum) {
       found.push(`${foreground} is not defined`);
       continue;
     }
-    for (const [background, beneath] of [...surfaces, ...extra.map(name => [name])]) {
+    for (const [background, beneath] of [...surfaces, ...extra.map((name) => [name])]) {
       const ratio = contrast(resolve(theme, foreground), resolve(theme, background, beneath));
       if (ratio < minimum) {
         const where = beneath ? `${background} over ${beneath}` : background;
-        found.push(`${foreground} (${themes[theme][foreground]}) on ${where}: ${ratio.toFixed(2)}:1`);
+        found.push(
+          `${foreground} (${themes[theme][foreground]}) on ${where}: ${ratio.toFixed(2)}:1`,
+        );
       }
     }
   }
@@ -113,17 +137,29 @@ for (const theme of ["light", "dark"]) {
 
 function sources(directory) {
   return readdirSync(join(root, directory), { recursive: true })
-    .filter(name => /\.(css|html)$/.test(name))
-    .map(name => join(root, directory, name));
+    .filter((name) => /\.(css|html)$/.test(name))
+    .map((name) => join(root, directory, name));
 }
 
 test("fill colors kept below 4.5:1 are not used as text in the theme or showcase", () => {
   // Each fill has a darker (light theme) text counterpart that the pair checks above cover.
-  const fills = { "--wm-color-warning": "--wm-color-warning-text", "--wm-control-on": "--wm-control-on-text" };
+  const fills = {
+    "--wm-color-warning": "--wm-color-warning-text",
+    "--wm-control-on": "--wm-control-on-text",
+  };
   const found = [];
-  for (const file of ["packages/ui-theme/styles", "packages/showcase/src/styles", "packages/showcase/src/pages"].flatMap(sources)) {
-    for (const [, token] of readFileSync(file, "utf8").matchAll(/(?<![\w-])color\s*:\s*var\((--wm-[\w-]+)\)/g)) {
-      if (fills[token]) found.push(`${relative(root, file).replaceAll("\\", "/")} uses ${token} as text; use ${fills[token]}`);
+  for (const file of [
+    "packages/ui-theme/styles",
+    "packages/showcase/src/styles",
+    "packages/showcase/src/pages",
+  ].flatMap(sources)) {
+    for (const [, token] of readFileSync(file, "utf8").matchAll(
+      /(?<![\w-])color\s*:\s*var\((--wm-[\w-]+)\)/g,
+    )) {
+      if (fills[token])
+        found.push(
+          `${relative(root, file).replaceAll("\\", "/")} uses ${token} as text; use ${fills[token]}`,
+        );
     }
   }
   assert.deepEqual(found, []);
@@ -135,6 +171,9 @@ test("slider readouts and tick labels use checked text tokens", () => {
     const rule = slider.match(new RegExp(`\\${selector}\\s*\\{([^}]+)\\}`));
     assert.ok(rule, `slider.css has no ${selector} rule`);
     const token = /(?<![\w-])color\s*:\s*var\((--wm-[\w-]+)\)/.exec(rule[1])?.[1];
-    assert.ok(Object.hasOwn(textTokens, token), `${selector} uses ${token}, which is not checked as text`);
+    assert.ok(
+      Object.hasOwn(textTokens, token),
+      `${selector} uses ${token}, which is not checked as text`,
+    );
   }
 });
