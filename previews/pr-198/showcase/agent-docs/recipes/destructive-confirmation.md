@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/52b557ce3fadceb582d111325745f146c8bc87a3/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/25266f58318d7b20029e8214b454c26ecb75871d/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 

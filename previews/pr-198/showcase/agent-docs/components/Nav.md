@@ -2,7 +2,7 @@
 
 # Nav
 
-Documentation: source. Source revision: `52b557ce3fadceb582d111325745f146c8bc87a3`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `25266f58318d7b20029e8214b454c26ecb75871d`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -77,9 +77,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"nav">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/52b557ce3fadceb582d111325745f146c8bc87a3/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/25266f58318d7b20029e8214b454c26ecb75871d/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/52b557ce3fadceb582d111325745f146c8bc87a3/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/25266f58318d7b20029e8214b454c26ecb75871d/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
