@@ -78,7 +78,11 @@ Refresh the seven templates' documentation screenshots from an existing showcase
 server with `node scripts/capture-page-templates.mjs`. Set
 `WM_TEMPLATE_PREVIEW_URL` to its trailing-slash showcase URL if not port 4174.
 This intentionally writes 1280x800 light/dark documentation images, never
-Storybook visual baselines. Run `node --test browser-tests/template-collection.test.js`
+Storybook visual baselines. It also downscales each capture to a 640x400
+`*-thumb.png`; `gallery.html` shows these thumbnails in its demo tiles and opens
+the full-size captures in its lightbox demos. Pass `--thumbnails-only` to
+regenerate the thumbnails from the checked-in captures without a server.
+Run `node --test browser-tests/template-collection.test.js`
 for both formats' navigation, source dependencies, local actions, responsive
 layout and accessibility.
 

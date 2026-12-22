@@ -733,6 +733,35 @@ test("project gallery exposes consumer sites and evidence without client-side re
   dom.window.close();
 });
 
+test("gallery demos show local template screenshots with separate lightbox thumbnails", () => {
+  const dom = render("gallery.html");
+  const document = dom.window.document;
+  const pngSize = (src) => {
+    const png = readFileSync(new URL(`public${src}`, packageRoot));
+    return [png.readUInt32BE(16), png.readUInt32BE(20)];
+  };
+  const images = Array.from(document.querySelectorAll(".docs-main .gallery img"));
+  assert.equal(images.length, 15);
+  for (const image of images) {
+    assert.match(image.getAttribute("src"), /^\/templates\/[a-z-]+-(light|dark)-thumb\.png$/);
+    assert.deepEqual(pngSize(image.getAttribute("src")), [640, 400]);
+    assert.ok(image.alt.trim());
+  }
+  const triggers = Array.from(document.querySelectorAll(".docs-main [data-lightbox-trigger]"));
+  assert.equal(triggers.length, 6);
+  for (const trigger of triggers) {
+    const full = trigger.getAttribute("data-lightbox-src");
+    const thumbnail = trigger.querySelector("img");
+    // The lightbox script reads data-lightbox-src at runtime, after Vite has rewritten src attributes to the
+    // site base, so only a page-relative path resolves in development, in the build and in PR previews.
+    assert.match(full, /^\.\/templates\/[a-z-]+-(light|dark)\.png$/);
+    assert.equal(thumbnail.getAttribute("src"), `${full.slice(1, -4)}-thumb.png`);
+    assert.deepEqual(pngSize(full.slice(1)), [1280, 800]);
+    assert.equal(trigger.getAttribute("data-lightbox-alt"), thumbnail.alt);
+  }
+  dom.window.close();
+});
+
 test("local adapter initialization replaces vendor globals while classic page scripts and local head content survive", () => {
   const gallery = render("gallery.html");
   const sources = Array.from(gallery.window.document.scripts, (script) => script.getAttribute("src") ?? "inline");
