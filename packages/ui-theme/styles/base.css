@@ -17,9 +17,9 @@ body {
   margin: 0;
   font-family: var(--wm-font-sans);
   color: var(--wm-color-text);
-  background:
-    radial-gradient(circle at top, rgb(42 74 138 / 8%), transparent 32rem),
-    linear-gradient(180deg, var(--wm-color-surface-muted) 0%, var(--wm-color-bg) 18rem);
+
+  /* Solid, so axe can measure text contrast on the page background. */
+  background: var(--wm-color-bg);
   line-height: 1.6;
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -49,6 +49,16 @@ textarea {
 
 button {
   color: inherit;
+}
+
+/* In the dark theme the native button face is light (#efefef in Chromium), or
+   #6b6b6b under color-scheme: dark, 4.04:1 against the inherited text. Zero
+   specificity, so any application background or border still wins. No
+   border-radius: component buttons such as menu items reset only their
+   border and background, and must keep their own shape. */
+:where([data-theme="dark"] button:not([class])) {
+  background-color: var(--wm-color-surface-strong);
+  border: 1px solid var(--wm-color-border-strong);
 }
 
 input,
