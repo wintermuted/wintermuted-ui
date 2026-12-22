@@ -43,3 +43,60 @@ test("MultiSelect passes translated react-select text through instead of its Eng
   assert.equal(screen.queryByText("No options"), null);
   assert.equal(screen.queryByText("Select..."), null);
 });
+test("MultiSelect styles group headings and menu messages with a theme text token", async t => {
+  const user = userEvent.setup();
+  const spy = () => t.mock.fn(base => base);
+  const styles = { groupHeading: spy(), noOptionsMessage: spy(), loadingMessage: spy() };
+  const groups = [{ label: "Northbound", options: [{ value: 1, label: "North" }] }];
+  const { rerender } = render(h(MultiSelect, { "aria-label": "Stops", options: groups, styles }));
+  const input = screen.getByRole("combobox", { name: "Stops" });
+  await user.click(input);
+  assert.ok(screen.getByText("Northbound"));
+  await user.type(input, "zzz");
+  assert.ok(screen.getByText("No options"));
+  rerender(h(MultiSelect, { "aria-label": "Stops", options: [], isLoading: true, styles }));
+  assert.ok(screen.getByText("Loading..."));
+  for (const [part, style] of Object.entries(styles)) {
+    assert.ok(style.mock.calls.length, `${part} was rendered`);
+    assert.equal(style.mock.calls.at(-1).arguments[0].color, "var(--wm-color-text-muted)", part);
+  }
+});
+
+test("MultiSelect drops the list box role while its menu shows only a message", async () => {
+  const user = userEvent.setup();
+  const groups = [{ label: "Northbound", options: [{ value: 1, label: "North" }, { value: 2, label: "Northgate" }] }];
+  const { rerender } = render(h(MultiSelect, { "aria-label": "Stops", instanceId: "stops", options: groups }));
+  const input = screen.getByRole("combobox", { name: "Stops" });
+  await user.click(input);
+  const listbox = screen.getByRole("listbox");
+  assert.equal(listbox.getAttribute("aria-multiselectable"), "true");
+  assert.equal(screen.getAllByRole("option").length, 2);
+  await user.type(input, "zzz");
+  assert.ok(screen.getByText("No options"));
+  assert.equal(screen.queryByRole("listbox"), null);
+  const menuList = document.getElementById("react-select-stops-listbox");
+  assert.ok(menuList.contains(screen.getByText("No options")));
+  assert.equal(menuList.hasAttribute("aria-multiselectable"), false);
+  assert.equal(input.getAttribute("aria-controls"), "react-select-stops-listbox");
+  rerender(h(MultiSelect, { "aria-label": "Stops", instanceId: "stops", options: [], isLoading: true }));
+  assert.ok(screen.getByText("Loading..."));
+  assert.equal(screen.queryByRole("listbox"), null);
+  await user.clear(input);
+  rerender(h(MultiSelect, { "aria-label": "Stops", instanceId: "stops", options: groups }));
+  assert.equal(screen.getByRole("listbox").getAttribute("aria-multiselectable"), "true");
+});
+
+test("MultiSelect keeps a custom menu list and its own message components", async () => {
+  const user = userEvent.setup();
+  const { components } = await import("react-select");
+  const MenuList = props => h("div", { "data-custom-menu": "" }, h(components.MenuList, props));
+  const NoOptionsMessage = props => h(components.NoOptionsMessage, props, "Nothing here");
+  render(h(MultiSelect, { "aria-label": "Stops", options: [{ value: 1, label: "North" }],
+    components: { MenuList, NoOptionsMessage } }));
+  const input = screen.getByRole("combobox", { name: "Stops" });
+  await user.click(input);
+  assert.ok(screen.getByRole("listbox").closest("[data-custom-menu]"));
+  await user.type(input, "zzz");
+  assert.ok(screen.getByText("Nothing here").closest("[data-custom-menu]"));
+  assert.equal(screen.queryByRole("listbox"), null);
+});

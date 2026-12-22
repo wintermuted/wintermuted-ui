@@ -113,7 +113,7 @@ The sidebar organizes component pages into Actions, Forms, Layout, Navigation, D
 | Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
 | Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
 | Drawer | Native Dialog composition, logical start/end including RTL, long scrolling body, controlled reopening, nested modal dismissal and keyboard/axe coverage |
-| MultiSelect | Labeled typed options, selection, and disabled state via the standalone select package |
+| MultiSelect | Labeled typed options, selection, disabled state, grouped options, and the no-match and loading menus via the standalone select package |
 | ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
 | FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
 | StatCard, RankedBarList | Compact metrics, zero values, ranked sample data, and empty state |
@@ -298,7 +298,7 @@ Output is written to `dist/packages/storybook`. Leave builds, lint, and typechec
 
 The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
 
-`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, Drawer Controls and reset changes winning over a pending open, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, Drawer Controls and reset changes winning over a pending open, FieldGroup label/hint/error associations, MultiSelect keyboard selection/removal with retained controlled values, and MultiSelect grouped, no-match and loading menus, where only a menu with options is a list box. Open overlays and changed states are scanned as well as initial states.
 
 The nested Dialog story is exercised through opening/reopening the child,
 Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
