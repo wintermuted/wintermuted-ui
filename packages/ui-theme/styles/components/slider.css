@@ -34,6 +34,7 @@
 
 /* ── Filled progress track (WebKit) ──────────────────────────────────────── */
 
+/* stylelint-disable declaration-property-value-disallowed-list -- Gradients have no inline-start direction, so the right-to-left rule below reverses the fill. */
 .wm-slider::-webkit-slider-runnable-track {
   height: 0.25rem;
   border-radius: var(--wm-radius-pill);
@@ -53,6 +54,7 @@
     var(--wm-control-off) var(--wm-slider-progress, 50%)
   );
 }
+/* stylelint-enable declaration-property-value-disallowed-list */
 
 /* ── Thumb (WebKit) ──────────────────────────────────────────────────────── */
 

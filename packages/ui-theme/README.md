@@ -589,6 +589,9 @@ other application-supplied icons are not indiscriminately mirrored.
 Stylelint rejects physical `left`/`right` properties and values in theme CSS.
 The few deliberate physical placements above carry a scoped disable comment with
 the reason.
+The check also covers `left`/`right` in background positions, gradients and
+transform origins, and four-value `margin`, `padding`, `inset` and border
+shorthands, which set the left and right sides separately.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
 tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,

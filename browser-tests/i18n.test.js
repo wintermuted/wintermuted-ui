@@ -88,6 +88,19 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       const name = await box(page.locator(".wm-checkbox-filter-name").first());
       assert.ok(rtl ? count.right <= name.left : count.left >= name.right, `${query} facet count is at the inline end`);
 
+      const topbar = await box(page.locator(".wm-docs-topbar-inner"));
+      const brand = await box(page.locator(".wm-docs-topbar-brand"));
+      const actions = await box(page.locator(".wm-docs-topbar-actions"));
+      const startGap = rtl ? topbar.right - brand.right : brand.left - topbar.left;
+      const endGap = rtl ? actions.left - topbar.left : topbar.right - actions.right;
+      assert.ok(startGap > 0 && Math.abs(startGap - endGap) <= 1, `${query} top bar brand is at the inline start and actions at the inline end: ${startGap} ${endGap}`);
+      const version = await page.locator(".wm-docs-topbar-version").evaluate(node => {
+        const style = getComputedStyle(node);
+        return { chevron: style.backgroundPositionX, left: parseFloat(style.paddingLeft), right: parseFloat(style.paddingRight) };
+      });
+      assert.equal(version.chevron.startsWith("calc(100% -"), !rtl, `${query} version chevron is at the inline end: ${version.chevron}`);
+      assert.ok(rtl ? version.left > version.right : version.right > version.left, `${query} version padding leaves room for the chevron`);
+
       const language = page.locator(".wm-language-trigger");
       assert.equal(await language.getAttribute("aria-label"), null);
       const [nameId, valueId] = (await language.getAttribute("aria-labelledby")).split(" ");
