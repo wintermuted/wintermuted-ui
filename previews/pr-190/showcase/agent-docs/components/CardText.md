@@ -2,7 +2,7 @@
 
 # CardText
 
-Documentation: source. Source revision: `fb8fcad553ae3729b39aba15840a9c49df1eae0b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `97717d7b06ce26248862eae49e083203a3928acd`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,9 +68,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"p">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fb8fcad553ae3729b39aba15840a9c49df1eae0b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/97717d7b06ce26248862eae49e083203a3928acd/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fb8fcad553ae3729b39aba15840a9c49df1eae0b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/97717d7b06ce26248862eae49e083203a3928acd/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
