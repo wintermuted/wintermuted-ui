@@ -265,8 +265,9 @@ pairs, so a palette change that breaks one fails CI.
 - For warning text, use `--wm-color-warning-text`. For text in the active control
   color, such as a slider's value, use `--wm-control-on-text`. `--wm-color-warning`
   and `--wm-control-on` are fill and border colors, below 4.5:1 as light-theme text.
-- `--wm-color-text-faint` isn't covered: it's below 4.5:1, and the theme uses it
-  only for input placeholders and list markers.
+- `--wm-color-text-faint` is below 4.5:1, so it isn't a text color. The theme uses
+  it only for the small decorative dot before each `.wm-list` item. Input
+  placeholders use `--wm-color-text-muted`.
 - These ratios hold for the theme's own values. Check contrast again when you
   override a color token.
 

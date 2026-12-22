@@ -141,11 +141,14 @@ function sources(directory) {
     .map((name) => join(root, directory, name));
 }
 
-test("fill colors kept below 4.5:1 are not used as text in the theme or showcase", () => {
-  // Each fill has a darker (light theme) text counterpart that the pair checks above cover.
+test("colors kept below 4.5:1 are not used as text in the theme or showcase", () => {
+  // Each has a text counterpart that the pair checks above cover. The warning and control
+  // fills are darker as light-theme text; faint is only for decoration, such as the
+  // .wm-list bullet, which isn't text (#189).
   const fills = {
     "--wm-color-warning": "--wm-color-warning-text",
     "--wm-control-on": "--wm-control-on-text",
+    "--wm-color-text-faint": "--wm-color-text-muted",
   };
   const found = [];
   for (const file of [
@@ -174,6 +177,20 @@ test("slider readouts and tick labels use checked text tokens", () => {
     assert.ok(
       Object.hasOwn(textTokens, token),
       `${selector} uses ${token}, which is not checked as text`,
+    );
+  }
+});
+
+test("input and textarea placeholders use a checked text token", () => {
+  // Placeholder text needs 4.5:1 too, and axe doesn't check it (#189).
+  const base = readFileSync(join(root, "packages/ui-theme/styles/base.css"), "utf8");
+  const rules = [...base.matchAll(/([^{}]*::placeholder[^{}]*)\{([^}]+)\}/g)];
+  assert.ok(rules.length, "base.css has no placeholder rule");
+  for (const [, selector, body] of rules) {
+    const token = /(?<![\w-])color\s*:\s*var\((--wm-[\w-]+)\)/.exec(body)?.[1];
+    assert.ok(
+      Object.hasOwn(textTokens, token),
+      `${selector.trim().replace(/\s+/g, " ")} uses ${token}, which is not checked as text`,
     );
   }
 });
