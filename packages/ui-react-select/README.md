@@ -48,7 +48,9 @@ the "Select..." placeholder, "No options", "Loading...", its screen-reader live
 messages and each value's "Remove" button name. Pass translated
 `placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
 `screenReaderStatus`, and a `components.MultiValueRemove` with a translated
-`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+`aria-label`, in apps that aren't English. The adapter's status region
+repeats whatever `noOptionsMessage` and `loadingMessage` render, so it needs no
+separate translation. Layout follows the inherited `dir`;
 set react-select's `isRtl` as well so its menu and keyboard handling match.
 
 ## Unified reference pilot
@@ -77,9 +79,17 @@ forwarding in custom components. Tab reaches the control, typing searches,
 arrows navigate options, Enter selects and Escape closes the menu. While the
 menu shows only its "No options" or "Loading..." message, the adapter removes
 the menu's `listbox` role, so assistive technology isn't told about an empty
-list box. This also applies to a custom `components.MenuList`, as long as it
-renders react-select's `MenuList` or spreads its `innerProps`. Consult the
-installed vendor accessibility contract for configuration-specific behavior.
+list box. react-select's live region announces search results, including a
+search with no matches, but not a loading menu or a source with no options, so
+the adapter repeats those two messages in a visually hidden `role="status"`
+region rendered after the control. Like react-select's own live region, the
+status follows the `aria-live` prop, so `aria-live="off"` silences it too. The
+role change and the status also work with a custom
+`components.MenuList`, as long as it renders react-select's `MenuList`, or
+spreads its `innerProps` and passes its `innerRef` to the menu element.
+Because the status repeats the message text, tests that look for "No options"
+or "Loading..." should scope their query to the menu. Consult the installed
+vendor accessibility contract for configuration-specific behavior.
 
 ### Limitations
 
