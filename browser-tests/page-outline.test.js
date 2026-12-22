@@ -386,6 +386,9 @@ test("page outlines support native fragments, keyboard, no-JS, dynamic updates a
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
+    // The outline reopens in its matchMedia change listener, which can run after the resize
+    // resolves, and focus() doesn't wait for the link to be rendered (#176).
+    await outline.locator("ol").waitFor({ state: "visible" });
     const stable = outline.locator('a[href="#appearance"]');
     await stable.focus();
     await page.evaluate(() => {
