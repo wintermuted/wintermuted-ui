@@ -64,6 +64,9 @@ resolved appearance explicitly. No core React theme provider is required.
 `"system"` is not a diagram theme: resolve it to light/dark in your application.
 `onRender()` runs after a current diagram succeeds. `onError(error: Error)`
 reports current failures, alongside a visible alert and readable source.
+The alert shows the error's English diagnostic unless you pass
+`errorMessage: string`, such as a message from your translation catalog;
+`onError` still receives the diagnostic.
 Native figure attributes are forwarded except children/raw HTML/native onError.
 
 SSR/initial hydration show escaped source. Mount, source changes and theme

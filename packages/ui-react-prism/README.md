@@ -63,7 +63,11 @@ transport per application rather than duplicating runtime registries.
 Required props: `source: string`, `language: string`. Native outer-div attributes
 are forwarded, except children/raw HTML and native `onError`. Optional
 `onError(error: Error)` reports initialization/highlighting failures; a visible
-alert also appears and original source stays readable.
+alert also appears and original source stays readable. The alert shows the
+error's English message (`Syntax highlighting failed. Check the Prism
+installation and language.` and the cause) unless you pass
+`errorMessage: string`, such as a message from your translation catalog;
+`onError` still receives the error.
 
 SSR and initial hydration render escaped plain text. Highlighting starts after
 mount and reruns on source/language changes. Obsolete async results are discarded.

@@ -4,6 +4,7 @@ import { h, render, screen } from "./setup.js";
 import { waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 const { PrismCodeBlock } = await import("@wintermuted/ui-react-prism");
+const { initPrism } = await import("@wintermuted/ui-prism");
 
 test("PrismCodeBlock highlights locally and retains safe text when language changes", async () => {
   const source = "const message = '<script>alert(1)</script>';";
@@ -22,4 +23,19 @@ test("PrismCodeBlock server markup is escaped source, not vendor HTML", () => {
   const html = renderToString(h(PrismCodeBlock, { source: "<script>", language: "html" }));
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /class="token/);
+});
+
+test("PrismCodeBlock alerts with the English default or the caller's errorMessage and reports the error", async () => {
+  // A token pattern that isn't a RegExp makes Prism throw while highlighting.
+  (await initPrism()).registerLanguage("broken-grammar", { word: 42 });
+  const errors = [];
+  const props = { source: "words", language: "broken-grammar", onError: error => errors.push(error) };
+  const { container, rerender } = render(h(PrismCodeBlock, props));
+  await waitFor(() => assert.ok(screen.getByRole("alert")));
+  assert.match(screen.getByRole("alert").textContent, /^Syntax highlighting failed\. Check the Prism installation and language\. \S/);
+  assert.equal(container.querySelector("code").textContent, "words");
+  rerender(h(PrismCodeBlock, { ...props, errorMessage: "La coloration syntaxique a échoué." }));
+  assert.equal(screen.getByRole("alert").textContent, "La coloration syntaxique a échoué.");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0].message, /^Syntax highlighting failed\./);
 });

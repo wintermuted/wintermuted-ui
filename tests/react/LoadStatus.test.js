@@ -83,6 +83,28 @@ test("LoadStatus supplies exact help messages and tones and composes the existin
   assert.equal(screen.queryByRole("alert"), null);
 });
 
+test("LoadStatus composes its message with formatMessage instead of joining the parts", async () => {
+  const calls = [], received = [];
+  const formatMessage = (errors, warnings) => {
+    calls.push({ errors, warnings });
+    return [errors.length && `Erreurs : ${errors.join(" ; ")}`, warnings.length && `Avertissements : ${warnings.join(" ; ")}`]
+      .filter(Boolean).join(". ");
+  };
+  const props = { issues: [{ message: "Fiches indisponibles" }, { message: "Index indisponible" }],
+    warnings: ["Fiches incomplètes"], labels, formatMessage, renderHelp: help => { received.push(help); return null; } };
+  const view = render(h(LoadStatus, props));
+  assert.deepEqual(calls.at(-1), { errors: ["Fiches indisponibles", "Index indisponible"], warnings: ["Fiches incomplètes"] });
+  const composed = "Erreurs : Fiches indisponibles ; Index indisponible. Avertissements : Fiches incomplètes";
+  assert.equal(screen.getByRole("alert").textContent, composed);
+  assert.deepEqual(received.at(-1), { message: composed, tone: "error" });
+  view.rerender(h(LoadStatus, { ...props, issues: [] }));
+  assert.equal(screen.getByRole("status").textContent, "Avertissements : Fiches incomplètes");
+  const count = calls.length;
+  view.rerender(h(LoadStatus, { ...props, issues: [], warnings: [], loading: true }));
+  assert.equal(calls.length, count, "formatMessage isn't called without messages");
+  assert.equal(screen.getByRole("status", { name: labels.loading }).textContent, labels.loading);
+});
+
 test("LoadStatus preserves supplied classes and icons and isolates simultaneous instances", async () => {
   let first = 0, second = 0;
   const user = userEvent.setup();
