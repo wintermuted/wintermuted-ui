@@ -5,13 +5,13 @@
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -54,9 +54,22 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
 
+`styles/base.css` paints the page with a solid `--wm-color-bg`, so automated
+checks such as axe can measure text contrast against it; axe reports text over a
+gradient as incomplete rather than passing or failing it. If an application adds
+a gradient or image behind text, check that text's worst-case contrast itself.
+Buttons inherit the surrounding text color. In the dark theme, a `<button>` with
+no `class` attribute also gets `--wm-color-surface-strong` and a 1px
+`--wm-color-border-strong` border, because the browser's native button face
+stays light or mid-gray and leaves the inherited text unreadable. That rule has
+zero specificity and sets no radius, so any application background, border or
+shape wins. Keep
+setting `color-scheme` with `data-theme` so other native controls and scrollbars
+follow the theme.
+
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -124,8 +137,9 @@ plus each composed control's stylesheet. The aggregate and modular exports
 include this sheet; application/React code owns opening, positioning and focus.
 The panel retains DOM ancestry for scoped tokens and density, uses a bounded
 scrollable surface, and has a visible keyboard focus outline.
-The additive `--wm-color-warning-text` token supplies readable warning text in light/dark
-themes without changing the existing warning color or Button/Accordion defaults.
+`--wm-color-warning-text` supplies readable warning text in light/dark themes.
+Warning buttons, toasts, inline panels, status toggles and stat-card values use it
+for their text; `--wm-color-warning` remains their fill and border color.
 
 The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
 `.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
@@ -240,6 +254,23 @@ CSS rather than introducing another utility. Their formatting and layout remain
 local. Navigation and media-viewer labels retain their existing component APIs.
 Source documentation is not proof of publication; consumer adoption remains
 gated on a retrievable release containing this stylesheet and class.
+
+## Color contrast
+
+In both themes, each text token meets the WCAG 2.2 AA minimum of 4.5:1 on every
+surface token (`--wm-color-bg` and the `--wm-color-surface*` tokens) and on the
+tinted backgrounds it appears on. `--wm-color-border-strong`, the border of inputs,
+selects, textareas and the other bordered controls, meets 3:1 against those
+surfaces (WCAG 1.4.11). The repository's `tests/theme-contrast.test.js` checks the
+pairs, so a palette change that breaks one fails CI.
+
+- For warning text, use `--wm-color-warning-text`. For text in the active control
+  color, such as a slider's value, use `--wm-control-on-text`. `--wm-color-warning`
+  and `--wm-control-on` are fill and border colors, below 4.5:1 as light-theme text.
+- `--wm-color-text-faint` isn't covered: it's below 4.5:1, and the theme uses it
+  only for input placeholders and list markers.
+- These ratios hold for the theme's own values. Check contrast again when you
+  override a color token.
 
 ## Design-tool token exports
 
@@ -566,7 +597,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -596,7 +627,7 @@ one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
 to language-based `:lang()` lists for Vite's default build target; mirroring is
 supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
 newer. Older targets get language-based fallbacks for logical properties. See
-[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/adr/0020-follow-dir-in-theme-css.md).
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/docs/adr/0020-follow-dir-in-theme-css.md).
 
 Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
 in theme CSS.
@@ -636,4 +667,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
