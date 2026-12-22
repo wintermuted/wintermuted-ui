@@ -10,7 +10,9 @@
       { "message": "Use a logical property such as inset-inline-start or margin-inline-end so the layout follows dir." }
     ],
     "declaration-property-value-disallowed-list": [
-      { "text-align": ["left", "right"], "float": ["left", "right"], "clear": ["left", "right"] },
+      { "text-align": ["left", "right"], "float": ["left", "right"], "clear": ["left", "right"],
+        "/^(background|background-image|background-position|background-position-x|mask|mask-image|mask-position|object-position|transform-origin|border-image)$/": ["/\\b(left|right)\\b/"],
+        "/^(margin|padding|inset|border-width|border-style|border-color|scroll-margin|scroll-padding)$/": ["/^\\s*[^\\s(]+\\s+[^\\s(]+\\s+[^\\s(]+\\s+[^\\s(]+\\s*$/"] },
       { "message": "Use start or end so the layout follows dir." }
     ],
     "selector-pseudo-class-disallowed-list": [

@@ -33,6 +33,21 @@ function Example() {
   const [language, setLanguage] = useState("es");
   const [facets, setFacets] = useState<string[]>([]);
   return <div style={{ display: "grid", gap: "1rem", padding: "1rem" }}>
+    <header className="wm-docs-topbar">
+      <div className="wm-docs-topbar-inner">
+        <a className="wm-docs-topbar-brand" href="#home"><h1>{t("Workspace")}</h1></a>
+        <nav className="wm-docs-topbar-nav" aria-label={t("Sections")}>
+          <a className="wm-docs-topbar-link is-active" href="#overview" aria-current="page">{t("Overview")}</a>
+          <a className="wm-docs-topbar-link" href="#reports">{t("Reports")}</a>
+        </nav>
+        <div className="wm-docs-topbar-actions">
+          <select className="wm-docs-topbar-version" aria-label={t("Version")}>
+            <option>{t("Latest")}</option>
+          </select>
+          <button type="button" className="wm-docs-topbar-toggle">{t("Theme")}</button>
+        </div>
+      </div>
+    </header>
     <Breadcrumbs label={t("Breadcrumbs")} items={[
       { id: "home", label: t("Home"), href: "#home" },
       { id: "settings", label: t("Workspace settings"), href: "#settings" },
