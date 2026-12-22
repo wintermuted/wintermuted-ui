@@ -77,6 +77,7 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
     const diagram = page.getByRole("textbox", { name: "Diagram source", exact: true });
     await diagram.fill("");
     await page.getByRole("alert").waitFor();
+    assert.equal(await page.getByRole("alert").textContent(), "This diagram can't be drawn. Check its source.");
     await diagram.fill("flowchart LR\n Updated --> Ready");
     await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
     assert.match(await page.getByRole("img", { name: "Package pipeline", exact: true }).textContent(), /Updated/);

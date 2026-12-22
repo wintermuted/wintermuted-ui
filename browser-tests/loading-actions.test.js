@@ -68,6 +68,7 @@ test("loading actions preserve native keyboard behavior, retained fields and res
     await section.getByRole("tooltip").waitFor();
     await page.keyboard.press("Escape");
     assert.equal(await section.getByRole("tooltip").count(), 0);
+    assert.equal(await section.getByRole("status").filter({ hasText: "2 kinds of records are excluded from these totals." }).count(), 1);
 
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;
     if (artifacts) await mkdir(artifacts, { recursive: true });

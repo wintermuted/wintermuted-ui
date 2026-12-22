@@ -126,7 +126,11 @@ function ResourceControls() {
     h(LoadStatus, { issues: [], warnings: ["Archived records are excluded."],
       labels: { retry: "Retry archived records", loading: "Loading archived records" },
       renderHelp: ({ message }) => h(Tooltip, { text: message },
-        h(Button, { variant: "ghost", "aria-label": "About excluded records" }, "?")) }));
+        h(Button, { variant: "ghost", "aria-label": "About excluded records" }, "?")) }),
+    h("p", null, "formatMessage composes the error and warning messages into one, such as a sentence from your translation catalog, instead of joining them with spaces."),
+    h(LoadStatus, { issues: [], warnings: ["Archived records are excluded.", "Draft records are excluded."],
+      labels: { retry: "Retry record totals", loading: "Loading record totals" },
+      formatMessage: (_errors, warnings) => `${warnings.length} kinds of records are excluded from these totals.` }));
 }
 
 function ReusableControls() {
