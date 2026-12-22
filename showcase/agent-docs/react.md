@@ -5,13 +5,13 @@
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -22,7 +22,7 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
-See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md)
+See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md)
 for exact peer ranges, native Dialog/Popover prerequisites, tested toolchains,
 SSR/CSP and storage-failure recovery. Source guidance is not npm release evidence.
 
@@ -40,7 +40,7 @@ cleanup without requiring core `ui-react` or its ThemeProvider. The six new
 runtime/React-runtime packages are not yet published.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -49,7 +49,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -108,7 +108,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | --- | --- |
 | `Button` | Native button; defaults to `type="button"`. `variant`: primary, secondary, ghost, danger, success, warning, link. Optional `size="sm"` and decorative `icon`. Supply an accessible name for icon-only buttons. |
 | `RefreshAction` | Required `loading`, `error`, `onRefresh(event)` and `labels: {idle,loading,retry}` accepting React nodes. Loading takes precedence and disables interaction; caller `disabled` is preserved. Composes Button with native props, styling, icons and forwarded ref; always `type="button"` and `aria-busy` reflects loading. |
-| `LoadStatus` | Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. Help receives the exact space-joined messages and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures. |
+| `LoadStatus` | Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `formatMessage(errors, warnings)`, `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. The error and warning messages are announced as one message, composed by `formatMessage` (default: joined with spaces). Help receives that exact message and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures. |
 | `ActionDisclosure` | Required `title` and children; optional `headingLevel` 2-6 (default 3), `headingId`, `defaultExpanded` (default true), `onCollapse()`, decorative `indicator`, `className`, `classNames: {header?,heading?,action?}`. Stable unique panel IDs; keyboard heading button toggles mounted hidden children. Optional `action: {label,icon?,buttonRef?,onClick}` is a sibling Button, never nested in the trigger. Collapse callback runs before scheduling hiding; the action schedules expansion then calls its callback. Post-render focus and domain cleanup belong to the host. |
 | `Badge`, `Alert` | `tone`: neutral, info, success, warning, danger. Alert defaults to `role="status"`; opt into `role="alert"` for urgent messages. |
 | `Card`, `CardHeader`, `CardBody`, `CardTitle`, `CardText`, `CardFooter` | Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. |
@@ -187,7 +187,7 @@ contracts with all explicit TypeScript props, documented `@default` values and
 runnable examples. Unknown defaults are displayed as unknown, not inferred from
 optional props or Storybook args. Inherited native attributes stay linked to
 React/native documentation and installed declarations, not an exhaustive table.
-The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/showcase/README.md#unified-component-references)
+The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/showcase/README.md#unified-component-references)
 describes the generation and extension path.
 
 <!-- reference: CodePreview -->
@@ -854,7 +854,7 @@ The React showcase includes all nine controls with neutral invoice/department da
 
 The components contain no i18n library and no message catalogs. Applications
 translate text with their own library, such as i18next, and pass the result in.
-The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/adr/0019-library-neutral-internationalization-contract.md).
+The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/adr/0019-library-neutral-internationalization-contract.md).
 
 - **Text:** every visible or announced string is a prop. Most are required.
   The few built-in strings are English defaults you can replace:
@@ -867,14 +867,18 @@ The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermute
   | `Table` | `regionLabel` | `aria-label`, otherwise Scrollable table |
   | `ThemeSelect` | `label`, `optionLabels` | Appearance; System, Light, Dark |
   | `LanguageSelector` | `formatTriggerLabel` | `{label}: {selected}`; `{label} {endonym}` when the option has a `lang` |
+  | `LoadStatus` | `formatMessage` | the error and warning messages joined with spaces |
 
   `MultiSelect` passes react-select's own text props through: `placeholder`,
   `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages`, `screenReaderStatus`,
   and `components.MultiValueRemove` for the Remove label. Supply them all in
-  non-English apps.
-- **Composed text:** callbacks such as `pageLabel(page, current)` and
-  `formatTriggerLabel(label, selected)` let your catalog interpolate whole
-  messages, including plurals, rather than the component joining fragments.
+  non-English apps. The optional runtime components `MermaidDiagram` and
+  `PrismCodeBlock` take an `errorMessage` that replaces their English failure
+  alert; see their package READMEs.
+- **Composed text:** callbacks such as `pageLabel(page, current)`,
+  `formatTriggerLabel(label, selected)` and `formatMessage(errors, warnings)`
+  let your catalog interpolate whole messages, including plurals, rather than
+  the component joining fragments.
 - **Numbers:** `Pagination` and `NumberStepper` take a BCP 47 `locale` and
   format with `Intl.NumberFormat`. Without one they use the document's
   `<html lang>`, then the runtime's default. Server rendering has no document,
@@ -1072,7 +1076,9 @@ const loading = false;
 
 Optional help can compose the existing Tooltip and Button with a supplied accessible name.
 Interactive or map-positioned help remains host-owned. In either case, the help renderer gets
-`LoadStatusHelp` with the exact combined message and tone. CSS is explicitly loaded from the theme;
+`LoadStatusHelp` with the exact combined message and tone. Pass `formatMessage(errors, warnings)`
+to compose that message from your translation catalog instead of joining the parts with spaces.
+CSS is explicitly loaded from the theme;
 no CSS imports, ambient Vite types, or handwritten CSS declarations enter the React package.
 
 ## Loading continuity
@@ -1115,7 +1121,7 @@ CI generates and checks all public declarations and packed React 18/19 consumers
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";

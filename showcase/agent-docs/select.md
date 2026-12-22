@@ -6,9 +6,9 @@ Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select

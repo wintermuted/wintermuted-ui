@@ -2,7 +2,7 @@
 
 # LoadStatus
 
-Documentation: source. Source revision: `cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `fa0e410d1813b4554670000b05a0f04b1d859532`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -65,7 +65,7 @@ export default function FeedbackExample() {
 
 ## API
 
-Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. Help receives the exact space-joined messages and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures.
+Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `formatMessage(errors, warnings)`, `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. The error and warning messages are announced as one message, composed by `formatMessage` (default: joined with spaces). Help receives that exact message and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -75,6 +75,7 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>warnings</code> | <code>readonly string[]</code> | No | Unknown (not documented) |
 | <code>loading</code> | <code>boolean</code> | No | Unknown (not documented) |
 | <code>labels</code> | <code>{ retry: string; loading: string }</code> | Yes | Unknown (not documented) |
+| <code>formatMessage</code> | <code>(errors: readonly string[], warnings: readonly string[]) =&gt; string</code> (callback) | No | Unknown (not documented) |
 | <code>renderHelp</code> | <code>(help: LoadStatusHelp) =&gt; React.ReactNode</code> (callback) | No | Unknown (not documented) |
 | <code>retryIcon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
 | <code>loadingIcon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
@@ -84,9 +85,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -112,4 +113,4 @@ Applications own requests, retries and retaining useful stale content. LoadStatu
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Idle](../../../storybook/?path=/story/components-loadstatus--idle) | [Loading](../../../storybook/?path=/story/components-loadstatus--loading) | [Warning](../../../storybook/?path=/story/components-loadstatus--warning) | [LoadingWithWarning](../../../storybook/?path=/story/components-loadstatus--loading-with-warning) | [ErrorWithRetry](../../../storybook/?path=/story/components-loadstatus--error-with-retry) | [Recovering](../../../storybook/?path=/story/components-loadstatus--recovering) | [WithHelp](../../../storybook/?path=/story/components-loadstatus--with-help)
+[Idle](../../../storybook/?path=/story/components-loadstatus--idle) | [Loading](../../../storybook/?path=/story/components-loadstatus--loading) | [Warning](../../../storybook/?path=/story/components-loadstatus--warning) | [LoadingWithWarning](../../../storybook/?path=/story/components-loadstatus--loading-with-warning) | [ErrorWithRetry](../../../storybook/?path=/story/components-loadstatus--error-with-retry) | [Recovering](../../../storybook/?path=/story/components-loadstatus--recovering) | [WithHelp](../../../storybook/?path=/story/components-loadstatus--with-help) | [FormattedMessage](../../../storybook/?path=/story/components-loadstatus--formatted-message)

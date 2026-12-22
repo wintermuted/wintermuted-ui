@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-prism`
 
 Optional `PrismCodeBlock`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component for React-owned code blocks: it manages initialization and
 updates. For non-React DOM or direct grammar/highlighter control, use
@@ -65,7 +65,11 @@ transport per application rather than duplicating runtime registries.
 Required props: `source: string`, `language: string`. Native outer-div attributes
 are forwarded, except children/raw HTML and native `onError`. Optional
 `onError(error: Error)` reports initialization/highlighting failures; a visible
-alert also appears and original source stays readable.
+alert also appears and original source stays readable. The alert shows the
+error's English message (`Syntax highlighting failed. Check the Prism
+installation and language.` and the cause) unless you pass
+`errorMessage: string`, such as a message from your translation catalog;
+`onError` still receives the error.
 
 SSR and initial hydration render escaped plain text. Highlighting starts after
 mount and reruns on source/language changes. Obsolete async results are discarded.

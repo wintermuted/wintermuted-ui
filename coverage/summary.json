@@ -5769,50 +5769,55 @@
     },
     {
       "path": "/home/runner/work/wintermuted-ui/wintermuted-ui/packages/ui-react/src/components/LoadStatus.tsx",
-      "totalLineCount": 40,
-      "totalBranchCount": 27,
-      "totalFunctionCount": 7,
-      "coveredLineCount": 40,
-      "coveredBranchCount": 27,
-      "coveredFunctionCount": 7,
+      "totalLineCount": 43,
+      "totalBranchCount": 31,
+      "totalFunctionCount": 8,
+      "coveredLineCount": 43,
+      "coveredBranchCount": 31,
+      "coveredFunctionCount": 8,
       "coveredLinePercent": 100,
       "coveredBranchPercent": 100,
       "coveredFunctionPercent": 100,
       "functions": [
         {
+          "name": "joinMessages",
+          "count": 9,
+          "line": 6
+        },
+        {
           "name": "LoadStatus",
-          "count": 12,
+          "count": 15,
           "line": 14
         },
         {
           "name": "",
-          "count": 9,
-          "line": 17
+          "count": 11,
+          "line": 20
         },
         {
           "name": "onClick",
           "count": 6,
-          "line": 21
+          "line": 23
         },
         {
           "name": "onKeyDown",
           "count": 4,
-          "line": 21
-        },
-        {
-          "name": "",
-          "count": 7,
-          "line": 28
-        },
-        {
-          "name": "onClick",
-          "count": 5,
-          "line": 34
+          "line": 24
         },
         {
           "name": "",
           "count": 9,
+          "line": 31
+        },
+        {
+          "name": "onClick",
+          "count": 5,
           "line": 36
+        },
+        {
+          "name": "",
+          "count": 9,
+          "line": 39
         }
       ],
       "branches": [
@@ -5821,106 +5826,122 @@
           "count": 2
         },
         {
-          "line": 14,
-          "count": 12
-        },
-        {
-          "line": 16,
-          "count": 5
-        },
-        {
-          "line": 16,
-          "count": 2
-        },
-        {
-          "line": 16,
-          "count": 1
-        },
-        {
-          "line": 17,
-          "count": 11
-        },
-        {
-          "line": 18,
-          "count": 7
-        },
-        {
-          "line": 18,
-          "count": 4
-        },
-        {
-          "line": 20,
-          "count": 4
-        },
-        {
-          "line": 23,
+          "line": 6,
           "count": 9
         },
         {
-          "line": 26,
+          "line": 14,
+          "count": 15
+        },
+        {
+          "line": 18,
           "count": 7
         },
         {
-          "line": 26,
-          "count": 2
-        },
-        {
-          "line": 27,
-          "count": 2
-        },
-        {
-          "line": 27,
-          "count": 7
-        },
-        {
-          "line": 28,
-          "count": 2
-        },
-        {
-          "line": 28,
-          "count": 5
-        },
-        {
-          "line": 36,
-          "count": 4
-        },
-        {
-          "line": 37,
-          "count": 4
-        },
-        {
-          "line": 38,
+          "line": 18,
           "count": 3
         },
         {
-          "count": 2
+          "line": 19,
+          "count": 1
         },
         {
-          "line": 17,
-          "count": 9
+          "line": 19,
+          "count": 14
+        },
+        {
+          "line": 19,
+          "count": 6
+        },
+        {
+          "line": 20,
+          "count": 11
+        },
+        {
+          "line": 20,
+          "count": 3
+        },
+        {
+          "line": 20,
+          "count": 8
         },
         {
           "line": 21,
           "count": 6
         },
         {
-          "line": 21,
+          "line": 23,
+          "count": 6
+        },
+        {
+          "line": 25,
+          "count": 11
+        },
+        {
+          "line": 26,
+          "count": 8
+        },
+        {
+          "line": 27,
+          "count": 3
+        },
+        {
+          "line": 29,
           "count": 4
         },
         {
-          "line": 28,
+          "line": 29,
           "count": 7
         },
         {
-          "line": 34,
+          "line": 30,
+          "count": 4
+        },
+        {
+          "line": 31,
           "count": 5
         },
         {
-          "line": 36,
+          "line": 39,
+          "count": 4
+        },
+        {
+          "line": 39,
+          "count": 5
+        },
+        {
+          "line": 40,
+          "count": 4
+        },
+        {
+          "count": 3
+        },
+        {
+          "line": 20,
+          "count": 11
+        },
+        {
+          "line": 23,
+          "count": 6
+        },
+        {
+          "line": 24,
+          "count": 4
+        },
+        {
+          "line": 31,
           "count": 9
         },
         {
           "line": 36,
+          "count": 5
+        },
+        {
+          "line": 39,
+          "count": 9
+        },
+        {
+          "line": 39,
           "count": 7
         }
       ],
@@ -5979,75 +6000,75 @@
         },
         {
           "line": 14,
-          "count": 12
+          "count": 2
         },
         {
           "line": 15,
-          "count": 12
+          "count": 15
         },
         {
           "line": 16,
-          "count": 12
+          "count": 15
         },
         {
           "line": 17,
-          "count": 11
+          "count": 15
         },
         {
           "line": 18,
-          "count": 12
+          "count": 15
         },
         {
           "line": 19,
-          "count": 12
+          "count": 15
         },
         {
           "line": 20,
-          "count": 12
+          "count": 15
         },
         {
           "line": 21,
-          "count": 12
+          "count": 15
         },
         {
           "line": 22,
-          "count": 4
+          "count": 15
         },
         {
           "line": 23,
-          "count": 12
+          "count": 15
         },
         {
           "line": 24,
-          "count": 9
+          "count": 15
         },
         {
           "line": 25,
-          "count": 9
+          "count": 15
         },
         {
           "line": 26,
-          "count": 9
+          "count": 11
         },
         {
           "line": 27,
-          "count": 9
+          "count": 11
         },
         {
           "line": 28,
-          "count": 9
+          "count": 11
         },
         {
           "line": 29,
-          "count": 5
+          "count": 11
         },
         {
           "line": 30,
-          "count": 5
+          "count": 11
         },
         {
           "line": 31,
-          "count": 5
+          "count": 11
         },
         {
           "line": 32,
@@ -6071,19 +6092,31 @@
         },
         {
           "line": 37,
-          "count": 12
+          "count": 5
         },
         {
           "line": 38,
-          "count": 12
+          "count": 5
         },
         {
           "line": 39,
-          "count": 3
+          "count": 15
         },
         {
           "line": 40,
-          "count": 3
+          "count": 15
+        },
+        {
+          "line": 41,
+          "count": 4
+        },
+        {
+          "line": 42,
+          "count": 4
+        },
+        {
+          "line": 43,
+          "count": 4
         }
       ]
     },
@@ -14376,7 +14409,7 @@
       "functions": [
         {
           "name": "cx",
-          "count": 1045,
+          "count": 1048,
           "line": 4
         },
         {
@@ -14401,7 +14434,7 @@
         },
         {
           "line": 4,
-          "count": 1045
+          "count": 1048
         },
         {
           "line": 17,
@@ -14673,15 +14706,15 @@
     }
   ],
   "totals": {
-    "totalLineCount": 2311,
-    "totalBranchCount": 807,
-    "totalFunctionCount": 229,
-    "coveredLineCount": 2066,
-    "coveredBranchCount": 756,
-    "coveredFunctionCount": 222,
-    "coveredLinePercent": 89.3985287754219,
-    "coveredBranchPercent": 93.68029739776952,
-    "coveredFunctionPercent": 96.94323144104804
+    "totalLineCount": 2314,
+    "totalBranchCount": 811,
+    "totalFunctionCount": 230,
+    "coveredLineCount": 2069,
+    "coveredBranchCount": 760,
+    "coveredFunctionCount": 223,
+    "coveredLinePercent": 89.41227312013828,
+    "coveredBranchPercent": 93.711467324291,
+    "coveredFunctionPercent": 96.95652173913044
   },
   "thresholds": {
     "line": 0,

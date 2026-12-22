@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-mermaid`
 
 Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fa0e410d1813b4554670000b05a0f04b1d859532/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component when React owns a diagram: it handles initialization, prop
 updates and cleanup. Use `@wintermuted/ui-mermaid` for non-React targets or
@@ -66,6 +66,9 @@ resolved appearance explicitly. No core React theme provider is required.
 `"system"` is not a diagram theme: resolve it to light/dark in your application.
 `onRender()` runs after a current diagram succeeds. `onError(error: Error)`
 reports current failures, alongside a visible alert and readable source.
+The alert shows the error's English diagnostic unless you pass
+`errorMessage: string`, such as a message from your translation catalog;
+`onError` still receives the diagnostic.
 Native figure attributes are forwarded except children/raw HTML/native onError.
 
 SSR/initial hydration show escaped source. Mount, source changes and theme
