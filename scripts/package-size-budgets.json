@@ -4,7 +4,7 @@
     "revision": "90a8e32a7479f9d38d1047561b7e95aaace6a430",
     "runUrl": "https://github.com/wintermuted/wintermuted-ui/actions/runs/46321494942",
     "environment": {
-      "node": "v22.23.5",
+      "node": "v26.13.1",
       "platform": "linux",
       "arch": "x64",
       "vite": "8.3.8",

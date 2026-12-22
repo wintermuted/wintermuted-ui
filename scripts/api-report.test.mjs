@@ -276,7 +276,8 @@ test("loads verified tarballs without executing package scripts and rejects unsa
 
 test("compatibility CI reports after compilation and always retains evidence without privileged PR writes", () => {
   const workflow = readFileSync(new URL("../.github/workflows/react-package.yml", import.meta.url), "utf8");
-  assert.ok(workflow.indexOf("npx nx run-many -t build typecheck") < workflow.indexOf("npm run api:report"));
+  assert.ok(workflow.indexOf("npm run typecheck") > 0);
+  assert.ok(workflow.indexOf("npm run typecheck") < workflow.indexOf("npm run api:report"));
   assert.match(workflow, /if: always\(\) && matrix.react == 19[\s\S]*name: public-api-report-/);
   assert.doesNotMatch(workflow, /pull-requests: write/);
 });

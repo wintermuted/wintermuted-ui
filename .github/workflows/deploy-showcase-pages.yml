@@ -2,9 +2,9 @@ name: Deploy Documentation to GitHub Pages
 # Deploys main to the Pages root while keeping PR previews under previews/pr-<number>/.
 # This allows production and preview deployments to coexist on gh-pages.
 #
-# Two-job design:
-#   deploy  - runs for push and pull_request to build and publish content to gh-pages.
-#   publish - waits for the uploaded artifact, then deploys production or preview Pages content.
+# A new push to a pull request cancels that pull request's older run. Main's runs are never cancelled
+# once they start. The one job also waits in the "pages" queue it shares with preview cleanup, and
+# holds it from staging gh-pages until the site is live, so no other run can publish in between.
 
 on:
   push:
@@ -100,25 +100,31 @@ permissions:
   deployments: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
-  queue: max
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   deploy:
     if: (github.event_name != 'workflow_run' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    outputs:
-      deployment_id: ${{ steps.create_deployment.outputs.deployment_id }}
-      artifact_name: ${{ format('github-pages-{0}', github.run_attempt) }}
-      site_url: ${{ steps.pages.outputs.base_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+      queue: max
+    environment:
+      name: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || 'github-pages' }}
+      url: ${{ github.event_name == 'pull_request' && format('{0}/previews/pr-{1}/storybook/', steps.pages.outputs.base_url, github.event.pull_request.number) || format('{0}/storybook/', steps.pages.outputs.base_url) }}
     steps:
+      # Push and post-release runs wait separately, so an older one can start last. Production always
+      # builds main's current commit, never the older commit that triggered the run.
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name != 'pull_request' && 'refs/heads/main' || '' }}
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci --no-audit --no-fund
@@ -163,6 +169,7 @@ jobs:
 
       - name: Deploy to gh-pages (full replace)
         run: |
+          revision="$(git rev-parse HEAD)"
           if git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
             git fetch origin gh-pages
             git worktree add --detach ./gh-pages-out FETCH_HEAD
@@ -184,7 +191,7 @@ jobs:
           cd gh-pages-out
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Deploy (${{ github.event_name }}): ${{ github.sha }}"
+            git commit -m "Deploy (${{ github.event_name }}): $revision"
             git push --force origin HEAD:refs/heads/gh-pages
           fi
         env:
@@ -196,8 +203,14 @@ jobs:
           name: github-pages-${{ github.run_attempt }}
           path: gh-pages-out
 
-      - name: Mark PR deployment failure
-        if: github.event_name == 'pull_request' && failure()
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Mark PR deployment success
+        if: github.event_name == 'pull_request' && success()
         uses: actions/github-script@v7
         with:
           script: |
@@ -207,42 +220,7 @@ jobs:
               return;
             }
 
-            const runUrl = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}';
-
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: deploymentId,
-              state: 'failure',
-              log_url: runUrl,
-              description: 'Preview deployment failed'
-            });
-
-  publish:
-    needs: deploy
-    runs-on: ubuntu-latest
-    environment:
-      name: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || 'github-pages' }}
-      url: ${{ github.event_name == 'pull_request' && format('{0}/previews/pr-{1}/storybook/', needs.deploy.outputs.site_url, github.event.pull_request.number) || format('{0}/storybook/', needs.deploy.outputs.site_url) }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: ${{ needs.deploy.outputs.artifact_name }}
-
-      - name: Mark PR deployment success
-        if: github.event_name == 'pull_request' && success()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const deploymentId = Number('${{ needs.deploy.outputs.deployment_id }}');
-            if (!deploymentId) {
-              core.info('No deployment id found; skipping deployment status update.');
-              return;
-            }
-
-            const base = '${{ needs.deploy.outputs.site_url }}'.replace(/\/$/, '');
+            const base = '${{ steps.pages.outputs.base_url }}'.replace(/\/$/, '');
             const previewUrl = `${base}/previews/pr-${context.issue.number}/storybook/`;
             const runUrl = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}';
 
@@ -261,7 +239,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const base = '${{ needs.deploy.outputs.site_url }}'.replace(/\/$/, '');
+            const base = '${{ steps.pages.outputs.base_url }}'.replace(/\/$/, '');
             const preview = `${base}/previews/pr-${context.issue.number}`;
             const sha = context.payload.pull_request.head.sha.substring(0, 7);
             const marker = '<!-- documentation-pages-preview -->';
@@ -279,24 +257,25 @@ jobs:
               await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
             }
 
-      - name: Mark PR deployment failure
-        if: github.event_name == 'pull_request' && failure()
+      - name: Mark PR deployment failure or cancellation
+        if: github.event_name == 'pull_request' && (failure() || cancelled())
         uses: actions/github-script@v7
         with:
           script: |
-            const deploymentId = Number('${{ needs.deploy.outputs.deployment_id }}');
+            const deploymentId = Number('${{ steps.create_deployment.outputs.deployment_id }}');
             if (!deploymentId) {
               core.info('No deployment id found; skipping deployment status update.');
               return;
             }
 
+            const cancelled = '${{ job.status }}' === 'cancelled';
             const runUrl = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}';
 
             await github.rest.repos.createDeploymentStatus({
               owner: context.repo.owner,
               repo: context.repo.repo,
               deployment_id: deploymentId,
-              state: 'failure',
+              state: cancelled ? 'inactive' : 'failure',
               log_url: runUrl,
-              description: 'Preview deployment failed'
+              description: cancelled ? 'Preview deployment cancelled' : 'Preview deployment failed'
             });

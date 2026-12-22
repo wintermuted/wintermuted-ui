@@ -4,6 +4,7 @@
   "description": "Theme-aware react-select components for Wintermuted UI.",
   "type": "module",
   "license": "MIT",
+  "engines": { "node": ">=24" },
   "main": "./src/index.tsx",
   "types": "./src/index.tsx",
   "exports": {

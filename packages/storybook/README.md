@@ -587,7 +587,7 @@ React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
 run in both React lanes; visual snapshots do not replace their assertions.
 Comparison and updates use the same pinned
 `mcr.microsoft.com/playwright:v1.65.1-noble` Linux container, Chromium, fonts,
-Node 22, lockfile, CSS-pixel scale, locale, UTC timezone, and single worker.
+the Node line in `.nvmrc`, lockfile, CSS-pixel scale, locale, UTC timezone, and single worker.
 Playwright is pinned in this workspace to match that image; update both together
 and review all resulting baselines when upgrading. Contexts are fresh, reduced
 motion is requested, animations are disabled at capture, carets are hidden, and
@@ -658,6 +658,6 @@ The documentation Pages workflow builds Storybook and the showcase together on r
 
 Storybook's Vite assets use a relative base so the same output works at either depth. Use query-based Storybook links, such as `?path=/docs/components-button--docs` or `?path=/story/components-button--playground`; direct canvas links use `iframe.html?id=components-button--playground&viewMode=story`. No SPA rewrite or custom Pages 404 is needed.
 
-`scripts/stage-pages.mjs` verifies the manager, iframe assets, and story index before copying both sites into one Pages tree. Production publishing preserves `previews/`; PR publishing replaces only that PR's tree. Preview comments are created or updated only after Pages succeeds and include links to both sites. Closing the PR removes its whole preview tree and redeploys the cleaned Pages artifact, leaving production and other PRs intact. Cleanup retries also republish when the PR directory is already absent, so a failed upload or deployment can be retried after the branch deletion succeeded. Both workflows use `queue: max` in the shared concurrency group to retain pending cleanup runs, subject to GitHub's 100-pending-run limit.
+`scripts/stage-pages.mjs` verifies the manager, iframe assets, and story index before copying both sites into one Pages tree. Production publishing preserves `previews/`; PR publishing replaces only that PR's tree. Preview comments are created or updated only after Pages succeeds and include links to both sites. Closing the PR removes its whole preview tree and redeploys the cleaned Pages artifact, leaving production and other PRs intact. Cleanup retries also republish when the PR directory is already absent, so a failed upload or deployment can be retried after the branch deletion succeeded. The deployment job and the cleanup workflow use `queue: max` in the shared `pages` concurrency group to retain pending cleanup runs, subject to GitHub's 100-pending-run limit.
 
 The Pages settings must use GitHub Actions as the publishing source. To refresh production manually, dispatch `.github/workflows/deploy-showcase-pages.yml` from `main`. A downloaded `storybook-static` artifact remains useful for offline review via a local HTTP server; its creation alone does not confirm that Pages was deployed.

@@ -1,8 +1,9 @@
 name: Package size budgets
 
+# Runs as part of CI (ci.yml) on every pull request and push to main, which sets the concurrency.
+# Dispatch it directly to collect non-gating evidence.
 on:
-  pull_request:
-  push:
+  workflow_call:
   workflow_dispatch:
     inputs:
       collect_only:
@@ -12,10 +13,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: package-sizes-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
 
 jobs:
   sizes:
@@ -28,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.23.5
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Check size threshold, artifact, config, and boundary regressions
