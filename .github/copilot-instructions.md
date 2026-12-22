@@ -10,6 +10,12 @@ not substitutes for repository contributor guidance.
 
 Architecture decisions: see the Architecture Decision Records section in [AGENTS.md](../AGENTS.md#architecture-decision-records).
 
+Doc comments: see the Doc comments section in [AGENTS.md](../AGENTS.md#doc-comments).
+
+Accessibility: see the Accessibility section in [AGENTS.md](../AGENTS.md#accessibility).
+
+Internationalization: see the Internationalization section in [AGENTS.md](../AGENTS.md#internationalization).
+
 For Copilot app setup and manual development scripts, follow the
 [repository setup guide](../README.md#setup) and `.github/github-app.yml`.
 Keep shared contributor rules in the root guide rather than duplicating them here.
