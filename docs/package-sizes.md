@@ -64,8 +64,11 @@ not every source traversed by the bundler.
 
 ## Environment and evidence
 
-The job uses Ubuntu 24.04 x64, Node 22.23.5, its bundled npm, UTC/C.UTF-8 and the
-root lockfile. The runner rejects other measurement platforms/runtime versions.
+The job uses Ubuntu 24.04 x64, the Node line in `.nvmrc`, its bundled npm,
+UTC/C.UTF-8 and the root lockfile. The runner rejects other measurement
+platforms and Node lines. `.nvmrc` holds only the major line, so a Node patch
+release doesn't need a new baseline: the comparison checks the recorded Node
+line, and every other environment value exactly.
 The report records the actual Node/Vite/peer versions, source revision, CI run
 URL, lockfile SHA-256, package versions and packed-tarball SHA-256 hashes.
 

@@ -1,0 +1,64 @@
+name: CI
+
+# The checks every pull request and every push to main runs, with no paths filter. The `CI` job at
+# the end is the one check the "Green builds" ruleset requires (corpo ADR 0004). The other
+# workflows run here as reusable workflows, so the gate covers them; Auto Release reuses the
+# compatibility workflow as its release gate.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  compatibility:
+    uses: ./.github/workflows/react-package.yml
+
+  sizes:
+    uses: ./.github/workflows/package-sizes.yml
+
+  # A library tests the lowest line its engines.node allows as well as the .nvmrc line, which
+  # the other jobs use (corpo ADR 0002).
+  lowest-node:
+    name: Test (Node 24, lowest supported)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Run complete unit and release integration suite
+        timeout-minutes: 10
+        run: npm test
+
+  # The one check to require on main. List every other job in `needs`; a skipped job still
+  # passes. It checks results with the runner's jq, so it needs no checkout or Node setup.
+  ci:
+    name: CI
+    if: always()
+    needs: [lint, compatibility, sizes, lowest-node]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to succeed or be skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          failed="$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key): \(.value.result)"' <<< "$RESULTS")"
+          if [ -n "$failed" ]; then
+            echo "$failed"
+            exit 1
+          fi

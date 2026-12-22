@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Use Node.js **22.23.5 or newer** and npm 10 or newer. The manifests use the
+Use Node.js **24 or newer** and npm 10 or newer. The manifests use the
 repository's 2.0.2 library baseline and Vite 8 tooling, **not proof of npm
 publication**. Before installing, check published versions and peer requirements:
 

@@ -587,7 +587,7 @@ React 19 lane's existing `storybook-static` output. Keyboard and axe gates still
 run in both React lanes; visual snapshots do not replace their assertions.
 Comparison and updates use the same pinned
 `mcr.microsoft.com/playwright:v1.65.1-noble` Linux container, Chromium, fonts,
-Node 22, lockfile, CSS-pixel scale, locale, UTC timezone, and single worker.
+the Node line in `.nvmrc`, lockfile, CSS-pixel scale, locale, UTC timezone, and single worker.
 Playwright is pinned in this workspace to match that image; update both together
 and review all resulting baselines when upgrading. Contexts are fresh, reduced
 motion is requested, animations are disabled at capture, carets are hidden, and

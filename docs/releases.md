@@ -75,8 +75,8 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `scripts/release-changelog.mjs` | Finalize each changed project's notes from its own pre-release baseline |
 | `scripts/release-baseline.mjs` | Temporary legacy/first-React baselines and first showcase/select release detection |
 | `scripts/stage-react.mjs` | Assemble either React package without bundling peers |
-| `.github/workflows/react-package.yml` | Compatibility workflow reused as the release gate |
-| `.github/workflows/auto-release.yml` | Publication, atomic Git push, finalization, and theme downstream dispatch |
+| `.github/workflows/react-package.yml` | Compatibility workflow reused as the release gate and by CI |
+| `.github/workflows/auto-release.yml` | Publication, atomic Git push, finalization, and theme downstream dispatch. Node comes from the workflow revision's `.nvmrc`, so recovery can release a source that predates it |
 | `.github/workflows/publish-package.yml` | Inspect publication, recover package assets, or deliberately republish an existing tagged package |
 | `.github/workflows/bump-downstream.yml` | Notify configured downstream theme consumers |
 
@@ -131,7 +131,7 @@ package. Do not migrate consumers before the new package is available on npm.
 
 Confirm the public package boundary, update directly related documentation, and include migration instructions for breaks. For this split, external React consumers must migrate all removed subpaths, not merely upgrade the CSS dependency.
 
-Check the CI results, including the separate CSS lint workflow. Auto Release directly waits for the reusable React/package compatibility job; it does not depend on the separate lint or Pages jobs. Branch protection should enforce the required checks before merge.
+Check the `CI` result, which covers lint, formatting, the compatibility workflow, size budgets and the Node 24 tests. Auto Release directly waits for its own run of the reusable compatibility workflow; it does not depend on CI's other jobs or the Pages jobs. The `main` ruleset requires the `CI` check before merge.
 
 Review the compatibility job's [public API change report](api-reports.md) for
 declaration, CSS export and token changes against each package's published

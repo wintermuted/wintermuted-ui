@@ -58,7 +58,19 @@ Private workspaces are not published to npm:
 
 ## Setup
 
-Use Node.js 22.23.5 or newer and npm 10 or newer. Volta pins the development runtime.
+Use the Node.js line in [`.nvmrc`](../.nvmrc) and npm 10 or newer. `.nvmrc` holds
+only the major line, 26, and is the repository's only Node pin, as
+[corpo ADR 0002](https://github.com/wintermuted/corpo/blob/main/docs/adr/0002-node-version-policy.md)
+requires; nvm and fnm read it, and every workflow reads it with
+`node-version-file`. The published packages declare `engines.node` `>=24`, and CI
+also runs the tests on Node.js 24, the lowest line they support.
+
+Dependencies may run install scripts only when `allowScripts` in the root
+`package.json` approves them by name (`esbuild` and `nx`). `.npmrc` sets
+`strict-allow-scripts`, so `npm ci` fails when a new dependency brings an install
+script nobody has reviewed. Decide it with `npm install-scripts approve <name>`
+or `deny <name>`. `fsevents`, a macOS-only optional dependency, is denied by hand,
+because npm only records decisions for packages installed on your platform.
 
 ```sh
 npm ci
@@ -200,7 +212,24 @@ npx nx pack ui-react-select
 
 The theme needs no CSS compilation. React's build compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, without bundling peers. Vite builds every showcase HTML page into `dist/packages/showcase/showcase`, using relative URLs compatible with nested previews. Workspace dependencies and shared configuration participate in Nx cache invalidation.
 
-CI owns lint, typecheck, and build validation. Behavioral and package checks are available locally:
+CI owns lint, typecheck, and build validation. Every pull request and push to
+`main` runs the [CI workflow](../.github/workflows/ci.yml), with no paths filter.
+It runs the Lint, React package compatibility and package size workflows as
+reusable workflows, runs `npm run build` and `npm test` on Node.js 24, and ends in
+a job named `CI` that fails unless every other job succeeded or was skipped. `CI`
+is the one check the `main` ruleset requires, as
+[corpo ADR 0004](https://github.com/wintermuted/corpo/blob/main/docs/adr/0004-keep-pull-requests-and-default-branches-green-grouping-runs-by-pull-request.md)
+describes, so add new PR jobs to its `needs`. A new push to a pull request cancels
+that pull request's older CI run; runs on `main` are never cancelled.
+
+The root `package.json` defines the standard `lint`, `format:check`, `typecheck`,
+`test` and `build` scripts, and CI runs all five. `format:check` runs
+[oxfmt](https://oxc.rs/docs/guide/usage/formatter); `npm run format` writes its
+fixes. Files listed under "Not formatted yet" in `.oxfmtrc.json` predate it, and
+every other file, including new ones, is checked. oxfmt writes LF line endings, so
+check from a checkout with LF endings.
+
+Behavioral and package checks are available locally:
 
 ```sh
 npm test

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -49,6 +49,87 @@ function fixture(t, publishBranch = true) {
   };
   return { cwd, git, run };
 }
+
+const workflowNames = readdirSync(new URL("../.github/workflows/", import.meta.url))
+  .filter(file => file.endsWith(".yml")).map(file => file.slice(0, -".yml".length));
+const triggers = (workflow) => workflow.slice(workflow.indexOf("\non:\n"), workflow.search(/\n(?:permissions|concurrency|jobs):/));
+const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+
+test("CI runs on every pull request and ends in a CI job that requires every other job", () => {
+  const workflow = readWorkflow("ci");
+  const on = triggers(workflow);
+  assert.match(on, /^  pull_request:\n/m);
+  assert.match(on, /^  push:\n    branches: \[main\]\n/m);
+  assert.doesNotMatch(on, /paths/);
+  const jobs = workflow.slice(workflow.indexOf("\njobs:\n"));
+  const ids = [...jobs.matchAll(/^  ([\w-]+):\n/gm)].map(match => match[1]);
+  const gate = jobs.slice(jobs.indexOf("\n  ci:\n"));
+  assert.match(gate, /^    name: CI$/m);
+  assert.match(gate, /^    if: always\(\)$/m);
+  const needs = gate.match(/^    needs: \[([^\]]*)\]$/m)[1].split(",").map(id => id.trim());
+  assert.deepEqual(needs.toSorted(), ids.filter(id => id !== "ci").toSorted());
+  assert.ok(gate.includes("RESULTS: ${{ toJSON(needs) }}"));
+  assert.ok(gate.includes('select(.value.result != "success" and .value.result != "skipped")'));
+  for (const name of ["lint", "react-package", "package-sizes"]) {
+    assert.ok(workflow.includes(`    uses: ./.github/workflows/${name}.yml\n`), name);
+  }
+});
+
+test("CI runs the five standard scripts the root package defines", () => {
+  const ci = ["ci", "lint", "react-package"].map(readWorkflow).join("\n");
+  for (const name of ["lint", "format:check", "typecheck", "test", "build"]) {
+    assert.ok(rootManifest.scripts[name], name);
+    assert.match(ci, new RegExp(`\\bnpm (?:run )?${name}\\n`), name);
+  }
+});
+
+test("CI's reusable workflows have no push or pull request triggers or concurrency of their own", () => {
+  for (const name of ["lint", "react-package", "package-sizes"]) {
+    const workflow = readWorkflow(name);
+    assert.match(triggers(workflow), /^  workflow_call:\n/m, name);
+    assert.doesNotMatch(triggers(workflow), /^  (?:push|pull_request):/m, name);
+    // A called workflow's group is evaluated in CI's context, so it would collide with CI's own group.
+    assert.doesNotMatch(workflow, /^concurrency:/m, name);
+  }
+});
+
+test("workflows on both push and pull requests push only to main and never cancel main runs", () => {
+  let checked = 0;
+  for (const name of workflowNames) {
+    const workflow = readWorkflow(name);
+    const on = triggers(workflow);
+    if (!/^  push:/m.test(on) || !/^  pull_request:/m.test(on)) continue;
+    const push = on.split("\n  push:\n")[1].split(/^  \w/m)[0];
+    assert.match(push, /^    branches: \[main\]$|^    branches:\n      - main$/m, name);
+    // Pages queues every run in one group and never cancels; see the Pages concurrency test.
+    if (name === "deploy-showcase-pages") continue;
+    const concurrency = workflow.match(/^concurrency:\n(?:[ \t][^\n]*(?:\n|$))*/m)?.[0] ?? "";
+    assert.ok(concurrency.includes("  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}\n"), name);
+    assert.ok(concurrency.includes("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}"), name);
+    checked += 1;
+  }
+  assert.ok(checked >= 2);
+});
+
+test("every Node setup reads .nvmrc except one job that tests the lowest supported line", () => {
+  const lowest = rootManifest.engines.node.match(/^>=(\d+)$/)[1];
+  assert.notEqual(lowest, readFileSync(new URL("../.nvmrc", import.meta.url), "utf8").trim());
+  let lowestJobs = 0;
+  for (const name of workflowNames) {
+    const workflow = readWorkflow(name);
+    const setups = workflow.match(/uses: actions\/setup-node@/g)?.length ?? 0;
+    const versions = [...workflow.matchAll(/^\s+node-version(-file)?: (.*)$/gm)];
+    assert.equal(versions.length, setups, `${name}: every setup-node step sets a version`);
+    for (const [, file, value] of versions) {
+      if (file) assert.equal(value, ".nvmrc", name);
+      else {
+        assert.equal(value, lowest, name);
+        lowestJobs += 1;
+      }
+    }
+  }
+  assert.equal(lowestJobs, 1);
+});
 
 test("Pages deploy and cleanup queue pending runs instead of replacing cleanup events", () => {
   for (const name of ["deploy-showcase-pages", "cleanup-showcase-preview"]) {
@@ -178,7 +259,7 @@ test("both React peers run the browser suite with the lockfile's Playwright", ()
 test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
   const release = readWorkflow("auto-release");
   const selection = release.slice(release.indexOf("      - name: Select the compatibility-verified release source"),
-    release.indexOf("      - uses: actions/setup-node@v4"));
+    release.indexOf("      - name: Install npm with trusted publishing support"));
   assert.ok(selection.includes('source="$(node scripts/release-source.mjs)"'));
   assert.ok(selection.includes("git fetch --tags origin main"));
   assert.ok(selection.indexOf("node scripts/release-source.mjs") < selection.indexOf('git checkout --detach "$source"'));
@@ -186,13 +267,27 @@ test("release source selection checks compatibility evidence before switching to
   assert.doesNotMatch(release, /git checkout --detach origin\/main/);
 });
 
+test("release and recovery jobs set up Node from the workflow revision before switching to an older source", () => {
+  const release = readWorkflow("auto-release");
+  const setup = release.indexOf("      - uses: actions/setup-node@v4\n        with:\n          node-version-file: .nvmrc\n");
+  assert.ok(setup > release.indexOf("\n  release:\n"));
+  assert.ok(setup < release.indexOf("      - name: Select the compatibility-verified release source"));
+  const publish = readWorkflow("publish-package");
+  const job = publish.slice(publish.indexOf("\n  publish:\n"));
+  const tagCheckout = job.indexOf("          ref: ${{ inputs.verify_only && github.sha || inputs.release_tag }}");
+  assert.ok(tagCheckout > 0);
+  for (const step of job.split(/^      - /m).filter(step => step.startsWith("uses: actions/setup-node@"))) {
+    assert.ok(job.indexOf(step) < tagCheckout, step);
+  }
+});
+
 test("covered sources exit successfully before installation or preparation and cannot publish or notify", () => {
   const workflow = readWorkflow("auto-release");
   const selection = workflow.slice(workflow.indexOf("      - name: Select the compatibility-verified release source"),
-    workflow.indexOf("      - uses: actions/setup-node@v4"));
+    workflow.indexOf("      - name: Install npm with trusted publishing support"));
   assert.match(selection, /id: source/);
   assert.match(selection, /if \[ -z "\$source" \]; then\n            exit 0\n          fi/);
-  const preparation = workflow.slice(workflow.indexOf("      - uses: actions/setup-node@v4"),
+  const preparation = workflow.slice(workflow.indexOf("      - name: Install npm with trusted publishing support"),
     workflow.indexOf("      - name: Stage public packages"));
   for (const step of preparation.split(/^      - /m).filter(Boolean)) {
     assert.match(step, /if: steps.source.outputs.proceed == 'true'/);

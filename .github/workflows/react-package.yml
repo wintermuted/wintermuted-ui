@@ -1,9 +1,8 @@
 name: React package compatibility
 
+# Runs as part of CI (ci.yml) on every pull request and push to main, and as Auto Release's
+# release gate. Dispatch it directly to generate candidate visual baselines.
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_call:
   workflow_dispatch:
     inputs:
@@ -29,7 +28,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Use React 18 peers for source behavior and declarations
@@ -49,7 +48,9 @@ jobs:
         timeout-minutes: 5
         run: node --test tests/react-components.test.js tests/react.test.js tests/package.test.js tests/showcase.test.js tests/starters.test.js
       - name: Build and typecheck Nx projects
-        run: npx nx run-many -t build typecheck
+        run: |
+          npm run build
+          npm run typecheck
       - name: Report public API changes against published release baselines
         if: matrix.react == 19
         run: npm run api:report
@@ -134,7 +135,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4

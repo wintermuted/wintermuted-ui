@@ -80,13 +80,15 @@ for the intended interaction.
 
 ## TypeScript, bundlers and tested environments
 
-The [React package compatibility workflow](../.github/workflows/react-package.yml)
-defines these checks. This is coverage evidence, not an expansion of peer ranges
+The [CI workflow](../.github/workflows/ci.yml) and the
+[React package compatibility workflow](../.github/workflows/react-package.yml) it
+runs define these checks. This is coverage evidence, not an expansion of peer ranges
 or a minimum toolchain policy.
 
 | Coverage configured in CI | What it establishes, and limits |
 | --- | --- |
-| React 18 and 19 jobs on Ubuntu with Node 22 | React 18 uses `18.3.1` and matching 18 type packages; the other job uses the root lockfile's React 19 installation. Both jobs confirm they run the lockfile's Playwright version before installing browsers. This does not test every peer-compatible patch or a consumer's server platform. See the [workflow](../.github/workflows/react-package.yml) and [lockfile](../package-lock.json). |
+| React 18 and 19 jobs on Ubuntu with the Node line in `.nvmrc` (26) | React 18 uses `18.3.1` and matching 18 type packages; the other job uses the root lockfile's React 19 installation. Both jobs confirm they run the lockfile's Playwright version before installing browsers. This does not test every peer-compatible patch or a consumer's server platform. See the [workflow](../.github/workflows/react-package.yml) and [lockfile](../package-lock.json). |
+| Build and unit tests on Node 24 | The packages declare `engines.node` `>=24`, and CI builds them and runs `npm test` on Node 24, the lowest line they support. Browser, packed-consumer and starter checks run only on the `.nvmrc` line. See the [workflow](../.github/workflows/ci.yml). |
 | Packed CSS-only, core with/without select, and standalone select consumers | Installs real staged artifacts, checks boundaries/imports and server rendering. See [consumer fixtures](../tests/consumers.mjs). Workspace TSX imports alone are not packed-install evidence. |
 | TypeScript 7, `bundler` and `NodeNext` resolution; Vite 8 and Webpack 5 | The current root tool versions and focused fixtures cover declarations and CSS/ESM bundling. No oldest TypeScript/bundler version is established. See [tool manifest](../package.json), [consumer fixtures](../tests/consumers.mjs) and [optional React fixtures](../tests/react-runtime-packed.test.mjs). |
 | Headless Playwright Chromium, Firefox and WebKit for native overlays | [Dialog/overlay](../browser-tests/overlays.test.js) and [Popover](../browser-tests/popover.test.js) suites use the [three-engine helper](../browser-tests/helpers/engines.js). Other browser suites often use Chromium only. Engine builds selected by the lockfile are not branded-browser minimums or real-device coverage. |

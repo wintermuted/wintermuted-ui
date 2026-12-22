@@ -3,9 +3,7 @@
   "version": "2.3.0",
   "description": "Shared Wintermuted UI theme (design tokens, base resets, and component styles) derived from the CV styling language.",
   "type": "module",
-  "volta": {
-    "node": "22.23.5"
-  },
+  "engines": { "node": ">=24" },
   "main": "./index.js",
   "license": "MIT",
   "keywords": [

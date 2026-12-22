@@ -1,7 +1,6 @@
 # Wintermuted UI
 
-[![Build and compatibility](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml?query=branch%3Amain)
-[![CSS and JSX accessibility lint](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain)
+[![CI](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml?query=branch%3Amain)
 
 A framework-independent CSS theme with optional React components, icons,
 syntax highlighting and diagrams. Built as an Nx monorepo with npm workspaces.
@@ -63,7 +62,9 @@ See [metric definitions and limitations](docs/repository-guide.md#package-metric
 
 ## Setup
 
-Contributors: read [AGENTS.md](AGENTS.md) first. Use Node.js 22.23.5+ and npm 10+.
+Contributors: read [AGENTS.md](AGENTS.md) first. Use the Node.js line in
+[`.nvmrc`](.nvmrc) (26) and npm 10+. The published packages support Node.js 24
+and later.
 
 ```sh
 npm ci
