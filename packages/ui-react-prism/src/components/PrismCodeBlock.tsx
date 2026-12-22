@@ -7,8 +7,14 @@ export interface PrismCodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>
   source: string;
   /** The Prism language name, such as `tsx` or `json`. Unknown languages show as plain text. */
   language: string;
-  /** Called when Prism can't be loaded or highlighting fails, with the error shown to the user. */
+  /** Called when Prism can't be loaded or highlighting fails, with the error that describes why. */
   onError?: (error: Error) => void;
+  /**
+   * The text of the alert shown when Prism can't be loaded or highlighting fails. Defaults to the
+   * error's message: `Syntax highlighting failed. Check the Prism installation and language.`
+   * followed by the cause, in English. `onError` still receives the error.
+   */
+  errorMessage?: string;
 }
 
 /**
@@ -17,7 +23,7 @@ export interface PrismCodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>
  * The code is shown as plain text until Prism has loaded, and with an alert if highlighting
  * fails.
  */
-export function PrismCodeBlock({ source, language, onError, className, ...props }: PrismCodeBlockProps) {
+export function PrismCodeBlock({ source, language, onError, errorMessage, className, ...props }: PrismCodeBlockProps) {
   const [result, setResult] = useState<{ source: string; language: string; html?: string; error?: Error }>();
   const report = useRef(onError);
   useEffect(() => { report.current = onError; }, [onError]);
@@ -47,6 +53,6 @@ export function PrismCodeBlock({ source, language, onError, className, ...props 
       className={`${languageClassName}${current?.html === undefined ? "" : " wm-prism"}`}
       {...(current?.html === undefined ? { children: source } : { dangerouslySetInnerHTML: { __html: current.html } })}
     /></pre>
-    {current?.error && <p role="alert">{current.error.message}</p>}
+    {current?.error && <p role="alert">{errorMessage ?? current.error.message}</p>}
   </div>;
 }

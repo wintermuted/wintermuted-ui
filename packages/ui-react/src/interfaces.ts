@@ -58,7 +58,7 @@ export interface LoadIssue {
 
 /** The message and tone that `LoadStatus` passes to its `renderHelp` prop. */
 export interface LoadStatusHelp {
-  /** The error and warning messages, joined with spaces. */
+  /** The error and warning messages as one message, composed by `formatMessage`. */
   message: string;
   /** `error` when there is at least one issue, and `warning` when there are only warnings. */
   tone: "error" | "warning";
@@ -74,6 +74,13 @@ export interface LoadStatusProps {
   loading?: boolean;
   /** The accessible names of the retry button and the loading indicator. */
   labels: { retry: string; loading: string };
+  /**
+   * Returns the one message that is shown, announced and passed to `renderHelp`, composed from the
+   * error messages and the warnings, each in order. Called only when there is at least one of
+   * them. Defaults to joining them with spaces, which suits languages that separate sentences
+   * with spaces; return a message from your catalog to compose them another way.
+   */
+  formatMessage?: (errors: readonly string[], warnings: readonly string[]) => string;
   /**
    * Renders visible help for the messages, such as a tooltip. When it is given, the message text
    * is only announced to screen readers.

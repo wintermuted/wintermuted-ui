@@ -2,6 +2,9 @@ import type { LoadStatusProps } from "../interfaces.js";
 import { cx } from "../utils.js";
 import { Button } from "./Button.js";
 
+/** Returns the error messages and then the warnings, joined with spaces. */
+const joinMessages = (errors: readonly string[], warnings: readonly string[]) => [...errors, ...warnings].join(" ");
+
 /**
  * Shows the load state of a piece of data: errors with a retry button, warnings, or a loading
  * indicator.
@@ -11,10 +14,10 @@ import { Button } from "./Button.js";
  * presses don't propagate past it, so it can sit inside a clickable element.
  */
 export function LoadStatus({
-  issues, warnings = [], loading = false, labels, renderHelp, retryIcon, loadingIcon, className,
+  issues, warnings = [], loading = false, labels, formatMessage = joinMessages, renderHelp, retryIcon, loadingIcon, className,
 }: LoadStatusProps) {
   if (!issues.length && !loading && !warnings.length) return null;
-  const message = [...issues.map(issue => issue.message), ...warnings].join(" ");
+  const message = issues.length || warnings.length ? formatMessage(issues.map(issue => issue.message), warnings) : "";
   const tone = issues.length ? "error" : "warning";
 
   return <span className={cx("wm-load-status", tone === "warning" && "wm-load-status-warning", className)}

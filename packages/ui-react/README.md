@@ -106,7 +106,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | --- | --- |
 | `Button` | Native button; defaults to `type="button"`. `variant`: primary, secondary, ghost, danger, success, warning, link. Optional `size="sm"` and decorative `icon`. Supply an accessible name for icon-only buttons. |
 | `RefreshAction` | Required `loading`, `error`, `onRefresh(event)` and `labels: {idle,loading,retry}` accepting React nodes. Loading takes precedence and disables interaction; caller `disabled` is preserved. Composes Button with native props, styling, icons and forwarded ref; always `type="button"` and `aria-busy` reflects loading. |
-| `LoadStatus` | Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. Help receives the exact space-joined messages and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures. |
+| `LoadStatus` | Readonly `issues: {message,retry?}[]`, optional readonly `warnings`, `loading`, required accessible `labels: {retry,loading}`, optional `formatMessage(errors, warnings)`, `retryIcon`, `loadingIcon`, `className`, `renderHelp({message,tone})`. Idle renders nothing; errors use alert, warnings status. The error and warning messages are announced as one message, composed by `formatMessage` (default: joined with spaces). Help receives that exact message and `"error"`/`"warning"` tone while the same message is announced visually hidden. Each supplied retry runs once per activation; retries disable during loading. Loading without errors gets its own status, even with warnings; loading errors retain their message without a second loading announcement. Clicks/keydown do not activate surrounding disclosures. |
 | `ActionDisclosure` | Required `title` and children; optional `headingLevel` 2-6 (default 3), `headingId`, `defaultExpanded` (default true), `onCollapse()`, decorative `indicator`, `className`, `classNames: {header?,heading?,action?}`. Stable unique panel IDs; keyboard heading button toggles mounted hidden children. Optional `action: {label,icon?,buttonRef?,onClick}` is a sibling Button, never nested in the trigger. Collapse callback runs before scheduling hiding; the action schedules expansion then calls its callback. Post-render focus and domain cleanup belong to the host. |
 | `Badge`, `Alert` | `tone`: neutral, info, success, warning, danger. Alert defaults to `role="status"`; opt into `role="alert"` for urgent messages. |
 | `Card`, `CardHeader`, `CardBody`, `CardTitle`, `CardText`, `CardFooter` | Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. |
@@ -865,14 +865,18 @@ The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermute
   | `Table` | `regionLabel` | `aria-label`, otherwise Scrollable table |
   | `ThemeSelect` | `label`, `optionLabels` | Appearance; System, Light, Dark |
   | `LanguageSelector` | `formatTriggerLabel` | `{label}: {selected}`; `{label} {endonym}` when the option has a `lang` |
+  | `LoadStatus` | `formatMessage` | the error and warning messages joined with spaces |
 
   `MultiSelect` passes react-select's own text props through: `placeholder`,
   `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages`, `screenReaderStatus`,
   and `components.MultiValueRemove` for the Remove label. Supply them all in
-  non-English apps.
-- **Composed text:** callbacks such as `pageLabel(page, current)` and
-  `formatTriggerLabel(label, selected)` let your catalog interpolate whole
-  messages, including plurals, rather than the component joining fragments.
+  non-English apps. The optional runtime components `MermaidDiagram` and
+  `PrismCodeBlock` take an `errorMessage` that replaces their English failure
+  alert; see their package READMEs.
+- **Composed text:** callbacks such as `pageLabel(page, current)`,
+  `formatTriggerLabel(label, selected)` and `formatMessage(errors, warnings)`
+  let your catalog interpolate whole messages, including plurals, rather than
+  the component joining fragments.
 - **Numbers:** `Pagination` and `NumberStepper` take a BCP 47 `locale` and
   format with `Intl.NumberFormat`. Without one they use the document's
   `<html lang>`, then the runtime's default. Server rendering has no document,
@@ -1070,7 +1074,9 @@ const loading = false;
 
 Optional help can compose the existing Tooltip and Button with a supplied accessible name.
 Interactive or map-positioned help remains host-owned. In either case, the help renderer gets
-`LoadStatusHelp` with the exact combined message and tone. CSS is explicitly loaded from the theme;
+`LoadStatusHelp` with the exact combined message and tone. Pass `formatMessage(errors, warnings)`
+to compose that message from your translation catalog instead of joining the parts with spaces.
+CSS is explicitly loaded from the theme;
 no CSS imports, ambient Vite types, or handwritten CSS declarations enter the React package.
 
 ## Loading continuity

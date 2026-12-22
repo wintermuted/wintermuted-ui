@@ -77,7 +77,8 @@ export function DaylightIcon() {
       <section aria-labelledby="prism-usage">
         <h2 id="prism-usage">Prism code blocks</h2>
         <p>Pass <code>source</code> and <code>language</code>; highlighting updates after mounting.
-          Unknown languages remain plain text. Failures retain readable source and display an alert.
+          Unknown languages remain plain text. Failures retain readable source and display an alert;
+          pass <code>errorMessage</code> to replace its English text, such as with a message from your translation catalog.
           Load theme and syntax CSS once at the application entry.
           See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">PrismCodeBlock contract</a>.</p>
         <div class="react-runtime-transports">
@@ -125,7 +126,8 @@ export function HighlightedCode() {
         <p>Provide diagram <code>source</code> and a required accessible <code>label</code>.
           Pass your application's resolved <code>"light"</code> or <code>"dark"</code> appearance, not <code>"system"</code>;
           the default is light. No theme CSS is required. Source or appearance changes rerender the diagram,
-          with strict security, cleanup and readable error/source fallbacks.
+          with strict security, cleanup and readable error/source fallbacks. Pass <code>errorMessage</code>
+          to replace the English error alert.
           See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-mermaid/README.md">MermaidDiagram contract</a>.</p>
         <div class="react-runtime-transports">
           <section aria-labelledby="mermaid-external">
@@ -167,7 +169,7 @@ export function BuildPipeline() {
 
       <h2>Try the external-peer components</h2>
       <p>Edit either source to exercise updates. Diagrams follow this page's appearance choice;
-        invalid diagrams retain source and display an error. These live examples use the default imports,
+        invalid diagrams retain source and display the example's <code>errorMessage</code>. These live examples use the default imports,
         not <code>/bundled</code>. For Prism and Mermaid, both entries show escaped source during SSR;
         highlighting and SVG diagram rendering begin after mounting. Lucide SVG also renders on the server.</p>
       <div id="react-runtimes"></div>

@@ -12,8 +12,13 @@ export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, "
    * `"light"`.
    */
   theme?: "light" | "dark";
-  /** Called when the diagram can't be rendered, with the error shown to the user. */
+  /** Called when the diagram can't be rendered, with the error that describes why. */
   onError?: (error: Error) => void;
+  /**
+   * The text of the alert shown when the diagram can't be rendered. Defaults to the error's
+   * message, which is an English diagnostic. `onError` still receives the error.
+   */
+  errorMessage?: string;
   /** Called when the diagram has been rendered for the current source and theme. */
   onRender?: () => void;
 }
@@ -24,7 +29,7 @@ export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, "
  *
  * The source is shown as text until rendering finishes, and with an alert if it fails.
  */
-export function MermaidDiagram({ source, label, theme = "light", onError, onRender, ...props }: MermaidDiagramProps) {
+export function MermaidDiagram({ source, label, theme = "light", onError, errorMessage, onRender, ...props }: MermaidDiagramProps) {
   const target = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onError, onRender });
   const [result, setResult] = useState<{ source: string; theme: string; error?: Error }>();
@@ -51,6 +56,6 @@ export function MermaidDiagram({ source, label, theme = "light", onError, onRend
   return <figure {...props} aria-busy={!current}>
     <div ref={target} role="img" aria-label={label} hidden={!current || Boolean(current.error)} />
     {(!current || current.error) && <pre>{source}</pre>}
-    {current?.error && <p role="alert">{current.error.message}</p>}
+    {current?.error && <p role="alert">{errorMessage ?? current.error.message}</p>}
   </figure>;
 }

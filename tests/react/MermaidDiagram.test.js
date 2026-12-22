@@ -26,3 +26,15 @@ test("MermaidDiagram reports empty source and supports StrictMode cleanup", asyn
   view.unmount();
   assert.equal(document.querySelector('[style*="visibility: hidden"]'), null);
 });
+
+test("MermaidDiagram alerts with the caller's errorMessage and still reports the English error", async () => {
+  const errors = [];
+  const props = { source: "", label: "Invalid pipeline", onError: error => errors.push(error) };
+  const view = render(h(MermaidDiagram, { ...props, errorMessage: "Le diagramme n'a pas pu être affiché." }));
+  await waitFor(() => assert.ok(screen.getByRole("alert")), { timeout: 15000 });
+  assert.equal(screen.getByRole("alert").textContent, "Le diagramme n'a pas pu être affiché.");
+  assert.equal(errors.length, 1);
+  assert.match(errors[0].message, /could not be rendered/);
+  view.rerender(h(MermaidDiagram, props));
+  assert.equal(screen.getByRole("alert").textContent, errors[0].message);
+});
