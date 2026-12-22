@@ -280,7 +280,7 @@ records the standard's adoption. Any failing layer fails CI.
 | --- | --- | --- | --- |
 | Static JSX lint | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility) | Lint: `npm run test:lint-a11y`, `npm run lint:a11y` |
 | Storybook | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks) | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan | React package compatibility: `npm run test:storybook` |
-| Showcase pages | axe scans of selected showcase pages and sections across themes, viewports and, for overlays, Chromium, Firefox and WebKit | `browser-tests/*.test.js`, using `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:browser` |
+| Showcase pages | An axe scan of every page registered in `packages/showcase/src/site.config.mjs`, in light and dark themes at 1280 px, against the built site; plus axe scans of selected pages and sections across viewports and, for overlays, Chromium, Firefox and WebKit | `browser-tests/every-page/axe.test.js` runs the full scan; the others are `browser-tests/*.test.js`. Both use `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:showcase-axe`, `npm run test:browser` |
 | Behavior | Accessible names, keyboard behavior and native state in source tests for each React component | `tests/react/*.test.js` | React package compatibility |
 | Visual | Reviewed screenshot baselines of selected stories | `packages/storybook/visual` | React package compatibility: `npm run test:visual` |
 
@@ -299,6 +299,26 @@ check to finish, and scans it in light and dark themes; a story that pins its
 own theme is scanned in that theme. Any violation fails the React package
 compatibility workflow. The a11y addon's panel stays available to authors in the
 Storybook UI with its default rules; it is a development aid, not the gate.
+
+**Showcase layer.** `browser-tests/every-page/axe.test.js` scans every page in
+the showcase registry, in light and dark themes, in one Chromium. It serves CI's
+built showcase from `dist/packages/showcase/showcase`, or a running showcase at
+`SHOWCASE_TEST_URL` (with the `/showcase/` base path and trailing slash), and
+never builds. Each scan waits for the network, fonts, Mermaid diagrams and
+animations to settle, stubs external requests, and fails on any violation.
+Standalone previews have no theme runtime, so the scan sets their `data-theme`.
+The scan runs at one width; code samples overflow at narrower widths too, so
+`tests/showcase.test.js` also requires every authored `<pre>` to be a focusable,
+named region. To exempt one element from one rule, link the issue that tracks
+the barrier next to the exemption.
+
+```powershell
+$env:SHOWCASE_TEST_URL = "http://127.0.0.1:4174/showcase/"; npm run test:showcase-axe
+```
+
+Against the Vite dev server the scan takes several minutes, because the dev
+server transforms each page on its first request; against the built site it
+takes about two.
 
 **Not checked automatically.** Screen reader output, keyboard use outside the
 scripted paths, 200% zoom, Windows contrast themes and usability need a person.
