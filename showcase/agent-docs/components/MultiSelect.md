@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `085fb43d028d960b525bbe2c9cac994c8f4a580d`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -94,9 +94,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/085fb43d028d960b525bbe2c9cac994c8f4a580d/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/085fb43d028d960b525bbe2c9cac994c8f4a580d/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 
