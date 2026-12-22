@@ -686,7 +686,7 @@
       "$extensions": {
         "io.github.wintermuted": {
           "cssProperty": "--wm-control-on-text",
-          "cssValue": "#0066cc"
+          "cssValue": "#06c"
         }
       }
     },
