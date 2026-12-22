@@ -45,7 +45,8 @@
   );
 }
 
-.wm-slider:dir(rtl)::-webkit-slider-runnable-track {
+[dir="rtl"] .wm-slider::-webkit-slider-runnable-track,
+.wm-slider[dir="rtl"]::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
     var(--wm-control-on) 0%,
@@ -181,7 +182,8 @@
   }
 
   .wm-slider::-webkit-slider-runnable-track,
-  .wm-slider:dir(rtl)::-webkit-slider-runnable-track {
+  [dir="rtl"] .wm-slider::-webkit-slider-runnable-track,
+  .wm-slider[dir="rtl"]::-webkit-slider-runnable-track {
     background: none;
   }
 

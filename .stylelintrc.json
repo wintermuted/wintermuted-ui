@@ -12,6 +12,10 @@
     "declaration-property-value-disallowed-list": [
       { "text-align": ["left", "right"], "float": ["left", "right"], "clear": ["left", "right"] },
       { "message": "Use start or end so the layout follows dir." }
+    ],
+    "selector-pseudo-class-disallowed-list": [
+      ["dir"],
+      { "message": "Use a [dir=\"rtl\"] ancestor selector: bundlers lower :dir() to :lang() lists, which follow lang instead of dir (docs/adr/0020)." }
     ]
   }
 }

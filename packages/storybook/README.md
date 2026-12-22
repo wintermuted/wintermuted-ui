@@ -563,10 +563,11 @@ Both source themes are retained under forced colors even when system-color outpu
 looks alike. These environment PNGs remain independent of expanded forms,
 density, responsive FilterPanel and recipe coverage.
 
-Storybook's CSS build targets Chromium 120, Firefox 120 and Safari 17.4 or newer
-to preserve native `:dir()` matching. The default older CSS target can lower
-direction selectors to language guesses, which breaks `dir="rtl"` with English
-content (notably Slider fill) despite correct computed direction. The pinned
+Storybook's CSS build targets Chromium 120, Firefox 120 and Safari 17.4 or newer.
+It was raised to preserve native `:dir()`, which older targets lower to language
+guesses that broke `dir="rtl"` with English content (notably Slider fill). The
+theme no longer uses `:dir()` ([ADR 0020](../../docs/adr/0020-follow-dir-in-theme-css.md)),
+so the setting is kept only to avoid changing the reviewed visual baselines. The pinned
 visual browser supports these selectors; this is a documentation build setting,
 not a change to the published theme's plain CSS.
 
