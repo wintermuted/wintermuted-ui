@@ -43,3 +43,17 @@ The collection guide now explicitly records complete wrappers, unknown model/set
 Reproduce collection with the [existing process](agent-usability.md) at the pinned revision: print the task prompts, collect fresh independent responses with the stated references and wrapper conditions, extract one complete TSX fence without editing, and run the evaluator on the private submission. Preserve the original response before any separate manual-review reformulation; do not add a reformulated response to the original denominator.
 
 A three-response convenience sample with unknown resolved models cannot calibrate a benchmark, establish broader usability, compare models, reproduce identical answers, or demonstrate causal documentation gains. A future comparison needs controlled model/settings and multiple independent runs per task/revision, while retaining manual-review cases and consumer validation as distinct outcomes.
+
+## Subsequent evaluator changes (not new pilot evidence)
+
+Evaluator version **2** now recognizes bounded namespace hooks, matching generated
+`useId` references, direct control-mode `FieldGroup` labels, and type-annotated
+top-level literal option constants. Unsupported samples are explicitly
+`manual-review`; downstream name/state/task findings are suppressed when analysis
+is inconclusive. See the [current supported subset](agent-usability.md#supported-checks-and-limits).
+
+These changes were checked with deterministic positive and negative fixtures,
+not new agent samples or execution of the original candidates. The pinned
+version-1 results, diagnostic counts, and manual triage above remain historical
+evidence, unchanged. No improved agent pass rate or runtime/accessibility
+certification follows from expanded static support.
