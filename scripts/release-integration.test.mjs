@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { finalizeChangelogs } from "./release-changelog.mjs";
@@ -11,6 +11,13 @@ import { optionalRuntimeProjects as runtimeProjects, publicProjects, releaseProj
 const root = fileURLToPath(new URL("../", import.meta.url));
 const version = JSON.parse(readFileSync(join(root, "packages", "ui-theme", "package.json"), "utf8")).version;
 const [major, minor, patch] = version.split(".").map(Number);
+// Package-local node_modules hold only ignored Vite caches, which concurrent npm test
+// servers rename and delete mid-copy; fixtures link the root node_modules instead.
+function copyFixtureSources(cwd, paths) {
+  for (const path of paths) {
+    cpSync(join(root, path), join(cwd, path), { recursive: true, filter: (source) => basename(source) !== "node_modules" });
+  }
+}
 function tagRuntimePackages(git, cwd) {
   for (const project of runtimeProjects) {
     const manifest = JSON.parse(readFileSync(join(cwd, "packages", project, "package.json"), "utf8"));
@@ -27,9 +34,7 @@ for (const [type, expected] of [
   test(`Nx dry-run derives ${type} releases without publishing or changing manifests`, { timeout: 90000 }, (t) => {
     const cwd = mkdtempSync(join(tmpdir(), "wm-nx-release-"));
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
-    for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]) {
-      cpSync(join(root, path), join(cwd, path), { recursive: true });
-    }
+    copyFixtureSources(cwd, ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]);
 
     symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
     const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -73,9 +78,7 @@ for (const [type, expected] of [
 test("package-local changes patch existing packages and bootstrap runtime packages without publishing", { timeout: 90000 }, (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "wm-all-package-patch-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
-  }
+  copyFixtureSources(cwd, ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]);
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "--quiet");
@@ -119,9 +122,7 @@ test("package-local changes patch existing packages and bootstrap runtime packag
 test("independent releases filter publication, advance changelog baselines, and preserve valid dependencies", { timeout: 180000 }, async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "wm-nx-split-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts", "tests"]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
-  }
+  copyFixtureSources(cwd, ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts", "tests"]);
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "--quiet");
@@ -241,9 +242,7 @@ test("changelog finalization rejects incomplete baselines before creating any re
 test("select bootstraps at 0.1.0 and releases independently with showcase dependency updates", { timeout: 180000 }, (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "wm-select-release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
-  }
+  copyFixtureSources(cwd, ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]);
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "--quiet");
@@ -292,9 +291,7 @@ test("select bootstraps at 0.1.0 and releases independently with showcase depend
 test("showcase bootstraps at 0.1.0, releases independently, and follows dependency updates without npm publication", { timeout: 180000 }, async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "wm-showcase-release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  for (const path of ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]) {
-    cpSync(join(root, path), join(cwd, path), { recursive: true });
-  }
+  copyFixtureSources(cwd, ["package.json", "package-lock.json", "nx.json", ".gitignore", "packages", "scripts"]);
   symlinkSync(join(root, "node_modules"), join(cwd, "node_modules"), process.platform === "win32" ? "junction" : "dir");
   const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "--quiet");
