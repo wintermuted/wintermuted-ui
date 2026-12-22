@@ -52,6 +52,19 @@ import "@wintermuted/ui-theme/styles/components/button.css";
 
 The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles/components.css`, and individual component stylesheets. Use `--wm-*` custom properties in application styles. Set `data-theme="dark"` on the document root to select the dark theme.
 
+`styles/base.css` paints the page with a solid `--wm-color-bg`, so automated
+checks such as axe can measure text contrast against it; axe reports text over a
+gradient as incomplete rather than passing or failing it. If an application adds
+a gradient or image behind text, check that text's worst-case contrast itself.
+Buttons inherit the surrounding text color. In the dark theme, a `<button>` with
+no `class` attribute also gets `--wm-color-surface-strong` and a 1px
+`--wm-color-border-strong` border, because the browser's native button face
+stays light or mid-gray and leaves the inherited text unreadable. That rule has
+zero specificity and sets no radius, so any application background, border or
+shape wins. Keep
+setting `color-scheme` with `data-theme` so other native controls and scrollbars
+follow the theme.
+
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
 and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/page-templates.md).
