@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/3525b63b94dbe7af806a6d64a05d982ab6d54809/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/f855d2214075a5c0dfe808c50cd1b868209bd4db/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
