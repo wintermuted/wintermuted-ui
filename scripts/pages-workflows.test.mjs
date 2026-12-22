@@ -93,7 +93,7 @@ test("CI's reusable workflows have no push or pull request triggers or concurren
   }
 });
 
-test("workflows on both push and pull requests push only to main and never cancel main runs", () => {
+test("workflows on both push and pull requests push only to main and never cancel main runs in progress", () => {
   let checked = 0;
   for (const name of workflowNames) {
     const workflow = readWorkflow(name);
@@ -101,14 +101,12 @@ test("workflows on both push and pull requests push only to main and never cance
     if (!/^  push:/m.test(on) || !/^  pull_request:/m.test(on)) continue;
     const push = on.split("\n  push:\n")[1].split(/^  \w/m)[0];
     assert.match(push, /^    branches: \[main\]$|^    branches:\n      - main$/m, name);
-    // Pages queues every run in one group and never cancels; see the Pages concurrency test.
-    if (name === "deploy-showcase-pages") continue;
     const concurrency = workflow.match(/^concurrency:\n(?:[ \t][^\n]*(?:\n|$))*/m)?.[0] ?? "";
     assert.ok(concurrency.includes("  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}\n"), name);
     assert.ok(concurrency.includes("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}"), name);
     checked += 1;
   }
-  assert.ok(checked >= 2);
+  assert.ok(checked >= 3);
 });
 
 test("every Node setup reads .nvmrc except one job that tests the lowest supported line", () => {
@@ -132,12 +130,44 @@ test("every Node setup reads .nvmrc except one job that tests the lowest support
 });
 
 test("Pages deploy and cleanup queue pending runs instead of replacing cleanup events", () => {
-  for (const name of ["deploy-showcase-pages", "cleanup-showcase-preview"]) {
-    const workflow = readWorkflow(name);
-    const concurrency = workflow.match(/^concurrency:\r?\n(?:[ \t][^\r\n]*(?:\r?\n|$)|\r?\n)*/m)?.[0] ?? "";
-    assert.match(concurrency, /^  group: pages$/m, name);
-    assert.match(concurrency, /^  cancel-in-progress: false$/m, name);
-    assert.match(concurrency, /^  queue: max$/m, name);
+  assert.match(cleanup, /^concurrency:\n  group: pages\n  cancel-in-progress: false\n  queue: max\n/m);
+  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
+  const settings = jobs.slice(0, jobs.indexOf("\n    steps:\n"));
+  assert.match(settings, /^    concurrency:\n      group: pages\n      cancel-in-progress: false\n      queue: max$/m);
+});
+
+test("one Pages job stages, pushes and publishes, so cleanup cannot run in between", () => {
+  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
+  assert.deepEqual([...jobs.matchAll(/^  ([\w-]+):$/gm)].map(match => match[1]), ["deploy"]);
+  const order = ["git fetch origin gh-pages", "node scripts/stage-pages.mjs", "git push --force origin HEAD:refs/heads/gh-pages",
+    "uses: actions/upload-pages-artifact@", "uses: actions/deploy-pages@"].map(step => jobs.indexOf(step));
+  assert.ok(order.every((index, position) => index > (order[position - 1] ?? 0)), String(order));
+  assert.match(jobs, /name: github-pages-\$\{\{ github\.run_attempt \}\}/);
+  assert.match(jobs, /artifact_name: github-pages-\$\{\{ github\.run_attempt \}\}/);
+});
+
+test("production Pages runs build main's current commit even when an older run starts last", () => {
+  const workflow = readWorkflow("deploy-showcase-pages");
+  const checkout = workflow.slice(workflow.indexOf("        uses: actions/checkout@v4")).split("\n      - ")[0];
+  assert.ok(checkout.includes("ref: ${{ github.event_name != 'pull_request' && 'refs/heads/main' || '' }}"));
+  assert.ok(workflow.indexOf('revision="$(git rev-parse HEAD)"') < workflow.indexOf("cd gh-pages-out"));
+  assert.ok(workflow.includes('git commit -m "Deploy (${{ github.event_name }}): $revision"'));
+  assert.doesNotMatch(workflow, /\$\{\{ github\.sha \}\}/);
+});
+
+test("a cancelled preview closes its deployment record instead of leaving it pending", async () => {
+  const workflow = readWorkflow("deploy-showcase-pages");
+  const step = workflow.slice(workflow.indexOf("      - name: Mark PR deployment failure or cancellation\n"));
+  assert.match(step, /^        if: github\.event_name == 'pull_request' && \(failure\(\) \|\| cancelled\(\)\)$/m);
+  for (const [status, state] of [["cancelled", "inactive"], ["failure", "failure"]]) {
+    const calls = [];
+    await githubScript(step.replaceAll("${{ steps.create_deployment.outputs.deployment_id }}", "42").replaceAll("${{ job.status }}", status))(
+      { rest: { repos: { createDeploymentStatus: async (args) => calls.push(args) } } },
+      { repo: { owner: "owner", repo: "repo" } }, {},
+    );
+    assert.equal(calls.length, 1, status);
+    assert.equal(calls[0].deployment_id, 42);
+    assert.equal(calls[0].state, state);
   }
 });
 
@@ -185,13 +215,13 @@ test("agent guide changes invalidate the showcase build and trigger both deploym
 
 test("Pages restricts deployment to main or pull-request previews before any staging", () => {
   const workflow = readWorkflow("deploy-showcase-pages");
-  const deployJob = workflow.slice(workflow.indexOf("\n  deploy:\n"), workflow.indexOf("\n  publish:\n"));
+  const deployJob = workflow.slice(workflow.indexOf("\n  deploy:\n"));
   const jobSettings = deployJob.slice(0, deployJob.indexOf("\n    steps:\n"));
   assert.match(jobSettings, /github\.event_name != 'workflow_run'.*github\.ref == 'refs\/heads\/main'/);
   assert.match(jobSettings, /github\.event\.workflow_run\.conclusion == 'success'.*head_repository\.full_name == github\.repository/);
-  const publishJob = workflow.slice(workflow.indexOf("\n  publish:\n"));
-  assert.match(publishJob, /^    needs: deploy$/m);
-  assert.doesNotMatch(publishJob, /always\(\)/);
+  assert.doesNotMatch(deployJob, /always\(\)/);
+  const publication = deployJob.slice(deployJob.indexOf("      - name: Deploy to GitHub Pages\n")).split("\n      - ")[0];
+  assert.doesNotMatch(publication, /^        if:/m);
 });
 
 test("only publication holds the release lock, retaining recovery jobs without cancelling active publication", () => {

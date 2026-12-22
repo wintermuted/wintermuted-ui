@@ -220,7 +220,7 @@ a job named `CI` that fails unless every other job succeeded or was skipped. `CI
 is the one check the `main` ruleset requires, as
 [corpo ADR 0004](https://github.com/wintermuted/corpo/blob/main/docs/adr/0004-keep-pull-requests-and-default-branches-green-grouping-runs-by-pull-request.md)
 describes, so add new PR jobs to its `needs`. A new push to a pull request cancels
-that pull request's older CI run; runs on `main` are never cancelled.
+that pull request's older CI run; a run on `main` is never cancelled once it starts.
 
 The root `package.json` defines the standard `lint`, `format:check`, `typecheck`,
 `test` and `build` scripts, and CI runs all five. `format:check` runs
@@ -444,7 +444,7 @@ These Bash helpers resolve relative paths from the invoking directory and link t
 
 Production documentation remains at [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/), with [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/) alongside it. Pushes to `main` publish both sites together. Pull requests publish `/previews/pr-<number>/showcase/` and `/previews/pr-<number>/storybook/`; the preview comment links to both after a successful Pages deployment. Closing a PR removes both preview directories and republishes the remaining site.
 
-Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. The shared `pages` concurrency group serializes deployment and cleanup workflows with `queue: max` so pending cleanup runs are not replaced by newer runs (up to GitHub's 100-pending-run limit). Cleanup republishes an existing Pages tree even if the PR directory is already absent, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
+Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. A new push to a pull request cancels that pull request's older deployment run, and a deployment run on `main` is never cancelled once it starts. The deployment job and the cleanup workflow also share the `pages` concurrency group, whose `queue: max` keeps pending cleanup runs from being replaced by newer runs (up to GitHub's 100-pending-run limit). The deployment job holds that group from staging `gh-pages` until the site is live, so no other run can publish in between. Production always builds `main`'s current commit, not the commit that triggered the run, so runs that finish waiting out of order can't publish older content. Cleanup republishes an existing Pages tree even if the PR directory is already absent, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
 
 ## Nx Release
 
