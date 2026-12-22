@@ -1,346 +1,113 @@
 (function () {
-  const key = "wm-showcase-theme";
-  const repo = "wintermuted/ui-theme";
-
-  const NAV_STRUCTURE = [
-    {
-      sectionLabel: "Foundations",
-      items: [
-        { page: "index.html", label: "Introduction" },
-        { page: "installation.html", label: "Installation" },
-        { page: "typography.html", label: "Typography" },
-        { page: "cards.html", label: "Cards" },
-      ],
-    },
-    {
-      sectionLabel: "Inputs and Actions",
-      items: [
-        { page: "buttons.html", label: "Buttons" },
-        { page: "tags.html", label: "Tags" },
-        { page: "forms.html", label: "Forms" },
-        { page: "toggle.html", label: "Toggle Switch" },
-        { page: "slider.html", label: "Slider" },
-        { page: "toggle-group.html", label: "Toggle Group" },
-      ],
-    },
-    {
-      sectionLabel: "Navigation and Structure",
-      items: [
-        { page: "navigation.html", label: "Navigation" },
-        { page: "modal.html", label: "Modal" },
-        {
-          label: "Layout",
-          disclosure: [
-            { page: "layout.html", label: "Overview" },
-            { page: "layout-topnav.html", label: "Top Nav" },
-            { page: "layout-app-shell.html", label: "App Shell" },
-            { page: "layout-sidebar.html", label: "Sidebar Layout" },
-            { page: "layout-utilities.html", label: "Layout Utilities" },
-            { page: "layout-entry-header.html", label: "Entry Header" },
-            { page: "layout-content-grid.html", label: "Content Grid" },
-          ],
-        },
-      ],
-    },
-    {
-      sectionLabel: "Visual Data",
-      items: [
-        { page: "code-block.html", label: "Code Block" },
-        { page: "mermaid.html", label: "Mermaid" },
-        { page: "data-display.html", label: "Data Display Overview" },
-        { page: "tables.html", label: "Tables" },
-        { page: "charts.html", label: "Charts" },
-        { page: "gallery.html", label: "Gallery" },
-      ],
-    },
-    {
-      sectionLabel: "Status and Messaging",
-      items: [
-        { page: "feedback.html", label: "Feedback" },
-        { page: "toast.html", label: "Toast" },
-      ],
-    },
-    {
-      sectionLabel: "Utilities",
-      items: [
-        { page: "icons.html", label: "Icons" },
-      ],
-    },
-  ];
-
-
-  const releaseApiUrl = `https://api.github.com/repos/${repo}/releases?per_page=20`;
-  const fallbackTags = ["v0.1.1", "v0.1.0"];
+  const topbar = document.querySelector(".docs-topbar-global");
+  const key = topbar.dataset.siteThemeKey;
   const root = document.documentElement;
   const fontStatusNodes = document.querySelectorAll("[data-font-status]");
 
-  function releaseTagUrl(tag) {
-    return `https://github.com/${repo}/releases/tag/${tag}`;
-  }
 
-  function setVersionOptions(selectNode, tags) {
-    selectNode.innerHTML = "";
-
-    tags.forEach((tag, index) => {
-      const opt = document.createElement("option");
-      opt.value = releaseTagUrl(tag);
-      opt.textContent = tag;
-      if (index === 0) {
-        opt.selected = true;
-      }
-      selectNode.appendChild(opt);
-    });
-  }
-
-  async function loadReleaseTags() {
-    try {
-      const response = await fetch(releaseApiUrl, {
-        headers: { Accept: "application/vnd.github+json" },
-      });
-
-      if (!response.ok) {
-        throw new Error(`Failed to fetch releases (${response.status})`);
-      }
-
-      const releases = await response.json();
-      const tags = releases
-        .map((release) => release && release.tag_name)
-        .filter((tag) => typeof tag === "string" && /^v\d+\.\d+\.\d+$/.test(tag));
-
-      return tags.length ? tags : fallbackTags;
-    } catch (_err) {
-      return fallbackTags;
-    }
-  }
-
-  function getCurrentPage() {
-    const rawPath = window.location.pathname;
-    return rawPath.endsWith("/") || rawPath.endsWith("/showcase")
-      ? "index.html"
-      : rawPath.split("/").pop() || "index.html";
-  }
-
-  function buildTopNav() {
-    const docsShell = document.querySelector(".docs-shell");
-
-    if (!docsShell || document.querySelector(".docs-topbar-global")) {
-      return;
-    }
-
-    const topbar = document.createElement("header");
-    topbar.className = "docs-topbar docs-topbar-global";
-
-    const inner = document.createElement("div");
-    inner.className = "docs-topbar-inner";
-
-    const brand = document.createElement("a");
-    brand.className = "docs-topbar-brand";
-    brand.href = "./index.html";
-    brand.innerHTML = '<img class="docs-topbar-brand-icon" src="./logo.png" alt="" width="20" height="20" aria-hidden="true" /><span>Wintermuted UI Docs</span>';
-
-    const actions = document.createElement("div");
-    actions.className = "docs-topbar-actions";
-
-    const sidebarToggle = document.createElement("button");
-    sidebarToggle.className = "docs-topbar-menu";
-    sidebarToggle.type = "button";
-    sidebarToggle.setAttribute("data-docs-sidebar-toggle", "");
-    sidebarToggle.setAttribute("aria-label", "Toggle page navigation");
-    sidebarToggle.setAttribute("aria-expanded", "false");
-    sidebarToggle.innerHTML = '<i data-lucide="panel-left" aria-hidden="true"></i><span>Menu</span>';
-
-    const versionSelect = document.createElement("select");
-    versionSelect.className = "docs-topbar-version";
-    versionSelect.setAttribute("aria-label", "Select version");
-    setVersionOptions(versionSelect, fallbackTags);
-
-    versionSelect.addEventListener("change", () => {
-      window.open(versionSelect.value, "_blank", "noopener");
-      versionSelect.selectedIndex = 0;
-    });
-
-    loadReleaseTags().then((tags) => {
-      setVersionOptions(versionSelect, tags);
-    });
-
-    const githubLink = document.createElement("a");
-    githubLink.className = "docs-topbar-github";
-    githubLink.href = "https://github.com/wintermuted/ui-theme";
-    githubLink.target = "_blank";
-    githubLink.rel = "noopener noreferrer";
-    githubLink.setAttribute("aria-label", "View on GitHub");
-    githubLink.innerHTML = '<i data-lucide="github" aria-hidden="true"></i>';
-
-    const toggleBtn = document.createElement("button");
-    toggleBtn.className = "docs-topbar-toggle";
-    toggleBtn.setAttribute("data-theme-toggle", "");
-    toggleBtn.setAttribute("aria-label", "Toggle theme");
-    toggleBtn.textContent = "Toggle Dark";
-
-    actions.append(sidebarToggle, versionSelect, githubLink, toggleBtn);
-
-    inner.append(brand, actions);
-    topbar.appendChild(inner);
-    document.body.insertBefore(topbar, docsShell);
-  }
-
-  function buildSidebar() {
-    const sidebar = document.querySelector(".docs-sidebar");
-    if (!sidebar || sidebar.querySelector(".docs-nav-group")) {
-      return;
-    }
-
-    const nav = document.createElement("nav");
-    nav.className = "docs-nav-group";
-    nav.setAttribute("aria-label", "Showcase pages");
-
-    const chevronSvg = '<svg class="docs-nav-disclosure-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
-
-    NAV_STRUCTURE.forEach((section) => {
-      const label = document.createElement("p");
-      label.className = "docs-nav-label";
-      label.textContent = section.sectionLabel;
-      nav.appendChild(label);
-
-      section.items.forEach((item) => {
-        if (item.disclosure) {
-          const details = document.createElement("details");
-          details.className = "docs-nav-disclosure";
-
-          const summary = document.createElement("summary");
-          summary.innerHTML = item.label + chevronSvg;
-
-          const body = document.createElement("div");
-          body.className = "docs-nav-disclosure-body";
-
-          item.disclosure.forEach((subItem) => {
-            const a = document.createElement("a");
-            a.className = "docs-nav-sub-link";
-            a.setAttribute("data-page", subItem.page);
-            a.href = "./" + subItem.page;
-            a.textContent = subItem.label;
-            body.appendChild(a);
-          });
-
-          details.append(summary, body);
-          nav.appendChild(details);
-        } else {
-          const a = document.createElement("a");
-          a.className = "docs-nav-link";
-          a.setAttribute("data-page", item.page);
-          a.href = "./" + item.page;
-          a.textContent = item.label;
-          nav.appendChild(a);
-        }
-      });
-    });
-
-    sidebar.appendChild(nav);
-  }
-
-  function slugify(text) {
-    return text
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-");
-  }
-
-  function buildPageOutline() {
-    const docsShell = document.querySelector(".docs-shell");
-    const main = document.querySelector(".docs-main");
-
-    if (!docsShell || !main || docsShell.querySelector(".docs-outline-rail")) {
-      return;
-    }
-
-    const headings = Array.from(
-      main.querySelectorAll(".page-header .page-title, .docs-main > h3, .docs-main > .docs-section > .section-title")
-    );
-
-    if (!headings.length) {
-      return;
-    }
-
-    const usedIds = new Set();
-    headings.forEach((heading) => {
-      if (heading.id) {
-        usedIds.add(heading.id);
-      }
-    });
-
-    headings.forEach((heading, index) => {
-      if (heading.id) {
+  function wireContentAnchors() {
+    const currentTarget = () => {
+      if (!window.location.hash) return;
+      let id;
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch (error) {
+        console.warn("Showcase anchor could not be decoded.", error);
         return;
       }
-
-      const base = slugify(heading.textContent || "section") || `section-${index + 1}`;
-      let id = base;
-      let counter = 2;
-
-      while (usedIds.has(id) || document.getElementById(id)) {
-        id = `${base}-${counter}`;
-        counter += 1;
-      }
-
-      heading.id = id;
-      usedIds.add(id);
-    });
-
-    const outline = document.createElement("nav");
-    outline.className = "docs-outline-group";
-    outline.setAttribute("aria-label", "Page outline");
-
-    const outlineRail = document.createElement("aside");
-    outlineRail.className = "docs-outline-rail";
-
-    const label = document.createElement("p");
-    label.className = "docs-outline-label";
-    label.textContent = "On This Page";
-
-    const links = document.createElement("div");
-    links.className = "docs-outline-links";
-
-    headings.forEach((heading) => {
-      const link = document.createElement("a");
-      link.className = "docs-outline-link";
-      link.href = `#${heading.id}`;
-      link.textContent = (heading.textContent || "").trim();
-      link.setAttribute("data-outline-target", heading.id);
-      links.appendChild(link);
-    });
-
-    outline.append(label, links);
-    outlineRail.appendChild(outline);
-    docsShell.appendChild(outlineRail);
-
-    const outlineLinks = Array.from(links.querySelectorAll(".docs-outline-link"));
-    const updateActive = () => {
-      let activeId = headings[0].id;
-      const offset = 120;
-
-      headings.forEach((heading) => {
-        const rect = heading.getBoundingClientRect();
-        if (rect.top - offset <= 0) {
-          activeId = heading.id;
-        }
-      });
-
-      outlineLinks.forEach((link) => {
-        const isActive = link.getAttribute("data-outline-target") === activeId;
-        link.classList.toggle("is-active", isActive);
-        if (isActive) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
+      const target = document.getElementById(id);
+      return target?.closest(".docs-main") ? target : undefined;
+    };
+    const alignTarget = () => {
+      const target = currentTarget();
+      if (!target) return;
+      root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const scheduleAlignment = () => {
+      const position = scrollY;
+      window.requestAnimationFrame(() => {
+        if (scrollY === position) alignTarget();
       });
     };
+    let previousHeight = topbar.getBoundingClientRect().height;
+    new ResizeObserver(() => {
+      const height = topbar.getBoundingClientRect().height;
+      const target = currentTarget();
+      const gap = parseFloat(getComputedStyle(root).fontSize);
+      const wasAligned = target && Math.abs(target.getBoundingClientRect().top - previousHeight - gap) <= 1;
+      if (height !== previousHeight && wasAligned) scheduleAlignment();
+      previousHeight = height;
+    }).observe(topbar, { box: "border-box" });
+    const afterLoad = () => {
+      if (document.fonts) document.fonts.ready.then(scheduleAlignment);
+      else scheduleAlignment();
+    };
+    window.addEventListener("hashchange", scheduleAlignment);
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+  }
 
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("hashchange", updateActive);
-    updateActive();
+  function wireSidebarNavigation() {
+    const sidebar = document.querySelector(".docs-sidebar");
+    if (!sidebar) return;
+    const filter = sidebar.querySelector(".docs-nav-filter");
+    const input = filter.querySelector("input");
+    const status = filter.querySelector("[role=status]");
+    const sections = Array.from(sidebar.querySelectorAll(".docs-nav-section"));
+    const disclosures = Array.from(sidebar.querySelectorAll("details"));
+    let unfilteredState;
+
+    input.addEventListener("input", () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (words.length && !unfilteredState) {
+        unfilteredState = new Map(disclosures.map((disclosure) => [disclosure, disclosure.open]));
+      }
+      let count = 0;
+      sections.forEach((section) => {
+        const sectionLabel = section.querySelector("summary").textContent;
+        const links = Array.from(section.querySelectorAll("a"));
+        links.forEach((link) => {
+          const group = link.closest(".docs-nav-disclosure");
+          const text = `${sectionLabel} ${group?.querySelector("summary").textContent ?? ""} ${link.textContent}`.toLowerCase();
+          link.hidden = !words.every((word) => text.includes(word));
+          if (!link.hidden) count += 1;
+        });
+        section.hidden = links.every((link) => link.hidden);
+        section.querySelectorAll(".docs-nav-disclosure").forEach((group) => {
+          group.hidden = Array.from(group.querySelectorAll("a")).every((link) => link.hidden);
+          if (words.length) group.open = !group.hidden;
+        });
+        if (words.length) section.open = !section.hidden;
+      });
+      if (!words.length && unfilteredState) {
+        unfilteredState.forEach((open, disclosure) => { disclosure.open = open; });
+        unfilteredState = undefined;
+      }
+      status.textContent = words.length
+        ? count ? `${count} matching ${count === 1 ? "page" : "pages"}.` : "No matching pages. Try another filter."
+        : "";
+    });
+    filter.hidden = false;
+    if (document.readyState === "complete") {
+      window.requestAnimationFrame(scrollSidebarToCurrent);
+    } else {
+      window.addEventListener("load", () => {
+        window.requestAnimationFrame(scrollSidebarToCurrent);
+      }, { once: true });
+    }
+  }
+
+  function scrollSidebarToCurrent() {
+    const sidebar = document.querySelector(".docs-sidebar");
+    const current = sidebar?.querySelector('[aria-current="page"]');
+    if (!current || current.hidden || sidebar.inert) return;
+    const bounds = sidebar.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    const top = bounds.top + sidebar.querySelector(".docs-nav-filter").offsetHeight + 8;
+    const bottom = Math.min(bounds.bottom, window.innerHeight) - 8;
+    if (item.bottom > bottom) sidebar.scrollTop += Math.ceil(item.bottom - bottom);
+    else if (item.top < top) sidebar.scrollTop -= top - item.top;
   }
 
   function wireSidebarToggle() {
@@ -351,6 +118,13 @@
       return;
     }
 
+    const updateTopbarHeight = () => {
+      root.style.setProperty("--docs-topbar-height", `${topbar.getBoundingClientRect().height}px`);
+      window.requestAnimationFrame(scrollSidebarToCurrent);
+    };
+    new ResizeObserver(updateTopbarHeight).observe(topbar, { box: "border-box" });
+    updateTopbarHeight();
+
     const sidebarId = sidebar.id || "docs-sidebar";
     sidebar.id = sidebarId;
 
@@ -359,35 +133,31 @@
     document.body.appendChild(backdrop);
 
     const mobile = window.matchMedia("(max-width: 1000px)");
-
-    // iOS Safari scrolls the visual viewport before CSS overflow:hidden can
-    // intercept touch-drag events.  The only reliable fix is to prevent the
-    // default touchmove action on the document while the sidebar is open,
-    // except for touches that originate inside the sidebar (so the sidebar
-    // panel itself can still scroll its own content).
-    const preventBodyTouchMove = (e) => {
-      if (!sidebar.contains(e.target)) {
-        e.preventDefault();
-      }
-    };
-
+    const toggle = toggleButtons[0];
+    const sidebarHeader = sidebar.querySelector(".docs-sidebar-header");
+    const shell = sidebar.closest(".docs-shell");
+    let desktopOpen = true;
     const setOpen = (open) => {
-      document.documentElement.classList.toggle("docs-sidebar-open", open);
-      document.body.classList.toggle("docs-sidebar-open", open);
-      if (open) {
-        document.addEventListener("touchmove", preventBodyTouchMove, { passive: false });
-      } else {
-        document.removeEventListener("touchmove", preventBodyTouchMove, { passive: false });
-      }
+      const focused = document.activeElement;
+      const restoreFocus = focused === toggle || (!open && sidebar.contains(focused));
+      if (!mobile.matches) desktopOpen = open;
+      sidebar.inert = !open;
+      document.body.classList.toggle("docs-sidebar-open", mobile.matches && open);
+      document.body.classList.toggle("docs-sidebar-collapsed", !mobile.matches && !open);
+      if (open) sidebarHeader.prepend(toggle);
+      else shell.before(toggle);
+      toggle.title = open ? "Collapse page navigation" : "Expand page navigation";
       toggleButtons.forEach((button) => {
         button.setAttribute("aria-expanded", open ? "true" : "false");
       });
+      if (restoreFocus) toggle.focus({ preventScroll: true });
+      if (open) window.requestAnimationFrame(scrollSidebarToCurrent);
     };
 
     toggleButtons.forEach((button) => {
       button.setAttribute("aria-controls", sidebarId);
       button.addEventListener("click", () => {
-        setOpen(!document.body.classList.contains("docs-sidebar-open"));
+        setOpen(sidebar.inert);
       });
     });
 
@@ -402,93 +172,237 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && mobile.matches) {
         setOpen(false);
       }
     });
 
-    const closeOnDesktop = () => {
-      if (!mobile.matches) {
-        setOpen(false);
-      }
-    };
+    const syncLayout = () => setOpen(mobile.matches ? false : desktopOpen);
 
     if (typeof mobile.addEventListener === "function") {
-      mobile.addEventListener("change", closeOnDesktop);
+      mobile.addEventListener("change", syncLayout);
     } else if (typeof mobile.addListener === "function") {
-      mobile.addListener(closeOnDesktop);
+      mobile.addListener(syncLayout);
     }
+    document.body.classList.add("docs-sidebar-enhanced");
+    syncLayout();
   }
 
-  function getToggleButtons() {
-    return document.querySelectorAll("[data-theme-toggle]");
+  function getThemeChoosers() {
+    return document.querySelectorAll("[data-theme-select]");
   }
 
   function applyTheme(theme) {
     const dark = theme === "dark";
 
-    if (dark) {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    root.style.colorScheme = dark ? "dark" : "light";
 
-    const iconName = dark ? "sun" : "moon";
-    const label = dark ? "Light" : "Dark";
-
-    getToggleButtons().forEach((button) => {
-      button.innerHTML = `<i data-lucide="${iconName}" aria-hidden="true"></i><span>${label}</span>`;
-      button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    });
-
-    if (typeof lucide !== "undefined") {
-      lucide.createIcons();
-    }
+    document.dispatchEvent(new Event("wm-showcase-content"));
   }
 
-  function setActiveNavLink() {
-    const page = getCurrentPage();
-
-    document.querySelectorAll(".docs-nav-link, .docs-topbar-link").forEach((link) => {
-      const isActive = link.getAttribute("data-page") === page;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-
-    // Handle disclosure sub-links
-    document.querySelectorAll(".docs-nav-sub-link").forEach((link) => {
-      const isActive = link.getAttribute("data-page") === page;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-        // Auto-open parent disclosure and mark it as having an active child
-        const disclosure = link.closest(".docs-nav-disclosure");
-        if (disclosure) {
-          disclosure.open = true;
-          disclosure.classList.add("has-active");
+  function enhanceChooser(chooser, choices) {
+    if (typeof HTMLElement.prototype.showPopover !== "function") return () => {};
+    const icon = choice => choice.path ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${choice.path}</svg>` : "";
+    const labels = Array.from(chooser.labels ?? []);
+    const label = labels.map(node => node.textContent.trim()).join(" ") || chooser.getAttribute("aria-label") || "Theme";
+    const id = chooser.id || `docs-chooser-${document.querySelectorAll(".docs-theme-chooser").length}`;
+    const wrapper = document.createElement("div");
+    wrapper.className = "docs-theme-chooser";
+    chooser.before(wrapper);
+    wrapper.append(chooser);
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "docs-topbar-toggle docs-theme-trigger";
+    trigger.id = `${id}-trigger`;
+    trigger.setAttribute("aria-haspopup", "menu");
+    trigger.setAttribute("aria-expanded", "false");
+    if (chooser.hasAttribute("aria-describedby")) trigger.setAttribute("aria-describedby", chooser.getAttribute("aria-describedby"));
+    const panel = document.createElement("div");
+    panel.className = "docs-theme-menu";
+    panel.id = `${id}-menu`;
+    panel.setAttribute("role", "menu");
+    panel.setAttribute("aria-label", label);
+    panel.setAttribute("popover", "auto");
+    trigger.setAttribute("aria-controls", panel.id);
+    let parent = panel;
+    let groupLabel;
+    const items = choices.map(choice => {
+      if (choice.group !== groupLabel) {
+        groupLabel = choice.group;
+        parent = panel;
+        if (groupLabel) {
+          parent = document.createElement("div");
+          parent.className = "docs-theme-group";
+          parent.setAttribute("role", "group");
+          parent.setAttribute("aria-label", groupLabel);
+          const heading = document.createElement("div");
+          heading.className = "docs-theme-group-label";
+          heading.setAttribute("aria-hidden", "true");
+          heading.textContent = groupLabel;
+          parent.append(heading);
+          panel.append(parent);
         }
+      }
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute("role", "menuitemradio");
+      item.tabIndex = -1;
+      item.dataset.value = choice.value;
+      item.innerHTML = `${icon(choice)}<span></span>`;
+      item.querySelector("span").textContent = choice.label;
+      item.addEventListener("click", () => {
+        chooser.value = choice.value;
+        chooser.dispatchEvent(new Event("change", { bubbles: true }));
+        panel.hidePopover();
+        trigger.focus({ preventScroll: true });
+      });
+      parent.append(item);
+      return item;
+    });
+    const update = () => {
+      const choice = choices.find(choice => choice.value === chooser.value);
+      trigger.innerHTML = `${icon(choice)}<span></span><svg class="docs-theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+      trigger.querySelector("span").textContent = choice.label;
+      trigger.setAttribute("aria-label", `${label}: ${choice.label}`);
+      trigger.disabled = chooser.disabled;
+      items.forEach(item => item.setAttribute("aria-checked", String(item.dataset.value === chooser.value)));
+    };
+    const focusItem = item => {
+      item.focus({ preventScroll: true });
+      const bounds = panel.getBoundingClientRect();
+      const top = bounds.top + panel.clientTop;
+      const bottom = top + panel.clientHeight;
+      const itemBounds = item.getBoundingClientRect();
+      if (itemBounds.top < top) panel.scrollTop -= top - itemBounds.top;
+      else if (itemBounds.bottom > bottom) panel.scrollTop += itemBounds.bottom - bottom;
+    };
+    let pageScroll;
+    const open = (last = false) => {
+      const bounds = trigger.getBoundingClientRect();
+      panel.style.maxHeight = `${Math.max(8, bounds.top - 12, window.innerHeight - bounds.bottom - 12)}px`;
+      panel.showPopover();
+      panel.style.left = `${Math.max(8, Math.min(bounds.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8))}px`;
+      panel.style.top = `${bounds.bottom + panel.offsetHeight + 8 > window.innerHeight ? Math.max(8, bounds.top - panel.offsetHeight - 4) : bounds.bottom + 4}px`;
+      trigger.setAttribute("aria-expanded", "true");
+      focusItem(last ? items.at(-1) : items.find(item => item.dataset.value === chooser.value));
+      pageScroll = { x: window.scrollX, y: window.scrollY };
+    };
+    trigger.addEventListener("click", () => {
+      if (panel.matches(":popover-open")) panel.hidePopover();
+      else open();
+    });
+    trigger.addEventListener("keydown", event => {
+      if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      event.preventDefault();
+      open(event.key === "ArrowUp");
+    });
+    panel.addEventListener("keydown", event => {
+      const index = items.indexOf(document.activeElement);
+      const next = {
+        ArrowDown: items[(index + 1) % items.length], ArrowUp: items[(index - 1 + items.length) % items.length],
+        Home: items[0], End: items.at(-1),
+      }[event.key];
+      if (next) {
+        event.preventDefault();
+        focusItem(next);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        panel.hidePopover();
+        trigger.focus({ preventScroll: true });
+      } else if (event.key === "Tab") {
+        panel.hidePopover();
+        trigger.focus({ preventScroll: true });
       } else {
-        link.removeAttribute("aria-current");
+        const match = items.find(item => item.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+        if (event.key.length === 1 && match && event.key !== " ") {
+          event.preventDefault();
+          focusItem(match);
+        }
       }
     });
+    panel.addEventListener("beforetoggle", event => {
+      trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+    });
+    const close = () => { if (panel.matches(":popover-open")) panel.hidePopover(); };
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", event => {
+      if (event.target === panel) return;
+      // Ignore page-scroll events queued before opening the sticky-footer menu.
+      if ((event.target === document || event.target === window)
+        && window.scrollX === pageScroll?.x && window.scrollY === pageScroll?.y) return;
+      close();
+    }, { capture: true, passive: true });
+    labels.forEach(node => { node.htmlFor = trigger.id; });
+    chooser.hidden = true;
+    wrapper.append(trigger, panel);
+    update();
+    return update;
   }
 
-  function wireThemeToggle() {
-    const saved = localStorage.getItem(key);
-    const initial = saved === "dark" ? "dark" : "light";
-    applyTheme(initial);
-
-    getToggleButtons().forEach((button) => {
-      button.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem(key, next);
-        applyTheme(next);
-      });
+  function wireThemeChooser() {
+    if (topbar.dataset.siteThemeOwner === "react") return;
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    const normalize = (value) => value === "dark" || value === "light" ? value : "system";
+    let preference = "system";
+    try {
+      preference = normalize(localStorage.getItem(key));
+    } catch (error) {
+      console.warn("Showcase theme preference could not be read.", error);
+    }
+    const menus = [];
+    const choices = [
+      { value: "system", label: "Auto", path: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>' },
+      { value: "light", label: "Light", path: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' },
+      { value: "dark", label: "Dark", path: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>' },
+    ];
+    const update = () => {
+      applyTheme(preference === "system" ? system.matches ? "dark" : "light" : preference);
+      getThemeChoosers().forEach((chooser) => { chooser.value = preference; });
+      menus.forEach(update => update());
+    };
+    update();
+    system.addEventListener("change", () => {
+      if (preference === "system") update();
     });
+    window.addEventListener("storage", (event) => {
+      if (event.key !== key && event.key !== null) return;
+      preference = normalize(event.newValue);
+      update();
+    });
+    window.addEventListener("wm-theme-preference-change", (event) => {
+      if (event.detail.storageKey !== key) return;
+      preference = normalize(event.detail.preference);
+      update();
+    });
+
+    getThemeChoosers().forEach((chooser) => {
+      chooser.disabled = false;
+      chooser.addEventListener("change", function () {
+        preference = normalize(chooser.value);
+        try {
+          if (preference === "system") localStorage.removeItem(key);
+          else localStorage.setItem(key, preference);
+        } catch (error) {
+          console.warn("Showcase theme preference could not be saved.", error);
+        }
+        update();
+      });
+      menus.push(enhanceChooser(chooser, choices));
+    });
+    update();
+  }
+
+  function wirePaletteChooser() {
+    for (const [id, attribute] of [["site-palette", "data-site-palette"], ["site-density", "data-density"]]) {
+      const chooser = document.getElementById(id);
+      const update = enhanceChooser(chooser, [...chooser.options].map(option => ({
+        value: option.value, label: option.textContent, group: option.closest("optgroup")?.label,
+      })));
+      chooser.addEventListener("change", update);
+      new MutationObserver(update).observe(root, { attributes: true, attributeFilter: [attribute] });
+    }
   }
 
   function updateFontStatus() {
@@ -513,21 +427,94 @@
     });
   }
 
-  buildSidebar();
-  buildTopNav();
-  buildPageOutline();
-  setActiveNavLink();
-  wireSidebarToggle();
-  wireThemeToggle();
-  updateFontStatus();
-  wireCopyButtons();
-
-  // Prism syntax highlighting
-  if (typeof Prism !== 'undefined') {
-    Prism.plugins.autoloader.languages_path =
-      'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
-    Prism.highlightAll();
+  function formatCurrency(value) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(value);
   }
+
+  function renderSampleDataShowcase() {
+    const mount = document.querySelector("[data-sample-data-showcase]");
+    if (!mount) {
+      return;
+    }
+
+    const data = {
+      range: "Jan 2026 - Jun 2026",
+      merchants: [
+        { name: "Figma", amount: 180, frequency: "Monthly", status: "Confirmed" },
+        { name: "Notion", amount: 96, frequency: "Annual", status: "Detected" },
+        { name: "Sentry", amount: 264, frequency: "Monthly", status: "Confirmed" },
+        { name: "Linear", amount: 144, frequency: "Monthly", status: "Pending Cancel" },
+      ],
+      monthly: [
+        { month: "Jan", spend: 628, savings: 26 },
+        { month: "Feb", spend: 612, savings: 44 },
+        { month: "Mar", spend: 604, savings: 51 },
+        { month: "Apr", spend: 587, savings: 73 },
+        { month: "May", spend: 571, savings: 86 },
+        { month: "Jun", spend: 552, savings: 102 },
+      ],
+    };
+
+    const totalSpend = data.monthly.reduce((sum, row) => sum + row.spend, 0);
+    const totalSavings = data.monthly.reduce((sum, row) => sum + row.savings, 0);
+    const activeSubscriptions = data.merchants.filter((row) => row.status !== "Pending Cancel").length;
+
+    const statMount = mount.querySelector("[data-sample-stats]");
+    const tableMount = mount.querySelector("[data-sample-table]");
+    const chartMount = mount.querySelector("[data-sample-chart]");
+    const rangeMount = mount.querySelector("[data-sample-range]");
+
+    if (rangeMount) {
+      rangeMount.textContent = data.range;
+    }
+
+    if (statMount) {
+      const cards = [
+        { value: formatCurrency(totalSpend), label: "Total spend" },
+        { value: formatCurrency(totalSavings), label: "Savings identified", tone: "success" },
+        { value: String(activeSubscriptions), label: "Active subscriptions" },
+      ];
+
+      statMount.innerHTML = cards
+        .map((card) => {
+          const toneClass = card.tone === "success" ? " stat-card-success" : "";
+          return `<div class="stat-card${toneClass}"><div class="stat-value">${card.value}</div><div class="stat-label">${card.label}</div></div>`;
+        })
+        .join("");
+    }
+
+    if (tableMount) {
+      tableMount.innerHTML = data.merchants
+        .map((row) => {
+          return `<tr><td>${row.name}</td><td>${formatCurrency(row.amount)}</td><td>${row.frequency}</td><td>${row.status}</td></tr>`;
+        })
+        .join("");
+    }
+
+    if (chartMount) {
+      const maxSpend = Math.max(...data.monthly.map((row) => row.spend));
+        chartMount.innerHTML = data.monthly
+        .map((row) => {
+          const spendHeight = Math.max(10, Math.round((row.spend / maxSpend) * 140));
+          const savingsHeight = Math.max(8, Math.round((row.savings / maxSpend) * 140));
+          return `<div class="sample-data-bar-group"><div class="sample-data-bars"><span class="sample-data-bar sample-data-bar-spend" style="height:${spendHeight}px" title="${row.month} spend ${formatCurrency(row.spend)}" aria-label="${row.month} spend ${formatCurrency(row.spend)}" role="img" tabindex="0"></span><span class="sample-data-bar sample-data-bar-savings" style="height:${savingsHeight}px" title="${row.month} savings ${formatCurrency(row.savings)}" aria-label="${row.month} savings ${formatCurrency(row.savings)}" role="img" tabindex="0"></span></div><span class="sample-data-bar-label">${row.month}</span></div>`;
+        })
+        .join("");
+    }
+  }
+
+  wireSidebarNavigation();
+  wireSidebarToggle();
+  wireContentAnchors();
+  wireThemeChooser();
+  document.addEventListener("DOMContentLoaded", wirePaletteChooser, { once: true });
+  updateFontStatus();
+  renderSampleDataShowcase();
+  wireCopyButtons();
 
   function wireCopyButtons() {
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
