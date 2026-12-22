@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-mermaid`
 
 Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/ecf8a495b10f3b61fa6f7cb4da3dde45f3709e9a/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/ecf8a495b10f3b61fa6f7cb4da3dde45f3709e9a/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/cfcc3346e97bee7d55afbf879b1a3bc7ee0e3342/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component when React owns a diagram: it handles initialization, prop
 updates and cleanup. Use `@wintermuted/ui-mermaid` for non-React targets or
