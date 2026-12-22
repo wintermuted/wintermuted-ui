@@ -2,7 +2,7 @@
 
 # FacetFilter
 
-Documentation: source. Source revision: `f855d2214075a5c0dfe808c50cd1b868209bd4db`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `5890500b71a713fc29db97620b8795d14f8223a2`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -89,9 +89,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/f855d2214075a5c0dfe808c50cd1b868209bd4db/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/5890500b71a713fc29db97620b8795d14f8223a2/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/f855d2214075a5c0dfe808c50cd1b868209bd4db/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/5890500b71a713fc29db97620b8795d14f8223a2/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
