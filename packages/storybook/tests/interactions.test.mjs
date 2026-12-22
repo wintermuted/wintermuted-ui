@@ -610,6 +610,16 @@ const checks = [
     },
   },
   {
+    // Mermaid draws edge labels as HTML paragraphs on its own label background (#200).
+    id: "integrations-runtime-adapters--diagrams",
+    async run(page, theme) {
+      const label = page.locator(".edgeLabel p", { hasText: "styles" });
+      await label.waitFor();
+      assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
+      await accessible(page, `${theme} Mermaid diagram with a labelled edge`);
+    },
+  },
+  {
     id: "components-fieldgroup--validation-error",
     async run(page) {
       const input = page.getByRole("textbox", { name: "Project name" });

@@ -166,7 +166,9 @@ framework-neutral Lucide, Prism, and Mermaid packages. These use explicit npm
 initialization and production adapter CSS, not showcase globals or production
 React wrappers. Examples live under `src/integrations`, outside the public React
 component catalog. The caller observes toolbar theme changes and requests diagram
-rerenders. Standalone script-tag usage is documented in each adapter README and
+rerenders. The Diagrams story labels its edge, and the interaction checks scan it
+with axe in both themes, because Mermaid draws edge labels as HTML paragraphs on
+its own label background. Standalone script-tag usage is documented in each adapter README and
 the matching showcase pages.
 
 The **CSS-only** group documents existing theme surfaces without public React

@@ -270,6 +270,11 @@ pairs, so a palette change that breaks one fails CI.
   placeholders use `--wm-color-text-muted`.
 - These ratios hold for the theme's own values. Check contrast again when you
   override a color token.
+- Paragraphs inside an SVG `foreignObject`, such as Mermaid's HTML labels, use
+  `--wm-color-text` rather than `--wm-color-text-secondary`, because they sit on
+  the renderer's own fills. On Mermaid's dark edge-label background (`#585858`)
+  that's 5.39:1, where secondary text would be 3.58:1. Check again if you change
+  Mermaid's `themeVariables`.
 
 ## Design-tool token exports
 
