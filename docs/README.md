@@ -14,6 +14,7 @@ Wintermuted UI separates visual styling from optional React behavior. Use the CS
 | Copy a web page / app template with explicit footer behavior | [Page shell and landing-page templates](page-templates.md) ([runnable section](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)) |
 | Check integration code produced by agent chat | [Agent usability evaluation](agent-usability.md) |
 | Upgrade an existing 0.x consumer | [Migrating to 1.0](migration-to-v1.md) |
+| Upgrade a consumer from Node.js 22 | [Upgrading from Node.js 22](supported-platforms.md#upgrading-from-nodejs-22) |
 | Diagnose removed imports, peers, and package combinations | [Consumer migration diagnostics](consumer-diagnostics.md) |
 | Understand package ownership and dependency direction | [Architecture](architecture.md) |
 | Understand why major choices were made or propose a new one | [Architecture decision records](adr/README.md) |

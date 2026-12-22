@@ -57,6 +57,35 @@ imports or uncertain installed combinations, use [consumer migration diagnostics
 and the [migration guide](migration-to-v1.md). Different Wintermuted version
 numbers alone do not imply incompatibility.
 
+## Node.js version
+
+Every published package declares `engines.node` `>=24`, the lowest Node.js line
+CI tests. It applies where you install the packages, build with them or render
+React on a server. It doesn't apply in browsers: sites you've already built keep
+working, and the browser requirements below don't change.
+
+### Upgrading from Node.js 22
+
+This is a breaking change for projects on Node.js 22 or older. No import, export,
+CSS class or token changes with it. Earlier releases declare no Node.js version.
+
+- With npm's default settings, installing on an older Node.js prints an
+  `EBADENGINE` warning and continues.
+- With `engine-strict=true`, the install fails with `EBADENGINE`. Other package
+  managers may also treat it as an error.
+
+To upgrade:
+
+1. Move local development, CI, build images and any server that renders React to
+   Node.js 24 or 26. Check `.nvmrc`, `engines.node`, `actions/setup-node` steps,
+   Dockerfiles and your host's Node.js setting.
+2. Upgrade the Wintermuted packages you use together, then reinstall. No code
+   changes are needed for the Node.js requirement.
+
+If you can't move yet, stay on the last 2.x release of `@wintermuted/ui-theme` and
+`@wintermuted/ui-react`, and the last 0.x release of `@wintermuted/ui-react-select`.
+Node.js 22 reaches end of life on April 30, 2027.
+
 ## Browser features and unsupported behavior
 
 | Feature | Where required | If unavailable | Evidence |

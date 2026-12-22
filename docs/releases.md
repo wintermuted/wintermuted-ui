@@ -89,6 +89,7 @@ Use conventional commits and preserve the intended message when squashing a PR:
 | Bug fix | `fix: correct dialog focus restoration` | Patch for affected released projects |
 | New compatible feature | `feat: add a component variant` | Minor for affected released projects |
 | Removed export or incompatible API | `feat!: separate CSS theme from React integration` | Major for affected released projects |
+| Dropped Node.js line in `engines.node` | `feat!: require Node.js 24 or newer` | Major for affected released projects. Update the [upgrade guidance](supported-platforms.md#nodejs-version) and package READMEs too |
 | Non-releasable maintenance | `chore: update repository tooling` | No bump unless other releasable changes exist |
 
 A `BREAKING CHANGE:` footer is another way to express a breaking release. A message alone does not select every package: Nx combines commit history with affected project files and dependency relationships. Review the dry-run output rather than assuming a version from the PR title.

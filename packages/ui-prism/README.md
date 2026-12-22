@@ -4,6 +4,9 @@ Framework-neutral, explicitly initialized syntax highlighting. No React, injecte
 CSS, document scanning, event listeners or network requests on package import.
 Generic code-block layout and typography remain in `@wintermuted/ui-theme`.
 
+Node.js 24 or newer is required to install or build with this package. Browser
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/supported-platforms.md#upgrading-from-nodejs-22).
+
 Use this adapter for explicit highlighting or direct grammar control. In a
 React tree, prefer the separately installed
 [`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md),
