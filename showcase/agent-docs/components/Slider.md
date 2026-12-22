@@ -2,7 +2,7 @@
 
 # Slider
 
-Documentation: source. Source revision: `ca490fdf946783930589aae3c285b4471e2927b5`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -73,9 +73,9 @@ Inherited/delegated types: `Omit<React.InputHTMLAttributes<HTMLInputElement>, "t
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/ca490fdf946783930589aae3c285b4471e2927b5/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/ca490fdf946783930589aae3c285b4471e2927b5/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

@@ -5,11 +5,14 @@
 Framework-neutral Lucide enhancement. Core Wintermuted packages do not depend on
 Lucide. No React, implicit CSS, startup scan, or vendor download is required.
 
-See the [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/ca490fdf946783930589aae3c285b4471e2927b5/packages/ui-lucide/AGENTS.md) for integration boundaries.
+Node.js 24 or newer is required to install or build with this package. Browser
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/docs/supported-platforms.md#upgrading-from-nodejs-22).
+
+See the [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-lucide/AGENTS.md) for integration boundaries.
 
 Use this adapter when your application owns explicit DOM enhancement. In a
 React tree, prefer the separately installed
-[`@wintermuted/ui-react-lucide` component](https://github.com/wintermuted/wintermuted-ui/blob/ca490fdf946783930589aae3c285b4471e2927b5/packages/ui-react-lucide/README.md),
+[`@wintermuted/ui-react-lucide` component](https://github.com/wintermuted/wintermuted-ui/blob/43c0729a37c6cb22f0f71a5f0318d9a4cd3e9e9e/packages/ui-react-lucide/README.md),
 which owns SVG rendering and updates. Do not enhance component-owned DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
