@@ -134,3 +134,30 @@ test("showcase media specimen renders in both themes at desktop and mobile width
     await server.close();
   }
 });
+
+test("showcase gallery lightbox demos open local full-size screenshots", { timeout: 60000 }, async () => {
+  const server = await createServer({
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0 },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await page.route(externalRequests, route => route.abort());
+    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/gallery.html`);
+    const size = image => image.evaluate(node => node.decode().then(() => [node.naturalWidth, node.naturalHeight]));
+    const thumbnail = page.locator("[data-gallery-lightbox-demo] figure img").first();
+    await thumbnail.scrollIntoViewIfNeeded();
+    assert.deepEqual(await size(thumbnail), [640, 400]);
+    await thumbnail.click();
+    assert.deepEqual(await size(page.locator("[data-gallery-lightbox] .gallery-lightbox-img")), [1280, 800]);
+    await page.keyboard.press("Escape");
+    await page.locator("[data-gallery-lightbox-paginated-demo] figure").last().click();
+    assert.deepEqual(await size(page.locator("[data-gallery-lightbox-paginated] .gallery-lightbox-img")), [1280, 800]);
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
