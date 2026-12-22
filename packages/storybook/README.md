@@ -298,7 +298,7 @@ Output is written to `dist/packages/storybook`. Leave builds, lint, and typechec
 
 The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
 
-`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, Drawer Controls and reset changes winning over a pending open, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
 
 The nested Dialog story is exercised through opening/reopening the child,
 Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
@@ -465,10 +465,15 @@ left the modal open until the queued render committed, which could outlast the
 play's one-second `waitFor` on a slower runner. The `withOpenState` decorator
 keeps `open` in React state, so the modal opens and closes at once, and it still
 calls `updateArgs` for every change, so Controls and the gate's arg sequence are
-unchanged. While a change is waiting for Storybook to render it, the decorator
-ignores renders that read args from before that change, so a queued render
-can't briefly reopen or close the modal. Every render still runs its
-accessibility check; no timeout, retry or axe exclusion is added.
+unchanged. It also applies every `open` update and reset from the story's channel
+as Storybook receives it, so Controls and **Reset controls** win over a change the
+story made while Storybook was still rendering: Storybook then renders only the
+latest args. Until a render reads the latest change back, the decorator ignores
+renders that read args from before it, so a queued render can't briefly reopen or
+close the modal. The Drawer Playground interaction case checks both orderings
+against Storybook's own queue, using the same pinned internals as the gate below.
+Every render still runs its accessibility check; no timeout, retry or axe
+exclusion is added.
 
 The existing `test:storybook` gate runs both plays and a forced-remount replay in
 light/dark, observes controlled arg updates, and scans their completed states.
