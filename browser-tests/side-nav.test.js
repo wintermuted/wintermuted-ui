@@ -654,6 +654,60 @@ test("docs sidebar filters, restores disclosures and reveals the current page wi
   }
 });
 
+test("mobile docs navigation scrolls by touch without scrolling the page behind it", { timeout: 90000 }, async () => {
+  const server = await createServer({
+    configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+    server: { host: "127.0.0.1", port: 0, open: false },
+  });
+  let browser;
+  try {
+    await listenTestServer(server);
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
+    const page = await context.newPage();
+    const failures = [];
+    page.on("pageerror", error => failures.push(error.message));
+    const cdp = await context.newCDPSession(page);
+    const swipeUp = async (x, distance) => {
+      for (let moved = 0; moved < distance; moved += 250) {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: 500 }] });
+        for (let step = 1; step <= 10; step++) {
+          await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: 500 - step * 25 }] });
+        }
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      }
+      await page.waitForTimeout(300);
+    };
+    const sidebar = page.locator(".docs-sidebar");
+    const pageScroll = () => page.evaluate(() => scrollY);
+    const sidebarScroll = () => sidebar.evaluate(node => [node.scrollTop, node.scrollHeight - node.clientHeight]);
+    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/docs.html`);
+    await sidebar.locator("details").first().waitFor();
+    await sidebar.locator("details").evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+    await page.getByRole("button", { name: "Toggle page navigation", exact: true }).tap();
+    await page.waitForFunction(() => document.querySelector(".docs-sidebar").getBoundingClientRect().left >= 0);
+
+    await swipeUp(120, 500);
+    const [top, max] = await sidebarScroll();
+    assert.ok(max > 0 && top > 0, "A swipe scrolls the open navigation");
+    await swipeUp(120, max + 1000);
+    assert.deepEqual(await sidebarScroll(), [max, max], "The navigation scrolls to its last link");
+    assert.equal(await pageScroll(), 0, "Scrolling the navigation never scrolls the page behind it");
+    await swipeUp(375, 500);
+    assert.equal(await pageScroll(), 0, "A swipe on the backdrop does not scroll the page behind the drawer");
+
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.body.classList.contains("docs-sidebar-open"));
+    await swipeUp(200, 500);
+    assert.ok(await pageScroll() > 0, "Closing the drawer releases the page scroll lock");
+    assert.deepEqual(failures, []);
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
+
 test("sidebar child text aligns with section headings at each nesting level", { timeout: 90000 }, async () => {
   const server = await createServer({
     configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
