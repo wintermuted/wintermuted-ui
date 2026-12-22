@@ -618,7 +618,9 @@ const checks = [
   },
 ];
 
-test("documented Storybook controls preserve keyboard behavior and automated accessibility", { timeout: 180000 }, async t => {
+// Cases run one at a time with their own 25s limit; this total budget covers CI runs where
+// the every-story and stress suites share the runner.
+test("documented Storybook controls preserve keyboard behavior and automated accessibility", { timeout: 360000 }, async t => {
   let server, browser;
   let base = process.env.STORYBOOK_TEST_URL;
   try {
