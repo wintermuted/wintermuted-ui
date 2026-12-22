@@ -7,7 +7,7 @@ import { preview } from "vite";
 import { accessible } from "./accessibility.mjs";
 import { accessibilityChecks } from "./accessibility-cases.mjs";
 import {
-  FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, UPDATE_STORY_ARGS,
+  FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, RESET_STORY_ARGS, UPDATE_STORY_ARGS,
   STORY_FINISHED, STORY_RENDER_PHASE_CHANGED, UNHANDLED_ERRORS_WHILE_PLAYING,
 } from "storybook/internal/core-events";
 
@@ -576,6 +576,40 @@ const checks = [
     },
   })),
   {
+    // While Storybook is still rendering, the story's own open request and a later Controls
+    // change or reset are all queued, and Storybook renders only the latest args. The drawer
+    // must follow that latest change instead of waiting for its own request to render.
+    id: "components-drawer--playground",
+    name: "components-drawer--playground: Controls and reset win over a pending open",
+    async run(page) {
+      const storyId = "components-drawer--playground";
+      const trigger = page.getByRole("button", { name: "Open drawer", exact: true });
+      const drawer = page.getByRole("dialog", { name: "Review details" });
+      const settled = () => page.waitForFunction(() => {
+        const render = window.__STORYBOOK_PREVIEW__.currentRender;
+        return render?.phase === "finished" && !render.rerenderEnqueued;
+      });
+      await trigger.waitFor();
+      for (const change of ["Controls", "reset"]) {
+        await settled();
+        const button = await trigger.elementHandle();
+        await page.evaluate(({ button, change, storyId, events }) => {
+          const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+          // An unchanged arg update starts a render, so the next updates are queued behind it.
+          channel.emit(events.update, { storyId, updatedArgs: { title: "Review details" } });
+          if (!window.__STORYBOOK_PREVIEW__.currentRender.isPending()) throw new Error("Expected a render in progress");
+          button.click();
+          if (change === "Controls") channel.emit(events.update, { storyId, updatedArgs: { open: false } });
+          else channel.emit(events.reset, { storyId });
+        }, { button, change, storyId, events: { update: UPDATE_STORY_ARGS, reset: RESET_STORY_ARGS } });
+        await settled();
+        const args = await page.evaluate(id => window.__STORYBOOK_PREVIEW__.storyStoreValue.args.get(id), storyId);
+        assert.equal(args.open, false, `${change}: open arg`);
+        assert.equal(await drawer.isVisible(), false, `${change}: the drawer follows the latest open arg`);
+      }
+    },
+  },
+  {
     id: "components-fieldgroup--validation-error",
     async run(page) {
       const input = page.getByRole("textbox", { name: "Project name" });
@@ -662,7 +696,7 @@ describe("documented Storybook controls preserve keyboard behavior and automated
 
   for (const theme of ["light", "dark"]) {
     for (const check of checks) {
-      test(`${check.id} (${theme})`, { timeout: 25000 }, async () => {
+      test(`${check.name ?? check.id} (${theme})`, { timeout: 25000 }, async () => {
         const context = await browser.newContext();
         try {
           const page = await context.newPage();

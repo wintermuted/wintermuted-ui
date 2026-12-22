@@ -1,41 +1,41 @@
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs, useState } from "storybook/preview-api";
 import { expect, fn, waitFor } from "storybook/test";
 import { Button, Dialog } from "@wintermuted/ui-react";
+import { useOpenState, withOpenState } from "../decorators/withOpenState.js";
 
 type DialogProps = ComponentProps<typeof Dialog>;
 
 function DialogExample(args: DialogProps) {
-  const [, updateArgs] = useArgs<DialogProps>();
+  const [open, setOpen] = useOpenState();
   return <>
-    <Button onClick={() => updateArgs({ open: true })}>Open dialog</Button>
-    <Dialog {...args} onClose={() => {
-      updateArgs({ open: false });
+    <Button onClick={() => setOpen(true)}>Open dialog</Button>
+    <Dialog {...args} open={open} onClose={() => {
+      setOpen(false);
       args.onClose();
     }} />
   </>;
 }
 
 function CustomCloseExample(args: DialogProps) {
-  const [, updateArgs] = useArgs<DialogProps>();
+  const [open, setOpen] = useOpenState();
   const close = () => {
-    updateArgs({ open: false });
+    setOpen(false);
     args.onClose();
   };
   return <>
-    <Button onClick={() => updateArgs({ open: true })}>Open preferences</Button>
-    <Dialog {...args} onClose={close}
+    <Button onClick={() => setOpen(true)}>Open preferences</Button>
+    <Dialog {...args} open={open} onClose={close}
       closeAction={<Button variant="ghost" aria-label="Close preferences" onClick={close}><span aria-hidden="true">X</span></Button>} />
   </>;
 }
 
 function NestedExample(args: DialogProps) {
-  const [, updateArgs] = useArgs<DialogProps>();
+  const [open, setOpen] = useOpenState();
   const [nested, setNested] = useState(false);
   return <>
-    <Button onClick={() => updateArgs({ open: true })}>Open workspace</Button>
-    <Dialog {...args} onClose={() => { updateArgs({ open: false }); args.onClose(); }}>
+    <Button onClick={() => setOpen(true)}>Open workspace</Button>
+    <Dialog {...args} open={open} onClose={() => { setOpen(false); args.onClose(); }}>
       <p>Dismiss the child with Escape first; the workspace remains open.</p>
       <Button onClick={() => setNested(true)}>Open note details</Button>
       <Dialog open={nested} title="Note details" onClose={() => setNested(false)}>
@@ -49,6 +49,7 @@ const meta = {
   title: "Components/Overlays/Dialog",
   id: "components-dialog",
   component: Dialog,
+  decorators: [withOpenState],
   render: DialogExample,
   args: {
     open: false,
