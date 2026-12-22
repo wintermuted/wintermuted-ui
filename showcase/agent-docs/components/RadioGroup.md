@@ -2,7 +2,7 @@
 
 # RadioGroup
 
-Documentation: source. Source revision: `d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `f0db6f0d714705e5a871cba62d3c6488ade1e09e`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -81,9 +81,9 @@ Inherited/delegated types: `Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElemen
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/f0db6f0d714705e5a871cba62d3c6488ade1e09e/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d7489eea9f5d0d69f0ca74d8b136f5eca69d4e03/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/f0db6f0d714705e5a871cba62d3c6488ade1e09e/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
