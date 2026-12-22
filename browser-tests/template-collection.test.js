@@ -8,6 +8,8 @@ import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { pageTemplates } from "../packages/showcase/src/examples/page-templates/catalog.mjs";
 import { settleAnimations } from "./helpers/animations.js";
+import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 const normalize = text => text.replace(/\r\n/g, "\n").trim();
 
@@ -22,7 +24,7 @@ test("seven paired templates expose complete sources and working accessible stan
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch({ args: ["--disable-smooth-scrolling"] });
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(base).origin });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -105,9 +107,8 @@ test("seven paired templates expose complete sources and working accessible stan
           await settleAnimations(page);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${template.id}/${format}/${theme} horizontal overflow`);
           await page.addScriptTag({ content: axe });
-          assert.deepEqual(await page.evaluate(async () => (await window.axe.run({
-            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-          })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) }))), [], `${template.id}/${format}/${theme} accessibility`);
+          assert.deepEqual(await page.evaluate(async options => (await window.axe.run(options))
+            .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions), [], `${template.id}/${format}/${theme} accessibility`);
         }
         await page.setViewportSize({ width: 320, height: 240 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${template.id}/${format} narrow reflow`);

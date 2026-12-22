@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ColorPicker, NumberStepper } from "@wintermuted/ui-react";
 
+/** Shows a number stepper and a color picker, with their current values. */
 export default function ValueControlsExample() {
   const [value, setValue] = useState(3);
   const [color, setColor] = useState("#336699");

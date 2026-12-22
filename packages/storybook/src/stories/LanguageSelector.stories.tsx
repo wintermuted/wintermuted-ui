@@ -16,7 +16,7 @@ const meta = {
   args: {
     label: "Language", value: "en", variant: "native", onChange: fn(),
     options: [
-      { value: "en", label: "English" }, { value: "es", label: "Spanish" }, { value: "ja", label: "Japanese", disabled: true },
+      { value: "en", label: "English" }, { value: "es", label: "Español", lang: "es" }, { value: "ja", label: "日本語", lang: "ja", disabled: true },
     ],
   },
   argTypes: {

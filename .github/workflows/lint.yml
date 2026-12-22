@@ -21,6 +21,9 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Check lockfile registry sources
+        run: npm run lockfile:check
+
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
@@ -32,3 +35,6 @@ jobs:
 
       - name: Lint React accessibility
         run: npm run lint:a11y
+
+      - name: Lint doc comments in every package
+        run: npm run lint:jsdoc

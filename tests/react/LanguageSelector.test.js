@@ -87,3 +87,25 @@ test("LanguageSelector empty and all-disabled dropups cannot open", () => {
     value: "ja", label: "Locale", variant: "dropup", onChange() {} }));
   assert.equal(screen.getByRole("button").disabled, true);
 });
+
+test("LanguageSelector marks each endonym with its own lang and translate=no and formats the trigger name", async () => {
+  const user = userEvent.setup();
+  const named = [{ value: "en", label: "English" }, { value: "es", label: "Español", lang: "es" }];
+  const view = render(h(LanguageSelector, { options: named, value: "es", label: "Idioma", onChange: () => {} }));
+  assert.equal(screen.getByRole("option", { name: "Español" }).lang, "es");
+  assert.equal(screen.getByRole("option", { name: "Español" }).getAttribute("translate"), "no");
+  assert.equal(screen.getByRole("option", { name: "English" }).hasAttribute("lang"), false);
+  assert.equal(screen.getByRole("option", { name: "English" }).hasAttribute("translate"), false);
+  const dropup = { options: named, label: "Idioma", variant: "dropup",
+    formatTriggerLabel: (label, selected) => `${label} : ${selected}`, onChange: () => {} };
+  view.rerender(h(LanguageSelector, { ...dropup, value: "en" }));
+  assert.ok(screen.getByRole("button", { name: "Idioma : English" }));
+  view.rerender(h(LanguageSelector, { ...dropup, value: "es" }));
+  const trigger = screen.getByRole("button", { name: "Idioma Español" });
+  assert.equal(trigger.hasAttribute("aria-label"), false);
+  const endonym = document.getElementById(trigger.getAttribute("aria-labelledby").split(" ")[1]);
+  assert.equal(endonym.lang, "es");
+  assert.equal(endonym.getAttribute("translate"), "no");
+  await user.click(trigger);
+  assert.equal(screen.getByRole("option", { name: "Español" }).lang, "es");
+});

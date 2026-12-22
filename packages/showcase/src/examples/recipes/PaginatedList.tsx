@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FieldGroup, Input, ListGroup, ListItem, Pagination } from "@wintermuted/ui-react";
 import { documents } from "./sample-data";
 
+/** Lets the user search the sample documents and page through the results, two at a time. */
 export function PaginatedList() {
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);

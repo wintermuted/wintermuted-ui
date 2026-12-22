@@ -21,6 +21,27 @@ public workspace imports; load `@wintermuted/ui-theme/index.css` once in your
 application entry (the showcase and Storybook load it centrally). Saving/deleting
 the demo changes only mounted application state. Remounting resets it.
 
+### Stress-test a complete composition
+
+The same page's **Composition stress** section and Storybook's
+**Recipes / Content stress** narrow-container, dense-layout and nested-overlay
+stories share [StressWorkspace.tsx](../packages/showcase/src/examples/recipes/StressWorkspace.tsx)
+and its private scoped table-layout CSS. Reuse the existing public form/overlay
+components and InvoiceTable rather than copying their implementations.
+
+The fixture combines long invoice names, a 320px container, compact controls,
+search/empty/reset and numeric sorting with a native review Dialog containing
+a note Popover and nested checklist Popover. Workspace/note/checklist drafts
+survive dismissal; saving updates only local state. Escape dismisses the
+innermost layer and returns focus to its opener; Tab can leave non-modal content.
+The named, focusable table region intentionally scrolls horizontally, while
+surrounding actions and copy wrap. Keep popup triggers outside that scroller.
+
+Existing long-translation and 200% rem-enlargement stories complement these
+compositions. See the [stress guide](../packages/storybook/content-stress.md)
+for measured conditions, automated keyboard/axe coverage and manual-review
+limits. Root-font enlargement is not browser zoom or accessibility certification.
+
 ## Build a complete settings form
 
 Use the complete [SettingsForm.tsx source](../packages/showcase/src/examples/recipes/SettingsForm.tsx).
@@ -138,10 +159,26 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { SortableTableHeader, Table } from "@wintermuted/ui-react";
 
-type Invoice = { id: string; customer: string; total: number };
+/** An invoice row in the table. */
+type Invoice = {
+  /** The unique invoice id, used to order rows with equal sort values. */
+  id: string;
+  /** The customer name. */
+  customer: string;
+  /** The invoice total, in US dollars. */
+  total: number;
+};
+/** The column the table can be sorted by. */
 type SortKey = "customer" | "total";
-type Sort = { key: SortKey; direction: "asc" | "desc" };
+/** The current sort of the table. */
+type Sort = {
+  /** The column the rows are sorted by. */
+  key: SortKey;
+  /** The sort order: ascending (`asc`) or descending (`desc`). */
+  direction: "asc" | "desc";
+};
 
+/** Shows invoices in a table that the user can sort by customer or total. */
 export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
@@ -195,13 +232,23 @@ import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
 import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
 
+/** The category a document belongs to. */
 type Category = "guide" | "reference";
-type DocumentRecord = { id: string; title: string; category: Category };
+/** A document that can be searched and filtered. */
+type DocumentRecord = {
+  /** The unique id of the document. */
+  id: string;
+  /** The document title, which the search matches against. */
+  title: string;
+  /** The category the document is filtered by. */
+  category: Category;
+};
 const categories: readonly { value: Category; label: string }[] = [
   { value: "guide", label: "Guides" },
   { value: "reference", label: "References" },
 ];
 
+/** Lets the user search documents by title and filter them by category, and shows the matches. */
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);

@@ -45,7 +45,7 @@
 }
 
 .wm-ranked-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 0.72rem;
   color: var(--wm-color-text-muted);
 }

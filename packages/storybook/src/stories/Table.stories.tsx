@@ -49,7 +49,7 @@ const meta = {
   id: "components-table",
   component: Table,
   args: { responsive: true, "aria-label": "Example project status" },
-  argTypes: { responsive: { control: "boolean" }, children: { control: false } },
+  argTypes: { responsive: { control: "boolean" }, regionLabel: { control: "text" }, children: { control: false } },
   render: args => <Table {...args}>
     <caption>Example projects</caption>
     <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>

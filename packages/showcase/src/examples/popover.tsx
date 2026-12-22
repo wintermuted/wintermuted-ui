@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Dialog, FieldGroup, Input, Menu, Popover, Tooltip } from "@wintermuted/ui-react";
 
+/** Shows a popover with a form that edits and saves a project name, focusing the name field. */
 function ContextualForm() {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState("Untitled project");
@@ -25,6 +26,7 @@ function ContextualForm() {
   </>;
 }
 
+/** Shows a popover that contains a nested popover, a menu and a tooltip. */
 function NestedExample() {
   return <Popover label="Open tools">
     <h3>Context tools</h3>
@@ -36,6 +38,7 @@ function NestedExample() {
   </Popover>;
 }
 
+/** Shows a button that opens a dialog containing a popover. */
 function DialogExample() {
   const [open, setOpen] = useState(false);
   return <>
@@ -48,6 +51,7 @@ function DialogExample() {
   </>;
 }
 
+/** Shows the popover examples, including one in a scoped dark, compact, right-to-left section. */
 function Examples() {
   return <>
     <section className="react-doc-section" aria-label="Contextual form"><h2>Contextual form</h2><ContextualForm /></section>

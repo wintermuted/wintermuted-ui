@@ -1,8 +1,14 @@
 import { createElement, type IconNode } from "lucide";
 
+/** Lucide icons keyed by name, in kebab case (`arrow-right`) or Pascal case (`ArrowRight`). */
 export type IconRegistry = Readonly<Record<string, IconNode>>;
 
-/** Replaces placeholders only inside root. Supply just the icons your application uses. */
+/**
+ * Replaces placeholders only inside root. Supply just the icons your application uses.
+ *
+ * @throws `Error` if a placeholder names an icon that isn't in `icons`. No placeholder is
+ *   replaced in that case.
+ */
 export function enhanceIcons(root: ParentNode, icons: IconRegistry): SVGElement[] {
   const selector = "[data-lucide]:not(svg)";
   const nodes = [

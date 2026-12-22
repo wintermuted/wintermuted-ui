@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { Button, Input, LoadStatus, RefreshAction, Skeleton, Table } from "@wintermuted/ui-react";
 
-// Demo controls settle requests explicitly; real requests and snapshot policy belong to the host.
+/**
+ * Shows records that stay visible while they refresh and after a refresh fails, with buttons that
+ * settle the simulated request.
+ *
+ * Demo controls settle requests explicitly; real requests and snapshot policy belong to the host.
+ * The optional `initialSnapshot` is the snapshot shown at first. When it is `null`, the default,
+ * the records start loading with a placeholder.
+ */
 export function LoadingContinuityRecipe({ initialSnapshot = null }: { initialSnapshot?: number | null }) {
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [loading, setLoading] = useState(initialSnapshot === null);

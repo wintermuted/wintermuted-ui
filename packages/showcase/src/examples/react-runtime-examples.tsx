@@ -6,6 +6,11 @@ import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 import "@wintermuted/ui-prism/styles/prism.css";
 import "../styles/react-runtimes.css";
 
+/**
+ * Shows editable examples of the Lucide, Prism and Mermaid React runtime components.
+ *
+ * The optional `theme` is the Mermaid diagram's theme and defaults to `light`.
+ */
 export function ReactRuntimeExamples({ theme = "light" }: { theme?: "light" | "dark" }) {
   const id = useId();
   const [code, setCode] = useState("const answer: number = 42;");

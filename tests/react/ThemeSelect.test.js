@@ -23,3 +23,11 @@ test("ThemeSelect labels its generated control and requests a typed preference c
   assert.equal(custom.disabled, true);
   assert.ok(custom.classList.contains("custom"));
 });
+
+test("ThemeSelect optionLabels replace each built-in English option name", () => {
+  const context = { preference: "system", resolvedTheme: "light", setPreference: () => {} };
+  render(h(ThemeContext.Provider, { value: context },
+    h(ThemeSelect, { label: "Apariencia", optionLabels: { system: "Sistema", dark: "Oscuro" } })));
+  const select = screen.getByRole("combobox", { name: "Apariencia" });
+  assert.deepEqual([...select.options].map(option => option.textContent), ["Sistema", "Light", "Oscuro"]);
+});

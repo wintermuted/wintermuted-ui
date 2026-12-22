@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 async function assertFlush(card) {
   const geometry = await card.evaluate(node => {
@@ -83,7 +84,7 @@ test("CodePreview native and React showcase examples share flush layout and pres
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     await page.goto(`${base}code-block.html#code-preview`);
     await assertFlush(page.locator(".wm-code-preview"));

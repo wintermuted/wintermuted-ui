@@ -17,7 +17,7 @@ your application entry; neither mode injects it.
 ## External vendor (default)
 
 ```sh
-npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.29.0 @wintermuted/ui-theme react react-dom
+npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.30.0 @wintermuted/ui-theme react react-dom
 ```
 
 ```tsx

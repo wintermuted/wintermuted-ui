@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("component discovery supports keyboard intents, runnable destinations, recovery and responsive browsing", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -19,7 +21,7 @@ test("component discovery supports keyboard intents, runnable destinations, reco
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const context = await browser.newContext();
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const page = await context.newPage(), failures = [];
     page.on("pageerror", error => failures.push(error.message));
     await page.goto(`${base}components.html`);
@@ -101,9 +103,8 @@ test("component discovery supports keyboard intents, runnable destinations, reco
           ...(artifacts ? { path: join(artifacts, `component-discovery-${theme}-${viewport.width}.png`) } : {}),
           fullPage: true, animations: "disabled",
         });
-        const violations = await page.evaluate(async () => (await window.axe.run(".component-discovery", {
-          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-        })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+        const violations = await page.evaluate(async options => (await window.axe.run(".component-discovery", options))
+          .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
         assert.deepEqual(violations, [], `${theme}/${viewport.width}`);
       }
     }

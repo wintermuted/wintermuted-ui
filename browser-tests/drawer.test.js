@@ -6,8 +6,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { engines, launchEngine } from "./helpers/engines.js";
+import { axeOptions } from "./helpers/axe.js";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { chromium } from "playwright";
+import { externalRequests } from "./helpers/network.js";
 
 test("Drawer native HTML and unified React showcase examples are runnable", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -21,7 +23,7 @@ test("Drawer native HTML and unified React showcase examples are runnable", { ti
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/drawer.html`);
     const trigger = page.getByRole("button", { name: "Open native drawer", exact: true });
     await trigger.focus();
@@ -232,9 +234,8 @@ for (const engine of engines) {
               await body.evaluate(node => node.scrollTop = node.scrollHeight);
               assert.equal(await close.isVisible(), true);
               assert.equal(await close.evaluate(node => node.getBoundingClientRect().top >= 0), true);
-              assert.deepEqual(await page.evaluate(async () => (await window.axe.run(".wm-drawer[open]", {
-                runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
-              })).violations.map(item => item.id)), [], `${theme} ${width} ${direction} ${edge}`);
+              assert.deepEqual(await page.evaluate(async options => (await window.axe.run(".wm-drawer[open]", options))
+                .violations.map(item => item.id), axeOptions), [], `${theme} ${width} ${direction} ${edge}`);
               if (artifacts && engine.name() === "chromium" && direction === "ltr" && edge === "end") {
                 await body.evaluate(node => node.scrollTop = 0);
                 await page.screenshot({ path: join(artifacts, `drawer-after-${theme}-${width}.png`) });

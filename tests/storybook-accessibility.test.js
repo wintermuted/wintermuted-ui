@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import axe from "axe-core";
 import { reportAccessibility, ruleTags, scanOptions, verifyRuleMetadata } from "../packages/storybook/tests/accessibility.mjs";
 import { accessibilityChecks } from "../packages/storybook/tests/accessibility-cases.mjs";
+import { axeOptions } from "../browser-tests/helpers/axe.js";
 
 test("selected rules include real WCAG 2.2 metadata and explicitly enable opt-in rules", () => {
   const rules = axe.getRules();
@@ -14,6 +15,10 @@ test("selected rules include real WCAG 2.2 metadata and explicitly enable opt-in
     if (!rule.enabled) assert.equal(scanOptions.rules[rule.ruleId]?.enabled, true, `Opt-in rule ${rule.ruleId}`);
   }
   assert.throws(() => verifyRuleMetadata(rules.filter(rule => rule.ruleId !== "target-size")), /wcag22aa/);
+});
+
+test("showcase page scans enforce the same WCAG 2.2 AA policy as the Storybook gate", () => {
+  assert.deepEqual(axeOptions, scanOptions);
 });
 
 test("violations and malformed scans fail; incompletes retain actionable manual review evidence", () => {

@@ -1,30 +1,62 @@
 /// <reference path="./vendor.d.ts" />
 import type Prism from "prismjs";
 
+/** A Prism grammar: the token patterns that define how a language is highlighted. */
 export type Grammar = Prism.Grammar;
 
+/** The outcome of highlighting one piece of source code. */
 export interface HighlightResult {
   /** HTML safe for a code element; unknown languages and errors return escaped source. */
   html: string;
+  /** The requested language, trimmed and lowercased. */
   language: string;
+  /**
+   * How highlighting ended.
+   *
+   * - `highlighted`: `html` contains Prism tokens.
+   * - `skipped`: the language is unknown or missing, so `html` is the escaped source.
+   * - `error`: Prism threw, so `html` is the escaped source and `error` holds the cause.
+   */
   status: "highlighted" | "skipped" | "error";
+  /** The error Prism threw. Only set when `status` is `"error"`. */
   error?: unknown;
 }
 
+/** Syntax highlighting functions backed by an initialized Prism instance. */
 export interface PrismHighlighter {
+  /** Returns highlighted HTML for source code, without touching the DOM. */
   highlight(source: string, language: string): HighlightResult;
+  /**
+   * Highlights the text content of an element in place and toggles its `wm-prism` class.
+   *
+   * @param element - The element whose `textContent` is highlighted. When highlighting is
+   *   skipped or fails, its content is reset to plain text.
+   * @param language - The language to use. Defaults to the nearest `language-*` or `lang-*`
+   *   class on the element or its ancestors, or `none` if there is none.
+   */
   highlightElement(element: Element, language?: string): HighlightResult;
   /** Includes the root itself when it is a code element. No implicit document scope. */
   highlightAll(root: ParentNode): HighlightResult[];
+  /**
+   * Registers or replaces a grammar in Prism's shared registry, under a lowercased name.
+   *
+   * @throws `TypeError` if the name is empty, reserved or contains characters other than
+   *   letters, digits, hyphens and underscores.
+   */
   registerLanguage(language: string, grammar: Grammar): void;
 }
 
 let initialization: Promise<PrismHighlighter> | undefined;
 
+/** Escapes the HTML special characters in source code so it can be used as element content. */
 function escapeSource(source: string): string {
   return source.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/**
+ * Returns the language named by the nearest `language-*` or `lang-*` class on an element or its
+ * ancestors, lowercased, or `none` if there is none.
+ */
 function elementLanguage(element: Element): string {
   for (let current: Element | null = element; current; current = current.parentElement) {
     const language = /\blang(?:uage)?-([\w-]+)\b/i.exec(current.getAttribute("class") ?? "");
@@ -33,6 +65,7 @@ function elementLanguage(element: Element): string {
   return "none";
 }
 
+/** Returns a highlighter whose functions use the given Prism instance. */
 function createHighlighter(prism: typeof Prism): PrismHighlighter {
   const highlight: PrismHighlighter["highlight"] = (source, language) => {
     const normalized = language.trim().toLowerCase();
@@ -82,6 +115,11 @@ function createHighlighter(prism: typeof Prism): PrismHighlighter {
   };
 }
 
+/**
+ * Loads Prism in manual mode with the bundled grammars and returns a highlighter for it.
+ *
+ * Sets `window.Prism.manual` first, so Prism doesn't highlight the whole document on load.
+ */
 async function initialize(): Promise<PrismHighlighter> {
   // Upstream schedules document-wide highlighting unless manual mode precedes its evaluation.
   if (typeof window !== "undefined") {

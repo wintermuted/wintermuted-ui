@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button, CodePreview } from "@wintermuted/ui-react";
 
+/** Shows a code preview whose counter button and source update together. */
 export default function CodePreviewExample() {
   const [count, setCount] = useState(0);
   return <CodePreview code={

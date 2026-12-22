@@ -11,7 +11,7 @@ import { Button } from "./Button.js";
  * a pointer press outside it or when focus leaves it. Picking an item closes the menu and returns
  * focus to the button.
  */
-export function Menu({ label, items, className, ...props }: MenuProps) {
+export function Menu({ label, menuLabel, items, className, ...props }: MenuProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -61,7 +61,7 @@ export function Menu({ label, items, className, ...props }: MenuProps) {
           event.preventDefault(); focusLast.current = event.key === "ArrowUp"; setOpen(true);
         }
       }}>{label}</Button>
-    {open && <ul id={id} role="menu" aria-label={typeof label === "string" ? label : "Actions"}
+    {open && <ul id={id} role="menu" aria-label={menuLabel ?? (typeof label === "string" ? label : "Actions")}
       className="wm-menu-items" onKeyDown={navigate}>
       {items.map((item, index) => {
         const itemProps = {

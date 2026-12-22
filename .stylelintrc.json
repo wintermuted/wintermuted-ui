@@ -2,6 +2,17 @@
   "extends": ["stylelint-config-standard"],
   "rules": {
     "custom-property-pattern": "^wm-",
-    "selector-class-pattern": null
+    "selector-class-pattern": null,
+    "property-disallowed-list": [
+      ["left", "right", "margin-left", "margin-right", "padding-left", "padding-right",
+        "/^border-(left|right)(-|$)/", "/^border-(top|bottom)-(left|right)-radius$/",
+        "/^scroll-(margin|padding)-(left|right)$/"],
+      { "message": "Use a logical property such as inset-inline-start or margin-inline-end so the layout follows dir." }
+    ],
+    "declaration-property-value-disallowed-list": [
+      { "text-align": ["left", "right"], "float": ["left", "right"], "clear": ["left", "right"] },
+      { "message": "Use start or end so the layout follows dir." }
+    ]
   }
 }
+

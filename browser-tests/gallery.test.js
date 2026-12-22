@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("opt-in media viewer contains SVG/images, wraps metadata and preserves legacy defaults", { timeout: 60000 }, async () => {
   const [tokens, gallery] = await Promise.all([
@@ -108,7 +109,7 @@ test("showcase media specimen renders in both themes at desktop and mobile width
     await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage();
-    await page.route("https://**", route => route.abort());
+    await page.route(externalRequests, route => route.abort());
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/gallery.html`);
     const specimen = page.getByRole("group", { name: "Service architecture" });
     const artifacts = process.env.WM_BROWSER_ARTIFACT_DIR;

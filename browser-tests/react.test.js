@@ -8,6 +8,7 @@ import { engines, launchEngine } from "./helpers/engines.js";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("project card links retain normal theme underlines and hover feedback", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -19,7 +20,7 @@ test("project card links retain normal theme underlines and hover feedback", { t
     await listenTestServer(server);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
-    await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     await page.goto(`${base}projects.html`);
     const icons = page.locator(".project-card-icon");
@@ -71,7 +72,7 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     const base = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
     browser = await chromium.launch();
     const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1100 } });
-    await noScript.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await noScript.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const staticPage = await noScript.newPage();
     for (const file of ["cards.html", "layout-topnav.html", "react.html"]) {
       await staticPage.goto(`${base}${file}`);
@@ -89,7 +90,7 @@ test("static layouts work without JavaScript and enhance navigation without dupl
     await noScript.close();
 
     const context = await browser.newContext({ viewport: { width: 1440, height: 1100 } });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
     const page = await context.newPage();
     const failures = [];

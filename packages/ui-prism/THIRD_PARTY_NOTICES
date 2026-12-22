@@ -1,4 +1,4 @@
-The standalone/global.js distribution includes PrismJS 1.29.x core and the
+The standalone/global.js distribution includes PrismJS 1.30.x core and the
 markup, CSS, clike, JavaScript, TypeScript, JSX, TSX, Bash, JSON and YAML grammars.
 The npm ESM implementation loads the consumer-installed PrismJS peer instead.
 Bundled dependency notices are generated at standalone/licenses/NOTICES.txt;

@@ -1,6 +1,7 @@
 import React from "react";
 import { Checkbox, FieldGroup, Input, RadioGroup, Select, Slider, Switch, Textarea } from "@wintermuted/ui-react";
 
+/** Shows each form control, labeled by a field group where it needs one. */
 export default function FormControlsExample() {
   return <>
     <FieldGroup label="Project title"><Input defaultValue="Atlas" /></FieldGroup>

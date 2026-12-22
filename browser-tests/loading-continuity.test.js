@@ -7,6 +7,8 @@ import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { settleAnimations } from "./helpers/animations.js";
+import { axeOptions } from "./helpers/axe.js";
+import { externalRequests } from "./helpers/network.js";
 
 test("Skeleton stays visible with reduced motion and refresh/retry retain useful content", { timeout: 90000 }, async () => {
   const server = await createServer({
@@ -24,7 +26,7 @@ test("Skeleton stays visible with reduced motion and refresh/retry retain useful
         const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
         const page = await context.newPage(), errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        await page.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+        await page.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
         await page.goto(`${origin}/showcase/loading-continuity.html`);
         await page.locator("html").evaluate((node, value) => node.dataset.theme = value, theme);
         const example = page.getByRole("region", { name: "Loading continuity example" });
@@ -59,9 +61,8 @@ test("Skeleton stays visible with reduced motion and refresh/retry retain useful
           await page.waitForFunction(() => [...document.querySelectorAll("#loading-continuity-root button:not(:disabled)")]
             .every(node => getComputedStyle(node).opacity === "1"));
           await settleAnimations(page);
-          const violations = await example.evaluate(async node => (await window.axe.run(node, {
-            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-          })).violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })));
+          const violations = await example.evaluate(async (node, options) => (await window.axe.run(node, options))
+            .violations.map(item => ({ id: item.id, targets: item.nodes.map(node => node.target) })), axeOptions);
           assert.deepEqual(violations, [], `${theme}/${width}`);
         }
         await accessible();

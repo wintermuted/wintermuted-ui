@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
 
 test("homepage workbench keeps keyboard, local state, copy feedback and responsive fallbacks usable", { timeout: 180000 }, async () => {
   const server = await createServer({
@@ -17,7 +18,7 @@ test("homepage workbench keeps keyboard, local state, copy feedback and responsi
     await listenTestServer(server);
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: "light" });
-    await context.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await context.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     await context.route("**/releases/index.json", route => route.fulfill({ json: { schemaVersion: 1, snapshots: [] } }));
     await context.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", { value: {
@@ -347,7 +348,7 @@ test("homepage workbench keeps keyboard, local state, copy feedback and responsi
     }
     assert.deepEqual(errors, []);
     const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
-    await plain.route("https://**", route => route.fulfill({ body: "", contentType: "text/plain" }));
+    await plain.route(externalRequests, route => route.fulfill({ body: "", contentType: "text/plain" }));
     const staticPage = await plain.newPage();
     await staticPage.goto(url);
     assert.equal(await staticPage.locator("[data-home-theme-options]").isVisible(), false);

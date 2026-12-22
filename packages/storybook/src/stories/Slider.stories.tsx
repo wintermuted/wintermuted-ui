@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
-import { FieldGroup, Slider, type SliderProps } from "@wintermuted/ui-react";
+import { Button, FieldGroup, Slider, type SliderProps } from "@wintermuted/ui-react";
 
 function Example(args: SliderProps) {
   const [, updateArgs] = useArgs<SliderProps>();
@@ -28,7 +28,8 @@ export const RightToLeft: Story = {
   parameters: { docs: { description: { story: "Native RTL range keys and thumb direction are retained; the progress fill follows the thumb. Windows forced-colors uses native range appearance with visible focus." } } },
 };
 export const Uncontrolled: Story = {
-  render: () => <form><FieldGroup label="Volume" hint="Reset restores 25%.">
-    <Slider defaultValue={25} min={0} max={100} step={5} />
-  </FieldGroup><button type="reset">Reset volume</button></form>,
+  render: () => <form style={{ display: "grid", gap: "var(--wm-space-3)", justifyItems: "start" }}>
+    <FieldGroup label="Volume" hint="Reset restores 25%.">
+      <Slider defaultValue={25} min={0} max={100} step={5} />
+    </FieldGroup><Button type="reset" variant="secondary">Reset volume</Button></form>,
 };

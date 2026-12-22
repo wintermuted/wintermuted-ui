@@ -11,7 +11,7 @@ import { Button } from "./Button.js";
  * and returns focus to the previously focused element when it closes or unmounts. Escape calls
  * `onClose` unless an `onCancel` handler prevents the default.
  */
-export function Dialog({ open, onClose, title, titleId, closeAction, bodyProps, children, className, ...props }: DialogProps) {
+export function Dialog({ open, onClose, title, titleId, closeAction, closeLabel, bodyProps, children, className, ...props }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const restoreTarget = useRef<HTMLElement | SVGElement | null>(null);
   const internalCloses = useRef(0);
@@ -78,7 +78,9 @@ export function Dialog({ open, onClose, title, titleId, closeAction, bodyProps, 
     }}>
     <header className="wm-dialog-header"><h3 id={resolvedTitleId}>{title}</h3>
       {closeAction === undefined
-        ? <Button variant="ghost" onClick={onClose} aria-label="Close dialog">Close</Button>
+        ? <Button variant="ghost" onClick={onClose} aria-label={closeLabel === undefined ? "Close dialog" : undefined}>
+          {closeLabel ?? "Close"}
+        </Button>
         : closeAction}
     </header>
     <div {...bodyProps} className={cx("wm-dialog-body", bodyProps?.className)}>{children}</div>

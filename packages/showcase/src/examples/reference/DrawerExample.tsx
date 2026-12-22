@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 
+/** Shows a button that opens a drawer of long text that can be read with the keyboard. */
 export function DrawerReadingExample() {
   const [open, setOpen] = useState(false);
   return <>
@@ -14,6 +15,10 @@ export function DrawerReadingExample() {
   </>;
 }
 
+/**
+ * Shows a drawer with a selectable edge and a nested confirmation dialog, followed by the reading
+ * drawer example.
+ */
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);
   const [nested, setNested] = useState(false);

@@ -66,7 +66,7 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `nx.json` | Released projects, independent versions, tag format, conventional commits, dependency updates, changelogs |
 | `packages/*/package.json` | Public exports, package files, dependencies, pack/publish targets |
 | `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
-| `scripts/release-publication.mjs` | Per-package authentication fallback and exact downloadable-content verification |
+| `scripts/release-publication.mjs` | First-time-name publication order, per-package authentication fallback, and exact downloadable-content verification |
 | `scripts/release-push.mjs` | Atomic release tag/main reconciliation without changing prepared source identity |
 | `scripts/release-source.mjs` | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery |
 | `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
@@ -189,6 +189,14 @@ The package recovery workflow shares the same group, non-cancelling policy, and
 `queue: max`, including its read-only verification and assets-only modes.
 The release job uses the GitHub environment `wintermuted-ui-theme` for all public
 packages.
+
+Before publishing, the job looks up every prepared package name in the registry
+and publishes names that have never been published before the names that already
+exist, otherwise preserving the prepared order. A first-time name needs its own
+npm authorization (see [framework-neutral runtime packages](#framework-neutral-runtime-packages)),
+so missing authorization stops the run before it consumes a version of an
+existing package. Any lookup error other than an explicit 404 stops the run
+before publication. After a name exists, it returns to the normal order.
 
 Compatibility can finish out of push order. After acquiring the publication lock,
 source selection fetches current main and tags and skips a normal source already
@@ -380,6 +388,62 @@ versions, relax verification, or move tags to conceal the partial release.
 The documented `recovery_run` path reconstructs the original source; it does not
 automatically restore the retained artifact. Stop on any reconstruction mismatch
 and recover from the original saved state instead.
+
+As of December 20, 2026, the partial release was still unrecovered. No Auto
+Release run on main had succeeded since run 47139322420. Each later run either
+failed compatibility, or prepared theme or React `2.4.0` again from newer source
+and stopped with the existing-content refusal, most recently
+[50589214859](https://github.com/wintermuted/wintermuted-ui/actions/runs/50589214859)
+on `d254046d9452c040445177bf2751037f1309cfa4`. Nx resolves current versions from
+pushed tags, and `ui-theme@2.4.0`, `ui-react@2.4.0` and `ui-react-select@0.5.0`
+were never pushed, so every normal run plans those versions again. A December 4
+manual dispatch,
+[47440668950](https://github.com/wintermuted/wintermuted-ui/actions/runs/47440668950),
+created no jobs and was cancelled after 43 minutes, so no recovery job has run.
+
+The December 20 investigation verified, without publishing, that recovery remains possible:
+
+- An isolated `npm ci` and build of prepared commit `75bec27` reproduced all
+  three registry tarballs exactly: theme `2.4.0`
+  `ac1bf5edcbf1d6d80ab9662bb7952686701dbb4b`, React `2.4.0`
+  `67757d12fcffbacd575a81de6583b2699bb51245`, and select `0.5.0`
+  `e25dfda4cb521ab3e4916344ad2a2b80c569a80b`. Changelogs are not packed, so
+  re-preparing on a later date does not change package content.
+- `git merge-tree --write-tree` merged `75bec27` with main `d254046` without
+  conflicts.
+- Run 47139322420 is a failed `main` push run with exactly one successful
+  `package (18)`, `package (19)` and `visual` compatibility job, as recovery
+  requires. Its `prepared-release` artifact expires on March 3, 2027.
+- None of the six runtime adapter names had been published.
+
+To recover:
+
+1. A package owner gives the `wintermuted-ui-theme` environment's `NPM_TOKEN`
+   permission to create `@wintermuted/ui-lucide`, `ui-prism`, `ui-mermaid`,
+   `ui-react-lucide`, `ui-react-prism` and `ui-react-mermaid`, or configures
+   trusted publishing for each name. The token was rotated on December 4 but
+   has not been exercised since.
+2. Replace `DOWNSTREAM_PAT`, which has returned HTTP 401 since December 1.
+   Otherwise the theme notification fails and marks the run failed after
+   publication.
+3. Dispatch the recovery from main, then watch it until it finishes:
+
+   ```powershell
+   gh workflow run auto-release.yml --repo wintermuted/wintermuted-ui --ref main -f recovery_run=47139322420
+   ```
+
+   Recovery runs source `f41fbd9`'s publication script. It verifies and skips
+   the three published packages, publishes the six runtime packages at `0.1.0`,
+   then pushes the prepared tags with a reconciliation merge into main. If a
+   runtime publication is still rejected, it stops before the Git push. Correct
+   the authorization and dispatch the same recovery again; never bump past
+   `2.4.0`. If a dispatch creates no jobs, check the `auto-release` concurrency
+   queue before dispatching again.
+4. The next push to main then plans versions after the recovered tags.
+
+Releases prepared after this incident publish first-time names before existing
+ones (see [Automated release sequence](#automated-release-sequence)), so a
+missing first-publication authorization no longer consumes existing versions.
 
 Run `45313138618` prepared `1.0.1` from source commit `a8308b4e69c0f40b494baae1f0464004547f4b4e`. Its trusted attempt accepted theme `1.0.1` (SHA-1 `8c2bbaea765c35abaa76c2406972f1a431b23594`) but React required login. The blanket token retry accepted React `1.0.1` (SHA-1 `f403e5810f1825f843da249f0f04e251b6116467`) and failed on the previously accepted theme with `409 Cannot publish over previously staged version`. The failed aggregate status therefore does not mean either submission failed, and “staged” alone does not establish public availability or a required npm approval.
 
