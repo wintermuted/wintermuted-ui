@@ -2,7 +2,7 @@
 
 # ListGroup
 
-Documentation: source. Source revision: `99424abf78884868d701efafbba1deb6a0a86c6e`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `f9022506361efae32dba59115818af9e6a2efa06`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -77,9 +77,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"ul">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/99424abf78884868d701efafbba1deb6a0a86c6e/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/f9022506361efae32dba59115818af9e6a2efa06/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/99424abf78884868d701efafbba1deb6a0a86c6e/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/f9022506361efae32dba59115818af9e6a2efa06/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
