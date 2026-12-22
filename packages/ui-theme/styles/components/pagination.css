@@ -59,7 +59,7 @@
   flex: none;
 }
 
-.wm-pagination-icon:dir(rtl) {
+[dir="rtl"] .wm-pagination-icon {
   transform: rotate(180deg);
 }
 

@@ -322,11 +322,13 @@
   opacity: 0.5;
 }
 
-:is(.btn-expand, .wm-btn-expand):dir(rtl)::before {
+[dir="rtl"] .btn-expand::before,
+[dir="rtl"] .wm-btn-expand::before {
   transform: rotate(180deg);
 }
 
-:is(.btn-expand, .wm-btn-expand):dir(rtl)[aria-expanded="true"]::before {
+[dir="rtl"] .btn-expand[aria-expanded="true"]::before,
+[dir="rtl"] .wm-btn-expand[aria-expanded="true"]::before {
   transform: rotate(90deg);
 }
 
