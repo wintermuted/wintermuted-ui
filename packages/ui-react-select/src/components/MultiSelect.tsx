@@ -1,8 +1,8 @@
-import { isValidElement, useId, useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { ComponentType } from "react";
 import ReactSelect, { components as defaultComponents, mergeStyles } from "react-select";
 import type { GroupBase, Props, StylesConfig } from "react-select";
-import type { MenuListProps } from "react-select";
+import type { CSSObjectWithLabel, MenuListProps } from "react-select";
 
 /** Props for {@link MultiSelect}: the react-select props, with `isMulti` defaulting to `true`. */
 export type MultiSelectProps<Option = unknown, IsMulti extends boolean = true,
@@ -14,6 +14,7 @@ export type MultiSelectProps<Option = unknown, IsMulti extends boolean = true,
  * Inline values are CSS variables so open menus follow a theme change immediately.
  */
 function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(): StylesConfig<Option, IsMulti, Group> {
+  const muted = (base: CSSObjectWithLabel) => ({ ...base, color: "var(--wm-color-text-muted)" });
   return {
   control: (base, state) => ({ ...base,
     backgroundColor: "var(--wm-color-bg)", color: "var(--wm-color-text)",
@@ -25,9 +26,9 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
   menu: base => ({ ...base, backgroundColor: "var(--wm-color-surface-solid)",
     color: "var(--wm-color-text)", border: "1px solid var(--wm-color-border)" }),
   menuPortal: base => ({ ...base, color: "var(--wm-color-text)" }),
-  groupHeading: base => ({ ...base, color: "var(--wm-color-text-muted)" }),
-  noOptionsMessage: base => ({ ...base, color: "var(--wm-color-text-muted)" }),
-  loadingMessage: base => ({ ...base, color: "var(--wm-color-text-muted)" }),
+  groupHeading: muted,
+  noOptionsMessage: muted,
+  loadingMessage: muted,
   option: (base, state) => ({ ...base,
     backgroundColor: state.isSelected ? "var(--wm-color-accent-soft)"
       : state.isFocused ? "var(--wm-color-surface-strong)" : "transparent",
@@ -36,7 +37,7 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
   }),
   singleValue: base => ({ ...base, color: "var(--wm-color-text)" }),
   input: base => ({ ...base, color: "var(--wm-color-text)" }),
-  placeholder: base => ({ ...base, color: "var(--wm-color-text-muted)" }),
+  placeholder: muted,
   multiValue: base => ({ ...base, backgroundColor: "var(--wm-color-surface-strong)" }),
   multiValueLabel: base => ({ ...base, color: "var(--wm-color-text)" }),
   multiValueRemove: base => ({ ...base, color: "var(--wm-color-text-secondary)",
@@ -50,7 +51,9 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
  *
  * react-select 5 gives the menu list `role="listbox"` even when it holds only that message, and a
  * list box with no options fails axe's `aria-required-children` rule (JedWatson/react-select#6093).
- * The message stays in the menu as plain text. Menus with options keep their list box semantics.
+ * react-select passes the menu list an array of groups and options when there are options, and a
+ * single message element otherwise. The message stays in the menu as plain text. Menus with
+ * options keep their list box semantics.
  *
  * @param MenuList - The menu list to render: the consumer's custom component or react-select's.
  * @returns A menu list component that renders `MenuList` with or without the list box role.
@@ -59,14 +62,8 @@ function withoutEmptyListbox<Option, IsMulti extends boolean, Group extends Grou
   MenuList: ComponentType<MenuListProps<Option, IsMulti, Group>>,
 ) {
   return function MessageAwareMenuList(props: MenuListProps<Option, IsMulti, Group>) {
-    const { NoOptionsMessage = defaultComponents.NoOptionsMessage,
-      LoadingMessage = defaultComponents.LoadingMessage } = props.selectProps.components ?? {};
-    const { children } = props;
-    const message = isValidElement(children)
-      && (children.type === NoOptionsMessage || children.type === LoadingMessage);
-    if (!message) return <MenuList {...props} />;
-    return <MenuList {...props}
-      innerProps={{ ...props.innerProps, role: undefined, "aria-multiselectable": undefined }} />;
+    return <MenuList {...props} innerProps={Array.isArray(props.children) ? props.innerProps
+      : { ...props.innerProps, role: undefined, "aria-multiselectable": undefined }} />;
   };
 }
 
