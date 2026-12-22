@@ -18,6 +18,12 @@ jobs:
   package:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The pinned Playwright image already has the lockfile's browsers and their system libraries,
+    # so the job never installs them through apt, which has stalled on slow mirrors until the
+    # job limit. Running as the runner's user lets Firefox accept the runner-owned home directory.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001 --ipc=host
     strategy:
       fail-fast: false
       matrix:
@@ -43,6 +49,13 @@ jobs:
             const installed = require("playwright/package.json").version;
             console.log(`Playwright ${installed} installed; lockfile ${locked}`);
             if (installed !== locked) process.exit(1);
+            for (const browser of ["chromium", "firefox", "webkit"]) {
+              const executable = require("playwright")[browser].executablePath();
+              if (!require("node:fs").existsSync(executable)) {
+                console.error(`The container has no ${browser} for Playwright ${locked} at ${executable}; update its image tag to match the lockfile.`);
+                process.exit(1);
+              }
+            }
           '
       - name: Run React behavior, package boundaries, and showcase tests
         timeout-minutes: 5
@@ -65,7 +78,6 @@ jobs:
       - run: npm run test:showcase-output
       - name: Preview Nx Release without publishing
         run: npm run release -- --dry-run
-      - run: npx playwright install --with-deps chromium firefox webkit
       - name: Verify runtime adapters in the built showcase
         run: node --test --test-force-exit browser-tests/runtime-integrations.test.js
         env:

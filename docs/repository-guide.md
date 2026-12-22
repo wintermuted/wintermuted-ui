@@ -253,8 +253,13 @@ node --test browser-tests/popover.test.js browser-tests/overlays.test.js browser
 The tests print each engine's actual version. Missing browsers, native Popover
 API/ResizeObserver support, runtime errors, and failed interactions fail the
 check rather than skip coverage. If a run reports missing binaries, install the
-lockfile's browsers with `npx playwright install chromium firefox webkit` (CI also
-uses `--with-deps`). These Playwright engines are regression coverage, not
+lockfile's browsers with `npx playwright install chromium firefox webkit`. CI runs
+these checks in the pinned `mcr.microsoft.com/playwright` image that matches the
+lockfile's Playwright version, which already has the browsers and their system
+libraries, so CI never installs them through apt. A Playwright update must also
+update both container image tags in `.github/workflows/react-package.yml`;
+`scripts/pages-workflows.test.mjs` checks them against the lockfile. These
+Playwright engines are regression coverage, not
 certification of every Firefox/Safari/Chrome release or OS accessibility mode.
 Popover checks cover focus, controlled dismissal, nested overlays, scrolling,
 viewport resizing, flipping/clamping, and light/dark responsive axe checks.

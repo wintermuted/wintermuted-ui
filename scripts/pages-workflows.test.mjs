@@ -283,7 +283,21 @@ test("both React peers run the browser suite with the lockfile's Playwright", ()
   assert.doesNotMatch(confirm, /^        if:/m, "both React peers must confirm the installed Playwright");
   assert.match(confirm, /if \(installed !== locked\) process\.exit\(1\)/);
   assert.ok(packageJob.indexOf(react18) < packageJob.indexOf(confirm));
-  assert.ok(packageJob.indexOf(confirm) < packageJob.indexOf("npx playwright install"));
+  assert.match(confirm, /for \(const browser of \["chromium", "firefox", "webkit"\]\)/);
+  assert.match(confirm, /existsSync\(executable\)/);
+  assert.ok(packageJob.indexOf(confirm) < packageJob.indexOf("browser-tests/"));
+});
+
+test("compatibility jobs use the lockfile's Playwright image rather than installing browsers through apt", () => {
+  const workflow = readWorkflow("react-package");
+  const locked = JSON.parse(readFileSync(new URL("../package-lock.json", import.meta.url), "utf8")).packages["node_modules/playwright"].version;
+  const image = `mcr.microsoft.com/playwright:v${locked}-noble`;
+  const packageJob = workflow.slice(workflow.indexOf("\n  package:\n"), workflow.indexOf("\n  visual:\n"));
+  const visual = workflow.slice(workflow.indexOf("\n  visual:\n"));
+  assert.ok(packageJob.includes(`    container:\n      image: ${image}\n      options: --user 1001 --ipc=host\n`), "package");
+  assert.ok(visual.includes(`    container:\n      image: ${image}\n      options: --ipc=host\n`), "visual");
+  assert.ok(visual.includes(`      WM_VISUAL_ENV: playwright-${locked}-noble\n`));
+  assert.doesNotMatch(workflow, /playwright install|install-deps|apt-get/);
 });
 
 test("release source selection checks compatibility evidence before switching to the exact selected SHA", () => {
