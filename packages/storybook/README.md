@@ -274,6 +274,8 @@ Add a typed `*.stories.tsx` file under `src/stories` with a `Components/<section
 
 Use typed CSF metadata (`satisfies Meta<...>`) and `StoryObj`, supply accessible labels, and add explicit controls for props that docgen cannot infer from primitive wrappers or generic components. Use `useArgs` from `storybook/preview-api` in rendered examples when interaction must update Controls, and `fn` from `storybook/test` for observable callbacks. Theme CSS and preview spacing are shared centrally; keep production styling in the theme package.
 
+Modal overlays use the shared `withOpenState` decorator instead of calling `useArgs` for `open`. Their render functions read `[open, setOpen]` from `useOpenState()`, which changes React state at once and still records each change in the `open` arg, so Controls stay in sync. See [Replayable CSF interaction pilot](#replayable-csf-interaction-pilot) for why.
+
 Use the shared `withThemeProvider` decorator only for context-dependent theme examples and keep those examples iframe-isolated in Docs. Other components remain provider-free and follow the toolbar directly.
 
 Storybook tooling is pinned to 10.6.7; keep core, framework, and addons aligned. Do not initialize with an unpinned `latest` command, which may select a prerelease.
@@ -300,9 +302,11 @@ The React compatibility workflow runs `npm run test:storybook` against its exist
 
 The nested Dialog story is exercised through opening/reopening the child,
 Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
-Escape returning to the outer opener. Its render uses Storybook's `useState`
-alongside `useArgs`: mixing React state hooks into that preview-hook render
-crashes on local state updates. This is story wiring, not a public Dialog change.
+Escape returning to the outer opener. Its render reads the workspace's open
+state from `withOpenState` and keeps the child's state in React `useState`.
+A render that calls `useArgs` must use Storybook's `useState` instead: a React
+state update re-renders it outside Storybook's render pass, where preview hooks
+throw. This is story wiring, not a public Dialog change.
 
 Recipe cases also cover settings validation/save/discard, mobile combined filters
 and removable zero counts, numeric sorting, destructive cancellation/focus return,
@@ -435,7 +439,8 @@ while the play is running. Each story restores its initial controlled state.
 The existing Playground and snapshot story IDs retain their manual behavior.
 No addon, Vitest runner, component copy, or visual baseline change is needed.
 
-These stories deliberately reuse their existing `useArgs` render functions.
+These stories deliberately reuse their existing render functions: Tabs calls
+`useArgs`, and Dialog reads its open state from `withOpenState`.
 Ordinary plays allow arg-driven rerenders; do **not** destructure `mount` here:
 Storybook remounts mount-driven plays when args change. Its default mock-restoring
 loader also runs on arg rerenders, which erased callback history in the pilot's
@@ -453,6 +458,17 @@ Settings selection assertion to fail before its queued render committed.
 The gate checks the changed-value sequence on initial play and replay, while
 the play still asserts the unchanged Overview callback, selection, panel,
 disabled-item skipping and focus. No timeout, retry or focus tolerance is added.
+
+Dialog and Drawer plays open and close the same modal twice, so their later
+changes can meet that queue: closing through `updateArgs` alone
+left the modal open until the queued render committed, which could outlast the
+play's one-second `waitFor` on a slower runner. The `withOpenState` decorator
+keeps `open` in React state, so the modal opens and closes at once, and it still
+calls `updateArgs` for every change, so Controls and the gate's arg sequence are
+unchanged. While a change is waiting for Storybook to render it, the decorator
+ignores renders that read args from before that change, so a queued render
+can't briefly reopen or close the modal. Every render still runs its
+accessibility check; no timeout, retry or axe exclusion is added.
 
 The existing `test:storybook` gate runs both plays and a forced-remount replay in
 light/dark, observes controlled arg updates, and scans their completed states.

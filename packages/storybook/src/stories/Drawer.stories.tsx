@@ -1,17 +1,18 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useArgs, useState } from "storybook/preview-api";
 import { expect, fn, waitFor } from "storybook/test";
 import { Button, Dialog, Drawer } from "@wintermuted/ui-react";
 import type { DrawerProps } from "@wintermuted/ui-react";
 import { DrawerReadingExample } from "../../../showcase/src/examples/reference/DrawerExample";
+import { useOpenState, withOpenState } from "../decorators/withOpenState.js";
 
 function Example(args: DrawerProps) {
-  const [, updateArgs] = useArgs<DrawerProps>();
+  const [open, setOpen] = useOpenState();
   const [nested, setNested] = useState(false);
-  const close = () => { setNested(false); updateArgs({ open: false }); args.onClose(); };
+  const close = () => { setNested(false); setOpen(false); args.onClose(); };
   return <>
-    <Button onClick={() => updateArgs({ open: true })}>Open drawer</Button>
-    <Drawer {...args} onClose={close}>
+    <Button onClick={() => setOpen(true)}>Open drawer</Button>
+    <Drawer {...args} open={open} onClose={close}>
       <p>Only explicit close actions and Escape dismiss this modal; background inertness is not page scroll locking.</p>
       <label>Review note <input defaultValue="Ready for review" /></label>
       <p><Button onClick={() => setNested(true)}>Open confirmation</Button></p>
@@ -29,6 +30,7 @@ const meta = {
   title: "Components/Overlays/Drawer",
   id: "components-drawer",
   component: Drawer,
+  decorators: [withOpenState],
   render: Example,
   args: { open: false, title: "Review details", closeLabel: "Close details", onClose: fn() },
   argTypes: { placement: { control: "select", options: ["start", "end"] } },
