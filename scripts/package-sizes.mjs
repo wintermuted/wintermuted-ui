@@ -52,6 +52,10 @@ export function formatSize(bytes) {
     : `${(bytes / 1024).toFixed(bytes > 0 && bytes < 10 ? 3 : 2)} KB`;
 }
 
+export function nodeLine(version) {
+  return version.replace(/^v/, "").split(".")[0];
+}
+
 function validateEvidence(report) {
   assert.match(report.revision, /^[a-f0-9]{40,64}$/);
   assert.match(report.runUrl, /^https:\/\/github\.com\/wintermuted\/wintermuted-ui\/actions\/runs\/\d+$/);
@@ -143,7 +147,10 @@ export function compare(report, config) {
   validateBudgets(config);
   const failures = [];
   for (const key of Object.keys(report.environment)) {
-    if (report.environment[key] !== config.baseline.environment[key]) {
+    // .nvmrc pins only Node's major line, so patch releases don't need a new baseline.
+    const same = key === "node" ? nodeLine(report.environment.node) === nodeLine(config.baseline.environment.node)
+      : report.environment[key] === config.baseline.environment[key];
+    if (!same) {
       failures.push(`Measurement environment ${key} changed from ${config.baseline.environment[key]} to ${report.environment[key]}; collect and review new evidence before updating the baseline.`);
     }
   }
@@ -229,7 +236,8 @@ export function checkCompiled(root) {
 
 export async function measure(root, output) {
   assert.equal(process.env.CI, "true", "Consumer bundling is CI-owned; locally inspect downloaded reports only.");
-  assert.equal(process.version, "v22.23.5", "Measurements require the reviewed Node version");
+  assert.equal(nodeLine(process.version), readFileSync(join(root, ".nvmrc"), "utf8").trim(),
+    "Measurements require the reviewed Node line in .nvmrc");
   assert.equal(process.platform, "linux", "Measurements require the CI Linux environment");
   assert.equal(process.arch, "x64", "Measurements require the CI x64 environment");
   checkCompiled(root);

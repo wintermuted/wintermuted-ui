@@ -57,6 +57,35 @@ imports or uncertain installed combinations, use [consumer migration diagnostics
 and the [migration guide](migration-to-v1.md). Different Wintermuted version
 numbers alone do not imply incompatibility.
 
+## Node.js version
+
+Every published package declares `engines.node` `>=24`, the lowest Node.js line
+CI tests. It applies where you install the packages, build with them or render
+React on a server. It doesn't apply in browsers: sites you've already built keep
+working, and the browser requirements below don't change.
+
+### Upgrading from Node.js 22
+
+This is a breaking change for projects on Node.js 22 or older. No import, export,
+CSS class or token changes with it. Earlier releases declare no Node.js version.
+
+- With npm's default settings, installing on an older Node.js prints an
+  `EBADENGINE` warning and continues.
+- With `engine-strict=true`, the install fails with `EBADENGINE`. Other package
+  managers may also treat it as an error.
+
+To upgrade:
+
+1. Move local development, CI, build images and any server that renders React to
+   Node.js 24 or 26. Check `.nvmrc`, `engines.node`, `actions/setup-node` steps,
+   Dockerfiles and your host's Node.js setting.
+2. Upgrade the Wintermuted packages you use together, then reinstall. No code
+   changes are needed for the Node.js requirement.
+
+If you can't move yet, stay on the last 2.x release of `@wintermuted/ui-theme` and
+`@wintermuted/ui-react`, and the last 0.x release of `@wintermuted/ui-react-select`.
+Node.js 22 reaches end of life on April 30, 2027.
+
 ## Browser features and unsupported behavior
 
 | Feature | Where required | If unavailable | Evidence |
@@ -80,13 +109,15 @@ for the intended interaction.
 
 ## TypeScript, bundlers and tested environments
 
-The [React package compatibility workflow](../.github/workflows/react-package.yml)
-defines these checks. This is coverage evidence, not an expansion of peer ranges
+The [CI workflow](../.github/workflows/ci.yml) and the
+[React package compatibility workflow](../.github/workflows/react-package.yml) it
+runs define these checks. This is coverage evidence, not an expansion of peer ranges
 or a minimum toolchain policy.
 
 | Coverage configured in CI | What it establishes, and limits |
 | --- | --- |
-| React 18 and 19 jobs on Ubuntu with Node 22 | React 18 uses `18.3.1` and matching 18 type packages; the other job uses the root lockfile's React 19 installation. Both jobs confirm they run the lockfile's Playwright version before installing browsers. This does not test every peer-compatible patch or a consumer's server platform. See the [workflow](../.github/workflows/react-package.yml) and [lockfile](../package-lock.json). |
+| React 18 and 19 jobs on Ubuntu with the Node line in `.nvmrc` (26) | React 18 uses `18.3.1` and matching 18 type packages; the other job uses the root lockfile's React 19 installation. Both jobs confirm they run the lockfile's Playwright version before installing browsers. This does not test every peer-compatible patch or a consumer's server platform. See the [workflow](../.github/workflows/react-package.yml) and [lockfile](../package-lock.json). |
+| Build and unit tests on Node 24 | The packages declare `engines.node` `>=24`, and CI builds them and runs `npm test` on Node 24, the lowest line they support. Browser, packed-consumer and starter checks run only on the `.nvmrc` line. See the [workflow](../.github/workflows/ci.yml). |
 | Packed CSS-only, core with/without select, and standalone select consumers | Installs real staged artifacts, checks boundaries/imports and server rendering. See [consumer fixtures](../tests/consumers.mjs). Workspace TSX imports alone are not packed-install evidence. |
 | TypeScript 7, `bundler` and `NodeNext` resolution; Vite 8 and Webpack 5 | The current root tool versions and focused fixtures cover declarations and CSS/ESM bundling. No oldest TypeScript/bundler version is established. See [tool manifest](../package.json), [consumer fixtures](../tests/consumers.mjs) and [optional React fixtures](../tests/react-runtime-packed.test.mjs). |
 | Headless Playwright Chromium, Firefox and WebKit for native overlays | [Dialog/overlay](../browser-tests/overlays.test.js) and [Popover](../browser-tests/popover.test.js) suites use the [three-engine helper](../browser-tests/helpers/engines.js). Other browser suites often use Chromium only. Engine builds selected by the lockfile are not branded-browser minimums or real-device coverage. |

@@ -175,6 +175,14 @@ test("a changed measurement tool or peer environment requires explicit baseline 
   assert.match(summary(report, config), /Lockfile changed/);
 });
 
+test("a Node patch release keeps the baseline but a new Node line requires review", () => {
+  const { report, config } = fixture();
+  report.environment.node = "v22.23.9";
+  assert.deepEqual(compare(report, config), []);
+  report.environment.node = "v26.0.0";
+  assert.match(compare(report, config)[0], /Measurement environment node changed from v22\.23\.5 to v26\.0\.0/);
+});
+
 test("transfer sizes and human-readable comparison shape are explicit", () => {
   assert.deepEqual(transferSizes(""), { raw: 0, gzip: 0, brotli: 0 });
   assert.equal(transferSizes("test").raw, 4);

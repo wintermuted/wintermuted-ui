@@ -2,6 +2,9 @@
 
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
+Node.js 24 or newer is required to install or build with this package. Browser
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/supported-platforms.md#upgrading-from-nodejs-22).
+
 For integration in another application, read the packaged [consumer agent guide](./AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.

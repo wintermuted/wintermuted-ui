@@ -256,7 +256,8 @@ initTheme();
     for (const resolution of ["bundler", "NodeNext"]) typecheck("without-select.tsx", resolution);
   }
   runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", join(temp, selectPacked.filename)], css);
-  assert.ok(resolveInstalled.resolve("react-select"));
+  // Node 26 keeps the failed react-select lookup above for the rest of this process, so check in a new one.
+  execFileSync(process.execPath, ["-e", 'require.resolve("react-select")'], { cwd: css, stdio: "inherit" });
   const docs = new JSDOM(readFileSync(join(root, "packages", "showcase", "src", "pages", "foundations", "react.html"), "utf8"));
   const example = [...docs.window.document.querySelectorAll("pre code")]
     .map(node => node.textContent).find(code => code.startsWith("import "));

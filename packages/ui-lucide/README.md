@@ -3,6 +3,9 @@
 Framework-neutral Lucide enhancement. Core Wintermuted packages do not depend on
 Lucide. No React, implicit CSS, startup scan, or vendor download is required.
 
+Node.js 24 or newer is required to install or build with this package. Browser
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/supported-platforms.md#upgrading-from-nodejs-22).
+
 See the [consumer agent guide](./AGENTS.md) for integration boundaries.
 
 Use this adapter when your application owns explicit DOM enhancement. In a
