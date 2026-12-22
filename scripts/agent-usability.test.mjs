@@ -164,6 +164,21 @@ test("supported generated IDs, composition, hooks and constants still expose sta
   }
 });
 
+test("FieldGroup control IDs skip empty strings like FieldGroup does", () => {
+  const group = (control, sibling = "") => realistic["searchable-multi-select"]
+    .replace('import { MultiSelect }', 'import { FieldGroup } from "@wintermuted/ui-react";\nimport { MultiSelect }')
+    .replace('return <MultiSelect aria-label="Departments"', `return <><FieldGroup label="Departments"><MultiSelect ${control}`)
+    .replace(" />;", ` /></FieldGroup>${sibling}</>;`);
+  for (const control of ['inputId="" id="departments"', 'inputId=""']) {
+    assert.equal(evaluate("searchable-multi-select", group(control)).outcome, "supported-static-pass");
+  }
+  const duplicate = evaluate("searchable-multi-select", group('inputId="" id="departments"', '<div id="departments" />'));
+  assert.equal(duplicate.outcome, "static-findings", JSON.stringify(duplicate));
+  assert.ok(duplicate.findings.some(finding => finding.check === "accessible-name"), JSON.stringify(duplicate));
+  const unresolved = evaluate("searchable-multi-select", group('inputId="" id={getId()}'));
+  assert.equal(unresolved.outcome, "manual-review", JSON.stringify(unresolved));
+});
+
 test("inconclusive prerequisites remain manual-review without secondary defect findings", () => {
   const cases = [
     ["search-input", realistic["search-input"].replace('React.useState("")', 'React.useState(() => "")')],

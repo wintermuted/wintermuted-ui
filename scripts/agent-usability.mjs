@@ -217,13 +217,16 @@ export function evaluate(taskId, candidate) {
   const resolveValue = node => node?.type === "Identifier" ? values.get(node.name) : node;
   const fieldGroup = element => elements.find(item => imports.get(item.openingElement.name.name)?.path === "@wintermuted/ui-react" &&
     imports.get(item.openingElement.name.name)?.name === "FieldGroup" && item.children.includes(element));
+  // FieldGroup resolves `htmlFor || inputId || id`, so empty strings fall through before its generated ID.
   const controlId = element => {
     const group = fieldGroup(element);
-    const supplied = attribute(group ?? element, "htmlFor");
-    if (group && supplied) return resolveValue(supplied);
     const adapter = imports.get(element.openingElement.name.name)?.name === "MultiSelect";
-    const id = group || adapter ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id");
-    return resolveValue(id);
+    if (!group) return resolveValue(adapter ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id"));
+    for (const supplied of [attribute(group, "htmlFor"), attribute(element, "inputId"), attribute(element, "id")]) {
+      const id = resolveValue(supplied);
+      if (supplied && (id?.type !== "StringLiteral" || id.value !== "")) return id;
+    }
+    return { type: "GeneratedId", value: group };
   };
   const sameId = (left, right) => ["StringLiteral", "GeneratedId"].includes(left?.type) &&
     left.type === right?.type && left.value === right.value;
@@ -242,8 +245,7 @@ export function evaluate(taskId, candidate) {
     const imported = imports.get(element.openingElement.name.name);
     if (imported.path !== task.package) fail("package-selection", `${task.component} belongs to ${task.package}, not ${imported.path}.`);
     const group = fieldGroup(element);
-    const id = group ? controlId(element) : resolveValue(task.component === "MultiSelect"
-      ? attribute(element, "inputId") ?? attribute(element, "id") : attribute(element, "id"));
+    const id = controlId(element);
     const uniqueId = !id || elements.filter(item => sameId(id, controlId(item))).length === 1;
     const ariaLabel = attribute(element, "aria-label");
     if (ariaLabel && resolveValue(ariaLabel)?.type !== "StringLiteral") fail("unsupported", "Computed accessible names need manual review.");
