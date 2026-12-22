@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -618,12 +618,14 @@ const checks = [
   },
 ];
 
-// Cases run one at a time with their own 25s limit; this total budget covers CI runs where
-// the every-story and stress suites share the runner.
-test("documented Storybook controls preserve keyboard behavior and automated accessibility", { timeout: 360000 }, async t => {
-  let server, browser;
-  let base = process.env.STORYBOOK_TEST_URL;
-  try {
+// Each case has its own time limit and the suite has none. A shared deadline for every case
+// stopped fitting as cases were added, and slower runners ran out of it partway through the
+// dark-theme pass (#167).
+describe("documented Storybook controls preserve keyboard behavior and automated accessibility", () => {
+  let server, browser, base;
+
+  before(async () => {
+    base = process.env.STORYBOOK_TEST_URL;
     if (!base) {
       // Serve CI's existing output; this command never builds packages or Storybook.
       await access(new URL("iframe.html", output));
@@ -637,41 +639,47 @@ test("documented Storybook controls preserve keyboard behavior and automated acc
     }
     assert.ok(base.endsWith("/"), "STORYBOOK_TEST_URL must include the base path and trailing slash");
     browser = await chromium.launch();
-    const indexResponse = await browser.newContext();
+  }, { timeout: 60000 });
+
+  after(async () => {
+    await browser?.close();
+    if (server) await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()));
+  });
+
+  test("every case has a canonical story in the Storybook index", { timeout: 25000 }, async () => {
+    const context = await browser.newContext();
     try {
-      const response = await indexResponse.request.get(new URL("index.json", base).href);
+      const response = await context.request.get(new URL("index.json", base).href);
       assert.ok(response.ok(), "Local Storybook index must exist");
       const index = await response.json();
       for (const check of checks) {
         assert.equal(index.entries[check.id]?.type, "story", `Missing canonical story ${check.id}`);
       }
     } finally {
-      await indexResponse.close();
+      await context.close();
     }
-    for (const theme of ["light", "dark"]) {
-      for (const check of checks) {
-        await t.test(`${check.id} (${theme})`, { timeout: 25000 }, async () => {
-          const context = await browser.newContext();
-          try {
-            const page = await context.newPage();
-            page.setDefaultTimeout(5000);
-            const errors = [];
-            page.on("pageerror", error => errors.push(error.message));
-            if (check.play) await observePlay(page, check.id);
-            const url = new URL("iframe.html", base);
-            url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
-            await page.goto(url.href);
-            await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
-            await check.run(page, theme);
-            assert.deepEqual(errors, [], "Storybook canvas runtime errors");
-          } finally {
-            await context.close();
-          }
-        });
-      }
+  });
+
+  for (const theme of ["light", "dark"]) {
+    for (const check of checks) {
+      test(`${check.id} (${theme})`, { timeout: 25000 }, async () => {
+        const context = await browser.newContext();
+        try {
+          const page = await context.newPage();
+          page.setDefaultTimeout(5000);
+          const errors = [];
+          page.on("pageerror", error => errors.push(error.message));
+          if (check.play) await observePlay(page, check.id);
+          const url = new URL("iframe.html", base);
+          url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
+          await page.goto(url.href);
+          await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
+          await check.run(page, theme);
+          assert.deepEqual(errors, [], "Storybook canvas runtime errors");
+        } finally {
+          await context.close();
+        }
+      });
     }
-  } finally {
-    await browser?.close();
-    if (server) await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()));
   }
 });
