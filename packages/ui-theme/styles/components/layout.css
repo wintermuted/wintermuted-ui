@@ -249,7 +249,7 @@
 
 /**
  * .docs-topbar-actions / .wm-docs-topbar-actions
- * Right-aligned utility control row.
+ * End-aligned utility control row.
  */
 .docs-topbar-actions,
 .wm-docs-topbar-actions {
@@ -292,6 +292,7 @@
   height: 13px;
 }
 
+/* stylelint-disable declaration-property-value-disallowed-list -- Backgrounds have no inline-end position, so the right-to-left rule below moves the chevron. */
 .docs-topbar-version,
 .wm-docs-topbar-version {
   font-size: 0.72rem;
@@ -311,9 +312,11 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-:is(.docs-topbar-version, .wm-docs-topbar-version):dir(rtl) {
+[dir="rtl"] .docs-topbar-version,
+[dir="rtl"] .wm-docs-topbar-version {
   background-position: left 0.45rem center;
 }
+/* stylelint-enable declaration-property-value-disallowed-list */
 
 .docs-topbar-version:hover,
 .docs-topbar-version:focus,

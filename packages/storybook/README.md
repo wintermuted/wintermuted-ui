@@ -274,6 +274,8 @@ Add a typed `*.stories.tsx` file under `src/stories` with a `Components/<section
 
 Use typed CSF metadata (`satisfies Meta<...>`) and `StoryObj`, supply accessible labels, and add explicit controls for props that docgen cannot infer from primitive wrappers or generic components. Use `useArgs` from `storybook/preview-api` in rendered examples when interaction must update Controls, and `fn` from `storybook/test` for observable callbacks. Theme CSS and preview spacing are shared centrally; keep production styling in the theme package.
 
+Modal overlays use the shared `withOpenState` decorator instead of calling `useArgs` for `open`. Their render functions read `[open, setOpen]` from `useOpenState()`, which changes React state at once and still records each change in the `open` arg, so Controls stay in sync. See [Replayable CSF interaction pilot](#replayable-csf-interaction-pilot) for why.
+
 Use the shared `withThemeProvider` decorator only for context-dependent theme examples and keep those examples iframe-isolated in Docs. Other components remain provider-free and follow the toolbar directly.
 
 Storybook tooling is pinned to 10.6.7; keep core, framework, and addons aligned. Do not initialize with an unpinned `latest` command, which may select a prerelease.
@@ -296,13 +298,15 @@ Output is written to `dist/packages/storybook`. Leave builds, lint, and typechec
 
 The React compatibility workflow runs `npm run test:storybook` against its existing static Storybook output in both React 18 and 19 lanes. The command starts an ephemeral loopback static preview, launches headless Chromium using the repository's existing Playwright dependency, and closes both afterward. Missing output, missing stories, runtime errors, failed assertions, and axe violations fail the gate; it never builds or silently skips checks.
 
-`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
+`tests/interactions.test.mjs` navigates directly to stable local Canvas IDs and reuses their real CSF renders, `useArgs` controlled state, canonical components, and production theme CSS. Each case runs in a fresh browser context in both light and dark themes. Every case and theme is its own test with a 25-second limit, and the suite has no overall deadline, so adding cases can't make later ones run out of time on a slower runner. Coverage includes Tabs selection and disabled-item skipping, Menu keyboard navigation and focus restoration, default/custom Dialog labeling and modal focus containment, Drawer Controls and reset changes winning over a pending open, FieldGroup label/hint/error associations, and MultiSelect keyboard selection/removal with retained controlled values. Open overlays and changed states are scanned as well as initial states.
 
 The nested Dialog story is exercised through opening/reopening the child,
 Tab/Shift+Tab containment, Escape returning to its inner opener, and a second
-Escape returning to the outer opener. Its render uses Storybook's `useState`
-alongside `useArgs`: mixing React state hooks into that preview-hook render
-crashes on local state updates. This is story wiring, not a public Dialog change.
+Escape returning to the outer opener. Its render reads the workspace's open
+state from `withOpenState` and keeps the child's state in React `useState`.
+A render that calls `useArgs` must use Storybook's `useState` instead: a React
+state update re-renders it outside Storybook's render pass, where preview hooks
+throw. This is story wiring, not a public Dialog change.
 
 Recipe cases also cover settings validation/save/discard, mobile combined filters
 and removable zero counts, numeric sorting, destructive cancellation/focus return,
@@ -435,7 +439,8 @@ while the play is running. Each story restores its initial controlled state.
 The existing Playground and snapshot story IDs retain their manual behavior.
 No addon, Vitest runner, component copy, or visual baseline change is needed.
 
-These stories deliberately reuse their existing `useArgs` render functions.
+These stories deliberately reuse their existing render functions: Tabs calls
+`useArgs`, and Dialog reads its open state from `withOpenState`.
 Ordinary plays allow arg-driven rerenders; do **not** destructure `mount` here:
 Storybook remounts mount-driven plays when args change. Its default mock-restoring
 loader also runs on arg rerenders, which erased callback history in the pilot's
@@ -453,6 +458,22 @@ Settings selection assertion to fail before its queued render committed.
 The gate checks the changed-value sequence on initial play and replay, while
 the play still asserts the unchanged Overview callback, selection, panel,
 disabled-item skipping and focus. No timeout, retry or focus tolerance is added.
+
+Dialog and Drawer plays open and close the same modal twice, so their later
+changes can meet that queue: closing through `updateArgs` alone
+left the modal open until the queued render committed, which could outlast the
+play's one-second `waitFor` on a slower runner. The `withOpenState` decorator
+keeps `open` in React state, so the modal opens and closes at once, and it still
+calls `updateArgs` for every change, so Controls and the gate's arg sequence are
+unchanged. It also applies every `open` update and reset from the story's channel
+as Storybook receives it, so Controls and **Reset controls** win over a change the
+story made while Storybook was still rendering: Storybook then renders only the
+latest args. Until a render reads the latest change back, the decorator ignores
+renders that read args from before it, so a queued render can't briefly reopen or
+close the modal. The Drawer Playground interaction case checks both orderings
+against Storybook's own queue, using the same pinned internals as the gate below.
+Every render still runs its accessibility check; no timeout, retry or axe
+exclusion is added.
 
 The existing `test:storybook` gate runs both plays and a forced-remount replay in
 light/dark, observes controlled arg updates, and scans their completed states.
@@ -563,10 +584,11 @@ Both source themes are retained under forced colors even when system-color outpu
 looks alike. These environment PNGs remain independent of expanded forms,
 density, responsive FilterPanel and recipe coverage.
 
-Storybook's CSS build targets Chromium 120, Firefox 120 and Safari 17.4 or newer
-to preserve native `:dir()` matching. The default older CSS target can lower
-direction selectors to language guesses, which breaks `dir="rtl"` with English
-content (notably Slider fill) despite correct computed direction. The pinned
+Storybook's CSS build targets Chromium 120, Firefox 120 and Safari 17.4 or newer.
+It was raised to preserve native `:dir()`, which older targets lower to language
+guesses that broke `dir="rtl"` with English content (notably Slider fill). The
+theme no longer uses `:dir()` ([ADR 0020](../../docs/adr/0020-follow-dir-in-theme-css.md)),
+so the setting is kept only to avoid changing the reviewed visual baselines. The pinned
 visual browser supports these selectors; this is a documentation build setting,
 not a change to the published theme's plain CSS.
 

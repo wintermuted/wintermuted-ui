@@ -52,12 +52,13 @@
   width: 0.35rem;
   height: 0.35rem;
   border: solid currentcolor;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Draws a fixed chevron glyph; the right-to-left rule below rotates the whole glyph. */
   border-width: 0 1px 1px 0;
   transform: translateY(-50%) rotate(-45deg);
   transition: transform 0.16s ease;
 }
 
-.wm-side-nav-nested:dir(rtl) a[aria-expanded="false"]::after {
+[dir="rtl"] .wm-side-nav-nested a[aria-expanded="false"]::after {
   transform: translateY(-50%) rotate(135deg);
 }
 

@@ -33,10 +33,17 @@ const box = locator => locator.evaluate(node => {
   return { left, right };
 });
 
+// Lightning CSS versions are major << 16 | minor << 8. These match Vite's default build target
+// (baseline-widely-available), the supported floor in docs/adr/0020-follow-dir-in-theme-css.md.
+const version = (major, minor = 0) => (major << 16) | (minor << 8);
+const consumerTargets = { chrome: version(111), edge: version(111), firefox: version(114), safari: version(16, 4), ios_saf: version(16, 4) };
+
 test("components keep pseudo-localized long text inside their boxes, mirror right to left and format for the locale", { timeout: 120000 }, async () => {
   const server = await createServer({
     configFile: false, root: fileURLToPath(new URL("../", import.meta.url)),
     server: { host: "127.0.0.1", port: 0 },
+    // Serve the theme as a consumer build compiles it, so a lowered :dir() can't hide behind native support.
+    css: { transformer: "lightningcss", lightningcss: { targets: consumerTargets } },
   });
   let browser;
   try {
@@ -87,6 +94,19 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       const count = await box(page.locator(".wm-checkbox-filter-count").first());
       const name = await box(page.locator(".wm-checkbox-filter-name").first());
       assert.ok(rtl ? count.right <= name.left : count.left >= name.right, `${query} facet count is at the inline end`);
+
+      const topbar = await box(page.locator(".wm-docs-topbar-inner"));
+      const brand = await box(page.locator(".wm-docs-topbar-brand"));
+      const actions = await box(page.locator(".wm-docs-topbar-actions"));
+      const startGap = rtl ? topbar.right - brand.right : brand.left - topbar.left;
+      const endGap = rtl ? actions.left - topbar.left : topbar.right - actions.right;
+      assert.ok(startGap > 0 && Math.abs(startGap - endGap) <= 1, `${query} top bar brand is at the inline start and actions at the inline end: ${startGap} ${endGap}`);
+      const version = await page.locator(".wm-docs-topbar-version").evaluate(node => {
+        const style = getComputedStyle(node);
+        return { chevron: style.backgroundPositionX, left: parseFloat(style.paddingLeft), right: parseFloat(style.paddingRight) };
+      });
+      assert.equal(version.chevron.startsWith("calc(100% -"), !rtl, `${query} version chevron is at the inline end: ${version.chevron}`);
+      assert.ok(rtl ? version.left > version.right : version.right > version.left, `${query} version padding leaves room for the chevron`);
 
       const language = page.locator(".wm-language-trigger");
       assert.equal(await language.getAttribute("aria-label"), null);

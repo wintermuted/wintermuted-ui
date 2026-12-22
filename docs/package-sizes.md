@@ -341,3 +341,27 @@ line, so later Node 26 patch releases don't need a new baseline. The original
 baseline revision, totals, provenance and every limit stay unchanged. If the
 proposal is declined, the size job can't run on the `.nvmrc` line and the Node
 policy can't be met.
+
+### Direction rules without language lists
+
+The change for #171 replaces the theme's `:dir(rtl)` rules with `[dir="rtl"]`
+ancestor selectors, as [ADR 0020](adr/0020-follow-dir-in-theme-css.md)
+records. Lightning CSS lowers `:dir()` to long `:lang()` selector lists for any
+target without native `:dir()`, including this measurement's ES2020 target, but
+leaves attribute selectors alone. The measurement target is unchanged.
+
+Measured locally with this measurement's Vite configuration, which reproduces
+the 118.2617 KB raw, 14.7070 KB gzip and 12.6982 KB Brotli that PR #169's
+collection run recorded for main:
+
+| Case | Main (raw / gzip / Brotli) | Change | Saving |
+| --- | --- | --- | --- |
+| theme-aggregate | 118.2617 / 14.7070 / 12.6982 KB | 115.1953 / 14.6670 / 12.6611 KB | 3.0664 KB / 41 B / 38 B |
+| theme-modular | 22.2998 / 3.0332 / 2.6289 KB | 21.3945 / 3.0264 / 2.6133 KB | 0.9053 KB / 7 B / 16 B |
+
+The aggregate raw limit returns to its value before PR #169, **117.9375 KB**,
+leaving 2.74 KB of headroom. The gzip and Brotli savings are
+smaller than PR #169's 64-byte increases, so those limits stay at 14.75 KB and
+12.75 KB, and their headroom grows from 44 and 53 bytes to 85 and 91. The
+original baseline/provenance and every other limit stay unchanged. The
+enforcing check on the pull request confirms these sizes.
