@@ -573,8 +573,9 @@ limited guidance, not comprehensive accessibility certification.
 
 ## Direction and forced colors
 
-Set `dir="rtl"` on the document or a containing element; nested `dir="ltr"`
-regions remain independent. Tabs, segmented/toggle/button groups, side navigation,
+Set `dir="rtl"` on the document or a containing element. Layout uses logical
+properties, so nested `dir="ltr"` regions keep their own alignment. Tabs,
+segmented/toggle/button groups, side navigation,
 sidebar dividers, card accents, compact metrics, list markers, switch thumbs and
 language dropups use logical alignment, as do toasts, code-block copy buttons,
 facet and ranked-list counts, and gallery captions, close and previous/next
@@ -582,11 +583,21 @@ buttons. Default LTR geometry is unchanged.
 ColorPicker's default popup follows inline-start; explicitly named `right` popup,
 tooltip and floating-nav placements remain physical. Directional glyphs the theme
 owns mirror right to left: pagination and gallery chevrons, expand buttons,
-side-navigation markers and the ActionDisclosure indicator (which is assumed to
+side-navigation markers, the docs version picker, the Slider fill and the
+ActionDisclosure indicator (which is assumed to
 point toward the inline end, like its default triangle). Charts, images, code and
 other application-supplied icons are not indiscriminately mirrored.
 
-Stylelint rejects physical `left`/`right` properties and values in theme CSS.
+Glyphs mirror inside any `dir="rtl"` ancestor (Slider also reads its own `dir`),
+whatever the page's `lang`. A `dir="ltr"` region nested inside a right-to-left
+one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
+to language-based `:lang()` lists for Vite's default build target; mirroring is
+supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
+newer. Older targets get language-based fallbacks for logical properties. See
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/adr/0020-follow-dir-in-theme-css.md).
+
+Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
+in theme CSS.
 The few deliberate physical placements above carry a scoped disable comment with
 the reason.
 

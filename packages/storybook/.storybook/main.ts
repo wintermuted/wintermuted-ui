@@ -22,7 +22,7 @@ const config: StorybookConfig = {
   core: { disableTelemetry: true },
   viteFinal(config) {
     config.base = "./";
-    // Preserve native :dir() instead of lowering it to language-based guesses.
+    // Raised to keep native :dir(), which the theme no longer uses (ADR 0020); kept so visual baselines don't move.
     config.build = { ...config.build, cssTarget: ["chrome120", "firefox120", "safari17.4"] };
     return config;
   },

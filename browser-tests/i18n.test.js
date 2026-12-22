@@ -33,10 +33,17 @@ const box = locator => locator.evaluate(node => {
   return { left, right };
 });
 
+// Lightning CSS versions are major << 16 | minor << 8. These match Vite's default build target
+// (baseline-widely-available), the supported floor in docs/adr/0020-follow-dir-in-theme-css.md.
+const version = (major, minor = 0) => (major << 16) | (minor << 8);
+const consumerTargets = { chrome: version(111), edge: version(111), firefox: version(114), safari: version(16, 4), ios_saf: version(16, 4) };
+
 test("components keep pseudo-localized long text inside their boxes, mirror right to left and format for the locale", { timeout: 120000 }, async () => {
   const server = await createServer({
     configFile: false, root: fileURLToPath(new URL("../", import.meta.url)),
     server: { host: "127.0.0.1", port: 0 },
+    // Serve the theme as a consumer build compiles it, so a lowered :dir() can't hide behind native support.
+    css: { transformer: "lightningcss", lightningcss: { targets: consumerTargets } },
   });
   let browser;
   try {

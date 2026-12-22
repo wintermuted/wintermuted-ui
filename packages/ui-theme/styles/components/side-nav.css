@@ -57,7 +57,7 @@
   transition: transform 0.16s ease;
 }
 
-.wm-side-nav-nested:dir(rtl) a[aria-expanded="false"]::after {
+[dir="rtl"] .wm-side-nav-nested a[aria-expanded="false"]::after {
   transform: translateY(-50%) rotate(135deg);
 }
 

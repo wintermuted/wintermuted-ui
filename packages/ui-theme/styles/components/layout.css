@@ -311,7 +311,8 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-:is(.docs-topbar-version, .wm-docs-topbar-version):dir(rtl) {
+[dir="rtl"] .docs-topbar-version,
+[dir="rtl"] .wm-docs-topbar-version {
   background-position: left 0.45rem center;
 }
 
