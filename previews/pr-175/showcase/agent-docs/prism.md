@@ -8,7 +8,7 @@ Generic code-block layout and typography remain in `@wintermuted/ui-theme`.
 
 Use this adapter for explicit highlighting or direct grammar control. In a
 React tree, prefer the separately installed
-[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/fe2dc5827d07a7dd19ac0644c6efca28a3049994/packages/ui-react-prism/README.md),
+[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/c55dbaafc7362d62d62695137b449b770ae2f836/packages/ui-react-prism/README.md),
 which owns initialization and prop updates. Do not batch-highlight its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
