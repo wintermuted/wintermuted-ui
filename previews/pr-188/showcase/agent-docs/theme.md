@@ -5,13 +5,13 @@
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -56,7 +56,7 @@ The package exports `index.css`, `styles/tokens.css`, `styles/base.css`, `styles
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -584,7 +584,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -593,8 +593,9 @@ limited guidance, not comprehensive accessibility certification.
 
 ## Direction and forced colors
 
-Set `dir="rtl"` on the document or a containing element; nested `dir="ltr"`
-regions remain independent. Tabs, segmented/toggle/button groups, side navigation,
+Set `dir="rtl"` on the document or a containing element. Layout uses logical
+properties, so nested `dir="ltr"` regions keep their own alignment. Tabs,
+segmented/toggle/button groups, side navigation,
 sidebar dividers, card accents, compact metrics, list markers, switch thumbs and
 language dropups use logical alignment, as do toasts, code-block copy buttons,
 facet and ranked-list counts, and gallery captions, close and previous/next
@@ -602,13 +603,26 @@ buttons. Default LTR geometry is unchanged.
 ColorPicker's default popup follows inline-start; explicitly named `right` popup,
 tooltip and floating-nav placements remain physical. Directional glyphs the theme
 owns mirror right to left: pagination and gallery chevrons, expand buttons,
-side-navigation markers and the ActionDisclosure indicator (which is assumed to
+side-navigation markers, the docs version picker, the Slider fill and the
+ActionDisclosure indicator (which is assumed to
 point toward the inline end, like its default triangle). Charts, images, code and
 other application-supplied icons are not indiscriminately mirrored.
 
-Stylelint rejects physical `left`/`right` properties and values in theme CSS.
+Glyphs mirror inside any `dir="rtl"` ancestor (Slider also reads its own `dir`),
+whatever the page's `lang`. A `dir="ltr"` region nested inside a right-to-left
+one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
+to language-based `:lang()` lists for Vite's default build target; mirroring is
+supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
+newer. Older targets get language-based fallbacks for logical properties. See
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/docs/adr/0020-follow-dir-in-theme-css.md).
+
+Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
+in theme CSS.
 The few deliberate physical placements above carry a scoped disable comment with
 the reason.
+The check also covers `left`/`right` in background positions, gradients and
+transform origins, and four-value `margin`, `padding`, `inset` and border
+shorthands, which set the left and right sides separately.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
 tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,
@@ -640,4 +654,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/e20c438839e2d909228f6f6eebbfd0dde5df0b56/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/efd53cb38e938596079d991fb82f392e2cc3e5bd/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
