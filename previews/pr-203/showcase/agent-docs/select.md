@@ -6,9 +6,9 @@ Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/bd25c950065ba8a28af18de860ce2fcca8730c5c/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/bd25c950065ba8a28af18de860ce2fcca8730c5c/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select
@@ -38,7 +38,9 @@ and `inputId`. `inputId` takes precedence over the fallback `id`.
 
 The adapter provides a stable generated instance ID, the `wm-search-select` class,
 and CSS-variable styles that follow Wintermuted theme changes, including open
-menus. Consumer `styles` overrides are merged over the theme styles. Explicit
+menus. Group headings and the "No options" and "Loading..." messages use
+`--wm-color-text-muted`, which meets 4.5:1 contrast in both themes. Consumer
+`styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
 
 ### Translated text
@@ -74,8 +76,12 @@ inherit tokens from its target; place it inside a scoped theme when needed.
 
 Provide an accessible label and preserve react-select's keyboard/ARIA
 forwarding in custom components. Tab reaches the control, typing searches,
-arrows navigate options, Enter selects and Escape closes the menu. Consult
-the installed vendor accessibility contract for configuration-specific behavior.
+arrows navigate options, Enter selects and Escape closes the menu. While the
+menu shows only its "No options" or "Loading..." message, the adapter removes
+the menu's `listbox` role, so assistive technology isn't told about an empty
+list box. This also applies to a custom `components.MenuList`, as long as it
+renders react-select's `MenuList` or spreads its `innerProps`. Consult the
+installed vendor accessibility contract for configuration-specific behavior.
 
 ### Limitations
 

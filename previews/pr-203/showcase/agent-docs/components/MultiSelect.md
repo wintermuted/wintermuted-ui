@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `bd25c950065ba8a28af18de860ce2fcca8730c5c`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `5f98386495679326df964487b8f9c088012d21ce`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -71,7 +71,9 @@ and `inputId`. `inputId` takes precedence over the fallback `id`.
 
 The adapter provides a stable generated instance ID, the `wm-search-select` class,
 and CSS-variable styles that follow Wintermuted theme changes, including open
-menus. Consumer `styles` overrides are merged over the theme styles. Explicit
+menus. Group headings and the "No options" and "Loading..." messages use
+`--wm-color-text-muted`, which meets 4.5:1 contrast in both themes. Consumer
+`styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
 
 ### Translated text
@@ -94,9 +96,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/bd25c950065ba8a28af18de860ce2fcca8730c5c/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/bd25c950065ba8a28af18de860ce2fcca8730c5c/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 
@@ -104,7 +106,7 @@ Use the supported react-select `styles`, `className`, `classNamePrefix` and cust
 
 ## Keyboard and accessibility
 
-Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. Consult the installed vendor accessibility contract for configuration-specific behavior.
+Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. While the menu shows only its "No options" or "Loading..." message, the adapter removes the menu's `listbox` role, so assistive technology isn't told about an empty list box. This also applies to a custom `components.MenuList`, as long as it renders react-select's `MenuList` or spreads its `innerProps`. Consult the installed vendor accessibility contract for configuration-specific behavior.
 
 Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.
 
@@ -122,4 +124,4 @@ There is no CSS-only searchable MultiSelect equivalent. Native HTML select is an
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../../storybook/?path=/story/components-multiselect--disabled)
+[Playground](../../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../../storybook/?path=/story/components-multiselect--disabled) | [GroupedOptions](../../../storybook/?path=/story/components-multiselect--grouped-options) | [NoMatchingOptions](../../../storybook/?path=/story/components-multiselect--no-matching-options) | [Loading](../../../storybook/?path=/story/components-multiselect--loading)
