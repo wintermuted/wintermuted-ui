@@ -79,6 +79,8 @@ export function DaylightIcon() {
         <p>Pass <code>source</code> and <code>language</code>; highlighting updates after mounting.
           Unknown languages remain plain text. Failures retain readable source and display an alert;
           pass <code>errorMessage</code> to replace its English text, such as with a message from your translation catalog.
+          The code is a focusable region named after its language, such as <q>typescript code sample</q>, so keyboard
+          users can scroll long lines; pass <code>regionLabel</code> for your own or a translated name.
           Load theme and syntax CSS once at the application entry.
           See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">PrismCodeBlock contract</a>.</p>
         <div class="react-runtime-transports">

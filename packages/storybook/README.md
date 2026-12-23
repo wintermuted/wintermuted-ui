@@ -333,7 +333,7 @@ that a rendered-state scan cannot reach.
 
 ### Expanded axe coverage
 
-`tests/accessibility-cases.mjs` adds **23 canonical Canvas IDs (46 executions
+`tests/accessibility-cases.mjs` adds **24 canonical Canvas IDs (48 executions
 across light/dark)** to the existing interaction matrix. It does not replace
 any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual check:
 
@@ -342,6 +342,7 @@ any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual chec
 | `components-pagination--first`, `--last`, `--one-page`, `--disabled`, `--huge-count`, `--comfortable`, `--rtl`, `--playground` | Eight controlled states covering native boundaries, bounded windows, focused updates, narrow compact RTL and both appearances |
 | `recipes-composition--paginated-document-list` | Last-page keyboard activation, empty results, filtering reset and surviving search focus |
 | `integrations-react-runtimes--editable` | Code edits, readable diagram errors and recovery |
+| `components-codepreview--highlighted` | Prism code that scrolls at a 320 px viewport, reached with Tab, outlined and scrolled with the arrow keys |
 | `components-button--playground` | Focused primary button and settled pointer hover, with actual foreground/background diagnostics |
 | `components-popover--contextual-form` | Closed trigger, open edited form, saved result, reopened saved value with Escape focus return |
 | `components-popover--nested` | Outer open, both popovers open with edited note, surviving outer after inner Escape |

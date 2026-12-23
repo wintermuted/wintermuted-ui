@@ -69,6 +69,13 @@ installation and language.` and the cause) unless you pass
 `errorMessage: string`, such as a message from your translation catalog;
 `onError` still receives the error.
 
+The `pre` is a region in the tab order, so keyboard users can focus it and
+scroll long lines; the theme's `code-block.css` draws its focus outline. Its
+accessible name defaults to the language followed by `code sample`, in
+English, such as `typescript code sample`. Pass `regionLabel: string` for your
+own or a translated name. Other native attributes, including `aria-label`, go
+to the outer `div`, not the code region.
+
 SSR and initial hydration render escaped plain text. Highlighting starts after
 mount and reruns on source/language changes. Obsolete async results are discarded.
 Unknown languages remain plain text, not an error. Common local grammars are
