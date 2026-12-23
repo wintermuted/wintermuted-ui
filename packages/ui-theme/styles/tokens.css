@@ -2,7 +2,8 @@
 
 /* In both themes, text tokens meet 4.5:1 and --wm-color-border-strong meets 3:1 on every
    surface token; tests/theme-contrast.test.js checks the pairs. --wm-color-warning and
-   --wm-control-on are fills: use --wm-color-warning-text and --wm-control-on-text for text. */
+   --wm-control-on are fills: use --wm-color-warning-text and --wm-control-on-text for text.
+   --wm-color-text-faint is below 4.5:1 and is only for decoration, such as list bullets. */
 
 :root {
   --wm-space-1: 0.25rem;

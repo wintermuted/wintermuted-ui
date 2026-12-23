@@ -83,7 +83,7 @@ textarea:focus {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--wm-color-text-faint);
+  color: var(--wm-color-text-muted);
 }
 
 h1,
