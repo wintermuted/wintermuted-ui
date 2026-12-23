@@ -2,7 +2,7 @@
 
 # Table
 
-Documentation: source. Source revision: `5820e1848ffb7936788acef395ccc3fb313b4ca3`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `56d75006563eb047831e8762e683cd3ed0c99792`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -84,9 +84,9 @@ Inherited/delegated types: `React.TableHTMLAttributes<HTMLTableElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/5820e1848ffb7936788acef395ccc3fb313b4ca3/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/56d75006563eb047831e8762e683cd3ed0c99792/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/5820e1848ffb7936788acef395ccc3fb313b4ca3/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/56d75006563eb047831e8762e683cd3ed0c99792/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

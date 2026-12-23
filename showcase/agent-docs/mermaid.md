@@ -9,11 +9,11 @@ only when `initialize()` or `render()` is called, so importing the package is sa
 without a browser DOM. Rendering itself requires a browser and a connected element.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/5820e1848ffb7936788acef395ccc3fb313b4ca3/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/56d75006563eb047831e8762e683cd3ed0c99792/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this adapter when your application owns renderer lifecycle or needs advanced
 configuration. In a React tree, prefer the separately installed
-[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/5820e1848ffb7936788acef395ccc3fb313b4ca3/packages/ui-react-mermaid/README.md),
+[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/56d75006563eb047831e8762e683cd3ed0c99792/packages/ui-react-mermaid/README.md),
 which handles initialization, updates and cleanup. Do not render into its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
@@ -131,12 +131,21 @@ Pass `"light"` or `"dark"` on each requested theme change; these map to Mermaid'
 `"default"` and `"dark"` palettes. No document attributes, media queries, CSS
 tokens, or storage are observed or changed. For branding, pass trusted Mermaid
 `themeVariables`/`fontFamily` through `config`; this adapter does not invent a
-second Wintermuted token palette. Mermaid draws flowchart labels as HTML
-paragraphs inside the SVG. The theme's base styles give those paragraphs
-`--wm-color-text`, which meets 4.5:1 on Mermaid's light and dark label
-backgrounds. Without the theme, Mermaid's own dark edge-label text is 4.43:1.
-Check label contrast again if you change Mermaid's `themeVariables`
-or `themeCSS`. Set Mermaid `accTitle`/`accDescr` in diagram
+second Wintermuted token palette.
+
+It changes one Mermaid default so that labels meet WCAG 1.4.3 without the
+Wintermuted theme. Mermaid's dark palette draws edge labels in `#cccccc` on an
+`edgeLabelBackground` of `#585858`, which is 4.43:1, below the 4.5:1 that
+text requires. For the dark theme the adapter sets `edgeLabelBackground` to
+`#4b4b4b`, which makes the same text 5.43:1. Your `themeVariables` take
+precedence: if you set `edgeLabelBackground`, or `labelBackground`, which
+Mermaid derives it from, the adapter leaves the background to you. The light
+palette is unchanged; its edge labels are already above 10:1 on a white page.
+
+Mermaid draws flowchart labels as HTML paragraphs inside the SVG. The theme's
+base styles give those paragraphs `--wm-color-text`, which meets 4.5:1 on
+Mermaid's light and dark label backgrounds. Check label contrast again if you
+change Mermaid's `themeVariables` or `themeCSS`. Set Mermaid `accTitle`/`accDescr` in diagram
 source for accessible diagram names/descriptions.
 
 Strict Mermaid is not a general untrusted-content sandbox or a network policy.
