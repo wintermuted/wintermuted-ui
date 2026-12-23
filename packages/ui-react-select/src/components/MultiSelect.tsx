@@ -97,7 +97,8 @@ function withMenuMessages<Option, IsMulti extends boolean, Group extends GroupBa
  * over the theme styles. A menu that shows only the no-options or loading message is not exposed
  * as a list box; a custom `components.MenuList` is still used. A visually hidden status after the
  * control announces the loading message, and the no-options message when there are no options;
- * react-select announces search results itself.
+ * react-select announces search results itself. Like react-select's own live region, the status
+ * follows the `aria-live` prop.
  */
 export function MultiSelect<Option = unknown, IsMulti extends boolean = true,
   Group extends GroupBase<Option> = GroupBase<Option>>({
@@ -113,5 +114,5 @@ export function MultiSelect<Option = unknown, IsMulti extends boolean = true,
     isMulti={isMulti === undefined ? (true as IsMulti) : isMulti}
     styles={mergeStyles(themeStyles<Option, IsMulti, Group>(), overrides)}
     components={{ ...components, MenuList }}
-  /><span role="status" style={visuallyHidden}>{message}</span></>;
+  /><span role="status" aria-live={props["aria-live"]} style={visuallyHidden}>{message}</span></>;
 }

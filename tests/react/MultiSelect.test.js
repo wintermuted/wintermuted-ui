@@ -131,4 +131,8 @@ test("MultiSelect announces the loading and empty-source messages that react-sel
   await user.keyboard("{Escape}");
   assert.equal(screen.queryByText("Aucun arrêt", inMenu), null);
   assert.equal(status.textContent, "", "closing the menu clears the status");
+  assert.equal(status.getAttribute("aria-live"), null, "the status keeps its implicit polite setting");
+  rerender(h(MultiSelect, { ...props, options: [], "aria-live": "off" }));
+  assert.equal(status.getAttribute("aria-live"), "off", "the status follows react-select's aria-live prop");
+  assert.equal(document.querySelector("[role=log]").getAttribute("aria-live"), "off");
 });
