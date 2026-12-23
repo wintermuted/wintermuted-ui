@@ -78,8 +78,11 @@ enable loose mode. General Mermaid configuration is intentionally not exposed
 by this small wrapper; use the framework-neutral adapter for advanced control.
 
 No global CSS is injected. Theme CSS is optional application presentation.
-With the theme's base styles loaded, label text meets 4.5:1 on Mermaid's light
-and dark label backgrounds; see the
+Label text meets 4.5:1 on Mermaid's light and dark label backgrounds with or
+without the theme: for the dark theme, the underlying adapter darkens Mermaid's
+edge-label background from `#585858` to `#4b4b4b`. This wrapper doesn't expose
+Mermaid's `themeVariables`, so that default always applies here; use the
+framework-neutral adapter to replace it. See the
 [`@wintermuted/ui-mermaid` themes section](https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-mermaid/README.md#security-errors-and-themes).
 Do not pack the source workspace; Nx stages compiled ESM/declarations and
 the vendor-inclusive `/bundled` entry. CI exercises both installed transports.

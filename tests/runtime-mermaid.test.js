@@ -92,6 +92,30 @@ test("enforces strict security, disabled autostart, and protected configuration 
   }
 });
 
+test("dark renders default Mermaid's edge-label background to one that meets 4.5:1, which callers can override", async () => {
+  const configs = async (options, themes) => {
+    const { engine, calls } = fakeEngine();
+    const { renderer, target } = fixture(engine, options);
+    for (const theme of themes) await renderer.render(target, { theme });
+    return calls.filter(call => call.type === "render").map(call => call.config);
+  };
+  const [dark, light] = await configs({}, ["dark", "light"]);
+  assert.deepEqual(dark.themeVariables, { edgeLabelBackground: "#4b4b4b" });
+  assert.equal("themeVariables" in light, false);
+
+  const branded = { primaryColor: "#123456" };
+  const [brandedDark, brandedLight] = await configs({ config: { themeVariables: branded } }, ["dark", "light"]);
+  assert.deepEqual(brandedDark.themeVariables, { primaryColor: "#123456", edgeLabelBackground: "#4b4b4b" });
+  assert.deepEqual(branded, { primaryColor: "#123456" }, "the caller's object is not modified");
+  assert.equal(brandedLight.themeVariables, branded);
+
+  // labelBackground is what Mermaid derives the edge-label background from.
+  for (const variables of [{ edgeLabelBackground: "#585858" }, { labelBackground: "#202020" }]) {
+    const [own] = await configs({ config: { themeVariables: variables } }, ["dark"]);
+    assert.equal(own.themeVariables, variables);
+  }
+});
+
 test("renders only the requested target and preserves source across repeated/theme renders", async () => {
   const bound = [];
   const { engine, calls } = fakeEngine(async id => ({

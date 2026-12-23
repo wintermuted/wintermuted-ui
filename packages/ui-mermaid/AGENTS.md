@@ -20,6 +20,10 @@
 - Adapter calls share a serialization queue; direct Mermaid calls and separate
   adapter copies do not. Give the adapter exclusive engine/config ownership.
 - Load theme styles explicitly. No CSS import is needed for the adapter itself.
+- For the dark theme the adapter sets Mermaid's `edgeLabelBackground` to
+  `#4b4b4b`, so edge labels meet 4.5:1 without the theme. Setting
+  `themeVariables.edgeLabelBackground` or `labelBackground` replaces it; check
+  label contrast when you do.
 - Retain upstream and bundled transitive notices when redistributing standalone.
 
 See README for complete API, security limitations, and runnable integration.
