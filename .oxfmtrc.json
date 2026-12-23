@@ -15,6 +15,7 @@
     ".oxlintrc.jsdoc.json",
     ".stylelintrc.i18n.json",
     "browser-tests/helpers/pseudo-locale-page.ts",
+    "browser-tests/helpers/pseudo-locale.ts",
     "scripts/lockfile-registry.mjs",
     "tools/i18n-plugin.mjs",
     "tools/jsdoc-scope-plugin.mjs",

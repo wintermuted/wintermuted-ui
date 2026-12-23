@@ -61,6 +61,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       await page.goto(`${base}?${query}`);
       assert.equal(await page.locator("html").getAttribute("dir"), direction);
       await page.locator(".wm-toast").waitFor();
+      assert.equal(await page.locator(".wm-stepper-value").textContent(), "1’234.5", `${query} stepper formats for the pseudo-locale`);
       for (const width of [1280, 320]) {
         await page.setViewportSize({ width, height: 900 });
         const result = await overflow(page);
