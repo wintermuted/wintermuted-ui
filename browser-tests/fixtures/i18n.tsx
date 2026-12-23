@@ -57,9 +57,7 @@ function Example() {
       items={[{ id: "rename", label: t("Rename workspace") }, { id: "archive", label: t("Archive workspace") }]} />
     <Pagination currentPage={page} totalPages={12} onPageChange={setPage} label={t("Search results pages")}
       previousLabel={t("Previous page")} nextLabel={t("Next page")}
-      // In en-XA, "Page {{page}}" is short enough that the filler joins the number, so axe's
-      // label-in-name check can't find the visible digit (wintermuted/corpo#338).
-      pageLabel={(value, current) => t(current ? "Page {{page}}, current page" : "Go to page {{page}}",
+      pageLabel={(value, current) => t(current ? "Page {{page}}, current page" : "Page {{page}}",
         { page: new Intl.NumberFormat(lng, { useGrouping: false }).format(value) })} />
     <NumberStepper value={count} min={0} max={5000} step={0.5} onChange={setCount} label={t("Seats")}
       decreaseLabel={t("Remove a seat")} increaseLabel={t("Add a seat")} valueLabel={t("Seats in plan")}
