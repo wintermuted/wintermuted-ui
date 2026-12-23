@@ -82,7 +82,9 @@ the menu's `listbox` role, so assistive technology isn't told about an empty
 list box. react-select's live region announces search results, including a
 search with no matches, but not a loading menu or a source with no options, so
 the adapter repeats those two messages in a visually hidden `role="status"`
-region rendered after the control. Both behaviors also apply to a custom
+region rendered after the control. Like react-select's own live region, the
+status follows the `aria-live` prop, so `aria-live="off"` silences it too. The
+role change and the status also work with a custom
 `components.MenuList`, as long as it renders react-select's `MenuList`, or
 spreads its `innerProps` and passes its `innerRef` to the menu element.
 Because the status repeats the message text, tests that look for "No options"
