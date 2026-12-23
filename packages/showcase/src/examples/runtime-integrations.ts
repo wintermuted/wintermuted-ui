@@ -5,12 +5,7 @@ import { icons } from "lucide";
 import "@wintermuted/ui-prism/styles/prism.css";
 
 const profile = document.querySelector<HTMLElement>("[data-runtime-integrations]");
-// The theme colors every `p` with --wm-color-text-secondary, which is 3.6:1 on Mermaid's dark
-// edge-label background. The primary text color meets 4.5:1 on it in both themes. The library
-// fix is tracked in https://github.com/wintermuted/wintermuted-ui/issues/200.
-const renderer = createMermaidRenderer({
-  config: { themeCSS: ".edgeLabel p { color: var(--wm-color-text); }" },
-});
+const renderer = createMermaidRenderer();
 const highlighter = profile?.dataset.prism === "true" ? initPrism() : undefined;
 let renderedTheme: string | undefined;
 
