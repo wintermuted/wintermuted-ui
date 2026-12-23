@@ -34,6 +34,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint:jsdoc": "oxlint -c .oxlintrc.json packages",
+    "lint:logical-css": "stylelint --config .stylelintrc.i18n.json \"**/*.css\" \"**/.storybook/**/*.css\"",
     "lint:a11y": "nx run-many -t lint:a11y --projects=ui-react,ui-react-select,ui-react-lucide,ui-react-prism,ui-react-mermaid,showcase,storybook",
     "test:lint-a11y": "node --test tests/lint-a11y.test.js",
     "lockfile:normalize": "node scripts/lockfile-registry.mjs",

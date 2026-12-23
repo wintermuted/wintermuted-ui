@@ -21,15 +21,20 @@ type Sort = {
 };
 
 /** Shows invoices in a table that the user can sort by customer or total. */
-export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
+export function InvoiceTable({ invoices, locale }: {
+  /** The invoices to show. The table sorts a copy. */
+  invoices: readonly Invoice[];
+  /** The application's active locale, used to format totals and order customer names. */
+  locale: string;
+}) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
     const comparison = sort.key === "total"
-      ? left.total - right.total : left.customer.localeCompare(right.customer, "en");
+      ? left.total - right.total : left.customer.localeCompare(right.customer, locale);
     return (sort.direction === "asc" ? comparison : -comparison)
       || left.id.localeCompare(right.id, "en");
   });
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
 
   function selectColumn(key: SortKey) {
     setSort({ key, direction: "asc" });

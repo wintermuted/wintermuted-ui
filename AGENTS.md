@@ -134,9 +134,13 @@ In this repository the components have no catalog: their text and locale come in
 as props from the app, as [ADR 0019](docs/adr/0019-library-neutral-internationalization-contract.md)
 and the [React internationalization contract](packages/ui-react/README.md#internationalization)
 describe. English defaults are default prop values. The private showcase and
-Storybook are English documentation, exempt from `react/jsx-no-literals` as the
+Storybook are English documentation, exempt from `react/jsx-no-literals`, and one
+showcase formatter and three showcase layout stylesheets are exempt from the
+`active-locale` and physical-CSS checks, as the
 [static internationalization guide](docs/repository-guide.md#static-internationalization)
-records. `browser-tests/i18n.test.js` runs the shared page check against a
+records. Keep `tools/i18n-plugin.mjs` and `.stylelintrc.i18n.json` unchanged too;
+`.stylelintrc.json` extends the shared Stylelint config rather than redefining its
+rules. `browser-tests/i18n.test.js` runs the shared page check against a
 pseudo-localized component fixture.
 
 ## Focused validation
@@ -144,7 +148,8 @@ pseudo-localized component fixture.
 Leave lint, typecheck, and builds to CI. Run the smallest existing behavioral
 check covering the change; source tests do not require a package build.
 
-CI's Lint workflow preserves Stylelint and separately runs the pinned native
+CI's Lint workflow preserves the theme's Stylelint, runs the shared physical-CSS
+rules over every stylesheet through `npm run lint:logical-css`, and separately runs the pinned native
 Oxlint `jsx-a11y` gate through `npm run lint:a11y`. `.oxlintrc.json` also extends
 `.oxlintrc.jsdoc.json`, and `npm run lint:jsdoc` applies that combined config to
 every package, so CI fails when a declaration covered by [Doc comments](#doc-comments)
@@ -168,6 +173,7 @@ runtime coverage; unused suppressions fail CI. See the
 | Showcase page registration/navigation | `node --test tests/showcase.test.js` |
 | Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
 | Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js tests/lint-i18n.test.js` (isolated fixtures and component sources, not repository lint) |
+| Stylelint configuration or the physical-CSS check | `node --test tests/lint-direction.test.js` (fixtures in a temporary workspace, not repository lint) |
 | JSDoc lint configuration or local plugin | `node --test tools/jsdoc-lint.test.mjs` (fixtures only; check source paths with the command in Doc comments) |
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
 | Built-in text, long text, right-to-left layout or locale formatting | `node --test browser-tests/i18n.test.js` (pseudo-localized fixture); requires Playwright/browser setup |
