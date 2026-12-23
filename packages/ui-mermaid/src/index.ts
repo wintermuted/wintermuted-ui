@@ -81,6 +81,33 @@ interface DiagramState {
   revision: number;
 }
 
+/**
+ * The edge-label background the adapter gives Mermaid's dark palette by default.
+ *
+ * Mermaid draws dark edge labels in #cccccc on #585858, which is 4.43:1. On this background the
+ * same text is 5.43:1, which meets the 4.5:1 that WCAG 1.4.3 requires.
+ */
+const darkEdgeLabelBackground = "#4b4b4b";
+
+/**
+ * Returns the theme variables to give Mermaid for a theme.
+ *
+ * The dark theme gets {@link darkEdgeLabelBackground} unless the caller sets
+ * `edgeLabelBackground`, or `labelBackground`, which Mermaid derives it from.
+ *
+ * @param theme - The theme being rendered.
+ * @param variables - The caller's `themeVariables`, which are never modified.
+ * @returns The caller's variables, or a copy with the dark default added.
+ */
+function themeVariables(
+  theme: MermaidTheme,
+  variables: MermaidRendererConfig["themeVariables"],
+): MermaidRendererConfig["themeVariables"] {
+  if (theme !== "dark" || variables?.edgeLabelBackground !== undefined ||
+    variables?.labelBackground !== undefined) return variables;
+  return { ...variables, edgeLabelBackground: darkEdgeLabelBackground };
+}
+
 // Mermaid's initialize() is global to its engine, not to an individual diagram.
 let queue: Promise<unknown> = Promise.resolve();
 let nextRenderer = 0;
@@ -129,8 +156,10 @@ export function createMermaidRenderer(options: MermaidRendererOptions = {}): Mer
     }
     engine ??= (await import("mermaid")).default;
     engine.startOnLoad = false;
+    const variables = themeVariables(theme, config.themeVariables);
     engine.initialize({
       ...config,
+      ...(variables === undefined ? {} : { themeVariables: variables }),
       theme: theme === "dark" ? "dark" : "default",
       startOnLoad: false,
       securityLevel: "strict",

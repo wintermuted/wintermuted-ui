@@ -275,8 +275,9 @@ pairs, so a palette change that breaks one fails CI.
 - Paragraphs inside an SVG `foreignObject`, such as Mermaid's HTML labels, use
   `--wm-color-text` rather than `--wm-color-text-secondary`, because they sit on
   the renderer's own fills. On Mermaid's dark edge-label background (`#585858`)
-  that's 5.39:1, where secondary text would be 3.58:1. Check again if you change
-  Mermaid's `themeVariables`.
+  that's 5.39:1, where secondary text would be 3.58:1. On the Wintermuted
+  Mermaid adapters' darker default, `#4b4b4b`, it's 6.61:1, and secondary text
+  would still be 4.40:1. Check again if you change Mermaid's `themeVariables`.
 
 ## Design-tool token exports
 
