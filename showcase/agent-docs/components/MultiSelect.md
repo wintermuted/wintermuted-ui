@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `e005439b82f63da84502857f09e33b9469a62439`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -98,9 +98,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/e005439b82f63da84502857f09e33b9469a62439/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/e005439b82f63da84502857f09e33b9469a62439/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 
@@ -108,7 +108,7 @@ Use the supported react-select `styles`, `className`, `classNamePrefix` and cust
 
 ## Keyboard and accessibility
 
-Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. While the menu shows only its "No options" or "Loading..." message, the adapter removes the menu's `listbox` role, so assistive technology isn't told about an empty list box. react-select's live region announces search results, including a search with no matches, but not a loading menu or a source with no options, so the adapter repeats those two messages in a visually hidden `role="status"` region rendered after the control. Both behaviors also apply to a custom `components.MenuList`, as long as it renders react-select's `MenuList`, or spreads its `innerProps` and passes its `innerRef` to the menu element. Because the status repeats the message text, tests that look for "No options" or "Loading..." should scope their query to the menu. Consult the installed vendor accessibility contract for configuration-specific behavior.
+Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. While the menu shows only its "No options" or "Loading..." message, the adapter removes the menu's `listbox` role, so assistive technology isn't told about an empty list box. react-select's live region announces search results, including a search with no matches, but not a loading menu or a source with no options, so the adapter repeats those two messages in a visually hidden `role="status"` region rendered after the control. Like react-select's own live region, the status follows the `aria-live` prop, so `aria-live="off"` silences it too. The role change and the status also work with a custom `components.MenuList`, as long as it renders react-select's `MenuList`, or spreads its `innerProps` and passes its `innerRef` to the menu element. Because the status repeats the message text, tests that look for "No options" or "Loading..." should scope their query to the menu. Consult the installed vendor accessibility contract for configuration-specific behavior.
 
 Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.
 
