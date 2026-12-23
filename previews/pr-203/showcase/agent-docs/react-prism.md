@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-prism`
 
 Optional `PrismCodeBlock`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/bd9a2690035df5a99f0dd7705f3260fcf1325ff1/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/5f98386495679326df964487b8f9c088012d21ce/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/bd9a2690035df5a99f0dd7705f3260fcf1325ff1/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component for React-owned code blocks: it manages initialization and
 updates. For non-React DOM or direct grammar/highlighter control, use
@@ -70,6 +70,13 @@ error's English message (`Syntax highlighting failed. Check the Prism
 installation and language.` and the cause) unless you pass
 `errorMessage: string`, such as a message from your translation catalog;
 `onError` still receives the error.
+
+The `pre` is a region in the tab order, so keyboard users can focus it and
+scroll long lines; the theme's `code-block.css` draws its focus outline. Its
+accessible name defaults to the language followed by `code sample`, in
+English, such as `typescript code sample`. Pass `regionLabel: string` for your
+own or a translated name. Other native attributes, including `aria-label`, go
+to the outer `div`, not the code region.
 
 SSR and initial hydration render escaped plain text. Highlighting starts after
 mount and reruns on source/language changes. Obsolete async results are discarded.
