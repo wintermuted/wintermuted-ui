@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { h, render, screen, userEvent } from "./setup.js";
+
+// The menu's message text, not the status that repeats it for screen readers.
+const inMenu = { selector: "[id$='-listbox'] *" };
 const { MultiSelect } = await import("@wintermuted/ui-react-select");
 
 test("MultiSelect preserves inputId precedence, instance props, formatted options, and single-value callbacks", async () => {
@@ -39,7 +42,7 @@ test("MultiSelect passes translated react-select text through instead of its Eng
     noOptionsMessage: () => "Sin opciones" }));
   assert.ok(screen.getByText("Elegir…"));
   await user.click(screen.getByRole("combobox", { name: "Paradas" }));
-  assert.ok(screen.getByText("Sin opciones"));
+  assert.ok(screen.getByText("Sin opciones", inMenu));
   assert.equal(screen.queryByText("No options"), null);
   assert.equal(screen.queryByText("Select..."), null);
 });
@@ -53,9 +56,9 @@ test("MultiSelect styles group headings and menu messages with a theme text toke
   await user.click(input);
   assert.ok(screen.getByText("Northbound"));
   await user.type(input, "zzz");
-  assert.ok(screen.getByText("No options"));
+  assert.ok(screen.getByText("No options", inMenu));
   rerender(h(MultiSelect, { "aria-label": "Stops", options: [], isLoading: true, styles }));
-  assert.ok(screen.getByText("Loading..."));
+  assert.ok(screen.getByText("Loading...", inMenu));
   for (const [part, style] of Object.entries(styles)) {
     assert.ok(style.mock.calls.length, `${part} was rendered`);
     assert.equal(style.mock.calls.at(-1).arguments[0].color, "var(--wm-color-text-muted)", part);
@@ -72,14 +75,14 @@ test("MultiSelect drops the list box role while its menu shows only a message", 
   assert.equal(listbox.getAttribute("aria-multiselectable"), "true");
   assert.equal(screen.getAllByRole("option").length, 2);
   await user.type(input, "zzz");
-  assert.ok(screen.getByText("No options"));
+  assert.ok(screen.getByText("No options", inMenu));
   assert.equal(screen.queryByRole("listbox"), null);
   const menuList = document.getElementById("react-select-stops-listbox");
-  assert.ok(menuList.contains(screen.getByText("No options")));
+  assert.ok(menuList.contains(screen.getByText("No options", inMenu)));
   assert.equal(menuList.hasAttribute("aria-multiselectable"), false);
   assert.equal(input.getAttribute("aria-controls"), "react-select-stops-listbox");
   rerender(h(MultiSelect, { "aria-label": "Stops", instanceId: "stops", options: [], isLoading: true }));
-  assert.ok(screen.getByText("Loading..."));
+  assert.ok(screen.getByText("Loading...", inMenu));
   assert.equal(screen.queryByRole("listbox"), null);
   await user.clear(input);
   rerender(h(MultiSelect, { "aria-label": "Stops", instanceId: "stops", options: groups }));
@@ -99,4 +102,33 @@ test("MultiSelect keeps a custom menu list and its own message components", asyn
   await user.type(input, "zzz");
   assert.ok(screen.getByText("Nothing here").closest("[data-custom-menu]"));
   assert.equal(screen.queryByRole("listbox"), null);
+});
+
+test("MultiSelect announces the loading and empty-source messages that react-select's live region skips", async () => {
+  const user = userEvent.setup();
+  const log = () => document.querySelector("[role=log]")?.textContent ?? "";
+  const props = { "aria-label": "Stops", loadingMessage: () => "Chargement des arrêts",
+    noOptionsMessage: () => "Aucun arrêt" };
+  const { rerender } = render(h(MultiSelect, { ...props, options: [], isLoading: true }));
+  const status = screen.getByRole("status");
+  assert.equal(status.textContent, "", "the status exists, empty, before the menu opens");
+  const input = screen.getByRole("combobox", { name: "Stops" });
+  await user.click(input);
+  assert.ok(screen.getByText("Chargement des arrêts", inMenu));
+  assert.equal(status.textContent, "Chargement des arrêts");
+  rerender(h(MultiSelect, { ...props, options: [] }));
+  assert.equal(status.textContent, "Aucun arrêt");
+  rerender(h(MultiSelect, { ...props, options: [{ value: 1, label: "North" }] }));
+  assert.equal(status.textContent, "", "react-select announces results itself");
+  assert.match(log(), /1 result available/);
+  await user.type(input, "zzz");
+  assert.ok(screen.getByText("Aucun arrêt", inMenu));
+  assert.equal(status.textContent, "", "react-select announces a search with no matches");
+  assert.match(log(), /0 results available for search term zzz/);
+  await user.clear(input);
+  rerender(h(MultiSelect, { ...props, options: [] }));
+  assert.equal(status.textContent, "Aucun arrêt");
+  await user.keyboard("{Escape}");
+  assert.equal(screen.queryByText("Aucun arrêt", inMenu), null);
+  assert.equal(status.textContent, "", "closing the menu clears the status");
 });

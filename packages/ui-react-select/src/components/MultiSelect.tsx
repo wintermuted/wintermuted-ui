@@ -1,5 +1,5 @@
-import { useId, useMemo } from "react";
-import type { ComponentType } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { ComponentType, CSSProperties, RefCallback } from "react";
 import ReactSelect, { components as defaultComponents, mergeStyles } from "react-select";
 import type { GroupBase, Props, StylesConfig } from "react-select";
 import type { CSSObjectWithLabel, MenuListProps } from "react-select";
@@ -45,9 +45,13 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
   };
 }
 
+// Hides the menu status from sight but not from screen readers.
+const visuallyHidden: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden",
+  clipPath: "inset(50%)", whiteSpace: "nowrap" };
+
 /**
  * Wraps a react-select menu list so that a menu showing only the no-options or loading message
- * is not exposed as a list box.
+ * is not exposed as a list box, and reports the messages that react-select doesn't announce.
  *
  * react-select 5 gives the menu list `role="listbox"` even when it holds only that message, and a
  * list box with no options fails axe's `aria-required-children` rule (JedWatson/react-select#6093).
@@ -55,15 +59,33 @@ function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Op
  * single message element otherwise. The message stays in the menu as plain text. Menus with
  * options keep their list box semantics.
  *
+ * react-select's live region announces search results, including a search with no matches, but
+ * says nothing while options load or when there are no options at all. In those two cases the
+ * wrapper passes the message's rendered text to `announce`, and passes an empty string otherwise
+ * and when the menu closes.
+ *
  * @param MenuList - The menu list to render: the consumer's custom component or react-select's.
+ * @param announce - Called with the text to announce, or an empty string for none.
  * @returns A menu list component that renders `MenuList` with or without the list box role.
  */
-function withoutEmptyListbox<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
+function withMenuMessages<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
   MenuList: ComponentType<MenuListProps<Option, IsMulti, Group>>,
+  announce: (message: string) => void,
 ) {
   return function MessageAwareMenuList(props: MenuListProps<Option, IsMulti, Group>) {
-    return <MenuList {...props} innerProps={Array.isArray(props.children) ? props.innerProps
-      : { ...props.innerProps, role: undefined, "aria-multiselectable": undefined }} />;
+    const node = useRef<HTMLDivElement | null>(null);
+    const hasOptions = Array.isArray(props.children);
+    const unannounced = !hasOptions && (props.selectProps.isLoading || !props.selectProps.options.length);
+    useEffect(() => announce(unannounced ? node.current?.textContent ?? "" : ""));
+    useEffect(() => () => announce(""), []);
+    return <MenuList {...props}
+      // react-select types innerRef as any Ref, but always passes its own callback.
+      innerRef={element => {
+        node.current = element;
+        (props.innerRef as RefCallback<HTMLDivElement>)(element);
+      }}
+      innerProps={hasOptions ? props.innerProps
+        : { ...props.innerProps, role: undefined, "aria-multiselectable": undefined }} />;
   };
 }
 
@@ -73,20 +95,23 @@ function withoutEmptyListbox<Option, IsMulti extends boolean, Group extends Grou
  *
  * The `id` prop sets the input's id when `inputId` is not given. Custom `styles` are merged
  * over the theme styles. A menu that shows only the no-options or loading message is not exposed
- * as a list box; a custom `components.MenuList` is still used.
+ * as a list box; a custom `components.MenuList` is still used. A visually hidden status after the
+ * control announces the loading message, and the no-options message when there are no options;
+ * react-select announces search results itself.
  */
 export function MultiSelect<Option = unknown, IsMulti extends boolean = true,
   Group extends GroupBase<Option> = GroupBase<Option>>({
   styles: overrides, isMulti, id, className, components, ...props
 }: MultiSelectProps<Option, IsMulti, Group>) {
   const generated = useId();
+  const [message, setMessage] = useState("");
   const menuList = components?.MenuList ?? defaultComponents.MenuList;
-  const MenuList = useMemo(() => withoutEmptyListbox<Option, IsMulti, Group>(menuList), [menuList]);
-  return <ReactSelect<Option, IsMulti, Group>
+  const MenuList = useMemo(() => withMenuMessages<Option, IsMulti, Group>(menuList, setMessage), [menuList]);
+  return <><ReactSelect<Option, IsMulti, Group>
     instanceId={generated} {...props} inputId={props.inputId ?? id}
     className={["wm-search-select", className].filter(Boolean).join(" ")}
     isMulti={isMulti === undefined ? (true as IsMulti) : isMulti}
     styles={mergeStyles(themeStyles<Option, IsMulti, Group>(), overrides)}
     components={{ ...components, MenuList }}
-  />;
+  /><span role="status" style={visuallyHidden}>{message}</span></>;
 }
