@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-mermaid`
 
 Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a706a05eeae04526ec1d6740a5896cbf4817e0bd/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/ae459a6a77ed88476dc952ceb0933d60e0c3aa65/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a706a05eeae04526ec1d6740a5896cbf4817e0bd/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/ae459a6a77ed88476dc952ceb0933d60e0c3aa65/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component when React owns a diagram: it handles initialization, prop
 updates and cleanup. Use `@wintermuted/ui-mermaid` for non-React targets or
@@ -82,6 +82,6 @@ by this small wrapper; use the framework-neutral adapter for advanced control.
 No global CSS is injected. Theme CSS is optional application presentation.
 With the theme's base styles loaded, label text meets 4.5:1 on Mermaid's light
 and dark label backgrounds; see the
-[`@wintermuted/ui-mermaid` themes section](https://github.com/wintermuted/wintermuted-ui/blob/a706a05eeae04526ec1d6740a5896cbf4817e0bd/packages/ui-mermaid/README.md#security-errors-and-themes).
+[`@wintermuted/ui-mermaid` themes section](https://github.com/wintermuted/wintermuted-ui/blob/ae459a6a77ed88476dc952ceb0933d60e0c3aa65/packages/ui-mermaid/README.md#security-errors-and-themes).
 Do not pack the source workspace; Nx stages compiled ESM/declarations and
 the vendor-inclusive `/bundled` entry. CI exercises both installed transports.
