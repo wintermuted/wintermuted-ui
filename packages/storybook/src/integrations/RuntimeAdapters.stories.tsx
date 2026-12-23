@@ -25,7 +25,7 @@ function Example({ integration }: Props) {
       code.textContent = "const answer = 42;";
       source.append(code);
     }
-    if (integration === "diagrams") source.textContent = "flowchart LR\n A[Tokens] --> B[Components]";
+    if (integration === "diagrams") source.textContent = "flowchart LR\n A[Tokens] -->|styles| B[Components]";
     target.replaceChildren(source);
     async function render() {
       try {

@@ -129,7 +129,12 @@ Pass `"light"` or `"dark"` on each requested theme change; these map to Mermaid'
 `"default"` and `"dark"` palettes. No document attributes, media queries, CSS
 tokens, or storage are observed or changed. For branding, pass trusted Mermaid
 `themeVariables`/`fontFamily` through `config`; this adapter does not invent a
-second Wintermuted token palette. Set Mermaid `accTitle`/`accDescr` in diagram
+second Wintermuted token palette. Mermaid draws flowchart labels as HTML
+paragraphs inside the SVG. The theme's base styles give those paragraphs
+`--wm-color-text`, which meets 4.5:1 on Mermaid's light and dark label
+backgrounds. Without the theme, Mermaid's own dark edge-label text is 4.43:1.
+Check label contrast again if you change Mermaid's `themeVariables`
+or `themeCSS`. Set Mermaid `accTitle`/`accDescr` in diagram
 source for accessible diagram names/descriptions.
 
 Strict Mermaid is not a general untrusted-content sandbox or a network policy.

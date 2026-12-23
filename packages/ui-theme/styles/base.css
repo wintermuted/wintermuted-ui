@@ -120,6 +120,12 @@ p {
   color: var(--wm-color-text-secondary);
 }
 
+/* HTML inside an SVG, such as a Mermaid label, sits on the renderer's fills, not a theme surface.
+   Primary text keeps 4.5:1 on Mermaid's light and dark label backgrounds; secondary text doesn't. */
+:where(foreignObject) p {
+  color: var(--wm-color-text);
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
