@@ -36,7 +36,9 @@ and `inputId`. `inputId` takes precedence over the fallback `id`.
 
 The adapter provides a stable generated instance ID, the `wm-search-select` class,
 and CSS-variable styles that follow Wintermuted theme changes, including open
-menus. Consumer `styles` overrides are merged over the theme styles. Explicit
+menus. Group headings and the "No options" and "Loading..." messages use
+`--wm-color-text-muted`, which meets 4.5:1 contrast in both themes. Consumer
+`styles` overrides are merged over the theme styles. Explicit
 `instanceId`, `className`, and other react-select props remain supported.
 
 ### Translated text
@@ -72,8 +74,12 @@ inherit tokens from its target; place it inside a scoped theme when needed.
 
 Provide an accessible label and preserve react-select's keyboard/ARIA
 forwarding in custom components. Tab reaches the control, typing searches,
-arrows navigate options, Enter selects and Escape closes the menu. Consult
-the installed vendor accessibility contract for configuration-specific behavior.
+arrows navigate options, Enter selects and Escape closes the menu. While the
+menu shows only its "No options" or "Loading..." message, the adapter removes
+the menu's `listbox` role, so assistive technology isn't told about an empty
+list box. This also applies to a custom `components.MenuList`, as long as it
+renders react-select's `MenuList` or spreads its `innerProps`. Consult the
+installed vendor accessibility contract for configuration-specific behavior.
 
 ### Limitations
 

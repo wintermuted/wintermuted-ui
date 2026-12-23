@@ -650,6 +650,23 @@ const checks = [
       await accessible(page, "controlled multi-selection and keyboard removal");
     },
   },
+  ...[
+    ["components-multiselect--grouped-options", "Product", "listbox"],
+    ["components-multiselect--no-matching-options", "No options", null],
+    ["components-multiselect--loading", "Loading...", null],
+  ].map(([id, text, role]) => ({
+    id,
+    play: true,
+    async run(page) {
+      await completedPlay(page);
+      await page.getByText(text, { exact: true }).waitFor();
+      const menu = page.locator("[id$='-listbox']");
+      assert.equal(await menu.getAttribute("role"), role, "only a menu with options is a list box");
+      const input = page.getByRole("combobox", { name: "Project teams" });
+      assert.equal(await input.getAttribute("aria-controls"), await menu.getAttribute("id"));
+      await accessible(page, `open menu showing ${text}`);
+    },
+  })),
 ];
 
 // Each case has its own time limit and the suite has none. A shared deadline for every case
