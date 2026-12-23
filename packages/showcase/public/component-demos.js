@@ -326,7 +326,7 @@
         header.setAttribute("aria-sort", active ? direction === "asc" ? "ascending" : "descending" : "none");
         header.querySelectorAll("button").forEach(button => button.classList.toggle("is-active", active));
         header.querySelector("[data-direction]").setAttribute("aria-label",
-          `Sort ${header.dataset.column} ${direction === "asc" ? "descending" : "ascending"}`);
+          `Reverse: sort ${header.dataset.column} ${direction === "asc" ? "descending" : "ascending"}`);
       });
     }
     headers.forEach(header => {

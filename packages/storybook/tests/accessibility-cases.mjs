@@ -151,6 +151,23 @@ export const accessibilityChecks = [
     },
   },
   {
+    id: "components-codepreview--highlighted",
+    async run(page) {
+      await page.setViewportSize({ width: 320, height: 900 });
+      const code = page.getByRole("region", { name: "html code sample", exact: true });
+      await code.waitFor();
+      await page.waitForFunction(() => document.querySelector(".code-block code .token"));
+      assert.equal(await code.evaluate(node => node.scrollWidth > node.clientWidth), true, "The highlighted line scrolls at 320 px");
+      await page.getByRole("button", { name: "Start a project", exact: true }).focus();
+      await page.keyboard.press("Tab");
+      await focused(code);
+      assert.notEqual(await code.evaluate(node => getComputedStyle(node).outlineStyle), "none");
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector(".code-block").scrollLeft > 0);
+      await accessible(page, "keyboard-scrolled narrow highlighted code");
+    },
+  },
+  {
     id: "components-button--playground",
     async run(page, theme) {
       const button = page.getByRole("button", { name: "Save changes", exact: true });

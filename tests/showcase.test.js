@@ -480,6 +480,28 @@ test("every registered source page expands its slots and retains its content", (
   }
 });
 
+test("authored code samples are named regions keyboard users can focus to scroll", () => {
+  for (const page of site.pages) {
+    for (const [tag] of readPage(page.file).matchAll(/<pre\b[^>]*>/g)) {
+      // Mermaid source blocks are replaced by their rendered diagram.
+      if (/\bclass="[^"]*\bmermaid\b/.test(tag)) continue;
+      const label = `${page.file}: ${tag}`;
+      assert.match(tag, /\stabindex="0"/, label);
+      assert.match(tag, /\srole="region"/, label);
+      assert.match(tag, /\saria-(?:label="[^"]*\S[^"]*"|labelledby="[^"]+")/, label);
+    }
+  }
+});
+
+test("the GitHub topbar link shows its name where no icon script replaces the placeholder", () => {
+  for (const [file, icon] of [["buttons.html", true], ["react-runtimes.html", false], ["react.html", false]]) {
+    const link = renderPage(readPage(file), file, site).match(/<a class="docs-topbar-github[^"]*"[^>]*>.*?<\/a>/)?.[0];
+    assert.match(link, /aria-label="View on GitHub"/, file);
+    if (icon) assert.match(link, /^<a class="docs-topbar-github"[^>]*><i data-lucide="github" aria-hidden="true"><\/i><\/a>$/, file);
+    else assert.match(link, /^<a class="docs-topbar-github docs-topbar-github-text"[^>]*>GitHub<\/a>$/, file);
+  }
+});
+
 test("navigation renders active links, disclosure state and unlisted pages without JavaScript", () => {
   assert.equal(site.navigation[0].label, "Getting started");
   assert.deepEqual(site.navigation[0].items.slice(0, 3), ["docs.html", "installation.html", "usage.html"]);

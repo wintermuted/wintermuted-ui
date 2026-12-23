@@ -196,6 +196,7 @@ Markdown architecture/release documentation stays in `docs` on GitHub; it is not
 | `npm test` | Component behavior, CSS exports, local linking, release selection, and baseline cleanup |
 | `npm run test:pack` | Real packed installation, no React in CSS-only consumers, and standalone React imports |
 | `npm run test:browser` | Native browser interactions |
+| `npm run test:showcase-axe` | WCAG 2.2 AA axe scan of every built showcase page in light and dark themes |
 | CI consumer checks | TypeScript declarations, React 18 compatibility, Vite and Webpack integration |
 | [Public API reports](api-reports.md) | Reviewable declaration, CSS export and token differences from published release contracts; not a compatibility proof |
 | Published consumer mode | Exact checksum-pinned npm packages in an isolated rendered app, installed origins, release-documentation matching; CI adds declarations and bundlers |

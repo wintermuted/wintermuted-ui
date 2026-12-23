@@ -172,6 +172,7 @@ runtime coverage; unused suppressions fail CI. See the
 | Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
 | Built-in text, long text, right-to-left layout or locale formatting | `node --test browser-tests/i18n.test.js` (pseudo-localized fixture); requires Playwright/browser setup |
 | Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
+| Showcase page accessibility (every registered page, light and dark) | `npm run test:showcase-axe` against CI-built output, or a running showcase via `SHOWCASE_TEST_URL`; see the [showcase accessibility layer](docs/repository-guide.md#accessibility) |
 | Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
 
 Use `npm test` for broader behavior coverage and `npm run test:browser` for the

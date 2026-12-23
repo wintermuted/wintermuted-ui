@@ -173,6 +173,8 @@ border and corner radius, retaining its language header and copy-button styles.
 Load the styles for preview controls separately (`button.css` above).
 Both slots stay mounted and preserve normal document/focus order. Code scrolls
 horizontally rather than widening the card; applications can limit its height.
+Give each `pre.code-block` `tabindex="0"`, `role="region"` and an `aria-label`
+so keyboard users can reach and scroll it; `code-block.css` draws its focus outline.
 Base resets are optional. Source must be escaped text inside semantic `pre/code`;
 CSS does not generate source, initialize Prism, add line numbers or perform
 clipboard operations. Applications own those enhancements and their accessible

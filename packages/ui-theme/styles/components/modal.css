@@ -82,6 +82,13 @@
   padding: 1rem 1.25rem;
 }
 
+/* A scrolling body is focusable so keyboard users can scroll it; inset to stay inside the panel. */
+.modal-body:focus-visible,
+.wm-modal-body:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: -2px;
+}
+
 .modal-footer,
 .wm-modal-footer {
   display: flex;

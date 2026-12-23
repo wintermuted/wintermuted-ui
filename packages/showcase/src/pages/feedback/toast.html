@@ -101,14 +101,14 @@
           </p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div id="toast" class="wm-toast wm-toast-success" role="status" aria-live="polite"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div id="toast" class="wm-toast wm-toast-success" role="status" aria-live="polite"&gt;
   Operation complete.
   &lt;button class="wm-toast-dismiss" type="button" aria-label="Dismiss"&gt;&amp;#x2715;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
           </div>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">function showToast(id, durationMs = 3000) {
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">function showToast(id, durationMs = 3000) {
   const el = document.getElementById(id);
   el.classList.add('wm-toast-visible');
   setTimeout(() => {

@@ -4,11 +4,12 @@
   Structure:
     <div class="code-sample" data-lang="html">
       <button class="code-copy-btn" type="button">Copy</button>
-      <pre class="code-block"><code class="language-html">…</code></pre>
+      <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">…</code></pre>
     </div>
 
   The header bar (language label) is rendered via ::before on .code-sample using
   the data-lang attribute. The copy button is absolutely positioned in that bar.
+  Code scrolls horizontally, so the named, focusable region lets keyboard users scroll it.
 */
 
 .code-sample {
@@ -78,6 +79,12 @@ pre.code-block {
   color: var(--wm-color-text-secondary);
   margin: 0;
   tab-size: 2;
+}
+
+/* Inset, because .code-sample clips anything drawn outside the block. */
+pre.code-block:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: -2px;
 }
 
 .code-block code {

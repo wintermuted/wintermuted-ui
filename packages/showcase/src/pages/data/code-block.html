@@ -55,7 +55,7 @@
           </ul>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
   &lt;button class="code-copy-btn" type="button" data-copy&gt;Copy&lt;/button&gt;
   &lt;pre class="code-block"&gt;&lt;code class="language-html"&gt;
     &lt;!-- your escaped HTML here --&gt;
@@ -86,7 +86,7 @@
             and a rendered <code>code</code> slot, without adding a Prism dependency:</p>
           <div class="code-sample" data-lang="tsx">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
+            <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
 
 const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start a project&lt;/button&gt;';
 
@@ -110,7 +110,7 @@ const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start 
           <p>Set <code>data-lang="html"</code> and <code>class="language-html"</code> on the inner <code>&lt;code&gt;</code>.</p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
   &lt;h3&gt;Card Title&lt;/h3&gt;
   &lt;p&gt;Card body text.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -122,7 +122,7 @@ const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start 
           <p>Use <code>data-lang="js"</code> and <code>class="language-js"</code> (or <code>language-javascript</code>).</p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
 if (saved === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
 }</code></pre>
@@ -134,7 +134,7 @@ if (saved === 'dark') {
           <p>Use <code>data-lang="css"</code> and <code>class="language-css"</code>.</p>
           <div class="code-sample" data-lang="css">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-css">:root {
+            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">:root {
   --wm-color-accent: #3b82f6;
   --wm-radius-md: 0.5rem;
 }
@@ -151,7 +151,7 @@ if (saved === 'dark') {
           <p>Use <code>data-lang="bash"</code> and <code>class="language-bash"</code>.</p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-bash">npm install @wintermuted/ui-theme
+            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">npm install @wintermuted/ui-theme
 # or
 yarn add @wintermuted/ui-theme</code></pre>
           </div>
@@ -181,7 +181,7 @@ yarn add @wintermuted/ui-theme</code></pre>
           </p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">// showcase.js — wireCopyButtons()
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">// showcase.js — wireCopyButtons()
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const pre = btn.closest('.code-sample').querySelector('pre');
@@ -203,7 +203,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </p>
           <div class="code-sample" data-lang="css">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-css">/* showcase.css */
+            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">/* showcase.css */
 .code-sample {
   position: relative;
 }
@@ -231,7 +231,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
 &lt;link
   rel="stylesheet"
   href="./assets/ui-prism/styles/prism.css"
@@ -245,7 +245,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </div>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
 highlighter.highlightAll(document);
 
 // npm: import { initPrism } from "@wintermuted/ui-prism";

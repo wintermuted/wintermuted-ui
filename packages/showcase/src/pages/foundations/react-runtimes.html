@@ -43,11 +43,11 @@
             <p>Install the supported Lucide peer and import only the icons you need.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Lucide install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-lucide lucide@0.475 react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-lucide lucide@0.475 react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Lucide example">Copy</button>
-              <pre class="code-block"><code>import { Sun } from "lucide";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import { Sun } from "lucide";
 import { LucideIcon } from "@wintermuted/ui-react-lucide";
 
 export function DaylightIcon() {
@@ -60,11 +60,11 @@ export function DaylightIcon() {
             <p>No separate Lucide install. This entry includes the full catalog, not just the selected icon.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Lucide install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-lucide react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-lucide react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Lucide example">Copy</button>
-              <pre class="code-block"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import { LucideIcon, icons } from "@wintermuted/ui-react-lucide/bundled";
 
 export function DaylightIcon() {
   return &lt;LucideIcon icon={icons.Sun} aria-label="Daylight" width={20} height={20} /&gt;;
@@ -79,6 +79,8 @@ export function DaylightIcon() {
         <p>Pass <code>source</code> and <code>language</code>; highlighting updates after mounting.
           Unknown languages remain plain text. Failures retain readable source and display an alert;
           pass <code>errorMessage</code> to replace its English text, such as with a message from your translation catalog.
+          The code is a focusable region named after its language, such as <q>typescript code sample</q>, so keyboard
+          users can scroll long lines; pass <code>regionLabel</code> for your own or a translated name.
           Load theme and syntax CSS once at the application entry.
           See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-prism/README.md">PrismCodeBlock contract</a>.</p>
         <div class="react-runtime-transports">
@@ -87,11 +89,11 @@ export function DaylightIcon() {
             <p>Install the framework-neutral adapter and its supported Prism peer.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Prism install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.30.0 @wintermuted/ui-theme react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-prism prismjs@~1.30.0 @wintermuted/ui-theme react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Prism example">Copy</button>
-              <pre class="code-block"><code>import "@wintermuted/ui-theme/index.css";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import "@wintermuted/ui-theme/index.css";
 import "@wintermuted/ui-prism/styles/prism.css";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism";
 
@@ -105,11 +107,11 @@ export function HighlightedCode() {
             <p>No separate adapter or Prism install. Keep the theme and load syntax CSS from the React package.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Prism install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-theme react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-prism @wintermuted/ui-theme react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Prism example">Copy</button>
-              <pre class="code-block"><code>import "@wintermuted/ui-theme/index.css";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import "@wintermuted/ui-theme/index.css";
 import "@wintermuted/ui-react-prism/styles/prism.css";
 import { PrismCodeBlock } from "@wintermuted/ui-react-prism/bundled";
 
@@ -135,11 +137,11 @@ export function HighlightedCode() {
             <p>Install the framework-neutral renderer and its Mermaid peer.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Mermaid install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy external Mermaid example">Copy</button>
-              <pre class="code-block"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 
 export function BuildPipeline() {
   return &lt;MermaidDiagram label="Build pipeline" theme="light"
@@ -152,11 +154,11 @@ export function BuildPipeline() {
             <p>No separate renderer or Mermaid install. The React component's API is unchanged.</p>
             <div class="code-sample" data-lang="shell">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Mermaid install command">Copy</button>
-              <pre class="code-block"><code>npm install @wintermuted/ui-react-mermaid react react-dom</code></pre>
+              <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-react-mermaid react react-dom</code></pre>
             </div>
             <div class="code-sample" data-lang="tsx">
               <button class="code-copy-btn" type="button" data-copy aria-label="Copy bundled Mermaid example">Copy</button>
-              <pre class="code-block"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
+              <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code>import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
 
 export function BuildPipeline() {
   return &lt;MermaidDiagram label="Build pipeline" theme="light"

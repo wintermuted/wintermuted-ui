@@ -82,6 +82,9 @@ jobs:
         run: node --test --test-force-exit browser-tests/runtime-integrations.test.js
         env:
           WM_RUNTIME_BUILT_SITE: "true"
+      - name: Scan every built showcase page with axe in light and dark
+        timeout-minutes: 10
+        run: npm run test:showcase-axe
       - name: Check Storybook keyboard interactions and accessibility
         run: npm run test:storybook
       - name: Run native browser behavior tests

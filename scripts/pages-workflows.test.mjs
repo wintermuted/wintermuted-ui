@@ -254,16 +254,19 @@ test("compatibility deadlines bound stalled tests without dropping either React 
   assert.match(settings, /react: \[18, 19\]/);
   for (const [name, maximum] of [
     ["Run React behavior, package boundaries, and showcase tests", 5],
+    ["Scan every built showcase page with axe in light and dark", 10],
     ["Run native browser behavior tests", 15],
     ["Run complete unit and release integration suite", 10],
   ]) {
     const step = packageJob.slice(packageJob.indexOf(`      - name: ${name}\n`)).split("\n      - ")[0];
     const minutes = Number(step.match(/^        timeout-minutes: (\d+)$/m)?.[1]);
     assert.ok(minutes > 0 && minutes <= maximum, `${name} must time out within ${maximum} minutes`);
-    assert.match(step, /run: (?:node --test|npm test|npm run test:browser)/);
+    assert.match(step, /run: (?:node --test|npm test|npm run test:browser|npm run test:showcase-axe)/);
   }
   const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts;
-  assert.match(scripts["test:browser"], /^node --test --test-force-exit /, "a timed-out browser test must not keep its browser and server alive");
+  for (const script of ["test:browser", "test:showcase-axe"]) {
+    assert.match(scripts[script], /^node --test --test-force-exit /, "a timed-out browser test must not keep its browser and server alive");
+  }
   for (const run of packageJob.match(/run: node --test [^\n]*browser-tests\/[^\n]*/g)) {
     assert.match(run, /--test-force-exit/, run);
   }

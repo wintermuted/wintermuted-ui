@@ -243,7 +243,7 @@ test("non-React showcase counterparts render, copy independently and retain thei
       assert.deepEqual(await table.locator("tbody tr").evaluateAll(rows => rows.map(row => row.dataset.merchant)),
         ["Figma", "Netflix", "Adobe"]);
       assert.equal(await table.locator('[data-column="amount"]').getAttribute("aria-sort"), "ascending");
-      await table.getByRole("button", { name: "Sort amount descending" }).click();
+      await table.getByRole("button", { name: "Reverse: sort amount descending" }).click();
       assert.deepEqual(await table.locator("tbody tr").evaluateAll(rows => rows.map(row => row.dataset.merchant)),
         ["Adobe", "Netflix", "Figma"]);
       assert.equal(await table.locator('[data-column="amount"]').getAttribute("aria-sort"), "descending");
