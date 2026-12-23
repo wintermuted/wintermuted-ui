@@ -482,27 +482,23 @@ test("every registered source page expands its slots and retains its content", (
 
 test("authored code samples are named regions keyboard users can focus to scroll", () => {
   for (const page of site.pages) {
-    const source = new JSDOM(readPage(page.file));
-    // Mermaid source blocks are replaced by their rendered diagram.
-    for (const pre of source.window.document.querySelectorAll("pre:not(.mermaid)")) {
-      const label = `${page.file}: ${pre.textContent.trim().split("\n")[0]}`;
-      assert.equal(pre.getAttribute("tabindex"), "0", label);
-      assert.equal(pre.getAttribute("role"), "region", label);
-      assert.ok(pre.getAttribute("aria-label")?.trim() || pre.getAttribute("aria-labelledby"), label);
+    for (const [tag] of readPage(page.file).matchAll(/<pre\b[^>]*>/g)) {
+      // Mermaid source blocks are replaced by their rendered diagram.
+      if (/\bclass="[^"]*\bmermaid\b/.test(tag)) continue;
+      const label = `${page.file}: ${tag}`;
+      assert.match(tag, /\stabindex="0"/, label);
+      assert.match(tag, /\srole="region"/, label);
+      assert.match(tag, /\saria-(?:label="[^"]*\S[^"]*"|labelledby="[^"]+")/, label);
     }
-    source.window.close();
   }
 });
 
 test("the GitHub topbar link shows its name where no icon script replaces the placeholder", () => {
   for (const [file, icon] of [["buttons.html", true], ["react-runtimes.html", false], ["react.html", false]]) {
-    const output = render(file);
-    const link = output.window.document.querySelector(".docs-topbar-github");
-    assert.equal(link.getAttribute("aria-label"), "View on GitHub", file);
-    assert.equal(Boolean(link.querySelector('i[data-lucide="github"]')), icon, file);
-    assert.equal(link.textContent.trim(), icon ? "" : "GitHub", file);
-    assert.equal(link.classList.contains("docs-topbar-github-text"), !icon, file);
-    output.window.close();
+    const link = renderPage(readPage(file), file, site).match(/<a class="docs-topbar-github[^"]*"[^>]*>.*?<\/a>/)?.[0];
+    assert.match(link, /aria-label="View on GitHub"/, file);
+    if (icon) assert.match(link, /^<a class="docs-topbar-github"[^>]*><i data-lucide="github" aria-hidden="true"><\/i><\/a>$/, file);
+    else assert.match(link, /^<a class="docs-topbar-github docs-topbar-github-text"[^>]*>GitHub<\/a>$/, file);
   }
 });
 
