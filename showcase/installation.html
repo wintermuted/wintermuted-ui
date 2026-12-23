@@ -16,10 +16,10 @@
     <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
     <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
     <script type="module" crossorigin src="./assets/prism-C7kgpyXP.js"></script>
-    <script type="module" crossorigin src="./assets/runtime-integrations-CYd0TLmG.js"></script>
+    <script type="module" crossorigin src="./assets/runtime-integrations-DWuAhaO-.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-S0iww7TH.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-DPuA39tF.css">
     <link rel="stylesheet" crossorigin href="./assets/component-demos-DdDVsS1t.css">
   </head>
   <body>
@@ -95,12 +95,12 @@
           <p>Install from npm:</p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-bash">npm install @wintermuted/ui-theme</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">npm install @wintermuted/ui-theme</code></pre>
           </div>
           <p>Or with yarn:</p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-bash">yarn add @wintermuted/ui-theme</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">yarn add @wintermuted/ui-theme</code></pre>
           </div>
         <hr>
 
@@ -109,12 +109,12 @@
           <p>Import once at your app entry point. In a Vite / bundler project:</p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">import '@wintermuted/ui-theme';</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">import '@wintermuted/ui-theme';</code></pre>
           </div>
           <p>Or reference directly in HTML:</p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;link rel="stylesheet" href="node_modules/@wintermuted/ui-theme/index.css" /&gt;</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;link rel="stylesheet" href="node_modules/@wintermuted/ui-theme/index.css" /&gt;</code></pre>
           </div>
         <hr>
 
@@ -126,7 +126,7 @@
           </p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">// Enable dark mode
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">// Enable dark mode
 document.documentElement.setAttribute('data-theme', 'dark');
 
 // Restore light mode
@@ -135,7 +135,7 @@ document.documentElement.removeAttribute('data-theme');</code></pre>
           <p>Persist the preference across sessions:</p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">const saved = localStorage.getItem('theme');
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const saved = localStorage.getItem('theme');
 if (saved === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
 }</code></pre>
@@ -157,11 +157,11 @@ if (saved === 'dark') {
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html" data-demo-markup="appearance-example"></code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="appearance-example"></code></pre>
           </div>
           <div class="code-sample" data-lang="javascript">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript" data-demo-script="appearance-example"></code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript" data-demo-script="appearance-example"></code></pre>
           </div>
           <h2 id="design-tokens" aria-label="Design Tokens" data-docs-heading="Design Tokens" class="wm-heading"><a class="wm-heading-anchor" href="#design-tokens" aria-label="Link to Design Tokens">#</a>Design Tokens</h2>
           <p>Try the <a href="./theme-playground.html">theme playground</a> to edit existing tokens
@@ -172,7 +172,7 @@ if (saved === 'dark') {
           </p>
           <div class="code-sample" data-lang="css">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-css">.my-card {
+            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">.my-card {
   background: var(--wm-color-surface-solid);
   border: 1px solid var(--wm-color-border);
   border-radius: var(--wm-radius-sm);
@@ -242,7 +242,7 @@ if (saved === 'dark') {
           </p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-bash"># In the wintermuted-ui repo
+            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash"># In the wintermuted-ui repo
 node scripts/prepare-theme-react.mjs
 npm link --workspace=@wintermuted/ui-theme
 
@@ -256,7 +256,7 @@ npm link @wintermuted/ui-theme</code></pre>
           </p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">// vite.config.ts
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">// vite.config.ts
 export default defineConfig({
   server: {
     fs: { allow: ['..'] },

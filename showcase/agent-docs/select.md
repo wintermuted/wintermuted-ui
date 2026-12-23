@@ -6,9 +6,9 @@ Theme-aware react-select components, published independently from the core
 `@wintermuted/ui-react` components. Native `Select` remains in ui-react.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react-select/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-select/AGENTS.md).
 
 ```sh
 npm install @wintermuted/ui-react-select react react-dom react-select
@@ -50,7 +50,9 @@ the "Select..." placeholder, "No options", "Loading...", its screen-reader live
 messages and each value's "Remove" button name. Pass translated
 `placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
 `screenReaderStatus`, and a `components.MultiValueRemove` with a translated
-`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+`aria-label`, in apps that aren't English. The adapter's status region
+repeats whatever `noOptionsMessage` and `loadingMessage` render, so it needs no
+separate translation. Layout follows the inherited `dir`;
 set react-select's `isRtl` as well so its menu and keyboard handling match.
 
 ## Unified reference pilot
@@ -79,9 +81,15 @@ forwarding in custom components. Tab reaches the control, typing searches,
 arrows navigate options, Enter selects and Escape closes the menu. While the
 menu shows only its "No options" or "Loading..." message, the adapter removes
 the menu's `listbox` role, so assistive technology isn't told about an empty
-list box. This also applies to a custom `components.MenuList`, as long as it
-renders react-select's `MenuList` or spreads its `innerProps`. Consult the
-installed vendor accessibility contract for configuration-specific behavior.
+list box. react-select's live region announces search results, including a
+search with no matches, but not a loading menu or a source with no options, so
+the adapter repeats those two messages in a visually hidden `role="status"`
+region rendered after the control. Both behaviors also apply to a custom
+`components.MenuList`, as long as it renders react-select's `MenuList`, or
+spreads its `innerProps` and passes its `innerRef` to the menu element.
+Because the status repeats the message text, tests that look for "No options"
+or "Loading..." should scope their query to the menu. Consult the installed
+vendor accessibility contract for configuration-specific behavior.
 
 ### Limitations
 

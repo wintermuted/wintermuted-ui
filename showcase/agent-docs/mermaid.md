@@ -9,11 +9,11 @@ only when `initialize()` or `render()` is called, so importing the package is sa
 without a browser DOM. Rendering itself requires a browser and a connected element.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this adapter when your application owns renderer lifecycle or needs advanced
 configuration. In a React tree, prefer the separately installed
-[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react-mermaid/README.md),
+[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-mermaid/README.md),
 which handles initialization, updates and cleanup. Do not render into its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
@@ -131,7 +131,12 @@ Pass `"light"` or `"dark"` on each requested theme change; these map to Mermaid'
 `"default"` and `"dark"` palettes. No document attributes, media queries, CSS
 tokens, or storage are observed or changed. For branding, pass trusted Mermaid
 `themeVariables`/`fontFamily` through `config`; this adapter does not invent a
-second Wintermuted token palette. Set Mermaid `accTitle`/`accDescr` in diagram
+second Wintermuted token palette. Mermaid draws flowchart labels as HTML
+paragraphs inside the SVG. The theme's base styles give those paragraphs
+`--wm-color-text`, which meets 4.5:1 on Mermaid's light and dark label
+backgrounds. Without the theme, Mermaid's own dark edge-label text is 4.43:1.
+Check label contrast again if you change Mermaid's `themeVariables`
+or `themeCSS`. Set Mermaid `accTitle`/`accDescr` in diagram
 source for accessible diagram names/descriptions.
 
 Strict Mermaid is not a general untrusted-content sandbox or a network policy.

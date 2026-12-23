@@ -17,13 +17,13 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference-C5pTmv-J.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-BV8PVVHf.js"></script>
   <script type="module" crossorigin src="./assets/prism-C7kgpyXP.js"></script>
-  <script type="module" crossorigin src="./assets/runtime-integrations-CYd0TLmG.js"></script>
+  <script type="module" crossorigin src="./assets/runtime-integrations-DWuAhaO-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
   <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
   <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-  <link rel="stylesheet" crossorigin href="./assets/showcase-S0iww7TH.css">
+  <link rel="stylesheet" crossorigin href="./assets/showcase-DPuA39tF.css">
 </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -95,11 +95,11 @@
           <h3 id="default" aria-label="Default" data-docs-heading="Default" class="wm-heading"><a class="wm-heading-anchor" href="#default" aria-label="Link to Default">#</a>Default</h3>
           <p>Apply <code>.wm-slider</code> to any <code>&lt;input type="range"&gt;</code>.</p>
           <div style="max-width: 320px; margin: 0.75rem 0;">
-            <input type="range" class="wm-slider" min="1" max="10" value="5" />
+            <input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" />
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;input type="range" class="wm-slider" min="1" max="10" value="5" /&gt;</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" /&gt;</code></pre>
           </div>
         <hr>
 
@@ -111,7 +111,7 @@
           </p>
           <div style="max-width: 320px; margin: 0.75rem 0;">
             <div class="wm-slider-row">
-              <span class="wm-slider-label">Generation Speed</span>
+              <label class="wm-slider-label" for="slider-demo">Generation Speed</label>
               <span class="wm-slider-value" id="slider-demo-value">5</span>
             </div>
             <input type="range" class="wm-slider" id="slider-demo" min="1" max="10" value="5"
@@ -119,11 +119,11 @@
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div class="wm-slider-row"&gt;
-  &lt;span class="wm-slider-label"&gt;Generation Speed&lt;/span&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-slider-row"&gt;
+  &lt;label class="wm-slider-label" for="speed"&gt;Generation Speed&lt;/label&gt;
   &lt;span class="wm-slider-value" id="val"&gt;5&lt;/span&gt;
 &lt;/div&gt;
-&lt;input type="range" class="wm-slider" min="1" max="10" value="5"
+&lt;input type="range" class="wm-slider" id="speed" min="1" max="10" value="5"
   oninput="document.getElementById('val').textContent = this.value" /&gt;</code></pre>
           </div>
         <hr>
@@ -136,7 +136,7 @@
           </p>
           <div style="max-width: 320px; margin: 0.75rem 0;">
             <div class="wm-slider-row">
-              <span class="wm-slider-label">Zoom</span>
+              <label class="wm-slider-label" for="zoom-slider">Zoom</label>
               <span class="wm-slider-value" id="zoom-val">50</span>
             </div>
             <input type="range" class="wm-slider" id="zoom-slider" min="0" max="100" value="50" step="10"
@@ -151,7 +151,7 @@
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;input type="range" class="wm-slider" min="0" max="100" value="50" step="10" /&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Zoom" min="0" max="100" value="50" step="10" /&gt;
 &lt;div class="wm-slider-ticks"&gt;
   &lt;span class="wm-slider-tick"&gt;0&lt;/span&gt;
   &lt;span class="wm-slider-tick"&gt;25&lt;/span&gt;
@@ -167,14 +167,14 @@
           <p>Apply the native <code>disabled</code> attribute. Opacity drops and thumb cursor changes to not-allowed.</p>
           <div style="max-width: 320px; margin: 0.75rem 0;">
             <div class="wm-slider-row">
-              <span class="wm-slider-label">Speed (locked)</span>
+              <label class="wm-slider-label" for="slider-disabled">Speed (locked)</label>
               <span class="wm-slider-value">3</span>
             </div>
-            <input type="range" class="wm-slider" min="1" max="10" value="3" disabled />
+            <input type="range" class="wm-slider" id="slider-disabled" min="1" max="10" value="3" disabled />
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;input type="range" class="wm-slider" min="1" max="10" value="3" disabled /&gt;</code></pre>
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Speed" min="1" max="10" value="3" disabled /&gt;</code></pre>
           </div>
 
       <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
@@ -224,8 +224,8 @@ export default function FormControlsExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.InputHTMLAttributes&lt;HTMLInputElement&gt;, &quot;type&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-slider-reference-4"><h4 id="react-slider-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-slider-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Input, Select, Textarea, Checkbox, RadioGroup, Switch and Slider preserve native control styling APIs. Use field.css, toggle.css for Switch and slider.css for Slider, plus field.css for composed FieldGroup labels/hints. Keep focus, disabled, checked and invalid states legible in both themes.</p></section>
 <section id="react-slider-reference-5"><h4 id="react-slider-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-slider-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

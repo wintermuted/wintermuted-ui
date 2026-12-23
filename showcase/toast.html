@@ -17,13 +17,13 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference-C5pTmv-J.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-BV8PVVHf.js"></script>
   <script type="module" crossorigin src="./assets/prism-C7kgpyXP.js"></script>
-  <script type="module" crossorigin src="./assets/runtime-integrations-CYd0TLmG.js"></script>
+  <script type="module" crossorigin src="./assets/runtime-integrations-DWuAhaO-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
   <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
   <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-  <link rel="stylesheet" crossorigin href="./assets/showcase-S0iww7TH.css">
+  <link rel="stylesheet" crossorigin href="./assets/showcase-DPuA39tF.css">
 </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -166,14 +166,14 @@
           </p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div id="toast" class="wm-toast wm-toast-success" role="status" aria-live="polite"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div id="toast" class="wm-toast wm-toast-success" role="status" aria-live="polite"&gt;
   Operation complete.
   &lt;button class="wm-toast-dismiss" type="button" aria-label="Dismiss"&gt;&amp;#x2715;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
           </div>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">function showToast(id, durationMs = 3000) {
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">function showToast(id, durationMs = 3000) {
   const el = document.getElementById(id);
   el.classList.add('wm-toast-visible');
   setTimeout(() => {
@@ -232,8 +232,8 @@ export default function FeedbackExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for Toast</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>message</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>action</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>tone</code></td><td><code>&quot;success&quot; | &quot;danger&quot; | &quot;warning&quot; | &quot;info&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>onDismiss</code></td><td><code>() =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>dismissLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-toast-reference-4"><h4 id="react-toast-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-toast-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Badge and Alert support tone plus native className/style; Toast supports its documented tone and controlled open state. Use badge.css, alert.css or toast.css respectively. Keep status text readable independently of tonal color.</p></section>
 <section id="react-toast-reference-5"><h4 id="react-toast-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-toast-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

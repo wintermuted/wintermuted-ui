@@ -17,13 +17,13 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference-C5pTmv-J.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-BV8PVVHf.js"></script>
   <script type="module" crossorigin src="./assets/prism-C7kgpyXP.js"></script>
-  <script type="module" crossorigin src="./assets/runtime-integrations-CYd0TLmG.js"></script>
+  <script type="module" crossorigin src="./assets/runtime-integrations-DWuAhaO-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
   <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
   <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-  <link rel="stylesheet" crossorigin href="./assets/showcase-S0iww7TH.css">
+  <link rel="stylesheet" crossorigin href="./assets/showcase-DPuA39tF.css">
 </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -120,7 +120,7 @@
           </ul>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
   &lt;button class="code-copy-btn" type="button" data-copy&gt;Copy&lt;/button&gt;
   &lt;pre class="code-block"&gt;&lt;code class="language-html"&gt;
     &lt;!-- your escaped HTML here --&gt;
@@ -151,7 +151,7 @@
             and a rendered <code>code</code> slot, without adding a Prism dependency:</p>
           <div class="code-sample" data-lang="tsx">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
+            <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
 
 const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start a project&lt;/button&gt;';
 
@@ -175,7 +175,7 @@ const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start 
           <p>Set <code>data-lang="html"</code> and <code>class="language-html"</code> on the inner <code>&lt;code&gt;</code>.</p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
   &lt;h3&gt;Card Title&lt;/h3&gt;
   &lt;p&gt;Card body text.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
@@ -187,7 +187,7 @@ const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start 
           <p>Use <code>data-lang="js"</code> and <code>class="language-js"</code> (or <code>language-javascript</code>).</p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
 if (saved === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
 }</code></pre>
@@ -199,7 +199,7 @@ if (saved === 'dark') {
           <p>Use <code>data-lang="css"</code> and <code>class="language-css"</code>.</p>
           <div class="code-sample" data-lang="css">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-css">:root {
+            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">:root {
   --wm-color-accent: #3b82f6;
   --wm-radius-md: 0.5rem;
 }
@@ -216,7 +216,7 @@ if (saved === 'dark') {
           <p>Use <code>data-lang="bash"</code> and <code>class="language-bash"</code>.</p>
           <div class="code-sample" data-lang="bash">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-bash">npm install @wintermuted/ui-theme
+            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">npm install @wintermuted/ui-theme
 # or
 yarn add @wintermuted/ui-theme</code></pre>
           </div>
@@ -246,7 +246,7 @@ yarn add @wintermuted/ui-theme</code></pre>
           </p>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">// showcase.js — wireCopyButtons()
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">// showcase.js — wireCopyButtons()
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const pre = btn.closest('.code-sample').querySelector('pre');
@@ -268,7 +268,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </p>
           <div class="code-sample" data-lang="css">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-css">/* showcase.css */
+            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">/* showcase.css */
 .code-sample {
   position: relative;
 }
@@ -296,7 +296,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </p>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
 &lt;link
   rel="stylesheet"
   href="./assets/ui-prism/styles/prism.css"
@@ -310,7 +310,7 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
           </div>
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
 highlighter.highlightAll(document);
 
 // npm: import { initPrism } from "@wintermuted/ui-prism";
@@ -360,8 +360,8 @@ export default function CodePreviewExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-code-preview-reference-4"><h4 id="react-code-preview-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-code-preview-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use the additive native <code>className</code> and <code>style</code> props with theme tokens. <code>.wm-code-preview</code> owns the frame, <code>.wm-code-preview-demo</code> the padded preview, and <code>.wm-code-preview-source</code> the edge-to-edge code pane. Load the code-preview stylesheet explicitly, alongside styles for composed controls and optional vendors.</p></section>
 <section id="react-code-preview-reference-5"><h4 id="react-code-preview-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-code-preview-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

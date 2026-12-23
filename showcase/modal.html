@@ -18,13 +18,13 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference-C5pTmv-J.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-BV8PVVHf.js"></script>
   <script type="module" crossorigin src="./assets/prism-C7kgpyXP.js"></script>
-  <script type="module" crossorigin src="./assets/runtime-integrations-CYd0TLmG.js"></script>
+  <script type="module" crossorigin src="./assets/runtime-integrations-DWuAhaO-.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
   <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
   <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-  <link rel="stylesheet" crossorigin href="./assets/showcase-S0iww7TH.css">
+  <link rel="stylesheet" crossorigin href="./assets/showcase-DPuA39tF.css">
   <link rel="stylesheet" crossorigin href="./assets/component-demos-DdDVsS1t.css">
 </head>
   <body>
@@ -123,7 +123,7 @@
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block"><code class="language-html">&lt;!-- Overlay (fixed, full viewport in production) --&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- Overlay (fixed, full viewport in production) --&gt;
 &lt;div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;
   &lt;div class="modal-panel"&gt;
 
@@ -162,7 +162,7 @@
                   <h3 id="modal-scroll-title">Detected Subscriptions</h3>
                   <button class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
                 </header>
-                <div class="modal-body" style="max-height:140px;">
+                <div class="modal-body" style="max-height:140px;" tabindex="0" role="region" aria-labelledby="modal-scroll-title">
                   <p>Netflix — $18.99/mo</p>
                   <p style="margin-top:0.5rem;">Spotify — $10.99/mo</p>
                   <p style="margin-top:0.5rem;">iCloud+ — $2.99/mo</p>
@@ -178,7 +178,9 @@
           </div>
           <p style="font-size:0.85rem;color:var(--wm-color-text-muted);">
             Set an explicit <code>max-height</code> on <code>.modal-body</code> in context (or rely on the
-            default <code>60vh</code>) to trigger scroll when content overflows.
+            default <code>60vh</code>) to trigger scroll when content overflows. A body that can scroll needs
+            <code>tabindex="0"</code>, <code>role="region"</code> and a label, here the dialog's heading,
+            so keyboard users can scroll it.
           </p>
         <hr>
 
@@ -216,11 +218,11 @@
         </div>
         <div class="code-sample" data-lang="html">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block"><code class="language-html" data-demo-markup="dialog-example"></code></pre>
+          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="dialog-example"></code></pre>
         </div>
         <div class="code-sample" data-lang="javascript">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block"><code class="language-javascript" data-demo-script="dialog-example"></code></pre>
+          <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript" data-demo-script="dialog-example"></code></pre>
         </div>
         <p>A custom close action must have an accessible name and call close. A native dialog does not dismiss
           on backdrop click by default. <a href="./filters.html">Non-modal FilterPanel</a> · <a href="./react.html">React Dialog</a>.</p>
@@ -269,8 +271,8 @@ export default function DialogExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.DialogHTMLAttributes&lt;HTMLDialogElement&gt;, &quot;open&quot; | &quot;onClose&quot; | &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-dialog-reference-4"><h4 id="react-dialog-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-dialog-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use <code>className</code> and <code>style</code> on <code>.wm-dialog</code>, the documented <code>.wm-dialog-header</code> and <code>.wm-dialog-body</code> slots, and theme tokens including <code>--wm-dialog-width</code> and <code>--wm-dialog-backdrop</code>. Native open and backdrop states are managed by Dialog. Do not depend on generated title IDs or the internal close button&#39;s DOM arrangement. Optional <code>bodyProps</code> forwards native div attributes and merges its className with <code>.wm-dialog-body</code>. Body roles, naming and tab stops remain opt-in; ordinary Dialog defaults are unchanged.</p></section>
 <section id="react-dialog-reference-5"><h4 id="react-dialog-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-dialog-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

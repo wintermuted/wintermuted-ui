@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `382b7ac12f950d6dbc8a4edb74065eba61842179`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -83,7 +83,9 @@ the "Select..." placeholder, "No options", "Loading...", its screen-reader live
 messages and each value's "Remove" button name. Pass translated
 `placeholder`, `noOptionsMessage`, `loadingMessage`, `ariaLiveMessages` and
 `screenReaderStatus`, and a `components.MultiValueRemove` with a translated
-`aria-label`, in apps that aren't English. Layout follows the inherited `dir`;
+`aria-label`, in apps that aren't English. The adapter's status region
+repeats whatever `noOptionsMessage` and `loadingMessage` render, so it needs no
+separate translation. Layout follows the inherited `dir`;
 set react-select's `isRtl` as well so its menu and keyboard handling match.
 
 No wrapper-required props. Required forwarded props are delegated to the installed react-select declarations, not inferred here. Supply options and an accessible label for a useful control.
@@ -96,9 +98,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/382b7ac12f950d6dbc8a4edb74065eba61842179/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/fc39cb7c4a532a9a2a300c82e7cfef785fe74c7b/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 
@@ -106,7 +108,7 @@ Use the supported react-select `styles`, `className`, `classNamePrefix` and cust
 
 ## Keyboard and accessibility
 
-Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. While the menu shows only its "No options" or "Loading..." message, the adapter removes the menu's `listbox` role, so assistive technology isn't told about an empty list box. This also applies to a custom `components.MenuList`, as long as it renders react-select's `MenuList` or spreads its `innerProps`. Consult the installed vendor accessibility contract for configuration-specific behavior.
+Provide an accessible label and preserve react-select's keyboard/ARIA forwarding in custom components. Tab reaches the control, typing searches, arrows navigate options, Enter selects and Escape closes the menu. While the menu shows only its "No options" or "Loading..." message, the adapter removes the menu's `listbox` role, so assistive technology isn't told about an empty list box. react-select's live region announces search results, including a search with no matches, but not a loading menu or a source with no options, so the adapter repeats those two messages in a visually hidden `role="status"` region rendered after the control. Both behaviors also apply to a custom `components.MenuList`, as long as it renders react-select's `MenuList`, or spreads its `innerProps` and passes its `innerRef` to the menu element. Because the status repeats the message text, tests that look for "No options" or "Loading..." should scope their query to the menu. Consult the installed vendor accessibility contract for configuration-specific behavior.
 
 Supply aria-label, aria-labelledby, or an associated label and inputId. Defaults to multi; use isMulti=false for single selection.
 
@@ -124,4 +126,4 @@ There is no CSS-only searchable MultiSelect equivalent. Native HTML select is an
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../../storybook/?path=/story/components-multiselect--disabled) | [GroupedOptions](../../../storybook/?path=/story/components-multiselect--grouped-options) | [NoMatchingOptions](../../../storybook/?path=/story/components-multiselect--no-matching-options) | [Loading](../../../storybook/?path=/story/components-multiselect--loading)
+[Playground](../../../storybook/?path=/story/components-multiselect--playground) | [Selected](../../../storybook/?path=/story/components-multiselect--selected) | [Disabled](../../../storybook/?path=/story/components-multiselect--disabled) | [GroupedOptions](../../../storybook/?path=/story/components-multiselect--grouped-options) | [NoMatchingOptions](../../../storybook/?path=/story/components-multiselect--no-matching-options) | [NoOptions](../../../storybook/?path=/story/components-multiselect--no-options) | [Loading](../../../storybook/?path=/story/components-multiselect--loading)
