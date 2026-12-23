@@ -222,7 +222,7 @@ test("the documented table sorts numbers, reverses direction, and does not mutat
     Object.freeze({ id: "a", customer: "Ada", total: 10 }),
     Object.freeze({ id: "c", customer: "Zed", total: 2 }),
   ]);
-  const view = render(h(InvoiceTable, { invoices }));
+  const view = render(h(InvoiceTable, { invoices, locale: "en-US" }));
   const customers = () => [...view.container.querySelectorAll("tbody th")].map(th => th.textContent);
   assert.deepEqual(customers(), ["Ada", "Zed", "Zed"]);
   fireEvent.click(screen.getByRole("button", { name: "Total" }));
@@ -233,8 +233,21 @@ test("the documented table sorts numbers, reverses direction, and does not mutat
   fireEvent.click(screen.getByRole("button", { name: "Sort customer descending" }));
   assert.deepEqual(customers(), ["Zed", "Zed", "Ada"]);
   assert.equal(view.container.querySelectorAll("th th").length, 0);
-  view.rerender(h(InvoiceTable, { invoices: [] }));
+  view.rerender(h(InvoiceTable, { invoices: [], locale: "en-US" }));
   assert.ok(screen.getByText("No invoices available."));
+});
+
+test("the documented table formats totals and orders customers in the application's locale", async () => {
+  const { exports: { InvoiceTable } } = await example(runnableSource("InvoiceTable"), "InvoiceTable.tsx");
+  const invoices = [{ id: "a", customer: "Örjan", total: 1234.5 }, { id: "b", customer: "Zed", total: 2 }];
+  const view = render(h(InvoiceTable, { invoices, locale: "sv-SE" }));
+  const rows = () => [...view.container.querySelectorAll("tbody tr")]
+    .map(row => [row.querySelector("th").textContent, row.querySelector("td").textContent]);
+  const swedish = new Intl.NumberFormat("sv-SE", { style: "currency", currency: "USD" });
+  // Swedish orders Ö after Z; English orders it with O.
+  assert.deepEqual(rows(), [["Zed", swedish.format(2)], ["Örjan", swedish.format(1234.5)]]);
+  view.rerender(h(InvoiceTable, { invoices, locale: "en-US" }));
+  assert.deepEqual(rows(), [["Örjan", "$1,234.50"], ["Zed", "$2.00"]]);
 });
 
 test("the documented filters compose search, removable zero counts, reset, and mounted disclosure state", async () => {

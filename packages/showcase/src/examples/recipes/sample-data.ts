@@ -13,3 +13,9 @@ export const invoices = [
   { id: "inv-103", customer: "Maple Collective", total: 120 },
   { id: "inv-101", customer: "Cedar Workshop", total: 120 },
 ] as const;
+
+/**
+ * The locale the English showcase and Storybook pass to the invoice table recipe, where an
+ * application passes its active locale.
+ */
+export const locale = "en-US";

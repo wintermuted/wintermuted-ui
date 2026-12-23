@@ -4,7 +4,7 @@ import { DocumentFilters } from "../../../showcase/src/examples/recipes/Document
 import { PaginatedList } from "../../../showcase/src/examples/recipes/PaginatedList";
 import { InvoiceTable } from "../../../showcase/src/examples/recipes/InvoiceTable";
 import { DestructiveConfirmation } from "../../../showcase/src/examples/recipes/DestructiveConfirmation";
-import { documents, invoices } from "../../../showcase/src/examples/recipes/sample-data";
+import { documents, invoices, locale } from "../../../showcase/src/examples/recipes/sample-data";
 
 const meta = {
   title: "Recipes/Composition",
@@ -27,8 +27,8 @@ export const SettingsSaveFailure: Story = {
 export const SearchableList: Story = { render: () => <DocumentFilters documents={documents} /> };
 export const PaginatedDocumentList: Story = { render: () => <PaginatedList /> };
 export const EmptyList: Story = { render: () => <DocumentFilters documents={[]} /> };
-export const SortableTable: Story = { render: () => <InvoiceTable invoices={invoices} /> };
-export const EmptyTable: Story = { render: () => <InvoiceTable invoices={[]} /> };
+export const SortableTable: Story = { render: () => <InvoiceTable invoices={invoices} locale={locale} /> };
+export const EmptyTable: Story = { render: () => <InvoiceTable invoices={[]} locale={locale} /> };
 export const DestructiveConfirmationFlow: Story = { render: () => <DestructiveConfirmation /> };
 export const DeleteFailure: Story = {
   render: () => <DestructiveConfirmation onDelete={async () => { throw new Error("Demo delete failure"); }} />,

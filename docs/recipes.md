@@ -152,7 +152,7 @@ The email rule is a deliberately small application policy, not proof that an add
 
 ## Create a sortable table
 
-Save this as `InvoiceTable.tsx` and pass records from the application. `SortableTableHeader` is already a `th`, so put it directly inside `tr`. The application selects the column/direction and sorts a copy of the records; the component only supplies accessible header controls. Clicking a column selects ascending order; its separate direction button reverses the active sort or selects descending order for an inactive column.
+Save this as `InvoiceTable.tsx` and pass records and the active locale from the application. `SortableTableHeader` is already a `th`, so put it directly inside `tr`. The application selects the column/direction and sorts a copy of the records; the component only supplies accessible header controls. Clicking a column selects ascending order; its separate direction button reverses the active sort or selects descending order for an inactive column.
 
 ```tsx
 import "@wintermuted/ui-theme/index.css";
@@ -179,15 +179,20 @@ type Sort = {
 };
 
 /** Shows invoices in a table that the user can sort by customer or total. */
-export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
+export function InvoiceTable({ invoices, locale }: {
+  /** The invoices to show. The table sorts a copy. */
+  invoices: readonly Invoice[];
+  /** The application's active locale, used to format totals and order customer names. */
+  locale: string;
+}) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
     const comparison = sort.key === "total"
-      ? left.total - right.total : left.customer.localeCompare(right.customer, "en");
+      ? left.total - right.total : left.customer.localeCompare(right.customer, locale);
     return (sort.direction === "asc" ? comparison : -comparison)
       || left.id.localeCompare(right.id, "en");
   });
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
 
   function selectColumn(key: SortKey) {
     setSort({ key, direction: "asc" });
@@ -221,7 +226,7 @@ export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
 }
 ```
 
-Provide stable unique IDs and finite numeric totals. Choose locale/currency in the application; for server-paginated data, send this sort state to the server instead of sorting only the current page.
+Provide stable unique IDs and finite numeric totals. `locale` is the application's active locale: it formats the totals and orders the customer names. The recipe's totals are in US dollars, so change `currency` and the caption together if yours aren't. For server-paginated data, send this sort state to the server instead of sorting only the current page.
 
 ## Add responsive filters
 

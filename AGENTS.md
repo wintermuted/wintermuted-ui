@@ -134,8 +134,8 @@ In this repository the components have no catalog: their text and locale come in
 as props from the app, as [ADR 0019](docs/adr/0019-library-neutral-internationalization-contract.md)
 and the [React internationalization contract](packages/ui-react/README.md#internationalization)
 describe. English defaults are default prop values. The private showcase and
-Storybook are English documentation, exempt from `react/jsx-no-literals`, and two
-showcase formatters and three showcase layout stylesheets are exempt from the
+Storybook are English documentation, exempt from `react/jsx-no-literals`, and one
+showcase formatter and three showcase layout stylesheets are exempt from the
 `active-locale` and physical-CSS checks, as the
 [static internationalization guide](docs/repository-guide.md#static-internationalization)
 records. Keep `tools/i18n-plugin.mjs` and `.stylelintrc.i18n.json` unchanged too;

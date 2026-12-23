@@ -464,7 +464,8 @@ styles set from script.
 
 Component packages follow all three: built-in English defaults are default prop
 values, decorative glyphs such as the Toast dismiss cross are named constants,
-and `Pagination` and `NumberStepper` format with a `locale` prop. The private
+and `Pagination` and `NumberStepper` format with a `locale` prop. So does the
+[sortable table recipe](recipes.md#create-a-sortable-table) that apps copy. The private
 showcase and Storybook are English documentation that doesn't ship, and the
 browser tests cover pseudo-localized component text instead; see
 [ADR 0019](adr/0019-library-neutral-internationalization-contract.md). Their
@@ -472,8 +473,8 @@ exceptions are tracked in [#168](https://github.com/wintermuted/wintermuted-ui/i
 
 - `.oxlintrc.json` turns `react/jsx-no-literals` off for `packages/showcase/**`
   and `packages/storybook/**`.
-- Two showcase formatters that show sample amounts in US dollars have one-line
-  `active-locale` exceptions.
+- The showcase's sample-data page formats its US-dollar amounts with a one-line
+  `active-locale` exception.
 - `.stylelintignore` leaves out the three stylesheets that lay out the showcase's
   own pages: `showcase.css`, `home.css` and `docs-search.css`. None of their
   physical properties styles a right-to-left demo. The showcase's other
