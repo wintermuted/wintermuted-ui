@@ -346,7 +346,9 @@ reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
 
 ## Static accessibility
 
-The Lint workflow runs existing CSS Stylelint unchanged, then the isolated gate
+The Lint workflow runs the theme's CSS Stylelint and the
+[physical-CSS check](#static-internationalization) over every stylesheet,
+then the isolated gate
 regression and `npm run lint:a11y` on every PR and push to `main`. It also supports
 manual dispatch for branch validation without opening a PR. The root pins
 **Oxlint 1.94.0**; Nx targets cover `ui-react/src`, `ui-react-select/src`,
@@ -435,25 +437,58 @@ changing mappings, exceptions or the explicit rule set.
 
 ## Static internationalization
 
-`.oxlintrc.json` also extends `.oxlintrc.i18n.json`, last, as an unchanged copy
-of the [wintermuted internationalization standard](https://github.com/wintermuted/corpo/blob/main/i18n/STANDARD.md)'s
-shared config. It enables `react/jsx-no-literals`, so JSX text and user-facing
-attributes such as `aria-label`, `title` and `placeholder` must come from props
-or variables. To change it, copy the updated corpo file rather than editing it.
-The same `lint:a11y` Nx targets run it, and their cache inputs include the file.
+Three checks from the [wintermuted internationalization standard](https://github.com/wintermuted/corpo/blob/main/i18n/STANDARD.md)
+run in CI, from unchanged copies of the shared files in corpo's `i18n/` folder:
+`.oxlintrc.i18n.json`, `tools/i18n-plugin.mjs` and `.stylelintrc.i18n.json`. To
+change a rule, copy the updated corpo files rather than editing them.
 
-Component packages follow it: built-in English defaults are default prop values,
-and decorative glyphs such as the Toast dismiss cross are named constants. The
-private showcase and Storybook are English documentation, so `.oxlintrc.json`
-turns the rule off for `packages/showcase/**` and `packages/storybook/**`. The
-shared file already exempts tests and stories. Neither documentation package
-ships, and the browser tests cover pseudo-localized component text instead; see
-[ADR 0019](adr/0019-library-neutral-internationalization-contract.md). The
-exception is tracked in [#168](https://github.com/wintermuted/wintermuted-ui/issues/168);
-any new one needs a reason and a link to an issue labeled `i18n`.
+| Check | Flags | Runs on |
+| --- | --- | --- |
+| `react/jsx-no-literals` | Text written in JSX, and string values of user-facing attributes such as `aria-label`, `title` and `placeholder` | Every package, through `npm run lint:jsdoc` and the `lint:a11y` Nx targets |
+| `wintermuted-i18n/active-locale` | `toLocaleString()`, `toLocaleDateString()`, `toLocaleTimeString()` and `Intl` formatters with no locale, `undefined` or `[]`, or a hard-coded `en-US` or `en` | The same |
+| Stylelint's `property-disallowed-list` and `declaration-property-value-disallowed-list` | Physical properties such as `margin-left` and `right`; `left` and `right` values of `float`, `text-align` and `justify-*`; `left` and `right` positions and gradients; and four-value shorthands and `border-radius` values whose left and right sides differ | Every stylesheet, through `npm run lint:logical-css`, and theme CSS through `npm run lint` too |
+
+`.oxlintrc.json` extends `.oxlintrc.i18n.json` last, and that file loads the local
+plugin from `tools/`. The `lint:a11y` cache inputs include both. Tests and stories
+are exempt from both lint rules, as the shared file sets.
+
+`.stylelintrc.json` extends `.stylelintrc.i18n.json` after `stylelint-config-standard`
+and keeps only the theme's own rules, such as the `:dir()` ban from
+[ADR 0020](adr/0020-follow-dir-in-theme-css.md), so the physical-CSS rules have a
+single definition. The theme's `lint` target applies all of it, and its cache
+inputs include both files. `npm run lint:logical-css` applies the shared file
+alone to every stylesheet, which brings in those the theme's lint doesn't see:
+the adapters' styles, Storybook's preview, the starters and the showcase.
+`.stylelintignore` leaves out build output. Neither check sees a `style` prop or
+styles set from script.
+
+Component packages follow all three: built-in English defaults are default prop
+values, decorative glyphs such as the Toast dismiss cross are named constants,
+and `Pagination` and `NumberStepper` format with a `locale` prop. The private
+showcase and Storybook are English documentation that doesn't ship, and the
+browser tests cover pseudo-localized component text instead; see
+[ADR 0019](adr/0019-library-neutral-internationalization-contract.md). Their
+exceptions are tracked in [#168](https://github.com/wintermuted/wintermuted-ui/issues/168):
+
+- `.oxlintrc.json` turns `react/jsx-no-literals` off for `packages/showcase/**`
+  and `packages/storybook/**`.
+- Two showcase formatters that show sample amounts in US dollars have one-line
+  `active-locale` exceptions.
+- `.stylelintignore` leaves out the three stylesheets that lay out the showcase's
+  own pages: `showcase.css`, `home.css` and `docs-search.css`. None of their
+  physical properties styles a right-to-left demo. The showcase's other
+  stylesheets, including the examples and page templates that apps copy, are
+  checked.
+
+The theme's deliberate physical declarations, such as ColorPicker's explicitly
+named `right` placement, carry one-line Stylelint exceptions that give the
+reason. They link no issue because there's nothing to fix: the placement is
+physical by contract, or a separate right-to-left rule mirrors the result. Any
+new exception needs a reason, and a link to an issue labeled `i18n` unless the
+standard's Exceptions section waives it.
 
 ```powershell
-node --test tests/lint-i18n.test.js
+node --test tests/lint-i18n.test.js tests/lint-direction.test.js
 ```
 
 ## Local consumer linking

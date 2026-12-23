@@ -636,12 +636,13 @@ newer. Older targets get language-based fallbacks for logical properties. See
 [ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/adr/0020-follow-dir-in-theme-css.md).
 
 Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
-in theme CSS.
+in theme CSS. The physical-CSS rules are the shared configuration of the
+wintermuted internationalization standard.
 The few deliberate physical placements above carry a scoped disable comment with
 the reason.
 The check also covers `left`/`right` in background positions, gradients and
 transform origins, and four-value `margin`, `padding`, `inset` and border
-shorthands, which set the left and right sides separately.
+shorthands and `border-radius` values whose left and right sides differ.
 
 Windows forced-colors mode retains visible button boundaries, field focus,
 tab/toggle selection, switch tracks/thumbs, native checkbox/radio focus, range inputs,

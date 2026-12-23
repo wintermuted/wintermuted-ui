@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const cli = join(root, "node_modules", "oxlint", "bin", "oxlint");
 const config = JSON.parse(await readFile(join(root, ".oxlintrc.json"), "utf8"));
 const shared = JSON.parse(await readFile(join(root, ".oxlintrc.a11y.json"), "utf8"));
+const i18n = JSON.parse(await readFile(join(root, ".oxlintrc.i18n.json"), "utf8"));
 const severity = value => Array.isArray(value) ? value[0] : value;
 const fixtures = await mkdtemp(join(tmpdir(), "wintermuted-a11y-"));
 after(() => rm(fixtures, { recursive: true, force: true }));
@@ -54,7 +55,7 @@ test("pinned native rule metadata and effective config keep this an accessibilit
   assert.equal(effective.status, 0, effective.stderr);
   const printed = JSON.parse(effective.stdout);
   const enabled = Object.entries(printed.rules).filter(([, value]) => !["off", "allow", 0].includes(severity(value)))
-    .filter(([name]) => name !== "react/jsx-no-literals");
+    .filter(([name]) => !(name in i18n.rules));
   assert.equal(enabled.length, Object.keys(shared.rules).length);
   assert.ok(enabled.every(([name]) => name.startsWith("jsx_a11y/")));
   const [, label] = printed.rules["jsx_a11y/label-has-associated-control"];

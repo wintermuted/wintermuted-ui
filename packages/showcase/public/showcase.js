@@ -428,6 +428,7 @@
   }
 
   function formatCurrency(value) {
+    // oxlint-disable-next-line wintermuted-i18n/active-locale -- The showcase is English documentation, so its sample data is formatted in US English. https://github.com/wintermuted/wintermuted-ui/issues/168
     return new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",

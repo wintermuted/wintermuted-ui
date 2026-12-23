@@ -29,6 +29,7 @@ export function InvoiceTable({ invoices }: { invoices: readonly Invoice[] }) {
     return (sort.direction === "asc" ? comparison : -comparison)
       || left.id.localeCompare(right.id, "en");
   });
+  // oxlint-disable-next-line wintermuted-i18n/active-locale -- The showcase is English documentation, so its sample invoices are formatted in US English. https://github.com/wintermuted/wintermuted-ui/issues/168
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   function selectColumn(key: SortKey) {

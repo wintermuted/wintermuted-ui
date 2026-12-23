@@ -1,0 +1,18 @@
+# Build and test output.
+**/dist/
+**/storybook-static/
+.nx/
+coverage/
+playwright-report/
+test-results/
+packages/ui-theme/react/
+
+# The showcase is English documentation, laid out left to right. These stylesheets lay out
+# its own pages, such as the top bar, navigation and search, and none of their physical
+# properties styles a right-to-left demo, so they're exempt from the physical-CSS check.
+# The showcase's other stylesheets, including the examples and page templates that apps
+# copy, are checked.
+# https://github.com/wintermuted/wintermuted-ui/issues/168
+packages/showcase/src/styles/docs-search.css
+packages/showcase/src/styles/home.css
+packages/showcase/src/styles/showcase.css
