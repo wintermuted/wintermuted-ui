@@ -15,15 +15,20 @@ export interface PrismCodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>
    * followed by the cause, in English. `onError` still receives the error.
    */
   errorMessage?: string;
+  /**
+   * The accessible name of the code region, which keyboard users focus to scroll long lines.
+   * Defaults to the language followed by ` code sample`, in English, such as `tsx code sample`.
+   */
+  regionLabel?: string;
 }
 
 /**
  * Shows a block of source code with Prism syntax highlighting.
  *
  * The code is shown as plain text until Prism has loaded, and with an alert if highlighting
- * fails.
+ * fails. The code is a named region in the tab order, so keyboard users can scroll it.
  */
-export function PrismCodeBlock({ source, language, onError, errorMessage, className, ...props }: PrismCodeBlockProps) {
+export function PrismCodeBlock({ source, language, onError, errorMessage, regionLabel, className, ...props }: PrismCodeBlockProps) {
   const [result, setResult] = useState<{ source: string; language: string; html?: string; error?: Error }>();
   const report = useRef(onError);
   useEffect(() => { report.current = onError; }, [onError]);
@@ -49,7 +54,7 @@ export function PrismCodeBlock({ source, language, onError, errorMessage, classN
   const current = result?.source === source && result.language === language ? result : undefined;
   const languageClassName = `language-${language.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")}`;
   return <div {...props} className={["code-sample", className].filter(Boolean).join(" ")} data-lang={language}>
-    <pre className="code-block"><code
+    <pre className="code-block" tabIndex={0} role="region" aria-label={regionLabel || `${language} code sample`}><code
       className={`${languageClassName}${current?.html === undefined ? "" : " wm-prism"}`}
       {...(current?.html === undefined ? { children: source } : { dangerouslySetInnerHTML: { __html: current.html } })}
     /></pre>

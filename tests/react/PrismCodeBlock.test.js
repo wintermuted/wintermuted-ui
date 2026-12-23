@@ -25,6 +25,17 @@ test("PrismCodeBlock server markup is escaped source, not vendor HTML", () => {
   assert.doesNotMatch(html, /class="token/);
 });
 
+test("PrismCodeBlock code is a named region in the tab order so keyboard users can scroll it", () => {
+  const { rerender } = render(h(PrismCodeBlock, { source: "const a = 1;", language: "tsx", "aria-label": "Outer" }));
+  const region = screen.getByRole("region", { name: "tsx code sample" });
+  assert.equal(region.tagName, "PRE");
+  assert.equal(region.tabIndex, 0);
+  assert.equal(region.parentElement.getAttribute("aria-label"), "Outer");
+  rerender(h(PrismCodeBlock, { source: "const a = 1;", language: "tsx", regionLabel: "Exemple de configuration" }));
+  assert.equal(screen.getByRole("region", { name: "Exemple de configuration" }), region);
+  assert.match(renderToString(h(PrismCodeBlock, { source: "x", language: "css" })), /<pre class="code-block" tabindex="0" role="region" aria-label="css code sample">/);
+});
+
 test("PrismCodeBlock alerts with the English default or the caller's errorMessage and reports the error", async () => {
   // A token pattern that isn't a RegExp makes Prism throw while highlighting.
   (await initPrism()).registerLanguage("broken-grammar", { word: 42 });

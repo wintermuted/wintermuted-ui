@@ -872,7 +872,8 @@ The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermute
   and `components.MultiValueRemove` for the Remove label. Supply them all in
   non-English apps. The optional runtime components `MermaidDiagram` and
   `PrismCodeBlock` take an `errorMessage` that replaces their English failure
-  alert; see their package READMEs.
+  alert, and `PrismCodeBlock` takes a `regionLabel` that replaces its code
+  region's English name, `{language} code sample`; see their package READMEs.
 - **Composed text:** callbacks such as `pageLabel(page, current)`,
   `formatTriggerLabel(label, selected)` and `formatMessage(errors, warnings)`
   let your catalog interpolate whole messages, including plurals, rather than
