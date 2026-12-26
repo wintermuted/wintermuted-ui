@@ -8,6 +8,7 @@ function Fixture() {
   const [mounted, setMounted] = useState(true);
   const [deny, setDeny] = useState(false);
   const [requests, setRequests] = useState(0);
+  const [flags, setFlags] = useState(false);
   const [selected, setSelected] = useState("");
   const items = [
     { id: "first", label: "First action", onSelect: () => setSelected("first") },
@@ -35,6 +36,13 @@ function Fixture() {
     </Dialog>}
     <output aria-label="Close requests">{requests}</output>
     <output aria-label="Selected action">{selected}</output>
+    {/* Apps open dialogs from their page footer, as overworld's Feature flags does. */}
+    <footer>
+      <Button onClick={() => setFlags(true)}>Feature flags</Button>
+      <Dialog open={flags} title="Feature flags" onClose={() => setFlags(false)}>
+        <label>Transit layer <input type="checkbox" /></label>
+      </Dialog>
+    </footer>
   </>;
 }
 

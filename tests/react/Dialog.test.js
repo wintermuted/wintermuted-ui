@@ -24,6 +24,13 @@ test("Dialog body attributes are opt-in and never change default semantics or le
   assert.equal(body.hasAttribute("tabindex"), false);
 });
 
+test("Dialog's title bar adds no landmark, even outside sectioning content", () => {
+  render(h("footer", null, h(Dialog, { open: true, title: "Feature flags", onClose: () => {} }, h("p", null, "Flags"))));
+  const dialog = screen.getByRole("dialog", { name: "Feature flags" });
+  assert.deepEqual(screen.queryAllByRole("banner").filter(node => dialog.contains(node)), []);
+  assert.equal(dialog.querySelector(".wm-dialog-header").tagName, "DIV");
+});
+
 test("Dialog wraps Tab focus around enabled visible controls", async t => {
   render(h(Dialog, { open: true, title: "Settings", onClose: () => {} },
     h("input", { "aria-label": "Name" }), h("button", null, "Save"),
