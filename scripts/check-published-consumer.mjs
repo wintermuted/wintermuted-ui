@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { setTimeout } from "node:timers/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createServer, build } from "vite";
 import { listenTestServer } from "./vite-test-server.mjs";
@@ -51,8 +52,30 @@ export function verifyInstalledOrigin(app, directory, entry) {
   return real;
 }
 
+const retryDelays = [500, 1000, 2000];
+const transient = status => status === 429 || status >= 500;
+
+// Pages and the npm registry sometimes answer a single request with a 5xx or a 429, or drop it.
+// Retries those with a short backoff, each attempt with its own 30 s timeout, and returns any
+// other response, such as a 404, at once so callers keep handling it themselves (#276).
+export async function retryingFetch(url, options = {}, { request = fetch, delays = retryDelays, wait = setTimeout } = {}) {
+  let failure;
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    if (attempt) await wait(delays[attempt - 1]);
+    try {
+      const response = await request(url, { ...options, signal: AbortSignal.timeout(30000) });
+      if (!transient(response.status)) return response;
+      failure = `HTTP ${response.status}`;
+      await response.body?.cancel().catch(() => {});
+    } catch (error) {
+      failure = error.cause?.message ? `${error.message} (${error.cause.message})` : error.message;
+    }
+  }
+  throw new Error(`Request failed after ${delays.length + 1} attempts: ${url}: ${failure}`);
+}
+
 async function json(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  const response = await retryingFetch(url);
   assert.ok(response.ok, `Documentation request failed: ${url}: HTTP ${response.status}`);
   return response.json();
 }
@@ -107,7 +130,7 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
       dependencies[name] = tarball;
       origins[name] = { transport: "official-release-asset", url: asset.browser_download_url, ...data };
     } else {
-      const publication = await inspectPublication(name, data.version, fetch, { includeTarball: true });
+      const publication = await inspectPublication(name, data.version, retryingFetch, { includeTarball: true });
       assert.ok(publication, `Package is not published: ${name}@${data.version}`);
       verifyPackageBytes(publication.bytes, data);
       dependencies[name] = data.version;
