@@ -2,7 +2,7 @@
 
 # Select
 
-Documentation: source. Source revision: `707d24a9b107cf127ffc6e6551ff6c719def514c`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `9dc34f910f4980b79063789fda46e47ef270a246`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -75,9 +75,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"select">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/707d24a9b107cf127ffc6e6551ff6c719def514c/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/9dc34f910f4980b79063789fda46e47ef270a246/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/707d24a9b107cf127ffc6e6551ff6c719def514c/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/9dc34f910f4980b79063789fda46e47ef270a246/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
