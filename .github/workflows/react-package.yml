@@ -90,6 +90,9 @@ jobs:
       - name: Run native browser behavior tests
         timeout-minutes: 15
         run: npm run test:browser
+      - name: Scan each Theme menu palette on representative built showcase pages with axe
+        timeout-minutes: 10
+        run: npm run test:showcase-palettes
       - name: Verify packed packages, copied starter builds and SSR hydration, and bundler/NodeNext consumers
         run: npm run test:consumers -- --react-major=${{ matrix.react }}
       - name: Verify packed runtime adapters and standalone browser scripts

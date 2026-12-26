@@ -44,7 +44,8 @@
     "release": "node scripts/release.mjs",
     "release:publish": "nx release publish",
     "link:local": "bash scripts/link-local.sh",
-    "unlink:local": "bash scripts/unlink-local.sh"
+    "unlink:local": "bash scripts/unlink-local.sh",
+    "test:showcase-palettes": "node --test --test-force-exit browser-tests/every-page/palettes.test.js"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.14",

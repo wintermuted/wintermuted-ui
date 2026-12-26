@@ -795,7 +795,8 @@ The **Starter preset** selector offers Wintermuted defaults plus Inventory-inspi
 **Herb**, **Citrus**, **Tomato**, and **Oat** palettes. Selection describes the palette;
 **Apply starter preset** explicitly replaces both appearances, including unfinished
 drafts. Each application starts from this page's original values, not the previous
-preset or edits. Success/danger colors and spacing retain those originals.
+preset or edits. Spacing retains those originals, and so do success/danger colors
+unless the palette adjusts them for contrast, as described below.
 The **Press** preset takes ink/ivory surfaces, monochrome accents and square
 control/card edges from [Stripe Press](https://stripe.press/cart). Its dark
 appearance follows the reference's black and ivory surface variables; light
@@ -811,8 +812,15 @@ light background and the darker one the dark background; their roles reverse
 between appearances. Both source hues remain exact in the background/accent
 border roles. Body text and control borders receive minimal tonal adjustments
 where required for contrast, with derived card surfaces. All book presets retain
-Press typography and square edges; semantic success/danger colors and spacing
-remain the receiving page's defaults. They are companion interpretations, not
+Press typography and square edges; spacing remains the receiving page's default.
+Every palette except Wintermuted defaults checks its text, accent, success,
+warning, danger and slider-value colors, including those it would otherwise
+inherit from the theme, against its four surfaces and each color's tinted
+background. Any color below 4.5:1 moves toward black or white until it passes, so
+code, syntax highlighting and status messages stay readable.
+`tests/showcase-palette-contrast.test.js` checks every pair, and CI scans each
+palette on representative built pages with axe through
+`npm run test:showcase-palettes`. They are companion interpretations, not
 copies of Stripe Press's Morning/Night modes. Theme selectors use the short names
 below; descriptions retain the book titles, and unchanged palette IDs preserve
 saved selections.
