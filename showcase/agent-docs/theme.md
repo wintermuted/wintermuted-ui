@@ -5,13 +5,13 @@
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -69,7 +69,7 @@ follow the theme.
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -87,10 +87,24 @@ native link semantics without text underlines, including on hover and focus.
 Ordinary text links and the explicit `.wm-btn-link` / `.btn-link` treatment
 remain underlined.
 
+Keyboard focus draws a 2px `--wm-color-accent` outline on buttons (legacy `.btn`
+in `button.css`, `.wm-btn` in `nav.css`), bare checkboxes and radio buttons, tab
+buttons in any tab bar, anything focusable in the top-bar nav and the code
+block's Copy button, rather than relying on the browser's ring, which a white
+dark-theme Primary Neutral button hides. Tab
+buttons and Copy draw it inside their edges, because their containers clip
+overflow. `.wm-docs-topbar-nav` scrolls, so it keeps 4px of padding, offset by a
+negative margin, for its links' outlines; keep that room when overriding its
+padding. Forced colors draw these outlines in system colors.
+
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 `.wm-tooltip-right`; existing defaults and legacy aliases remain intact.
+`.wm-tooltip-right` sits a small gap from its trigger and covers that gap with a
+transparent bridge, so the pointer can move onto the tooltip without leaving the
+anchor (WCAG 1.4.13). Keep the tooltip inside `.wm-tooltip-anchor`, hide it on the
+anchor's `mouseleave`, and don't give it `pointer-events: none`.
 Checkbox-filter count badges use `--wm-color-text-secondary` against their
 translucent background in both themes; unavailable option labels remain muted.
 Check text contrast again when overriding foreground or surface tokens.
@@ -141,13 +155,21 @@ scrollable surface, and has a visible keyboard focus outline.
 Warning buttons, toasts, inline panels, status toggles and stat-card values use it
 for their text; `--wm-color-warning` remains their fill and border color.
 
+Render a `.wm-toast` at mount time, show it by adding `.wm-toast-visible`, and hide
+it by removing that class, or by adding `.wm-toast-hiding` and then removing both.
+A closed toast fades for 0.2s and then turns `visibility: hidden`, so its message
+and Dismiss button leave the Tab order and the accessibility tree; no `hidden` or
+`inert` attribute is needed. Don't override that `visibility`.
+
 The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
 `.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
 `toggle.css` owns Switch markup and `slider.css` owns the native range input.
 Load tokens and the relevant sheets for modular consumption, plus `field.css`
 when composing labeled hints/errors. No React or new stylesheet entry is required.
 Controls retain native semantics and visible focus/invalid/disabled states;
-toggle and slider transitions respect reduced motion.
+toggle and slider transitions respect reduced motion. An unchecked switch's track
+has a `--wm-color-border-strong` border, which keeps 3:1 against the page in both
+themes (WCAG 1.4.11); its fill and thumb alone don't reach that on a light page.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
@@ -274,6 +296,11 @@ pairs, so a palette change that breaks one fails CI.
   placeholders use `--wm-color-text-muted`.
 - These ratios hold for the theme's own values. Check contrast again when you
   override a color token.
+- The primary and danger button hovers and the selected tab's hover mix their
+  tinted fill towards `--wm-color-bg`, so hovering never moves the fill towards
+  its text color in either theme. The repository's
+  `browser-tests/hover-contrast.test.js` checks every button and tab variant at
+  rest and on hover, including a selected tab's count.
 - Paragraphs inside an SVG `foreignObject`, such as Mermaid's HTML labels, use
   `--wm-color-text` rather than `--wm-color-text-secondary`, because they sit on
   the renderer's own fills. On Mermaid's dark edge-label background (`#585858`)
@@ -606,7 +633,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -636,7 +663,7 @@ one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
 to language-based `:lang()` lists for Vite's default build target; mirroring is
 supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
 newer. Older targets get language-based fallbacks for logical properties. See
-[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/docs/adr/0020-follow-dir-in-theme-css.md).
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/docs/adr/0020-follow-dir-in-theme-css.md).
 
 Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
 in theme CSS. The physical-CSS rules are the shared configuration of the
@@ -677,4 +704,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/3ab685d323401b5a02d2e1359178bbed2e433ed5/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
