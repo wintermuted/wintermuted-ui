@@ -16,6 +16,11 @@ body {
   scroll-padding-bottom: var(--docs-footer-height, 8rem);
 }
 
+/* Anchors and focused controls scrolled into view land below the sticky header. */
+:root:has(.docs-topbar-global) {
+  scroll-padding-top: calc(var(--docs-topbar-height, 6rem) + 1rem);
+}
+
 body:has(> .docs-site-footer) {
   min-height: 100dvh;
   display: flex;
@@ -100,6 +105,12 @@ body:has(> .docs-site-footer) > .docs-shell {
   white-space: nowrap;
 }
 
+/* Keep the footer's text targets at least 24px tall (WCAG 2.5.8). */
+.docs-site-footer > a,
+.docs-footer-fonts summary {
+  padding-block: 0.25rem;
+}
+
 .docs-footer-fonts summary {
   cursor: pointer;
 }
@@ -149,8 +160,6 @@ body:has(> .docs-site-footer) > .docs-shell {
 }
 
 .docs-topbar {
-  position: sticky;
-  top: 0;
   z-index: 20;
   backdrop-filter: blur(8px);
   background: color-mix(in srgb, var(--wm-color-bg) 84%, transparent);
@@ -1064,10 +1073,6 @@ body.docs-layout-constrained .docs-shell {
   grid-row: 1;
 }
 
-.docs-main [id] {
-  scroll-margin-top: calc(var(--docs-topbar-height, 6rem) + 1rem);
-}
-
 .docs-breadcrumbs {
   min-width: 0;
   padding-inline: 0.25rem;
@@ -1090,7 +1095,7 @@ body.docs-layout-constrained .docs-shell {
 .docs-breadcrumbs a {
   color: var(--wm-color-text-secondary);
   text-decoration: none;
-  scroll-margin-block: calc(var(--docs-topbar-height, 6rem) + 1rem) 1rem;
+  scroll-margin-block-end: 1rem;
 }
 
 .docs-breadcrumbs a:hover {
@@ -1100,7 +1105,6 @@ body.docs-layout-constrained .docs-shell {
 
 .docs-main [data-docs-heading] {
   padding-inline-start: 0;
-  scroll-margin-block-start: calc(var(--docs-topbar-height, 6rem) + 1rem);
 }
 
 .docs-main [data-docs-heading] > .wm-heading-anchor {
@@ -1643,10 +1647,6 @@ pre.code-block {
     grid-row: 1;
   }
 
-  .docs-main [data-docs-heading] {
-    margin-right: 2.25rem;
-  }
-
   .docs-sidebar {
     grid-row: 1;
   }
@@ -2154,6 +2154,67 @@ pre.code-block {
     padding-right: 0.75rem;
   }
 
+}
+
+/* Below 1200px the collapsed outline is a fixed tab, 2.25rem wide, on the
+   inline-end edge, so the content leaves exactly that much room for it. */
+@media (width <= 1200px) {
+  .docs-shell:has(> .docs-outline-rail):not(:has(.docs-outline-pin[aria-pressed="true"])) {
+    padding-inline-end: 2.25rem;
+  }
+
+  /* A heading in the other direction from the page has its permalink gutter on
+     the tab's side. Headings stop 1rem short, and the column's direction puts
+     that space on the tab's side, whatever the heading's own direction. */
+  .docs-main [data-docs-heading] {
+    max-inline-size: calc(100% - 1rem);
+  }
+}
+
+/* On phones the footer's controls wrap into a tall block, and short viewports,
+   such as 400% zoom, have no room for it, so it ends the page instead of
+   covering it. */
+@media (width <= 640px), (height <= 600px) {
+  :root:has(body > .docs-site-footer) {
+    scroll-padding-bottom: 0;
+  }
+
+  .docs-site-footer {
+    position: relative;
+  }
+
+  .docs-footer-font-panel {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+  }
+}
+
+/* In short viewports the theme's header scrolls with the page, so the Menu and
+   outline tabs do too, and the menu drawer uses the full height. */
+@media (height <= 600px) {
+  :root:has(.docs-topbar-global) {
+    scroll-padding-top: 1rem;
+  }
+
+  .docs-sidebar-toggle {
+    position: absolute;
+  }
+}
+
+@media (width <= 1200px) and (height <= 600px) {
+  .docs-outline-rail {
+    position: absolute;
+  }
+
+  .docs-outline-panel {
+    max-height: none;
+  }
+}
+
+@media (width <= 1000px) and (height <= 600px) {
+  body.docs-sidebar-enhanced .docs-sidebar {
+    top: 0;
+  }
 }
 
 /* Full-page layout examples */

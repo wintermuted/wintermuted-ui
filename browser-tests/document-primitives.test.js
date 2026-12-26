@@ -151,7 +151,9 @@ test("document primitives retain navigation, image retry and non-modal responsiv
         if (dismissal === "escape") await page.keyboard.press("Escape");
         else if (dismissal === "close") await page.getByRole("button", { name: "Close document filters" }).click();
         else {
-          const footerTop = await page.locator(".docs-site-footer").evaluate(node => node.getBoundingClientRect().top);
+          // On phones the footer ends the page, so it may be below the view rather than over the scrim.
+          const footerTop = await page.locator(".docs-site-footer").evaluate(node =>
+            Math.min(node.getBoundingClientRect().top, window.innerHeight));
           await page.locator(".wm-filter-panel-scrim").click({ position: { x: 2, y: footerTop - 2 } });
         }
         assert.equal(await toggle.getAttribute("aria-expanded"), "false");

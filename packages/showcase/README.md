@@ -602,7 +602,10 @@ same registry and renderer as the sidebar and introduction headings. The current
 page is non-linked and marked `aria-current="page"`; area roots, Home, and
 standalone demos omit the trail. Links stay relative to previews and releases,
 and breadcrumbs work without JavaScript.
-Article anchor targets land below the measured sticky header. After a page load,
+Article anchor targets land below the measured sticky header, through the root's
+`scroll-padding-top`, which also keeps a control focused with Shift+Tab from
+landing under the header. In viewports 600px tall or less, such as at 400% zoom,
+the header scrolls with the page and targets land 1rem from the top. After a page load,
 the runtime realigns the current fragment once fonts and initial layout settle;
 same-page fragment changes use the same offset without changing history or focus.
 
@@ -882,7 +885,12 @@ Root-scoped palette rules are generated from the same starter presets; there
 is no second palette catalog. Standalone previews remain isolated, and
 explicitly themed examples keep their local overrides. The footer stays at the
 viewport bottom while scrolling and retains its space in document flow, so it
-does not cover the end of the document.
+does not cover the end of the document. On screens 640px wide or less, where its
+controls wrap into a tall block, and in viewports 600px tall or less, the footer
+ends the page instead. In those short viewports the header, the Menu tab and the
+collapsed outline tab scroll with the page too, so nothing pinned can cover the
+page or a focused control. Below 1200px the content column leaves room for the
+outline tab on its inline-end edge, as it does for the Menu tab.
 
 The footer's **Fonts** disclosure offers built-in stack suggestions and custom
 body, heading and code stacks. Changes commit on blur/change, apply across pages,
