@@ -2,7 +2,7 @@
 
 # ThemeSelect
 
-Documentation: source. Source revision: `b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `a4c435ecec5bd525e9244a669ec0c24d7011f29e`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -83,9 +83,9 @@ Inherited/delegated types: `Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

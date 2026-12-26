@@ -2,7 +2,7 @@
 
 # ToggleGroup
 
-Documentation: source. Source revision: `b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `a4c435ecec5bd525e9244a669ec0c24d7011f29e`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -69,7 +69,7 @@ export default function SelectionExample() {
 
 ## API
 
-Controlled `value`, `onChange(value)` and typed `options` with labels, icons, swatches and disabled flags. `appearance`: segmented (default), outline, swatches (separated buttons with round color chips); `orientation`: horizontal or vertical; optional `fullWidth`. Uses canonical toggle-group CSS.
+Controlled `value`, `onChange(value)` and typed `options` with labels, icons, swatches and disabled flags. `appearance`: segmented (default), outline, swatches (separated buttons with round color chips); `orientation`: horizontal or vertical; optional `fullWidth`. Uses canonical toggle-group CSS. Horizontal buttons wrap onto rows when they don't fit, so long or translated labels aren't cut off.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -89,9 +89,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -117,4 +117,4 @@ This is controlled single-value selection, not a multi-select or router. Applica
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-togglegroup--playground) | [Outline](../../../storybook/?path=/story/components-togglegroup--outline) | [Vertical](../../../storybook/?path=/story/components-togglegroup--vertical) | [Disabled](../../../storybook/?path=/story/components-togglegroup--disabled) | [Swatches](../../../storybook/?path=/story/components-togglegroup--swatches) | [RightToLeft](../../../storybook/?path=/story/components-togglegroup--right-to-left)
+[Playground](../../../storybook/?path=/story/components-togglegroup--playground) | [Outline](../../../storybook/?path=/story/components-togglegroup--outline) | [Vertical](../../../storybook/?path=/story/components-togglegroup--vertical) | [Disabled](../../../storybook/?path=/story/components-togglegroup--disabled) | [Swatches](../../../storybook/?path=/story/components-togglegroup--swatches) | [RightToLeft](../../../storybook/?path=/story/components-togglegroup--right-to-left) | [Wrapping](../../../storybook/?path=/story/components-togglegroup--wrapping)
