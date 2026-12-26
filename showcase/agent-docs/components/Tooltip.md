@@ -2,7 +2,7 @@
 
 # Tooltip
 
-Documentation: source. Source revision: `a4c435ecec5bd525e9244a669ec0c24d7011f29e`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `6b1c23138b234e2dc075b3383a4dcd369b544fd9`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -63,7 +63,7 @@ export default function DisclosureExample() {
 
 ## API
 
-`text` and one focusable element child that forwards ARIA props. Visible on focus/hover, stays open while the pointer moves onto it in either placement, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name.
+`text` and one focusable element child that forwards ARIA props. Visible on focus/hover, stays open while the pointer moves onto it in either placement, Escape dismisses, descriptions are merged. Where the browser supports the Popover API, it opens in the top layer, so ancestors that scroll or hide overflow don't cut it off, and shifts or flips to stay in the viewport; elsewhere it keeps its CSS placement. Do not put interactive content in tooltips or use a tooltip as the only accessible name.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -77,9 +77,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -87,7 +87,7 @@ Use documented text and placement with tooltip.css. The child owns its own styli
 
 ## Keyboard and accessibility
 
-Focus or hover reveals the description; Escape dismisses it. Supply one focusable child that forwards ARIA props. Keep an independent accessible name.
+Focus or hover reveals the description; Escape dismisses it. Supply one focusable child that forwards ARIA props. Keep an independent accessible name. With the Popover API, the tooltip is a manual popover in the top layer, placed next to its child inside the viewport and kept in the child's DOM subtree, so the pointer can move onto it and nothing that clips the child cuts it off.
 
 One child must forward ARIA props. Never use as the only accessible name or include interactive tooltip content.
 
@@ -105,4 +105,4 @@ Tooltip cannot contain interactive content and is never the only name of a contr
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-tooltip--playground) | [Right](../../../storybook/?path=/story/components-tooltip--right)
+[Playground](../../../storybook/?path=/story/components-tooltip--playground) | [Right](../../../storybook/?path=/story/components-tooltip--right) | [ScrollingEdge](../../../storybook/?path=/story/components-tooltip--scrolling-edge)

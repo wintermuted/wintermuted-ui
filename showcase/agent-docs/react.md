@@ -5,13 +5,13 @@
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -22,7 +22,7 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
-See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/supported-platforms.md)
+See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/supported-platforms.md)
 for exact peer ranges, native Dialog/Popover prerequisites, tested toolchains,
 SSR/CSP and storage-failure recovery. Source guidance is not npm release evidence.
 
@@ -40,7 +40,7 @@ cleanup without requiring core `ui-react` or its ThemeProvider. The six new
 runtime/React-runtime packages are not yet published.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -49,7 +49,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -128,7 +128,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `Accordion` | Native details attributes with `title` as summary; supports `open`, `onToggle` and normal keyboard behavior. |
 | `Tabs` | Required `label` and `items: {id,label,content,disabled?}[]`; optional controlled `value`, uncontrolled `defaultValue`, `onValueChange(id)`. Unique stable IDs required. Arrow Left/Right follow the tablist's computed direction and skip disabled tabs, wrapping at the ends. Home/End select the first/last enabled item in source order in either direction. Inactive panels stay mounted and hidden. |
 | `Menu` | `label` trigger; `items: {id,label,onSelect?,href?,disabled?}[]`; optional `menuLabel` names the open menu (defaults to a string `label`, otherwise the English default Actions). Arrow Up/Down, Home/End, Escape and Tab; closes on selection, outside click or focus leaving. For router navigation use `onSelect` or compose ordinary links in Nav. |
-| `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, stays open while the pointer moves onto it in either placement, Escape dismisses, descriptions are merged. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
+| `Tooltip` | `text` and one focusable element child that forwards ARIA props. Visible on focus/hover, stays open while the pointer moves onto it in either placement, Escape dismisses, descriptions are merged. Where the browser supports the Popover API, it opens in the top layer, so ancestors that scroll or hide overflow don't cut it off, and shifts or flips to stay in the viewport; elsewhere it keeps its CSS placement. Do not put interactive content in tooltips or use a tooltip as the only accessible name. |
 | `Drawer` | Required controlled `open`, `onClose()`, `title` and `closeLabel`; optional logical `placement="start" \| "end"` (default end), titleId and named visible closeAction. Composes Dialog native modality, nested dismissal, focus containment/restoration and cleanup. Explicit close/Escape only, no backdrop dismissal. Viewport-bounded edge panel with independently scrolling body, not document scroll locking. See the Drawer contract below. |
 | `Popover` | Required `label` and interactive children. Non-modal native top-layer group, no focus trap or menu/dialog role. Controlled `open` requires `onOpenChange(open,reason)`; otherwise `defaultOpen` starts uncontrolled state. Reasons: trigger, escape, outside, focus-out, ancestor. See the Popover contract below for composition, focus and placement. |
 | `Dialog` | Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeLabel` replaces the default button's English text and name (Close, announced as Close dialog). Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback. |
@@ -187,7 +187,7 @@ contracts with all explicit TypeScript props, documented `@default` values and
 runnable examples. Unknown defaults are displayed as unknown, not inferred from
 optional props or Storybook args. Inherited native attributes stay linked to
 React/native documentation and installed declarations, not an exhaustive table.
-The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/showcase/README.md#unified-component-references)
+The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/showcase/README.md#unified-component-references)
 describes the generation and extension path.
 
 <!-- reference: CodePreview -->
@@ -536,6 +536,9 @@ styling. Tooltip exposes no className/style or interactive-content slot.
 
 Focus or hover reveals the description; Escape dismisses it. Supply one
 focusable child that forwards ARIA props. Keep an independent accessible name.
+With the Popover API, the tooltip is a manual popover in the top layer, placed
+next to its child inside the viewport and kept in the child's DOM subtree, so the
+pointer can move onto it and nothing that clips the child cuts it off.
 
 #### Limitations
 
@@ -854,7 +857,7 @@ The React showcase includes all nine controls with neutral invoice/department da
 
 The components contain no i18n library and no message catalogs. Applications
 translate text with their own library, such as i18next, and pass the result in.
-The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/adr/0019-library-neutral-internationalization-contract.md).
+The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/adr/0019-library-neutral-internationalization-contract.md).
 
 - **Text:** every visible or announced string is a prop. Most are required.
   The few built-in strings are English defaults you can replace:
@@ -1122,7 +1125,7 @@ CI generates and checks all public declarations and packed React 18/19 consumers
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";

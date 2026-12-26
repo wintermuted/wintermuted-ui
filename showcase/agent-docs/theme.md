@@ -5,13 +5,13 @@
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -69,7 +69,7 @@ follow the theme.
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -108,6 +108,13 @@ window. A row that doesn't fill the group leaves the rest of it empty.
 transparent bridge, so the pointer can move onto the tooltip without leaving the
 anchor (WCAG 1.4.13). Keep the tooltip inside `.wm-tooltip-anchor`, hide it on the
 anchor's `mouseleave`, and don't give it `pointer-events: none`.
+An ancestor that scrolls or hides overflow cuts off a tooltip that stays in place.
+To avoid that, give the tooltip `popover="manual"`, call `showPopover()` and set its
+`inset` to its viewport top and left with `auto` right and bottom (for example
+`inset: 120px auto auto 40px`), as React `Tooltip` does. Measure it with `inset: auto`
+first. `.wm-tooltip:popover-open` is fixed in the top layer, and
+`.wm-tooltip-right:popover-open` holds its gap from the trigger in equal inline
+margins, so subtract one margin from the left edge.
 Checkbox-filter count badges use `--wm-color-text-secondary` against their
 translucent background in both themes; unavailable option labels remain muted.
 Check text contrast again when overriding foreground or surface tokens.
@@ -468,10 +475,14 @@ Load tokens and `styles/components/gallery.css`, or the complete theme. Add
 header/media/status grid. Existing image-only lightboxes and legacy aliases
 retain their defaults; new slots use only the `wm-` namespace.
 
+To open an image from a gallery tile, wrap the tile's image in a
+`.wm-gallery-item-trigger` button with `aria-haspopup="dialog"`. The image's alt
+text names it, it opens with Enter, Space or a click, and the tile shows its focus
+outline. Only tiles with a trigger show a pointer cursor.
+
 ```html
-<div class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
-     role="dialog" aria-modal="true" aria-labelledby="preview-title"
-     aria-hidden="true">
+<dialog class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
+        aria-labelledby="preview-title">
   <header class="wm-gallery-lightbox-header">
     <h2 class="wm-gallery-lightbox-title" id="preview-title">Architecture</h2>
     <span class="wm-gallery-lightbox-meta">2026</span>
@@ -497,10 +508,14 @@ retain their defaults; new slots use only the `wm-` namespace.
     <p class="wm-gallery-lightbox-caption">Service dependencies</p>
     <span class="wm-gallery-lightbox-counter">1 / 2</span>
   </div>
-</div>
+</dialog>
 ```
 
-Toggle `.wm-active` on the overlay and synchronize `aria-hidden`. Set `hidden`
+Open the `<dialog>` with `showModal()` and close it with `close()`; the overlay
+shows while it's `[open]`. The browser then moves focus into it, makes the rest of
+the page inert, closes it on Escape and returns focus to the trigger. A `<div>`
+overlay still works by toggling `.wm-active` and synchronizing `aria-hidden`, but
+then the application owns all of that. Set `hidden`
 on the inactive direct child of `.wm-gallery-lightbox-content`; exactly one
 image or SVG wrapper should be visible. The SVG wrapper fills the available
 stage with a token-colored surface; supply a `viewBox` and preserve its aspect
@@ -515,11 +530,11 @@ must guard click and keyboard handlers. Hide unused controls with `hidden`.
 Header title/metadata wrap, captions break long text, and narrow layouts put
 navigation beside status below the media rather than over it.
 
-CSS supplies no controller or dialog semantics: applications own accessible
-names/alt text, item discovery, index/counter updates, focus entry/trapping/return,
-Escape/arrow keys, background inertness, scroll locking, content safety, Mermaid
-generation/theme refresh, and project data. Do not mark an overlay modal until
-that behavior exists. Avoid excessively long metadata on very short viewports;
+CSS supplies no controller: applications own accessible names/alt text, item
+discovery, index/counter updates, arrow keys, scroll locking, content safety,
+Mermaid generation/theme refresh, and project data. With a `<div>` overlay they
+also own focus entry/trapping/return, Escape and background inertness; do not
+mark it modal until that behavior exists. Avoid excessively long metadata on very short viewports;
 the container can scroll but media space is finite.
 
 The viewer intentionally uses brighter metadata and focus rings than the resume
@@ -641,7 +656,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -663,7 +678,12 @@ owns mirror right to left: pagination and gallery chevrons, expand buttons,
 side-navigation markers, the docs version picker, the Slider fill and the
 ActionDisclosure indicator (which is assumed to
 point toward the inline end, like its default triangle). Charts, images, code and
-other application-supplied icons are not indiscriminately mirrored.
+other application-supplied icons are not indiscriminately mirrored. Code blocks
+(`pre.code-block`) and inline code read left to right in a right-to-left page,
+so punctuation such as `;`, `#` and `</` stays where it is written; inline code
+is also isolated from the text around it. As with `<bdi>`, isolated code at the
+start or end of a left-to-right sentence inside a right-to-left block takes the
+block's direction there, so give such a sentence its own `dir="ltr"`.
 
 Glyphs mirror inside any `dir="rtl"` ancestor (Slider also reads its own `dir`),
 whatever the page's `lang`. A `dir="ltr"` region nested inside a right-to-left
@@ -671,7 +691,7 @@ one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
 to language-based `:lang()` lists for Vite's default build target; mirroring is
 supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
 newer. Older targets get language-based fallbacks for logical properties. See
-[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/adr/0020-follow-dir-in-theme-css.md).
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/adr/0020-follow-dir-in-theme-css.md).
 
 Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
 in theme CSS. The physical-CSS rules are the shared configuration of the
@@ -712,4 +732,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/a4c435ecec5bd525e9244a669ec0c24d7011f29e/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/6b1c23138b234e2dc075b3383a4dcd369b544fd9/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
