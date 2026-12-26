@@ -2,7 +2,7 @@
 
 # Popover
 
-Documentation: source. Source revision: `066121230bcee2df6495c3fdc6167c7f37cc754b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -87,9 +87,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b3f798fb05c12d4ea2b6d90acaacb36e5f490ccd/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
