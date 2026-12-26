@@ -9,7 +9,7 @@
       <main class="docs-main" style="min-width:0;">
         <header class="page-header wm-card card">
           <span class="page-kicker">Structure</span>
-          <h2 class="page-title">Layout</h2>
+          <h1 class="page-title">Layout</h1>
           <p class="page-lead">
             Compose page-level primitives around your content, not a universal breakpoint scale.
             The library supplies specific wrapping and viewport rules; your application owns
@@ -27,7 +27,7 @@
         </p>
 
         <section id="responsive-composition" class="docs-section" aria-labelledby="responsive-title" style="overflow-wrap:anywhere;">
-          <h3 id="responsive-title">Responsive composition</h3>
+          <h2 class="docs-title-heading" id="responsive-title">Responsive composition</h2>
           <p>
             Load <code>@wintermuted/ui-theme/index.css</code> once, or follow the
             <a href="./agent-docs/css-imports.md">modular CSS import plan</a>.
@@ -43,7 +43,7 @@
             <a href="#responsive-overlays">sticky containers and popups</a>.
           </p>
 
-          <h4 id="responsive-ownership">Library defaults versus application decisions</h4>
+          <h3 id="responsive-ownership">Library defaults versus application decisions</h3>
           <p>
             Library-owned behavior includes the rules in the threshold reference below,
             content-driven flex wrapping, grid track sizing, and the optional table overflow wrapper.
@@ -59,7 +59,7 @@
             token scale or JavaScript <code>matchMedia</code> controller.
           </p>
 
-          <h4 id="responsive-thresholds">Existing component-specific thresholds</h4>
+          <h3 id="responsive-thresholds">Existing component-specific thresholds</h3>
           <p>
             The linked canonical stylesheets own these values. This reference describes their
             current inclusive <code>width &lt;=</code> rules, not a separate configuration source.
@@ -106,7 +106,7 @@
             not an internal clipping scroller. Use <a href="./modal.html">Dialog</a> when modality is required.
           </p>
 
-          <h4 id="responsive-flow">Content-driven wrapping and grids</h4>
+          <h3 id="responsive-flow">Content-driven wrapping and grids</h3>
           <p>
             <code>.wm-entry-header</code> and <code>.wm-app-nav</code> wrap when their content
             no longer fits, without a media query. The entry date deliberately stays on one line;
@@ -126,26 +126,26 @@
             <a href="./layout-app-shell.html">app shell</a> examples.
           </p>
           <div id="responsive-examples" class="docs-section">
-            <h5 id="responsive-wide-label">Wide composition - available width</h5>
+            <h4 id="responsive-wide-label">Wide composition - available width</h4>
             <div class="wm-card" data-responsive-demo="wide" role="group" aria-labelledby="responsive-wide-label" style="min-width:0;padding:var(--wm-space-4);">
               <div class="wm-entry-header">
                 <strong>Research and accessibility review</strong>
                 <span class="wm-entry-date">Updated today</span>
               </div>
               <div class="wm-content-grid" style="margin-top:var(--wm-space-4);">
-                <article><h6>Discovery</h6><p>Long labels wrap without hiding the task name.</p></article>
-                <article><h6>Review</h6><p>Keyboard and zoom checks stay part of the workflow.</p></article>
+                <article><h5>Discovery</h5><p>Long labels wrap without hiding the task name.</p></article>
+                <article><h5>Review</h5><p>Keyboard and zoom checks stay part of the workflow.</p></article>
               </div>
             </div>
-            <h5 id="responsive-narrow-label">Narrow composition - at most 18rem</h5>
+            <h4 id="responsive-narrow-label">Narrow composition - at most 18rem</h4>
             <div class="wm-card" data-responsive-demo="narrow" role="group" aria-labelledby="responsive-narrow-label" style="width:18rem;max-width:100%;box-sizing:border-box;min-width:0;padding:var(--wm-space-4);">
               <div class="wm-entry-header">
                 <strong>Research and accessibility review</strong>
                 <span class="wm-entry-date">Updated today</span>
               </div>
               <div class="wm-content-grid" style="margin-top:var(--wm-space-4);">
-                <article><h6>Discovery</h6><p>Long labels wrap without hiding the task name.</p></article>
-                <article><h6>Review</h6><p>Keyboard and zoom checks stay part of the workflow.</p></article>
+                <article><h5>Discovery</h5><p>Long labels wrap without hiding the task name.</p></article>
+                <article><h5>Review</h5><p>Keyboard and zoom checks stay part of the workflow.</p></article>
               </div>
             </div>
           </div>
@@ -162,7 +162,7 @@
 &lt;/div&gt;</code></pre>
           </div>
 
-          <h4 id="responsive-sidebar">Sidebars, long labels and zoom</h4>
+          <h3 id="responsive-sidebar">Sidebars, long labels and zoom</h3>
           <p>
             The <a href="./layout-sidebar.html">sidebar primitive</a> stacks at its viewport rule,
             not when a parent card becomes narrow. Its aside defaults to 220px with min/max constraints;
@@ -184,7 +184,7 @@
             rules match; do not infer support from one desktop screenshot.
           </p>
 
-          <h4 id="responsive-tables">Table overflow stays local</h4>
+          <h3 id="responsive-tables">Table overflow stays local</h3>
           <p>
             Wrap a semantic table in <code>.wm-table-responsive</code> for horizontal scrolling
             without a breakpoint. In React, <code>&lt;Table responsive aria-label="Review schedule"&gt;</code>
@@ -206,7 +206,7 @@
           </div>
           <p><a href="./tables.html">See table examples</a>, including application-owned sorting.</p>
 
-          <h4 id="responsive-overlays">Sticky containers and popup clipping</h4>
+          <h3 id="responsive-overlays">Sticky containers and popup clipping</h3>
           <p>
             <code>.wm-docs-topbar</code> is sticky at the top, except in viewports 600px tall or
             less, such as at 400% zoom, where it scrolls with the page so it can't cover the
@@ -230,7 +230,7 @@
         </section>
 
         <section id="layout-architectures" class="layout-architectures" aria-label="Layout architectures">
-          <h3>Layout Architectures</h3>
+          <h2 class="docs-title-heading">Layout Architectures</h2>
           <p class="layout-architecture-intro">
             Start with these high-level maps before jumping into the inset component demos.
             Full-page mock examples are available for the page-level layouts.
@@ -238,7 +238,7 @@
 
           <div class="layout-architecture-grid">
             <article class="layout-architecture-card">
-              <h4>Docs Top Nav Architecture</h4>
+              <h3>Docs Top Nav Architecture</h3>
               <div class="layout-rect-diagram" aria-label="Top nav layout structure">
                 <div class="layout-rect layout-rect-topbar">Sticky Docs Topbar</div>
                 <div class="layout-rect-row layout-rect-row-3col">
@@ -255,7 +255,7 @@
             </article>
 
             <article class="layout-architecture-card">
-              <h4>App Shell Architecture</h4>
+              <h3>App Shell Architecture</h3>
               <div class="layout-rect-diagram" aria-label="App shell layout structure">
                 <div class="layout-rect-row layout-rect-row-3col">
                   <div class="layout-rect layout-rect-brand">Brand</div>
@@ -272,7 +272,7 @@
             </article>
 
             <article class="layout-architecture-card">
-              <h4>Sidebar Workspace Architecture</h4>
+              <h3>Sidebar Workspace Architecture</h3>
               <div class="layout-rect-diagram" aria-label="Sidebar workspace layout structure">
                 <div class="layout-rect-row layout-rect-row-sidebar">
                   <div class="layout-rect-column">

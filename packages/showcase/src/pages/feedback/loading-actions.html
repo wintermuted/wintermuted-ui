@@ -12,11 +12,11 @@
         <p>Refresh, recovery feedback and independent header actions, equivalent to React RefreshAction, LoadStatus and ActionDisclosure.</p>
       </header>
         <!-- component-reference-links -->
-      <h3 id="refresh-action">RefreshAction</h3>
+      <h2 id="refresh-action">RefreshAction</h2>
       <p>Compose <code>.wm-btn</code> from <code>styles/components/button.css</code> with an explicit
         <code>type="button"</code>. Loading takes precedence over error/idle text, sets <code>aria-busy</code>
         and disables activation. The application owns the operation and completion, not a built-in timer.</p>
-      <h3 id="load-status">LoadStatus</h3>
+      <h2 id="load-status">LoadStatus</h2>
       <p><a href="./loading-continuity.html">Loading continuity</a> demonstrates Skeleton on initial
         load and retained content during background refresh and retry using these canonical React components.</p>
       <p>Use <code>.wm-load-status</code>, <code>.wm-load-status-warning</code> and retry/loading slots from
@@ -48,18 +48,18 @@
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
         <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript" data-demo-script="loading-example"></code></pre>
       </div>
-      <h3 id="action-disclosure">ActionDisclosure</h3>
+      <h2 id="action-disclosure">ActionDisclosure</h2>
       <p>Use the <code>.wm-action-disclosure</code> slots from <code>styles/components/action-disclosure.css</code>.
         The heading trigger and labeled header action are separate buttons. Start expanded, keep hidden content mounted,
         run collapse cleanup before hiding, and expand before the action callback. Post-render focus belongs to the host.</p>
       <div id="disclosure-example" class="component-demo wm-action-disclosure" data-demo="disclosure">
         <header class="wm-action-disclosure-header">
-          <h4 class="wm-action-disclosure-heading">
+          <h3 class="wm-action-disclosure-heading">
             <button class="wm-btn wm-btn-ghost wm-action-disclosure-trigger" type="button"
               aria-controls="document-notes" aria-expanded="true">
               <span class="wm-action-disclosure-indicator" aria-hidden="true">&gt;</span>Notes
             </button>
-          </h4>
+          </h3>
           <button class="wm-btn wm-btn-ghost wm-action-disclosure-action" type="button" aria-label="Edit notes">Edit notes</button>
         </header>
         <div id="document-notes" data-disclosure-content>

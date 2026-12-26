@@ -43,7 +43,7 @@ test("project card links retain normal theme underlines and hover feedback", { t
       const hovered = await decoration(ordinary);
       assert.equal(normal.line, "underline");
       assert.notEqual(normal.underline, hovered.underline);
-      for (const selector of ["h3 a", "p a:first-child", "p a:last-child"]) {
+      for (const selector of ["h2 a", "p a:first-child", "p a:last-child"]) {
         const link = page.locator("article.component-card").first().locator(selector);
         await page.mouse.move(0, 0);
         assert.deepEqual(await decoration(link), normal);

@@ -23,7 +23,12 @@ It then runs `npm run test:showcase-axe`, which scans every registered page in
 light and dark themes with axe and fails on any violation; see the
 [showcase accessibility layer](../../docs/repository-guide.md#accessibility).
 Give a new page's code samples `tabindex="0" role="region"` and an
-`aria-label`, as existing samples do, so keyboard users can scroll them.
+`aria-label`, as existing samples do, so keyboard users can scroll them. The
+build turns a label such as "HTML code sample" into "HTML sample: <section heading>",
+numbered when a section repeats it, so each region's name is unique. Give each page
+one `h1` for its title, don't skip heading levels, and keep demo documents'
+headings below the section they sit in, or mark specimens `role="presentation"`.
+Nested layout demos use `div`s, not a second `main`.
 
 ## Web page / App Templates
 

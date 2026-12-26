@@ -1152,9 +1152,11 @@ html .wm-skeleton-animated {
   animation-iteration-count: 2;
 }
 
-/* Semantic section levels retain the documentation's existing title treatment. */
+/* Semantic section levels retain the documentation's existing title treatment,
+   not the theme's small uppercase h2. */
 .docs-main > h2[data-docs-heading],
-.react-doc-section > h2[data-docs-heading] {
+.react-doc-section > h2[data-docs-heading],
+h2.docs-title-heading {
   font-size: 1.05rem;
   letter-spacing: -0.01em;
   text-transform: none;
@@ -1465,9 +1467,11 @@ pre.code-block {
   border-color: var(--docs-border-strong);
 }
 
-.component-card h3 {
+.component-card :is(h2, h3, h4) {
   margin: 0;
   font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
 }
 
 .component-card p {
@@ -1967,7 +1971,7 @@ pre.code-block {
   background: var(--docs-surface-subtle);
 }
 
-.layout-architecture-card h4 {
+.layout-architecture-card h3 {
   margin: 0 0 0.55rem;
   font-size: 0.9rem;
 }
@@ -2086,6 +2090,14 @@ pre.code-block {
 .layout-utils-demo-title {
   font-size: 1.1rem;
   margin: 0;
+}
+
+/* Embedded app-shell demos use an h2 brand, so the page keeps one h1; match the theme's brand h1. */
+.docs-main .app-brand h2 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 .layout-utils-demo-nav {

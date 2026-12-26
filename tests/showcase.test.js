@@ -464,6 +464,9 @@ test("every registered source page expands its slots and retains its content", (
     content.querySelectorAll(".docs-breadcrumbs").forEach(nav => nav.remove());
     content.querySelectorAll(".docs-section-icon, .docs-content-icon").forEach(icon => icon.remove());
     content.querySelectorAll(".docs-search-page").forEach(search => search.remove());
+    // The build names each code sample after its section; the rest of the sample is authored.
+    const samples = source.window.document.querySelectorAll(`${selector} pre[aria-label]`);
+    content.querySelectorAll("pre[aria-label]").forEach((pre, index) => pre.setAttribute("aria-label", samples[index].getAttribute("aria-label")));
     assert.equal(content.innerHTML, source.window.document.querySelector(selector).innerHTML.replace(/<!-- site:(?:section-icon|icon):[^>]+ -->|<!-- site:search -->/g, ""), page.file);
     assert.equal(output.window.document.querySelectorAll(".docs-topbar-global").length, docs ? 1 : 0, page.file);
     if (docs && page.file !== "index.html" && !["blog", "about"].includes(page.section)) {
@@ -564,10 +567,12 @@ test("introduction section headings reuse the sidebar icons without JavaScript",
   const dom = render("docs.html", config);
   const document = dom.window.document;
   const headings = [...document.querySelectorAll(".docs-section-heading")];
-  assert.deepEqual(headings.map(heading => heading.textContent), config.navigation.map(section => section.label));
+  // The page outline adds a permalink anchor to each section heading.
+  const label = heading => [...heading.childNodes].filter(node => !node.classList?.contains("wm-heading-anchor")).map(node => node.textContent).join("");
+  assert.deepEqual(headings.map(label), config.navigation.map(section => section.label));
   for (const heading of headings) {
     const sidebarHeading = [...document.querySelectorAll(".docs-nav-label")]
-      .find(summary => summary.textContent === heading.textContent);
+      .find(summary => summary.textContent === label(heading));
     const icon = heading.querySelector(".docs-section-icon");
     assert.equal(icon.querySelector("path").getAttribute("d"), sidebarHeading.querySelector(".docs-nav-section-icon path").getAttribute("d"));
     assert.equal(icon.getAttribute("aria-hidden"), "true");
@@ -741,7 +746,7 @@ test("project gallery exposes consumer sites and evidence without client-side re
     assert.match(icon.getAttribute("src"), /^\/projects\/[a-z-]+\.(svg|png)$/);
     assert.ok(readFileSync(new URL(`public${icon.getAttribute("src")}`, packageRoot)).length > 0);
     const links = Array.from(project.querySelectorAll("a"));
-    assert.ok(project.querySelector("h3 a").textContent.trim());
+    assert.ok(project.querySelector("h2 a").textContent.trim());
     assert.ok(links.every((link) => link.getAttribute("href").startsWith("https://")));
     assert.ok(links.some((link) => link.textContent === "Source"));
     assert.ok(links.some((link) => /Theme (dependency|import)/.test(link.textContent)));

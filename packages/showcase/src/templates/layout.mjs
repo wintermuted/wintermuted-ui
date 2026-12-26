@@ -364,6 +364,35 @@ function renderDocsOpen(site, page, pages) {
         </div></div>${renderNavigation(site, page, pages)}</aside>`}`;
 }
 
+/**
+ * Returns edits that give each code sample region a distinct name (axe `landmark-unique`), since
+ * pages write a generic "HTML code sample". The name adds the outline heading the sample sits
+ * under, and a number when that section has more than one sample in the same language.
+ */
+function nameCodeSamples(document, dom) {
+  const edits = [];
+  const counts = new Map();
+  let heading = "";
+  for (const node of document.querySelectorAll(".docs-main h1, [data-docs-heading], pre[role=region][aria-label]")) {
+    if (node.tagName !== "PRE") {
+      heading = node.dataset.docsHeading || node.textContent.replace(/\s+/g, " ").trim();
+      continue;
+    }
+    const language = node.getAttribute("aria-label").match(/^(.+) code sample$/)?.[1];
+    if (!language || !heading) continue;
+    const base = `${language} sample: ${heading}`;
+    const count = (counts.get(base) ?? 0) + 1;
+    counts.set(base, count);
+    const location = dom.nodeLocation(node).attrs["aria-label"];
+    edits.push({
+      start: location.startOffset,
+      end: location.endOffset,
+      text: `aria-label="${escapeHtml(count > 1 ? `${base} (${count})` : base)}"`,
+    });
+  }
+  return edits;
+}
+
 export function renderPage(html, file, site) {
   const pages = validateSite(site);
   const page = pages.get(file);
@@ -430,6 +459,7 @@ export function renderPage(html, file, site) {
           edits.push({ start: location.startOffset, end: location.endOffset, text: heading.outerHTML });
         }
       }
+      edits.push(...nameCodeSamples(document, dom));
       for (const edit of edits.sort((a, b) => b.start - a.start)) {
         html = html.slice(0, edit.start) + edit.text + html.slice(edit.end);
       }

@@ -9,7 +9,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Visual Data</span>
-          <h2 class="page-title">Charts</h2>
+          <h1 class="page-title">Charts</h1>
           <p class="page-lead">
             Chart patterns use a consistent surface wrapper and token-driven color mapping.
             Bring your preferred charting library and keep semantics aligned with UI tokens.
@@ -23,7 +23,7 @@
           </p>
         </header>
         <section aria-labelledby="css-pattern-guidance">
-          <h3 id="css-pattern-guidance">CSS-only chart guidance</h3>
+          <h2 class="docs-title-heading" id="css-pattern-guidance">CSS-only chart guidance</h2>
           <p>Chart containers are CSS-only; there is no core React Chart export or bundled
             charting engine. Load tokens and <code>@wintermuted/ui-theme/styles/components/chart.css</code>,
             or the aggregate theme. Scope overrides to your container and use theme tokens
@@ -36,7 +36,7 @@
             CSS alone supplies neither interaction nor accessible chart semantics.</p>
         </section>
 
-        <h3>Chart Container</h3>
+        <h2>Chart Container</h2>
         <p>
           Use <code>.chart-container</code> as a neutral host for any SVG/canvas chart output.
         </p>
@@ -67,7 +67,7 @@
           </svg>
         </div>
 
-        <h4 class="chart-subheading">Token Mapping</h4>
+        <h3 class="chart-subheading">Token Mapping</h3>
         <table class="chart-token-table">
           <thead>
             <tr><th>Token</th><th>Chart role</th></tr>
@@ -80,7 +80,7 @@
           </tbody>
         </table>
 
-        <h4 class="chart-subheading">Empty State</h4>
+        <h3 class="chart-subheading">Empty State</h3>
         <div class="chart-container chart-demo-container">
           <h3>Monthly Spend</h3>
           <p class="chart-empty">No chart data available.</p>

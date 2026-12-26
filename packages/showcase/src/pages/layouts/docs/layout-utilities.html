@@ -9,7 +9,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Layout</span>
-          <h2 class="page-title">Layout Utilities — Opt-in Helpers</h2>
+          <h1 class="page-title">Layout Utilities — Opt-in Helpers</h1>
           <p class="page-lead">
             Optional utility classes that extend layout primitives without forcing one-size-fits-all
             behavior. Use these for app-specific shells where nav density, rail width, divider treatment,
@@ -21,7 +21,7 @@
           </p>
         </header>
 
-        <h3>Available Utilities</h3>
+        <h2>Available Utilities</h2>
         <p>For a complete viewport-minimum page with bottom-aligned or scroll-sticky footer,
           use the <a href="./template-page-shell.html">page shell and landing-page template</a>.
           Bottom alignment on a short page does not require sticky positioning.</p>
@@ -64,12 +64,12 @@
           </tbody>
         </table>
 
-        <h3>Live Demo</h3>
+        <h2>Live Demo</h2>
         <div class="layout-utils-demo-frame">
           <div class="app-shell layout-utils-demo-shell">
             <header class="app-header layout-utils-demo-header">
               <div class="app-brand">
-                <h1 class="layout-utils-demo-title">Workspace Shell</h1>
+                <h2 class="layout-utils-demo-title">Workspace Shell</h2>
                 <p class="app-byline">With opt-in utility tuning</p>
               </div>
               <nav class="app-nav wm-app-nav-nowrap layout-utils-demo-nav" aria-label="Main navigation">
@@ -86,18 +86,18 @@
             </header>
 
             <div class="sidebar-layout layout-utils-demo-workspace">
-              <aside class="sidebar-layout-aside wm-sidebar-layout-aside-no-divider layout-utils-demo-aside">
+              <div class="sidebar-layout-aside wm-sidebar-layout-aside-no-divider layout-utils-demo-aside">
                 <p class="sidebar-section-title">Right Rail Pattern</p>
                 <p class="layout-utils-demo-aside-copy">
                   Wider rail, no divider, app-owned spacing.
                 </p>
-              </aside>
-              <main class="sidebar-layout-main layout-utils-demo-main">
+              </div>
+              <div class="sidebar-layout-main layout-utils-demo-main">
                 <div class="layout-utils-demo-main-surface">Main content region</div>
                 <div class="card card-body wm-sticky-bottom layout-utils-demo-controls">
                   Sticky controls region
                 </div>
-              </main>
+              </div>
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@
 &lt;/div&gt;</code></pre>
         </div>
 
-        <h3>Game Workspace Recipe</h3>
+        <h2>Game Workspace Recipe</h2>
         <p>
           This is the exact pattern used by the Game of Life app shell: stretched two-column workspace,
           no rail divider, sticky control dock, and tokenized rail sizing.
@@ -149,7 +149,7 @@
 &lt;/section&gt;</code></pre>
         </div>
 
-        <h3>When to Use</h3>
+        <h2>When to Use</h2>
         <ul>
           <li>Use <code>.wm-app-nav-nowrap</code> when app nav labels are numerous and should not collapse into multiple rows.</li>
           <li>Use <code>--wm-sidebar-aside-width</code> plus <code>--wm-sidebar-aside-min-width</code> when a rail needs more than quick filters (e.g., pattern browser, diagnostics, details).</li>

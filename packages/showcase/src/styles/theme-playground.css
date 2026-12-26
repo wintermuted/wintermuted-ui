@@ -7,7 +7,7 @@
   min-width: 0;
 }
 
-.theme-playground h3 {
+.theme-playground h2 {
   margin-bottom: 0.75rem;
 }
 
@@ -105,8 +105,9 @@
   border-top: 1px solid var(--wm-color-border);
 }
 
-.playground-contrast h4 {
+.playground-contrast h3 {
   margin-bottom: 0.5rem;
+  font-size: 1rem;
 }
 
 .theme-playground :is(#css-output, #preset-json) {

@@ -23,11 +23,11 @@ function DirectionContrast() {
       h(Select, { id: "demo-direction", value: direction, onChange: event => setDirection(event.target.value) },
         h("option", { value: "rtl" }, "Right to left"), h("option", { value: "ltr" }, "Left to right"))),
     h("section", { dir: direction, className: "react-doc-section", "data-direction-demo": "" },
-      h("h3", null, "Inherited direction"),
+      h("h2", { className: "docs-title-heading" }, "Inherited direction"),
       h("p", null, "Arrow keys follow visual tab order and skip unavailable tabs. Home/End follow source order."),
       h(Tabs, { label: "Inherited views", items: items("Inherited") }),
       h("div", { dir: direction === "rtl" ? "ltr" : "rtl", "data-nested-direction": "" },
-        h("h4", null, "Nested opposite direction"),
+        h("h3", null, "Nested opposite direction"),
         h(Tabs, { label: "Nested views", items: items("Nested") })),
       h("div", { className: "react-demo-stack" },
         h(ToggleGroup, { label: "Display mode", value: group, onChange: setGroup, options: [
