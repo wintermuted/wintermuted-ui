@@ -66,6 +66,12 @@
   color: var(--wm-color-text);
 }
 
+/* `all: unset` removes the browser's ring. Inset, because .code-sample clips the header's edges. */
+.code-copy-btn:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: -2px;
+}
+
 /* Code block — the <pre> inside .code-sample */
 pre.code-block {
   background: var(--wm-color-bg);

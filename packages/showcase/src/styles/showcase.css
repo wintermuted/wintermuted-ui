@@ -194,7 +194,11 @@ body:has(> .docs-site-footer) > .docs-shell {
   align-items: center;
   gap: 0.35rem;
   overflow-x: auto;
-  padding-bottom: 0.05rem;
+
+  /* Room for the links' focus outlines inside the scroll area, as in the theme. */
+  padding: 4px;
+  padding-block-end: calc(4px + 0.05rem);
+  margin: -4px;
   scrollbar-width: thin;
 }
 
