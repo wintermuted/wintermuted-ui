@@ -157,7 +157,10 @@ th {
   color: var(--wm-color-text-muted);
 }
 
+/* Inline code reads left to right, isolated from the text around it, in right-to-left pages too. */
 :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--wm-font-mono);
   font-size: 0.8em;
   background: var(--wm-color-surface-strong);

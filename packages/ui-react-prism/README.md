@@ -82,7 +82,8 @@ Unknown languages remain plain text, not an error. Common local grammars are
 markup, CSS, clike, JavaScript, TypeScript, JSX, TSX, Bash, JSON, YAML.
 No CDN/autoloader, worker, or document-wide highlighting is used.
 The component owns only its code block. It uses generic `.code-sample`/`.code-block` theme CSS
-and adapter-owned `.wm-prism` token CSS. Styling follows CSS variables.
+and adapter-owned `.wm-prism` token CSS. Styling follows CSS variables. The theme's
+`.code-block` reads left to right in a right-to-left page.
 
 Do not pack the source workspace; Nx stages compiled ESM/declarations and the
 vendor-inclusive `/bundled` entry. CI exercises both installed transports.
