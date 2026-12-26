@@ -31,6 +31,13 @@
   transform: translateY(-1px);
 }
 
+/* The browser's own ring can vanish against a button, as on the white dark-theme Primary Neutral.
+   .wm-btn gets the same outline from nav.css. */
+.btn:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
+}
+
 .btn:disabled,
 .wm-btn:disabled {
   opacity: 0.55;

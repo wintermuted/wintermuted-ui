@@ -85,6 +85,16 @@ native link semantics without text underlines, including on hover and focus.
 Ordinary text links and the explicit `.wm-btn-link` / `.btn-link` treatment
 remain underlined.
 
+Keyboard focus draws a 2px `--wm-color-accent` outline on buttons (legacy `.btn`
+in `button.css`, `.wm-btn` in `nav.css`), bare checkboxes and radio buttons, tab
+buttons in any tab bar, anything focusable in the top-bar nav and the code
+block's Copy button, rather than relying on the browser's ring, which a white
+dark-theme Primary Neutral button hides. Tab
+buttons and Copy draw it inside their edges, because their containers clip
+overflow. `.wm-docs-topbar-nav` scrolls, so it keeps 4px of padding, offset by a
+negative margin, for its links' outlines; keep that room when overriding its
+padding. Forced colors draw these outlines in system colors.
+
 Context-free React controls reuse the existing `toggle-group.css`, `stat-card.css`,
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and

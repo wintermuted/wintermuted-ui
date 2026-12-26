@@ -48,6 +48,15 @@
   background: color-mix(in srgb, var(--wm-color-accent-soft) 75%, var(--wm-color-bg));
 }
 
+/* Inset, because the bar hides overflow to clip its buttons to its rounded border.
+   The .wm-tabs selector keeps Tabs above page-level :focus-visible rules, which would move it outside its scrolling bar. */
+.tab-btn:focus-visible,
+.wm-tab-btn:focus-visible,
+.wm-tabs .wm-tab-btn:focus-visible {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: -2px;
+}
+
 /* Badge count inside a tab */
 
 .tab-count,
@@ -74,11 +83,6 @@
 .wm-tabs .wm-tab-btn:disabled {
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-.wm-tabs .wm-tab-btn:focus-visible {
-  outline: 2px solid var(--wm-color-accent);
-  outline-offset: -2px;
 }
 
 .wm-tab-panel { padding-block: var(--wm-space-4); }
