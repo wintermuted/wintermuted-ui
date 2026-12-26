@@ -5,13 +5,13 @@
 React components for Wintermuted UI: native primitives, accessible interactions, and theme helpers. Components are authored in typed TSX; the published package contains compiled JavaScript and generated TypeScript declarations. Searchable MultiSelect is published separately in `@wintermuted/ui-react-select`.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/AGENTS.md).
 
 The `@wintermuted/ui-react/select` entry point has been removed. Install `@wintermuted/ui-react-select` and migrate MultiSelect imports to its root; native `Select` remains in this package.
 
-See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
+See the [React architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/docs/architecture.md) for entry-point isolation, interaction ownership, theme synchronization, declarations, and packaging.
 
 ```js
 import "@wintermuted/ui-theme";
@@ -22,7 +22,7 @@ import { initTheme } from "@wintermuted/ui-react/theme";
 
 Consumers load the theme explicitly; React components do not inject global styles. React/React DOM 18.3 or 19 are peers. This package has no react-select dependency or peer.
 
-See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/docs/supported-platforms.md)
+See [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/supported-platforms.md)
 for exact peer ranges, native Dialog/Popover prerequisites, tested toolchains,
 SSR/CSP and storage-failure recovery. Source guidance is not npm release evidence.
 
@@ -40,7 +40,7 @@ cleanup without requiring core `ui-react` or its ThemeProvider. The six new
 runtime/React-runtime packages are not yet published.
 
 For complete settings forms, searchable lists, sortable tables, and destructive
-confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/docs/recipes.md).
+confirmations, see the [composition recipes](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/recipes.md).
 Runnable showcase and Storybook examples use these public components; validation,
 drafts, filtering, sorting, authorization, and persistence remain application-owned.
 No form or router framework is required. Check examples against installed exports.
@@ -49,7 +49,7 @@ Starting with 1.0.0, this is the standalone home for core Wintermuted React comp
 
 The `build` target compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, alongside the manifest, README, and license. It does not bundle React or other peers. `npx nx pack ui-react` packs that output. A source-only `prepack` guard rejects direct packing or publishing of the TSX workspace; staging removes the guard from the compiled npm package. CI checks source types and packed consumers with bundler/NodeNext resolution and with/without the standalone react-select package.
 
-The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/docs/migration-to-v1.md).
+The old theme package's `react`, `react/select`, and `theme` exports were removed in 1.0.0. See the [migration guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/migration-to-v1.md).
 
 ```sh
 npm install @wintermuted/ui-react@^1.0.0 @wintermuted/ui-theme@^1.0.0 react react-dom
@@ -142,7 +142,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `ColorPicker` | Controlled six-digit hex `value`, labeled `groups`/choices, `onSelect(value,groupId,index)`, `onChange(value)`, optional Enter-only `onCommit(value)`. Required `label`, `inputLabel`, `hexLabel`, `invalidLabel`; optional unique `inputId`, `disabled`, `placement` (above/right), `className`, `triggerClassName`. Supply `draftValue` and `onDraftChange` together to retain unfinished drafts across unmounts. Invalid drafts stay visible with an associated error; valid blur normalizes without firing `onCommit`. Escape, outside click and swatch selection close the popup. |
 | `NumberStepper` | Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`; it keeps every significant digit and uses scientific notation below 1e-6. |
 | `LanguageSelector` | Supplied `options: {value,label,lang?,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. Each option's `lang` marks its name for pronunciation and `translate="no"`. The popup trigger's accessible name includes the selected label, joined by `formatTriggerLabel(label, selected)` (default `{label}: {selected}`); when the selected option has a `lang`, the name is instead `label` followed by the endonym through `aria-labelledby`, so the endonym keeps its `lang` and `translate="no"`. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
-| `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
+| `PageHeader` | Required string `title` rendered as h1, or at `headingLevel` 2–6; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
 | `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Optional `locale` writes page numbers in that locale's digits (ungrouped), defaulting to the document's `lang`. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
@@ -187,7 +187,7 @@ contracts with all explicit TypeScript props, documented `@default` values and
 runnable examples. Unknown defaults are displayed as unknown, not inferred from
 optional props or Storybook args. Inherited native attributes stay linked to
 React/native documentation and installed declarations, not an exhaustive table.
-The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/showcase/README.md#unified-component-references)
+The [showcase contributor guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/showcase/README.md#unified-component-references)
 describes the generation and extension path.
 
 <!-- reference: CodePreview -->
@@ -770,13 +770,15 @@ and theme tokens. Icons are decorative; actions own their control styles.
 
 #### Keyboard and accessibility
 
-Title renders h1. Applications own the document heading hierarchy and must
-name supplied action controls. PageHeader adds no keyboard interaction.
+Title renders h1 by default. Set `headingLevel` (1–6) to fit the document
+outline, for example 2 inside a dialog or below the page's own h1; the title
+keeps its page-header style at every level. Applications own the heading
+hierarchy and must name supplied action controls. PageHeader adds no keyboard
+interaction.
 
 #### Limitations
 
-No routing, breadcrumbs or page-state management is supplied. There is no
-polymorphic title-level prop; use semantic native headings when h1 is unsuitable.
+No routing, breadcrumbs or page-state management is supplied.
 <!-- /reference: PageHeader -->
 
 <!-- reference: Breadcrumbs -->
@@ -860,7 +862,7 @@ The React showcase includes all nine controls with neutral invoice/department da
 
 The components contain no i18n library and no message catalogs. Applications
 translate text with their own library, such as i18next, and pass the result in.
-The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/docs/adr/0019-library-neutral-internationalization-contract.md).
+The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/adr/0019-library-neutral-internationalization-contract.md).
 
 - **Text:** every visible or announced string is a prop. Most are required.
   The few built-in strings are English defaults you can replace:
@@ -1128,7 +1130,7 @@ CI generates and checks all public declarations and packed React 18/19 consumers
 
 ## Searchable select
 
-Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
+Install the separate [ui-react-select package](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react-select/README.md) for MultiSelect. It requires react-select 5 as a peer; ordinary ui-react consumers do not need either package.
 
 ```tsx
 import { MultiSelect } from "@wintermuted/ui-react-select";

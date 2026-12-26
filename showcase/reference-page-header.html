@@ -17,13 +17,13 @@
     <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
     <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
     <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-    <script type="module" crossorigin src="./assets/component-reference-CRynmA5c.js"></script>
+    <script type="module" crossorigin src="./assets/component-reference-CneTKTl7.js"></script>
     <script type="module" crossorigin src="./assets/prism-3fHGzMtr.js"></script>
     <script type="module" crossorigin src="./assets/runtime-integrations-B9DzJs8U.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/component-reference-C2MEivgO.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-CXsTmUXY.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-BJzET4Qt.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="PageHeader">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="pageheader" aria-label="PageHeader" data-docs-heading="PageHeader"><a class="wm-heading-anchor" href="#pageheader" aria-label="Link to PageHeader">#</a>PageHeader</h1>
-<p>Documentation: source. Source revision: <code>b04d9295cc1074f31170f51f2ac19cd8e33151c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>a259d1b8a3cd442cb39528b6eea5ffe11e6efffb</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./document-primitives.html#react-page-header">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/PageHeader.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -96,15 +96,18 @@ import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from &quot;@winterm
 
 /**
  * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
- * group.
+ * group. The page header&#39;s title takes `headingLevel`, so it fits under the heading it&#39;s shown in.
  */
-export default function NavigationExample() {
+export default function NavigationExample({ headingLevel = 2 }: {
+  /** The page header title&#39;s heading level, one below the heading the example sits under. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}) {
   return &lt;&gt;
     &lt;Breadcrumbs label=&quot;Reference trail&quot; items={[
       { id: &quot;home&quot;, label: &quot;Documentation&quot;, href: &quot;./index.html&quot; },
       { id: &quot;current&quot;, label: &quot;Navigation example&quot; },
     ]} /&gt;
-    &lt;PageHeader title=&quot;Project documentation&quot; description=&quot;Application routing remains caller-owned.&quot; /&gt;
+    &lt;PageHeader headingLevel={headingLevel} title=&quot;Project documentation&quot; description=&quot;Application routing remains caller-owned.&quot; /&gt;
     &lt;Nav aria-label=&quot;Example navigation&quot;&gt;
       &lt;a href=&quot;./cards.html&quot;&gt;Cards&lt;/a&gt; &lt;a href=&quot;./forms.html&quot;&gt;Forms&lt;/a&gt;
     &lt;/Nav&gt;
@@ -113,26 +116,26 @@ export default function NavigationExample() {
 }</code></pre>
 <p><a href="document-primitives.html">PageHeader HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
-<p>Required string <code>title</code> rendered as h1; optional <code>eyebrow</code>, <code>description</code>, decorative <code>icon</code>, <code>action</code>, and additive <code>classNames</code> slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy.</p>
+<p>Required string <code>title</code> rendered as h1, or at <code>headingLevel</code> 2–6; optional <code>eyebrow</code>, <code>description</code>, decorative <code>icon</code>, <code>action</code>, and additive <code>classNames</code> slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy.</p>
 <p>Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.</p>
-<div class="reference-table" tabindex="0" role="region" aria-label="PageHeader props"><table><caption>Explicit library props for PageHeader</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>eyebrow</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>description</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>action</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>classNames</code></td><td><code>Partial&lt;Record&lt;&quot;root&quot; | &quot;eyebrow&quot; | &quot;title&quot; | &quot;action&quot;, string&gt;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
+<div class="reference-table" tabindex="0" role="region" aria-label="PageHeader props"><table><caption>Explicit library props for PageHeader</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>headingLevel</code></td><td><code>1 | 2 | 3 | 4 | 5 | 6</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>eyebrow</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>description</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>action</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>classNames</code></td><td><code>Partial&lt;Record&lt;&quot;root&quot; | &quot;eyebrow&quot; | &quot;title&quot; | &quot;action&quot;, string&gt;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Use additive classNames root/eyebrow/title/action slots with view-header.css and theme tokens. Icons are decorative; actions own their control styles.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>
-<p>Title renders h1. Applications own the document heading hierarchy and must name supplied action controls. PageHeader adds no keyboard interaction.</p>
-<p>Title renders h1; applications own the document heading hierarchy.</p></section>
+<p>Title renders h1 by default. Set <code>headingLevel</code> (1–6) to fit the document outline, for example 2 inside a dialog or below the page&#39;s own h1; the title keeps its page-header style at every level. Applications own the heading hierarchy and must name supplied action controls. PageHeader adds no keyboard interaction.</p>
+<p>Title renders h1 by default; set headingLevel to fit the document heading hierarchy.</p></section>
 <section id="reference-6"><h2 id="reference-heading-6" data-page-heading="" aria-label="Limitations" data-docs-heading="Limitations" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-6" aria-label="Link to Limitations">#</a>Limitations</h2>
-<p>No routing, breadcrumbs or page-state management is supplied. There is no polymorphic title-level prop; use semantic native headings when h1 is unsuitable.</p>
+<p>No routing, breadcrumbs or page-state management is supplied.</p>
 <p><a href="agent-docs/supported-platforms.md">Platform requirements and recovery</a></p></section>
 <section id="reference-7"><h2 id="reference-heading-7" data-page-heading="" aria-label="Alternatives" data-docs-heading="Alternatives" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-7" aria-label="Link to Alternatives">#</a>Alternatives</h2>
 <p><a href="agent-docs/components/CardTitle.md">CardTitle</a> | <a href="agent-docs/components/CardHeader.md">CardHeader</a></p></section>
 <section id="reference-8"><h2 id="reference-heading-8" data-page-heading="" aria-label="Storybook" data-docs-heading="Storybook" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-8" aria-label="Link to Storybook">#</a>Storybook</h2>
 <p>Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.</p>
-<p><a href="../storybook/?path=/story/components-pageheader--playground">Playground</a> | <a href="../storybook/?path=/story/components-pageheader--title-only">TitleOnly</a> | <a href="../storybook/?path=/story/components-pageheader--long-title">LongTitle</a> | <a href="../storybook/?path=/story/components-pageheader--narrow">Narrow</a> | <a href="../storybook/?path=/story/components-pageheader--wide">Wide</a></p></section></article>
+<p><a href="../storybook/?path=/story/components-pageheader--playground">Playground</a> | <a href="../storybook/?path=/story/components-pageheader--title-only">TitleOnly</a> | <a href="../storybook/?path=/story/components-pageheader--section-level">SectionLevel</a> | <a href="../storybook/?path=/story/components-pageheader--long-title">LongTitle</a> | <a href="../storybook/?path=/story/components-pageheader--narrow">Narrow</a> | <a href="../storybook/?path=/story/components-pageheader--wide">Wide</a></p></section></article>
     </main>
     </div><footer class="docs-site-footer" aria-label="Showcase theme settings">
       <div class="docs-footer-control">

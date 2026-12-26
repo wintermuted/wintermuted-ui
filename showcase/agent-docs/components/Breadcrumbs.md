@@ -2,7 +2,7 @@
 
 # Breadcrumbs
 
-Documentation: source. Source revision: `b04d9295cc1074f31170f51f2ac19cd8e33151c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `a259d1b8a3cd442cb39528b6eea5ffe11e6efffb` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -42,15 +42,18 @@ import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from "@wintermuted/
 
 /**
  * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
- * group.
+ * group. The page header's title takes `headingLevel`, so it fits under the heading it's shown in.
  */
-export default function NavigationExample() {
+export default function NavigationExample({ headingLevel = 2 }: {
+  /** The page header title's heading level, one below the heading the example sits under. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}) {
   return <>
     <Breadcrumbs label="Reference trail" items={[
       { id: "home", label: "Documentation", href: "./index.html" },
       { id: "current", label: "Navigation example" },
     ]} />
-    <PageHeader title="Project documentation" description="Application routing remains caller-owned." />
+    <PageHeader headingLevel={headingLevel} title="Project documentation" description="Application routing remains caller-owned." />
     <Nav aria-label="Example navigation">
       <a href="./cards.html">Cards</a> <a href="./forms.html">Forms</a>
     </Nav>
@@ -78,9 +81,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

@@ -2,7 +2,7 @@
 
 # PageHeader
 
-Documentation: source. Source revision: `b04d9295cc1074f31170f51f2ac19cd8e33151c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `a259d1b8a3cd442cb39528b6eea5ffe11e6efffb` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -42,15 +42,18 @@ import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from "@wintermuted/
 
 /**
  * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
- * group.
+ * group. The page header's title takes `headingLevel`, so it fits under the heading it's shown in.
  */
-export default function NavigationExample() {
+export default function NavigationExample({ headingLevel = 2 }: {
+  /** The page header title's heading level, one below the heading the example sits under. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}) {
   return <>
     <Breadcrumbs label="Reference trail" items={[
       { id: "home", label: "Documentation", href: "./index.html" },
       { id: "current", label: "Navigation example" },
     ]} />
-    <PageHeader title="Project documentation" description="Application routing remains caller-owned." />
+    <PageHeader headingLevel={headingLevel} title="Project documentation" description="Application routing remains caller-owned." />
     <Nav aria-label="Example navigation">
       <a href="./cards.html">Cards</a> <a href="./forms.html">Forms</a>
     </Nav>
@@ -63,13 +66,14 @@ export default function NavigationExample() {
 
 ## API
 
-Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy.
+Required string `title` rendered as h1, or at `headingLevel` 2–6; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
 | Explicit library prop | Type / callback | Required | Documented default |
 | --- | --- | --- | --- |
 | <code>title</code> | <code>string</code> | Yes | Unknown (not documented) |
+| <code>headingLevel</code> | <code>1 &#124; 2 &#124; 3 &#124; 4 &#124; 5 &#124; 6</code> | No | Unknown (not documented) |
 | <code>eyebrow</code> | <code>string</code> | No | Unknown (not documented) |
 | <code>description</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
 | <code>icon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
@@ -80,9 +84,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b04d9295cc1074f31170f51f2ac19cd8e33151c1/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -90,13 +94,13 @@ Use additive classNames root/eyebrow/title/action slots with view-header.css and
 
 ## Keyboard and accessibility
 
-Title renders h1. Applications own the document heading hierarchy and must name supplied action controls. PageHeader adds no keyboard interaction.
+Title renders h1 by default. Set `headingLevel` (1–6) to fit the document outline, for example 2 inside a dialog or below the page's own h1; the title keeps its page-header style at every level. Applications own the heading hierarchy and must name supplied action controls. PageHeader adds no keyboard interaction.
 
-Title renders h1; applications own the document heading hierarchy.
+Title renders h1 by default; set headingLevel to fit the document heading hierarchy.
 
 ## Limitations
 
-No routing, breadcrumbs or page-state management is supplied. There is no polymorphic title-level prop; use semantic native headings when h1 is unsuitable.
+No routing, breadcrumbs or page-state management is supplied.
 
 [Platform requirements and recovery](../supported-platforms.md)
 
@@ -108,4 +112,4 @@ No routing, breadcrumbs or page-state management is supplied. There is no polymo
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-pageheader--playground) | [TitleOnly](../../../storybook/?path=/story/components-pageheader--title-only) | [LongTitle](../../../storybook/?path=/story/components-pageheader--long-title) | [Narrow](../../../storybook/?path=/story/components-pageheader--narrow) | [Wide](../../../storybook/?path=/story/components-pageheader--wide)
+[Playground](../../../storybook/?path=/story/components-pageheader--playground) | [TitleOnly](../../../storybook/?path=/story/components-pageheader--title-only) | [SectionLevel](../../../storybook/?path=/story/components-pageheader--section-level) | [LongTitle](../../../storybook/?path=/story/components-pageheader--long-title) | [Narrow](../../../storybook/?path=/story/components-pageheader--narrow) | [Wide](../../../storybook/?path=/story/components-pageheader--wide)
