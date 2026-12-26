@@ -152,7 +152,8 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
           <h3>Tab Bar — <code>.tab-bar</code> / <code>.tab-btn</code></h3>
           <p style="margin-bottom:1rem;">
             Segmented control for switching between views or sub-sections. Add
-            <code>.tab-btn-active</code> to the current tab. Use <code>.tab-count</code> to show a
+            <code>.tab-btn-active</code> to the current tab, which gets an accent bar along its
+            bottom edge, so the selection doesn't rely on color alone. Use <code>.tab-count</code> to show a
             numeric badge inside the tab button.
           </p>
           <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:0.75rem;">
@@ -221,7 +222,8 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
           <p style="margin-bottom:1rem;">
             Pill-shaped filter bar for multi-state status filtering. Each button carries a semantic
             color modifier. The <code>.status-toggle-btn-active</code> class fills with a tonal background
-            matching the status color. Inactive buttons show a colored border hint so users know what
+            matching the status color and adds a check mark before the label, so the selection doesn't
+            rely on color alone. Inactive buttons show a colored border hint so users know what
             color the filter will become when selected.
           </p>
           <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:0.75rem;">
