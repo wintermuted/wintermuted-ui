@@ -1,0 +1,1 @@
+import{t as e}from"./primitive-19SPsxjT.js";var t=e(`ul`,`wm-list-group`),n=e(`li`,`wm-list-item`);export{t as n,n as t};
