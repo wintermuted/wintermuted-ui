@@ -394,7 +394,7 @@ test("non-React showcase counterparts render, copy independently and retain thei
         const [a, b] = await Promise.all([first.boundingBox(), second.boundingBox()]);
         return b.y >= a.y + a.height;
       };
-      assert.ok(await below(card.locator(".card-header h4"), card.locator(".card-header .btn")), "header action wraps below the title");
+      assert.ok(await below(card.locator(".card-header h3"), card.locator(".card-header .btn")), "header action wraps below the title");
       assert.ok(await below(card.locator(".card-footer .btn").first(), card.locator(".card-footer .btn").last()), "footer actions wrap");
       assert.equal(await card.locator(".card-header, .card-footer").evaluateAll(nodes =>
         nodes.every(node => node.scrollWidth <= node.clientWidth)), true);
