@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-lucide`
 
 Optional React icons, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a40c8696f56d1cd84e707732819078bea20ab6da/packages/ui-react-lucide/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/9406ff8366cd8642a6b9bf24d202d7dd484994eb/packages/ui-react-lucide/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a40c8696f56d1cd84e707732819078bea20ab6da/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/9406ff8366cd8642a6b9bf24d202d7dd484994eb/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component when React owns the icon's DOM. For plain HTML or explicit
 placeholder enhancement, use `@wintermuted/ui-lucide` instead; do not enhance

@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-Bpl-71Fi.js";e();
