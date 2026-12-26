@@ -118,7 +118,9 @@
 
 /**
  * .docs-topbar / .wm-docs-topbar
- * Sticky docs-style top bar with subtle blur and soft surface blending.
+ * Sticky docs-style top bar with subtle blur and soft surface blending. In
+ * viewports 600px tall or less, such as at 400% zoom, it scrolls with the page
+ * instead, so it can't cover the content or a focused control.
  */
 .docs-topbar,
 .wm-docs-topbar {
@@ -128,6 +130,13 @@
   backdrop-filter: blur(8px);
   background: color-mix(in srgb, var(--wm-color-bg) 84%, transparent);
   border-bottom: 1px solid var(--wm-color-border);
+}
+
+@media (height <= 600px) {
+  .docs-topbar,
+  .wm-docs-topbar {
+    position: static;
+  }
 }
 
 /**
