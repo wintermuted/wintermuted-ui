@@ -113,7 +113,7 @@
 
 .btn-danger:hover,
 .wm-btn-danger:hover {
-  background: color-mix(in srgb, var(--wm-color-danger-soft) 80%, white);
+  background: color-mix(in srgb, var(--wm-color-danger-soft) 80%, var(--wm-color-bg));
 }
 
 .btn-success,

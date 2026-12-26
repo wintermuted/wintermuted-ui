@@ -45,7 +45,7 @@
 
 .tab-btn-active:hover,
 .wm-tab-btn-active:hover {
-  background: color-mix(in srgb, var(--wm-color-accent-soft) 75%, var(--wm-color-accent-border));
+  background: color-mix(in srgb, var(--wm-color-accent-soft) 75%, var(--wm-color-bg));
 }
 
 /* Badge count inside a tab */
