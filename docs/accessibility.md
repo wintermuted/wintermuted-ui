@@ -45,8 +45,6 @@ In December 2026, a session went through the manual checklist on all 122 showcas
 
 ## Known limitations
 
-- **Dialog title bars read as a second page banner.** Screen reader users who move by landmarks hear each React dialog's title bar as the page's banner, a second one inside the dialog. It fails WCAG 1.3.1 Info and Relationships. [#233](https://github.com/wintermuted/wintermuted-ui/issues/233)
-- **The legacy Tab Bar sample isn't a working tab list.** On the Navigation page, the "Tab Bar (legacy aliases)" sample is announced as tabs, but clicking or the arrow keys don't move the selection, every tab is in the Tab order, and there are no panels. Its copyable sample has the same markup. It fails WCAG 4.1.2 Name, Role, Value. [#229](https://github.com/wintermuted/wintermuted-ui/issues/229)
 - **Pages that demonstrate the page header have a second top-level heading.** The page header component always renders its title as a top-level heading, so on showcase pages that embed it as a demo, screen reader users who move by heading meet a second one, and the levels after it skip. It fails WCAG 1.3.1 Info and Relationships. [#270](https://github.com/wintermuted/wintermuted-ui/issues/270)
 
 ## Tested with
