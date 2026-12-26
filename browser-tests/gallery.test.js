@@ -161,3 +161,138 @@ test("showcase gallery lightbox demos open local full-size screenshots", { timeo
     await server.close();
   }
 });
+
+// WCAG 2.1.1, 2.4.3 and 4.1.2: gallery tiles open their lightbox from the keyboard, and the lightbox
+// is a named modal dialog that keeps focus and returns it to the tile (#218).
+
+/** Presses Tab until the given locator has focus, and fails if it never does. */
+async function tabTo(page, locator) {
+  const target = await locator.elementHandle();
+  for (let presses = 0; presses < 300; presses += 1) {
+    await page.keyboard.press("Tab");
+    if (await page.evaluate((node) => document.activeElement === node, target)) return;
+  }
+  assert.fail(
+    `Tab never reached ${await locator.evaluate((node) => node.outerHTML.slice(0, 120))}`,
+  );
+}
+
+/** Checks the open dialog: name, modal state, and focus that stays inside it while tabbing. */
+async function assertModal(page, dialog) {
+  assert.equal(await dialog.evaluate((node) => node.open && node.matches(":modal")), true);
+  assert.equal(await dialog.isVisible(), true);
+  for (let presses = 0; presses < 6; presses += 1) {
+    const where = await dialog.evaluate((node) => {
+      const active = document.activeElement;
+      if (node.contains(active)) return "inside";
+      // Past the dialog's last control, focus may move to the browser's own UI.
+      return active === document.body || active === null
+        ? "browser"
+        : active.outerHTML.slice(0, 80);
+    });
+    if (presses === 0) assert.equal(where, "inside", "opening the dialog moves focus into it");
+    assert.ok(where === "inside" || where === "browser", `focus left the dialog for ${where}`);
+    await page.keyboard.press("Tab");
+  }
+}
+
+test(
+  "gallery lightboxes open from the keyboard as named modal dialogs and return focus",
+  { timeout: 120000 },
+  async () => {
+    const server = await createServer({
+      configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0, open: false },
+      logLevel: "warn",
+    });
+    let browser;
+    try {
+      await listenTestServer(server);
+      browser = await chromium.launch();
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await context.route(externalRequests, (route) =>
+        route.fulfill({ body: "", contentType: "text/plain" }),
+      );
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/showcase/gallery.html`);
+
+      const triggers = page.locator("[data-lightbox-trigger]");
+      assert.equal(await triggers.count(), 6);
+      for (const trigger of await triggers.all()) {
+        assert.equal(await trigger.evaluate((node) => node.tagName), "BUTTON");
+        assert.equal(await trigger.getAttribute("aria-haspopup"), "dialog");
+        assert.ok((await trigger.evaluate((node) => node.querySelector("img").alt)).length > 0);
+        assert.equal(await trigger.evaluate((node) => getComputedStyle(node).cursor), "pointer");
+      }
+      const tileCursors = await page.$$eval(
+        ".gallery-item:not(:has(.gallery-item-trigger))",
+        (tiles) => tiles.map((tile) => getComputedStyle(tile).cursor),
+      );
+      assert.ok(tileCursors.length > 0);
+      assert.ok(
+        tileCursors.every((cursor) => cursor !== "pointer"),
+        `tiles without a trigger show ${tileCursors}`,
+      );
+
+      // Single-image lightbox: Tab to a tile, open it with Enter, close it with Escape.
+      const first = page.getByRole("button", {
+        name: "Workbench with controls, an inspector and live diagnostics",
+      });
+      await tabTo(page, first);
+      const outline = await first.evaluate((node) => {
+        const style = getComputedStyle(node.closest(".gallery-item"));
+        return `${style.outlineStyle} ${style.outlineWidth}`;
+      });
+      assert.equal(outline, "solid 2px", "the focused trigger's tile shows a focus outline");
+      await page.keyboard.press("Enter");
+      const preview = page.getByRole("dialog", { name: "Image preview" });
+      await assertModal(page, preview);
+      assert.equal(
+        await preview.locator(".gallery-lightbox-img").getAttribute("alt"),
+        "Workbench with controls, an inspector and live diagnostics",
+      );
+      await page.keyboard.press("Escape");
+      await preview.waitFor({ state: "hidden" });
+      assert.equal(
+        await first.evaluate((node) => document.activeElement === node),
+        true,
+        "focus returns to the tile",
+      );
+
+      // Paginated lightbox: open with Space, page with the arrow keys, close with Escape.
+      const slide = page.getByRole("button", { name: "Editorial article in the dark theme" });
+      await tabTo(page, slide);
+      await page.keyboard.press("Space");
+      const slides = page.getByRole("dialog", { name: "Project screenshots" });
+      await assertModal(page, slides);
+      const status = slides.locator("[data-gallery-lightbox-status]");
+      assert.equal(await status.getAttribute("aria-live"), "polite");
+      assert.equal(await status.textContent(), "1 / 3");
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await status.textContent(), "2 / 3");
+      assert.equal(
+        await slides.locator(".gallery-lightbox-img").getAttribute("alt"),
+        "Project page in the dark theme",
+      );
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("ArrowLeft");
+      assert.equal(await status.textContent(), "3 / 3");
+      await page.keyboard.press("Escape");
+      await slides.waitFor({ state: "hidden" });
+      assert.equal(
+        await slide.evaluate((node) => document.activeElement === node),
+        true,
+        "focus returns to the tile",
+      );
+
+      // A click on the backdrop still closes it.
+      await slide.click();
+      await slides.waitFor({ state: "visible" });
+      await page.mouse.click(8, 450);
+      await slides.waitFor({ state: "hidden" });
+    } finally {
+      await browser?.close();
+      await server.close();
+    }
+  },
+);

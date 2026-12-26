@@ -463,10 +463,14 @@ Load tokens and `styles/components/gallery.css`, or the complete theme. Add
 header/media/status grid. Existing image-only lightboxes and legacy aliases
 retain their defaults; new slots use only the `wm-` namespace.
 
+To open an image from a gallery tile, wrap the tile's image in a
+`.wm-gallery-item-trigger` button with `aria-haspopup="dialog"`. The image's alt
+text names it, it opens with Enter, Space or a click, and the tile shows its focus
+outline. Only tiles with a trigger show a pointer cursor.
+
 ```html
-<div class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
-     role="dialog" aria-modal="true" aria-labelledby="preview-title"
-     aria-hidden="true">
+<dialog class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
+        aria-labelledby="preview-title">
   <header class="wm-gallery-lightbox-header">
     <h2 class="wm-gallery-lightbox-title" id="preview-title">Architecture</h2>
     <span class="wm-gallery-lightbox-meta">2026</span>
@@ -492,10 +496,14 @@ retain their defaults; new slots use only the `wm-` namespace.
     <p class="wm-gallery-lightbox-caption">Service dependencies</p>
     <span class="wm-gallery-lightbox-counter">1 / 2</span>
   </div>
-</div>
+</dialog>
 ```
 
-Toggle `.wm-active` on the overlay and synchronize `aria-hidden`. Set `hidden`
+Open the `<dialog>` with `showModal()` and close it with `close()`; the overlay
+shows while it's `[open]`. The browser then moves focus into it, makes the rest of
+the page inert, closes it on Escape and returns focus to the trigger. A `<div>`
+overlay still works by toggling `.wm-active` and synchronizing `aria-hidden`, but
+then the application owns all of that. Set `hidden`
 on the inactive direct child of `.wm-gallery-lightbox-content`; exactly one
 image or SVG wrapper should be visible. The SVG wrapper fills the available
 stage with a token-colored surface; supply a `viewBox` and preserve its aspect
@@ -510,11 +518,11 @@ must guard click and keyboard handlers. Hide unused controls with `hidden`.
 Header title/metadata wrap, captions break long text, and narrow layouts put
 navigation beside status below the media rather than over it.
 
-CSS supplies no controller or dialog semantics: applications own accessible
-names/alt text, item discovery, index/counter updates, focus entry/trapping/return,
-Escape/arrow keys, background inertness, scroll locking, content safety, Mermaid
-generation/theme refresh, and project data. Do not mark an overlay modal until
-that behavior exists. Avoid excessively long metadata on very short viewports;
+CSS supplies no controller: applications own accessible names/alt text, item
+discovery, index/counter updates, arrow keys, scroll locking, content safety,
+Mermaid generation/theme refresh, and project data. With a `<div>` overlay they
+also own focus entry/trapping/return, Escape and background inertness; do not
+mark it modal until that behavior exists. Avoid excessively long metadata on very short viewports;
 the container can scroll but media space is finite.
 
 The viewer intentionally uses brighter metadata and focus rings than the resume
