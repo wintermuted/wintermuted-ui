@@ -9,11 +9,11 @@ only when `initialize()` or `render()` is called, so importing the package is sa
 without a browser DOM. Rendering itself requires a browser and a connected element.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/f3b1cb9fb2abc70187963c80bbe8d39bb9d2aaf0/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this adapter when your application owns renderer lifecycle or needs advanced
 configuration. In a React tree, prefer the separately installed
-[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/f3b1cb9fb2abc70187963c80bbe8d39bb9d2aaf0/packages/ui-react-mermaid/README.md),
+[`MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/packages/ui-react-mermaid/README.md),
 which handles initialization, updates and cleanup. Do not render into its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.

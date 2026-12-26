@@ -2,7 +2,7 @@
 
 # LanguageSelector
 
-Documentation: source. Source revision: `f3b1cb9fb2abc70187963c80bbe8d39bb9d2aaf0`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `066121230bcee2df6495c3fdc6167c7f37cc754b`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -88,9 +88,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/f3b1cb9fb2abc70187963c80bbe8d39bb9d2aaf0/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/f3b1cb9fb2abc70187963c80bbe8d39bb9d2aaf0/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/066121230bcee2df6495c3fdc6167c7f37cc754b/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
