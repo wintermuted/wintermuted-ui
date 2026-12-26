@@ -1,7 +1,17 @@
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Tooltip } from "@wintermuted/ui-react";
 import "@wintermuted/ui-theme/index.css";
+
+/** Shows a right-placed tooltip on a button whose label grows when it's activated, like a button that shows its progress. */
+function SyncButton() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <Tooltip text="Sync saved routes now" placement="right">
+      <Button onClick={() => setBusy(true)}>{busy ? "Syncing all saved routes" : "Sync"}</Button>
+    </Tooltip>
+  );
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -34,6 +44,9 @@ createRoot(document.getElementById("root")!).render(
       <Tooltip text="Show this route on the map" placement="right">
         <Button>Map</Button>
       </Tooltip>
+    </div>
+    <div style={{ padding: 120 }}>
+      <SyncButton />
     </div>
   </StrictMode>,
 );

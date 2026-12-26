@@ -11,8 +11,9 @@ const nativePopoverProps = { popover: "manual" as const };
  *
  * The tooltip describes the child with `aria-describedby` while it is visible. Escape hides it
  * until the child is hovered or focused again. Where the browser supports the Popover API, the
- * tooltip opens in the top layer, so ancestors that scroll or hide overflow can't cut it off, and
- * it shifts, or flips to the other side of the child, to stay inside the viewport.
+ * tooltip opens in the top layer, so ancestors that scroll or hide overflow can't cut it off. It
+ * follows the child as the page scrolls or the child changes size, and shifts, or flips to the
+ * other side of the child, to stay inside the viewport.
  */
 export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
   const id = useId();
@@ -66,11 +67,15 @@ export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
         Math.min(Math.max(left, x), Math.max(left, right - width)) - gap}px`;
     }
     position();
+    // Follows the child when it changes size while open, such as a label that becomes a loading message.
+    const resize = typeof win.ResizeObserver === "function" ? new win.ResizeObserver(position) : undefined;
+    resize?.observe(box);
     win.addEventListener("resize", position);
     doc.addEventListener("scroll", position, true);
     win.visualViewport?.addEventListener("resize", position);
     win.visualViewport?.addEventListener("scroll", position);
     return () => {
+      resize?.disconnect();
       win.removeEventListener("resize", position);
       doc.removeEventListener("scroll", position, true);
       win.visualViewport?.removeEventListener("resize", position);

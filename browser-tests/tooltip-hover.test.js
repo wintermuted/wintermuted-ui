@@ -173,3 +173,72 @@ test(
     }
   },
 );
+
+test(
+  "a right-placed tooltip follows its trigger when the trigger changes width",
+  { timeout: 60000 },
+  async () => {
+    const fixtures = await createServer({
+      configFile: false,
+      root: fileURLToPath(new URL("../", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0 },
+      logLevel: "warn",
+    });
+    let browser;
+    try {
+      await listenTestServer(fixtures);
+      browser = await chromium.launch({ headless: true });
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const url = `http://127.0.0.1:${fixtures.httpServer.address().port}/browser-tests/fixtures/tooltip.html`;
+      for (const dir of ["ltr", "rtl"]) {
+        await page.goto(url);
+        const trigger = page.getByRole("button", { name: "Sync", exact: true });
+        await trigger.waitFor();
+        await page.evaluate((value) => {
+          document.documentElement.dir = value;
+        }, dir);
+        const anchor = page.locator(".wm-tooltip-anchor", {
+          has: page.getByRole("button", { name: /^Sync/ }),
+        });
+        await trigger.focus();
+        await anchor.getByRole("tooltip").waitFor();
+        // The gap from the trigger's end edge to the tooltip, and the trigger's width.
+        const measure = () =>
+          anchor.evaluate((node, rtl) => {
+            const button = node.querySelector("button").getBoundingClientRect();
+            const tip = node.querySelector("[role=tooltip]").getBoundingClientRect();
+            return {
+              gap: rtl ? button.left - tip.right : tip.left - button.right,
+              width: button.width,
+            };
+          }, dir === "rtl");
+        const before = await measure();
+        await page.keyboard.press("Enter");
+        await page.getByRole("button", { name: "Syncing all saved routes", exact: true }).waitFor();
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        const after = await measure();
+        assert.ok(
+          after.width > before.width + 50,
+          `${dir}: the trigger grows from ${before.width} to ${after.width} px`,
+        );
+        assert.equal(
+          await anchor.getByRole("tooltip").isVisible(),
+          true,
+          `${dir}: the tooltip stays open`,
+        );
+        assert.ok(
+          Math.abs(after.gap - before.gap) < 0.5,
+          `${dir}: the tooltip keeps its ${before.gap} px gap from the grown trigger, not ${after.gap} px`,
+        );
+      }
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser?.close();
+      await fixtures.close();
+    }
+  },
+);
