@@ -2,7 +2,7 @@
 
 # CardHeader
 
-Documentation: source. Source revision: `579398801556f33236075dc6e9bb3826510b3f88`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `1885c00b6738e2d8f35188edead8cdd538f38775`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -54,7 +54,7 @@ export default function CardExample() {
 
 ## API
 
-Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component.
+Semantic section/header/div/h3/p/footer slots; `as` selects an element or custom component. The header and footer wrap, so actions that don't fit beside a long or translated title move to the next line instead of being cut off.
 
 Required library props for the default element are generated from Primitive's first signature. When overriding as, the chosen element/component determines its required props.
 
@@ -68,9 +68,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"header">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/579398801556f33236075dc6e9bb3826510b3f88/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/579398801556f33236075dc6e9bb3826510b3f88/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/1885c00b6738e2d8f35188edead8cdd538f38775/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
