@@ -32,3 +32,17 @@
   position: absolute;
   inset: -1px calc(-1px - var(--wm-space-2));
 }
+
+/* Shown in the top layer with the Popover API, so no ancestor that scrolls or hides overflow cuts it
+   off. A script places it in the viewport; browsers without the API keep the placements above. */
+.wm-tooltip:popover-open {
+  position: fixed;
+  margin: 0;
+  overflow: visible;
+  transform: none;
+}
+
+/* Equal inline margins hold the gap, which the script reads to place the tooltip on either side. */
+.wm-tooltip-right:popover-open {
+  margin-inline: var(--wm-space-2);
+}

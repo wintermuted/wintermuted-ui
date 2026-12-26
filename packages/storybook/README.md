@@ -506,7 +506,7 @@ not replaces them or duplicates the full keyboard suite.
 
 ## Visual regression checks
 
-`npm run test:visual` compares **134 Chromium viewport screenshots** of canonical
+`npm run test:visual` compares **138 Chromium viewport screenshots** of canonical
 local Canvas states in light/dark themes at 390 x 844 and 1280 x 900.
 The original 32 screenshots remain unchanged:
 Button Playground and Disabled, Table Playground, Tabs Playground, FieldGroup
@@ -606,6 +606,17 @@ All 32 pre-existing baselines remained byte-identical. Candidate generation,
 immediate comparison and the three failure probes passed. This implementing-agent
 review is **not independent human approval**; normal comparison without the
 update input remains the acceptance gate for committed PNGs.
+
+The `components-tooltip--scrolling-edge` case adds **4 PNGs**, for **138** in all:
+the keyboard-focused tooltip open in the top layer, past the edge of the column
+that scrolls, in each theme and viewport. The case also asserts that the tooltip
+is `:popover-open` and inside the viewport. Its baselines came from
+[candidate run 51897945250](https://github.com/wintermuted/wintermuted-ui/actions/runs/51897945250)
+at source `2366f24f6d7e3b80ca8b5fe0d1224e7dd626bf57`, whose base predates #252.
+The implementing agent inspected the 4 added PNGs. Of the other 134 candidates,
+124 were byte-identical to that base's baselines, and the other 10 (FieldGroup
+and FilterPanel placeholders) were byte-identical to main's after #252. Only the
+4 additions were copied; this is not independent human approval.
 
 The separate `visual` job in the React compatibility workflow downloads the
 React 19 lane's existing `storybook-static` output. Keyboard and axe gates still

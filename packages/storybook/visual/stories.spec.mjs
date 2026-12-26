@@ -156,6 +156,19 @@ const cases = [
       await expect(dialog.getByRole("button", { name: "Confirm delete" })).toBeEnabled();
     },
   },
+  {
+    id: "components-tooltip--scrolling-edge", role: "button", name: "Bookmark route",
+    snapshot: "components-tooltip--scrolling-edge-open",
+    async prepare(page, control) {
+      await control.focus();
+      const tooltip = page.getByRole("tooltip", { name: "Bookmark this route for later", exact: true });
+      await expect(tooltip).toBeVisible();
+      expect(await tooltip.evaluate(node => node.matches(":popover-open"))).toBe(true);
+      const box = await tooltip.boundingBox();
+      const viewport = page.viewportSize();
+      expect(box.x >= 0 && box.x + box.width <= viewport.width, "the tooltip stays inside the viewport").toBe(true);
+    },
+  },
   ...environmentCases,
 ];
 

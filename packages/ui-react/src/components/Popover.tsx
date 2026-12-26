@@ -127,9 +127,10 @@ export function Popover({
     win.visualViewport?.addEventListener("resize", position);
     win.visualViewport?.addEventListener("scroll", position);
     const topmost = () => stack.at(-1) === node;
-    // Native child popovers/dialogs own their dismissal before the parent.
+    // Native child popovers/dialogs own their dismissal before the parent; tooltips don't.
     const childOverlay = () => Array.from(doc.querySelectorAll(":modal, :popover-open"))
-      .some(other => other !== node && !other.contains(node) && !stack.some(entry => entry === other));
+      .some(other => other !== node && !other.contains(node) && other.getAttribute("role") !== "tooltip"
+        && !stack.some(entry => entry === other));
     const contains = (event: Event) => event.composedPath().some(target => target === node || target === anchor);
     const describedEscapes = new WeakSet<Event>();
     function describeEscape(event: KeyboardEvent) {
