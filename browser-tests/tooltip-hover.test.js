@@ -1,0 +1,91 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { listenTestServer } from "../scripts/vite-test-server.mjs";
+import { externalRequests } from "./helpers/network.js";
+
+// WCAG 1.4.13: someone who moves the pointer from the trigger onto its tooltip, to read or magnify
+// it, must find it still open. The right placement leaves a gap between the two (#217).
+async function moveOntoTooltips(page, label) {
+  for (const name of ["Save draft", "More"]) {
+    const trigger = page.getByRole("button", { name, exact: true });
+    const anchor = trigger.locator("xpath=..");
+    const tooltip = anchor.getByRole("tooltip");
+    await page.mouse.move(5, 5);
+    await tooltip.waitFor({ state: "hidden" });
+    const from = await trigger.boundingBox();
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await tooltip.waitFor({ state: "visible" });
+    const to = await tooltip.boundingBox();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 24 });
+    assert.equal(
+      await tooltip.isVisible(),
+      true,
+      `${label}: the ${name} tooltip stays open with the pointer on it`,
+    );
+    assert.equal(
+      await page.evaluate(
+        ([x, y]) => document.elementFromPoint(x, y)?.getAttribute("role"),
+        [to.x + to.width / 2, to.y + to.height / 2],
+      ),
+      "tooltip",
+      `${label}: the pointer is on the ${name} tooltip`,
+    );
+  }
+}
+
+test(
+  "the pointer can move from a trigger onto its tooltip in every placement and direction",
+  { timeout: 180000 },
+  async () => {
+    const showcase = await createServer({
+      configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0, open: false },
+    });
+    const fixtures = await createServer({
+      configFile: false,
+      root: fileURLToPath(new URL("../", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0 },
+      logLevel: "warn",
+    });
+    let browser;
+    try {
+      await listenTestServer(showcase);
+      await listenTestServer(fixtures);
+      browser = await chromium.launch({ headless: true });
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.route(externalRequests, (route) =>
+        route.fulfill({ body: "", contentType: "text/plain" }),
+      );
+      const pages = [
+        [
+          "CSS demo",
+          `http://127.0.0.1:${showcase.httpServer.address().port}/showcase/tooltip.html`,
+        ],
+        [
+          "React Tooltip",
+          `http://127.0.0.1:${fixtures.httpServer.address().port}/browser-tests/fixtures/tooltip.html`,
+        ],
+      ];
+      for (const [name, url] of pages) {
+        for (const dir of ["ltr", "rtl"]) {
+          await page.goto(url);
+          await page.getByRole("button", { name: "More", exact: true }).waitFor();
+          await page.evaluate((value) => {
+            document.documentElement.dir = value;
+          }, dir);
+          await moveOntoTooltips(page, `${name}, ${dir}`);
+        }
+      }
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser?.close();
+      await fixtures.close();
+      await showcase.close();
+    }
+  },
+);

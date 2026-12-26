@@ -89,6 +89,10 @@ Context-free React controls reuse the existing `toggle-group.css`, `stat-card.cs
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 `.wm-tooltip-right`; existing defaults and legacy aliases remain intact.
+`.wm-tooltip-right` sits a small gap from its trigger and covers that gap with a
+transparent bridge, so the pointer can move onto the tooltip without leaving the
+anchor (WCAG 1.4.13). Keep the tooltip inside `.wm-tooltip-anchor`, hide it on the
+anchor's `mouseleave`, and don't give it `pointer-events: none`.
 Checkbox-filter count badges use `--wm-color-text-secondary` against their
 translucent background in both themes; unavailable option labels remain muted.
 Check text contrast again when overriding foreground or surface tokens.
