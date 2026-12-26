@@ -179,11 +179,13 @@ type Sort = {
 };
 
 /** Shows invoices in a table that the user can sort by customer or total. */
-export function InvoiceTable({ invoices, locale }: {
+export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
   /** The invoices to show. The table sorts a copy. */
   invoices: readonly Invoice[];
   /** The application's active locale, used to format totals and order customer names. */
   locale: string;
+  /** The table's region name, distinct from other tables on the page. Defaults to "Invoices". */
+  label?: string;
 }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
@@ -203,7 +205,7 @@ export function InvoiceTable({ invoices, locale }: {
     }));
   }
 
-  return <Table responsive aria-label="Invoices">
+  return <Table responsive aria-label={label}>
     <caption>Invoices in US dollars</caption>
     <thead><tr>
       {(["customer", "total"] as const).map(key => {

@@ -172,7 +172,7 @@ test("composition stress keeps narrow, dense and nested workflows usable", { tim
             await workspace.getByRole("button", { name: "Clear record search", exact: true }).focus();
             await page.keyboard.press("Enter");
             await workspace.getByRole("status").filter({ hasText: "12 invoices available" }).waitFor();
-            const table = workspace.getByRole("region", { name: "Invoices", exact: true });
+            const table = workspace.getByRole("region", { name: "Workspace invoices", exact: true });
             if (story !== "dense-layout") {
               assert.ok(await table.evaluate(node => node.scrollWidth > node.clientWidth));
               await table.focus();
