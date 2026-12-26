@@ -2,7 +2,7 @@
 
 # CodePreview
 
-Documentation: source. Source revision: `dfb934dd2f887f0e95def51688f1240ece855151`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `b24942bbf37e897dbd87c6d9fc28a551f4792128`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -72,9 +72,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/b24942bbf37e897dbd87c6d9fc28a551f4792128/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/b24942bbf37e897dbd87c6d9fc28a551f4792128/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
