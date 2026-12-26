@@ -72,8 +72,9 @@
   outline-offset: -2px;
 }
 
-/* Code block — the <pre> inside .code-sample */
+/* Code block — the <pre> inside .code-sample. Code reads left to right in right-to-left pages too. */
 pre.code-block {
+  direction: ltr;
   background: var(--wm-color-bg);
   border: none;
   border-radius: 0;

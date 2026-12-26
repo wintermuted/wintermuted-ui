@@ -110,6 +110,7 @@ function Example() {
         <Button size="sm" variant="primary">{t("Save profile")}</Button>
       </CardFooter>
     </Card>
+    <p>{t("Add the class")} <code translate="no">.wm-menu</code> {t("and the colour")} <code translate="no">#C084FC</code></p>
     <div className="code-sample" data-lang="js">
       <button type="button" className="code-copy-btn">{t("Copy")}</button>
       <pre className="code-block" tabIndex={0} aria-label={t("Example source")} translate="no"><code>const ready = true;</code></pre>

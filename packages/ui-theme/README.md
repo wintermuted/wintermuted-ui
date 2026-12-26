@@ -661,7 +661,12 @@ owns mirror right to left: pagination and gallery chevrons, expand buttons,
 side-navigation markers, the docs version picker, the Slider fill and the
 ActionDisclosure indicator (which is assumed to
 point toward the inline end, like its default triangle). Charts, images, code and
-other application-supplied icons are not indiscriminately mirrored.
+other application-supplied icons are not indiscriminately mirrored. Code blocks
+(`pre.code-block`) and inline code read left to right in a right-to-left page,
+so punctuation such as `;`, `#` and `</` stays where it is written; inline code
+is also isolated from the text around it. As with `<bdi>`, isolated code at the
+start or end of a left-to-right sentence inside a right-to-left block takes the
+block's direction there, so give such a sentence its own `dir="ltr"`.
 
 Glyphs mirror inside any `dir="rtl"` ancestor (Slider also reads its own `dir`),
 whatever the page's `lang`. A `dir="ltr"` region nested inside a right-to-left

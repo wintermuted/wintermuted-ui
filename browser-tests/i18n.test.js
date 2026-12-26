@@ -45,6 +45,23 @@ const box = locator => locator.evaluate(node => {
   return { left, right };
 });
 
+// Code reads left to right in a right-to-left page, so each code element's first character is at its
+// left (#256). Code is translate="no", which the page check skips, so nothing else checks its order.
+async function codeReadsLeftToRight(page, label) {
+  const code = await page.locator("code").evaluateAll(nodes => nodes.map(node => {
+    const text = node.firstChild;
+    const left = offset => {
+      const range = document.createRange();
+      range.setStart(text, offset);
+      range.setEnd(text, offset + 1);
+      return range.getBoundingClientRect().left;
+    };
+    return { text: text.data, first: left(0), last: left(text.length - 1) };
+  }));
+  assert.equal(code.length, 3);
+  for (const { text, first, last } of code) assert.ok(first < last, `${label} ${text} reads left to right`);
+}
+
 // Lightning CSS versions are major << 16 | minor << 8. These match Vite's default build target
 // (baseline-widely-available), the supported floor in docs/adr/0020-follow-dir-in-theme-css.md.
 const version = (major, minor = 0) => (major << 16) | (minor << 8);
@@ -122,6 +139,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       const copy = await box(sample.locator(".code-copy-btn"));
       const frame = await box(sample);
       assert.ok(Math.abs(rtl ? copy.left - frame.left : frame.right - copy.right) <= 1, `${query} copy button is at the inline end`);
+      await codeReadsLeftToRight(page, query);
       const count = await box(page.locator(".wm-checkbox-filter-count").first());
       const name = await box(page.locator(".wm-checkbox-filter-name").first());
       assert.ok(rtl ? count.right <= name.left : count.left >= name.right, `${query} facet count is at the inline end`);
@@ -185,6 +203,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
     await page.locator(".wm-toast").waitFor();
     assert.equal(await page.locator('.wm-pagination [aria-current="page"]').textContent(), "٥");
     assert.equal(await page.locator(".wm-stepper-value").textContent(), "١٬٢٣٤٫٥");
+    await codeReadsLeftToRight(page, "ar-EG");
     assert.deepEqual(errors, []);
   } finally {
     await browser?.close();
