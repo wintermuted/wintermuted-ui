@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-prism`
 
 Optional `PrismCodeBlock`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/c6257217a96b7682d03b2d8257c4764bd7180caa/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/5e26870e902ae3aed842eeb44c5c57a9aad9b977/packages/ui-react-prism/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/c6257217a96b7682d03b2d8257c4764bd7180caa/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/5e26870e902ae3aed842eeb44c5c57a9aad9b977/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component for React-owned code blocks: it manages initialization and
 updates. For non-React DOM or direct grammar/highlighter control, use
