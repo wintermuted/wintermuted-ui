@@ -1,5 +1,8 @@
+/* minmax(0, 1fr) keeps the column at the docs width: an implicit auto track grows to fit a wide
+   example, such as the 320px stress workspace, and scrolls the page at 320px (WCAG 1.4.10). */
 .react-doc-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--wm-space-4);
   margin-block: var(--wm-space-6);
   min-width: 0;
