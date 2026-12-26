@@ -194,91 +194,114 @@ flowchart LR
             intrinsic-size panel; metadata is brighter for readability.
           </p>
           <p>
-            Applications own <code>.wm-active</code>/<code>aria-hidden</code> synchronization,
-            dialog naming, focus trapping/return, Escape and arrow keys, inert background,
-            scroll locking, item/index updates, safe SVG content and Mermaid rendering/theme
-            refresh. These classes do not implement a modal or controller. The package README
-            contains the full markup contract; consumer adoption requires a published release.
+            Use the overlay as a native <code>&lt;dialog&gt;</code> opened with
+            <code>showModal()</code>, as the lightboxes below do: the browser then moves focus in,
+            makes the page inert, closes it on Escape and returns focus. Applications still own
+            dialog naming, arrow keys, scroll locking, item/index updates, safe SVG content and
+            Mermaid rendering/theme refresh; with a <code>&lt;div&gt;</code> overlay they also own
+            <code>.wm-active</code>/<code>aria-hidden</code> synchronization, focus trapping/return,
+            Escape and the inert background. These classes do not implement a controller. The
+            package README contains the full markup contract; consumer adoption requires a
+            published release.
           </p>
         <hr>
 
           <h3>Gallery + Lightbox Setup</h3>
           <p>
-            Add <code>data-lightbox-trigger</code> to clickable gallery figures and include a single
-            lightbox overlay at page root. This mirrors the resume interaction pattern where clicking
-            a screenshot opens a focused, full-size preview.
+            Wrap each tile's image in a <code>.gallery-item-trigger</code> button with
+            <code>data-lightbox-trigger</code>, and include a single lightbox <code>&lt;dialog&gt;</code>
+            at page root. The button is named by the image's alt text, opens with Enter, Space or a click,
+            and only tiles with a trigger show a pointer. <code>showModal()</code> moves focus into the
+            dialog and makes the rest of the page inert. The browser closes it on Escape and returns focus
+            to the tile.
           </p>
           <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;" data-gallery-lightbox-demo>
-            <figure
-              class="gallery-item gallery-item-figure"
-              data-lightbox-trigger
-              data-lightbox-src="./templates/documentation-light.png"
-              data-lightbox-alt="Documentation page with category navigation and an on-page outline"
-            >
-              <img src="/templates/documentation-light-thumb.png" alt="Documentation page with category navigation and an on-page outline" width="640" height="400" loading="lazy" />
-              <figcaption>Click to open the full-size documentation page</figcaption>
+            <figure class="gallery-item gallery-item-figure">
+              <button
+                class="gallery-item-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                data-lightbox-trigger
+                data-lightbox-src="./templates/documentation-light.png"
+                data-lightbox-alt="Documentation page with category navigation and an on-page outline"
+              >
+                <img src="/templates/documentation-light-thumb.png" alt="Documentation page with category navigation and an on-page outline" width="640" height="400" loading="lazy" />
+              </button>
+              <figcaption>Full-size documentation page</figcaption>
             </figure>
-            <figure
-              class="gallery-item gallery-item-figure"
-              data-lightbox-trigger
-              data-lightbox-src="./templates/workbench-dark.png"
-              data-lightbox-alt="Workbench with controls, an inspector and live diagnostics"
-            >
-              <img src="/templates/workbench-dark-thumb.png" alt="Workbench with controls, an inspector and live diagnostics" width="640" height="400" loading="lazy" />
-              <figcaption>Click to inspect the workbench controls</figcaption>
+            <figure class="gallery-item gallery-item-figure">
+              <button
+                class="gallery-item-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                data-lightbox-trigger
+                data-lightbox-src="./templates/workbench-dark.png"
+                data-lightbox-alt="Workbench with controls, an inspector and live diagnostics"
+              >
+                <img src="/templates/workbench-dark-thumb.png" alt="Workbench with controls, an inspector and live diagnostics" width="640" height="400" loading="lazy" />
+              </button>
+              <figcaption>Workbench controls</figcaption>
             </figure>
-            <figure
-              class="gallery-item gallery-item-figure"
-              data-lightbox-trigger
-              data-lightbox-src="./templates/dashboard-light.png"
-              data-lightbox-alt="Overview dashboard with linked counts and priority lists"
-            >
-              <img src="/templates/dashboard-light-thumb.png" alt="Overview dashboard with linked counts and priority lists" width="640" height="400" loading="lazy" />
-              <figcaption>Click to inspect the dashboard priority lists</figcaption>
+            <figure class="gallery-item gallery-item-figure">
+              <button
+                class="gallery-item-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                data-lightbox-trigger
+                data-lightbox-src="./templates/dashboard-light.png"
+                data-lightbox-alt="Overview dashboard with linked counts and priority lists"
+              >
+                <img src="/templates/dashboard-light-thumb.png" alt="Overview dashboard with linked counts and priority lists" width="640" height="400" loading="lazy" />
+              </button>
+              <figcaption>Dashboard priority lists</figcaption>
             </figure>
           </div>
 
-          <div class="gallery-lightbox-overlay" data-gallery-lightbox aria-hidden="true">
+          <dialog class="gallery-lightbox-overlay" data-gallery-lightbox aria-label="Image preview">
             <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
             <img class="gallery-lightbox-img" src="" alt="" />
-          </div>
+          </dialog>
 
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure
-  class="gallery-item gallery-item-figure"
-  data-lightbox-trigger
-  data-lightbox-src="/assets/deal-monitoring-table.png"
-  data-lightbox-alt="Deal Monitoring table view"
-&gt;
-  &lt;img src="/assets/deal-monitoring-table-thumb.png" alt="Deal Monitoring table view" /&gt;
-  &lt;figcaption&gt;Click to open full-size table view&lt;/figcaption&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
+  &lt;button
+    class="gallery-item-trigger"
+    type="button"
+    aria-haspopup="dialog"
+    data-lightbox-trigger
+    data-lightbox-src="/assets/deal-monitoring-table.png"
+    data-lightbox-alt="Deal Monitoring table view"
+  &gt;
+    &lt;img src="/assets/deal-monitoring-table-thumb.png" alt="Deal Monitoring table view" /&gt;
+  &lt;/button&gt;
+  &lt;figcaption&gt;Full-size table view&lt;/figcaption&gt;
 &lt;/figure&gt;
 
-&lt;div class="gallery-lightbox-overlay" data-gallery-lightbox aria-hidden="true"&gt;
+&lt;dialog class="gallery-lightbox-overlay" data-gallery-lightbox aria-label="Image preview"&gt;
   &lt;button class="gallery-lightbox-close" type="button" aria-label="Close lightbox"&gt;&amp;times;&lt;/button&gt;
   &lt;img class="gallery-lightbox-img" src="" alt="" /&gt;
-&lt;/div&gt;</code></pre>
+&lt;/dialog&gt;</code></pre>
           </div>
 
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const overlay = document.querySelector('[data-gallery-lightbox]');
-const lightboxImg = overlay.querySelector('.gallery-lightbox-img');
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox]');
+const lightboxImg = dialog.querySelector('.gallery-lightbox-img');
 
-document.querySelectorAll('[data-lightbox-trigger]').forEach((node) =&gt; {
-  node.addEventListener('click', () =&gt; {
-    lightboxImg.src = node.dataset.lightboxSrc;
-    lightboxImg.alt = node.dataset.lightboxAlt || '';
-    overlay.classList.add('active');
-    overlay.setAttribute('aria-hidden', 'false');
+document.querySelectorAll('[data-lightbox-trigger]').forEach((trigger) =&gt; {
+  trigger.addEventListener('click', () =&gt; {
+    lightboxImg.src = trigger.dataset.lightboxSrc;
+    lightboxImg.alt = trigger.dataset.lightboxAlt || '';
+    // Moves focus into the dialog and makes the rest of the page inert.
+    dialog.showModal();
   });
 });
 
-overlay.addEventListener('click', (event) =&gt; {
-  if (event.target === overlay || event.target.closest('.gallery-lightbox-close')) {
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden', 'true');
+// The browser closes the dialog on Escape and returns focus to the trigger.
+dialog.addEventListener('click', (event) =&gt; {
+  if (event.target === dialog || event.target.closest('.gallery-lightbox-close')) {
+    dialog.close();
   }
 });</code></pre>
           </div>
@@ -286,78 +309,107 @@ overlay.addEventListener('click', (event) =&gt; {
 
           <h3>Paginated Lightbox Setup</h3>
           <p>
-            For project sets, group figures with <code>data-lightbox-group</code> so the lightbox can
-            paginate between items using previous/next controls.
+            For project sets, group triggers with <code>data-lightbox-group</code> so the lightbox can
+            page between items with its previous and next buttons or the arrow keys. The counter is a
+            polite live region, so screen readers announce the new position.
           </p>
           <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;" data-gallery-lightbox-paginated-demo>
-            <figure class="gallery-item gallery-item-figure" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/editorial-dark.png" data-lightbox-alt="Editorial article in the dark theme">
-              <img src="/templates/editorial-dark-thumb.png" alt="Editorial article in the dark theme" width="640" height="400" loading="lazy" />
+            <figure class="gallery-item gallery-item-figure">
+              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/editorial-dark.png" data-lightbox-alt="Editorial article in the dark theme">
+                <img src="/templates/editorial-dark-thumb.png" alt="Editorial article in the dark theme" width="640" height="400" loading="lazy" />
+              </button>
               <figcaption>Slide 1 · Editorial article</figcaption>
             </figure>
-            <figure class="gallery-item gallery-item-figure" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/project-dark.png" data-lightbox-alt="Project page in the dark theme">
-              <img src="/templates/project-dark-thumb.png" alt="Project page in the dark theme" width="640" height="400" loading="lazy" />
+            <figure class="gallery-item gallery-item-figure">
+              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/project-dark.png" data-lightbox-alt="Project page in the dark theme">
+                <img src="/templates/project-dark-thumb.png" alt="Project page in the dark theme" width="640" height="400" loading="lazy" />
+              </button>
               <figcaption>Slide 2 · Project showcase</figcaption>
             </figure>
-            <figure class="gallery-item gallery-item-figure" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/documentation-dark.png" data-lightbox-alt="Documentation page in the dark theme">
-              <img src="/templates/documentation-dark-thumb.png" alt="Documentation page in the dark theme" width="640" height="400" loading="lazy" />
+            <figure class="gallery-item gallery-item-figure">
+              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/documentation-dark.png" data-lightbox-alt="Documentation page in the dark theme">
+                <img src="/templates/documentation-dark-thumb.png" alt="Documentation page in the dark theme" width="640" height="400" loading="lazy" />
+              </button>
               <figcaption>Slide 3 · Documentation portal</figcaption>
             </figure>
           </div>
 
-          <div class="gallery-lightbox-overlay" data-gallery-lightbox-paginated aria-hidden="true">
+          <dialog class="gallery-lightbox-overlay" data-gallery-lightbox-paginated aria-label="Project screenshots">
             <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
             <button class="gallery-lightbox-nav gallery-lightbox-nav-prev" type="button" aria-label="Previous image">&#8249;</button>
             <img class="gallery-lightbox-img" src="" alt="" />
             <button class="gallery-lightbox-nav gallery-lightbox-nav-next" type="button" aria-label="Next image">&#8250;</button>
-            <div class="gallery-lightbox-status" data-gallery-lightbox-status>1 / 1</div>
-          </div>
+            <div class="gallery-lightbox-status" data-gallery-lightbox-status aria-live="polite" aria-atomic="true">1 / 1</div>
+          </dialog>
 
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure
-  class="gallery-item gallery-item-figure"
-  data-lightbox-trigger
-  data-lightbox-group="deal-monitoring"
-  data-lightbox-src="/assets/deal-table.png"
-  data-lightbox-alt="Deal Monitoring table view"
-&gt;
-  &lt;img src="/assets/deal-table-thumb.png" alt="Deal Monitoring table view" /&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
+  &lt;button
+    class="gallery-item-trigger"
+    type="button"
+    aria-haspopup="dialog"
+    data-lightbox-trigger
+    data-lightbox-group="deal-monitoring"
+    data-lightbox-src="/assets/deal-table.png"
+    data-lightbox-alt="Deal Monitoring table view"
+  &gt;
+    &lt;img src="/assets/deal-table-thumb.png" alt="Deal Monitoring table view" /&gt;
+  &lt;/button&gt;
   &lt;figcaption&gt;Slide 1 · Table overview&lt;/figcaption&gt;
 &lt;/figure&gt;
 
-&lt;div class="gallery-lightbox-overlay" data-gallery-lightbox-paginated aria-hidden="true"&gt;
+&lt;dialog class="gallery-lightbox-overlay" data-gallery-lightbox-paginated aria-label="Deal Monitoring screenshots"&gt;
   &lt;button class="gallery-lightbox-close" type="button" aria-label="Close lightbox"&gt;&amp;times;&lt;/button&gt;
   &lt;button class="gallery-lightbox-nav gallery-lightbox-nav-prev" type="button" aria-label="Previous image"&gt;&amp;#8249;&lt;/button&gt;
   &lt;img class="gallery-lightbox-img" src="" alt="" /&gt;
   &lt;button class="gallery-lightbox-nav gallery-lightbox-nav-next" type="button" aria-label="Next image"&gt;&amp;#8250;&lt;/button&gt;
-  &lt;div class="gallery-lightbox-status" data-gallery-lightbox-status&gt;1 / 1&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+  &lt;div class="gallery-lightbox-status" data-gallery-lightbox-status aria-live="polite" aria-atomic="true"&gt;1 / 1&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
           </div>
 
           <div class="code-sample" data-lang="js">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const overlay = document.querySelector('[data-gallery-lightbox-paginated]');
-const img = overlay.querySelector('.gallery-lightbox-img');
-const status = overlay.querySelector('[data-gallery-lightbox-status]');
+            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox-paginated]');
+const img = dialog.querySelector('.gallery-lightbox-img');
+const status = dialog.querySelector('[data-gallery-lightbox-status]');
 
 const group = [...document.querySelectorAll('[data-lightbox-group="deal-monitoring"]')];
 let index = 0;
 
 function render() {
-  const node = group[index];
-  img.src = node.dataset.lightboxSrc;
-  img.alt = node.dataset.lightboxAlt || '';
+  const trigger = group[index];
+  img.src = trigger.dataset.lightboxSrc;
+  img.alt = trigger.dataset.lightboxAlt || '';
   status.textContent = `${index + 1} / ${group.length}`;
 }
 
-overlay.querySelector('.gallery-lightbox-nav-prev').addEventListener('click', () =&gt; {
-  index = (index - 1 + group.length) % group.length;
+function step(delta) {
+  index = (index + delta + group.length) % group.length;
   render();
+}
+
+group.forEach((trigger, position) =&gt; {
+  trigger.addEventListener('click', () =&gt; {
+    index = position;
+    render();
+    dialog.showModal();
+  });
 });
 
-overlay.querySelector('.gallery-lightbox-nav-next').addEventListener('click', () =&gt; {
-  index = (index + 1) % group.length;
-  render();
+dialog.querySelector('.gallery-lightbox-nav-prev').addEventListener('click', () =&gt; step(-1));
+dialog.querySelector('.gallery-lightbox-nav-next').addEventListener('click', () =&gt; step(1));
+
+dialog.addEventListener('keydown', (event) =&gt; {
+  if (event.key === 'ArrowLeft') step(-1);
+  if (event.key === 'ArrowRight') step(1);
+});
+
+// The browser closes the dialog on Escape and returns focus to the trigger.
+dialog.addEventListener('click', (event) =&gt; {
+  if (event.target === dialog || event.target.closest('.gallery-lightbox-close')) {
+    dialog.close();
+  }
 });</code></pre>
           </div>
         <hr>
@@ -416,145 +468,94 @@ overlay.querySelector('.gallery-lightbox-nav-next').addEventListener('click', ()
     <!-- site:vendors -->
     <!-- site:scripts -->
     <script>
-      (function wireGalleryLightbox() {
-        const overlay = document.querySelector("[data-gallery-lightbox]");
-        if (!overlay) return;
+      // Each lightbox is a native <dialog>: showModal() moves focus into it and makes the rest of the
+      // page inert, and the browser closes it on Escape and returns focus to the trigger.
+      // Load only images from this site, whatever a trigger's attribute holds.
+      function lightboxSource(trigger) {
+        const value = trigger.getAttribute("data-lightbox-src");
+        if (!value) return "";
+        const url = new URL(value, document.baseURI);
+        return url.origin === window.location.origin && /^https?:$/.test(url.protocol) ? url.href : "";
+      }
 
-        const closeBtn = overlay.querySelector(".gallery-lightbox-close");
-        const img = overlay.querySelector(".gallery-lightbox-img");
-
-        function closeLightbox() {
-          overlay.classList.remove("active");
-          overlay.setAttribute("aria-hidden", "true");
-          if (img) {
-            img.src = "";
-            img.alt = "";
+      function closeOnBackdropOrButton(dialog) {
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog || event.target.closest(".gallery-lightbox-close")) {
+            dialog.close();
           }
-        }
+        });
+      }
 
-        document.querySelectorAll("[data-lightbox-trigger]:not([data-lightbox-group])").forEach((node) => {
-          node.addEventListener("click", () => {
-            if (!img) return;
-            img.src = node.getAttribute("data-lightbox-src") || "";
-            img.alt = node.getAttribute("data-lightbox-alt") || "";
-            overlay.classList.add("active");
-            overlay.setAttribute("aria-hidden", "false");
+      (function wireGalleryLightbox() {
+        const dialog = document.querySelector("[data-gallery-lightbox]");
+        if (!dialog) return;
+
+        const img = dialog.querySelector(".gallery-lightbox-img");
+
+        document.querySelectorAll("[data-lightbox-trigger]:not([data-lightbox-group])").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            img.src = lightboxSource(trigger);
+            img.alt = trigger.getAttribute("data-lightbox-alt") || "";
+            dialog.showModal();
           });
         });
 
-        overlay.addEventListener("click", (event) => {
-          if (event.target === overlay) closeLightbox();
-        });
-
-        if (closeBtn) {
-          closeBtn.addEventListener("click", closeLightbox);
-        }
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && overlay.classList.contains("active")) {
-            closeLightbox();
-          }
+        closeOnBackdropOrButton(dialog);
+        dialog.addEventListener("close", () => {
+          img.src = "";
+          img.alt = "";
         });
       })();
 
       (function wirePaginatedGalleryLightbox() {
-        const overlay = document.querySelector("[data-gallery-lightbox-paginated]");
-        if (!overlay) return;
+        const dialog = document.querySelector("[data-gallery-lightbox-paginated]");
+        if (!dialog) return;
 
-        const closeBtn = overlay.querySelector(".gallery-lightbox-close");
-        const prevBtn = overlay.querySelector(".gallery-lightbox-nav-prev");
-        const nextBtn = overlay.querySelector(".gallery-lightbox-nav-next");
-        const status = overlay.querySelector("[data-gallery-lightbox-status]");
-        const img = overlay.querySelector(".gallery-lightbox-img");
+        const status = dialog.querySelector("[data-gallery-lightbox-status]");
+        const img = dialog.querySelector(".gallery-lightbox-img");
 
         let groupNodes = [];
         let activeIndex = 0;
 
         function render() {
-          if (!img || !groupNodes.length) return;
-          const node = groupNodes[activeIndex];
-          img.src = node.getAttribute("data-lightbox-src") || "";
-          img.alt = node.getAttribute("data-lightbox-alt") || "";
-          if (status) {
-            status.textContent = `${activeIndex + 1} / ${groupNodes.length}`;
-          }
+          const trigger = groupNodes[activeIndex];
+          img.src = lightboxSource(trigger);
+          img.alt = trigger.getAttribute("data-lightbox-alt") || "";
+          status.textContent = `${activeIndex + 1} / ${groupNodes.length}`;
         }
 
-        function open(groupName, startNode) {
-          groupNodes = Array.from(
-            document.querySelectorAll(`[data-lightbox-trigger][data-lightbox-group="${groupName}"]`)
-          );
+        function step(delta) {
           if (!groupNodes.length) return;
-
-          activeIndex = Math.max(0, groupNodes.indexOf(startNode));
+          activeIndex = (activeIndex + delta + groupNodes.length) % groupNodes.length;
           render();
-          overlay.classList.add("active");
-          overlay.setAttribute("aria-hidden", "false");
         }
 
-        function close() {
-          overlay.classList.remove("active");
-          overlay.setAttribute("aria-hidden", "true");
+        document.querySelectorAll("[data-lightbox-trigger][data-lightbox-group]").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const groupName = trigger.getAttribute("data-lightbox-group");
+            groupNodes = Array.from(
+              document.querySelectorAll(`[data-lightbox-trigger][data-lightbox-group="${groupName}"]`)
+            );
+            activeIndex = Math.max(0, groupNodes.indexOf(trigger));
+            render();
+            dialog.showModal();
+          });
+        });
+
+        dialog.querySelector(".gallery-lightbox-nav-prev").addEventListener("click", () => step(-1));
+        dialog.querySelector(".gallery-lightbox-nav-next").addEventListener("click", () => step(1));
+        dialog.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") step(-1);
+          if (event.key === "ArrowRight") step(1);
+        });
+
+        closeOnBackdropOrButton(dialog);
+        dialog.addEventListener("close", () => {
           groupNodes = [];
           activeIndex = 0;
-          if (img) {
-            img.src = "";
-            img.alt = "";
-          }
-          if (status) {
-            status.textContent = "1 / 1";
-          }
-        }
-
-        document.querySelectorAll("[data-lightbox-trigger][data-lightbox-group]").forEach((node) => {
-          node.addEventListener("click", () => {
-            const groupName = node.getAttribute("data-lightbox-group");
-            if (!groupName) return;
-            open(groupName, node);
-          });
-        });
-
-        if (prevBtn) {
-          prevBtn.addEventListener("click", () => {
-            if (!groupNodes.length) return;
-            activeIndex = (activeIndex - 1 + groupNodes.length) % groupNodes.length;
-            render();
-          });
-        }
-
-        if (nextBtn) {
-          nextBtn.addEventListener("click", () => {
-            if (!groupNodes.length) return;
-            activeIndex = (activeIndex + 1) % groupNodes.length;
-            render();
-          });
-        }
-
-        overlay.addEventListener("click", (event) => {
-          if (event.target === overlay) close();
-        });
-
-        if (closeBtn) {
-          closeBtn.addEventListener("click", close);
-        }
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && overlay.classList.contains("active")) {
-            close();
-            return;
-          }
-
-          if (!overlay.classList.contains("active") || !groupNodes.length) return;
-
-          if (event.key === "ArrowLeft") {
-            activeIndex = (activeIndex - 1 + groupNodes.length) % groupNodes.length;
-            render();
-          }
-
-          if (event.key === "ArrowRight") {
-            activeIndex = (activeIndex + 1) % groupNodes.length;
-            render();
-          }
+          img.src = "";
+          img.alt = "";
+          status.textContent = "1 / 1";
         });
       })();
     </script>

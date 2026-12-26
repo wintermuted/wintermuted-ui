@@ -33,7 +33,7 @@
 /**
  * .gallery-item / .wm-gallery-item
  * Individual image cell. Border, radius, overflow clip, and hover lift.
- * Wraps a plain <img> or an <a><img></a> pair.
+ * Wraps a plain <img>, an <a><img></a> pair, or a .gallery-item-trigger button.
  */
 .gallery-item,
 .wm-gallery-item {
@@ -43,16 +43,37 @@
   overflow: hidden;
   border: 1px solid var(--wm-color-border);
   background: var(--wm-color-surface-muted);
-  cursor: pointer;
   transition:
     box-shadow 0.2s ease,
     transform 0.15s ease;
+}
+
+/**
+ * .gallery-item-trigger / .wm-gallery-item-trigger
+ * Button around a tile's image that opens it, for example in a lightbox. Its
+ * name comes from the image's alt text. Only tiles with one show a pointer.
+ */
+.gallery-item-trigger,
+.wm-gallery-item-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 .gallery-item:hover,
 .wm-gallery-item:hover {
   box-shadow: var(--wm-shadow-soft);
   transform: translateY(-2px);
+}
+
+/* The tile clips its contents, so the tile draws the trigger's focus outline. */
+.gallery-item:has(> .gallery-item-trigger:focus-visible),
+.wm-gallery-item:has(> .wm-gallery-item-trigger:focus-visible) {
+  outline: 2px solid var(--wm-color-accent);
+  outline-offset: 2px;
 }
 
 .gallery-item img,
@@ -206,7 +227,8 @@
 
 /**
  * .gallery-lightbox-overlay / .wm-gallery-lightbox-overlay
- * Full-screen lightbox for gallery items. Toggle with .active.
+ * Full-screen lightbox for gallery items. Toggle with .active, or use a native
+ * <dialog> opened with showModal(), which shows it while [open].
  */
 .gallery-lightbox-overlay,
 .wm-gallery-lightbox-overlay {
@@ -224,10 +246,26 @@
   padding: 1.25rem;
 }
 
+/* A modal <dialog> moves focus in, makes the page inert, closes on Escape and
+   returns focus. Undo the browser's dialog box so it fills the viewport. */
+dialog.gallery-lightbox-overlay,
+dialog.wm-gallery-lightbox-overlay {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  border: 0;
+}
+
 .gallery-lightbox-overlay.active,
-.wm-gallery-lightbox-overlay.wm-active {
+.gallery-lightbox-overlay[open],
+.wm-gallery-lightbox-overlay.wm-active,
+.wm-gallery-lightbox-overlay[open] {
   opacity: 1;
   visibility: visible;
+
+  /* Visible at once, so focus can move into it; closing still fades out. */
+  transition-property: opacity;
 }
 
 .gallery-lightbox-close,
