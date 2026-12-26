@@ -112,7 +112,8 @@ To avoid that, give the tooltip `popover="manual"`, call `showPopover()` and set
 `inset: 120px auto auto 40px`), as React `Tooltip` does. Measure it with `inset: auto`
 first. `.wm-tooltip:popover-open` is fixed in the top layer, and
 `.wm-tooltip-right:popover-open` holds its gap from the trigger in equal inline
-margins, so subtract one margin from the left edge.
+margins, so subtract one margin from the left edge. Don't place the tooltip over its
+trigger, even when no side has room: it's on top, so it would take the trigger's clicks.
 Checkbox-filter count badges use `--wm-color-text-secondary` against their
 translucent background in both themes; unavailable option labels remain muted.
 Check text contrast again when overriding foreground or surface tokens.

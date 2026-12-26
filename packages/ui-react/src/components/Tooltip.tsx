@@ -12,8 +12,9 @@ const nativePopoverProps = { popover: "manual" as const };
  * The tooltip describes the child with `aria-describedby` while it is visible. Escape hides it
  * until the child is hovered or focused again. Where the browser supports the Popover API, the
  * tooltip opens in the top layer, so ancestors that scroll or hide overflow can't cut it off. It
- * follows the child as the page scrolls or the child changes size, and shifts, or flips to the
- * other side of the child, to stay inside the viewport.
+ * follows the child as the page scrolls or the child changes size, and shifts, or moves to another
+ * side of the child, to stay inside the viewport. It never covers the child, so when no side has
+ * room for all of it, it runs past the edge of the viewport above or below the child.
  */
 export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
   const id = useId();
@@ -53,17 +54,19 @@ export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
       const { width, height } = node!.getBoundingClientRect();
       const rtl = win.getComputedStyle(box!).direction === "rtl";
       let x = rtl ? rect.right - width : rect.left;
-      let y = rect.top - height;
+      // Moved into the viewport only away from the child: over it, the tooltip would take its clicks.
+      const above = Math.min(rect.top, bottom) - height;
+      let y = above < top && bottom - rect.bottom > rect.top - top ? Math.max(rect.bottom, top) : above;
       if (placement === "right") {
         const end = rtl ? rect.left - gap - width : rect.right + gap;
         const start = rtl ? rect.right + gap : rect.left - gap - width;
-        const fits = (value: number) => value >= left && value + width <= right;
-        x = fits(end) || !fits(start) ? end : start;
-        y = rect.top + (rect.height - height) / 2;
-      } else if (y < top && bottom - rect.bottom > rect.top - top) {
-        y = rect.bottom;
+        const beside = [end, start].find(value => value >= left && value + width <= right);
+        if (beside !== undefined) {
+          x = beside;
+          y = Math.min(Math.max(top, rect.top + (rect.height - height) / 2), Math.max(top, bottom - height));
+        }
       }
-      node!.style.inset = `${Math.min(Math.max(top, y), Math.max(top, bottom - height))}px auto auto ${
+      node!.style.inset = `${y}px auto auto ${
         Math.min(Math.max(left, x), Math.max(left, right - width)) - gap}px`;
     }
     position();

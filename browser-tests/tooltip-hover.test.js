@@ -242,3 +242,92 @@ test(
     }
   },
 );
+
+// The tooltip is in the top layer and takes the pointer, so one that covers its trigger blocks it.
+test(
+  "a tooltip never covers its trigger when the sides it prefers have no room",
+  { timeout: 120000 },
+  async () => {
+    const fixtures = await createServer({
+      configFile: false,
+      root: fileURLToPath(new URL("../", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0 },
+      logLevel: "warn",
+    });
+    let browser;
+    try {
+      await listenTestServer(fixtures);
+      browser = await chromium.launch({ headless: true });
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const url = `http://127.0.0.1:${fixtures.httpServer.address().port}/browser-tests/fixtures/tooltip.html`;
+      const failures = [];
+      // A phone, where neither side of the trigger fits the tooltip, and 1280 x 1024 at 400% zoom,
+      // where the long tooltips don't fit above or below a trigger in the middle either.
+      for (const viewport of [
+        { width: 360, height: 800 },
+        { width: 320, height: 256 },
+      ]) {
+        await page.setViewportSize(viewport);
+        for (const dir of ["ltr", "rtl"]) {
+          await page.goto(url);
+          await page.getByRole("button", { name: "Tolls", exact: true }).waitFor();
+          await page.evaluate((value) => {
+            document.documentElement.dir = value;
+          }, dir);
+          for (const name of ["Bikes", "Ferries", "Tolls"]) {
+            for (const block of ["start", "center", "end"]) {
+              const label = `${viewport.width} x ${viewport.height}, ${dir}, ${name} at the ${block}`;
+              const trigger = page.getByRole("button", { name, exact: true });
+              const tooltip = trigger.locator("xpath=..").getByRole("tooltip");
+              // The click below leaves the trigger focused, which keeps its tooltip open.
+              await page.keyboard.press("Escape");
+              await page.evaluate(() => document.activeElement?.blur());
+              await page.mouse.move(1, 1);
+              await tooltip.waitFor({ state: "hidden" });
+              await trigger.evaluate((node, value) => {
+                node.scrollIntoView({ block: value, inline: "nearest" });
+                node.addEventListener("click", () => (node.dataset.clicked = "true"), {
+                  once: true,
+                });
+                delete node.dataset.clicked;
+              }, block);
+              // The anchor is the trigger's box without the 1 px a button lifts on hover.
+              const from = await trigger.locator("xpath=..").boundingBox();
+              await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+              await tooltip.waitFor({ state: "visible" });
+              const box = await tooltip.boundingBox();
+              const overlapX =
+                Math.min(box.x + box.width, from.x + from.width) - Math.max(box.x, from.x);
+              const overlapY =
+                Math.min(box.y + box.height, from.y + from.height) - Math.max(box.y, from.y);
+              if (overlapX > 0.1 && overlapY > 0.1)
+                failures.push(
+                  `${label}: covers ${overlapX.toFixed(1)} x ${overlapY.toFixed(1)} px of its trigger`,
+                );
+              if (box.x < 0 || box.x + box.width > viewport.width)
+                failures.push(`${label}: runs past the side of the viewport`);
+              const roomAbove = from.y - 8;
+              const roomBelow = viewport.height - 8 - (from.y + from.height);
+              if (
+                Math.max(roomAbove, roomBelow) >= box.height &&
+                (box.y < 0 || box.y + box.height > viewport.height)
+              )
+                failures.push(`${label}: runs off the viewport though a side has room`);
+              await page.mouse.down();
+              await page.mouse.up();
+              if ((await trigger.getAttribute("data-clicked")) !== "true")
+                failures.push(`${label}: a click on the trigger doesn't reach it`);
+            }
+          }
+        }
+      }
+      assert.deepEqual(failures, []);
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser?.close();
+      await fixtures.close();
+    }
+  },
+);
