@@ -80,7 +80,6 @@
 .home-collage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wm-space-3); }
 .home-collage .home-check { display: flex; flex-direction: row; align-items: center; gap: var(--wm-space-2); }
 .home-collage-viewport { display: block; overflow: hidden; background: var(--wm-color-surface-muted); }
-.home-collage-viewport:focus-visible { outline-offset: -3px; }
 .home-collage-media img.wm-preview-image { box-sizing: border-box; height: 9rem; object-fit: contain; padding: var(--wm-space-4); transform: scale(var(--home-preview-scale, 1)); }
 .home-canvas-grid { background-image: linear-gradient(var(--wm-color-border) 1px, transparent 1px), linear-gradient(90deg, var(--wm-color-border) 1px, transparent 1px); background-size: var(--wm-space-4) var(--wm-space-4); }
 .home-collage-media figcaption { padding: var(--wm-space-3) var(--wm-space-4); color: var(--wm-color-text-secondary); }
@@ -166,6 +165,9 @@
 .home-component-sample caption { text-align: start; padding-bottom: var(--wm-space-3); color: var(--wm-color-text-secondary); font-size: var(--wm-text-sm); }
 .home-footer { border-top: 1px solid var(--wm-color-border); padding-top: var(--wm-space-6); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--wm-space-6); font-size: 0.8rem; color: var(--wm-color-text-secondary); }
 .home-main :focus-visible { outline: 2px solid var(--wm-color-accent); outline-offset: 3px; }
+
+/* These fill a container that hides overflow, which would clip an outline drawn outside them. */
+.home-main :is(.home-collage-viewport, .home-demo-body, .home-component-panel):focus-visible { outline-offset: -3px; }
 
 @media (min-width: 1350px) {
   .home-hero-stage:has([data-home-views]:not([hidden])) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-content: start; align-items: start; }
