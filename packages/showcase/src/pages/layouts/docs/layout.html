@@ -167,7 +167,9 @@
             The <a href="./layout-sidebar.html">sidebar primitive</a> stacks at its viewport rule,
             not when a parent card becomes narrow. Its aside defaults to 220px with min/max constraints;
             scope <code>--wm-sidebar-aside-width</code>, <code>--wm-sidebar-aside-min-width</code> and
-            <code>--wm-sidebar-aside-max-width</code> when your layout needs other sizing.
+            <code>--wm-sidebar-aside-max-width</code> when your layout needs other sizing. They apply
+            side by side; once stacked, the aside and the main panel both fill the layout's width, so
+            content that can't shrink, such as a table, needs its own scroll region.
             It is not a drawer, and stacking does not hide navigation or supply a disclosure button.
             The <a href="./layout-example-sidebar.html">full-page workspace mock</a> demonstrates
             application composition; its page-specific CSS is not the primitive's contract.

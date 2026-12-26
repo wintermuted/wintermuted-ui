@@ -70,13 +70,21 @@
 /**
  * .app-nav-nowrap / .wm-app-nav-nowrap
  * Optional utility to keep nav links on one row with horizontal scroll instead
- * of wrapping and compressing content.
+ * of wrapping and compressing content. Its links keep their width, even where
+ * an ancestor sets overflow-wrap: anywhere.
  */
 .app-nav-nowrap,
 .wm-app-nav-nowrap {
   flex-wrap: nowrap;
   min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+}
+
+.app-nav-nowrap > *,
+.wm-app-nav-nowrap > * {
+  flex-shrink: 0;
+  overflow-wrap: normal;
 }
 
 .app-nav a,
@@ -391,7 +399,7 @@
 /**
  * .sidebar-layout / .wm-sidebar-layout
  * Flex row: narrow sidebar at inline-start, flex-1 main panel at inline-end.
- * Collapses to a vertical stack at ≤768 px.
+ * Collapses to a vertical stack at ≤768 px, where both columns fill its width.
  */
 .sidebar-layout,
 .wm-sidebar-layout {
@@ -538,12 +546,16 @@
   .sidebar-layout,
   .wm-sidebar-layout {
     flex-direction: column;
+    align-items: stretch;
   }
 
+  /* Stacked, the rail fills the column whatever widths it was given side by side. */
   .sidebar-layout-aside,
   .wm-sidebar-layout-aside {
     flex: none;
     width: 100%;
+    min-width: 0;
+    max-width: none;
     border-inline-end: none;
     border-bottom: 1px solid var(--wm-color-border);
     padding-inline-end: 0;
