@@ -1141,6 +1141,17 @@ body.docs-layout-constrained .docs-shell {
   }
 }
 
+/* WCAG 2.2.2: a real loading indicator stops when loading ends, but a demo's never does, so the
+   showcase's spinners and skeletons rest within 5 seconds: 6 × 0.8 s turns and 2 × 1.8 s pulses.
+   Reduced motion still removes the theme's animations. */
+html .wm-spinner-indicator {
+  animation-iteration-count: 6;
+}
+
+html .wm-skeleton-animated {
+  animation-iteration-count: 2;
+}
+
 /* Semantic section levels retain the documentation's existing title treatment. */
 .docs-main > h2[data-docs-heading],
 .react-doc-section > h2[data-docs-heading] {
