@@ -690,7 +690,7 @@ behavioral checks and are not included in this screenshot matrix.
 
 ## GitHub Pages publishing
 
-The documentation Pages workflow builds Storybook and the showcase together on relevant pushes to `main` and pull requests. Production Storybook is served at `https://wintermuted.github.io/wintermuted-ui/storybook/`; each PR receives `/wintermuted-ui/previews/pr-<number>/storybook/`. Existing showcase paths are unchanged. Public hosting does not change the workspace's private npm/release boundary.
+The documentation Pages workflow builds Storybook and the showcase together after CI finishes on each push to `main`, and on relevant pull requests. Production Storybook is served at `https://wintermuted.github.io/wintermuted-ui/storybook/`; each PR receives `/wintermuted-ui/previews/pr-<number>/storybook/`. Existing showcase paths are unchanged. Public hosting does not change the workspace's private npm/release boundary.
 
 Storybook's Vite assets use a relative base so the same output works at either depth. Use query-based Storybook links, such as `?path=/docs/components-button--docs` or `?path=/story/components-button--playground`; direct canvas links use `iframe.html?id=components-button--playground&viewMode=story`. No SPA rewrite or custom Pages 404 is needed.
 
