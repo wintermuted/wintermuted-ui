@@ -85,6 +85,15 @@ jobs:
       - name: Scan every built showcase page with axe in light and dark
         timeout-minutes: 10
         run: npm run test:showcase-axe
+      # ci.yml's wcag-checks job turns both lanes' reports into the WCAG 2.2 AA checks badge.
+      - name: Retain the showcase scan results for the accessibility badge
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: showcase-axe-report-react-${{ matrix.react }}
+          path: test-results/showcase-axe.json
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Check Storybook keyboard interactions and accessibility
         run: npm run test:storybook
       - name: Run native browser behavior tests

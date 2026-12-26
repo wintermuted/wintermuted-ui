@@ -106,7 +106,7 @@ test("workflows on both push and pull requests push only to main and never cance
     assert.ok(concurrency.includes("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}"), name);
     checked += 1;
   }
-  assert.ok(checked >= 3);
+  assert.ok(checked >= 2);
 });
 
 test("every Node setup reads .nvmrc except one job that tests the lowest supported line", () => {
@@ -177,14 +177,14 @@ test("Pages publishes measured coverage beside the matching production or previe
   assert.match(workflow, /name: react-unit-coverage\n\s+path: coverage\n\s+if-no-files-found: error/);
   assert.ok(workflow.includes('node scripts/stage-pages.mjs "${{ github.event.pull_request.number }}"\n            cp -R coverage "gh-pages-out/previews/pr-${{ github.event.pull_request.number }}/coverage"'));
   assert.ok(workflow.includes("node scripts/stage-pages.mjs\n            cp -R coverage gh-pages-out/coverage"));
-  for (const event of ["push", "pull_request"]) {
+  for (const event of ["pull_request"]) {
     const trigger = workflow.split(`  ${event}:\n`)[1].split(/^  \w/m)[0];
     assert.ok(trigger.includes('"tests/**"'), event);
     assert.ok(trigger.includes('"scripts/coverage-reporter*"'), event);
   }
 });
 
-test("Pages watches every library consumed by showcase and Storybook for production and previews", () => {
+test("Pages previews watch every library consumed by showcase and Storybook", () => {
   const libraries = new Set();
   for (const project of ["showcase", "storybook"]) {
     const manifest = JSON.parse(readFileSync(new URL(`../packages/${project}/package.json`, import.meta.url), "utf8"));
@@ -193,7 +193,7 @@ test("Pages watches every library consumed by showcase and Storybook for product
     }
   }
   const workflow = readWorkflow("deploy-showcase-pages");
-  for (const event of ["push", "pull_request"]) {
+  for (const event of ["pull_request"]) {
     const trigger = workflow.split(`  ${event}:\n`)[1].split(/^  \w/m)[0];
     for (const library of libraries) {
       assert.ok(trigger.includes(`"packages/${library}/**"`), `${event} must watch ${library}`);
@@ -201,12 +201,12 @@ test("Pages watches every library consumed by showcase and Storybook for product
   }
 });
 
-test("agent guide changes invalidate the showcase build and trigger both deployment types", () => {
+test("agent guide changes invalidate the showcase build and trigger a preview", () => {
   const manifest = JSON.parse(readFileSync(new URL("../packages/showcase/package.json", import.meta.url), "utf8"));
   const workflow = readWorkflow("deploy-showcase-pages");
   for (const source of ["docs/agent-usage.md", "docs/supported-platforms.md", "docs/migration-to-v1.md", "docs/recipes.md", "docs/customization.md", "docs/page-templates.md"]) {
     assert.ok(manifest.nx.targets.build.inputs.includes(`{workspaceRoot}/${source}`));
-    for (const event of ["push", "pull_request"]) {
+    for (const event of ["pull_request"]) {
       const trigger = workflow.split(`  ${event}:\n`)[1].split(/^  \w/m)[0];
       assert.ok(trigger.includes(`"${source}"`), `${event} must watch ${source}`);
     }
@@ -218,10 +218,56 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   const deployJob = workflow.slice(workflow.indexOf("\n  deploy:\n"));
   const jobSettings = deployJob.slice(0, deployJob.indexOf("\n    steps:\n"));
   assert.match(jobSettings, /github\.event_name != 'workflow_run'.*github\.ref == 'refs\/heads\/main'/);
-  assert.match(jobSettings, /github\.event\.workflow_run\.conclusion == 'success'.*head_repository\.full_name == github\.repository/);
+  assert.match(jobSettings, /github\.event_name == 'workflow_run' && github\.event\.workflow_run\.head_repository\.full_name == github\.repository && \(/);
+  assert.match(jobSettings, /github\.event\.workflow_run\.name == 'Auto Release' && github\.event\.workflow_run\.conclusion == 'success'/);
+  // CI deploys after main's push runs, failed ones included, but never a cancelled run or a PR's.
+  assert.match(jobSettings, /github\.event\.workflow_run\.name == 'CI' && github\.event\.workflow_run\.event == 'push' &&\n\s+\(github\.event\.workflow_run\.conclusion == 'success' \|\| github\.event\.workflow_run\.conclusion == 'failure'\)/);
   assert.doesNotMatch(deployJob, /always\(\)/);
+  // A production deploy may only skip itself, when its badge source says a newer run deploys instead.
   const publication = deployJob.slice(deployJob.indexOf("      - name: Deploy to GitHub Pages\n")).split("\n      - ")[0];
-  assert.doesNotMatch(publication, /^        if:/m);
+  assert.deepEqual(publication.match(/^        if: .*$/gm), ["        if: steps.source.outputs.proceed != 'false'"]);
+});
+
+test("production Pages ships the WCAG checks badge from CI's scans of the commit it builds", () => {
+  const workflow = readWorkflow("deploy-showcase-pages");
+  const on = triggers(workflow);
+  assert.doesNotMatch(on, /^  push:/m);
+  assert.match(on, /^  workflow_run:\n    workflows: \["Auto Release", "CI"\]\n    types: \[completed\]\n    branches: \[main\]$/m);
+  const steps = workflow.slice(workflow.indexOf("\n    steps:\n")).split("\n      - ").slice(1);
+  const index = (text) => steps.findIndex((step) => step.includes(text));
+  const source = steps[index("run: node scripts/pages-badge-source.mjs")];
+  assert.match(source, /^        id: source$/m);
+  assert.match(source, /^        if: github\.event_name != 'pull_request'$/m);
+  const download = steps[index("name: wcag-checks-badge")];
+  assert.match(download, /^        continue-on-error: true$/m);
+  assert.match(download, /^          run-id: \$\{\{ steps\.source\.outputs\.run_id \}\}$/m);
+  // Every step from the build to publication skips when the source step says another run deploys.
+  for (const step of steps.slice(index("npm ci"), index("uses: actions/deploy-pages@") + 1)) {
+    if (/if: github\.event_name == 'pull_request'/.test(step)) continue;
+    assert.ok(step.includes("if: steps.source.outputs.proceed != 'false'"), step.split("\n")[0]);
+  }
+  assert.ok(index("run: node scripts/pages-badge-source.mjs") < index("npm ci"));
+  // Only the root gets the badge, after root staging replaces the old site; previews never touch it.
+  assert.ok(workflow.includes("node scripts/stage-pages.mjs\n            cp -R coverage gh-pages-out/coverage\n" +
+    "            # The badge from the CI run chosen above, or \"failing · no scans ran\" when it's missing.\n" +
+    "            node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out gh-pages-out/badges/accessibility.json\n"));
+  assert.equal(workflow.match(/showcase-axe-badge\.mjs --stage/g).length, 1);
+});
+
+test("CI writes the WCAG checks badge from both React lanes' showcase scans", () => {
+  assert.match(rootManifest.scripts["test:showcase-axe"], /--test-reporter=\.\/scripts\/showcase-axe-reporter\.mjs --test-reporter-destination=stdout browser-tests\/every-page\/axe\.test\.js$/);
+  const compatibility = readWorkflow("react-package");
+  const upload = compatibility.slice(compatibility.indexOf("        run: npm run test:showcase-axe\n")).split("\n      - ")[1];
+  assert.match(upload, /^        if: \$\{\{ !cancelled\(\) \}\}$/m);
+  assert.match(upload, /^          name: showcase-axe-report-react-\$\{\{ matrix\.react \}\}\n          path: test-results\/showcase-axe\.json$/m);
+  const ci = readWorkflow("ci");
+  const job = ci.slice(ci.indexOf("\n  wcag-checks:\n"), ci.indexOf("\n  # The one check to require on main."));
+  assert.match(job, /^    name: WCAG 2\.2 AA checks badge$/m);
+  assert.match(job, /^    needs: compatibility$/m);
+  assert.match(job, /^    if: \$\{\{ !cancelled\(\) \}\}$/m);
+  assert.match(job, /node scripts\/showcase-axe-badge\.mjs --exit-code --out badge\/accessibility\.json/);
+  for (const react of [18, 19]) assert.ok(job.includes(`--report showcase-axe-reports/showcase-axe-report-react-${react}/showcase-axe.json`), react);
+  assert.match(job, /name: wcag-checks-badge\n          path: badge\/accessibility\.json\n          if-no-files-found: error/);
 });
 
 test("only publication holds the release lock, retaining recovery jobs without cancelling active publication", () => {
@@ -354,7 +400,7 @@ test("release archives are sealed after publication and refreshed without workfl
   assert.ok(release.includes("node scripts/release-documentation.mjs --upload"));
   assert.doesNotMatch(release, /--clobber/);
   const deploy = readWorkflow("deploy-showcase-pages");
-  assert.match(deploy, /workflow_run:\n    workflows: \["Auto Release"\]\n    types: \[completed\]\n    branches: \[main\]/);
+  assert.match(deploy, /workflow_run:\n    workflows: \["Auto Release", "CI"\]\n    types: \[completed\]\n    branches: \[main\]/);
   assert.ok(deploy.includes('if [ "${{ github.event_name }}" != "pull_request" ]; then\n            node scripts/stage-release-docs.mjs'));
 });
 

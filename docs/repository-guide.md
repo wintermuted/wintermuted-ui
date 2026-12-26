@@ -274,7 +274,10 @@ This repository follows the
 [wintermuted accessibility standard](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md):
 **WCAG 2.2 Level AA**. [ADR 0008](adr/0008-layered-accessibility-and-visual-validation.md)
 records the layered checks and [ADR 0018](adr/0018-adopt-wintermuted-accessibility-standard.md)
-records the standard's adoption. Any failing layer fails CI.
+records the standard's adoption. Any failing layer fails CI. The
+[accessibility statement](accessibility.md) is the public summary: what the
+checks cover, the last manual check, and the known limitations, one for each
+open barrier issue.
 
 | Layer | What CI checks | Where | Workflow |
 | --- | --- | --- | --- |
@@ -336,15 +339,20 @@ props, caller-supplied labels, focus or contrast, and doesn't read HTML pages,
 MDX or consumer code. Before a public release, check keyboard-only use, a screen
 reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
 
-**Known gaps.**
+**WCAG checks badge.** `npm run test:showcase-axe` also writes
+`test-results/showcase-axe.json` through `scripts/showcase-axe-reporter.mjs`.
+CI's "WCAG 2.2 AA checks badge" job reads both React lanes' reports and writes
+the [standard's endpoint badge](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md#endpoint-badge)
+with `scripts/showcase-axe-badge.mjs`. It fails when a scan fails, no scans
+ran, or the scan run errored, on pull requests as well as on `main`. Production
+Pages deploys publish it at `badges/accessibility.json`, with the site those
+scans checked; see [Pages deployments](#pages-deployments).
 
-- Page scans cover the showcase pages and sections that have a browser test,
-  not every page registered in `packages/showcase/src/site.config.mjs`. New
-  pages need their own axe check. A one-off scan of every registered page with
-  this policy found violations on 33 pages that have no browser test: overflowing
-  code samples that keyboard users can't scroll, light-theme warning text and
-  other text below 4.5:1 contrast, unlabeled slider demos, and a few smaller
-  name, structure and target-size problems. Follow-up issues track them.
+**Known gaps.** What the checks don't cover is listed at the end of the
+statement's [Automated checks](accessibility.md#automated-checks), and barriers
+under its [Known limitations](accessibility.md#known-limitations). Two notes for
+contributors:
+
 - In the dark theme, an unstyled native `<button>` gets the browser's dark
   button background with inherited text color, about 4:1 contrast. Use
   `Button` or `.wm-btn` for actions; stories and examples should not use bare
@@ -510,9 +518,9 @@ These Bash helpers resolve relative paths from the invoking directory and link t
 
 ## Pages deployments
 
-Production documentation remains at [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/), with [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/) alongside it. Pushes to `main` publish both sites together. Pull requests publish `/previews/pr-<number>/showcase/` and `/previews/pr-<number>/storybook/`; the preview comment links to both after a successful Pages deployment. Closing a PR removes both preview directories and republishes the remaining site.
+Production documentation remains at [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/), with [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/) alongside it. Production publishes both sites together after CI finishes on each push to `main`, passed or failed, so the site ships with the [WCAG checks badge](#accessibility) from CI's scans of the same commit; it also deploys after Auto Release and when dispatched. Pull requests publish `/previews/pr-<number>/showcase/` and `/previews/pr-<number>/storybook/`; the preview comment links to both after a successful Pages deployment. Closing a PR removes both preview directories and republishes the remaining site.
 
-Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. A new push to a pull request cancels that pull request's older deployment run, and a deployment run on `main` is never cancelled once it starts. The deployment job and the cleanup workflow also share the `pages` concurrency group, whose `queue: max` keeps pending cleanup runs from being replaced by newer runs (up to GitHub's 100-pending-run limit). The deployment job holds that group from staging `gh-pages` until the site is live, so no other run can publish in between. Production always builds `main`'s current commit, not the commit that triggered the run, so runs that finish waiting out of order can't publish older content. Cleanup republishes an existing Pages tree even if the PR directory is already absent, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
+Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. A new push to a pull request cancels that pull request's older deployment run, and a deployment run on `main` is never cancelled once it starts. The deployment job and the cleanup workflow also share the `pages` concurrency group, whose `queue: max` keeps pending cleanup runs from being replaced by newer runs (up to GitHub's 100-pending-run limit). The deployment job holds that group from staging `gh-pages` until the site is live, so no other run can publish in between. Production always builds `main`'s current commit, not the commit that triggered the run, so runs that finish waiting out of order can't publish older content. A deploy after CI skips itself when `main` has moved past the commit CI scanned, or when that CI run has a later attempt, because the newer run deploys instead. Release commits on top of the scanned commit don't count as moving past it, so CI's deploy still replaces the fallback badge when Auto Release finished first. Deploys after Auto Release or by hand publish the badge of the newest finished, uncancelled CI push run that scanned the commit they build or, for a release commit, which gets no CI run of its own, the commit it was released from. With no such run, for example while `main`'s CI is still running, or with a missing or malformed badge, the badge publishes as `failing · no scans ran`, and `main`'s CI run replaces it when it finishes. Previews never change the root badge. Cleanup republishes an existing Pages tree even if the PR directory is already absent, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
 
 ## Nx Release
 

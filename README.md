@@ -1,6 +1,8 @@
 # Wintermuted UI
 
 [![CI](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml?query=branch%3Amain)
+[![WCAG 2.2 AA checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fbadges%2Faccessibility.json)](docs/accessibility.md)
+[![Manual accessibility check: not yet](https://img.shields.io/badge/manual_check-not_yet-6e7781)](docs/accessibility.md)
 
 A framework-independent CSS theme with optional React components, icons,
 syntax highlighting and diagrams. Built as an Nx monorepo with npm workspaces.
@@ -56,9 +58,13 @@ See [metric definitions and limitations](docs/repository-guide.md#package-metric
 | Consumer upgrades | [Migration guide](docs/migration-to-v1.md) · [Diagnostics](docs/consumer-diagnostics.md) |
 | Contribution and source ownership | [Contributor guide](AGENTS.md) · [Architecture](docs/architecture.md) · [ADRs](docs/adr/README.md) |
 | Local development, checks and linking | [Repository guide](docs/repository-guide.md#setup) |
-| Accessibility validation | [Static accessibility](docs/repository-guide.md#static-accessibility) · [Storybook checks](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
+| Accessibility validation | [Accessibility statement](docs/accessibility.md) · [Static accessibility](docs/repository-guide.md#static-accessibility) · [Storybook checks](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 | Size budgets and public API reports | [Import costs](docs/package-sizes.md) · [API reports](docs/api-reports.md) |
 | Documentation deployment and releases | [Pages deployments](docs/repository-guide.md#pages-deployments) · [Release runbook](docs/releases.md) |
+
+## Accessibility
+
+Wintermuted UI aims to meet WCAG 2.2 Level AA; the [accessibility statement](docs/accessibility.md) says what's checked, what doesn't work yet and how to report a barrier.
 
 ## Setup
 

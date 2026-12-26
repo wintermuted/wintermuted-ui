@@ -2,49 +2,18 @@ name: Deploy Documentation to GitHub Pages
 # Deploys main to the Pages root while keeping PR previews under previews/pr-<number>/.
 # This allows production and preview deployments to coexist on gh-pages.
 #
+# Production deploys after CI finishes on a push to main, rather than on the push itself, so the
+# site ships with the WCAG 2.2 AA checks badge from CI's scans of the same commit (corpo's
+# accessibility standard, "Endpoint badge"). scripts/pages-badge-source.mjs skips a deploy whose
+# commit main has moved past, other than by release commits, or whose CI run has a later attempt,
+# since that run deploys instead. Deploys after Auto Release or by hand publish the badge of a finished CI push run that
+# scanned the commit they build, or the commit a release commit came from; otherwise the failing one.
+#
 # A new push to a pull request cancels that pull request's older run. Main's runs are never cancelled
 # once they start. The one job also waits in the "pages" queue it shares with preview cleanup, and
 # holds it from staging gh-pages until the site is live, so no other run can publish in between.
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "docs/agent-usage.md"
-      - "docs/supported-platforms.md"
-      - "docs/recipes.md"
-      - "docs/customization.md"
-      - "docs/page-templates.md"
-      - "docs/migration-to-v1.md"
-      - "packages/showcase/**"
-      - "packages/storybook/**"
-      - "packages/ui-theme/**"
-      - "packages/ui-react/**"
-      - "packages/ui-react-select/**"
-      - "packages/ui-lucide/**"
-      - "packages/ui-prism/**"
-      - "packages/ui-mermaid/**"
-      - "packages/ui-react-lucide/**"
-      - "packages/ui-react-prism/**"
-      - "packages/ui-react-mermaid/**"
-      - "scripts/stage-react-runtime.mjs"
-      - "scripts/bundled-notices.mjs"
-      - "scripts/stage-runtime.mjs"
-      - "scripts/public-packages.mjs"
-      - "nx.json"
-      - "scripts/stage-react.mjs"
-      - "scripts/stage-pages*"
-      - "scripts/stage-release-docs*"
-      - "scripts/release-documentation*"
-      - "scripts/pages-workflows.test.mjs"
-      - "scripts/check-showcase.mjs"
-      - "scripts/coverage-reporter*"
-      - "tests/**"
-      - "package*.json"
-      - ".github/workflows/deploy-showcase-pages.yml"
-      - ".github/workflows/cleanup-showcase-preview.yml"
-      - ".github/workflows/pull-request-closed.yml"
   pull_request:
     branches:
       - main
@@ -78,6 +47,8 @@ on:
       - "scripts/pages-workflows.test.mjs"
       - "scripts/check-showcase.mjs"
       - "scripts/coverage-reporter*"
+      - "scripts/showcase-axe-badge*"
+      - "scripts/pages-badge-source*"
       - "tests/**"
       - "package*.json"
       - ".github/workflows/deploy-showcase-pages.yml"
@@ -85,7 +56,7 @@ on:
       - ".github/workflows/pull-request-closed.yml"
   workflow_dispatch:
   workflow_run:
-    workflows: ["Auto Release"]
+    workflows: ["Auto Release", "CI"]
     types: [completed]
     branches: [main]
 
@@ -105,7 +76,13 @@ concurrency:
 
 jobs:
   deploy:
-    if: (github.event_name != 'workflow_run' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    # CI deploys after a failed run too, since its badge then says the checks are failing.
+    if: >-
+      (github.event_name != 'workflow_run' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && (
+        (github.event.workflow_run.name == 'Auto Release' && github.event.workflow_run.conclusion == 'success') ||
+        (github.event.workflow_run.name == 'CI' && github.event.workflow_run.event == 'push' &&
+          (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'))))
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -115,8 +92,8 @@ jobs:
       name: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || 'github-pages' }}
       url: ${{ github.event_name == 'pull_request' && format('{0}/previews/pr-{1}/storybook/', steps.pages.outputs.base_url, github.event.pull_request.number) || format('{0}/storybook/', steps.pages.outputs.base_url) }}
     steps:
-      # Push and post-release runs wait separately, so an older one can start last. Production always
-      # builds main's current commit, never the older commit that triggered the run.
+      # Post-CI and post-release runs wait separately, so an older one can start last. Production
+      # always builds main's current commit, never the older commit that triggered the run.
       - name: Checkout source
         uses: actions/checkout@v4
         with:
@@ -127,24 +104,55 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      # Production only: which CI run's badge this deploy publishes, or whether to skip it.
+      - name: Choose the WCAG checks badge's CI run
+        id: source
+        if: github.event_name != 'pull_request'
+        run: node scripts/pages-badge-source.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRIGGERING_WORKFLOW: ${{ github.event.workflow_run.name }}
+          TRIGGERING_RUN_ID: ${{ github.event.workflow_run.id }}
+          TRIGGERING_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          TRIGGERING_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Download the WCAG checks badge
+        if: github.event_name != 'pull_request' && steps.source.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: wcag-checks-badge
+          path: wcag-badge
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
       - run: npm ci --no-audit --no-fund
+        if: steps.source.outputs.proceed != 'false'
       - run: npm run test:coverage
+        if: steps.source.outputs.proceed != 'false'
       - name: Upload React unit coverage
+        if: steps.source.outputs.proceed != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: react-unit-coverage
           path: coverage
           if-no-files-found: error
       - run: npm run showcase:build
+        if: steps.source.outputs.proceed != 'false'
       - run: npm run storybook:build
+        if: steps.source.outputs.proceed != 'false'
       - run: npm run test:showcase-output
-      - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs
+        if: steps.source.outputs.proceed != 'false'
+      - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs scripts/showcase-axe-badge.test.mjs
+        if: steps.source.outputs.proceed != 'false'
 
       - name: Configure Pages
         id: pages
+        if: steps.source.outputs.proceed != 'false'
         uses: actions/configure-pages@v5
 
       - name: Configure git identity
+        if: steps.source.outputs.proceed != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -168,6 +176,7 @@ jobs:
             core.setOutput('deployment_id', String(deployment.data.id));
 
       - name: Deploy to gh-pages (full replace)
+        if: steps.source.outputs.proceed != 'false'
         run: |
           revision="$(git rev-parse HEAD)"
           if git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
@@ -182,6 +191,8 @@ jobs:
           else
             node scripts/stage-pages.mjs
             cp -R coverage gh-pages-out/coverage
+            # The badge from the CI run chosen above, or "failing · no scans ran" when it's missing.
+            node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out gh-pages-out/badges/accessibility.json
           fi
 
           if [ "${{ github.event_name }}" != "pull_request" ]; then
@@ -198,6 +209,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload Pages artifact
+        if: steps.source.outputs.proceed != 'false'
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
@@ -205,6 +217,7 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.source.outputs.proceed != 'false'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
