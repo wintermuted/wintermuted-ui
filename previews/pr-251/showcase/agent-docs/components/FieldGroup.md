@@ -2,7 +2,7 @@
 
 # FieldGroup
 
-Documentation: source. Source revision: `7203728353e9c22d41bf72a9fa8add5a4711154b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `dfb934dd2f887f0e95def51688f1240ece855151`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -76,9 +76,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/7203728353e9c22d41bf72a9fa8add5a4711154b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/7203728353e9c22d41bf72a9fa8add5a4711154b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

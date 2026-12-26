@@ -2,7 +2,7 @@
 
 # LoadStatus
 
-Documentation: source. Source revision: `7203728353e9c22d41bf72a9fa8add5a4711154b`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `dfb934dd2f887f0e95def51688f1240ece855151`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -85,9 +85,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/7203728353e9c22d41bf72a9fa8add5a4711154b/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/7203728353e9c22d41bf72a9fa8add5a4711154b/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/dfb934dd2f887f0e95def51688f1240ece855151/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
