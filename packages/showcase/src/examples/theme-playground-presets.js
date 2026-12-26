@@ -44,6 +44,76 @@ function readableColor(color, backgrounds, minimum) {
   throw new Error(`Cannot derive ${minimum}:1 contrast for ${color} on ${backgrounds.join(", ")}.`);
 }
 
+// The theme's default colors from styles/tokens.css, which a palette inherits for any token it
+// leaves unset. tests/theme-playground.test.js keeps them in step with the theme.
+export const themeDefaults = {
+  light: {
+    "--wm-color-bg": "#ffffff",
+    "--wm-color-surface-solid": "#fbfbfb",
+    "--wm-color-surface-muted": "#f7f7f7",
+    "--wm-color-surface-strong": "#efefef",
+    "--wm-color-text": "#0d0d0d",
+    "--wm-color-text-secondary": "#353535",
+    "--wm-color-text-muted": "#666666",
+    "--wm-color-accent": "#2a4a8a",
+    "--wm-color-accent-soft": "#f0f4ff",
+    "--wm-color-success": "#137333",
+    "--wm-color-success-soft": "#e6f4ea",
+    "--wm-color-warning-text": "#946000",
+    "--wm-color-warning-soft": "#fff7e0",
+    "--wm-color-danger": "#c5221f",
+    "--wm-color-danger-soft": "#fce8e6",
+    "--wm-control-on-text": "#0066cc",
+  },
+  dark: {
+    "--wm-color-bg": "#141414",
+    "--wm-color-surface-solid": "#1c1c1c",
+    "--wm-color-surface-muted": "#181818",
+    "--wm-color-surface-strong": "#202020",
+    "--wm-color-text": "#e0e0e0",
+    "--wm-color-text-secondary": "#b8b8b8",
+    "--wm-color-text-muted": "#909090",
+    "--wm-color-accent": "#7aa0e8",
+    "--wm-color-accent-soft": "#1a2240",
+    "--wm-color-success": "#78d49a",
+    "--wm-color-success-soft": "#132719",
+    "--wm-color-warning-text": "#ffb95a",
+    "--wm-color-warning-soft": "#35250f",
+    "--wm-color-danger": "#ff978f",
+    "--wm-color-danger-soft": "#351615",
+    "--wm-control-on-text": "#0a8aff",
+  },
+};
+
+const surfaceTokens = ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong"];
+
+// Text colors, each with the tinted background it also sits on. Code blocks and inline code use the
+// surface tokens, and Prism highlights syntax with the accent, success, warning and danger colors.
+const textTokens = [
+  ["--wm-color-text"],
+  ["--wm-color-text-secondary"],
+  ["--wm-color-text-muted"],
+  ["--wm-color-accent", "--wm-color-accent-soft"],
+  ["--wm-color-success", "--wm-color-success-soft"],
+  ["--wm-color-warning-text", "--wm-color-warning-soft"],
+  ["--wm-color-danger", "--wm-color-danger-soft"],
+  ["--wm-control-on-text"],
+];
+
+// Returns a palette's tokens with every text color at 4.5:1 on each surface, including colors the
+// palette inherits from the theme. A color that already passes is kept; a failing inherited color is
+// set, moved toward black or white.
+function withReadableText(palette, appearance) {
+  const value = name => palette[name] ?? themeDefaults[appearance][name];
+  const surfaces = surfaceTokens.map(value);
+  const result = { ...palette };
+  for (const [name, tint] of textTokens) {
+    const color = readableColor(value(name), tint ? [...surfaces, value(tint)] : surfaces, 4.5);
+    if (color !== value(name) || name in palette) result[name] = color;
+  }
+  return result;
+}
+
 function bookTheme(background, foreground) {
   const solid = mixColor(background, foreground, 0.04);
   const muted = mixColor(background, foreground, 0.07);
@@ -267,7 +337,11 @@ export const starterPresets = [
       },
     },
   },
-];
+].map(preset => preset.id === "original" ? preset : {
+  ...preset,
+  themes: Object.fromEntries(["light", "dark"].map(appearance =>
+    [appearance, withReadableText(preset.themes[appearance], appearance)])),
+});
 
 export const starterPresetGroups = starterPresets.reduce((groups, preset) => {
   let group = groups.at(-1);

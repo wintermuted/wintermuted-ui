@@ -232,8 +232,15 @@ test("book presets reverse all 21 source color pairs while preserving Press typo
       for (const name of ["--wm-font-sans", "--wm-font-heading", "--wm-font-mono", "--wm-radius-xs", "--wm-radius-md"]) {
         assert.equal(state[theme][name].value, press.themes[theme][name]);
       }
-      for (const name of ["--wm-color-success", "--wm-color-danger", "--wm-space-2", "--wm-space-4"]) {
+      for (const name of ["--wm-space-2", "--wm-space-4"]) {
         assert.equal(state[theme][name].value, original[theme][name].value);
+      }
+      for (const name of ["--wm-color-success", "--wm-color-danger"]) {
+        const backgrounds = ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong", `${name}-soft`]
+          .map(background => state[theme][background].value);
+        const readable = color => backgrounds.every(background => contrastRatio(color, background) >= 4.5);
+        assert.ok(readable(state[theme][name].value), `${reference.label}/${theme}: ${name}`);
+        if (readable(original[theme][name].value)) assert.equal(state[theme][name].value, original[theme][name].value);
       }
       for (const name of ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong"]) {
         for (const text of ["--wm-color-text", "--wm-color-text-secondary", "--wm-color-text-muted"]) {
