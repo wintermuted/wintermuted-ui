@@ -195,7 +195,20 @@ test("a production deploy publishes the badge of the scans behind the site it bu
     runId: "7",
     reason: "CI run 7 scanned x",
   });
-  assert.equal((await badgeSource({ ...ci, mainSha: "y" })).proceed, false);
+  assert.equal((await badgeSource({ ...ci, mainSha: "d" })).proceed, false);
+  // Auto Release pushed r2 and r on top of a before CI on a finished, so CI's deploy still runs.
+  for (const mainSha of ["r2", "r"]) {
+    assert.deepEqual(
+      await badgeSource({ ...ci, headSha: "a", mainSha }),
+      {
+        proceed: true,
+        runId: "7",
+        reason: `CI run 7 scanned a, which ${mainSha} was released from`,
+      },
+      mainSha,
+    );
+  }
+  assert.equal((await badgeSource({ ...ci, headSha: "b", mainSha: "r" })).proceed, false);
   assert.equal((await badgeSource({ ...ci, runId: "8", runAttempt: "1" })).proceed, false);
   for (const workflow of ["Auto Release", undefined]) {
     for (const mainSha of ["r2", "r", "a"]) {

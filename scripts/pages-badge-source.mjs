@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 // Chooses the CI run whose WCAG checks badge a production Pages deploy publishes, so the badge always
 // describes the scans of the site that's live (corpo's accessibility standard, "Endpoint badge"):
 //
-// - After CI on a push to main, the deploy builds main's head. It skips when that's no longer the
-//   commit CI scanned, whose own CI run deploys it, or when CI's run has a later attempt, which
-//   deploys instead.
+// - After CI on a push to main, the deploy builds main's head. It skips when main has moved past
+//   the commit CI scanned, other than by release commits, since the newer commit's own CI run
+//   deploys it, or when CI's run has a later attempt, which deploys instead.
 // - After Auto Release, or dispatched by hand, it publishes the badge of the newest finished push
 //   run of CI on main that wasn't cancelled, kept its badge, and scanned the commit it builds.
 //   Release commits get no CI run of their own ("[skip ci]"), so a release's site carries the
@@ -52,7 +52,11 @@ export async function badgeSource({
   api,
 }) {
   if (workflow === "CI") {
-    if (headSha !== mainSha) {
+    // Auto Release can push its release commit before CI on the commit it released finishes.
+    if (
+      headSha !== mainSha &&
+      !(await scannedCommits({ repository, sha: mainSha, api })).has(headSha)
+    ) {
       return {
         proceed: false,
         runId: "",
@@ -67,7 +71,14 @@ export async function badgeSource({
         reason: `CI run ${runId} has a later attempt, ${run.run_attempt}, which deploys instead`,
       };
     }
-    return { proceed: true, runId: String(runId), reason: `CI run ${runId} scanned ${headSha}` };
+    return {
+      proceed: true,
+      runId: String(runId),
+      reason:
+        headSha === mainSha
+          ? `CI run ${runId} scanned ${headSha}`
+          : `CI run ${runId} scanned ${headSha}, which ${mainSha} was released from`,
+    };
   }
   const scanned = await scannedCommits({ repository, sha: mainSha, api });
   const { workflow_runs: runs } = await api(
