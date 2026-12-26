@@ -103,6 +103,13 @@ Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 transparent bridge, so the pointer can move onto the tooltip without leaving the
 anchor (WCAG 1.4.13). Keep the tooltip inside `.wm-tooltip-anchor`, hide it on the
 anchor's `mouseleave`, and don't give it `pointer-events: none`.
+An ancestor that scrolls or hides overflow cuts off a tooltip that stays in place.
+To avoid that, give the tooltip `popover="manual"`, call `showPopover()` and set its
+`inset` to its viewport top and left with `auto` right and bottom (for example
+`inset: 120px auto auto 40px`), as React `Tooltip` does. Measure it with `inset: auto`
+first. `.wm-tooltip:popover-open` is fixed in the top layer, and
+`.wm-tooltip-right:popover-open` holds its gap from the trigger in equal inline
+margins, so subtract one margin from the left edge.
 Checkbox-filter count badges use `--wm-color-text-secondary` against their
 translucent background in both themes; unavailable option labels remain muted.
 Check text contrast again when overriding foreground or surface tokens.

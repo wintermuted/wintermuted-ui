@@ -13,5 +13,27 @@ createRoot(document.getElementById("root")!).render(
         <Button>More</Button>
       </Tooltip>
     </div>
+    {/* A results column that scrolls, so it clips its content sideways too (#241). */}
+    <div
+      data-scroller
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-end",
+        gap: 16,
+        inlineSize: 200,
+        marginInlineStart: 120,
+        padding: 8,
+        overflowY: "auto",
+        border: "1px solid",
+      }}
+    >
+      <Tooltip text="Bookmark this route for later">
+        <Button>Bookmark</Button>
+      </Tooltip>
+      <Tooltip text="Show this route on the map" placement="right">
+        <Button>Map</Button>
+      </Tooltip>
+    </div>
   </StrictMode>,
 );

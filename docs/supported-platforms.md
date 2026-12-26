@@ -91,7 +91,7 @@ Node.js 22 reaches end of life on April 30, 2027.
 | Feature | Where required | If unavailable | Evidence |
 | --- | --- | --- | --- |
 | Native modal `<dialog>`, `showModal()` and `close()` | React `Dialog`, when opened; native modality/top layer and focus behavior are part of its contract. | There is no non-modal fallback or feature guard around `showModal()`. Opening without that method throws; adding `.modal-overlay` CSS is not a modal replacement. | [Dialog implementation](../packages/ui-react/src/components/Dialog.tsx), [contract](../packages/ui-react/README.md#component-contracts), [MDN dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) |
-| Native Popover API, including `showPopover()`, `hidePopover()` and `:popover-open` | React `Popover`, when opened; it uses the native top layer while retaining DOM ancestry. | Missing methods cause `Error: Popover requires native Popover API and ResizeObserver support.` No alternate overlay is rendered. Closed rendering or SSR success does not prove opening will work. | [Popover implementation](../packages/ui-react/src/components/Popover.tsx), [contract](../packages/ui-react/README.md#popover), [MDN Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) |
+| Native Popover API, including `showPopover()`, `hidePopover()` and `:popover-open` | React `Popover`, when opened; it uses the native top layer while retaining DOM ancestry. React `Tooltip` uses it when present, to show tooltips in the top layer. | `Popover`: missing methods cause `Error: Popover requires native Popover API and ResizeObserver support.` No alternate overlay is rendered. Closed rendering or SSR success does not prove opening will work. `Tooltip` never throws: without the API it renders in place with its CSS placement, so an ancestor that scrolls or hides overflow can cut it off. | [Popover implementation](../packages/ui-react/src/components/Popover.tsx), [contract](../packages/ui-react/README.md#popover), [Tooltip implementation](../packages/ui-react/src/components/Tooltip.tsx), [MDN Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) |
 | `ResizeObserver` | React `Popover` observes its trigger and panel to reposition on size changes. | The same explicit error is thrown on open if the constructor is missing. No polling/resize-only substitute is supplied. | [Popover implementation](../packages/ui-react/src/components/Popover.tsx), [MDN ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) |
 | Theme CSS features and native HTML behavior | The styles/components actually loaded: custom properties and the selectors/layout used by those styles. CSS-only consumers still need the relevant browser features. | Missing CSS support can omit styling/layout; loading CSS is not a JavaScript compatibility check. CSS alone does not provide modal, focus, menu or disclosure interaction. | [Theme contract and modular dependencies](../packages/ui-theme/README.md), [canonical styles](../packages/ui-theme/styles/components.css) |
 
@@ -101,8 +101,9 @@ an unsupported environment must choose and validate their own integration or
 avoid the affected component; this guide does not establish a supported polyfill
 route. Test opening, dismissal, keyboard and focus in the target environment.
 
-Do not conflate all overlays: React `Tooltip` uses focus/hover descriptions and
-ordinary DOM, not the native Popover API ([implementation](../packages/ui-react/src/components/Tooltip.tsx)).
+Do not conflate all overlays: React `Tooltip` is a focus/hover description that
+uses the Popover API's top layer only for placement, without `Popover`'s focus or
+dismissal behavior ([implementation](../packages/ui-react/src/components/Tooltip.tsx)).
 `Menu` has its own action-menu behavior. Neither supplies a fallback for
 `Popover` or `Dialog`; use the [component contracts](../packages/ui-react/README.md#component-contracts)
 for the intended interaction.

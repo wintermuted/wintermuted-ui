@@ -89,3 +89,87 @@ test(
     }
   },
 );
+
+// WCAG 1.4.13: a tooltip on a control at the end edge of a column that scrolls must be shown whole,
+// not cut off by the column (#241), and stay inside the viewport when its side has no room.
+async function assertWholeTooltip(page, name, label) {
+  const trigger = page.getByRole("button", { name, exact: true });
+  const tooltip = trigger.locator("xpath=..").getByRole("tooltip");
+  await page.mouse.move(2, 2);
+  await tooltip.waitFor({ state: "hidden" });
+  const from = await trigger.boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await tooltip.waitFor({ state: "visible" });
+  const box = await tooltip.boundingBox();
+  const viewport = page.viewportSize();
+  assert.ok(
+    box.x >= 0 &&
+      box.y >= 0 &&
+      box.x + box.width <= viewport.width &&
+      box.y + box.height <= viewport.height,
+    `${label}: the ${name} tooltip ${JSON.stringify(box)} is inside the viewport`,
+  );
+  const points = [
+    [box.x + 3, box.y + 3],
+    [box.x + box.width - 3, box.y + 3],
+    [box.x + box.width / 2, box.y + box.height / 2],
+    [box.x + 3, box.y + box.height - 3],
+    [box.x + box.width - 3, box.y + box.height - 3],
+  ];
+  const covered = await page.evaluate(
+    (list) =>
+      list.filter(([x, y]) => !document.elementFromPoint(x, y)?.closest('[role="tooltip"]')),
+    points,
+  );
+  assert.deepEqual(covered, [], `${label}: every part of the ${name} tooltip is shown on top`);
+  const overlap =
+    box.x < from.x + from.width &&
+    from.x < box.x + box.width &&
+    box.y < from.y + from.height &&
+    from.y < box.y + box.height;
+  assert.equal(overlap, false, `${label}: the ${name} tooltip doesn't cover its trigger`);
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 24 });
+  assert.equal(
+    await tooltip.isVisible(),
+    true,
+    `${label}: the ${name} tooltip stays open with the pointer on it`,
+  );
+}
+
+test(
+  "a tooltip at the edge of a scrolling column is shown whole in either direction and width",
+  { timeout: 120000 },
+  async () => {
+    const fixtures = await createServer({
+      configFile: false,
+      root: fileURLToPath(new URL("../", import.meta.url)),
+      server: { host: "127.0.0.1", port: 0 },
+      logLevel: "warn",
+    });
+    let browser;
+    try {
+      await listenTestServer(fixtures);
+      browser = await chromium.launch({ headless: true });
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const url = `http://127.0.0.1:${fixtures.httpServer.address().port}/browser-tests/fixtures/tooltip.html`;
+      for (const width of [1280, 360]) {
+        await page.setViewportSize({ width, height: 800 });
+        for (const dir of ["ltr", "rtl"]) {
+          await page.goto(url);
+          await page.getByRole("button", { name: "Bookmark", exact: true }).waitFor();
+          await page.evaluate((value) => {
+            document.documentElement.dir = value;
+          }, dir);
+          for (const name of ["Bookmark", "Map"])
+            await assertWholeTooltip(page, name, `${width}px, ${dir}`);
+        }
+      }
+      assert.deepEqual(errors, []);
+    } finally {
+      await browser?.close();
+      await fixtures.close();
+    }
+  },
+);
