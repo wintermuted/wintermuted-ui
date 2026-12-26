@@ -18,7 +18,7 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference-BjwjLEFf.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-CRynmA5c.js"></script>
   <script type="module" crossorigin src="./assets/prism-3fHGzMtr.js"></script>
   <script type="module" crossorigin src="./assets/runtime-integrations-B9DzJs8U.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
@@ -106,18 +106,18 @@
           <div class="modal-demo-wrap">
             <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-demo-title">
               <div class="modal-panel">
-                <header class="modal-header">
+                <div class="modal-header">
                   <h3 id="modal-demo-title">Cancel Subscription</h3>
                   <button class="btn btn-ghost btn-sm modal-close" type="button" aria-label="Close">✕</button>
-                </header>
+                </div>
                 <div class="modal-body">
                   <p>Are you sure you want to cancel <strong>Netflix</strong>? This action cannot be undone from within this app.</p>
                   <p style="margin-top:0.5rem;">Visit the provider's website to complete cancellation.</p>
                 </div>
-                <footer class="modal-footer">
+                <div class="modal-footer">
                   <button class="btn btn-ghost btn-sm" type="button">Keep subscription</button>
                   <a class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Go to Netflix.com</a>
-                </footer>
+                </div>
               </div>
             </div>
           </div>
@@ -127,21 +127,21 @@
 &lt;div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;
   &lt;div class="modal-panel"&gt;
 
-    &lt;header class="modal-header"&gt;
+    &lt;div class="modal-header"&gt;
       &lt;h3 id="modal-title"&gt;Cancel Subscription&lt;/h3&gt;
       &lt;button class="btn btn-ghost btn-sm modal-close" type="button" aria-label="Close"&gt;&amp;#x2715;&lt;/button&gt;
-    &lt;/header&gt;
+    &lt;/div&gt;
 
     &lt;div class="modal-body"&gt;
       &lt;p&gt;Are you sure you want to cancel &lt;strong&gt;Netflix&lt;/strong&gt;?&lt;/p&gt;
     &lt;/div&gt;
 
-    &lt;footer class="modal-footer"&gt;
+    &lt;div class="modal-footer"&gt;
       &lt;button class="btn btn-ghost btn-sm" type="button"&gt;Keep subscription&lt;/button&gt;
       &lt;a class="btn btn-primary btn-sm" href="https://netflix.com" target="_blank" rel="noopener noreferrer"&gt;
         Go to Netflix.com
       &lt;/a&gt;
-    &lt;/footer&gt;
+    &lt;/div&gt;
 
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -158,10 +158,10 @@
           <div class="modal-demo-wrap" style="min-height:320px;">
             <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-scroll-title">
               <div class="modal-panel" style="width:340px;">
-                <header class="modal-header">
+                <div class="modal-header">
                   <h3 id="modal-scroll-title">Detected Subscriptions</h3>
                   <button class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
-                </header>
+                </div>
                 <div class="modal-body" style="max-height:140px;" tabindex="0" role="region" aria-labelledby="modal-scroll-title">
                   <p>Netflix — $18.99/mo</p>
                   <p style="margin-top:0.5rem;">Spotify — $10.99/mo</p>
@@ -170,9 +170,9 @@
                   <p style="margin-top:0.5rem;">Hulu — $17.99/mo</p>
                   <p style="margin-top:0.5rem;">YouTube Premium — $13.99/mo</p>
                 </div>
-                <footer class="modal-footer">
+                <div class="modal-footer">
                   <button class="btn btn-secondary btn-sm" type="button">Close</button>
-                </footer>
+                </div>
               </div>
             </div>
           </div>
@@ -205,10 +205,10 @@
         <div id="dialog-example" class="component-demo" data-demo="dialog">
           <button class="wm-btn wm-btn-secondary" type="button" data-open-dialog>Open document dialog</button>
           <dialog class="wm-dialog" aria-labelledby="native-dialog-title" tabindex="-1">
-            <header class="wm-dialog-header">
+            <div class="wm-dialog-header">
               <h3 id="native-dialog-title">Edit document</h3>
               <button class="wm-btn wm-btn-ghost" type="button" data-close-dialog aria-label="Close document dialog">Close</button>
-            </header>
+            </div>
             <div class="wm-dialog-body">
               <label for="dialog-name">Document title</label>
               <input id="dialog-name" class="wm-input" value="Installation guide" />
@@ -265,14 +265,14 @@ export default function DialogExample() {
 }</code></pre>
 <p><a href="modal.html">CSS overlay anatomy (not native modal behavior)</a></p></section>
 <section id="react-dialog-reference-3"><h4 id="react-dialog-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-dialog-heading-3" aria-label="Link to API">#</a>API</h4>
-<p>Required controlled <code>open</code>, <code>onClose()</code> and <code>title</code>. Optional <code>titleId</code> sets the actual h3 heading ID and dialog <code>aria-labelledby</code>; otherwise generated. Optional <code>closeLabel</code> replaces the default button&#39;s English text and name (Close, announced as Close dialog). Optional <code>closeAction</code> replaces the default Close button; supply an accessible action wired to the controlled close callback (<code>null</code> omits it). Header/body retain theme-owned <code>.wm-dialog-header</code>/<code>.wm-dialog-body</code> classes for scoped adapter styling. Uses native <code>dialog.showModal()</code> for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.</p>
+<p>Required controlled <code>open</code>, <code>onClose()</code> and <code>title</code>. Optional <code>titleId</code> sets the actual h3 heading ID and dialog <code>aria-labelledby</code>; otherwise generated. Optional <code>closeLabel</code> replaces the default button&#39;s English text and name (Close, announced as Close dialog). Optional <code>closeAction</code> replaces the default Close button; supply an accessible action wired to the controlled close callback (<code>null</code> omits it). Header/body retain theme-owned <code>.wm-dialog-header</code>/<code>.wm-dialog-body</code> classes for scoped adapter styling. The header slot is a <code>div</code>, not a <code>header</code>, so it adds no banner landmark wherever the dialog renders. Uses native <code>dialog.showModal()</code> for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.</p>
 <p>Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.</p>
 <div class="reference-table" tabindex="0" role="region" aria-label="Dialog props"><table><caption>Explicit library props for Dialog</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>open</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onClose</code></td><td><code>() =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>title</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>titleId</code></td><td><code>string</code></td><td>No</td><td>Generated unique heading ID</td></tr><tr><td><code>closeAction</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Accessible Close button wired to onClose</td></tr><tr><td><code>closeLabel</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>bodyProps</code></td><td><code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.DialogHTMLAttributes&lt;HTMLDialogElement&gt;, &quot;open&quot; | &quot;onClose&quot; | &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-dialog-reference-4"><h4 id="react-dialog-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-dialog-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use <code>className</code> and <code>style</code> on <code>.wm-dialog</code>, the documented <code>.wm-dialog-header</code> and <code>.wm-dialog-body</code> slots, and theme tokens including <code>--wm-dialog-width</code> and <code>--wm-dialog-backdrop</code>. Native open and backdrop states are managed by Dialog. Do not depend on generated title IDs or the internal close button&#39;s DOM arrangement. Optional <code>bodyProps</code> forwards native div attributes and merges its className with <code>.wm-dialog-body</code>. Body roles, naming and tab stops remain opt-in; ordinary Dialog defaults are unchanged.</p></section>
 <section id="react-dialog-reference-5"><h4 id="react-dialog-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-dialog-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

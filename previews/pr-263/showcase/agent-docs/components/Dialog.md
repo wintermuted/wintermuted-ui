@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `c5c7835c7350a8ee3990924e8c6450be73a5aa85`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `56ae770d6d627e4f036e57a5b43d9951ed0a94ad`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -59,7 +59,7 @@ export default function DialogExample() {
 
 ## API
 
-Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeLabel` replaces the default button's English text and name (Close, announced as Close dialog). Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
+Required controlled `open`, `onClose()` and `title`. Optional `titleId` sets the actual h3 heading ID and dialog `aria-labelledby`; otherwise generated. Optional `closeLabel` replaces the default button's English text and name (Close, announced as Close dialog). Optional `closeAction` replaces the default Close button; supply an accessible action wired to the controlled close callback (`null` omits it). Header/body retain theme-owned `.wm-dialog-header`/`.wm-dialog-body` classes for scoped adapter styling. The header slot is a `div`, not a `header`, so it adds no banner landmark wherever the dialog renders. Uses native `dialog.showModal()` for top-layer modality and Escape, plus explicit Tab/Shift+Tab wrapping. Focus returns to the opener on close/unmount. Nested dialogs own their cancel/close requests independently: dismissing the child leaves its parent open and restores the child opener. Caller must set open=false in onClose. Native dialog-capable browsers required; no silent non-modal fallback.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -79,9 +79,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

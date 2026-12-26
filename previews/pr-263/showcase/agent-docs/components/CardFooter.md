@@ -2,7 +2,7 @@
 
 # CardFooter
 
-Documentation: source. Source revision: `c5c7835c7350a8ee3990924e8c6450be73a5aa85`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `56ae770d6d627e4f036e57a5b43d9951ed0a94ad`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,9 +68,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"footer">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/c5c7835c7350a8ee3990924e8c6450be73a5aa85/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/56ae770d6d627e4f036e57a5b43d9951ed0a94ad/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
