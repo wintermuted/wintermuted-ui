@@ -156,7 +156,7 @@ section.blocks.map(block => {
     if (block.code !== undefined) return `<pre class="code-block" tabindex="0" aria-label="${escapeHtml(section.title)} ${escapeHtml(block.language)} source"><code>${escapeHtml(block.code)}</code></pre>`;
     if (block.example) return `<div class="reference-example" data-reference-example="${escapeHtml(block.example)}"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>`;
     if (block.links) return `<p>${block.links.map(([label, url]) => `<a href="${escapeHtml(referenceUrl(url, entry.reference.file))}">${escapeHtml(label)}</a>`).join(" | ")}</p>`;
-    return block.table.rows.length ? `<div class="reference-table" tabindex="0" role="region" aria-label="Explicit library props"><table><caption>Explicit library props for ${escapeHtml(entry.name)}</caption><thead><tr>${block.table.headers.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${block.table.rows.map(row => `<tr>${row.map(cell => `<td>${inline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    return block.table.rows.length ? `<div class="reference-table" tabindex="0" role="region" aria-label="${escapeHtml(entry.name)} props"><table><caption>Explicit library props for ${escapeHtml(entry.name)}</caption><thead><tr>${block.table.headers.map(cell => `<th scope="col">${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${block.table.rows.map(row => `<tr>${row.map(cell => `<td>${inline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   }).join("\n")}</section>`).join("\n")}</article>`;
 }
 

@@ -16,19 +16,19 @@ export function ReactRuntimeExamples({ theme = "light" }: { theme?: "light" | "d
   const [code, setCode] = useState("const answer: number = 42;");
   const [diagram, setDiagram] = useState("flowchart LR\n Source --> Package");
   return <div className="react-runtime-examples">
-    <section aria-labelledby={`${id}-icons`}>
-      <h2 id={`${id}-icons`}>Lucide icons</h2>
+    <section>
+      <h2>Lucide icons</h2>
       <p><LucideIcon icon={Sun} aria-label="Daylight" /> Named icons render as React-owned SVG.</p>
     </section>
-    <section aria-labelledby={`${id}-code`}>
-      <h2 id={`${id}-code`}>Prism code blocks</h2>
+    <section>
+      <h2>Prism code blocks</h2>
       <label htmlFor={`${id}-code-source`}>Code source</label>
       <textarea id={`${id}-code-source`} value={code} onChange={event => setCode(event.target.value)} />
       <PrismCodeBlock language="typescript" source={code}
         errorMessage="Syntax highlighting is unavailable, so the code is shown as plain text." />
     </section>
-    <section aria-labelledby={`${id}-diagram`}>
-      <h2 id={`${id}-diagram`}>Mermaid diagrams</h2>
+    <section>
+      <h2>Mermaid diagrams</h2>
       <label htmlFor={`${id}-diagram-source`}>Diagram source</label>
       <textarea id={`${id}-diagram-source`} value={diagram} onChange={event => setDiagram(event.target.value)} />
       <MermaidDiagram label="Package pipeline" source={diagram} theme={theme}

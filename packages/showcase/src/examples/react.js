@@ -113,7 +113,7 @@ function ResourceControls() {
       loading && h(Button, { variant: "ghost", onClick: () => { setLoading(false); setError(false); } }, "Complete update"),
       h(Button, { variant: "ghost", onClick: () => setError(!error) }, error ? "Clear error" : "Show error"),
       h(Button, { variant: "ghost", onClick: () => setWarning(!warning) }, warning ? "Clear warning" : "Show warning")),
-    h(ActionDisclosure, { title: "Record options", headingLevel: 4, headingId: "record-options-title",
+    h(ActionDisclosure, { title: "Record options", headingLevel: 3, headingId: "record-options-title",
       onCollapse: () => setEditing(false),
       action: { label: "Edit record options", icon: "+", onClick: () => setEditing(true) } },
       h("div", { className: "react-demo-stack" },

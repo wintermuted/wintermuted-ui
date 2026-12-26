@@ -10,7 +10,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Status</span>
-          <h2 class="page-title">Feedback</h2>
+          <h1 class="page-title">Feedback</h1>
           <p class="page-lead">
             Feedback components communicate outcomes quickly using semantic colors and compact shapes.
             This page captures alerts, statuses, and badge treatments.
@@ -29,7 +29,7 @@
           Use <a href="./reference-load-status.html">LoadStatus</a> for loading/retry feedback
           rather than replacing useful stale content during refresh.</p>
 
-          <h3>Badges</h3>
+          <h2>Badges</h2>
           <div class="row">
             <span class="badge badge-high">High</span>
             <span class="badge badge-medium">Medium</span>
@@ -50,7 +50,7 @@
           </div>
         <hr>
 
-          <h3>Alerts</h3>
+          <h2>Alerts</h2>
           <div class="alerts">
             <div class="alert success">Payment captured successfully.</div>
             <div class="alert warning">Card expires in 9 days.</div>
@@ -65,7 +65,7 @@
         <hr>
 
         <!-- Empty State -->
-          <h3>Empty State — <code>.empty-state</code></h3>
+          <h2>Empty State — <code>.empty-state</code></h2>
           <p style="margin-bottom:0.5rem;">
             Centered placeholder for zero-data views. Use inside any container to communicate that
             no items exist yet. Pair with a CTA button to guide the next action.
@@ -91,7 +91,7 @@
         <hr>
 
         <!-- Inline Panels -->
-          <h3>Inline Panels — <code>.inline-panel</code></h3>
+          <h2>Inline Panels — <code>.inline-panel</code></h2>
           <p style="margin-bottom:0.5rem;">
             Tonal in-context info blocks used inside cards or below form fields. Lighter and
             more contextual than a full <code>.alert</code> bar — surface information at the
@@ -115,7 +115,7 @@
 &lt;div class="inline-panel inline-panel-warning"&gt;Pending.&lt;/div&gt;
 &lt;div class="inline-panel inline-panel-danger"&gt;Failed.&lt;/div&gt;</code></pre>
           </div>
-        <h3 id="canonical-feedback">Canonical Badge and Alert</h3>
+        <h2 id="canonical-feedback">Canonical Badge and Alert</h2>
         <p>React Badge and Alert use <code>.wm-badge-*</code> and <code>.wm-alert-*</code> tone classes from
           <code>styles/components/badge.css</code> and <code>styles/components/alert.css</code>.
           Alert defaults to a polite status; use role alert for an urgent error. Text must convey the meaning of the tone.</p>
@@ -128,7 +128,7 @@
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
           <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="canonical-feedback-example"></code></pre>
         </div>
-        <h3 id="spinner">Spinner</h3>
+        <h2 id="spinner">Spinner</h2>
         <p>Use <code>.wm-spinner</code> and <code>.wm-spinner-indicator</code> from
           <code>styles/components/spinner.css</code>. The status has a text label; hide only the decorative indicator.
           The stylesheet respects reduced motion.</p>
@@ -142,7 +142,7 @@
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
           <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="spinner-example"></code></pre>
         </div>
-        <h3 id="progress-bar">ProgressBar</h3>
+        <h2 id="progress-bar">ProgressBar</h2>
         <p>Use native progress and <code>.wm-progress</code> from <code>styles/components/progress.css</code>.
           Supply a positive maximum and clamp the value between zero and that maximum.
           A progress element without value is indeterminate; React ProgressBar defaults to a determinate zero.</p>

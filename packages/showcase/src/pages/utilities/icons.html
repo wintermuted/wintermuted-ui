@@ -9,7 +9,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Utilities</span>
-          <h2 class="page-title">Icons</h2>
+          <h1 class="page-title">Icons</h1>
           <p class="page-lead">
             Wintermuted UI uses <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide Icons</a> —
             a clean, open-source icon library with 1,500+ icons available as SVG or framework components.
@@ -25,9 +25,9 @@
 
         <!-- Installation -->
         <section class="docs-section">
-          <h3 class="section-title">Installation</h3>
+          <h2 class="section-title">Installation</h2>
           <div class="wm-card card">
-            <h4 class="subsection-title">Standalone (static HTML)</h4>
+            <h3 class="subsection-title">Standalone (static HTML)</h3>
             <p>Copy <code>standalone/global.js</code> from <code>@wintermuted/ui-lucide</code>,
             then call <code>WintermutedLucide.enhanceIcons(document)</code> to
             replace <code>&lt;i data-lucide="name"&gt;</code> elements with inline SVG.</p>
@@ -46,7 +46,7 @@
 &lt;/script&gt;</code></pre>
             </div>
 
-            <h4 class="subsection-title" style="margin-top: 1.5rem;">npm (framework-neutral)</h4>
+            <h3 class="subsection-title" style="margin-top: 1.5rem;">npm (framework-neutral)</h3>
             <div class="code-sample" data-lang="bash">
               <button class="code-copy-btn" data-copy type="button">Copy</button>
               <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">npm install @wintermuted/ui-lucide @wintermuted/ui-theme lucide@0.475</code></pre>
@@ -63,7 +63,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
 
         <!-- Sizes -->
         <section class="docs-section">
-          <h3 class="section-title">Sizes</h3>
+          <h2 class="section-title">Sizes</h2>
           <div class="wm-card card">
             <p>Lucide icons accept a <code>size</code> prop (framework) or a CSS <code>width</code>/<code>height</code>
             attribute. All sizes below use <code>currentColor</code> for the stroke.</p>
@@ -104,7 +104,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
 
         <!-- Color & Stroke -->
         <section class="docs-section">
-          <h3 class="section-title">Color &amp; Stroke</h3>
+          <h2 class="section-title">Color &amp; Stroke</h2>
           <div class="wm-card card">
             <p>Icons inherit <code>currentColor</code> by default. Wrap in a <code>color</code>-bearing
             element or set <code>stroke</code> / <code>stroke-width</code> directly on the SVG for
@@ -140,7 +140,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
 
         <!-- Icon button pattern -->
         <section class="docs-section">
-          <h3 class="section-title">Icon + Label Button</h3>
+          <h2 class="section-title">Icon + Label Button</h2>
           <div class="wm-card card">
             <p>The theme toggle in the showcase topbar uses this pattern: an icon followed by a text label,
             both inside a single <code>&lt;button&gt;</code>. The icon is marked
@@ -176,10 +176,10 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
 
         <!-- Navigation icons -->
         <section class="docs-section">
-          <h3 class="section-title">Icon Reference</h3>
+          <h2 class="section-title">Icon Reference</h2>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Navigation</h4>
+            <h3 class="subsection-title">Navigation</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="arrow-left"></i><span>arrow-left</span></div>
               <div class="icon-tile"><i data-lucide="arrow-right"></i><span>arrow-right</span></div>
@@ -197,7 +197,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
           </div>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Actions</h4>
+            <h3 class="subsection-title">Actions</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="search"></i><span>search</span></div>
               <div class="icon-tile"><i data-lucide="edit"></i><span>edit</span></div>
@@ -215,7 +215,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
           </div>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Status &amp; Feedback</h4>
+            <h3 class="subsection-title">Status &amp; Feedback</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="check"></i><span>check</span></div>
               <div class="icon-tile"><i data-lucide="check-circle"></i><span>check-circle</span></div>
@@ -229,7 +229,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
           </div>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Interface</h4>
+            <h3 class="subsection-title">Interface</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="sun"></i><span>sun</span></div>
               <div class="icon-tile"><i data-lucide="moon"></i><span>moon</span></div>
@@ -247,7 +247,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
           </div>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Communication</h4>
+            <h3 class="subsection-title">Communication</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="mail"></i><span>mail</span></div>
               <div class="icon-tile"><i data-lucide="message-circle"></i><span>message-circle</span></div>
@@ -259,7 +259,7 @@ enhanceIcons(document.querySelector("main"), { Sun, Moon });</code></pre>
           </div>
 
           <div class="wm-card card">
-            <h4 class="subsection-title">Files &amp; Media</h4>
+            <h3 class="subsection-title">Files &amp; Media</h3>
             <div class="icon-grid">
               <div class="icon-tile"><i data-lucide="file"></i><span>file</span></div>
               <div class="icon-tile"><i data-lucide="file-text"></i><span>file-text</span></div>

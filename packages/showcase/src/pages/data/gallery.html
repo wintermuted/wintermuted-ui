@@ -9,7 +9,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Components</span>
-          <h2 class="page-title">Gallery</h2>
+          <h1 class="page-title">Gallery</h1>
           <p class="page-lead">
             Responsive screenshot and thumbnail grids with subtle lift and optional caption overlays.
             This pattern was extracted from CV project screenshots and generalized for product galleries.
@@ -21,7 +21,7 @@
         </header>
         <!-- component-reference-links -->
 
-          <h3>Base Gallery</h3>
+          <h2>Base Gallery</h2>
           <p>
             Use <code>.gallery</code> for the grid and <code>.gallery-item</code> for each tile.
             The component enforces a consistent 16:10 image ratio and token-based surface styling.
@@ -45,7 +45,7 @@
           </div>
         <hr>
 
-          <h3>Caption Overlay</h3>
+          <h2>Caption Overlay</h2>
           <p>
             Add an optional <code>.gallery-item-caption</code> to reveal context on hover.
             Useful for project names, environments, or release tags.
@@ -73,7 +73,7 @@
           </div>
         <hr>
 
-          <h3>Resume-Style Project Entry</h3>
+          <h2>Resume-Style Project Entry</h2>
           <p>
             The CV uses a project entry block with a title/date row, summary text, and a gallery grid of
             <code>&lt;figure&gt;</code> tiles. This variant includes both screenshot figures and a Mermaid
@@ -137,7 +137,7 @@ flowchart LR
           </div>
         <hr>
 
-          <h3 id="media-viewer">Opt-in Media Viewer</h3>
+          <h2 id="media-viewer">Opt-in Media Viewer</h2>
           <p>
             Add <code>.wm-gallery-lightbox-viewer</code> to the existing overlay for SVG previews,
             wrapping header metadata, chevron controls and caption/counter layout. Existing
@@ -148,7 +148,7 @@ flowchart LR
                role="group" aria-labelledby="gallery-preview-title"
                style="position: relative; inset: auto; height: 30rem; max-width: calc(100vw - 3rem); z-index: auto; margin-block: 1rem;">
             <header class="wm-gallery-lightbox-header">
-              <h4 class="wm-gallery-lightbox-title" id="gallery-preview-title">Service architecture</h4>
+              <h3 class="wm-gallery-lightbox-title" id="gallery-preview-title">Service architecture</h3>
               <span class="wm-gallery-lightbox-meta">Jan 2026 - Nov 2026</span>
             </header>
             <button class="wm-gallery-lightbox-close" type="button" aria-label="Close preview (static specimen)" disabled>&times;</button>
@@ -210,7 +210,7 @@ flowchart LR
           </p>
         <hr>
 
-          <h3>Gallery + Lightbox Setup</h3>
+          <h2>Gallery + Lightbox Setup</h2>
           <p>
             Wrap each tile's image in a <code>.gallery-item-trigger</code> button with
             <code>data-lightbox-trigger</code>, and include a single lightbox <code>&lt;dialog&gt;</code>
@@ -311,7 +311,7 @@ dialog.addEventListener('click', (event) =&gt; {
           </div>
         <hr>
 
-          <h3>Paginated Lightbox Setup</h3>
+          <h2>Paginated Lightbox Setup</h2>
           <p>
             For project sets, group triggers with <code>data-lightbox-group</code> so the lightbox can
             page between items with its previous and next buttons or the arrow keys. The counter is a
@@ -418,7 +418,7 @@ dialog.addEventListener('click', (event) =&gt; {
           </div>
         <hr>
 
-          <h3>Placeholder Image Design</h3>
+          <h2>Placeholder Image Design</h2>
           <p>
             Use <code>.gallery-placeholder</code> inside <code>.gallery-item</code> to represent missing
             screenshots without breaking layout rhythm. This keeps spacing and visual weight consistent

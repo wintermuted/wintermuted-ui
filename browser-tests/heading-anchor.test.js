@@ -137,7 +137,7 @@ test("typography showcase ships the real permalink CSS in both themes and narrow
     assert.equal(await outlineLink.getAttribute("href"), "#heading-permalinks");
     await outlineLink.click();
     assert.equal(await page.evaluate(() => location.hash), "#heading-permalinks");
-    assert.equal(await page.locator("#heading-permalinks").evaluate(node => node.tagName), "H3",
+    assert.equal(await page.locator("#heading-permalinks").evaluate(node => node.tagName), "H2",
       "The documented fragment identifies the section title");
     const demo = page.locator("[data-heading-permalink-demo]");
     assert.equal(await demo.locator(".wm-heading-anchor").count(), 3);

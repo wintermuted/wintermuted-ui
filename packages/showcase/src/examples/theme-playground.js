@@ -67,7 +67,7 @@ function render() {
   results.replaceChildren(...contrastPairs.map(pair => {
     const assessment = assessPair(pair, state[theme]);
     const row = element("article");
-    row.append(element("h4", pair.label));
+    row.append(element("h3", pair.label));
     row.append(element("p", `${assessment.ratio.toFixed(2)}:1 - ${assessment.passes ? "Meets" : "Warning: below"} ${assessment.threshold}:1 for ${pair.type === "boundary" ? "meaningful UI boundaries" : `${pair.type} text`}.`));
     const names = element("p");
     names.append(element("code", pair.foreground), document.createTextNode(" against "), element("code", pair.background));

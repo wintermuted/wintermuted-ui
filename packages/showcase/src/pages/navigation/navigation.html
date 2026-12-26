@@ -10,7 +10,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Patterns</span>
-          <h2 class="page-title">Navigation</h2>
+          <h1 class="page-title">Navigation</h1>
           <p class="page-lead">
             Side navigation and in-page anchor patterns. Inline-start active indicators, compact uppercase labels,
             and scroll-linked highlighting.
@@ -22,7 +22,7 @@
         </header>
         <!-- component-reference-links -->
 
-          <h3>Side Navigation — <code>.wm-side-nav</code></h3>
+          <h2>Side Navigation — <code>.wm-side-nav</code></h2>
           <p style="margin-bottom:1rem;">
             Sidebar links with an inline-start active indicator. Applications supply sticky positioning
             and scroll tracking. Use <code>.active</code> or <code>aria-current</code> to mark the current item.
@@ -58,7 +58,7 @@
           </div>
         <hr>
 
-          <h3 id="nested-navigation">Nested section navigation</h3>
+          <h2 id="nested-navigation">Nested section navigation</h2>
           <p>
             Add <code>.wm-side-nav-nested</code> for groups, connectors, subsection labels and
             chevrons. Activate Experience to expand or collapse these examples. The links remain
@@ -94,7 +94,7 @@
               </ul>
             </nav>
           </div>
-          <h4 id="nested-contract">Markup and state</h4>
+          <h3 id="nested-contract">Markup and state</h3>
           <p>
             Place a <code>.wm-side-nav-group</code> anchor immediately before its
             <code>.wm-side-nav-sublist</code>. Set <code>aria-expanded="true"</code> to show
@@ -120,7 +120,7 @@
   &lt;/ul&gt;
 &lt;/nav&gt;</code></pre>
           </div>
-          <h4 id="nested-layout">Placement and application ownership</h4>
+          <h3 id="nested-layout">Placement and application ownership</h3>
           <p>
             Add <code>.wm-side-nav-end</code> on the root list for the opposite-edge
             presentation (right in LTR, left in RTL). It also supports flat lists.
@@ -140,7 +140,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
           </div>
         <hr>
 
-          <h3>Docs Sidebar (this page)</h3>
+          <h2>Docs Sidebar (this page)</h2>
           <p>
             The sidebar you see on the left uses the same left-bar pattern, implemented via
             <code>.docs-nav-link</code> in <code>showcase.css</code>. Token references are identical to
@@ -149,7 +149,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
         <hr>
 
         <!-- Tab Bar -->
-          <h3>Tab Bar — <code>.tab-bar</code> / <code>.tab-btn</code></h3>
+          <h2>Tab Bar — <code>.tab-bar</code> / <code>.tab-btn</code></h2>
           <p style="margin-bottom:1rem;">
             Segmented control for switching between views or sub-sections. Add
             <code>.tab-btn-active</code> to the current tab, which gets an accent bar along its
@@ -183,7 +183,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
         <hr>
 
         <!-- Viewport-fixed controls nav -->
-          <h3>Viewport-Fixed Controls Nav — <code>.floating-nav</code></h3>
+          <h2>Viewport-Fixed Controls Nav — <code>.floating-nav</code></h2>
           <p style="margin-bottom:0.5rem;">
             CV-style utility nav cluster pinned to the viewport corner. Use for theme/view/print
             controls that should remain visible while scrolling.
@@ -218,7 +218,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
         <hr>
 
         <!-- Status Toggle -->
-          <h3>Status Toggle — <code>.status-toggle</code> / <code>.status-toggle-btn</code></h3>
+          <h2>Status Toggle — <code>.status-toggle</code> / <code>.status-toggle-btn</code></h2>
           <p style="margin-bottom:1rem;">
             Pill-shaped filter bar for multi-state status filtering. Each button carries a semantic
             color modifier. The <code>.status-toggle-btn-active</code> class fills with a tonal background
@@ -263,7 +263,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
         <hr>
 
         <!-- Checkbox Filter -->
-          <h3>Checkbox Filter — <code>.checkbox-filter-group</code></h3>
+          <h2>Checkbox Filter — <code>.checkbox-filter-group</code></h2>
           <p style="margin-bottom:0.5rem;">
             Vertical list of labeled checkbox rows used inside sidebar filter panels. Each row is a
             full-width <code>&lt;label&gt;</code> that wraps the checkbox so the entire row is
@@ -308,7 +308,7 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
           </div>
         <hr>
 
-        <h3 id="tabs">Tabs with associated panels</h3>
+        <h2 id="tabs">Tabs with associated panels</h2>
         <p>This is the behavioral counterpart to React Tabs, not just the static tab bar above.
           Use <code>.wm-tabs</code>, <code>.wm-tab-bar</code>, <code>.wm-tab-btn</code> and
           <code>.wm-tab-panel</code> from <code>styles/components/tab-bar.css</code>.

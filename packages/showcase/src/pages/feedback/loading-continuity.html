@@ -7,11 +7,11 @@
     <!-- site:docs-open -->
     <main class="docs-main" style="min-width: 0">
       <header class="page-header wm-card card">
-        <h2 class="page-title">Loading continuity</h2>
+        <h1 class="page-title">Loading continuity</h1>
         <p class="page-lead">Reserve space before the first result. Keep useful content during refresh.</p>
       </header>
         <!-- component-reference-links -->
-      <h3>Skeleton sizing</h3>
+      <h2>Skeleton sizing</h2>
       <p>Use known layout dimensions, not random line widths. Circles require equal width and height.
         Skeleton is decorative, never a progress report. Reduced motion stops its pulse without hiding it.
         Matching the eventual content footprint can reduce movement, but does not guarantee zero layout shift.</p>
@@ -21,11 +21,11 @@
       </div>
       <pre class="code-block" tabindex="0" role="region" aria-label="JSX code sample"><code>&lt;Skeleton width="100%" height="8rem" /&gt;
 &lt;Skeleton width="3rem" height="3rem" shape="circle" animated={false} /&gt;</code></pre>
-      <h3>Initial load, refresh, failure and retry</h3>
+      <h2>Initial load, refresh, failure and retry</h2>
       <p>Complete the initial request, edit a note, then refresh and fail the request. The successful snapshot
         and draft stay mounted and readable. Retry retains them until the next successful response.</p>
       <div id="loading-continuity-root"></div>
-      <h3>Application-owned policy</h3>
+      <h2>Application-owned policy</h2>
       <p>This example uses one LoadStatus for initial loading, refresh or failure, and one RefreshAction for retry.
         Do not wrap it in another live region or use an announcing Spinner as its decorative icon.
         The retained content is not hidden, dimmed or put inside a busy live region. The button's busy state

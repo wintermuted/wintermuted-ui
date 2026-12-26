@@ -28,7 +28,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Overlay</span>
-          <h2 class="page-title">Modal</h2>
+          <h1 class="page-title">Modal</h1>
           <p class="page-lead">
             Dialog overlay for focused tasks. A fixed backdrop dims the page while the modal panel
             captures attention. Includes header, scrollable body, and footer zones.
@@ -44,7 +44,7 @@
           <p>React Dialog requires native modal dialog support. Check
             <a href="./supported-platforms.html">platform requirements and unsupported-feature behavior</a>;
             static overlay styles are not a modal fallback.</p>
-          <h3>Modal Anatomy — <code>.modal-overlay</code> / <code>.modal-panel</code></h3>
+          <h2>Modal Anatomy — <code>.modal-overlay</code> / <code>.modal-panel</code></h2>
           <p style="margin-bottom:0.5rem;">
             The modal consists of a full-viewport overlay and a centered panel. The panel is divided
             into three regions: <code>.modal-header</code>, <code>.modal-body</code>, and
@@ -101,7 +101,7 @@
         <hr>
 
         <!-- Scrollable Body -->
-          <h3>Scrollable Body</h3>
+          <h2>Scrollable Body</h2>
           <p style="margin-bottom:0.5rem;">
             The <code>.modal-body</code> has <code>overflow-y: auto</code> and a max-height of
             <code>60vh</code>, so long content scrolls without the header or footer moving. The panel
@@ -137,7 +137,7 @@
         <hr>
 
         <!-- Accessibility Notes -->
-          <h3>Accessibility</h3>
+          <h2>Accessibility</h2>
           <ul style="line-height:1.8;font-size:0.9rem;">
             <li>Add <code>role="dialog"</code> and <code>aria-modal="true"</code> to <code>.modal-overlay</code>.</li>
             <li>Connect a visible heading via <code>aria-labelledby</code>.</li>
@@ -148,7 +148,7 @@
           </ul>
         <hr>
 
-        <h3 id="dialog">Native Dialog</h3>
+        <h2 id="dialog">Native Dialog</h2>
         <p>React Dialog uses a native dialog in the browser's modal top layer, unlike the legacy overlay above.
           Use <code>.wm-dialog</code>, <code>.wm-dialog-header</code> and <code>.wm-dialog-body</code> from
           <code>styles/components/dialog.css</code>. Open with <code>showModal()</code>, not the open attribute.

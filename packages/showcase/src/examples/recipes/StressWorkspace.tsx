@@ -47,7 +47,7 @@ export function StressWorkspace({ narrow = false, compact = false }: {
       <Button onClick={() => setOpen(true)}>Review workspace</Button>
     </div>
     <p role="status">{rows.length} {rows.length === 1 ? "invoice" : "invoices"} available</p>
-    <InvoiceTable invoices={rows} locale={locale} />
+    <InvoiceTable invoices={rows} locale={locale} label="Workspace invoices" />
     <p role="status">Saved review note: {saved}</p>
     <Dialog open={open} title="Review shared workspace"
       onClose={() => { setEditing(false); setOpen(false); }}>

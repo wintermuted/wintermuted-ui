@@ -9,7 +9,7 @@
       <main class="docs-main">
         <header class="page-header wm-card card">
           <span class="page-kicker">Layout</span>
-          <h2 class="page-title">Two-Column Sidebar Layout — <code>.sidebar-layout</code></h2>
+          <h1 class="page-title">Two-Column Sidebar Layout — <code>.sidebar-layout</code></h1>
           <p class="page-lead">
             Flex row with a fixed 220 px left column (<code>.sidebar-layout-aside</code>) and a
             fluid main panel (<code>.sidebar-layout-main</code>). A right border on the aside acts as
@@ -25,7 +25,7 @@
           Use <code>.sidebar-section-title</code> to label filter or nav groups within the aside.
         </p>
 
-        <h3>Architecture</h3>
+        <h2>Architecture</h2>
         <div class="layout-architecture-card" style="margin-bottom:1rem;">
           <div class="layout-rect-diagram" aria-label="Sidebar workspace architecture">
             <div class="layout-rect-row layout-rect-row-sidebar">
@@ -47,7 +47,7 @@
         <!-- Live demo -->
         <div style="border:1px solid var(--wm-color-border);border-radius:var(--wm-radius-base,8px);overflow:hidden;margin-bottom:1rem;">
           <div class="sidebar-layout" style="padding:1rem;background:var(--wm-color-surface-muted);min-height:160px;">
-            <aside class="sidebar-layout-aside">
+            <div class="sidebar-layout-aside">
               <p class="sidebar-section-title">Filters</p>
               <ul class="wm-side-nav" style="font-size:0.85rem;">
                 <li><a href="#" class="active">All</a></li>
@@ -55,10 +55,10 @@
                 <li><a href="#">Pending</a></li>
                 <li><a href="#">Cancelled</a></li>
               </ul>
-            </aside>
-            <main class="sidebar-layout-main">
+            </div>
+            <div class="sidebar-layout-main">
               <div style="background:var(--wm-color-surface-strong);border-radius:var(--wm-radius-base,8px);height:120px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--wm-color-text-muted);">main content</div>
-            </main>
+            </div>
           </div>
         </div>
 
@@ -83,7 +83,7 @@
 
         <hr>
 
-        <h3>Responsive Behaviour</h3>
+        <h2>Responsive Behaviour</h2>
         <table>
           <thead>
             <tr>

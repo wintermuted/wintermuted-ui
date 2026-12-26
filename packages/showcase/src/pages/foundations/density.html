@@ -18,7 +18,7 @@
         <p>Adjust control heights, table cells, menu targets, and spacing within a subtree.
           Typography, color themes, and surrounding page layout stay unchanged.</p>
       </header>
-      <h3>Try a workspace density</h3>
+      <h2>Try a workspace density</h2>
       <div class="wm-field">
         <label for="density-choice">Example density</label>
         <select id="density-choice" class="wm-select">
@@ -69,7 +69,7 @@
           <div data-density="default"><button class="wm-btn" type="button">Always original spacing</button></div>
         </div>
       </section>
-      <h3>Scope, not scale</h3>
+      <h2>Scope, not scale</h2>
       <p>Set <code>data-density="compact"</code> or <code>data-density="comfortable"</code> on any container.
         A nested preset wins; <code>data-density="default"</code> resets to original component fallbacks.
         The selector above remains outside the scope. Presets work without JavaScript;
@@ -83,7 +83,7 @@
       <p>Use <code>gap: var(--wm-density-gap, var(--wm-space-2))</code> to opt application layouts into density.
         General spacing tokens, fonts, and focus styles are unchanged. Portals need a density attribute
         at their actual DOM mount point. Unclassed native controls and other components are unchanged.</p>
-      <h3>Choose for the input method</h3>
+      <h2>Choose for the input method</h2>
       <p>Compact is for pointer-driven desktop work. Comfortable provides standard controls at least 48px high,
         and menu/toggle/sort actions at least 44px high, at a 16px root font size.
         Explicit small, pill, link, and disclosure variants keep their existing sizes; avoid those for touch-only actions.

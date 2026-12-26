@@ -8,6 +8,7 @@ import { preview } from "vite";
 import { site } from "../../packages/showcase/src/site.config.mjs";
 import { settleAnimations } from "../helpers/animations.js";
 import { axeOptions } from "../helpers/axe.js";
+import { pageStructureContext, pageStructureOptions } from "../helpers/page-structure.js";
 import { externalRequests } from "../helpers/network.js";
 
 // Scanning every page takes minutes on the Vite dev server, so this suite lives outside
@@ -99,15 +100,23 @@ test(
               );
               await page.addScriptTag({ content: axeSource });
               const violations = await page.evaluate(
-                async (options) =>
-                  (await window.axe.run(document, options)).violations.map((rule) => ({
+                async (passes) => {
+                  // axe can't run two scans at once.
+                  const found = [];
+                  for (const [context, options] of passes)
+                    found.push(...(await window.axe.run(context ?? document, options)).violations);
+                  return found.map((rule) => ({
                     rule: rule.id,
                     nodes: rule.nodes.map(
                       (node) =>
                         `${node.target.join(" ")}: ${node.failureSummary.split("\n").slice(1).join(" ").trim()}`,
                     ),
-                  })),
-                axeOptions,
+                  }));
+                },
+                [
+                  [null, axeOptions],
+                  [pageStructureContext, pageStructureOptions],
+                ],
               );
               assert.deepEqual(violations, [], `${file} (${theme}) axe violations`);
             } finally {
