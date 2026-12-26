@@ -91,7 +91,8 @@ buttons in any tab bar, anything focusable in the top-bar nav and the code
 block's Copy button, rather than relying on the browser's ring, which a white
 dark-theme Primary Neutral button hides. Tab
 buttons and Copy draw it inside their edges, because their containers clip
-overflow. `.wm-docs-topbar-nav` scrolls, so it keeps 4px of padding, offset by a
+overflow; that includes tab links in a `.wm-nav` that also has the tab bar
+class, such as a React `Nav` with `className="wm-tab-bar"`. `.wm-docs-topbar-nav` scrolls, so it keeps 4px of padding, offset by a
 negative margin, for its links' outlines; keep that room when overriding its
 padding. Forced colors draw these outlines in system colors.
 
