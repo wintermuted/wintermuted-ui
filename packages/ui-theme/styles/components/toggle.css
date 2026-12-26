@@ -46,7 +46,10 @@
   margin-top: 0.15rem; /* optical alignment with label text */
   background: var(--wm-control-off);
   border-radius: var(--wm-radius-pill);
-  border: 1px solid var(--wm-control-off);
+
+  /* The fill and thumb are below 3:1 on a light page, so the border identifies an unchecked switch
+     (WCAG 1.4.11). The checked and invalid states replace its color. */
+  border: 1px solid var(--wm-color-border-strong);
   transition: background 0.18s ease, border-color 0.18s ease;
 }
 

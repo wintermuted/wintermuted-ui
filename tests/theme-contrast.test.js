@@ -194,3 +194,16 @@ test("input and textarea placeholders use a checked text token", () => {
     );
   }
 });
+
+test("unchecked switch tracks are outlined with a checked boundary token", () => {
+  // An unchecked switch's fill and thumb are below 3:1 on the light page, so its track border
+  // identifies the control (#224).
+  const toggle = readFileSync(join(root, "packages/ui-theme/styles/components/toggle.css"), "utf8");
+  const rule = toggle.match(/\.wm-toggle-track\s*\{([^}]+)\}/);
+  assert.ok(rule, "toggle.css has no .wm-toggle-track rule");
+  const token = /(?<![\w-])border(?:-color)?\s*:[^;]*var\((--wm-[\w-]+)\)/.exec(rule[1])?.[1];
+  assert.ok(
+    Object.hasOwn(boundaryTokens, token),
+    `.wm-toggle-track's border uses ${token}, which is not checked as a boundary`,
+  );
+});

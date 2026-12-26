@@ -145,7 +145,9 @@ The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
 Load tokens and the relevant sheets for modular consumption, plus `field.css`
 when composing labeled hints/errors. No React or new stylesheet entry is required.
 Controls retain native semantics and visible focus/invalid/disabled states;
-toggle and slider transitions respect reduced motion.
+toggle and slider transitions respect reduced motion. An unchecked switch's track
+has a `--wm-color-border-strong` border, which keeps 3:1 against the page in both
+themes (WCAG 1.4.11); its fill and thumb alone don't reach that on a light page.
 
 This package lives in `packages/ui-theme` within the [Wintermuted UI monorepo](https://github.com/wintermuted/wintermuted-ui). New monorepo tags are not directly installable as the theme through a GitHub-source npm dependency; use npm releases or a tarball produced by `npm pack --workspace=@wintermuted/ui-theme`.
 
