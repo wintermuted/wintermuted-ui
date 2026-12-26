@@ -24,3 +24,11 @@
   inset-inline-start: calc(100% + var(--wm-space-2));
   transform: translateY(-50%);
 }
+
+/* A transparent bridge over the gap and the tooltip's border, so the pointer stays inside the anchor
+   on its way to the tooltip, which stays open (WCAG 1.4.13). Symmetric, so it needs no RTL rule. */
+.wm-tooltip-right::before {
+  content: "";
+  position: absolute;
+  inset: -1px calc(-1px - var(--wm-space-2));
+}
