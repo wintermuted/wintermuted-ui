@@ -2,7 +2,7 @@
 
 # Textarea
 
-Documentation: source. Source revision: `609c3a6a987338a985de927d1076ff2a3d07f8a8`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `dcc7cc642f8481863649436e264893b393cdcd55`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -73,9 +73,9 @@ Inherited/delegated types: `React.TextareaHTMLAttributes<HTMLTextAreaElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/609c3a6a987338a985de927d1076ff2a3d07f8a8/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/dcc7cc642f8481863649436e264893b393cdcd55/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/609c3a6a987338a985de927d1076ff2a3d07f8a8/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/dcc7cc642f8481863649436e264893b393cdcd55/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
