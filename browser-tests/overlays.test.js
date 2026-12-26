@@ -1,9 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { engines, launchEngine } from "./helpers/engines.js";
+import { nestedLandmarkAxeOptions } from "./helpers/axe.js";
 
 for (const engine of engines) {
   test(`${engine.name()}: controlled Dialog, nested overlays and native menu dismissal`, { timeout: 120000 }, async t => {
@@ -66,6 +69,7 @@ for (const engine of engines) {
       await page.keyboard.press("Space");
       await dialog.waitFor();
       assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+      assert.equal(await dialog.getByRole("banner").count(), 0, "The title bar isn't a banner landmark");
       const close = dialog.getByRole("button", { name: "Close dialog", exact: true }).first();
       assert.equal(await focused(close), true, "StrictMode retains native initial focus");
       for (const key of ["Tab", "Shift+Tab"]) {
@@ -135,6 +139,17 @@ for (const engine of engines) {
       await dialog.waitFor({ state: "hidden" });
       assert.equal(await focused(opener), true, "Unmount restores focus");
       assert.equal(await page.locator(":modal, :popover-open").count(), 0);
+
+      const flags = page.getByRole("dialog", { name: "Feature flags", exact: true });
+      await page.getByRole("button", { name: "Feature flags", exact: true }).click();
+      await flags.waitFor();
+      assert.equal(await flags.getByRole("banner").count(), 0);
+      await page.addScriptTag({ content: await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8") });
+      const landmarks = await page.evaluate(async options => (await window.axe.run(document, options)).violations
+        .map(({ id, nodes }) => `${id}: ${nodes.map(node => node.target.join(" ")).join(", ")}`), nestedLandmarkAxeOptions);
+      assert.deepEqual(landmarks, [], "A dialog in the page footer adds no nested landmark");
+      await page.keyboard.press("Escape");
+      await flags.waitFor({ state: "hidden" });
       assert.deepEqual(errors, []);
     } finally {
       await browser?.close();

@@ -76,13 +76,14 @@ export function Dialog({ open, onClose, title, titleId, closeAction, closeLabel,
       if (internalCloses.current > 0) internalCloses.current -= 1;
       else if (open) onClose();
     }}>
-    <header className="wm-dialog-header"><h3 id={resolvedTitleId}>{title}</h3>
+    {/* A div, not a header: outside sectioning content a header is a banner landmark. */}
+    <div className="wm-dialog-header"><h3 id={resolvedTitleId}>{title}</h3>
       {closeAction === undefined
         ? <Button variant="ghost" onClick={onClose} aria-label={closeLabel === undefined ? "Close dialog" : undefined}>
           {closeLabel ?? "Close"}
         </Button>
         : closeAction}
-    </header>
+    </div>
     <div {...bodyProps} className={cx("wm-dialog-body", bodyProps?.className)}>{children}</div>
   </dialog>;
 }

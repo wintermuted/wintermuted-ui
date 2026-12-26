@@ -58,18 +58,18 @@
           <div class="modal-demo-wrap">
             <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-demo-title">
               <div class="modal-panel">
-                <header class="modal-header">
+                <div class="modal-header">
                   <h3 id="modal-demo-title">Cancel Subscription</h3>
                   <button class="btn btn-ghost btn-sm modal-close" type="button" aria-label="Close">✕</button>
-                </header>
+                </div>
                 <div class="modal-body">
                   <p>Are you sure you want to cancel <strong>Netflix</strong>? This action cannot be undone from within this app.</p>
                   <p style="margin-top:0.5rem;">Visit the provider's website to complete cancellation.</p>
                 </div>
-                <footer class="modal-footer">
+                <div class="modal-footer">
                   <button class="btn btn-ghost btn-sm" type="button">Keep subscription</button>
                   <a class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Go to Netflix.com</a>
-                </footer>
+                </div>
               </div>
             </div>
           </div>
@@ -79,21 +79,21 @@
 &lt;div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"&gt;
   &lt;div class="modal-panel"&gt;
 
-    &lt;header class="modal-header"&gt;
+    &lt;div class="modal-header"&gt;
       &lt;h3 id="modal-title"&gt;Cancel Subscription&lt;/h3&gt;
       &lt;button class="btn btn-ghost btn-sm modal-close" type="button" aria-label="Close"&gt;&amp;#x2715;&lt;/button&gt;
-    &lt;/header&gt;
+    &lt;/div&gt;
 
     &lt;div class="modal-body"&gt;
       &lt;p&gt;Are you sure you want to cancel &lt;strong&gt;Netflix&lt;/strong&gt;?&lt;/p&gt;
     &lt;/div&gt;
 
-    &lt;footer class="modal-footer"&gt;
+    &lt;div class="modal-footer"&gt;
       &lt;button class="btn btn-ghost btn-sm" type="button"&gt;Keep subscription&lt;/button&gt;
       &lt;a class="btn btn-primary btn-sm" href="https://netflix.com" target="_blank" rel="noopener noreferrer"&gt;
         Go to Netflix.com
       &lt;/a&gt;
-    &lt;/footer&gt;
+    &lt;/div&gt;
 
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -110,10 +110,10 @@
           <div class="modal-demo-wrap" style="min-height:320px;">
             <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-scroll-title">
               <div class="modal-panel" style="width:340px;">
-                <header class="modal-header">
+                <div class="modal-header">
                   <h3 id="modal-scroll-title">Detected Subscriptions</h3>
                   <button class="btn btn-ghost btn-sm" type="button" aria-label="Close">✕</button>
-                </header>
+                </div>
                 <div class="modal-body" style="max-height:140px;" tabindex="0" role="region" aria-labelledby="modal-scroll-title">
                   <p>Netflix — $18.99/mo</p>
                   <p style="margin-top:0.5rem;">Spotify — $10.99/mo</p>
@@ -122,9 +122,9 @@
                   <p style="margin-top:0.5rem;">Hulu — $17.99/mo</p>
                   <p style="margin-top:0.5rem;">YouTube Premium — $13.99/mo</p>
                 </div>
-                <footer class="modal-footer">
+                <div class="modal-footer">
                   <button class="btn btn-secondary btn-sm" type="button">Close</button>
-                </footer>
+                </div>
               </div>
             </div>
           </div>
@@ -157,10 +157,10 @@
         <div id="dialog-example" class="component-demo" data-demo="dialog">
           <button class="wm-btn wm-btn-secondary" type="button" data-open-dialog>Open document dialog</button>
           <dialog class="wm-dialog" aria-labelledby="native-dialog-title" tabindex="-1">
-            <header class="wm-dialog-header">
+            <div class="wm-dialog-header">
               <h3 id="native-dialog-title">Edit document</h3>
               <button class="wm-btn wm-btn-ghost" type="button" data-close-dialog aria-label="Close document dialog">Close</button>
-            </header>
+            </div>
             <div class="wm-dialog-body">
               <label for="dialog-name">Document title</label>
               <input id="dialog-name" class="wm-input" value="Installation guide" />
