@@ -20,9 +20,12 @@
  *   </div>
  * ─────────────────────────────────────────────────────────────────────────── */
 
+/* Buttons wrap onto rows when they don't fit. A line under each button, in the 1px row gap, divides
+ * the rows (and vertical buttons); the group clips the last row's. */
 .wm-toggle-group {
   display: inline-flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  row-gap: 1px;
   border: 1px solid var(--wm-color-border);
   border-radius: var(--wm-radius-xs);
   overflow: hidden;
@@ -44,6 +47,7 @@
 /* ── Button ──────────────────────────────────────────────────────────────── */
 
 .wm-toggle-group-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--wm-density-gap, 0.5rem);
@@ -62,6 +66,13 @@
 
 .wm-toggle-group-btn:last-child {
   border-inline-end: none;
+}
+
+.wm-toggle-group-btn::after {
+  content: "";
+  position: absolute;
+  inset: 100% -1px auto;
+  border-top: 1px solid var(--wm-color-border);
 }
 
 .wm-toggle-group-btn:hover {
@@ -97,18 +108,15 @@
   border-radius: var(--wm-radius-xs);
 }
 
-/* In vertical layout replace inline border with bottom border */
+.wm-toggle-group-swatches .wm-toggle-group-btn::after {
+  content: none;
+}
+
 .wm-toggle-group-vertical .wm-toggle-group-btn {
   border-inline-end: none;
-  border-bottom: 1px solid var(--wm-color-border);
 }
 
-.wm-toggle-group-vertical .wm-toggle-group-btn:last-child {
-  border-bottom: none;
-}
-
-.wm-toggle-group-swatches.wm-toggle-group-vertical .wm-toggle-group-btn,
-.wm-toggle-group-swatches.wm-toggle-group-vertical .wm-toggle-group-btn:last-child {
+.wm-toggle-group-swatches.wm-toggle-group-vertical .wm-toggle-group-btn {
   border: 1px solid var(--wm-color-border);
 }
 
@@ -130,10 +138,10 @@
   background: color-mix(in srgb, var(--wm-color-accent-soft) 75%, var(--wm-color-accent-border));
 }
 
-/* Vertical active border */
-.wm-toggle-group-vertical .wm-toggle-group-btn-active,
-.wm-toggle-group-vertical .wm-toggle-group-btn[aria-pressed="true"] {
-  border-bottom-color: var(--wm-color-accent-border);
+/* Vertical active divider */
+.wm-toggle-group-vertical .wm-toggle-group-btn-active::after,
+.wm-toggle-group-vertical .wm-toggle-group-btn[aria-pressed="true"]::after {
+  border-top-color: var(--wm-color-accent-border);
 }
 
 /* ── Color swatch variant ────────────────────────────────────────────────── */
@@ -158,7 +166,6 @@
 
 .wm-toggle-group-swatches {
   gap: var(--wm-density-gap, 0.5rem);
-  flex-wrap: wrap;
   border: none;
   overflow: visible;
 }

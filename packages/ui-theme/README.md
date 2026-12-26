@@ -99,6 +99,9 @@ Context-free React controls reuse the existing `toggle-group.css`, `stat-card.cs
 `checkbox-filter.css`, `table.css`, `toast.css`, `button.css` and `tooltip.css`.
 Additive treatments are `.wm-toggle-group-outline`, `.wm-stat-card-compact` and
 `.wm-tooltip-right`; existing defaults and legacy aliases remain intact.
+Horizontal toggle groups wrap their buttons onto rows, divided by a line, when
+they don't fit, so long or translated labels aren't cut off or pushed past the
+window. A row that doesn't fill the group leaves the rest of it empty.
 `.wm-tooltip-right` sits a small gap from its trigger and covers that gap with a
 transparent bridge, so the pointer can move onto the tooltip without leaving the
 anchor (WCAG 1.4.13). Keep the tooltip inside `.wm-tooltip-anchor`, hide it on the

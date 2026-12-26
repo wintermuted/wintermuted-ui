@@ -17,6 +17,16 @@ const textBoxes = [
   ".wm-card-header", ".wm-card-footer",
 ].join(", ");
 
+// Toggle groups wrap their buttons onto rows, so the group's clipping never cuts one off (#257).
+async function togglesFit(page, label) {
+  const cut = await page.locator(".wm-toggle-group-btn").evaluateAll(nodes => nodes.filter(node => {
+    const button = node.getBoundingClientRect();
+    const group = node.parentElement.getBoundingClientRect();
+    return button.left < group.left - 0.5 || button.right > group.right + 0.5;
+  }).map(node => node.textContent));
+  assert.deepEqual(cut, [], `${label} toggle buttons are cut off`);
+}
+
 async function overflow(page) {
   return page.evaluate(selector => {
     const boxes = [...document.querySelectorAll(selector)]
@@ -58,6 +68,14 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
     const base = `http://127.0.0.1:${server.httpServer.address().port}/browser-tests/fixtures/i18n.html`;
     const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
+    // English labels can be too long for 320px as well (#257).
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(base);
+    await page.locator(".wm-toast").waitFor();
+    const english = await overflow(page);
+    assert.ok(english.page <= 0, `en 320px page scrolls sideways by ${english.page}px`);
+    await togglesFit(page, "en 320px");
+
     for (const [query, direction] of [["lng=en-XA", "ltr"], ["lng=en-Arab", "rtl"], ["lng=en-XA&dir=rtl", "rtl"]]) {
       const rtl = direction === "rtl";
       await page.goto(`${base}?${query}`);
@@ -70,6 +88,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
         assert.ok(result.checked >= 20, `Only ${result.checked} text boxes were checked`);
         assert.ok(result.page <= 0, `${query} ${width}px page scrolls sideways by ${result.page}px`);
         assert.deepEqual(result.spilled, [], `${query} ${width}px text spills out of its box`);
+        await togglesFit(page, `${query} ${width}px`);
       }
       // WCAG 1.4.12 text spacing widens every word, and a card clips what doesn't fit, so its header
       // and footer must still wrap their actions at 320px (#240).

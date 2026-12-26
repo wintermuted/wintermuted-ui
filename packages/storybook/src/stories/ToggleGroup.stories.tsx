@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import { ToggleGroup, type ToggleGroupProps } from "@wintermuted/ui-react";
 
 type ToggleArgs = ToggleGroupProps<string>;
@@ -52,4 +52,24 @@ export const Swatches: Story = {
 export const RightToLeft: Story = {
   decorators: [Story => <div dir="rtl"><Story /></div>],
   parameters: { docs: { description: { story: "Segment dividers follow inherited direction. Tab moves between enabled native buttons; Space/Enter selects. Windows forced-colors keeps selected underline, focus and disabled text visible." } } },
+};
+
+export const Wrapping: Story = {
+  args: {
+    label: "Display mode", value: "summary",
+    options: [
+      { value: "summary", label: "Summary" }, { value: "unavailable", label: "Unavailable" },
+      { value: "details", label: "Details" }, { value: "archived", label: "Archived" },
+    ],
+  },
+  decorators: [Story => <div style={{ maxWidth: 240 }}><Story /></div>],
+  parameters: { docs: { description: { story: "Buttons that don't fit wrap onto rows, divided by a line, so long or translated labels aren't cut off." } } },
+  play: async ({ canvas }) => {
+    const group = canvas.getByRole("group", { name: "Display mode" }).getBoundingClientRect();
+    for (const button of canvas.getAllByRole("button")) {
+      const { left, right } = button.getBoundingClientRect();
+      await expect(left).toBeGreaterThanOrEqual(group.left - 0.5);
+      await expect(right).toBeLessThanOrEqual(group.right + 0.5);
+    }
+  },
 };

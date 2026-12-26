@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   ActionDisclosure, Breadcrumbs, Button, Card, CardBody, CardFooter, CardHeader, Dialog, FacetFilter,
   LanguageSelector, Menu, NumberStepper, Pagination, RankedBarList, Spinner, Table, ThemeProvider,
-  ThemeSelect, Toast,
+  ThemeSelect, Toast, ToggleGroup,
 } from "@wintermuted/ui-react";
 import "@wintermuted/ui-theme/index.css";
 import { installPseudoFormats, pseudoLocalize, PSEUDO_LOCALES, type PseudoLocale } from "../helpers/pseudo-locale.ts";
@@ -79,6 +79,16 @@ function Example() {
       { id: "north", label: t("Northern regional transit planning"), value: 120, valueLabel: t("120 visits") },
       { id: "south", label: t("Southern library catalog"), value: 45, valueLabel: t("45 visits") },
     ]} />
+    {/* At 320px the first toggle group, stretched to the column, cut off its last button even in English,
+        and the second, as wide as its buttons, pushed the page sideways in en-XA (#257). */}
+    <ToggleGroup label={t("Display mode")} value="summary" onChange={() => {}} options={[
+      { value: "summary", label: t("Summary") }, { value: "unavailable", label: t("Unavailable") },
+      { value: "details", label: t("Details") }, { value: "archived", label: t("Archived") }]} />
+    <div>
+      <ToggleGroup label={t("Documents")} appearance="outline" value="returns" onChange={() => {}} options={[
+        { value: "orders", label: t("Orders") }, { value: "returns", label: t("Returns") },
+        { value: "drafts", label: t("Drafts") }, { value: "archived", label: t("Archived") }]} />
+    </div>
     <Table responsive regionLabel={t("Project table")}>
       <caption>{t("Projects")}</caption>
       <thead><tr><th scope="col">{t("Project name")}</th><th scope="col">{t("Last updated")}</th></tr></thead>
