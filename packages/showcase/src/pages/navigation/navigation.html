@@ -159,25 +159,32 @@ document.querySelectorAll("[data-nested-nav-demo] a[aria-expanded]").forEach(lin
           <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:0.75rem;">
             Source: <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/tab-bar.css">styles/components/tab-bar.css</a>
           </p>
-          <div class="tab-bar" role="tablist" style="margin-bottom:1rem;">
-            <button class="tab-btn tab-btn-active" role="tab" aria-selected="true" type="button">
+          <p style="margin-bottom:1rem;">
+            <code>.tab-bar</code> and <code>.tab-btn</code> are legacy aliases of <code>.wm-tab-bar</code> and
+            <code>.wm-tab-btn</code>, and they only style. On plain buttons that switch a view, name the group
+            and mark the current button with <code>aria-current="true"</code>. Tab roles promise arrow keys and
+            linked panels, so use them only with the behavior in
+            <a href="#tabs">Tabs with associated panels</a>.
+          </p>
+          <div class="tab-bar" role="group" aria-label="Order views" style="margin-bottom:1rem;">
+            <button class="tab-btn tab-btn-active" type="button" aria-current="true">
               Active <span class="tab-count">12</span>
             </button>
-            <button class="tab-btn" role="tab" aria-selected="false" type="button">
+            <button class="tab-btn" type="button">
               Pending <span class="tab-count">3</span>
             </button>
-            <button class="tab-btn" role="tab" aria-selected="false" type="button">
+            <button class="tab-btn" type="button">
               Archived
             </button>
           </div>
           <div class="code-sample" data-lang="html">
             <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="tab-bar" role="tablist"&gt;
-  &lt;button class="tab-btn tab-btn-active" role="tab" aria-selected="true"&gt;
+            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="tab-bar" role="group" aria-label="Order views"&gt;
+  &lt;button class="tab-btn tab-btn-active" type="button" aria-current="true"&gt;
     Active &lt;span class="tab-count"&gt;12&lt;/span&gt;
   &lt;/button&gt;
-  &lt;button class="tab-btn" role="tab" aria-selected="false"&gt;Pending&lt;/button&gt;
-  &lt;button class="tab-btn" role="tab" aria-selected="false"&gt;Archived&lt;/button&gt;
+  &lt;button class="tab-btn" type="button"&gt;Pending&lt;/button&gt;
+  &lt;button class="tab-btn" type="button"&gt;Archived&lt;/button&gt;
 &lt;/div&gt;</code></pre>
           </div>
         <hr>
