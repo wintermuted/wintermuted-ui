@@ -17,7 +17,7 @@
   <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
   <script type="module" crossorigin src="./assets/jsx-runtime-C3cWAN_r.js"></script>
   <script type="module" crossorigin src="./assets/client-CtRO7now.js"></script>
-  <script type="module" crossorigin src="./assets/component-reference--0Y3ii4V.js"></script>
+  <script type="module" crossorigin src="./assets/component-reference-Drx13YUr.js"></script>
   <script type="module" crossorigin src="./assets/prism-3fHGzMtr.js"></script>
   <script type="module" crossorigin src="./assets/runtime-integrations-B9DzJs8U.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
@@ -121,13 +121,16 @@ import &quot;@wintermuted/ui-theme/styles/components/accordion.css&quot;;</code>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
 import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from &quot;@wintermuted/ui-react&quot;;
 
-/** Shows the disclosure components, with actions that count recorded reviews. */
+/**
+ * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
+ * live region outside the collapsible panel, so it&#39;s announced even when the panel is closed.
+ */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
   return &lt;&gt;
     &lt;Accordion title=&quot;Project details&quot;&gt;&lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;&lt;/Accordion&gt;
     &lt;ActionDisclosure title=&quot;Review checklist&quot; action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions(value =&gt; value + 1) }}&gt;
-      &lt;p&gt;Recorded reviews: {actions}&lt;/p&gt;
+      &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
     &lt;/ActionDisclosure&gt;
     &lt;Tabs label=&quot;Project views&quot; items={[
       { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
@@ -136,6 +139,7 @@ export default function DisclosureExample() {
     &lt;Menu label=&quot;Project actions&quot; items={[{ id: &quot;record&quot;, label: &quot;Record review&quot;, onSelect: () =&gt; setActions(value =&gt; value + 1) }]} /&gt;
     &lt;Tooltip text=&quot;Records one local review&quot;&gt;&lt;Button onClick={() =&gt; setActions(value =&gt; value + 1)}&gt;Record review&lt;/Button&gt;&lt;/Tooltip&gt;
     &lt;Popover label=&quot;Edit project note&quot;&gt;&lt;FieldGroup label=&quot;Note&quot;&gt;&lt;Input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/FieldGroup&gt;&lt;/Popover&gt;
+    &lt;p&gt;&lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;&lt;/p&gt;
   &lt;/&gt;;
 }</code></pre>
 <p><a href="accordion.html">Accordion HTML/CSS anatomy and examples</a></p></section>
@@ -146,8 +150,8 @@ export default function DisclosureExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.DetailsHTMLAttributes&lt;HTMLDetailsElement&gt;, &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/b6de49d3af504edf2394e8a403057240f3ab87ea/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/b6de49d3af504edf2394e8a403057240f3ab87ea/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/ea6a46c7a30ee37f11a608a8d4182387c76ed73c/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/ea6a46c7a30ee37f11a608a8d4182387c76ed73c/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-accordion-reference-4"><h4 id="react-accordion-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-accordion-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use native className/style and details open state with accordion.css. Keep summary focus visible and expanded/collapsed content understandable.</p></section>
 <section id="react-accordion-reference-5"><h4 id="react-accordion-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-accordion-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>
