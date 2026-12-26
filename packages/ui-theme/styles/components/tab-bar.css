@@ -52,10 +52,9 @@
 }
 
 /* Inset, because the bar hides overflow to clip its buttons to its rounded border.
-   The .wm-tabs selector keeps Tabs above page-level :focus-visible rules, which would move it outside its scrolling bar. */
-.tab-btn:focus-visible,
-.wm-tab-btn:focus-visible,
-.wm-tabs .wm-tab-btn:focus-visible {
+   The bar selectors raise every tab to 0,3,0, above .wm-nav a (a Nav styled as a tab bar) and
+   page-level :focus-visible rules, which would move the outline outside the bar. */
+:is(.tab-btn, .wm-tab-btn, .tab-bar .tab-btn, .wm-tab-bar .wm-tab-btn):focus-visible {
   outline: 2px solid var(--wm-color-accent);
   outline-offset: -2px;
 }
