@@ -2,7 +2,7 @@
 
 # ToggleGroup
 
-Documentation: source. Source revision: `c84be4a036919a457f33608e365f27766d272081`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `bba3179f3359e9ab023eced07c7ddef356e8e3fd`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -89,9 +89,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/c84be4a036919a457f33608e365f27766d272081/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/bba3179f3359e9ab023eced07c7ddef356e8e3fd/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/c84be4a036919a457f33608e365f27766d272081/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/bba3179f3359e9ab023eced07c7ddef356e8e3fd/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
