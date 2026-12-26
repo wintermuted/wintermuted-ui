@@ -5,6 +5,21 @@ import { chromium } from "playwright";
 import { createServer, preview } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
+
+// WCAG 1.1.1: each rendered diagram names itself and describes its flow from accTitle and accDescr (#227).
+async function assertDiagramsDescribed(page, file, count) {
+  await page.waitForFunction(count => document.querySelectorAll(".mermaid svg").length === count, count);
+  const diagrams = await page.locator(".mermaid svg").evaluateAll(svgs => svgs.map(svg => {
+    const text = attribute => (svg.getAttribute(attribute) || "").split(/\s+/).filter(Boolean)
+      .map(id => document.getElementById(id)?.textContent.trim() || "").join(" ").trim();
+    return { name: text("aria-labelledby"), description: text("aria-describedby") };
+  }));
+  for (const [index, { name, description }] of diagrams.entries()) {
+    assert.ok(name, `${file} diagram ${index + 1} has a name`);
+    assert.ok(description.split(/\s+/).length >= 8, `${file} diagram ${index + 1} describes its flow: "${description}"`);
+  }
+}
+
 test("showcase uses real local runtime adapters and rerenders after appearance changes", { timeout: 120000 }, async () => {
   const built = process.env.WM_RUNTIME_BUILT_SITE === "true";
   const options = {
@@ -53,6 +68,7 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
     }
     await page.goto(`${base}mermaid.html`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".mermaid svg");
+    await assertDiagramsDescribed(page, "mermaid.html", 2);
     const first = await page.locator(".mermaid svg").first().getAttribute("id");
     await page.getByRole("button", { name: "Appearance: Dark", exact: true }).click();
     await page.getByRole("menuitemradio", { name: "Light", exact: true }).click();
@@ -68,6 +84,9 @@ test("showcase uses real local runtime adapters and rerenders after appearance c
       return svg && svg.id !== id;
     }, architectureId);
     assert.equal(await page.locator("[data-runtime-error]").count(), 0);
+    await assertDiagramsDescribed(page, "architecture.html", 2);
+    await page.goto(`${base}gallery.html`, { waitUntil: "domcontentloaded" });
+    await assertDiagramsDescribed(page, "gallery.html", 1);
     await page.goto(`${base}react-runtimes.html`, { waitUntil: "domcontentloaded" });
     await page.getByRole("img", { name: "Package pipeline", exact: true }).waitFor();
     assert.equal(await page.getByRole("img", { name: "Daylight", exact: true }).count(), 1);
