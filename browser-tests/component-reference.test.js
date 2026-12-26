@@ -162,6 +162,16 @@ test("all unified references render canonical APIs, working compositions and dep
         await tab.focus();
         await page.keyboard.press("ArrowRight");
         assert.equal(await page.getByRole("tab", { name: "Activity", exact: true }).getAttribute("aria-selected"), "true");
+        // The count is a polite live region before it changes, and stays outside the panel, so recording a
+        // review from the menu or tooltip button is announced with the checklist collapsed.
+        const example = page.locator('[data-reference-example="DisclosureExample"]');
+        const count = example.locator('output[aria-live="polite"]');
+        assert.equal(await count.textContent(), "Recorded reviews: 0");
+        await example.getByRole("button", { name: "Review checklist", exact: true }).click();
+        assert.equal(await count.isVisible(), true);
+        await example.getByRole("button", { name: "Record review", exact: true }).last().click();
+        assert.equal(await count.textContent(), "Recorded reviews: 1");
+        await example.getByRole("button", { name: "Review checklist", exact: true }).click();
       } else if (entry.reference.example === "FeedbackExample") {
         await page.getByRole("button", { name: "Show saved notice", exact: true }).click();
         await page.getByRole("button", { name: "Dismiss saved notice", exact: true }).click();
