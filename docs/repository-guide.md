@@ -313,9 +313,8 @@ animations to settle, stubs external requests, and fails on any violation.
 Standalone previews have no theme runtime, so the scan sets their `data-theme`.
 A second pass on each page runs axe's page-structure rules from
 `browser-tests/helpers/page-structure.js`, which are best practice rather than WCAG tags: `page-has-heading-one`, `heading-order`,
-`landmark-one-main`, `landmark-no-duplicate-main` and `landmark-unique`. Its one
-exclusion is the section heading after an embedded `PageHeader` demo, because
-`PageHeader` always renders an `h1` (#270). `tests/showcase-page-structure.test.js`
+`landmark-one-main`, `landmark-no-duplicate-main` and `landmark-unique`, with no
+exclusions. `tests/showcase-page-structure.test.js`
 checks the same structure in the authored pages without a browser.
 The scan runs at one width; code samples overflow at narrower widths too, so
 `tests/showcase.test.js` also requires every authored `<pre>` to be a focusable,

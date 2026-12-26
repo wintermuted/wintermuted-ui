@@ -772,8 +772,13 @@ export interface LanguageSelectorProps {
 
 /** Props for `PageHeader`. */
 export interface PageHeaderProps {
-  /** The page title, shown as the `h1`. */
+  /** The page title, shown as a heading at `headingLevel`. */
   title: string;
+  /**
+   * The title's heading level, from `h1` to `h6`. Defaults to `1`. Use a lower level when the header
+   * sits inside content that already has an `h1`, such as a dialog or an embedded example.
+   */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   /** A short line shown above the title, such as the section name. */
   eyebrow?: string;
   /** Text shown under the title. */

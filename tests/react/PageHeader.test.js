@@ -19,3 +19,11 @@ test("PageHeader preserves supplied content and class slots, including zero-valu
   assert.equal(screen.queryByText("Library"), null);
   assert.equal(screen.getAllByText("0").length, 2);
 });
+
+test("PageHeader renders its title at the requested heading level", () => {
+  render(h(PageHeader, { title: "Project documentation", headingLevel: 2, classNames: { title: "title" } }));
+  const heading = screen.getByRole("heading", { level: 2, name: "Project documentation" });
+  assert.equal(heading.tagName, "H2");
+  assert.ok(heading.parentElement.classList.contains("title"));
+  assert.equal(screen.queryByRole("heading", { level: 1 }), null);
+});

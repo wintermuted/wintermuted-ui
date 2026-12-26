@@ -45,7 +45,7 @@ In December 2026, a session went through the manual checklist on all 122 showcas
 
 ## Known limitations
 
-- **Pages that demonstrate the page header have a second top-level heading.** The page header component always renders its title as a top-level heading, so on showcase pages that embed it as a demo, screen reader users who move by heading meet a second one, and the levels after it skip. It fails WCAG 1.3.1 Info and Relationships. [#270](https://github.com/wintermuted/wintermuted-ui/issues/270)
+None known.
 
 ## Tested with
 

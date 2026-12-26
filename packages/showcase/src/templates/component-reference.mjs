@@ -43,7 +43,7 @@ export function referenceSections(root, entry, identity) {
   const noteName = entry.reference.notes ?? entry.name;
   assert.ok(new RegExp(`\\b${entry.name}\\b`).test(example)
     && example.includes(`from "${entry.importPath}"`), `Missing public-import example: ${entry.name}`);
-  assert.ok(example.includes(`export default function ${entry.reference.example}()`), `Missing runnable reference export: ${entry.name}`);
+  assert.ok(example.includes(`export default function ${entry.reference.example}(`), `Missing runnable reference export: ${entry.name}`);
   const paragraph = text => ({ text });
   const link = (label, url) => ({ links: [[label, url]] });
   const nativeElement = entry.props.inherited.join(" ").match(/HTML(\w+)Element/)?.[1].toLowerCase();

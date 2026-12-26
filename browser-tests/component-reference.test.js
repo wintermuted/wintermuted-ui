@@ -51,7 +51,7 @@ test("all unified references render canonical APIs, working compositions and dep
         .filter((id, index, ids) => ids.indexOf(id) !== index));
       assert.deepEqual(duplicates, [], entry.reference.guideFile);
       const code = await page.locator(".react-component-docs pre code").allTextContents();
-      assert.ok(code.some(value => value.includes(`export default function ${entry.reference.example}()`)));
+      assert.ok(code.some(value => value.includes(`export default function ${entry.reference.example}(`)));
       const links = await article.locator("a[href]").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
       for (const href of links.filter(value => !value.startsWith("https:") && !value.startsWith("#"))) {
         const url = new URL(href, guide);

@@ -15,11 +15,11 @@
       <h2 id="page-header">PageHeader</h2>
       <p>Use <code>.wm-view-header.wm-page-header</code> and the title/action slots from
         <code>styles/components/view-header.css</code>. The heading, description, optional icon and actions are caller-owned.
-        Use an h1 for the actual page title; the embedded example uses h2 to preserve this document's hierarchy.</p>
+        Use an h1 for the actual page title, or any level that fits the outline: the title keeps its style at every level, and the embedded example uses h3, one below this section. In React, set <code>PageHeader</code>'s <code>headingLevel</code>.</p>
       <div id="page-header-example" class="component-demo" data-demo="static">
         <header class="wm-view-header wm-page-header">
           <div>
-            <div class="wm-page-header-title"><h2>Document library</h2></div>
+            <div class="wm-page-header-title"><h3>Document library</h3></div>
             <p>Guides and reference material for your workspace.</p>
           </div>
           <div class="wm-page-header-action"><a class="wm-btn wm-btn-secondary" href="./installation.html">Installation guide</a></div>
