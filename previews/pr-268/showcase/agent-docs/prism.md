@@ -7,11 +7,11 @@ CSS, document scanning, event listeners or network requests on package import.
 Generic code-block layout and typography remain in `@wintermuted/ui-theme`.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/36a5f3f1509563224a5907d4c0f8947c1e2c61fa/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/e1b15ed734b099db617b7a76cf3818f1046f40be/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this adapter for explicit highlighting or direct grammar control. In a
 React tree, prefer the separately installed
-[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/36a5f3f1509563224a5907d4c0f8947c1e2c61fa/packages/ui-react-prism/README.md),
+[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/e1b15ed734b099db617b7a76cf3818f1046f40be/packages/ui-react-prism/README.md),
 which owns initialization and prop updates. Do not batch-highlight its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
