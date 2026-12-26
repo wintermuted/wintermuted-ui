@@ -17,11 +17,14 @@
 
 /**
  * .card-header — Title / action row at the top of the card.
- * Sits above .card-body with a bottom border separator.
+ * Sits above .card-body with a bottom border separator. The header and footer
+ * wrap, so actions that don't fit beside a long title move to the next line
+ * instead of being cut off by the card.
  */
 .card-header,
 .wm-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -36,6 +39,7 @@
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /**
@@ -63,6 +67,7 @@
 .card-footer,
 .wm-card-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;

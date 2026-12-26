@@ -10,9 +10,11 @@ import { expectPseudoLocalized } from "./helpers/pseudo-locale-page.ts";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 // Text-bearing boxes that must grow or wrap rather than let pseudo-localized text spill out.
+// Card headers and footers clip what doesn't fit, so they must wrap their actions (#240).
 const textBoxes = [
   "button", "summary", "label", ".wm-toast", ".wm-ranked-item-header", ".wm-checkbox-filter-label",
   ".wm-breadcrumbs li", ".wm-dialog-header", ".wm-action-disclosure-header", ".wm-stepper",
+  ".wm-card-header", ".wm-card-footer",
 ].join(", ");
 
 async function overflow(page) {
@@ -69,6 +71,15 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
         assert.ok(result.page <= 0, `${query} ${width}px page scrolls sideways by ${result.page}px`);
         assert.deepEqual(result.spilled, [], `${query} ${width}px text spills out of its box`);
       }
+      // WCAG 1.4.12 text spacing widens every word, and a card clips what doesn't fit, so its header
+      // and footer must still wrap their actions at 320px (#240).
+      const spacing = await page.addStyleTag({ content: `* { line-height: 1.5 !important;
+        letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }` });
+      assert.deepEqual(await page.locator(".wm-card-header, .wm-card-footer").evaluateAll(nodes => nodes
+        .filter(node => node.scrollWidth > node.clientWidth + 1)
+        .map(node => `${node.className}: ${node.scrollWidth - node.clientWidth}px`)), [],
+      `${query} 320px card content is cut off with text spacing`);
+      await spacing.evaluate(node => node.remove());
       await page.setViewportSize({ width: 1280, height: 900 });
 
       const toast = await box(page.locator(".wm-toast"));

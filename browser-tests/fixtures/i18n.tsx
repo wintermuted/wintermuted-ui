@@ -1,8 +1,9 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ActionDisclosure, Breadcrumbs, Button, Dialog, FacetFilter, LanguageSelector, Menu, NumberStepper,
-  Pagination, RankedBarList, Spinner, Table, ThemeProvider, ThemeSelect, Toast,
+  ActionDisclosure, Breadcrumbs, Button, Card, CardBody, CardFooter, CardHeader, Dialog, FacetFilter,
+  LanguageSelector, Menu, NumberStepper, Pagination, RankedBarList, Spinner, Table, ThemeProvider,
+  ThemeSelect, Toast,
 } from "@wintermuted/ui-react";
 import "@wintermuted/ui-theme/index.css";
 import { installPseudoFormats, pseudoLocalize, PSEUDO_LOCALES, type PseudoLocale } from "../helpers/pseudo-locale.ts";
@@ -83,6 +84,22 @@ function Example() {
       <thead><tr><th scope="col">{t("Project name")}</th><th scope="col">{t("Last updated")}</th></tr></thead>
       <tbody><tr><td>{t("Northern regional transit planning")}</td><td>{t("Yesterday afternoon")}</td></tr></tbody>
     </Table>
+    <Card aria-labelledby="profile-title">
+      <CardHeader>
+        {/* Like player-character's account card (#240): an avatar beside a one-word title. */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span aria-hidden="true" style={{ inlineSize: 58, blockSize: 58, flex: "none", borderRadius: "50%",
+            background: "var(--wm-color-accent-soft)" }} />
+          <h3 id="profile-title">{t("Profile")}</h3>
+        </div>
+        <Button>{t("Edit profile")}</Button>
+      </CardHeader>
+      <CardBody><p>{t("Your name and photo appear on shared projects.")}</p></CardBody>
+      <CardFooter>
+        <Button size="sm" variant="ghost">{t("Discard changes")}</Button>
+        <Button size="sm" variant="primary">{t("Save profile")}</Button>
+      </CardFooter>
+    </Card>
     <div className="code-sample" data-lang="js">
       <button type="button" className="code-copy-btn">{t("Copy")}</button>
       <pre className="code-block" tabIndex={0} aria-label={t("Example source")} translate="no"><code>const ready = true;</code></pre>

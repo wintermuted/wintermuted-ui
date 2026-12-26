@@ -357,6 +357,22 @@ test("non-React showcase counterparts render, copy independently and retain thei
         }
       }
     });
+
+    await t.test("card headers and footers move actions that don't fit onto their own line", async () => {
+      // The docs column breaks words anywhere, so a squeezed action shows as a broken label, not an overflow (#240).
+      await page.setViewportSize({ width: 320, height: 900 });
+      await visit("cards.html");
+      await page.addStyleTag({ content: "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }" });
+      const card = page.locator(".card").filter({ hasText: "Profile and account preferences" });
+      const below = async (first, second) => {
+        const [a, b] = await Promise.all([first.boundingBox(), second.boundingBox()]);
+        return b.y >= a.y + a.height;
+      };
+      assert.ok(await below(card.locator(".card-header h4"), card.locator(".card-header .btn")), "header action wraps below the title");
+      assert.ok(await below(card.locator(".card-footer .btn").first(), card.locator(".card-footer .btn").last()), "footer actions wrap");
+      assert.equal(await card.locator(".card-header, .card-footer").evaluateAll(nodes =>
+        nodes.every(node => node.scrollWidth <= node.clientWidth)), true);
+    });
     assert.deepEqual(errors, []);
     await context.close();
   } finally {
