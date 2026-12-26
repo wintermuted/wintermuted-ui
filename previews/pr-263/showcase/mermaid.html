@@ -19,7 +19,7 @@
     <script type="module" crossorigin src="./assets/runtime-integrations-B9DzJs8U.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase--zkq9vUq.css">
+    <link rel="stylesheet" crossorigin href="./assets/showcase-GqhVocyp.css">
   </head>
   <body>
     <header class="docs-topbar docs-topbar-global" data-site-repository="wintermuted/wintermuted-ui" data-site-theme-key="wm-showcase-theme" data-site-theme-owner="classic">
@@ -119,9 +119,13 @@
         <hr>
 
         <h3 id="basic-flow-diagram" aria-label="Basic Flow Diagram" data-docs-heading="Basic Flow Diagram" class="wm-heading"><a class="wm-heading-anchor" href="#basic-flow-diagram" aria-label="Link to Basic Flow Diagram">#</a>Basic Flow Diagram</h3>
-        <p>Write diagram text in a <code>.mermaid</code> block; Mermaid renders it into an SVG.</p>
+        <p>Write diagram text in a <code>.mermaid</code> block; Mermaid renders it into an SVG. Start it with
+          <code>accTitle</code> and an <code>accDescr</code> that says what the arrows show, so screen readers get the
+          relationships rather than a list of box labels.</p>
         <div class="wm-card card" style="padding: 0.85rem 1rem;">
           <div class="mermaid">flowchart LR
+  accTitle: From design tokens to the consumer app
+  accDescr: Design tokens feed components, which feed the showcase docs, which feed the consumer app.
   A[Design Tokens] --> B[Components]
   B --> C[Showcase Docs]
   C --> D[Consumer App]</div>
@@ -129,6 +133,8 @@
         <div class="code-sample" data-lang="mermaid">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
           <pre class="code-block" tabindex="0" role="region" aria-label="Mermaid code sample"><code class="language-text">flowchart LR
+  accTitle: From design tokens to the consumer app
+  accDescr: Design tokens feed components, which feed the showcase docs, which feed the consumer app.
   A[Design Tokens] --> B[Components]
   B --> C[Showcase Docs]
   C --> D[Consumer App]</code></pre>
@@ -139,6 +145,8 @@
         <p>Use Mermaid to describe high-level regions before inset demos.</p>
         <div class="wm-card card" style="padding: 0.85rem 1rem;">
           <div class="mermaid">flowchart TB
+  accTitle: Page layout regions
+  accDescr: The topbar sits above the page frame, which holds the sidebar, the main content and the outline rail.
   A[Topbar] --> B[Page Frame]
   B --> C[Sidebar]
   B --> D[Main Content]
@@ -147,6 +155,8 @@
         <div class="code-sample" data-lang="mermaid">
           <button class="code-copy-btn" type="button" data-copy>Copy</button>
           <pre class="code-block" tabindex="0" role="region" aria-label="Mermaid code sample"><code class="language-text">flowchart TB
+  accTitle: Page layout regions
+  accDescr: The topbar sits above the page frame, which holds the sidebar, the main content and the outline rail.
   A[Topbar] --> B[Page Frame]
   B --> C[Sidebar]
   B --> D[Main Content]
@@ -158,6 +168,7 @@
         <ol class="wm-list" style="margin: 0.75rem 0;">
           <li>Title the section as "Architecture".</li>
           <li>Place Mermaid diagram first for context.</li>
+          <li>Give every diagram an <code>accTitle</code> and an <code>accDescr</code> that describes the flow.</li>
           <li>Follow with concise explanation and a live inset component demo.</li>
           <li>Optionally link to a full-page mock for complete context.</li>
         </ol>
