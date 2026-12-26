@@ -2,7 +2,7 @@
 
 # Pagination
 
-Documentation: source. Source revision: `ecea9fde4d961500fd89f0f57530e12607bc33f9`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `af40df058a5b73b6650c38aa7122d5e418ece429`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -79,9 +79,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLElement>, "children" |
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/ecea9fde4d961500fd89f0f57530e12607bc33f9/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/af40df058a5b73b6650c38aa7122d5e418ece429/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/ecea9fde4d961500fd89f0f57530e12607bc33f9/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/af40df058a5b73b6650c38aa7122d5e418ece429/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
