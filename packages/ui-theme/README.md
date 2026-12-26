@@ -299,6 +299,11 @@ pairs, so a palette change that breaks one fails CI.
   its text color in either theme. The repository's
   `browser-tests/hover-contrast.test.js` checks every button and tab variant at
   rest and on hover, including a selected tab's count.
+- Selection doesn't rely on color alone (WCAG 1.4.1). A selected tab or
+  toggle-group button has a 2px `--wm-color-accent` bar along its bottom edge,
+  and a selected status toggle has a check mark in its text color. Both are
+  at least 4.5:1 against the selected fill. If you override `--wm-color-accent`
+  or `--wm-color-accent-soft`, keep them 3:1 apart.
 - Paragraphs inside an SVG `foreignObject`, such as Mermaid's HTML labels, use
   `--wm-color-text` rather than `--wm-color-text-secondary`, because they sit on
   the renderer's own fills. On Mermaid's dark edge-label background (`#585858`)
