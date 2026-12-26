@@ -6,7 +6,8 @@ name: Deploy Documentation to GitHub Pages
 # site ships with the WCAG 2.2 AA checks badge from CI's scans of the same commit (corpo's
 # accessibility standard, "Endpoint badge"). scripts/pages-badge-source.mjs skips a deploy whose
 # commit is no longer main's head, or whose CI run has a later attempt, since that run deploys
-# instead. Deploys after Auto Release or by hand publish the newest finished CI push run's badge.
+# instead. Deploys after Auto Release or by hand publish the badge of a finished CI push run that
+# scanned the commit they build, or the commit a release commit came from; otherwise the failing one.
 #
 # A new push to a pull request cancels that pull request's older run. Main's runs are never cancelled
 # once they start. The one job also waits in the "pages" queue it shares with preview cleanup, and

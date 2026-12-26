@@ -13,7 +13,7 @@ import {
   readReport,
   stagedBadge,
 } from "./showcase-axe-badge.mjs";
-import { badgeSource } from "./pages-badge-source.mjs";
+import { badgeSource, releaseCommit } from "./pages-badge-source.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -147,22 +147,35 @@ test("staging publishes only a well-formed badge and otherwise says no scans ran
 });
 
 test("a production deploy publishes the badge of the scans behind the site it builds", async () => {
+  const commit = (message, ...parents) => ({
+    commit: { message },
+    parents: parents.map((sha) => ({ sha })),
+  });
   const runs = {
     "repos/o/r/actions/runs/7": { run_attempt: 1 },
     "repos/o/r/actions/runs/8": { run_attempt: 2 },
     "repos/o/r/actions/workflows/ci.yml/runs?branch=main&event=push&status=completed&per_page=30": {
       workflow_runs: [
-        { id: 30, conclusion: "cancelled", head_sha: "c" },
-        { id: 20, conclusion: "failure", head_sha: "b" },
+        { id: 30, conclusion: "cancelled", head_sha: "a" },
+        { id: 20, conclusion: "success", head_sha: "b" },
+        { id: 12, conclusion: "failure", head_sha: "a" },
         { id: 10, conclusion: "success", head_sha: "a" },
       ],
     },
     "repos/o/r/actions/runs/20/artifacts?name=wcag-checks-badge": {
+      artifacts: [{ expired: false }],
+    },
+    "repos/o/r/actions/runs/12/artifacts?name=wcag-checks-badge": {
       artifacts: [{ expired: true }],
     },
     "repos/o/r/actions/runs/10/artifacts?name=wcag-checks-badge": {
       artifacts: [{ expired: false }],
     },
+    // r2 and r are release commits on top of a; d is a newer commit whose CI hasn't finished.
+    "repos/o/r/commits/r2": commit("chore(release): publish [skip ci]\n\nCo-authored-by: x", "r"),
+    "repos/o/r/commits/r": commit("chore(release): publish [skip ci]", "a"),
+    "repos/o/r/commits/a": commit("fix: a", "b"),
+    "repos/o/r/commits/d": commit("fix: d", "r2"),
   };
   const api = async (path) => {
     assert.ok(path in runs, path);
@@ -185,8 +198,18 @@ test("a production deploy publishes the badge of the scans behind the site it bu
   assert.equal((await badgeSource({ ...ci, mainSha: "y" })).proceed, false);
   assert.equal((await badgeSource({ ...ci, runId: "8", runAttempt: "1" })).proceed, false);
   for (const workflow of ["Auto Release", undefined]) {
-    const source = await badgeSource({ repository: "o/r", workflow, mainSha: "r", api });
-    assert.equal(source.proceed, true);
-    assert.equal(source.runId, "10");
+    for (const mainSha of ["r2", "r", "a"]) {
+      const source = await badgeSource({ repository: "o/r", workflow, mainSha, api });
+      assert.deepEqual([source.proceed, source.runId], [true, "10"], `${workflow} ${mainSha}`);
+    }
+    // Run 20 has a newer passing badge, but for b, not the commit this deploy builds.
+    const source = await badgeSource({ repository: "o/r", workflow, mainSha: "d", api });
+    assert.deepEqual([source.proceed, source.runId], [true, ""], `${workflow} d`);
   }
+});
+
+test("the deploy recognises Nx Release's version commits", () => {
+  const nx = JSON.parse(readFileSync(join(root, "nx.json"), "utf8"));
+  assert.match(nx.release.git.commitMessage, releaseCommit);
+  assert.doesNotMatch("chore(release-docs): publish", releaseCommit);
 });

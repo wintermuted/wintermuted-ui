@@ -10,10 +10,33 @@ import { fileURLToPath } from "node:url";
 //   commit CI scanned, whose own CI run deploys it, or when CI's run has a later attempt, which
 //   deploys instead.
 // - After Auto Release, or dispatched by hand, it publishes the badge of the newest finished push
-//   run of CI on main that wasn't cancelled and kept its badge. Release commits get no CI run of
-//   their own, so a release's site carries the scans of the commit it was released from.
+//   run of CI on main that wasn't cancelled, kept its badge, and scanned the commit it builds.
+//   Release commits get no CI run of their own ("[skip ci]"), so a release's site carries the
+//   scans of the commit it was released from. With no such run, for example while main's CI is
+//   still running, it publishes the failing fallback, and main's CI run deploys its badge later.
 
 export const artifact = "wcag-checks-badge";
+
+/** The subject Nx Release gives its version commits, from `nx.json`'s `release.git.commitMessage`. */
+export const releaseCommit = /^chore\(release\): publish\b/;
+
+/** The most release commits in a row that a deploy looks through for the commit they came from. */
+const releaseDepth = 5;
+
+/**
+ * Returns the commits whose scans describe the site built from `sha`: `sha` itself and, while it's
+ * a release commit with one parent, the commit it was released from.
+ */
+async function scannedCommits({ repository, sha, api }) {
+  const commits = new Set([sha]);
+  for (let depth = 0; depth < releaseDepth; depth += 1) {
+    const { commit, parents } = await api(`repos/${repository}/commits/${sha}`);
+    if (!releaseCommit.test(commit.message) || parents.length !== 1) break;
+    sha = parents[0].sha;
+    commits.add(sha);
+  }
+  return commits;
+}
 
 /**
  * Returns `{ proceed, runId, reason }` for a production deploy. `api(path)` reads the GitHub REST API.
@@ -46,11 +69,12 @@ export async function badgeSource({
     }
     return { proceed: true, runId: String(runId), reason: `CI run ${runId} scanned ${headSha}` };
   }
+  const scanned = await scannedCommits({ repository, sha: mainSha, api });
   const { workflow_runs: runs } = await api(
     `repos/${repository}/actions/workflows/ci.yml/runs?branch=main&event=push&status=completed&per_page=30`,
   );
   for (const run of runs) {
-    if (run.conclusion === "cancelled") continue;
+    if (run.conclusion === "cancelled" || !scanned.has(run.head_sha)) continue;
     const { artifacts } = await api(
       `repos/${repository}/actions/runs/${run.id}/artifacts?name=${artifact}`,
     );
@@ -58,11 +82,15 @@ export async function badgeSource({
       return {
         proceed: true,
         runId: String(run.id),
-        reason: `the newest CI push run on main with a badge, ${run.id}, scanned ${run.head_sha}`,
+        reason: `CI run ${run.id} scanned ${run.head_sha}, which ${mainSha} was built from`,
       };
     }
   }
-  return { proceed: true, runId: "", reason: "no CI push run on main kept a badge" };
+  return {
+    proceed: true,
+    runId: "",
+    reason: `no finished CI push run with a badge scanned ${mainSha}, so the badge says no scans ran`,
+  };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
