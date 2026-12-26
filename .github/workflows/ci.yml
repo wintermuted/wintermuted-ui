@@ -45,12 +45,48 @@ jobs:
         timeout-minutes: 10
         run: npm test
 
+  # Writes the WCAG 2.2 AA checks badge from both compatibility lanes' showcase scans, as corpo's
+  # accessibility standard defines it. It fails when the scans failed or didn't run, so the
+  # failing path runs on pull requests too. Deploy Showcase Pages publishes main's badge with the
+  # site it scanned.
+  wcag-checks:
+    name: WCAG 2.2 AA checks badge
+    needs: compatibility
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # A lane that never reached the scan uploaded no report; the badge then says no scans ran.
+      - name: Download the showcase scan reports
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: showcase-axe-report-react-*
+          path: showcase-axe-reports
+      - name: Write the badge from both React lanes' reports
+        run: >-
+          node scripts/showcase-axe-badge.mjs --exit-code --out badge/accessibility.json
+          --report showcase-axe-reports/showcase-axe-report-react-18/showcase-axe.json
+          --report showcase-axe-reports/showcase-axe-report-react-19/showcase-axe.json
+      - name: Retain the badge for Deploy Showcase Pages
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: wcag-checks-badge
+          path: badge/accessibility.json
+          if-no-files-found: error
+          retention-days: 90
+
   # The one check to require on main. List every other job in `needs`; a skipped job still
   # passes. It checks results with the runner's jq, so it needs no checkout or Node setup.
   ci:
     name: CI
     if: always()
-    needs: [lint, compatibility, sizes, lowest-node]
+    needs: [lint, compatibility, sizes, lowest-node, wcag-checks]
     runs-on: ubuntu-latest
     steps:
       - name: Require every job to succeed or be skipped
