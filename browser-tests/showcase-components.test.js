@@ -151,6 +151,32 @@ test("non-React showcase counterparts render, copy independently and retain thei
       assert.ok(await page.locator("#save-tooltip").isVisible());
     });
 
+    await t.test("closed toasts stay out of the Tab order and the accessibility tree", async () => {
+      await visit("toast.html");
+      const show = page.getByRole("button", { name: "Show Info", exact: true });
+      const info = page.locator("#toast-info-demo");
+      const dismiss = page.getByRole("button", { name: "Dismiss", exact: true });
+      const tabPastDemo = async () => {
+        await show.focus();
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(() => Boolean(document.activeElement.closest(".wm-toast"))), false);
+      };
+      await tabPastDemo();
+      assert.equal(await dismiss.count(), 0);
+      assert.equal(await page.getByRole("status").filter({ hasText: "URL copied" }).count(), 0);
+      await show.click();
+      await dismiss.waitFor();
+      assert.equal(await dismiss.count(), 1);
+      await show.focus();
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement.closest(".wm-toast")?.id), "toast-info-demo");
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(300);
+      assert.equal(await info.evaluate(node => getComputedStyle(node).visibility), "hidden");
+      assert.equal(await dismiss.count(), 0);
+      await tabPastDemo();
+    });
+
     await t.test("decimal steppers clamp bounds without accumulating display artifacts", async () => {
       await visit("number-stepper.html");
       for (let index = 0; index < 10; index++) await page.getByRole("button", { name: "Increase speed", exact: true }).click();

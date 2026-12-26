@@ -10,6 +10,8 @@
  *
  * Show: add .wm-toast-visible
  * Hide: remove .wm-toast-visible (or add .wm-toast-hiding for fade-out animation)
+ * A closed toast turns visibility: hidden once it has faded, so its message and
+ * Dismiss button leave the Tab order and the accessibility tree.
  * ─────────────────────────────────────────────────────────────────────────── */
 
 .wm-toast {
@@ -36,8 +38,9 @@
   color: var(--wm-color-text-secondary);
   line-height: 1.4;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
 }
 
 .wm-toast[hidden] {
@@ -48,16 +51,20 @@
 
 .wm-toast-visible {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
 /* ── Hiding (fade out before removal) ───────────────────────────────────── */
 
 .wm-toast-hiding {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(0.5rem);
   pointer-events: none;
+  transition-delay: 0s, 0s, 0.2s;
 }
 
 /* ── Dismiss button ──────────────────────────────────────────────────────── */

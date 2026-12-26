@@ -97,6 +97,8 @@
           <p>
             Render the toast in the DOM at mount time. Show it by adding <code>.wm-toast-visible</code>;
             hide it by adding <code>.wm-toast-hiding</code>, waiting for the transition, then removing both classes.
+            Once it has faded, a closed toast is <code>visibility: hidden</code>, so its Dismiss button leaves the
+            Tab order and screen readers no longer reach its message.
             Auto-dismiss after a timeout via <code>setTimeout</code>.
           </p>
           <div class="code-sample" data-lang="html">

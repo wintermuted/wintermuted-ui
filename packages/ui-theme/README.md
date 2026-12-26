@@ -139,6 +139,12 @@ scrollable surface, and has a visible keyboard focus outline.
 Warning buttons, toasts, inline panels, status toggles and stat-card values use it
 for their text; `--wm-color-warning` remains their fill and border color.
 
+Render a `.wm-toast` at mount time, show it by adding `.wm-toast-visible`, and hide
+it by removing that class, or by adding `.wm-toast-hiding` and then removing both.
+A closed toast fades for 0.2s and then turns `visibility: hidden`, so its message
+and Dismiss button leave the Tab order and the accessibility tree; no `hidden` or
+`inert` attribute is needed. Don't override that `visibility`.
+
 The form toolkit uses existing exports: `field.css` owns `.wm-textarea`,
 `.wm-checkbox`, `.wm-radio`, `.wm-radio-group`, `.wm-radio-option` and `.wm-field-label`;
 `toggle.css` owns Switch markup and `slider.css` owns the native range input.
