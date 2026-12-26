@@ -140,7 +140,7 @@ Switch uses native checkbox checked state, not a separately maintained
 | `ColorPicker` | Controlled six-digit hex `value`, labeled `groups`/choices, `onSelect(value,groupId,index)`, `onChange(value)`, optional Enter-only `onCommit(value)`. Required `label`, `inputLabel`, `hexLabel`, `invalidLabel`; optional unique `inputId`, `disabled`, `placement` (above/right), `className`, `triggerClassName`. Supply `draftValue` and `onDraftChange` together to retain unfinished drafts across unmounts. Invalid drafts stay visible with an associated error; valid blur normalizes without firing `onCommit`. Escape, outside click and swatch selection close the popup. |
 | `NumberStepper` | Finite `value` within finite `min`/`max`, positive finite `step`, `onChange(value)`, `disabled`, supplied group/button/value labels and decrease/increase icons. Integer and representable fractional steps retain numeric precision; decimal rounding removes ordinary arithmetic noise before clamping to both bounds. Invalid numeric contracts throw. Uses Button and Tooltip; optional `tooltipPlacement` above/right. Optional `locale` formats the shown value with `Intl.NumberFormat`, defaulting to the document's `lang`; it keeps every significant digit and uses scientific notation below 1e-6. |
 | `LanguageSelector` | Supplied `options: {value,label,lang?,disabled?}[]`, controlled `value`/`onChange`, `label`, optional `className`, `variant` native (default) or dropup. Each option's `lang` marks its name for pronunciation and `translate="no"`. The popup trigger's accessible name includes the selected label, joined by `formatTriggerLabel(label, selected)` (default `{label}: {selected}`); when the selected option has a `lang`, the name is instead `label` followed by the endonym through `aria-labelledby`, so the endonym keeps its `lang` and `translate="no"`. Popup Arrow Up/Down, Home/End skip disabled options; enabled-option focus survives parent rerenders; Escape, Tab, outside click and selection dismiss. Callers own locale normalization and translation updates. |
-| `PageHeader` | Required string `title` rendered as h1; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
+| `PageHeader` | Required string `title` rendered as h1, or at `headingLevel` 2–6; optional `eyebrow`, `description`, decorative `icon`, `action`, and additive `classNames` slots (root, eyebrow, title, action). Uses canonical view-header styling; applications own heading hierarchy. |
 | `Breadcrumbs` | Required navigation `label` and readonly `items: {id,label,href?}[]` with stable unique IDs. Native anchors by default; `renderLink(item)` receives a guaranteed href for router adaptation. The final non-link has `aria-current="page"`; custom link renderers own current-link ARIA. Optional additive `className`. |
 | `Pagination` | One-based controlled `currentPage`, `totalPages`, `onPageChange(page)`, navigation `label`, `previousLabel`, `nextLabel`, and `pageLabel(page, current)`. Counts must be safe integers; totalPages >= 0 and currentPage is in 1..totalPages. Zero pages requires currentPage=1 and renders nothing. Invalid/out-of-range values throw RangeError, never clamp or call back during render. `windowSize` defaults to 5 and must be an integer in 1..9; at most windowSize+2 numbered buttons plus two noninteractive ellipses. Native previous/next buttons disable at boundaries; `disabled` disables every button. Current-page activation does not call back. Optional `locale` writes page numbers in that locale's digits (ungrouped), defaulting to the document's `lang`. Native navigation props/ref forward; children and aria-label are owned by the component. Applications own filtering/count resets, records, fetching and announcements. |
 | `PreviewImage` | Required nullable `src`, `alt`, `fallbackLabel` and fallback node. Missing/empty URLs or load failure render a labeled image-role fallback; a changed source retries, an unchanged failed source stays failed. Optional `className`, `fallbackClassName`, `loading` (lazy default/eager). Gallery defaults size image and fallback consistently; applications own image URLs and sizing overrides. |
@@ -768,13 +768,15 @@ and theme tokens. Icons are decorative; actions own their control styles.
 
 #### Keyboard and accessibility
 
-Title renders h1. Applications own the document heading hierarchy and must
-name supplied action controls. PageHeader adds no keyboard interaction.
+Title renders h1 by default. Set `headingLevel` (1–6) to fit the document
+outline, for example 2 inside a dialog or below the page's own h1; the title
+keeps its page-header style at every level. Applications own the heading
+hierarchy and must name supplied action controls. PageHeader adds no keyboard
+interaction.
 
 #### Limitations
 
-No routing, breadcrumbs or page-state management is supplied. There is no
-polymorphic title-level prop; use semantic native headings when h1 is unsuitable.
+No routing, breadcrumbs or page-state management is supplied.
 <!-- /reference: PageHeader -->
 
 <!-- reference: Breadcrumbs -->

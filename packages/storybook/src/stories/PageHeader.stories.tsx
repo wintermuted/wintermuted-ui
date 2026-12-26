@@ -7,13 +7,17 @@ const meta = {
   component: PageHeader,
   args: { title: "Documents", description: "Browse and manage shared documents.", action: <Button>Create document</Button> },
   argTypes: { action: { control: false }, icon: { control: false }, classNames: { control: false } },
-  parameters: { docs: { description: { component: "An h1 page header using canonical view-header styles. Copy, optional decorative icon and actions belong to the application." } } },
+  parameters: { docs: { description: { component: "A page header using canonical view-header styles. Its title is an h1 unless `headingLevel` sets another level. Copy, optional decorative icon and actions belong to the application." } } },
 } satisfies Meta<typeof PageHeader>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const TitleOnly: Story = { args: { description: undefined, action: undefined } };
+export const SectionLevel: Story = {
+  args: { headingLevel: 2, title: "Project documentation" },
+  parameters: { docs: { description: { story: "An h2 title for a header inside content that already has an h1, such as a dialog or an embedded example. It keeps the page header's title style." } } },
+};
 export const LongTitle: Story = { args: { title: "Shared documents and reference materials for the entire organization" } };
 export const Narrow: Story = {
   args: LongTitle.args,

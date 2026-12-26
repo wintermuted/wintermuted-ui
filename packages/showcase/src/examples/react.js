@@ -77,7 +77,7 @@ function DocumentPrimitives() {
       { id: "guide", label: "Installation guide", href: "./installation.html" },
       { id: "documents", label: "Documents" },
     ] }),
-    h(PageHeader, { title: "Documents", description: "Shared reference materials.",
+    h(PageHeader, { headingLevel: 3, title: "Documents", description: "Shared reference materials.",
       action: h(React.Fragment, null,
         h(Button, { variant: "secondary", onClick: () => setCover(new URL("./logo.png", window.location.href).href) }, "Load cover"),
         h(Button, { variant: "ghost", onClick: () => setCover(new URL("./missing-document-cover.png", window.location.href).href) }, "Use unavailable cover")) }),

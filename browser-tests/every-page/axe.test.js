@@ -8,7 +8,7 @@ import { preview } from "vite";
 import { site } from "../../packages/showcase/src/site.config.mjs";
 import { settleAnimations } from "../helpers/animations.js";
 import { axeOptions } from "../helpers/axe.js";
-import { pageStructureContext, pageStructureOptions } from "../helpers/page-structure.js";
+import { pageStructureOptions } from "../helpers/page-structure.js";
 import { externalRequests } from "../helpers/network.js";
 
 // Scanning every page takes minutes on the Vite dev server, so this suite lives outside
@@ -115,7 +115,7 @@ test(
                 },
                 [
                   [null, axeOptions],
-                  [pageStructureContext, pageStructureOptions],
+                  [null, pageStructureOptions],
                 ],
               );
               assert.deepEqual(violations, [], `${file} (${theme}) axe violations`);
