@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,8 @@ import {
   readReport,
   stagedBadge,
 } from "./showcase-axe-badge.mjs";
-import { badgeSource, releaseCommit } from "./pages-badge-source.mjs";
+import { badgeSource, isReleaseCommit, releaseCommit } from "./pages-badge-source.mjs";
+import { stagePages } from "./stage-pages.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -147,9 +148,16 @@ test("staging publishes only a well-formed badge and otherwise says no scans ran
 });
 
 test("a production deploy publishes the badge of the scans behind the site it builds", async () => {
-  const commit = (message, ...parents) => ({
+  // Files as Nx Release's version commits on main change them.
+  const released = [
+    "package-lock.json",
+    "packages/showcase/CHANGELOG.md",
+    "packages/showcase/package.json",
+  ];
+  const commit = (message, parents, files = ["src/a.js"]) => ({
     commit: { message },
     parents: parents.map((sha) => ({ sha })),
+    files: files.map((filename) => ({ filename })),
   });
   const runs = {
     "repos/o/r/actions/runs/7": { run_attempt: 1 },
@@ -172,10 +180,20 @@ test("a production deploy publishes the badge of the scans behind the site it bu
       artifacts: [{ expired: false }],
     },
     // r2 and r are release commits on top of a; d is a newer commit whose CI hasn't finished.
-    "repos/o/r/commits/r2": commit("chore(release): publish [skip ci]\n\nCo-authored-by: x", "r"),
-    "repos/o/r/commits/r": commit("chore(release): publish [skip ci]", "a"),
-    "repos/o/r/commits/a": commit("fix: a", "b"),
-    "repos/o/r/commits/d": commit("fix: d", "r2"),
+    // s has the release subject but also changes the theme, so it's not a release commit.
+    "repos/o/r/commits/r2": commit(
+      "chore(release): publish [skip ci]\n\nCo-authored-by: x",
+      ["r"],
+      released,
+    ),
+    "repos/o/r/commits/r": commit("chore(release): publish [skip ci]", ["a"], released),
+    "repos/o/r/commits/a": commit("fix: a", ["b"]),
+    "repos/o/r/commits/d": commit("fix: d", ["r2"]),
+    "repos/o/r/commits/s": commit(
+      "chore(release): publish [skip ci]",
+      ["a"],
+      [...released, "packages/ui-theme/styles/base.css"],
+    ),
   };
   const api = async (path) => {
     assert.ok(path in runs, path);
@@ -210,15 +228,125 @@ test("a production deploy publishes the badge of the scans behind the site it bu
   }
   assert.equal((await badgeSource({ ...ci, headSha: "b", mainSha: "r" })).proceed, false);
   assert.equal((await badgeSource({ ...ci, runId: "8", runAttempt: "1" })).proceed, false);
+  // s changes more than release files, so CI's scan of a doesn't describe its site.
+  assert.deepEqual(await badgeSource({ ...ci, headSha: "a", mainSha: "s" }), {
+    proceed: false,
+    runId: "",
+    reason: "main is at s, not a; its own CI run deploys it",
+  });
   for (const workflow of ["Auto Release", undefined]) {
     for (const mainSha of ["r2", "r", "a"]) {
       const source = await badgeSource({ repository: "o/r", workflow, mainSha, api });
       assert.deepEqual([source.proceed, source.runId], [true, "10"], `${workflow} ${mainSha}`);
     }
-    // Run 20 has a newer passing badge, but for b, not the commit this deploy builds.
-    const source = await badgeSource({ repository: "o/r", workflow, mainSha: "d", api });
-    assert.deepEqual([source.proceed, source.runId], [true, ""], `${workflow} d`);
+    // Run 20 has a newer passing badge, but for b, not the commit this deploy builds, and no run
+    // scanned d or s. Rather than publish "failing · no scans ran", the deploy keeps the live site.
+    for (const mainSha of ["d", "s"]) {
+      assert.deepEqual(
+        await badgeSource({ repository: "o/r", workflow, mainSha, api }),
+        {
+          proceed: false,
+          runId: "",
+          reason: `no finished CI push run with a badge scanned ${mainSha}, so the published site and badge stay; main's CI run deploys when it finishes`,
+        },
+        `${workflow} ${mainSha}`,
+      );
+    }
   }
+});
+
+test("a release commit has Nx Release's subject, one parent and only release files", () => {
+  const release = {
+    commit: { message: "chore(release): publish [skip ci]" },
+    parents: [{ sha: "a" }],
+    files: [
+      { filename: "package-lock.json" },
+      { filename: "packages/ui-theme/CHANGELOG.md" },
+      { filename: "packages/ui-theme/package.json" },
+    ],
+  };
+  assert.equal(isReleaseCommit(release), true);
+  for (const [name, change] of [
+    ["another subject", { commit: { message: "fix: bump package.json" } }],
+    ["a merge", { parents: [{ sha: "a" }, { sha: "b" }] }],
+    [
+      "a source file",
+      { files: [...release.files, { filename: "packages/ui-theme/styles/base.css" }] },
+    ],
+    [
+      "a renamed source file",
+      { files: [{ filename: "package.json", previous_filename: "src/index.js" }] },
+    ],
+    ["no file list", { files: undefined }],
+    ["no files", { files: [] }],
+    [
+      "a truncated file list",
+      { files: Array.from({ length: 300 }, () => ({ filename: "package.json" })) },
+    ],
+  ]) {
+    assert.equal(isReleaseCommit({ ...release, ...change }), false, name);
+  }
+});
+
+test("root staging puts a failing badge in the site and replaces the one published before", (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "showcase-axe-site-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const write = (path, content) => {
+    mkdirSync(dirname(join(directory, path)), { recursive: true });
+    writeFileSync(join(directory, path), content);
+  };
+  write("showcase-output/showcase/index.html", "showcase");
+  write("storybook-output/index.html", "<p>manager</p>");
+  write("storybook-output/iframe.html", "<p>preview</p>");
+  write(
+    "storybook-output/index.json",
+    JSON.stringify({ entries: { "button--primary": { type: "story" } } }),
+  );
+  const passing = {
+    schemaVersion: 1,
+    label,
+    message: "passing · 122 pages · 2 themes",
+    color: colors.passing,
+  };
+  const failing = {
+    schemaVersion: 1,
+    label,
+    message: "failing · 3 of 244 tests",
+    color: colors.failing,
+  };
+  // The live site from an earlier deploy, with its passing badge and a preview's own copy.
+  write("gh-pages-out/badges/accessibility.json", JSON.stringify(passing));
+  write("gh-pages-out/previews/pr-7/badges/accessibility.json", JSON.stringify(passing));
+  // CI's artifact for the commit this deploy builds.
+  write("wcag-badge/accessibility.json", JSON.stringify(failing));
+  const site = (path) => JSON.parse(readFileSync(join(directory, "gh-pages-out", path), "utf8"));
+  const options = {
+    showcaseDir: join(directory, "showcase-output"),
+    storybookDir: join(directory, "storybook-output"),
+    pagesDir: join(directory, "gh-pages-out"),
+  };
+
+  // A preview never touches the root badge.
+  stagePages({ ...options, previewNumber: "9" });
+  assert.deepEqual(site("badges/accessibility.json"), passing);
+
+  // Root staging, then the deploy's badge command exactly as the workflow runs it.
+  const workflow = readFileSync(
+    join(root, ".github/workflows/deploy-showcase-pages.yml"),
+    "utf8",
+  ).replaceAll("\r\n", "\n");
+  const command = workflow
+    .match(/^ +node (scripts\/showcase-axe-badge\.mjs --stage .+)$/m)[1]
+    .split(" ");
+  stagePages(options);
+  assert.equal(existsSync(join(options.pagesDir, "badges/accessibility.json")), false);
+  const result = spawnSync(process.execPath, [join(root, command[0]), ...command.slice(1)], {
+    cwd: directory,
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(site("badges/accessibility.json"), failing);
+  assert.deepEqual(site("previews/pr-7/badges/accessibility.json"), passing);
 });
 
 test("the deploy recognises Nx Release's version commits", () => {

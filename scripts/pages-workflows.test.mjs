@@ -136,6 +136,41 @@ test("Pages deploy and cleanup queue pending runs instead of replacing cleanup e
   assert.match(settings, /^    concurrency:\n      group: pages\n      cancel-in-progress: false\n      queue: max$/m);
 });
 
+test("only a pull request's newer push replaces a Pages run; every other run waits its turn", () => {
+  const workflow = readWorkflow("deploy-showcase-pages");
+  const settings = workflow.match(/^concurrency:\n((?:  [^\n]*\n)+)/m)[1];
+  // Evaluates the workflow's own `${{ }}` expressions, which use only ==, &&, || and format().
+  const expression = (key) => {
+    const value = settings.match(new RegExp(`^  ${key}: (.+)$`, "m"))[1];
+    const segments = [...value.matchAll(/\$\{\{ (.+?) \}\}/g)].map(([, source]) => {
+      const javascript = source.replace(/\bgithub(?:\.\w+)+/g, (path) => `context.${path.split(".").join("?.")}`);
+      return new Function("context", "format", `return ${javascript};`);
+    });
+    return (context, format) => {
+      let index = 0;
+      const result = value.replace(/\$\{\{ (.+?) \}\}/g, () => String(segments[index++](context, format)));
+      return result === "true" ? true : result === "false" ? false : result;
+    };
+  };
+  const format = (template, ...values) => template.replace(/\{(\d+)\}/g, (_, index) => values[index]);
+  const group = expression("group");
+  const cancel = expression("cancel-in-progress");
+  const run = (event_name, run_id, pull_request) =>
+    ({ github: { workflow: "Deploy Documentation to GitHub Pages", event_name, run_id, ref: "refs/heads/main",
+      event: pull_request ? { pull_request: { number: pull_request } } : {} } });
+  const evaluate = (context) => ({ group: group(context, format), cancel: cancel(context, format) });
+
+  const pushes = [run("pull_request", 1, 7), run("pull_request", 2, 7)].map(evaluate);
+  assert.equal(pushes[0].group, pushes[1].group);
+  assert.equal(pushes[1].cancel, true);
+  assert.notEqual(evaluate(run("pull_request", 3, 8)).group, pushes[0].group);
+  // Deploys after CI, after Auto Release and by hand each get their own group, so a waiting one is
+  // never cancelled when the next arrives; the job's "pages" queue runs them in order.
+  const production = [run("workflow_run", 4), run("workflow_run", 5), run("workflow_dispatch", 6)].map(evaluate);
+  assert.equal(new Set([...production, ...pushes].map((settings) => settings.group)).size, production.length + 1);
+  for (const settings of production) assert.equal(settings.cancel, false);
+});
+
 test("one Pages job stages, pushes and publishes, so cleanup cannot run in between", () => {
   const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
   assert.deepEqual([...jobs.matchAll(/^  ([\w-]+):$/gm)].map(match => match[1]), ["deploy"]);
@@ -223,7 +258,8 @@ test("Pages restricts deployment to main or pull-request previews before any sta
   // CI deploys after main's push runs, failed ones included, but never a cancelled run or a PR's.
   assert.match(jobSettings, /github\.event\.workflow_run\.name == 'CI' && github\.event\.workflow_run\.event == 'push' &&\n\s+\(github\.event\.workflow_run\.conclusion == 'success' \|\| github\.event\.workflow_run\.conclusion == 'failure'\)/);
   assert.doesNotMatch(deployJob, /always\(\)/);
-  // A production deploy may only skip itself, when its badge source says a newer run deploys instead.
+  // A production deploy may only skip itself, when its badge source says another run deploys
+  // instead or that no scan describes the commit it builds.
   const publication = deployJob.slice(deployJob.indexOf("      - name: Deploy to GitHub Pages\n")).split("\n      - ")[0];
   assert.deepEqual(publication.match(/^        if: .*$/gm), ["        if: steps.source.outputs.proceed != 'false'"]);
 });
