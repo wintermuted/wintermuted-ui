@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `8cea6beb18296bd3e70a8837f7179dbfe3ac20e5` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d8291fa9d8a5c058978b345a0c8515646b4c4752` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -79,9 +79,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d8291fa9d8a5c058978b345a0c8515646b4c4752/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d8291fa9d8a5c058978b345a0c8515646b4c4752/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

@@ -10,7 +10,7 @@ These documents describe this deployment's source revision, not confirmation tha
 
 ## Version identity
 
-Documentation kind: **source**. Source revision: `8cea6beb18296bd3e70a8837f7179dbfe3ac20e5` (working tree modified; links identify the base commit, not uncommitted edits).
+Documentation kind: **source**. Source revision: `d8291fa9d8a5c058978b345a0c8515646b4c4752` (working tree modified; links identify the base commit, not uncommitted edits).
 - `@wintermuted/ui-theme@2.3.0`
 - `@wintermuted/ui-react@2.3.0`
 - `@wintermuted/ui-react-select@0.4.0`

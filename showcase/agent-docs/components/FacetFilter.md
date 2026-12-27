@@ -2,7 +2,7 @@
 
 # FacetFilter
 
-Documentation: source. Source revision: `8cea6beb18296bd3e70a8837f7179dbfe3ac20e5` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `d8291fa9d8a5c058978b345a0c8515646b4c4752` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -69,7 +69,7 @@ export default function SelectionExample() {
 
 ## API
 
-Supplied `options: {value,label,count,disabled?,hidden?}[]`, `selected`, `onChange(values)`, availability and empty/expansion copy. Separate `reset: {label,count,selected,onSelect}`: `all` is an ordinary value. Callers compute counts and keep selected zero-count options enabled/visible if they should remain removable.
+Supplied `options: {value,label,count,disabled?,hidden?}[]`, `selected`, `onChange(values)`, availability and empty/expansion copy. Separate `reset: {label,count,selected,onSelect}`: `all` is an ordinary value. Callers compute counts and keep selected zero-count options enabled/visible if they should remain removable. Optional `locale` formats both counts with `Intl.NumberFormat` (grouped, in that locale's digits), defaulting to the document's `lang`.
 
 Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.
 
@@ -84,14 +84,15 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>reset</code> | <code>{ label: string; count: number; selected: boolean; onSelect: () =&gt; void }</code> | Yes | Unknown (not documented) |
 | <code>moreLabel</code> | <code>string</code> | Yes | Unknown (not documented) |
 | <code>fewerLabel</code> | <code>string</code> | Yes | Unknown (not documented) |
+| <code>locale</code> | <code>string</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d8291fa9d8a5c058978b345a0c8515646b4c4752/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d8291fa9d8a5c058978b345a0c8515646b4c4752/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
@@ -117,4 +118,4 @@ Counts, availability, selected values and reset behavior are application-owned. 
 
 Live Storybook belongs to this source deployment, not a published npm release; standalone archives do not include it.
 
-[Playground](../../../storybook/?path=/story/components-facetfilter--playground) | [Unavailable](../../../storybook/?path=/story/components-facetfilter--unavailable) | [AllTeams](../../../storybook/?path=/story/components-facetfilter--all-teams)
+[Playground](../../../storybook/?path=/story/components-facetfilter--playground) | [Unavailable](../../../storybook/?path=/story/components-facetfilter--unavailable) | [AllTeams](../../../storybook/?path=/story/components-facetfilter--all-teams) | [ArabicDigits](../../../storybook/?path=/story/components-facetfilter--arabic-digits)
