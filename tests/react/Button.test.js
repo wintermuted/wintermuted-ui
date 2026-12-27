@@ -8,9 +8,32 @@ test("Button defaults to a non-submit button and forwards its ref, props, and de
   const ref = React.createRef();
   let submissions = 0;
   let clicked;
-  render(h("form", { onSubmit: event => { event.preventDefault(); submissions++; } },
-    h(Button, { ref, icon: "!", variant: "secondary", size: "sm", className: "custom", title: "Refresh",
-      onClick: event => { clicked = event.currentTarget; } }, "Reload")));
+  render(
+    h(
+      "form",
+      {
+        onSubmit: (event) => {
+          event.preventDefault();
+          submissions++;
+        },
+      },
+      h(
+        Button,
+        {
+          ref,
+          icon: "!",
+          variant: "secondary",
+          size: "sm",
+          className: "custom",
+          title: "Refresh",
+          onClick: (event) => {
+            clicked = event.currentTarget;
+          },
+        },
+        "Reload",
+      ),
+    ),
+  );
   const button = screen.getByRole("button", { name: "Reload" });
   await user.click(button);
   assert.equal(submissions, 0);
@@ -26,12 +49,32 @@ test("Button defaults to a non-submit button and forwards its ref, props, and de
 test("Button honors explicit submit behavior and disabled state", async () => {
   const user = userEvent.setup();
   let submissions = 0;
-  const view = render(h("form", { onSubmit: event => { event.preventDefault(); submissions++; } },
-    h(Button, { type: "submit" }, "Save")));
+  const view = render(
+    h(
+      "form",
+      {
+        onSubmit: (event) => {
+          event.preventDefault();
+          submissions++;
+        },
+      },
+      h(Button, { type: "submit" }, "Save"),
+    ),
+  );
   await user.click(screen.getByRole("button", { name: "Save" }));
   assert.equal(submissions, 1);
-  view.rerender(h("form", { onSubmit: event => { event.preventDefault(); submissions++; } },
-    h(Button, { type: "submit", disabled: true }, "Save")));
+  view.rerender(
+    h(
+      "form",
+      {
+        onSubmit: (event) => {
+          event.preventDefault();
+          submissions++;
+        },
+      },
+      h(Button, { type: "submit", disabled: true }, "Save"),
+    ),
+  );
   await user.click(screen.getByRole("button", { name: "Save" }));
   assert.equal(submissions, 1);
 });

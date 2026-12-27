@@ -5,8 +5,13 @@ const { Toast } = await import("@wintermuted/ui-react");
 
 test("Toast supplies actions and dismissal while hidden notices are inert and untabbable", async () => {
   let dismissed = 0;
-  const props = { open: true, message: "Invoice saved", dismissLabel: "Close notice",
-    onDismiss: () => dismissed++, action: h("a", { href: "#invoices" }, "View invoices") };
+  const props = {
+    open: true,
+    message: "Invoice saved",
+    dismissLabel: "Close notice",
+    onDismiss: () => dismissed++,
+    action: h("a", { href: "#invoices" }, "View invoices"),
+  };
   const view = render(h(Toast, props));
   assert.match(screen.getByRole("status").textContent, /Invoice saved/);
   assert.equal(screen.getByRole("link").getAttribute("href"), "#invoices");

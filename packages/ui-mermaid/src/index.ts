@@ -103,8 +103,12 @@ function themeVariables(
   theme: MermaidTheme,
   variables: MermaidRendererConfig["themeVariables"],
 ): MermaidRendererConfig["themeVariables"] {
-  if (theme !== "dark" || variables?.edgeLabelBackground !== undefined ||
-    variables?.labelBackground !== undefined) return variables;
+  if (
+    theme !== "dark" ||
+    variables?.edgeLabelBackground !== undefined ||
+    variables?.labelBackground !== undefined
+  )
+    return variables;
   return { ...variables, edgeLabelBackground: darkEdgeLabelBackground };
 }
 
@@ -166,8 +170,16 @@ export function createMermaidRenderer(options: MermaidRendererOptions = {}): Mer
       suppressErrorRendering: true,
       // Do not let diagram directives relax safety or replace the caller's theme.
       secure: [
-        "secure", "startOnLoad", "securityLevel", "suppressErrorRendering",
-        "maxTextSize", "maxEdges", "theme", "themeVariables", "themeCSS", "fontFamily",
+        "secure",
+        "startOnLoad",
+        "securityLevel",
+        "suppressErrorRendering",
+        "maxTextSize",
+        "maxEdges",
+        "theme",
+        "themeVariables",
+        "themeCSS",
+        "fontFamily",
       ],
     });
     return engine;
@@ -211,8 +223,11 @@ export function createMermaidRenderer(options: MermaidRendererOptions = {}): Mer
     owners.set(target, state);
 
     const current = (): boolean =>
-      !destroyed && states.get(target) === state && owners.get(target) === state &&
-      state.revision === revision && target.isConnected;
+      !destroyed &&
+      states.get(target) === state &&
+      owners.get(target) === state &&
+      state.revision === revision &&
+      target.isConnected;
 
     return serialized(async (): Promise<MermaidRenderResult> => {
       if (!current()) return { status: "stale" };
@@ -222,18 +237,23 @@ export function createMermaidRenderer(options: MermaidRendererOptions = {}): Mer
         const upstream = await configure(theme);
         if (!current()) return { status: "stale" };
         const document = target.ownerDocument;
-        if (!document.body) throw new Error("The target document needs a body for SVG measurement.");
+        if (!document.body)
+          throw new Error("The target document needs a body for SVG measurement.");
         let id: string;
         do {
           id = `${prefix}-${++nextDiagram}`;
-        } while (document.getElementById(id) || document.getElementById(`d${id}`) ||
-          document.getElementById(`i${id}`));
+        } while (
+          document.getElementById(id) ||
+          document.getElementById(`d${id}`) ||
+          document.getElementById(`i${id}`)
+        );
 
         // Upstream needs a connected container for SVG measurements. Never render
         // into the target itself: that would destroy source while work is pending.
         temporary = document.createElement("div");
         temporary.setAttribute("aria-hidden", "true");
-        temporary.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;left:0;top:0";
+        temporary.style.cssText =
+          "position:absolute;visibility:hidden;pointer-events:none;left:0;top:0";
         const width = target.getBoundingClientRect().width;
         if (width > 0) temporary.style.width = `${width}px`;
         document.body.append(temporary);

@@ -10,7 +10,10 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     docs: {
-      description: { component: "Application-owned React template shared with the showcase. The matching HTML version uses the same CSS and layout contract. See docs/page-templates.md for both sources and integration instructions. Replace sample documentation links with your own routes." },
+      description: {
+        component:
+          "Application-owned React template shared with the showcase. The matching HTML version uses the same CSS and layout contract. See docs/page-templates.md for both sources and integration instructions. Replace sample documentation links with your own routes.",
+      },
       story: { inline: false, height: "800px" },
     },
   },

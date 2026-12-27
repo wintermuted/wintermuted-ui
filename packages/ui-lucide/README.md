@@ -58,7 +58,7 @@ It includes Lucide's catalog and exposes `WintermutedLucide`; no vendor script
 or global is needed. Loading it does not initialize anything.
 
 ```html
-<link rel="stylesheet" href="./assets/theme/index.css">
+<link rel="stylesheet" href="./assets/theme/index.css" />
 <i data-lucide="sun" aria-hidden="true"></i>
 <script src="./assets/ui-lucide/global.js"></script>
 <script>

@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 import { createMermaidRenderer } from "@wintermuted/ui-mermaid";
 
 /** Props for {@link MermaidDiagram}. Other attributes are passed to the `figure` element. */
-export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "onError" | "dangerouslySetInnerHTML"> {
+export interface MermaidDiagramProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "children" | "onError" | "dangerouslySetInnerHTML"
+> {
   /** The Mermaid diagram source. It is shown as text while rendering and when rendering fails. */
   source: string;
   /** The accessible name of the rendered diagram. */
@@ -29,33 +32,51 @@ export interface MermaidDiagramProps extends Omit<HTMLAttributes<HTMLElement>, "
  *
  * The source is shown as text until rendering finishes, and with an alert if it fails.
  */
-export function MermaidDiagram({ source, label, theme = "light", onError, errorMessage, onRender, ...props }: MermaidDiagramProps) {
+export function MermaidDiagram({
+  source,
+  label,
+  theme = "light",
+  onError,
+  errorMessage,
+  onRender,
+  ...props
+}: MermaidDiagramProps) {
   const target = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onError, onRender });
   const [result, setResult] = useState<{ source: string; theme: string; error?: Error }>();
-  useEffect(() => { callbacks.current = { onError, onRender }; }, [onError, onRender]);
+  useEffect(() => {
+    callbacks.current = { onError, onRender };
+  }, [onError, onRender]);
   useEffect(() => {
     const node = target.current;
     if (!node) return;
     let active = true;
     setResult(undefined);
     const renderer = createMermaidRenderer({ theme });
-    void renderer.render(node, { source }).then(next => {
-      if (!active || next.status !== "rendered") return;
-      setResult({ source, theme });
-      callbacks.current.onRender?.();
-    }, cause => {
-      if (!active) return;
-      const error = cause instanceof Error ? cause : new Error(String(cause));
-      setResult({ source, theme, error });
-      callbacks.current.onError?.(error);
-    });
-    return () => { active = false; renderer.destroy(); };
+    void renderer.render(node, { source }).then(
+      (next) => {
+        if (!active || next.status !== "rendered") return;
+        setResult({ source, theme });
+        callbacks.current.onRender?.();
+      },
+      (cause) => {
+        if (!active) return;
+        const error = cause instanceof Error ? cause : new Error(String(cause));
+        setResult({ source, theme, error });
+        callbacks.current.onError?.(error);
+      },
+    );
+    return () => {
+      active = false;
+      renderer.destroy();
+    };
   }, [source, theme]);
   const current = result?.source === source && result.theme === theme ? result : undefined;
-  return <figure {...props} aria-busy={!current}>
-    <div ref={target} role="img" aria-label={label} hidden={!current || Boolean(current.error)} />
-    {(!current || current.error) && <pre>{source}</pre>}
-    {current?.error && <p role="alert">{errorMessage ?? current.error.message}</p>}
-  </figure>;
+  return (
+    <figure {...props} aria-busy={!current}>
+      <div ref={target} role="img" aria-label={label} hidden={!current || Boolean(current.error)} />
+      {(!current || current.error) && <pre>{source}</pre>}
+      {current?.error && <p role="alert">{errorMessage ?? current.error.message}</p>}
+    </figure>
+  );
 }

@@ -16,7 +16,10 @@ export function portableSkill(root, identity = documentationIdentity(root)) {
     const [path, anchor] = target.split("#");
     const absolute = resolve(root, dirname(source), path);
     const local = relative(root, absolute).split(sep).join("/");
-    assert.ok(!local.startsWith("../") && !local.startsWith("/"), `Reference escapes repository: ${target}`);
+    assert.ok(
+      !local.startsWith("../") && !local.startsWith("/"),
+      `Reference escapes repository: ${target}`,
+    );
     readFileSync(absolute);
     return `](https://github.com/wintermuted/wintermuted-ui/blob/${identity.sourceRevision}/${local}${anchor ? `#${anchor}` : ""})`;
   });
@@ -27,14 +30,29 @@ export function exportDesignSkill(output, repositoryRoot = root) {
   const skill = portableSkill(repositoryRoot, identity);
   mkdirSync(output, { recursive: true });
   writeFileSync(resolve(output, "SKILL.md"), skill);
-  writeFileSync(resolve(output, "LICENSE"), readFileSync(resolve(repositoryRoot, "LICENSE"), "utf8").replace(/\r\n/g, "\n"));
-  writeFileSync(resolve(output, "provenance.json"), `${JSON.stringify({
-    schemaVersion: 1, kind: "source", sourceRevision: identity.sourceRevision,
-    sourceDirty: identity.sourceDirty, sha256: createHash("sha256").update(skill).digest("hex"),
-  }, null, 2)}\n`);
+  writeFileSync(
+    resolve(output, "LICENSE"),
+    readFileSync(resolve(repositoryRoot, "LICENSE"), "utf8").replace(/\r\n/g, "\n"),
+  );
+  writeFileSync(
+    resolve(output, "provenance.json"),
+    `${JSON.stringify(
+      {
+        schemaVersion: 1,
+        kind: "source",
+        sourceRevision: identity.sourceRevision,
+        sourceDirty: identity.sourceDirty,
+        sha256: createHash("sha256").update(skill).digest("hex"),
+      },
+      null,
+      2,
+    )}\n`,
+  );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   exportDesignSkill(resolve(root, "dist/skills/wintermuted-design-to-code"));
-  console.log("Exported dist/skills/wintermuted-design-to-code (source workflow, not release API documentation).");
+  console.log(
+    "Exported dist/skills/wintermuted-design-to-code (source workflow, not release API documentation).",
+  );
 }

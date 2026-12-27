@@ -6,8 +6,13 @@ const { Accordion } = await import("../../packages/ui-react/src/components/Accor
 test("Accordion exposes summary content and forwards native open and toggle behavior", async () => {
   const user = userEvent.setup();
   let toggles = 0;
-  const view = render(h(Accordion, { title: h("strong", null, "Details"), className: "custom",
-    onToggle: () => toggles++ }, "Body"));
+  const view = render(
+    h(
+      Accordion,
+      { title: h("strong", null, "Details"), className: "custom", onToggle: () => toggles++ },
+      "Body",
+    ),
+  );
   const summary = screen.getByText("Details").closest("summary");
   const details = summary.parentElement;
   assert.equal(details.tagName, "DETAILS");

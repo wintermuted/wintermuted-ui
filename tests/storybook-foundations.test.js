@@ -18,7 +18,8 @@ const pages = [
   ["TokenUsage.mdx", "token-usage"],
 ];
 const server = await createServer({
-  root: fileURLToPath(root), configFile: false,
+  root: fileURLToPath(root),
+  configFile: false,
   server: { middlewareMode: true, watch: null },
   oxc: { jsx: { runtime: "automatic" } },
 });
@@ -30,23 +31,35 @@ test("foundation pages compile with the native Docs loader and preserve local li
   for (const [file, slug] of pages) {
     const source = await readFile(new URL(file, foundations), "utf8");
     const compiled = await new Promise((resolve, reject) => {
-      mdxLoader.call({
-        resourcePath: fileURLToPath(new URL(file, foundations)),
-        getOptions: () => ({}),
-        async: () => (error, code) => error ? reject(error) : resolve(code),
-      }, source);
+      mdxLoader.call(
+        {
+          resourcePath: fileURLToPath(new URL(file, foundations)),
+          getOptions: () => ({}),
+          async: () => (error, code) => (error ? reject(error) : resolve(code)),
+        },
+        source,
+      );
     });
     assert.match(compiled, /export default/);
     const title = /<Meta title="([^"]+)"/.exec(source)?.[1];
-    assert.equal(title.toLowerCase().replaceAll("/", "-").replaceAll(" ", "-"), `foundations-${slug}`);
+    assert.equal(
+      title.toLowerCase().replaceAll("/", "-").replaceAll(" ", "-"),
+      `foundations-${slug}`,
+    );
     for (const [, id] of source.matchAll(/\?path=\/docs\/([\w-]+)/g)) assert.ok(ids.has(id), id);
     for (const [, href] of source.matchAll(/href="(\.\/\?path=\/docs\/[^"]+)" target="_parent"/g)) {
-      assert.equal(new URL(href, "https://example.test/storybook/iframe.html").pathname, "/storybook/");
+      assert.equal(
+        new URL(href, "https://example.test/storybook/iframe.html").pathname,
+        "/storybook/",
+      );
     }
     for (const [, link] of source.matchAll(/href="(\.\.\/showcase\/[^"]+)"/g)) {
       const production = new URL(link, "https://example.test/wintermuted-ui/storybook/");
       const preview = new URL(link, "https://example.test/wintermuted-ui/previews/pr-1/storybook/");
-      assert.equal(preview.pathname, production.pathname.replace("/wintermuted-ui/", "/wintermuted-ui/previews/pr-1/"));
+      assert.equal(
+        preview.pathname,
+        production.pathname.replace("/wintermuted-ui/", "/wintermuted-ui/previews/pr-1/"),
+      );
       const config = await readFile(new URL("packages/showcase/src/site.config.mjs", root), "utf8");
       assert.ok(config.includes(`file: "${link.split("/").at(-1)}"`), link);
     }
@@ -62,15 +75,22 @@ test("foundation pages compile with the native Docs loader and preserve local li
 test("token declarations track canonical CSS and dark inheritance without a value copy", async () => {
   const css = await readFile(new URL("packages/ui-theme/styles/tokens.css", root), "utf8");
   assert.equal(catalog.tokenCss, css);
-  assert.equal(catalog.baseCss, await readFile(new URL("packages/ui-theme/styles/base.css", root), "utf8"));
+  assert.equal(
+    catalog.baseCss,
+    await readFile(new URL("packages/ui-theme/styles/base.css", root), "utf8"),
+  );
   assert.deepEqual(catalog.darkTokens, {
-    ...catalog.lightTokens, ...catalog.readTokenRule(css, '[data-theme="dark"]'),
+    ...catalog.lightTokens,
+    ...catalog.readTokenRule(css, '[data-theme="dark"]'),
   });
   assert.equal(catalog.darkTokens["--wm-space-4"], catalog.lightTokens["--wm-space-4"]);
   const changed = css.replace(/(--wm-space-4:\s*)[^;]+;/, "$19rem;");
   assert.equal(catalog.readTokenRule(changed, ":root")["--wm-space-4"], "9rem");
   assert.throws(() => catalog.readTokenRule(css, '[data-density="missing"]'), /Missing canonical/);
-  assert.throws(() => catalog.readTokenRule(":root {}", ":root"), /Missing canonical|Empty canonical/);
+  assert.throws(
+    () => catalog.readTokenRule(":root {}", ":root"),
+    /Missing canonical|Empty canonical/,
+  );
 });
 
 test("catalogs display real values, density resets and accessible token row headers", () => {
@@ -82,22 +102,44 @@ test("catalogs display real values, density resets and accessible token row head
       for (const row of rows) {
         const name = row.querySelector('th[scope="row"] code').textContent;
         const cells = [...row.querySelectorAll("td")];
-        const expected = kind === "density"
-          ? ["default", "compact", "comfortable"].map(preset => catalog.densityTokens[preset][name])
-          : kind === "colors" ? [catalog.lightTokens[name], catalog.darkTokens[name]] : [catalog.lightTokens[name]];
-        assert.deepEqual(cells.map(cell => cell.querySelector("code").textContent), expected.map(value => value.replaceAll("\r\n", "\n")));
-        if (kind === "density" && expected[0] === "initial") assert.match(cells[0].textContent, /component fallback/);
+        const expected =
+          kind === "density"
+            ? ["default", "compact", "comfortable"].map(
+                (preset) => catalog.densityTokens[preset][name],
+              )
+            : kind === "colors"
+              ? [catalog.lightTokens[name], catalog.darkTokens[name]]
+              : [catalog.lightTokens[name]];
+        assert.deepEqual(
+          cells.map((cell) => cell.querySelector("code").textContent),
+          expected.map((value) => value.replaceAll("\r\n", "\n")),
+        );
+        if (kind === "density" && expected[0] === "initial")
+          assert.match(cells[0].textContent, /component fallback/);
       }
-      if (kind === "colors") assert.ok(rows.some(row => row.textContent.includes("--wm-color-warning-text")));
-      if (kind === "spacing") assert.equal(rows.length, Object.keys(catalog.lightTokens).filter(name => name.startsWith("--wm-space-")).length);
-    } finally { dom.window.close(); }
+      if (kind === "colors")
+        assert.ok(rows.some((row) => row.textContent.includes("--wm-color-warning-text")));
+      if (kind === "spacing")
+        assert.equal(
+          rows.length,
+          Object.keys(catalog.lightTokens).filter((name) => name.startsWith("--wm-space-")).length,
+        );
+    } finally {
+      dom.window.close();
+    }
   }
 });
 
 test("density Docs reuse existing scoped stories and typography uses an isolated native Canvas", async () => {
   const density = await readFile(new URL("Density.mdx", foundations), "utf8");
-  const typography = await readFile(new URL("Typography.mdx", foundations), "utf8");
-  const stories = await readFile(new URL("packages/storybook/src/stories/Table.stories.tsx", root), "utf8");
+  const typography = (await readFile(new URL("Typography.mdx", foundations), "utf8")).replace(
+    /\s+/g,
+    " ",
+  );
+  const stories = await readFile(
+    new URL("packages/storybook/src/stories/Table.stories.tsx", root),
+    "utf8",
+  );
   for (const name of ["DefaultDensity", "CompactDensity", "ComfortableDensity"]) {
     assert.ok(density.includes(`<Canvas of={TableStories.${name}}`));
     assert.ok(stories.includes(`export const ${name}`));

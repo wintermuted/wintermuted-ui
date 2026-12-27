@@ -9,12 +9,24 @@ testPrimitive("Input", Input, "input", "wm-input", { type: "text" });
 test("Input supports native editing and blocks edits while disabled", async () => {
   const user = userEvent.setup();
   const changes = [];
-  const view = render(h(Input, { "aria-label": "Name", defaultValue: "A", onChange: event => changes.push(event.target.value) }));
+  const view = render(
+    h(Input, {
+      "aria-label": "Name",
+      defaultValue: "A",
+      onChange: (event) => changes.push(event.target.value),
+    }),
+  );
   const input = screen.getByRole("textbox", { name: "Name" });
   await user.type(input, "B");
   assert.equal(input.value, "AB");
   assert.deepEqual(changes, ["AB"]);
-  view.rerender(h(Input, { "aria-label": "Name", disabled: true, onChange: event => changes.push(event.target.value) }));
+  view.rerender(
+    h(Input, {
+      "aria-label": "Name",
+      disabled: true,
+      onChange: (event) => changes.push(event.target.value),
+    }),
+  );
   await user.type(input, "C");
   assert.equal(input.value, "AB");
   assert.deepEqual(changes, ["AB"]);

@@ -5,8 +5,18 @@ import { viewports } from "../src/viewports";
 import "@wintermuted/ui-theme/index.css";
 import "./preview.css";
 
-function ThemePreview({ theme, storyId, children }: { theme: ResolvedTheme; storyId: string; children: ReactNode }) {
-  useLayoutEffect(() => { applyTheme(theme); }, [theme, storyId]);
+function ThemePreview({
+  theme,
+  storyId,
+  children,
+}: {
+  theme: ResolvedTheme;
+  storyId: string;
+  children: ReactNode;
+}) {
+  useLayoutEffect(() => {
+    applyTheme(theme);
+  }, [theme, storyId]);
   return <div className="wm-storybook-preview">{children}</div>;
 }
 
@@ -34,13 +44,30 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        order: ["Foundations", ["Semantic colors", "Typography", "Spacing", "Density", "Token usage"], "Components", ["Actions", "Forms", "Layout", "Navigation", "Data display", "Feedback", "Overlays", "Theming"]],
+        order: [
+          "Foundations",
+          ["Semantic colors", "Typography", "Spacing", "Density", "Token usage"],
+          "Components",
+          [
+            "Actions",
+            "Forms",
+            "Layout",
+            "Navigation",
+            "Data display",
+            "Feedback",
+            "Overlays",
+            "Theming",
+          ],
+        ],
       },
     },
   },
   decorators: [
     (Story, context) => (
-      <ThemePreview theme={context.globals.theme === "dark" ? "dark" : "light"} storyId={context.id}>
+      <ThemePreview
+        theme={context.globals.theme === "dark" ? "dark" : "light"}
+        storyId={context.id}
+      >
         <Story />
       </ThemePreview>
     ),

@@ -6,7 +6,10 @@ const { ThemeContext } = await import("../../packages/ui-react/src/ThemeContext.
 
 test("useTheme returns the provider context and rejects calls outside a provider", () => {
   let observed;
-  function Observer() { observed = useTheme(); return null; }
+  function Observer() {
+    observed = useTheme();
+    return null;
+  }
   assert.throws(() => render(h(Observer)), {
     message: "useTheme must be used inside ThemeProvider.",
   });

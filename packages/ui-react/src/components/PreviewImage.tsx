@@ -13,13 +13,34 @@ export function PreviewImage(props: PreviewImageProps) {
 }
 
 /** Shows the image for one `src` and switches to the fallback when it fails to load. */
-function ImageSource({ src, alt, fallbackLabel, fallback, className, fallbackClassName, loading = "lazy" }: PreviewImageProps) {
+function ImageSource({
+  src,
+  alt,
+  fallbackLabel,
+  fallback,
+  className,
+  fallbackClassName,
+  loading = "lazy",
+}: PreviewImageProps) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) {
-    return <div role="img" aria-label={fallbackLabel} className={cx("wm-preview-image", "wm-preview-image-fallback", fallbackClassName)}>
-      {fallback}
-    </div>;
+    return (
+      <div
+        role="img"
+        aria-label={fallbackLabel}
+        className={cx("wm-preview-image", "wm-preview-image-fallback", fallbackClassName)}
+      >
+        {fallback}
+      </div>
+    );
   }
-  return <img src={src} alt={alt} loading={loading} className={cx("wm-preview-image", className)}
-    onError={() => setFailed(true)} />;
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading={loading}
+      className={cx("wm-preview-image", className)}
+      onError={() => setFailed(true)}
+    />
+  );
 }

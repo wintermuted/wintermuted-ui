@@ -14,9 +14,26 @@ const meta = {
       { id: "archive", label: "Archive project", disabled: true },
     ],
   },
-  argTypes: { label: { control: "text" }, menuLabel: { control: "text" }, items: { control: false } },
-  decorators: [(Story) => <div className="wm-storybook-menu-stage"><Story /></div>],
-  parameters: { docs: { description: { component: "Open with Enter or ArrowDown/ArrowUp. Navigate with arrow keys, Home, and End; Escape dismisses and restores trigger focus. Selections appear in Actions." } } },
+  argTypes: {
+    label: { control: "text" },
+    menuLabel: { control: "text" },
+    items: { control: false },
+  },
+  decorators: [
+    (Story) => (
+      <div className="wm-storybook-menu-stage">
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Open with Enter or ArrowDown/ArrowUp. Navigate with arrow keys, Home, and End; Escape dismisses and restores trigger focus. Selections appear in Actions.",
+      },
+    },
+  },
 } satisfies Meta<typeof Menu>;
 
 export default meta;

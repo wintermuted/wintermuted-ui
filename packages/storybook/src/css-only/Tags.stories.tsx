@@ -6,7 +6,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: "Read-only metadata uses .wm-tag; emphasized metadata or real links use .wm-tag-accent. These are not Badge tones, selectable chips, or removable filters. CSS supplies presentation, not interaction. The shared preview loads @wintermuted/ui-theme/index.css; modular consumers need tokens.css and styles/components/tag.css. See the showcase tags.html examples.",
+        component:
+          "Read-only metadata uses .wm-tag; emphasized metadata or real links use .wm-tag-accent. These are not Badge tones, selectable chips, or removable filters. CSS supplies presentation, not interaction. The shared preview loads @wintermuted/ui-theme/index.css; modular consumers need tokens.css and styles/components/tag.css. See the showcase tags.html examples.",
       },
     },
   },
@@ -37,7 +38,8 @@ export const LinkedReference: Story = {
   parameters: {
     docs: {
       description: {
-        story: "A native link remains keyboard operable. The relative URL opens the matching sibling showcase, including in nested PR previews; local showcase development runs separately on port 4174.",
+        story:
+          "A native link remains keyboard operable. The relative URL opens the matching sibling showcase, including in nested PR previews; local showcase development runs separately on port 4174.",
       },
     },
   },

@@ -4,7 +4,6 @@
   const root = document.documentElement;
   const fontStatusNodes = document.querySelectorAll("[data-font-status]");
 
-
   function wireContentAnchors() {
     const currentTarget = () => {
       if (!window.location.hash) return;
@@ -35,7 +34,8 @@
       const height = topbar.getBoundingClientRect().height;
       const target = currentTarget();
       const gap = parseFloat(getComputedStyle(root).fontSize);
-      const wasAligned = target && Math.abs(target.getBoundingClientRect().top - previousHeight - gap) <= 1;
+      const wasAligned =
+        target && Math.abs(target.getBoundingClientRect().top - previousHeight - gap) <= 1;
       if (height !== previousHeight && wasAligned) scheduleAlignment();
       previousHeight = height;
     }).observe(topbar, { box: "border-box" });
@@ -69,7 +69,8 @@
         const links = Array.from(section.querySelectorAll("a"));
         links.forEach((link) => {
           const group = link.closest(".docs-nav-disclosure");
-          const text = `${sectionLabel} ${group?.querySelector("summary").textContent ?? ""} ${link.textContent}`.toLowerCase();
+          const text =
+            `${sectionLabel} ${group?.querySelector("summary").textContent ?? ""} ${link.textContent}`.toLowerCase();
           link.hidden = !words.every((word) => text.includes(word));
           if (!link.hidden) count += 1;
         });
@@ -81,20 +82,28 @@
         if (words.length) section.open = !section.hidden;
       });
       if (!words.length && unfilteredState) {
-        unfilteredState.forEach((open, disclosure) => { disclosure.open = open; });
+        unfilteredState.forEach((open, disclosure) => {
+          disclosure.open = open;
+        });
         unfilteredState = undefined;
       }
       status.textContent = words.length
-        ? count ? `${count} matching ${count === 1 ? "page" : "pages"}.` : "No matching pages. Try another filter."
+        ? count
+          ? `${count} matching ${count === 1 ? "page" : "pages"}.`
+          : "No matching pages. Try another filter."
         : "";
     });
     filter.hidden = false;
     if (document.readyState === "complete") {
       window.requestAnimationFrame(scrollSidebarToCurrent);
     } else {
-      window.addEventListener("load", () => {
-        window.requestAnimationFrame(scrollSidebarToCurrent);
-      }, { once: true });
+      window.addEventListener(
+        "load",
+        () => {
+          window.requestAnimationFrame(scrollSidebarToCurrent);
+        },
+        { once: true },
+      );
     }
   }
 
@@ -203,10 +212,17 @@
 
   function enhanceChooser(chooser, choices) {
     if (typeof HTMLElement.prototype.showPopover !== "function") return () => {};
-    const icon = choice => choice.path ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${choice.path}</svg>` : "";
+    const icon = (choice) =>
+      choice.path
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${choice.path}</svg>`
+        : "";
     const labels = Array.from(chooser.labels ?? []);
-    const label = labels.map(node => node.textContent.trim()).join(" ") || chooser.getAttribute("aria-label") || "Theme";
-    const id = chooser.id || `docs-chooser-${document.querySelectorAll(".docs-theme-chooser").length}`;
+    const label =
+      labels.map((node) => node.textContent.trim()).join(" ") ||
+      chooser.getAttribute("aria-label") ||
+      "Theme";
+    const id =
+      chooser.id || `docs-chooser-${document.querySelectorAll(".docs-theme-chooser").length}`;
     const wrapper = document.createElement("div");
     wrapper.className = "docs-theme-chooser";
     chooser.before(wrapper);
@@ -217,7 +233,8 @@
     trigger.id = `${id}-trigger`;
     trigger.setAttribute("aria-haspopup", "menu");
     trigger.setAttribute("aria-expanded", "false");
-    if (chooser.hasAttribute("aria-describedby")) trigger.setAttribute("aria-describedby", chooser.getAttribute("aria-describedby"));
+    if (chooser.hasAttribute("aria-describedby"))
+      trigger.setAttribute("aria-describedby", chooser.getAttribute("aria-describedby"));
     const panel = document.createElement("div");
     panel.className = "docs-theme-menu";
     panel.id = `${id}-menu`;
@@ -227,7 +244,7 @@
     trigger.setAttribute("aria-controls", panel.id);
     let parent = panel;
     let groupLabel;
-    const items = choices.map(choice => {
+    const items = choices.map((choice) => {
       if (choice.group !== groupLabel) {
         groupLabel = choice.group;
         parent = panel;
@@ -261,14 +278,16 @@
       return item;
     });
     const update = () => {
-      const choice = choices.find(choice => choice.value === chooser.value);
+      const choice = choices.find((choice) => choice.value === chooser.value);
       trigger.innerHTML = `${icon(choice)}<span></span><svg class="docs-theme-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
       trigger.querySelector("span").textContent = choice.label;
       trigger.setAttribute("aria-label", `${label}: ${choice.label}`);
       trigger.disabled = chooser.disabled;
-      items.forEach(item => item.setAttribute("aria-checked", String(item.dataset.value === chooser.value)));
+      items.forEach((item) =>
+        item.setAttribute("aria-checked", String(item.dataset.value === chooser.value)),
+      );
     };
-    const focusItem = item => {
+    const focusItem = (item) => {
       item.focus({ preventScroll: true });
       const bounds = panel.getBoundingClientRect();
       const top = bounds.top + panel.clientTop;
@@ -285,23 +304,25 @@
       panel.style.left = `${Math.max(8, Math.min(bounds.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8))}px`;
       panel.style.top = `${bounds.bottom + panel.offsetHeight + 8 > window.innerHeight ? Math.max(8, bounds.top - panel.offsetHeight - 4) : bounds.bottom + 4}px`;
       trigger.setAttribute("aria-expanded", "true");
-      focusItem(last ? items.at(-1) : items.find(item => item.dataset.value === chooser.value));
+      focusItem(last ? items.at(-1) : items.find((item) => item.dataset.value === chooser.value));
       pageScroll = { x: window.scrollX, y: window.scrollY };
     };
     trigger.addEventListener("click", () => {
       if (panel.matches(":popover-open")) panel.hidePopover();
       else open();
     });
-    trigger.addEventListener("keydown", event => {
+    trigger.addEventListener("keydown", (event) => {
       if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
       event.preventDefault();
       open(event.key === "ArrowUp");
     });
-    panel.addEventListener("keydown", event => {
+    panel.addEventListener("keydown", (event) => {
       const index = items.indexOf(document.activeElement);
       const next = {
-        ArrowDown: items[(index + 1) % items.length], ArrowUp: items[(index - 1 + items.length) % items.length],
-        Home: items[0], End: items.at(-1),
+        ArrowDown: items[(index + 1) % items.length],
+        ArrowUp: items[(index - 1 + items.length) % items.length],
+        Home: items[0],
+        End: items.at(-1),
       }[event.key];
       if (next) {
         event.preventDefault();
@@ -315,26 +336,40 @@
         panel.hidePopover();
         trigger.focus({ preventScroll: true });
       } else {
-        const match = items.find(item => item.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+        const match = items.find((item) =>
+          item.textContent.toLowerCase().startsWith(event.key.toLowerCase()),
+        );
         if (event.key.length === 1 && match && event.key !== " ") {
           event.preventDefault();
           focusItem(match);
         }
       }
     });
-    panel.addEventListener("beforetoggle", event => {
+    panel.addEventListener("beforetoggle", (event) => {
       trigger.setAttribute("aria-expanded", String(event.newState === "open"));
     });
-    const close = () => { if (panel.matches(":popover-open")) panel.hidePopover(); };
+    const close = () => {
+      if (panel.matches(":popover-open")) panel.hidePopover();
+    };
     window.addEventListener("resize", close);
-    window.addEventListener("scroll", event => {
-      if (event.target === panel) return;
-      // Ignore page-scroll events queued before opening the sticky-footer menu.
-      if ((event.target === document || event.target === window)
-        && window.scrollX === pageScroll?.x && window.scrollY === pageScroll?.y) return;
-      close();
-    }, { capture: true, passive: true });
-    labels.forEach(node => { node.htmlFor = trigger.id; });
+    window.addEventListener(
+      "scroll",
+      (event) => {
+        if (event.target === panel) return;
+        // Ignore page-scroll events queued before opening the sticky-footer menu.
+        if (
+          (event.target === document || event.target === window) &&
+          window.scrollX === pageScroll?.x &&
+          window.scrollY === pageScroll?.y
+        )
+          return;
+        close();
+      },
+      { capture: true, passive: true },
+    );
+    labels.forEach((node) => {
+      node.htmlFor = trigger.id;
+    });
     chooser.hidden = true;
     wrapper.append(trigger, panel);
     update();
@@ -344,7 +379,7 @@
   function wireThemeChooser() {
     if (topbar.dataset.siteThemeOwner === "react") return;
     const system = window.matchMedia("(prefers-color-scheme: dark)");
-    const normalize = (value) => value === "dark" || value === "light" ? value : "system";
+    const normalize = (value) => (value === "dark" || value === "light" ? value : "system");
     let preference = "system";
     try {
       preference = normalize(localStorage.getItem(key));
@@ -353,14 +388,28 @@
     }
     const menus = [];
     const choices = [
-      { value: "system", label: "Auto", path: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>' },
-      { value: "light", label: "Light", path: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' },
-      { value: "dark", label: "Dark", path: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>' },
+      {
+        value: "system",
+        label: "Auto",
+        path: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+      },
+      {
+        value: "light",
+        label: "Light",
+        path: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      },
+      {
+        value: "dark",
+        label: "Dark",
+        path: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
+      },
     ];
     const update = () => {
-      applyTheme(preference === "system" ? system.matches ? "dark" : "light" : preference);
-      getThemeChoosers().forEach((chooser) => { chooser.value = preference; });
-      menus.forEach(update => update());
+      applyTheme(preference === "system" ? (system.matches ? "dark" : "light") : preference);
+      getThemeChoosers().forEach((chooser) => {
+        chooser.value = preference;
+      });
+      menus.forEach((update) => update());
     };
     update();
     system.addEventListener("change", () => {
@@ -395,13 +444,24 @@
   }
 
   function wirePaletteChooser() {
-    for (const [id, attribute] of [["site-palette", "data-site-palette"], ["site-density", "data-density"]]) {
+    for (const [id, attribute] of [
+      ["site-palette", "data-site-palette"],
+      ["site-density", "data-density"],
+    ]) {
       const chooser = document.getElementById(id);
-      const update = enhanceChooser(chooser, [...chooser.options].map(option => ({
-        value: option.value, label: option.textContent, group: option.closest("optgroup")?.label,
-      })));
+      const update = enhanceChooser(
+        chooser,
+        [...chooser.options].map((option) => ({
+          value: option.value,
+          label: option.textContent,
+          group: option.closest("optgroup")?.label,
+        })),
+      );
       chooser.addEventListener("change", update);
-      new MutationObserver(update).observe(root, { attributes: true, attributeFilter: [attribute] });
+      new MutationObserver(update).observe(root, {
+        attributes: true,
+        attributeFilter: [attribute],
+      });
     }
   }
 
@@ -462,7 +522,9 @@
 
     const totalSpend = data.monthly.reduce((sum, row) => sum + row.spend, 0);
     const totalSavings = data.monthly.reduce((sum, row) => sum + row.savings, 0);
-    const activeSubscriptions = data.merchants.filter((row) => row.status !== "Pending Cancel").length;
+    const activeSubscriptions = data.merchants.filter(
+      (row) => row.status !== "Pending Cancel",
+    ).length;
 
     const statMount = mount.querySelector("[data-sample-stats]");
     const tableMount = mount.querySelector("[data-sample-table]");
@@ -498,7 +560,7 @@
 
     if (chartMount) {
       const maxSpend = Math.max(...data.monthly.map((row) => row.spend));
-        chartMount.innerHTML = data.monthly
+      chartMount.innerHTML = data.monthly
         .map((row) => {
           const spendHeight = Math.max(10, Math.round((row.spend / maxSpend) * 140));
           const savingsHeight = Math.max(8, Math.round((row.savings / maxSpend) * 140));
@@ -518,14 +580,16 @@
   wireCopyButtons();
 
   function wireCopyButtons() {
-    document.querySelectorAll('[data-copy]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var pre = btn.closest('.code-sample').querySelector('.code-block');
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pre = btn.closest(".code-sample").querySelector(".code-block");
         if (!pre || !navigator.clipboard) return;
         navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
           var prev = btn.textContent;
-          btn.textContent = 'Copied!';
-          setTimeout(function () { btn.textContent = prev; }, 1500);
+          btn.textContent = "Copied!";
+          setTimeout(function () {
+            btn.textContent = prev;
+          }, 1500);
         });
       });
     });

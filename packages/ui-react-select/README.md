@@ -63,6 +63,7 @@ defaults; unknown vendor defaults are not inferred. The documented adapter
 default is multi-value selection (`isMulti` is true when omitted).
 
 <!-- reference: MultiSelect -->
+
 ### Styling hooks and states
 
 Use the supported react-select `styles`, `className`, `classNamePrefix` and

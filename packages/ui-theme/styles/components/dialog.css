@@ -10,7 +10,9 @@
   box-shadow: var(--wm-shadow-soft);
 }
 
-.wm-dialog::backdrop { background: var(--wm-dialog-backdrop); }
+.wm-dialog::backdrop {
+  background: var(--wm-dialog-backdrop);
+}
 
 .wm-dialog-header {
   display: flex;
@@ -21,7 +23,9 @@
   border-bottom: 1px solid var(--wm-color-border);
 }
 
-.wm-dialog-body { padding: var(--wm-space-4); }
+.wm-dialog-body {
+  padding: var(--wm-space-4);
+}
 
 @media (forced-colors: active) {
   .wm-dialog {

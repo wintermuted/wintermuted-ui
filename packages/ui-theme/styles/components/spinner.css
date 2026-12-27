@@ -26,9 +26,13 @@
 }
 
 @keyframes wm-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wm-spinner-indicator { animation: none; }
+  .wm-spinner-indicator {
+    animation: none;
+  }
 }

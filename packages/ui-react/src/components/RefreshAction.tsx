@@ -8,11 +8,19 @@ import { Button } from "./Button.js";
  * It shows the loading label and is disabled while loading, the retry label after an error, and the
  * idle label otherwise.
  */
-export const RefreshAction = forwardRef<HTMLButtonElement, RefreshActionProps>(function RefreshAction({
-  loading, error, onRefresh, labels, disabled, ...buttonProps
-}, ref) {
-  return <Button {...buttonProps} ref={ref} type="button" onClick={onRefresh}
-    disabled={loading || disabled} aria-busy={loading}>
-    {loading ? labels.loading : error ? labels.retry : labels.idle}
-  </Button>;
-});
+export const RefreshAction = forwardRef<HTMLButtonElement, RefreshActionProps>(
+  function RefreshAction({ loading, error, onRefresh, labels, disabled, ...buttonProps }, ref) {
+    return (
+      <Button
+        {...buttonProps}
+        ref={ref}
+        type="button"
+        onClick={onRefresh}
+        disabled={loading || disabled}
+        aria-busy={loading}
+      >
+        {loading ? labels.loading : error ? labels.retry : labels.idle}
+      </Button>
+    );
+  },
+);

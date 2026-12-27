@@ -20,7 +20,7 @@ function enhanceTabs(root, panelSelector, onActivate = () => {}) {
     panel.setAttribute("aria-labelledby", tab.id);
     panel.tabIndex = 0;
     tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", event => {
+    tab.addEventListener("keydown", (event) => {
       let target;
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         const rtl = getComputedStyle(tablist).direction === "rtl";
@@ -42,10 +42,15 @@ enhanceTabs(document.querySelector("[data-home-workbench]"), "[data-home-panel]"
 document.querySelector("[data-home-views]").hidden = false;
 
 const componentLibrary = document.querySelector("[data-home-components]");
-enhanceTabs(componentLibrary, "[data-home-component-panel]", panel => {
+enhanceTabs(componentLibrary, "[data-home-component-panel]", (panel) => {
   const lines = panel.querySelector(".home-component-sample").innerHTML.split("\n");
-  const indent = Math.min(...lines.filter(line => line.trim()).map(line => line.match(/^\s*/)[0].length));
-  componentLibrary.querySelector("[data-home-component-code]").textContent = lines.map(line => line.slice(indent)).join("\n").trim();
+  const indent = Math.min(
+    ...lines.filter((line) => line.trim()).map((line) => line.match(/^\s*/)[0].length),
+  );
+  componentLibrary.querySelector("[data-home-component-code]").textContent = lines
+    .map((line) => line.slice(indent))
+    .join("\n")
+    .trim();
   document.dispatchEvent(new Event("wm-showcase-content"));
 });
 document.querySelector("[data-home-component-tabs]").hidden = false;
@@ -64,14 +69,19 @@ function enhanceCopy(button, source, status, description) {
   button.hidden = false;
 }
 
-enhanceCopy(document.querySelector("[data-home-copy]"), document.querySelector("[data-home-command]"),
-  document.querySelector("[data-home-copy-status]"), "Install command");
+enhanceCopy(
+  document.querySelector("[data-home-copy]"),
+  document.querySelector("[data-home-command]"),
+  document.querySelector("[data-home-copy-status]"),
+  "Install command",
+);
 
 const form = document.querySelector("[data-home-form]");
-form.addEventListener("submit", event => {
+form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = new FormData(form).get("workspace");
-  form.querySelector("output").textContent = `Preview updated for ${name}. Nothing was sent or saved to a server.`;
+  form.querySelector("output").textContent =
+    `Preview updated for ${name}. Nothing was sent or saved to a server.`;
 });
 form.querySelector("[data-home-update]").disabled = false;
 
@@ -93,7 +103,7 @@ canvasForm.addEventListener("input", () => {
     canvasStatus.textContent = "Live preview paused. Apply to update the image.";
   }
 });
-canvasForm.addEventListener("submit", event => {
+canvasForm.addEventListener("submit", (event) => {
   event.preventDefault();
   renderCanvas();
   canvasStatus.textContent = "Preview applied. Nothing is saved.";
@@ -113,7 +123,7 @@ const themePreview = document.getElementById("home-theme-preview");
 const themeCode = document.querySelector("[data-home-theme-code]");
 const themeStatus = document.querySelector("[data-home-theme-status]");
 const defaultThemeCode = themeCode.textContent;
-let selectedTheme = starterPresets.find(preset => preset.id === "original");
+let selectedTheme = starterPresets.find((preset) => preset.id === "original");
 
 function renderThemePreview() {
   const appearance = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -123,14 +133,15 @@ function renderThemePreview() {
   themeCode.textContent = overrides.length
     ? `@import "@wintermuted/ui-theme/index.css";\n\n/* ${selectedTheme.label}, ${appearance} appearance. */\n.my-app {\n${overrides.map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}`
     : defaultThemeCode;
-  for (const option of themeOptions) option.setAttribute("aria-pressed", String(option.dataset.homeTheme === selectedTheme.id));
+  for (const option of themeOptions)
+    option.setAttribute("aria-pressed", String(option.dataset.homeTheme === selectedTheme.id));
   const message = `${selectedTheme.label}. Only this example changes.`;
   if (themeStatus.textContent !== message) themeStatus.textContent = message;
 }
 
 for (const option of themeOptions) {
   option.addEventListener("click", () => {
-    selectedTheme = starterPresets.find(preset => preset.id === option.dataset.homeTheme);
+    selectedTheme = starterPresets.find((preset) => preset.id === option.dataset.homeTheme);
     document.dispatchEvent(new Event("wm-showcase-content"));
   });
 }
@@ -144,11 +155,13 @@ for (const sample of document.querySelectorAll("[data-home-code-sample]")) {
   document.addEventListener("wm-showcase-content", () => {
     if (source.textContent === previousSource) return;
     previousSource = source.textContent;
-    gutter.replaceChildren(...previousSource.split("\n").map((_, index) => {
-      const line = document.createElement("span");
-      line.dataset.line = String(index + 1);
-      return line;
-    }));
+    gutter.replaceChildren(
+      ...previousSource.split("\n").map((_, index) => {
+        const line = document.createElement("span");
+        line.dataset.line = String(index + 1);
+        return line;
+      }),
+    );
     gutter.hidden = false;
     status.textContent = "";
   });

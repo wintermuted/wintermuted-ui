@@ -21,7 +21,9 @@ body {
   /* Solid, so axe can measure text contrast on the page background. */
   background: var(--wm-color-bg);
   line-height: 1.6;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 ::selection {
@@ -33,7 +35,9 @@ a {
   text-decoration: underline;
   text-decoration-color: var(--wm-color-link-underline);
   text-underline-offset: 0.15em;
-  transition: text-decoration-color 0.15s ease, color 0.2s ease;
+  transition:
+    text-decoration-color 0.15s ease,
+    color 0.2s ease;
 }
 
 a:hover {
@@ -70,7 +74,10 @@ textarea {
   border: 1px solid var(--wm-color-border-strong);
   border-radius: var(--wm-radius-xs);
   padding: 0.7rem 0.85rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 input:focus,

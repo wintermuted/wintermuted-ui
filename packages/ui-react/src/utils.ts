@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect } from "react";
 
 /** Returns the class names that are strings and not empty, joined with spaces. */
-export const cx = (...values: (string | false | null | undefined)[]) => values.filter(Boolean).join(" ");
+export const cx = (...values: (string | false | null | undefined)[]) =>
+  values.filter(Boolean).join(" ");
 /**
  * Runs an effect after the DOM updates and before the browser paints.
  *
@@ -41,9 +42,17 @@ export function resolveLocale(locale?: string): string | undefined {
  * @returns The formatted number.
  * @throws `RangeError` if `locale` isn't a valid language tag.
  */
-export function formatNumber(value: number, locale?: string, options?: Intl.NumberFormatOptions): string {
-  if (!Number.isFinite(value)) return new Intl.NumberFormat(resolveLocale(locale), options).format(value);
-  const significant = value.toExponential().split("e")[0].replace(/[^0-9]/g, "").length;
+export function formatNumber(
+  value: number,
+  locale?: string,
+  options?: Intl.NumberFormatOptions,
+): string {
+  if (!Number.isFinite(value))
+    return new Intl.NumberFormat(resolveLocale(locale), options).format(value);
+  const significant = value
+    .toExponential()
+    .split("e")[0]
+    .replace(/[^0-9]/g, "").length;
   const tiny = value !== 0 && Math.abs(value) < 1e-6;
   return new Intl.NumberFormat(resolveLocale(locale), {
     maximumSignificantDigits: significant,

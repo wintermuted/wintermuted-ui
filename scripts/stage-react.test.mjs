@@ -8,12 +8,24 @@ import { fileURLToPath } from "node:url";
 
 test("theme consumer guidance is included in the real npm pack file list", () => {
   assert.ok(process.env.npm_execpath, "Run packaging checks through npm.");
-  const [packed] = JSON.parse(execFileSync(process.execPath, [
-    process.env.npm_execpath, "pack", fileURLToPath(new URL("../packages/ui-theme/", import.meta.url)),
-    "--dry-run", "--json",
-  ], { encoding: "utf8" }));
+  const [packed] = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        process.env.npm_execpath,
+        "pack",
+        fileURLToPath(new URL("../packages/ui-theme/", import.meta.url)),
+        "--dry-run",
+        "--json",
+      ],
+      { encoding: "utf8" },
+    ),
+  );
   for (const file of ["README.md", "AGENTS.md"]) {
-    assert.ok(packed.files.some(entry => entry.path === file), `Missing packed theme guidance: ${file}`);
+    assert.ok(
+      packed.files.some((entry) => entry.path === file),
+      `Missing packed theme guidance: ${file}`,
+    );
   }
 });
 
@@ -33,21 +45,37 @@ for (const project of ["ui-react", "ui-react-select"]) {
     mkdirSync(compiler, { recursive: true });
     writeFileSync(join(compiler, "package.json"), JSON.stringify({ bin: { tsc: "noop.cjs" } }));
     writeFileSync(join(compiler, "noop.cjs"), "");
-    execFileSync(process.execPath, [join(root, "scripts", "stage-react.mjs"), project], { cwd: root });
+    execFileSync(process.execPath, [join(root, "scripts", "stage-react.mjs"), project], {
+      cwd: root,
+    });
 
     const staged = join(root, "dist", "packages", project);
     for (const file of ["README.md", "AGENTS.md"]) {
-      assert.equal(readFileSync(join(staged, file), "utf8"), readFileSync(join(source, file), "utf8"), file);
+      assert.equal(
+        readFileSync(join(staged, file), "utf8"),
+        readFileSync(join(source, file), "utf8"),
+        file,
+      );
     }
-    assert.match(readFileSync(join(staged, "README.md"), "utf8"), /\[consumer agent guide\]\(\.\/AGENTS\.md\)/);
+    assert.match(
+      readFileSync(join(staged, "README.md"), "utf8"),
+      /\[consumer agent guide\]\(\.\/AGENTS\.md\)/,
+    );
     const manifest = JSON.parse(readFileSync(join(staged, "package.json"), "utf8"));
     assert.equal(manifest.scripts?.prepack, undefined);
     assert.ok(process.env.npm_execpath, "Run packaging checks through npm.");
-    const [packed] = JSON.parse(execFileSync(process.execPath, [
-      process.env.npm_execpath, "pack", staged, "--dry-run", "--json",
-    ], { cwd: root, encoding: "utf8" }));
+    const [packed] = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [process.env.npm_execpath, "pack", staged, "--dry-run", "--json"],
+        { cwd: root, encoding: "utf8" },
+      ),
+    );
     for (const file of ["README.md", "AGENTS.md"]) {
-      assert.ok(packed.files.some(entry => entry.path === file), `Missing staged packed guidance: ${file}`);
+      assert.ok(
+        packed.files.some((entry) => entry.path === file),
+        `Missing staged packed guidance: ${file}`,
+      );
     }
   });
 }

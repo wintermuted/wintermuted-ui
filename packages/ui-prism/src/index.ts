@@ -70,10 +70,16 @@ function createHighlighter(prism: typeof Prism): PrismHighlighter {
   const highlight: PrismHighlighter["highlight"] = (source, language) => {
     const normalized = language.trim().toLowerCase();
     const fallback = { html: escapeSource(source), language: normalized };
-    const grammar = Object.hasOwn(prism.languages, normalized) ? prism.languages[normalized] : undefined;
+    const grammar = Object.hasOwn(prism.languages, normalized)
+      ? prism.languages[normalized]
+      : undefined;
     if (!grammar || typeof grammar !== "object") return { ...fallback, status: "skipped" };
     try {
-      return { html: prism.highlight(source, grammar, normalized), language: normalized, status: "highlighted" };
+      return {
+        html: prism.highlight(source, grammar, normalized),
+        language: normalized,
+        status: "highlighted",
+      };
     } catch (error) {
       return { ...fallback, status: "error", error };
     }
@@ -100,16 +106,23 @@ function createHighlighter(prism: typeof Prism): PrismHighlighter {
       if ("matches" in root && typeof root.matches === "function" && root.matches("code")) {
         elements.unshift(root as Element);
       }
-      return elements.map(element => highlightElement(element));
+      return elements.map((element) => highlightElement(element));
     },
     registerLanguage(language, grammar) {
       const normalized = language.trim().toLowerCase();
-      if (!/^[a-z0-9][a-z0-9_-]*$/.test(normalized) ||
-          ["constructor", "prototype", "__proto__"].includes(normalized)) {
-        throw new TypeError("Use a non-reserved language identifier containing letters, digits, hyphens or underscores.");
+      if (
+        !/^[a-z0-9][a-z0-9_-]*$/.test(normalized) ||
+        ["constructor", "prototype", "__proto__"].includes(normalized)
+      ) {
+        throw new TypeError(
+          "Use a non-reserved language identifier containing letters, digits, hyphens or underscores.",
+        );
       }
       Object.defineProperty(prism.languages, normalized, {
-        value: grammar, configurable: true, enumerable: true, writable: true,
+        value: grammar,
+        configurable: true,
+        enumerable: true,
+        writable: true,
       });
     },
   };
@@ -145,7 +158,7 @@ async function initialize(): Promise<PrismHighlighter> {
  * initialization; a failed load can be retried. Never fetches remote grammars.
  */
 export function initPrism(): Promise<PrismHighlighter> {
-  initialization ??= initialize().catch(error => {
+  initialization ??= initialize().catch((error) => {
     initialization = undefined;
     throw error;
   });

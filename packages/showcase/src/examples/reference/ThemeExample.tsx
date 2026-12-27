@@ -11,7 +11,14 @@ export function FooterAppearance() {
 /** Shows a theme selector with the current preference and resolved theme. */
 export function ThemePreference() {
   const { preference, resolvedTheme } = useTheme();
-  return <><ThemeSelect label="Reference appearance" /><p>Preference: {preference}. Resolved: {resolvedTheme}.</p></>;
+  return (
+    <>
+      <ThemeSelect label="Reference appearance" />
+      <p>
+        Preference: {preference}. Resolved: {resolvedTheme}.
+      </p>
+    </>
+  );
 }
 
 /**
@@ -19,5 +26,10 @@ export function ThemePreference() {
  * `wm-showcase-theme`.
  */
 export default function ThemeExample() {
-  return <ThemeProvider storageKey="wm-showcase-theme"><FooterAppearance /><ThemePreference /></ThemeProvider>;
+  return (
+    <ThemeProvider storageKey="wm-showcase-theme">
+      <FooterAppearance />
+      <ThemePreference />
+    </ThemeProvider>
+  );
 }

@@ -12,20 +12,26 @@ Values are in rem and follow the root font size.
 
 <TokenCatalog kind="spacing" />
 
-<Source language="css" code={`.project-summary {
+<Source
+  language="css"
+  code={`.project-summary {
   display: grid;
   gap: var(--wm-space-2);
   padding: var(--wm-space-4);
-}`} />
+}`}
+/>
 
 Density does **not** change the general spacing scale or typography. A layout
 that should follow a density scope opts in explicitly:
 
-<Source language="css" code={`.project-actions {
+<Source
+  language="css"
+  code={`.project-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--wm-density-gap, var(--wm-space-2));
-}`} />
+}`}
+/>
 
 The fallback matters: the default density resets optional properties to
 `initial`, allowing each component or application to use its original spacing.

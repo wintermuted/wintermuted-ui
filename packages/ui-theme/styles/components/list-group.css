@@ -11,4 +11,6 @@
   border-bottom: 1px solid var(--wm-color-border);
 }
 
-.wm-list-item:last-child { border-bottom: 0; }
+.wm-list-item:last-child {
+  border-bottom: 0;
+}

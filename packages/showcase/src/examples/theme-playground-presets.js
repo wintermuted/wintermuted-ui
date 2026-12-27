@@ -6,10 +6,22 @@ export const pressBookPalettes = [
   ["nomad-letters", "Nomad Letters", "Nomad", "#e2e9f0", "#1c1b19"],
   ["built-to-grow", "Built to Grow", "Grow", "#292432", "#dbc895"],
   ["maintenance-part-one", "Maintenance", "Maintenance", "#6e665b", "#dfc78e"],
-  ["the-art-of-doing-science-and-engineering", "The Art of Doing Science and Engineering", "Science", "#303328", "#f9c350"],
+  [
+    "the-art-of-doing-science-and-engineering",
+    "The Art of Doing Science and Engineering",
+    "Science",
+    "#303328",
+    "#f9c350",
+  ],
   ["origins-of-efficiency", "The Origins of Efficiency", "Efficiency", "#0d121f", "#d0d1d4"],
   ["poor-charlies-almanack", "Poor Charlie's Almanack", "Almanack", "#18185e", "#c1b676"],
-  ["the-making-of-prince-of-persia", "The Making of Prince of Persia", "Persia", "#2328a0", "#ef9e40"],
+  [
+    "the-making-of-prince-of-persia",
+    "The Making of Prince of Persia",
+    "Persia",
+    "#2328a0",
+    "#ef9e40",
+  ],
   ["scaling", "The Scaling Era", "Scaling Era", "#e2e2e2", "#504f4f"],
   ["boom", "Boom", "Boom", "#4d1a28", "#ebadcb"],
   ["scaling-people", "Scaling People", "Scaling People", "#143199", "#dee6ff"],
@@ -25,17 +37,34 @@ export const pressBookPalettes = [
   ["the-dream-machine", "The Dream Machine", "Dream Machine", "#e2e9f0", "#222222"],
   ["high-growth-handbook", "High Growth Handbook", "High Growth", "#353f54", "#0aeb9a"],
 ].map(([slug, title, label, background, foreground]) => ({
-  slug, title, label, background, foreground, url: `https://stripe.press/book/${slug}`,
+  slug,
+  title,
+  label,
+  background,
+  foreground,
+  url: `https://stripe.press/book/${slug}`,
 }));
 
 function mixColor(from, to, amount) {
-  const channels = color => color.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16));
-  const a = channels(from), b = channels(to);
-  return `#${a.map((channel, index) => Math.round(channel + (b[index] - channel) * amount).toString(16).padStart(2, "0")).join("")}`;
+  const channels = (color) =>
+    color
+      .slice(1)
+      .match(/../g)
+      .map((channel) => Number.parseInt(channel, 16));
+  const a = channels(from),
+    b = channels(to);
+  return `#${a
+    .map((channel, index) =>
+      Math.round(channel + (b[index] - channel) * amount)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
 }
 
 function readableColor(color, backgrounds, minimum) {
-  const worstRatio = candidate => Math.min(...backgrounds.map(background => contrastRatio(candidate, background)));
+  const worstRatio = (candidate) =>
+    Math.min(...backgrounds.map((background) => contrastRatio(candidate, background)));
   const target = worstRatio("#000000") > worstRatio("#ffffff") ? "#000000" : "#ffffff";
   for (let step = 0; step <= 100; step += 1) {
     const candidate = mixColor(color, target, step / 100);
@@ -85,7 +114,12 @@ export const themeDefaults = {
   },
 };
 
-const surfaceTokens = ["--wm-color-bg", "--wm-color-surface-solid", "--wm-color-surface-muted", "--wm-color-surface-strong"];
+const surfaceTokens = [
+  "--wm-color-bg",
+  "--wm-color-surface-solid",
+  "--wm-color-surface-muted",
+  "--wm-color-surface-strong",
+];
 
 // Text colors, each with the tinted background it also sits on. Code blocks and inline code use the
 // surface tokens, and Prism highlights syntax with the accent, success, warning and danger colors.
@@ -104,7 +138,7 @@ const textTokens = [
 // palette inherits from the theme. A color that already passes is kept; a failing inherited color is
 // set, moved toward black or white.
 function withReadableText(palette, appearance) {
-  const value = name => palette[name] ?? themeDefaults[appearance][name];
+  const value = (name) => palette[name] ?? themeDefaults[appearance][name];
   const surfaces = surfaceTokens.map(value);
   const result = { ...palette };
   for (const [name, tint] of textTokens) {
@@ -126,10 +160,18 @@ function bookTheme(background, foreground) {
     "--wm-color-surface-muted": muted,
     "--wm-color-surface-strong": strong,
     "--wm-color-text": readableColor(foreground, surfaces, 4.5),
-    "--wm-color-text-secondary": readableColor(mixColor(foreground, background, 0.05), surfaces, 4.5),
+    "--wm-color-text-secondary": readableColor(
+      mixColor(foreground, background, 0.05),
+      surfaces,
+      4.5,
+    ),
     "--wm-color-text-muted": readableColor(mixColor(foreground, background, 0.18), surfaces, 4.5),
     "--wm-color-border": mixColor(background, foreground, 0.25),
-    "--wm-color-border-strong": readableColor(mixColor(foreground, background, 0.4), [background, solid], 3),
+    "--wm-color-border-strong": readableColor(
+      mixColor(foreground, background, 0.4),
+      [background, solid],
+      3,
+    ),
     "--wm-color-accent": readableColor(foreground, [background, solid, accentSoft], 4.5),
     "--wm-color-accent-soft": accentSoft,
     "--wm-color-accent-border": foreground,
@@ -143,13 +185,17 @@ function bookTheme(background, foreground) {
 
 export const starterPresets = [
   {
-    id: "original", label: "Wintermuted defaults",
+    id: "original",
+    label: "Wintermuted defaults",
     description: "The original neutral surfaces and blue accents from this documentation copy.",
     themes: { light: {}, dark: {} },
   },
   {
-    id: "press", label: "Press", group: "Press",
-    description: "Stripe Press-inspired ink and ivory, serif headings, clean sans body text and monospace labels. Uses local fallback fonts, not Stripe's font files.",
+    id: "press",
+    label: "Press",
+    group: "Press",
+    description:
+      "Stripe Press-inspired ink and ivory, serif headings, clean sans body text and monospace labels. Uses local fallback fonts, not Stripe's font files.",
     themes: {
       light: {
         "--wm-color-bg": "#f7f7ef",
@@ -191,18 +237,24 @@ export const starterPresets = [
       },
     },
   },
-  ...pressBookPalettes.map(reference => {
+  ...pressBookPalettes.map((reference) => {
     const { background, foreground } = reference;
-    const [light, dark] = contrastRatio(background, "#000000") > contrastRatio(foreground, "#000000")
-      ? [background, foreground] : [foreground, background];
+    const [light, dark] =
+      contrastRatio(background, "#000000") > contrastRatio(foreground, "#000000")
+        ? [background, foreground]
+        : [foreground, background];
     return {
-      id: `press-${reference.slug}`, label: reference.label, group: "Press", reference,
+      id: `press-${reference.slug}`,
+      label: reference.label,
+      group: "Press",
+      reference,
       description: `Stripe Press's ${reference.title} color pair (${background} / ${foreground}), reversed between light and dark with contrast-adjusted text and borders.`,
       themes: { light: bookTheme(light, dark), dark: bookTheme(dark, light) },
     };
   }),
   {
-    id: "herb", label: "Herb",
+    id: "herb",
+    label: "Herb",
     description: "Fresh green surfaces with leafy accents and a deep forest dark appearance.",
     themes: {
       light: {
@@ -236,7 +288,8 @@ export const starterPresets = [
     },
   },
   {
-    id: "citrus", label: "Citrus",
+    id: "citrus",
+    label: "Citrus",
     description: "Lemon-tinted surfaces with golden accents and a warm olive dark appearance.",
     themes: {
       light: {
@@ -270,7 +323,8 @@ export const starterPresets = [
     },
   },
   {
-    id: "tomato", label: "Tomato",
+    id: "tomato",
+    label: "Tomato",
     description: "Soft coral surfaces with rich red accents and an earthy dark appearance.",
     themes: {
       light: {
@@ -304,8 +358,10 @@ export const starterPresets = [
     },
   },
   {
-    id: "oat", label: "Oat",
-    description: "Warm parchment surfaces with toasted brown accents and a soft cocoa dark appearance.",
+    id: "oat",
+    label: "Oat",
+    description:
+      "Warm parchment surfaces with toasted brown accents and a soft cocoa dark appearance.",
     themes: {
       light: {
         "--wm-color-bg": "#fbf5e9",
@@ -337,11 +393,19 @@ export const starterPresets = [
       },
     },
   },
-].map(preset => preset.id === "original" ? preset : {
-  ...preset,
-  themes: Object.fromEntries(["light", "dark"].map(appearance =>
-    [appearance, withReadableText(preset.themes[appearance], appearance)])),
-});
+].map((preset) =>
+  preset.id === "original"
+    ? preset
+    : {
+        ...preset,
+        themes: Object.fromEntries(
+          ["light", "dark"].map((appearance) => [
+            appearance,
+            withReadableText(preset.themes[appearance], appearance),
+          ]),
+        ),
+      },
+);
 
 export const starterPresetGroups = starterPresets.reduce((groups, preset) => {
   let group = groups.at(-1);
@@ -354,12 +418,21 @@ export const starterPresetGroups = starterPresets.reduce((groups, preset) => {
 }, []);
 
 export function applyStarterPreset(state, id) {
-  const preset = starterPresets.find(item => item.id === id);
+  const preset = starterPresets.find((item) => item.id === id);
   if (!preset) throw new Error("Choose an available starter preset.");
-  const themes = Object.fromEntries(["light", "dark"].map(theme => [
-    theme, Object.fromEntries(tokens.map(token => [
-      token.name, preset.themes[theme][token.name] ?? state[theme][token.name].original,
-    ])),
-  ]));
-  return importPreset(state, JSON.stringify({ schemaVersion: 2, format: "wintermuted-theme-preset", themes }));
+  const themes = Object.fromEntries(
+    ["light", "dark"].map((theme) => [
+      theme,
+      Object.fromEntries(
+        tokens.map((token) => [
+          token.name,
+          preset.themes[theme][token.name] ?? state[theme][token.name].original,
+        ]),
+      ),
+    ]),
+  );
+  return importPreset(
+    state,
+    JSON.stringify({ schemaVersion: 2, format: "wintermuted-theme-preset", themes }),
+  );
 }

@@ -43,15 +43,15 @@ CI evidence rather than inventing baselines.
 
 ## Release identities and artifacts
 
-| Package | Source manifest | Published content | Tag |
-| --- | --- | --- | --- |
-| `@wintermuted/ui-theme` | `packages/ui-theme/package.json` | CSS, the CSS-loading root, README, and license | `ui-theme@X.Y.Z` |
-| `@wintermuted/ui-react` | `packages/ui-react/package.json` | Staged ESM, declarations, manifest, README, and license | `ui-react@X.Y.Z` |
-| `@wintermuted/ui-react-select` | `packages/ui-react-select/package.json` | Staged MultiSelect ESM, declarations, manifest, README, and license | `ui-react-select@X.Y.Z` |
-| `@wintermuted/ui-lucide` | `packages/ui-lucide/package.json` | Staged ESM, declarations, bundled classic script and notices | `ui-lucide@X.Y.Z` |
-| `@wintermuted/ui-prism` | `packages/ui-prism/package.json` | Staged ESM, declarations, scoped CSS, bundled classic script and notices | `ui-prism@X.Y.Z` |
-| `@wintermuted/ui-mermaid` | `packages/ui-mermaid/package.json` | Staged ESM, declarations, bundled classic script and notices | `ui-mermaid@X.Y.Z` |
-| `@wintermuted/showcase` (private) | `packages/showcase/package.json` | GitHub release archive `showcase-X.Y.Z.tar.gz` containing `.nojekyll` and the static `showcase/` site | `showcase@X.Y.Z` |
+| Package                           | Source manifest                         | Published content                                                                                     | Tag                     |
+| --------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------- |
+| `@wintermuted/ui-theme`           | `packages/ui-theme/package.json`        | CSS, the CSS-loading root, README, and license                                                        | `ui-theme@X.Y.Z`        |
+| `@wintermuted/ui-react`           | `packages/ui-react/package.json`        | Staged ESM, declarations, manifest, README, and license                                               | `ui-react@X.Y.Z`        |
+| `@wintermuted/ui-react-select`    | `packages/ui-react-select/package.json` | Staged MultiSelect ESM, declarations, manifest, README, and license                                   | `ui-react-select@X.Y.Z` |
+| `@wintermuted/ui-lucide`          | `packages/ui-lucide/package.json`       | Staged ESM, declarations, bundled classic script and notices                                          | `ui-lucide@X.Y.Z`       |
+| `@wintermuted/ui-prism`           | `packages/ui-prism/package.json`        | Staged ESM, declarations, scoped CSS, bundled classic script and notices                              | `ui-prism@X.Y.Z`        |
+| `@wintermuted/ui-mermaid`         | `packages/ui-mermaid/package.json`      | Staged ESM, declarations, bundled classic script and notices                                          | `ui-mermaid@X.Y.Z`      |
+| `@wintermuted/showcase` (private) | `packages/showcase/package.json`        | GitHub release archive `showcase-X.Y.Z.tar.gz` containing `.nojekyll` and the static `showcase/` site | `showcase@X.Y.Z`        |
 
 Versions are independent: a React-only change need not bump the theme. When the theme changes, Nx may also update the dependent React package and its required theme range. `preserveMatchingDependencyRanges` is disabled so an out-of-range major dependency update can be written instead of blocking release preparation.
 
@@ -61,36 +61,36 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 
 ## Configuration map
 
-| File | Responsibility |
-| --- | --- |
-| `nx.json` | Released projects, independent versions, tag format, conventional commits, dependency updates, changelogs |
-| `packages/*/package.json` | Public exports, package files, dependencies, pack/publish targets |
-| `scripts/release.mjs` | Dry run, preparation state, and GitHub release finalization |
-| `scripts/release-publication.mjs` | First-time-name publication order, per-package authentication fallback, and exact downloadable-content verification |
-| `scripts/release-push.mjs` | Atomic release tag/main reconciliation without changing prepared source identity |
-| `scripts/release-source.mjs` | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery |
-| `scripts/release-assets.mjs` | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets |
-| `scripts/release-documentation.mjs` | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives |
-| `scripts/stage-release-docs.mjs` | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction |
-| `scripts/release-changelog.mjs` | Finalize each changed project's notes from its own pre-release baseline |
-| `scripts/release-baseline.mjs` | Temporary legacy/first-React baselines and first showcase/select release detection |
-| `scripts/stage-react.mjs` | Assemble either React package without bundling peers |
-| `.github/workflows/react-package.yml` | Compatibility workflow reused as the release gate and by CI |
-| `.github/workflows/auto-release.yml` | Publication, atomic Git push, finalization, and theme downstream dispatch. Node comes from the workflow revision's `.nvmrc`, so recovery can release a source that predates it |
-| `.github/workflows/publish-package.yml` | Inspect publication, recover package assets, or deliberately republish an existing tagged package |
-| `.github/workflows/bump-downstream.yml` | Notify configured downstream theme consumers |
+| File                                    | Responsibility                                                                                                                                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `nx.json`                               | Released projects, independent versions, tag format, conventional commits, dependency updates, changelogs                                                                      |
+| `packages/*/package.json`               | Public exports, package files, dependencies, pack/publish targets                                                                                                              |
+| `scripts/release.mjs`                   | Dry run, preparation state, and GitHub release finalization                                                                                                                    |
+| `scripts/release-publication.mjs`       | First-time-name publication order, per-package authentication fallback, and exact downloadable-content verification                                                            |
+| `scripts/release-push.mjs`              | Atomic release tag/main reconciliation without changing prepared source identity                                                                                               |
+| `scripts/release-source.mjs`            | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery                                                                 |
+| `scripts/release-assets.mjs`            | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets                                                                          |
+| `scripts/release-documentation.mjs`     | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives                                                                           |
+| `scripts/stage-release-docs.mjs`        | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction                                                         |
+| `scripts/release-changelog.mjs`         | Finalize each changed project's notes from its own pre-release baseline                                                                                                        |
+| `scripts/release-baseline.mjs`          | Temporary legacy/first-React baselines and first showcase/select release detection                                                                                             |
+| `scripts/stage-react.mjs`               | Assemble either React package without bundling peers                                                                                                                           |
+| `.github/workflows/react-package.yml`   | Compatibility workflow reused as the release gate and by CI                                                                                                                    |
+| `.github/workflows/auto-release.yml`    | Publication, atomic Git push, finalization, and theme downstream dispatch. Node comes from the workflow revision's `.nvmrc`, so recovery can release a source that predates it |
+| `.github/workflows/publish-package.yml` | Inspect publication, recover package assets, or deliberately republish an existing tagged package                                                                              |
+| `.github/workflows/bump-downstream.yml` | Notify configured downstream theme consumers                                                                                                                                   |
 
 ## Version selection
 
 Use conventional commits and preserve the intended message when squashing a PR:
 
-| Change | Example merge message | Expected selection |
-| --- | --- | --- |
-| Bug fix | `fix: correct dialog focus restoration` | Patch for affected released projects |
-| New compatible feature | `feat: add a component variant` | Minor for affected released projects |
-| Removed export or incompatible API | `feat!: separate CSS theme from React integration` | Major for affected released projects |
-| Dropped Node.js line in `engines.node` | `feat!: require Node.js 24 or newer` | Major for affected released projects. Update the [upgrade guidance](supported-platforms.md#nodejs-version) and package READMEs too |
-| Non-releasable maintenance | `chore: update repository tooling` | No bump unless other releasable changes exist |
+| Change                                 | Example merge message                              | Expected selection                                                                                                                 |
+| -------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Bug fix                                | `fix: correct dialog focus restoration`            | Patch for affected released projects                                                                                               |
+| New compatible feature                 | `feat: add a component variant`                    | Minor for affected released projects                                                                                               |
+| Removed export or incompatible API     | `feat!: separate CSS theme from React integration` | Major for affected released projects                                                                                               |
+| Dropped Node.js line in `engines.node` | `feat!: require Node.js 24 or newer`               | Major for affected released projects. Update the [upgrade guidance](supported-platforms.md#nodejs-version) and package READMEs too |
+| Non-releasable maintenance             | `chore: update repository tooling`                 | No bump unless other releasable changes exist                                                                                      |
 
 A `BREAKING CHANGE:` footer is another way to express a breaking release. A message alone does not select every package: Nx combines commit history with affected project files and dependency relationships. Review the dry-run output rather than assuming a version from the PR title.
 
@@ -221,11 +221,11 @@ retrying or suppressing failed assertions.
 
 The wrapper has three modes:
 
-| Mode | Effect |
-| --- | --- |
-| `--dry-run` or no flag | Preview versions/changelogs; skip publication and persistent version writes |
-| `--prepare` | Require a clean checkout, run Nx version/changelog preparation, create local commit/tags, save state |
-| `--finalize` | Require saved state matching HEAD; create GitHub releases without re-versioning or pushing |
+| Mode                   | Effect                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--dry-run` or no flag | Preview versions/changelogs; skip publication and persistent version writes                          |
+| `--prepare`            | Require a clean checkout, run Nx version/changelog preparation, create local commit/tags, save state |
+| `--finalize`           | Require saved state matching HEAD; create GitHub releases without re-versioning or pushing           |
 
 Preparation writes `.nx/release-state.json` with each project's pre-release baseline commit, project version data, and prepared commit. Workflow outputs distinguish any release (`released`), a theme release (`theme_released`), and a showcase release (`showcase_released`). `projects` contains only changed npm-publishable project names; `tags` contains all release tags, including showcase. Publication is skipped when the public project filter is empty. Showcase outputs also include its version and tag.
 
@@ -299,16 +299,16 @@ Each recipient receives the repository dispatch event `ui-theme-release` with `c
 
 Identify the failed stage and inspect npm and GitHub before retrying. Never infer that nothing published merely because the overall job failed.
 
-| Failure | What may already exist | Response |
-| --- | --- | --- |
-| Compatibility or preparation | No publication from this run | Fix the reported source/configuration problem and rerun CI. |
-| Trusted npm attempt | Some package versions may exist | Inspect the fallback result and registry before further action. |
-| Both npm attempts | One package may have published; Git refs have not been pushed by this run | Correct permissions/content problems, then recover the failed release run. Do not reuse a published version with different content. |
-| Atomic Git push | npm packages may exist; release Git refs were not updated by that push | Resolve remote advancement/access issues and verify the exact published content before retrying. Do not force-push main. |
-| GitHub finalization | npm packages and Git tags exist | Recover GitHub release creation using the prepared state from the same release context or deliberate maintainer recovery; do not republish just to create a release page. |
-| Package asset upload | npm packages and matching GitHub releases exist | Use assets-only recovery to attach the checksum-verified registry tarball. Never republish npm or overwrite a different existing asset. |
-| Showcase archive upload | Git tags and GitHub releases exist; the static asset may be absent | Recover the exact tagged site's checked static archive and upload it to the matching showcase release. Do not bump versions or republish npm packages. |
-| Downstream dispatch | Packages, tags, and GitHub releases exist | Retry the dispatch for the existing theme version; do not create another package release. |
+| Failure                      | What may already exist                                                    | Response                                                                                                                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compatibility or preparation | No publication from this run                                              | Fix the reported source/configuration problem and rerun CI.                                                                                                               |
+| Trusted npm attempt          | Some package versions may exist                                           | Inspect the fallback result and registry before further action.                                                                                                           |
+| Both npm attempts            | One package may have published; Git refs have not been pushed by this run | Correct permissions/content problems, then recover the failed release run. Do not reuse a published version with different content.                                       |
+| Atomic Git push              | npm packages may exist; release Git refs were not updated by that push    | Resolve remote advancement/access issues and verify the exact published content before retrying. Do not force-push main.                                                  |
+| GitHub finalization          | npm packages and Git tags exist                                           | Recover GitHub release creation using the prepared state from the same release context or deliberate maintainer recovery; do not republish just to create a release page. |
+| Package asset upload         | npm packages and matching GitHub releases exist                           | Use assets-only recovery to attach the checksum-verified registry tarball. Never republish npm or overwrite a different existing asset.                                   |
+| Showcase archive upload      | Git tags and GitHub releases exist; the static asset may be absent        | Recover the exact tagged site's checked static archive and upload it to the matching showcase release. Do not bump versions or republish npm packages.                    |
+| Downstream dispatch          | Packages, tags, and GitHub releases exist                                 | Retry the dispatch for the existing theme version; do not create another package release.                                                                                 |
 
 If main advanced after a failed run, do not blindly rerun an older preparation and publish different content under an existing npm version. Compare the release logs, manifests, tags, and registry first. A published npm version is immutable.
 
@@ -440,6 +440,7 @@ To recover:
    the authorization and dispatch the same recovery again; never bump past
    `2.4.0`. If a dispatch creates no jobs, check the `auto-release` concurrency
    queue before dispatching again.
+
 4. The next push to main then plans versions after the recovered tags.
 
 Releases prepared after this incident publish first-time names before existing

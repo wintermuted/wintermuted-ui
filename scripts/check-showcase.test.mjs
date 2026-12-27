@@ -18,7 +18,10 @@ function fixture(t) {
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
   }
-  for (const [filename, content] of documentationSearchAssets(site, resolve("packages/showcase/src/pages"))) {
+  for (const [filename, content] of documentationSearchAssets(
+    site,
+    resolve("packages/showcase/src/pages"),
+  )) {
     writeFileSync(resolve(output, filename), content);
   }
   for (const page of site.pages) {
@@ -27,10 +30,13 @@ function fixture(t) {
       ${docs ? "<!-- site:docs-open -->" : ""}<main${docs ? ' class="docs-main"' : ""}></main>${docs ? "<!-- site:docs-close -->" : ""}
       <!-- site:vendors --><!-- site:scripts --></body></html>`;
     const dom = new JSDOM(renderPage(html, page.file, site));
-    for (const element of dom.window.document.querySelectorAll("a[href], link[href], script[src], img[src]")) {
+    for (const element of dom.window.document.querySelectorAll(
+      "a[href], link[href], script[src], img[src]",
+    )) {
       const attribute = element.hasAttribute("href") ? "href" : "src";
       const reference = element.getAttribute(attribute);
-      if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference) || reference === "../storybook/") continue;
+      if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference) || reference === "../storybook/")
+        continue;
       const relative = reference.startsWith("/") ? `.${reference}` : reference;
       element.setAttribute(attribute, relative);
       const path = resolve(output, relative.split(/[?#]/)[0]);
@@ -47,8 +53,14 @@ test("showcase output accepts the sibling Storybook link without bundling its ar
   const output = fixture(t);
   const page = resolve(output, "density.html");
   const original = readFileSync(page, "utf8");
-  writeFileSync(page, original.replace("</body>", `<a href="../storybook/?path=/story/components-table--compact-density">Compact density</a>
-    <a href="../storybook/#catalog">Storybook catalog</a></body>`));
+  writeFileSync(
+    page,
+    original.replace(
+      "</body>",
+      `<a href="../storybook/?path=/story/components-table--compact-density">Compact density</a>
+    <a href="../storybook/#catalog">Storybook catalog</a></body>`,
+    ),
+  );
   assert.equal(checkShowcase(output), site.pages.length);
 });
 

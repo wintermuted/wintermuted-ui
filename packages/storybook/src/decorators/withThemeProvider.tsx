@@ -10,7 +10,11 @@ import { resolveTheme, type ResolvedTheme } from "@wintermuted/ui-react/theme";
  * Applies the toolbar's `theme` to the provider, and calls `onThemeChange` with the resolved
  * theme when the story changes the theme itself. Shows `children` unchanged.
  */
-function ThemeScope({ theme, onThemeChange, children }: {
+function ThemeScope({
+  theme,
+  onThemeChange,
+  children,
+}: {
   theme: ResolvedTheme;
   onThemeChange: (theme: ResolvedTheme) => void;
   children: ReactNode;
@@ -41,9 +45,11 @@ function ThemeScope({ theme, onThemeChange, children }: {
 export const withThemeProvider: Decorator = (Story, context) => {
   const [globals, updateGlobals] = useGlobals();
   const theme = globals.theme === "dark" ? "dark" : "light";
-  return <ThemeProvider key={context.id} storageKey={`wintermuted:storybook:${context.id}`}>
-    <ThemeScope theme={theme} onThemeChange={next => updateGlobals({ theme: next })}>
-      <Story />
-    </ThemeScope>
-  </ThemeProvider>;
+  return (
+    <ThemeProvider key={context.id} storageKey={`wintermuted:storybook:${context.id}`}>
+      <ThemeScope theme={theme} onThemeChange={(next) => updateGlobals({ theme: next })}>
+        <Story />
+      </ThemeScope>
+    </ThemeProvider>
+  );
 };

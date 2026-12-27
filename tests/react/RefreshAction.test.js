@@ -21,13 +21,36 @@ test("RefreshAction gives loading precedence over errors and disables interactio
 });
 
 test("RefreshAction forwards Button props, decorative icons, ref and the click event without submission", async () => {
-  const ref = React.createRef(), user = userEvent.setup();
-  let clicked, submissions = 0;
-  render(h("form", { onSubmit: event => { event.preventDefault(); submissions++; } },
-    h(RefreshAction, { ref, loading: false, error: false, labels,
-      onRefresh: event => { clicked = { type: event.type, target: event.currentTarget }; },
-      variant: "secondary", size: "sm", className: "host-action", title: "Record action",
-      "data-record-id": "one", icon: h("span", null, "+") })));
+  const ref = React.createRef(),
+    user = userEvent.setup();
+  let clicked,
+    submissions = 0;
+  render(
+    h(
+      "form",
+      {
+        onSubmit: (event) => {
+          event.preventDefault();
+          submissions++;
+        },
+      },
+      h(RefreshAction, {
+        ref,
+        loading: false,
+        error: false,
+        labels,
+        onRefresh: (event) => {
+          clicked = { type: event.type, target: event.currentTarget };
+        },
+        variant: "secondary",
+        size: "sm",
+        className: "host-action",
+        title: "Record action",
+        "data-record-id": "one",
+        icon: h("span", null, "+"),
+      }),
+    ),
+  );
   const button = screen.getByRole("button", { name: labels.idle });
   await user.click(button);
   assert.deepEqual(clicked, { type: "click", target: button });
@@ -45,8 +68,13 @@ test("RefreshAction forwards Button props, decorative icons, ref and the click e
 test("RefreshAction respects caller disabling across transitions and supports React-node labels", async () => {
   let calls = 0;
   const user = userEvent.setup();
-  const props = { loading: false, error: false, disabled: true, onRefresh: () => calls++,
-    labels: { ...labels, idle: h("strong", null, labels.idle) } };
+  const props = {
+    loading: false,
+    error: false,
+    disabled: true,
+    onRefresh: () => calls++,
+    labels: { ...labels, idle: h("strong", null, labels.idle) },
+  };
   const view = render(h(RefreshAction, props));
   assert.ok(screen.getByRole("button").querySelector("strong"));
   await user.click(screen.getByRole("button"));

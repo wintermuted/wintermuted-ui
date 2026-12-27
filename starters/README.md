@@ -5,11 +5,11 @@ are standalone applications, not npm workspaces or published packages. They use
 public npm exports only; no private root, source aliases, Nx, or linked workspace
 is needed.
 
-| Directory | Baseline | Run after installation |
-| --- | --- | --- |
-| `css-only` | Semantic HTML, fixed light theme, native button behavior; no React | `npm run dev` |
-| `react` | Client React, explicit CSS, theme initialization before mounting | `npm run dev` |
-| `ssr` | Node HTTP server, Vite client assets, nonce-bearing pre-CSS bootstrap, root-only hydration | `npm run build` then `npm start` |
+| Directory  | Baseline                                                                                   | Run after installation           |
+| ---------- | ------------------------------------------------------------------------------------------ | -------------------------------- |
+| `css-only` | Semantic HTML, fixed light theme, native button behavior; no React                         | `npm run dev`                    |
+| `react`    | Client React, explicit CSS, theme initialization before mounting                           | `npm run dev`                    |
+| `ssr`      | Node HTTP server, Vite client assets, nonce-bearing pre-CSS bootstrap, root-only hydration | `npm run build` then `npm start` |
 
 ## Copy and install
 

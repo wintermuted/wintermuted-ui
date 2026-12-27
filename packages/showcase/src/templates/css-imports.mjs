@@ -7,32 +7,61 @@ export function themeStylesheets(root, theme) {
   function visit(path, ancestors = new Set()) {
     assert.ok(!ancestors.has(path), `Circular stylesheet import: ${path}`);
     if (graph.has(path)) return;
-    assert.equal(theme.exports[`./${path}`], `./${path}`, `Unexported catalog stylesheet or mismatched target: ${path}`);
-    const source = readFileSync(resolve(root, "packages/ui-theme", ...path.split("/")), "utf8")
-      .replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.equal(
+      theme.exports[`./${path}`],
+      `./${path}`,
+      `Unexported catalog stylesheet or mismatched target: ${path}`,
+    );
+    const source = readFileSync(
+      resolve(root, "packages/ui-theme", ...path.split("/")),
+      "utf8",
+    ).replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = [...source.matchAll(/@import\b([^;]*);/g)];
-    assert.equal(rules.length, [...source.matchAll(/@import\b/g)].length, `Unterminated stylesheet import: ${path}`);
+    assert.equal(
+      rules.length,
+      [...source.matchAll(/@import\b/g)].length,
+      `Unterminated stylesheet import: ${path}`,
+    );
     const imports = rules.map((rule) => {
       const [, value] = rule;
-      assert.equal(source.slice(0, rule.index).replace(/@import\b[^;]*;/g, "").trim(), "",
-        `Stylesheet import must precede style rules: ${path}`);
-      const target = value.trim().match(/^(?:url\(\s*(?:"([^"]+)"|'([^']+)')\s*\)|"([^"]+)"|'([^']+)')$/);
+      assert.equal(
+        source
+          .slice(0, rule.index)
+          .replace(/@import\b[^;]*;/g, "")
+          .trim(),
+        "",
+        `Stylesheet import must precede style rules: ${path}`,
+      );
+      const target = value
+        .trim()
+        .match(/^(?:url\(\s*(?:"([^"]+)"|'([^']+)')\s*\)|"([^"]+)"|'([^']+)')$/);
       assert.ok(target, `Unsupported stylesheet import: ${path}: ${value.trim()}`);
       const relative = target.slice(1).find(Boolean);
-      assert.ok(!/^(?:[a-z][a-z\d+.-]*:|\/|\\)/i.test(relative), `Nonlocal stylesheet import: ${path}: ${relative}`);
+      assert.ok(
+        !/^(?:[a-z][a-z\d+.-]*:|\/|\\)/i.test(relative),
+        `Nonlocal stylesheet import: ${path}: ${relative}`,
+      );
       const imported = posix.normalize(posix.join(posix.dirname(path), relative));
-      assert.ok(!imported.startsWith("../") && imported.endsWith(".css"), `Invalid stylesheet import: ${path}: ${relative}`);
+      assert.ok(
+        !imported.startsWith("../") && imported.endsWith(".css"),
+        `Invalid stylesheet import: ${path}: ${relative}`,
+      );
       return imported;
     });
     for (const imported of imports) visit(imported, new Set([...ancestors, path]));
     graph.set(path, imports);
   }
   visit("index.css");
-  assert.deepEqual(graph.get("index.css"), ["styles/tokens.css", "styles/base.css", "styles/components.css"],
-    "Theme foundation import contract changed");
+  assert.deepEqual(
+    graph.get("index.css"),
+    ["styles/tokens.css", "styles/base.css", "styles/components.css"],
+    "Theme foundation import contract changed",
+  );
   const registered = graph.get("styles/components.css");
   assert.ok(registered?.length, "Missing aggregate component stylesheets");
-  for (const path of Object.keys(theme.exports).filter((path) => path.startsWith("./styles/components/"))) {
+  for (const path of Object.keys(theme.exports).filter((path) =>
+    path.startsWith("./styles/components/"),
+  )) {
     assert.ok(registered.includes(path.slice(2)), `Missing aggregate stylesheet: ${path.slice(2)}`);
   }
   const publicPath = (path) => `${theme.name}/${path}`;
@@ -41,7 +70,8 @@ export function themeStylesheets(root, theme) {
     tokens: publicPath("styles/tokens.css"),
     base: publicPath("styles/base.css"),
     stylesheets: [...graph].map(([path, imports]) => ({
-      importPath: publicPath(path), imports: imports.map(publicPath),
+      importPath: publicPath(path),
+      imports: imports.map(publicPath),
     })),
   };
 }
@@ -61,7 +91,9 @@ export function stylesheetImports(css, requested, { includeBase = false } = {}) 
   if (selected.size || includeBase) visit(css.tokens);
   if (includeBase) visit(css.base);
   // Retain canonical cascade order, but let owning sheets load their own @imports.
-  const ordered = css.stylesheets.map((sheet) => sheet.importPath).filter((path) => dependencies.has(path));
+  const ordered = css.stylesheets
+    .map((sheet) => sheet.importPath)
+    .filter((path) => dependencies.has(path));
   const loadedBySheets = new Set(ordered.flatMap((path) => graph.get(path)));
   const imports = ordered.filter((path) => !loadedBySheets.has(path));
   return {
@@ -84,8 +116,14 @@ export function catalogCssImports(catalog, names, options) {
 export function cssImportsMarkdown(catalog) {
   const examples = [
     ["Labeled input and submit action", ["FieldGroup", "Input", "Button"]],
-    ["Card slots with loading feedback", ["Card", "CardHeader", "CardBody", "CardFooter", "LoadStatus", "Spinner"]],
-    ["Responsive filters with standalone MultiSelect", ["FilterPanel", "FieldGroup", "MultiSelect"]],
+    [
+      "Card slots with loading feedback",
+      ["Card", "CardHeader", "CardBody", "CardFooter", "LoadStatus", "Spinner"],
+    ],
+    [
+      "Responsive filters with standalone MultiSelect",
+      ["FilterPanel", "FieldGroup", "MultiSelect"],
+    ],
   ];
   return `# Modular CSS imports
 
@@ -113,12 +151,16 @@ Do not concatenate snippets blindly. Union the selected components' \`css.modula
 
 The following compositions are generated by the same resolver. They cover only the named components; add other rendered controls to your selection.
 
-${examples.map(([title, names]) => `### ${title}
+${examples
+  .map(
+    ([title, names]) => `### ${title}
 
 Components: ${names.map((name) => `[${name}](./components/${name}.md)`).join(", ")}.
 
 \`\`\`js
 ${catalogCssImports(catalog, names).snippet}
 \`\`\`
-`).join("\n")}`;
+`,
+  )
+  .join("\n")}`;
 }

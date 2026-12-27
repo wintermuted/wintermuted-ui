@@ -22,7 +22,10 @@
   border-inline-start: 2px solid transparent;
   border-start-end-radius: var(--wm-radius-xs);
   border-end-end-radius: var(--wm-radius-xs);
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
 }
 
 .wm-side-nav-end a {

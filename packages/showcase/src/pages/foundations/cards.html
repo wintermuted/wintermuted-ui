@@ -7,111 +7,149 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Surface</span>
-          <h1 class="page-title">Cards</h1>
-          <p class="page-lead">
-            The card is the primary surface container. It groups related content with a background,
-            border, radius, and optional elevation shadow. Structural slots
-            (<code>.card-header</code>, <code>.card-body</code>, <code>.card-footer</code>) and
-            left-border accent variants communicate semantic tone.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/card.css">styles/components/card.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Surface</span>
+        <h1 class="page-title">Cards</h1>
+        <p class="page-lead">
+          The card is the primary surface container. It groups related content with a background,
+          border, radius, and optional elevation shadow. Structural slots
+          (<code>.card-header</code>, <code>.card-body</code>, <code>.card-footer</code>) and
+          left-border accent variants communicate semantic tone.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/card.css"
+            >styles/components/card.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-        <!-- Base Card -->
-          <h2>Base card — <code>.card</code> / <code>.wm-card</code></h2>
-          <p>
-            Minimal surface with border, radius, and backdrop blur. Add padding via
-            <code>.card-body</code> or inline as needed.
+      <!-- Base Card -->
+      <h2>Base card — <code>.card</code> / <code>.wm-card</code></h2>
+      <p>
+        Minimal surface with border, radius, and backdrop blur. Add padding via
+        <code>.card-body</code> or inline as needed.
+      </p>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <div class="card wm-card" style="padding: 1.25rem">
+          <strong>Simple card</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--wm-color-text-muted)">
+            Any content can live inside the base card.
           </p>
+        </div>
+        <div class="card wm-card" style="padding: 1.25rem">
+          <strong>Another card</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--wm-color-text-muted)">
+            Cards sit side-by-side in a grid naturally.
+          </p>
+        </div>
+      </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <div class="card wm-card" style="padding:1.25rem;">
-              <strong>Simple card</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;color:var(--wm-color-text-muted);">
-                Any content can live inside the base card.
-              </p>
-            </div>
-            <div class="card wm-card" style="padding:1.25rem;">
-              <strong>Another card</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;color:var(--wm-color-text-muted);">
-                Cards sit side-by-side in a grid naturally.
-              </p>
-            </div>
-          </div>
-
-          <div class="code-sample">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="card wm-card" style="padding: 1.25rem;"&gt;
+      <div class="code-sample">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="card wm-card" style="padding: 1.25rem;"&gt;
   &lt;strong&gt;Card title&lt;/strong&gt;
   &lt;p&gt;Card body text.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <hr />
+
+      <!-- Structural Slots -->
+      <h2>
+        Structural slots — <code>.card-header</code> / <code>.card-body</code> /
+        <code>.card-footer</code>
+      </h2>
+      <p>
+        Use structural slots for cards with clear title rows, action footers, or both. Each slot
+        handles its own padding and separator borders automatically.
+      </p>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <!-- Header + Body -->
+        <div class="card wm-card">
+          <div class="card-header">
+            <h3>Card header</h3>
           </div>
-        <hr>
-
-        <!-- Structural Slots -->
-          <h2>Structural slots — <code>.card-header</code> / <code>.card-body</code> / <code>.card-footer</code></h2>
-          <p>
-            Use structural slots for cards with clear title rows, action footers, or both. Each slot
-            handles its own padding and separator borders automatically.
-          </p>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <!-- Header + Body -->
-            <div class="card wm-card">
-              <div class="card-header">
-                <h3>Card header</h3>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">
-                  Content lives in <code>.card-body</code>. The header and body are separated by a
-                  1 px border.
-                </p>
-              </div>
-            </div>
-
-            <!-- Header + Body + Footer -->
-            <div class="card wm-card">
-              <div class="card-header">
-                <h3>Header + footer</h3>
-                <span class="badge badge-accent" style="font-size:0.75rem;">Active</span>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">
-                  A <code>.card-footer</code> provides a muted action row at the bottom with a
-                  top border.
-                </p>
-              </div>
-              <div class="card-footer">
-                <button class="btn btn-secondary" type="button" style="font-size:0.8rem;">Cancel</button>
-                <button class="btn btn-primary" type="button" style="font-size:0.8rem;">Save</button>
-              </div>
-            </div>
-
-            <!-- Header with actions -->
-            <div class="card wm-card">
-              <div class="card-header">
-                <h3>Header actions</h3>
-                <button class="btn btn-secondary" type="button" style="font-size:0.8rem;padding:0.25rem 0.75rem;">Edit</button>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">
-                  The header uses <code>justify-content: space-between</code>, so any trailing
-                  element becomes a header action.
-                </p>
-              </div>
-            </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              Content lives in <code>.card-body</code>. The header and body are separated by a 1 px
+              border.
+            </p>
           </div>
+        </div>
 
-          <div class="code-sample">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- Header + Body + Footer --&gt;
+        <!-- Header + Body + Footer -->
+        <div class="card wm-card">
+          <div class="card-header">
+            <h3>Header + footer</h3>
+            <span class="badge badge-accent" style="font-size: 0.75rem">Active</span>
+          </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              A <code>.card-footer</code> provides a muted action row at the bottom with a top
+              border.
+            </p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-secondary" type="button" style="font-size: 0.8rem">
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="button" style="font-size: 0.8rem">Save</button>
+          </div>
+        </div>
+
+        <!-- Header with actions -->
+        <div class="card wm-card">
+          <div class="card-header">
+            <h3>Header actions</h3>
+            <button
+              class="btn btn-secondary"
+              type="button"
+              style="font-size: 0.8rem; padding: 0.25rem 0.75rem"
+            >
+              Edit
+            </button>
+          </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              The header uses <code>justify-content: space-between</code>, so any trailing element
+              becomes a header action.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-sample">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;!-- Header + Body + Footer --&gt;
 &lt;div class="card wm-card"&gt;
   &lt;div class="card-header"&gt;
     &lt;h4&gt;Card title&lt;/h4&gt;
@@ -125,62 +163,76 @@
     &lt;button class="btn btn-primary"&gt;Save&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <hr />
+
+      <!-- Wrapping header and footer -->
+      <h2>Long titles and actions</h2>
+      <p>
+        Card headers and footers wrap. When a title and its actions don't fit on one line, for
+        example in a longer language or on a phone, the actions move to the next line instead of
+        being cut off by the card.
+      </p>
+      <div style="max-inline-size: 320px; margin-block-end: 0.5rem">
+        <div class="card wm-card">
+          <div class="card-header">
+            <h3>Profile and account preferences</h3>
+            <button class="btn btn-secondary btn-sm" type="button">Edit profile</button>
           </div>
-        <hr>
-
-        <!-- Wrapping header and footer -->
-          <h2>Long titles and actions</h2>
-          <p>
-            Card headers and footers wrap. When a title and its actions don't fit on one line, for
-            example in a longer language or on a phone, the actions move to the next line instead of
-            being cut off by the card.
-          </p>
-          <div style="max-inline-size:320px;margin-block-end:0.5rem;">
-            <div class="card wm-card">
-              <div class="card-header">
-                <h3>Profile and account preferences</h3>
-                <button class="btn btn-secondary btn-sm" type="button">Edit profile</button>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">Your name and photo appear on shared projects.</p>
-              </div>
-              <div class="card-footer">
-                <button class="btn btn-secondary btn-sm" type="button">Discard changes</button>
-                <button class="btn btn-primary btn-sm" type="button">Save profile</button>
-              </div>
-            </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              Your name and photo appear on shared projects.
+            </p>
           </div>
-        <hr>
-
-        <!-- Accent variants -->
-          <h2>Accent border variants</h2>
-          <p>
-            A 4 px left border communicates semantic tone. Compose with the base
-            <code>.card</code> class. Pairs well with structural slots.
-          </p>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <div class="card wm-card card-accent-info" style="padding:1.25rem;">
-              <strong style="color:var(--wm-color-accent);">Info</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;">.card-accent-info</p>
-            </div>
-            <div class="card wm-card card-accent-success" style="padding:1.25rem;">
-              <strong style="color:var(--wm-color-success);">Success</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;">.card-accent-success</p>
-            </div>
-            <div class="card wm-card card-accent-warning" style="padding:1.25rem;">
-              <strong style="color:var(--wm-color-warning-text);">Warning</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;">.card-accent-warning</p>
-            </div>
-            <div class="card wm-card card-accent-danger" style="padding:1.25rem;">
-              <strong style="color:var(--wm-color-danger);">Danger</strong>
-              <p style="margin:0.5rem 0 0;font-size:0.875rem;">.card-accent-danger</p>
-            </div>
+          <div class="card-footer">
+            <button class="btn btn-secondary btn-sm" type="button">Discard changes</button>
+            <button class="btn btn-primary btn-sm" type="button">Save profile</button>
           </div>
+        </div>
+      </div>
+      <hr />
 
-          <div class="code-sample">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="card wm-card card-accent-success" style="padding: 1.25rem;"&gt;
+      <!-- Accent variants -->
+      <h2>Accent border variants</h2>
+      <p>
+        A 4 px left border communicates semantic tone. Compose with the base
+        <code>.card</code> class. Pairs well with structural slots.
+      </p>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <div class="card wm-card card-accent-info" style="padding: 1.25rem">
+          <strong style="color: var(--wm-color-accent)">Info</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem">.card-accent-info</p>
+        </div>
+        <div class="card wm-card card-accent-success" style="padding: 1.25rem">
+          <strong style="color: var(--wm-color-success)">Success</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem">.card-accent-success</p>
+        </div>
+        <div class="card wm-card card-accent-warning" style="padding: 1.25rem">
+          <strong style="color: var(--wm-color-warning-text)">Warning</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem">.card-accent-warning</p>
+        </div>
+        <div class="card wm-card card-accent-danger" style="padding: 1.25rem">
+          <strong style="color: var(--wm-color-danger)">Danger</strong>
+          <p style="margin: 0.5rem 0 0; font-size: 0.875rem">.card-accent-danger</p>
+        </div>
+      </div>
+
+      <div class="code-sample">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="card wm-card card-accent-success" style="padding: 1.25rem;"&gt;
   &lt;strong&gt;Realized savings&lt;/strong&gt;
   &lt;p&gt;$34.00 saved this month.&lt;/p&gt;
 &lt;/div&gt;
@@ -189,39 +241,54 @@
   &lt;strong&gt;Projected savings&lt;/strong&gt;
   &lt;p&gt;$12.00 if you cancel 2 more.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <hr />
+
+      <!-- Accent + structural slots -->
+      <h2>Accent + structural slots</h2>
+      <p>
+        Accent variants compose naturally with <code>.card-header</code> and
+        <code>.card-body</code>.
+      </p>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <div class="card wm-card card-accent-success">
+          <div class="card-header">
+            <h3 style="color: var(--wm-color-success)">Cancelled subscriptions</h3>
           </div>
-        <hr>
-
-        <!-- Accent + structural slots -->
-          <h2>Accent + structural slots</h2>
-          <p>Accent variants compose naturally with <code>.card-header</code> and <code>.card-body</code>.</p>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <div class="card wm-card card-accent-success">
-              <div class="card-header">
-                <h3 style="color:var(--wm-color-success);">Cancelled subscriptions</h3>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">
-                  You've cancelled 3 subscriptions saving $34.00/mo.
-                </p>
-              </div>
-            </div>
-            <div class="card wm-card card-accent-warning">
-              <div class="card-header">
-                <h3 style="color:var(--wm-color-warning-text);">Pending cancellation</h3>
-              </div>
-              <div class="card-body">
-                <p style="margin:0;font-size:0.875rem;">
-                  2 subscriptions marked for review. Projected saving: $12.00/mo.
-                </p>
-              </div>
-            </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              You've cancelled 3 subscriptions saving $34.00/mo.
+            </p>
           </div>
+        </div>
+        <div class="card wm-card card-accent-warning">
+          <div class="card-header">
+            <h3 style="color: var(--wm-color-warning-text)">Pending cancellation</h3>
+          </div>
+          <div class="card-body">
+            <p style="margin: 0; font-size: 0.875rem">
+              2 subscriptions marked for review. Projected saving: $12.00/mo.
+            </p>
+          </div>
+        </div>
+      </div>
 
-          <div class="code-sample">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="card wm-card card-accent-success"&gt;
+      <div class="code-sample">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="card wm-card card-accent-success"&gt;
   &lt;div class="card-header"&gt;
     &lt;h4&gt;Cancelled subscriptions&lt;/h4&gt;
   &lt;/div&gt;
@@ -229,95 +296,133 @@
     &lt;p&gt;You've cancelled 3 subscriptions saving $34.00/mo.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Card in a grid -->
-          <h2>Card grid layout</h2>
-          <p>
-            Cards naturally fill a CSS grid. Use <code>auto-fill</code> with
-            <code>minmax</code> for responsive columns without media queries.
-          </p>
+      <!-- Card in a grid -->
+      <h2>Card grid layout</h2>
+      <p>
+        Cards naturally fill a CSS grid. Use <code>auto-fill</code> with <code>minmax</code> for
+        responsive columns without media queries.
+      </p>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <div class="card wm-card">
-              <div class="card-header"><h3>Item A</h3></div>
-            </div>
-            <div class="card wm-card">
-              <div class="card-header"><h3>Item B</h3></div>
-            </div>
-            <div class="card wm-card">
-              <div class="card-header"><h3>Item C</h3></div>
-            </div>
-            <div class="card wm-card">
-              <div class="card-header"><h3>Item D</h3></div>
-            </div>
-          </div>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <div class="card wm-card">
+          <div class="card-header"><h3>Item A</h3></div>
+        </div>
+        <div class="card wm-card">
+          <div class="card-header"><h3>Item B</h3></div>
+        </div>
+        <div class="card wm-card">
+          <div class="card-header"><h3>Item C</h3></div>
+        </div>
+        <div class="card wm-card">
+          <div class="card-header"><h3>Item D</h3></div>
+        </div>
+      </div>
 
-          <div class="code-sample">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;"&gt;
+      <div class="code-sample">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;"&gt;
   &lt;div class="card wm-card"&gt;
     &lt;div class="card-header"&gt;&lt;h4&gt;Item A&lt;/h4&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;!-- repeat … --&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <hr />
+
+      <!-- Combination: Card + Badge + Button -->
+      <h2>Composition examples</h2>
+      <p>
+        Cards are intentionally bare — they provide the surface; other components handle their own
+        styling inside.
+      </p>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+          gap: 1rem;
+          margin-bottom: 0.5rem;
+        "
+      >
+        <!-- Subscription row card -->
+        <div class="card wm-card">
+          <div class="card-header">
+            <h3>Netflix</h3>
+            <span class="badge badge-success">Active</span>
           </div>
-        <hr>
-
-        <!-- Combination: Card + Badge + Button -->
-          <h2>Composition examples</h2>
-          <p>
-            Cards are intentionally bare — they provide the surface; other components handle their
-            own styling inside.
-          </p>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:0.5rem;">
-            <!-- Subscription row card -->
-            <div class="card wm-card">
-              <div class="card-header">
-                <h3>Netflix</h3>
-                <span class="badge badge-success">Active</span>
-              </div>
-              <div class="card-body" style="font-size:0.875rem;">
-                <p style="margin:0 0 0.5rem;">$15.49 / month · Streaming</p>
-                <p style="margin:0;color:var(--wm-color-text-muted);">Next charge: Jun 1, 2026</p>
-              </div>
-              <div class="card-footer">
-                <button class="btn btn-secondary" type="button" style="font-size:0.8rem;padding:0.25rem 0.75rem;">Cancel</button>
-              </div>
-            </div>
-
-            <!-- Savings summary card -->
-            <div class="card wm-card card-accent-success">
-              <div class="card-header">
-                <h3 style="color:var(--wm-color-success);">Monthly savings</h3>
-                <span class="badge badge-success">+$34.00</span>
-              </div>
-              <div class="card-body" style="font-size:0.875rem;">
-                <p style="margin:0;">3 subscriptions cancelled. You're saving $408.00/yr.</p>
-              </div>
-            </div>
+          <div class="card-body" style="font-size: 0.875rem">
+            <p style="margin: 0 0 0.5rem">$15.49 / month · Streaming</p>
+            <p style="margin: 0; color: var(--wm-color-text-muted)">Next charge: Jun 1, 2026</p>
           </div>
-        <hr>
+          <div class="card-footer">
+            <button
+              class="btn btn-secondary"
+              type="button"
+              style="font-size: 0.8rem; padding: 0.25rem 0.75rem"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
 
-        <h2 id="card-primitives">Canonical Card primitives</h2>
-        <p>React Card defaults to section, with semantic header/footer slots and div body.
-          CardTitle and CardText use <code>.wm-card-title</code> and <code>.wm-card-text</code>.
-          All styles live in <code>styles/components/card.css</code>; choose heading levels for your document.</p>
-        <div id="card-primitives-example" class="component-demo" data-demo="static">
-          <section class="wm-card" aria-labelledby="resource-title">
-            <header class="wm-card-header"><h3 id="resource-title" class="wm-card-title">Document resources</h3></header>
-            <div class="wm-card-body"><p class="wm-card-text">Installation guidance and component references.</p></div>
-            <footer class="wm-card-footer"><a href="./installation.html">Read the installation guide</a></footer>
-          </section>
+        <!-- Savings summary card -->
+        <div class="card wm-card card-accent-success">
+          <div class="card-header">
+            <h3 style="color: var(--wm-color-success)">Monthly savings</h3>
+            <span class="badge badge-success">+$34.00</span>
+          </div>
+          <div class="card-body" style="font-size: 0.875rem">
+            <p style="margin: 0">3 subscriptions cancelled. You're saving $408.00/yr.</p>
+          </div>
         </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="card-primitives-example"></code></pre>
-        </div>
-        <p><a href="./reference-card.html">React Card reference and semantic slot composition</a>.</p>
-      </main>
+      </div>
+      <hr />
+
+      <h2 id="card-primitives">Canonical Card primitives</h2>
+      <p>
+        React Card defaults to section, with semantic header/footer slots and div body. CardTitle
+        and CardText use <code>.wm-card-title</code> and <code>.wm-card-text</code>. All styles live
+        in <code>styles/components/card.css</code>; choose heading levels for your document.
+      </p>
+      <div id="card-primitives-example" class="component-demo" data-demo="static">
+        <section class="wm-card" aria-labelledby="resource-title">
+          <header class="wm-card-header">
+            <h3 id="resource-title" class="wm-card-title">Document resources</h3>
+          </header>
+          <div class="wm-card-body">
+            <p class="wm-card-text">Installation guidance and component references.</p>
+          </div>
+          <footer class="wm-card-footer">
+            <a href="./installation.html">Read the installation guide</a>
+          </footer>
+        </section>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="card-primitives-example"></code></pre>
+      </div>
+      <p><a href="./reference-card.html">React Card reference and semantic slot composition</a>.</p>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

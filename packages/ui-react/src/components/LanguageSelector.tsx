@@ -33,8 +33,14 @@ export function LanguageSelector({
       if (event.target instanceof Node && !wrapper.current?.contains(event.target)) setOpen(false);
     }
     document.addEventListener("mousedown", outside);
-    if (!optionRefs.current.some((option) => option && option === document.activeElement && !option.disabled)) {
-      const selectedIndex = options.findIndex((option) => option.value === value && !option.disabled);
+    if (
+      !optionRefs.current.some(
+        (option) => option && option === document.activeElement && !option.disabled,
+      )
+    ) {
+      const selectedIndex = options.findIndex(
+        (option) => option.value === value && !option.disabled,
+      );
       const index =
         selectedIndex >= 0 ? selectedIndex : options.findIndex((option) => !option.disabled);
       optionRefs.current[index]?.focus();
@@ -80,8 +86,13 @@ export function LanguageSelector({
         onChange={(event) => onChange(event.target.value)}
       >
         {options.map((option) => (
-          <option key={option.value} value={option.value} lang={option.lang}
-            translate={option.lang ? "no" : undefined} disabled={option.disabled}>
+          <option
+            key={option.value}
+            value={option.value}
+            lang={option.lang}
+            translate={option.lang ? "no" : undefined}
+            disabled={option.disabled}
+          >
             {option.label}
           </option>
         ))}
@@ -108,7 +119,11 @@ export function LanguageSelector({
         className="wm-language-trigger"
         type="button"
         aria-label={
-          selected?.lang ? undefined : selectedLabel ? formatTriggerLabel(label, selectedLabel) : label
+          selected?.lang
+            ? undefined
+            : selectedLabel
+              ? formatTriggerLabel(label, selectedLabel)
+              : label
         }
         aria-labelledby={selected?.lang ? `${nameId} ${valueId}` : undefined}
         aria-haspopup="listbox"
@@ -123,7 +138,11 @@ export function LanguageSelector({
           }
         }}
       >
-        {selected?.lang && <span id={nameId} hidden>{label}</span>}
+        {selected?.lang && (
+          <span id={nameId} hidden>
+            {label}
+          </span>
+        )}
         <span id={valueId} lang={selected?.lang} translate={selected?.lang ? "no" : undefined}>
           {selectedLabel}
         </span>

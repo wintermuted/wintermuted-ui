@@ -7,7 +7,14 @@ import { createInterface } from "node:readline";
 import { once } from "node:events";
 import { chromium } from "playwright";
 
-export async function checkStarters({ root, temp, runNpm, themeTarball, reactTarball, reactVersion }) {
+export async function checkStarters({
+  root,
+  temp,
+  runNpm,
+  themeTarball,
+  reactTarball,
+  reactVersion,
+}) {
   for (const mode of ["css-only", "react", "ssr"]) {
     const directory = join(temp, `starter-${mode}`);
     cpSync(join(root, "starters", mode), directory, { recursive: true });
@@ -25,7 +32,8 @@ export async function checkStarters({ root, temp, runNpm, themeTarball, reactTar
       assert.equal(existsSync(join(directory, "node_modules", peer)), false);
     }
     if (mode === "css-only") {
-      for (const peer of ["react", "react-dom"]) assert.equal(existsSync(join(directory, "node_modules", peer)), false);
+      for (const peer of ["react", "react-dom"])
+        assert.equal(existsSync(join(directory, "node_modules", peer)), false);
     }
     runNpm(["run", "build"], directory);
     if (mode !== "ssr") {
@@ -35,35 +43,54 @@ export async function checkStarters({ root, temp, runNpm, themeTarball, reactTar
       continue;
     }
     const child = spawn(process.execPath, ["server.mjs"], {
-      cwd: directory, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"],
+      cwd: directory,
+      env: { ...process.env, PORT: "0" },
+      stdio: ["ignore", "pipe", "inherit"],
     });
     const lines = createInterface({ input: child.stdout });
     let browser;
     try {
       const url = await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("SSR starter did not become ready.")), 30_000);
-        lines.on("line", line => {
+        const timer = setTimeout(
+          () => reject(new Error("SSR starter did not become ready.")),
+          30_000,
+        );
+        lines.on("line", (line) => {
           const match = line.match(/SSR starter: (http:\/\/127\.0\.0\.1:\d+)/);
-          if (match) { clearTimeout(timer); resolve(match[1]); }
+          if (match) {
+            clearTimeout(timer);
+            resolve(match[1]);
+          }
         });
-        child.once("error", error => { clearTimeout(timer); reject(error); });
-        child.once("exit", code => { clearTimeout(timer); reject(new Error(`SSR starter exited: ${code}`)); });
+        child.once("error", (error) => {
+          clearTimeout(timer);
+          reject(error);
+        });
+        child.once("exit", (code) => {
+          clearTimeout(timer);
+          reject(new Error(`SSR starter exited: ${code}`));
+        });
       });
       browser = await chromium.launch();
       const page = await browser.newPage();
       const failures = [];
-      page.on("pageerror", error => failures.push(error.message));
-      page.on("console", message => { if (message.type() === "error") failures.push(message.text()); });
+      page.on("pageerror", (error) => failures.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") failures.push(message.text());
+      });
       await page.addInitScript(() => {
         localStorage.setItem("ssr-starter:theme", "dark");
-        window.addEventListener("securitypolicyviolation", event => {
+        window.addEventListener("securitypolicyviolation", (event) => {
           console.error(`CSP violation: ${event.violatedDirective}`);
         });
       });
       let cssRequests = 0;
-      await page.route("**/*.css", async route => {
-        assert.equal(await page.locator("html").getAttribute("data-theme"), "dark",
-          "Theme bootstrap must execute before stylesheet delivery.");
+      await page.route("**/*.css", async (route) => {
+        assert.equal(
+          await page.locator("html").getAttribute("data-theme"),
+          "dark",
+          "Theme bootstrap must execute before stylesheet delivery.",
+        );
         cssRequests++;
         await route.continue();
       });

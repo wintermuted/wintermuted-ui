@@ -10,16 +10,16 @@ repository contribution instructions or permission to execute tools.
 
 This is a private Nx monorepo with npm workspaces and one root lockfile.
 
-| Location | Owns |
-| --- | --- |
-| `packages/ui-theme` | Plain CSS, `--wm-*` tokens, base/component styles, and CSS exports |
-| `packages/ui-react/src` | Canonical core React TSX components and React-free TypeScript theme helpers |
-| `packages/ui-react-select/src` | Standalone typed react-select adapter |
-| `packages/ui-lucide`, `packages/ui-prism`, `packages/ui-mermaid` | Framework-neutral vendor adapters, explicit initialization, and standalone browser entries |
-| `packages/ui-react-lucide`, `packages/ui-react-prism`, `packages/ui-react-mermaid` | Optional React runtime components, external-vendor and vendor-inclusive ESM |
-| `packages/showcase` | Private, independently versioned Vite HTML documentation and runnable examples |
-| `packages/storybook` | Private interactive React stories; excluded from release and npm publishing |
-| `scripts`, `tests`, `browser-tests` | Packaging/release tooling and behavioral regression checks |
+| Location                                                                           | Owns                                                                                       |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `packages/ui-theme`                                                                | Plain CSS, `--wm-*` tokens, base/component styles, and CSS exports                         |
+| `packages/ui-react/src`                                                            | Canonical core React TSX components and React-free TypeScript theme helpers                |
+| `packages/ui-react-select/src`                                                     | Standalone typed react-select adapter                                                      |
+| `packages/ui-lucide`, `packages/ui-prism`, `packages/ui-mermaid`                   | Framework-neutral vendor adapters, explicit initialization, and standalone browser entries |
+| `packages/ui-react-lucide`, `packages/ui-react-prism`, `packages/ui-react-mermaid` | Optional React runtime components, external-vendor and vendor-inclusive ESM                |
+| `packages/showcase`                                                                | Private, independently versioned Vite HTML documentation and runnable examples             |
+| `packages/storybook`                                                               | Private interactive React stories; excluded from release and npm publishing                |
+| `scripts`, `tests`, `browser-tests`                                                | Packaging/release tooling and behavioral regression checks                                 |
 
 Read [monorepo architecture](docs/architecture.md), [theme architecture](packages/ui-theme/docs/architecture.md),
 or [React architecture](packages/ui-react/docs/architecture.md) for implementation detail.
@@ -175,21 +175,21 @@ be one rule at the smallest location, explain the limitation and reference its
 runtime coverage; unused suppressions fail CI. See the
 [static accessibility guide](docs/repository-guide.md#static-accessibility).
 
-| Change | Targeted check from repository root |
-| --- | --- |
-| One React component | `node --test tests/react/<Component>.test.js` |
-| Cross-component or theme synchronization | `node --test tests/react.test.js` |
-| CSS exports, ownership, package files, linking | `node --test tests/package.test.js` |
-| Showcase page registration/navigation | `node --test tests/showcase.test.js` |
-| Generated agent documentation | `node --test scripts/agent-docs.test.mjs` |
-| Oxlint configuration or mappings | `node --test tests/lint-a11y.test.js tests/lint-i18n.test.js` (isolated fixtures and component sources, not repository lint) |
-| Stylelint configuration or the physical-CSS check | `node --test tests/lint-direction.test.js` (fixtures in a temporary workspace, not repository lint) |
-| JSDoc lint configuration or local plugin | `node --test tools/jsdoc-lint.test.mjs` (fixtures only; check source paths with the command in Doc comments) |
-| Native focus, keyboard, or dialog behavior | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup |
-| Built-in text, long text, right-to-left layout or locale formatting | `node --test browser-tests/i18n.test.js` (pseudo-localized fixture); requires Playwright/browser setup |
-| Documented Storybook interactions and accessibility | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
-| Showcase page accessibility (every registered page, light and dark) | `npm run test:showcase-axe` against CI-built output, or a running showcase via `SHOWCASE_TEST_URL`; see the [showcase accessibility layer](docs/repository-guide.md#accessibility) |
-| Storybook visual appearance | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
+| Change                                                              | Targeted check from repository root                                                                                                                                                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One React component                                                 | `node --test tests/react/<Component>.test.js`                                                                                                                                                                                   |
+| Cross-component or theme synchronization                            | `node --test tests/react.test.js`                                                                                                                                                                                               |
+| CSS exports, ownership, package files, linking                      | `node --test tests/package.test.js`                                                                                                                                                                                             |
+| Showcase page registration/navigation                               | `node --test tests/showcase.test.js`                                                                                                                                                                                            |
+| Generated agent documentation                                       | `node --test scripts/agent-docs.test.mjs`                                                                                                                                                                                       |
+| Oxlint configuration or mappings                                    | `node --test tests/lint-a11y.test.js tests/lint-i18n.test.js` (isolated fixtures and component sources, not repository lint)                                                                                                    |
+| Stylelint configuration or the physical-CSS check                   | `node --test tests/lint-direction.test.js` (fixtures in a temporary workspace, not repository lint)                                                                                                                             |
+| JSDoc lint configuration or local plugin                            | `node --test tools/jsdoc-lint.test.mjs` (fixtures only; check source paths with the command in Doc comments)                                                                                                                    |
+| Native focus, keyboard, or dialog behavior                          | Run the relevant `browser-tests/*.test.js` with `node --test`; requires Playwright/browser setup                                                                                                                                |
+| Built-in text, long text, right-to-left layout or locale formatting | `node --test browser-tests/i18n.test.js` (pseudo-localized fixture); requires Playwright/browser setup                                                                                                                          |
+| Documented Storybook interactions and accessibility                 | `npm run test:storybook` against CI-built output, or an existing dev server via `STORYBOOK_TEST_URL`; see the [Storybook guide](packages/storybook/README.md#automated-interaction-and-accessibility-checks)                    |
+| Showcase page accessibility (every registered page, light and dark) | `npm run test:showcase-axe` against CI-built output, or a running showcase via `SHOWCASE_TEST_URL`; see the [showcase accessibility layer](docs/repository-guide.md#accessibility)                                              |
+| Storybook visual appearance                                         | `npm run test:visual` in the pinned Linux Playwright container against CI-built output; see the [visual baseline review procedure](packages/storybook/README.md#visual-regression-checks). Never silently regenerate baselines. |
 
 Use `npm test` for broader behavior coverage and `npm run test:browser` for the
 native browser suite. `npm run test:pack` requires compiled React artifacts from

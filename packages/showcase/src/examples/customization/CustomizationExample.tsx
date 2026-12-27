@@ -9,7 +9,11 @@ import "./customization.css";
 export function CustomizationExample() {
   const [reviewed, setReviewed] = useState(false);
   return (
-    <section className="review-workspace" data-density="comfortable" aria-label="React review workspace">
+    <section
+      className="review-workspace"
+      data-density="comfortable"
+      aria-label="React review workspace"
+    >
       <h3>Review workspace</h3>
       <p>Native props and application state; the same CSS as the HTML example.</p>
       <div className="review-actions">
@@ -18,11 +22,13 @@ export function CustomizationExample() {
           className="review-action"
           style={{ borderRadius: "var(--wm-radius-pill)" }}
           aria-pressed={reviewed}
-          onClick={() => setReviewed(value => !value)}
+          onClick={() => setReviewed((value) => !value)}
         >
           Mark reviewed
         </Button>
-        <Button className="review-action" disabled>Review unavailable</Button>
+        <Button className="review-action" disabled>
+          Review unavailable
+        </Button>
       </div>
       <p role="status">{reviewed ? "Marked reviewed for this visit." : "Not yet reviewed."}</p>
     </section>

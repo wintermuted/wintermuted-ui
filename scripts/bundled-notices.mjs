@@ -21,13 +21,25 @@ export function emitBundledNotices(context, destination) {
   }
   const notices = [];
   for (const [directory, metadata] of [...packages].sort(([a], [b]) => a.localeCompare(b))) {
-    notices.push(`${metadata.name}@${metadata.version}\nLicense: ${metadata.license ?? "see upstream notices"}`);
-    for (const filename of readdirSync(directory).filter(name => /^(license|licence|notice|copying)(\.|$)/i.test(name))) {
+    notices.push(
+      `${metadata.name}@${metadata.version}\nLicense: ${metadata.license ?? "see upstream notices"}`,
+    );
+    for (const filename of readdirSync(directory).filter((name) =>
+      /^(license|licence|notice|copying)(\.|$)/i.test(name),
+    )) {
       const text = readFileSync(join(directory, filename), "utf8");
       notices.push(`${filename}\n${text}`);
-      context.emitFile({ type: "asset", fileName: `${destination}/${metadata.name.replaceAll("/", "-")}-${filename}.txt`, source: text });
+      context.emitFile({
+        type: "asset",
+        fileName: `${destination}/${metadata.name.replaceAll("/", "-")}-${filename}.txt`,
+        source: text,
+      });
     }
   }
   if (!notices.length) throw new Error("No bundled vendor license evidence");
-  context.emitFile({ type: "asset", fileName: `${destination}/NOTICES.txt`, source: notices.join("\n\n") });
+  context.emitFile({
+    type: "asset",
+    fileName: `${destination}/NOTICES.txt`,
+    source: notices.join("\n\n"),
+  });
 }

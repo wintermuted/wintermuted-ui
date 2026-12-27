@@ -27,8 +27,13 @@ npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 re
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 
 export function BuildPipeline() {
-  return <MermaidDiagram label="Build pipeline" theme="light"
-    source={"flowchart LR\n Source --> Package"} />;
+  return (
+    <MermaidDiagram
+      label="Build pipeline"
+      theme="light"
+      source={"flowchart LR\n Source --> Package"}
+    />
+  );
 }
 ```
 
@@ -45,8 +50,13 @@ npm install @wintermuted/ui-react-mermaid react react-dom
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
 
 export function BuildPipeline() {
-  return <MermaidDiagram label="Build pipeline" theme="light"
-    source={"flowchart LR\n Source --> Package"} />;
+  return (
+    <MermaidDiagram
+      label="Build pipeline"
+      theme="light"
+      source={"flowchart LR\n Source --> Package"}
+    />
+  );
 }
 ```
 

@@ -15,143 +15,273 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), "wm-consumer-"));
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error("Run this check through npm run test:pack or npm run test:consumers.");
-const runNpm = (args, cwd) => execFileSync(process.execPath, [npmCli, ...args], {
-  cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"],
-});
+const runNpm = (args, cwd) =>
+  execFileSync(process.execPath, [npmCli, ...args], {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+  });
 const packageOnly = process.argv.includes("--package-only");
-const reactMajor = process.argv.find(arg => arg.startsWith("--react-major="))?.split("=")[1] ?? "18";
+const reactMajor =
+  process.argv.find((arg) => arg.startsWith("--react-major="))?.split("=")[1] ?? "18";
 assert.ok(["18", "19"].includes(reactMajor), "React major must be 18 or 19.");
 const reactVersion = reactMajor === "18" ? "18.3.1" : "19";
 function checkConsumerGuidance(directory, packed) {
   for (const file of ["README.md", "AGENTS.md"]) {
-    assert.ok(packed.files.some(entry => entry.path === file), `Missing packed consumer guidance: ${file}`);
+    assert.ok(
+      packed.files.some((entry) => entry.path === file),
+      `Missing packed consumer guidance: ${file}`,
+    );
   }
-  assert.match(readFileSync(join(directory, "README.md"), "utf8"), /\[consumer agent guide\]\(\.\/AGENTS\.md\)/);
+  assert.match(
+    readFileSync(join(directory, "README.md"), "utf8"),
+    /\[consumer agent guide\]\(\.\/AGENTS\.md\)/,
+  );
   assert.ok(readFileSync(join(directory, "AGENTS.md"), "utf8").startsWith("# Consumer guide:"));
 }
 try {
   if (process.argv.includes("--published")) {
-    await checkPublishedConsumer({ root, temp, runNpm, packageOnly,
+    await checkPublishedConsumer({
+      root,
+      temp,
+      runNpm,
+      packageOnly,
       releaseAssets: process.argv.includes("--release-assets"),
-      reportPath: process.env.WM_CONSUMER_REPORT });
+      reportPath: process.env.WM_CONSUMER_REPORT,
+    });
   } else {
-  const reactDist = join(root, "dist", "packages", "ui-react");
-  assert.ok(existsSync(join(reactDist, "package.json")), "Missing compiled React package; CI must build ui-react before consumer checks.");
-  const reactManifest = JSON.parse(readFileSync(join(reactDist, "package.json"), "utf8"));
-  assert.equal(reactManifest.exports["./select"], undefined);
-  assert.equal(reactManifest.peerDependencies["react-select"], undefined);
-  assert.equal(reactManifest.scripts?.prepack, undefined, "The compiled package must not retain the source-only pack guard.");
-  const reactPacked = JSON.parse(runNpm(["pack", reactDist, "--json", "--pack-destination", temp], root))[0];
-  checkConsumerGuidance(reactDist, reactPacked);
-  assert.match(reactManifest.main, /\.js$/);
-  assert.match(reactManifest.types, /\.d\.ts$/);
-  for (const targets of Object.values(reactManifest.exports)) {
-    assert.match(targets.default, /\.js$/);
-    assert.match(targets.types, /\.d\.ts$/);
-    for (const target of Object.values(targets)) {
-      assert.ok(reactPacked.files.some(file => file.path === target.replace(/^\.\//, "")), `Missing packed export: ${target}`);
+    const reactDist = join(root, "dist", "packages", "ui-react");
+    assert.ok(
+      existsSync(join(reactDist, "package.json")),
+      "Missing compiled React package; CI must build ui-react before consumer checks.",
+    );
+    const reactManifest = JSON.parse(readFileSync(join(reactDist, "package.json"), "utf8"));
+    assert.equal(reactManifest.exports["./select"], undefined);
+    assert.equal(reactManifest.peerDependencies["react-select"], undefined);
+    assert.equal(
+      reactManifest.scripts?.prepack,
+      undefined,
+      "The compiled package must not retain the source-only pack guard.",
+    );
+    const reactPacked = JSON.parse(
+      runNpm(["pack", reactDist, "--json", "--pack-destination", temp], root),
+    )[0];
+    checkConsumerGuidance(reactDist, reactPacked);
+    assert.match(reactManifest.main, /\.js$/);
+    assert.match(reactManifest.types, /\.d\.ts$/);
+    for (const targets of Object.values(reactManifest.exports)) {
+      assert.match(targets.default, /\.js$/);
+      assert.match(targets.types, /\.d\.ts$/);
+      for (const target of Object.values(targets)) {
+        assert.ok(
+          reactPacked.files.some((file) => file.path === target.replace(/^\.\//, "")),
+          `Missing packed export: ${target}`,
+        );
+      }
     }
-  }
-  assert.ok(!reactPacked.files.some(file => /\.tsx?$/.test(file.path) && !file.path.endsWith(".d.ts")),
-    "React package must not ship TypeScript implementation files.");
-  assert.ok(!reactPacked.files.some(file => /^src\/select\./.test(file.path)));
-  const selectDist = join(root, "dist", "packages", "ui-react-select");
-  assert.ok(existsSync(join(selectDist, "package.json")), "Missing compiled select package; CI must build ui-react-select before consumer checks.");
-  const selectManifest = JSON.parse(readFileSync(join(selectDist, "package.json"), "utf8"));
-  assert.equal(selectManifest.scripts?.prepack, undefined);
-  assert.equal(selectManifest.peerDependencies["react-select"], "^5.8.0");
-  assert.equal(selectManifest.peerDependenciesMeta, undefined);
-  const selectPacked = JSON.parse(runNpm(["pack", selectDist, "--json", "--pack-destination", temp], root))[0];
-  checkConsumerGuidance(selectDist, selectPacked);
-  for (const targets of Object.values(selectManifest.exports)) {
-    assert.match(targets.default, /\.js$/);
-    assert.match(targets.types, /\.d\.ts$/);
-    for (const target of Object.values(targets)) {
-      assert.ok(selectPacked.files.some(file => file.path === target.replace(/^\.\//, "")), `Missing packed select export: ${target}`);
+    assert.ok(
+      !reactPacked.files.some((file) => /\.tsx?$/.test(file.path) && !file.path.endsWith(".d.ts")),
+      "React package must not ship TypeScript implementation files.",
+    );
+    assert.ok(!reactPacked.files.some((file) => /^src\/select\./.test(file.path)));
+    const selectDist = join(root, "dist", "packages", "ui-react-select");
+    assert.ok(
+      existsSync(join(selectDist, "package.json")),
+      "Missing compiled select package; CI must build ui-react-select before consumer checks.",
+    );
+    const selectManifest = JSON.parse(readFileSync(join(selectDist, "package.json"), "utf8"));
+    assert.equal(selectManifest.scripts?.prepack, undefined);
+    assert.equal(selectManifest.peerDependencies["react-select"], "^5.8.0");
+    assert.equal(selectManifest.peerDependenciesMeta, undefined);
+    const selectPacked = JSON.parse(
+      runNpm(["pack", selectDist, "--json", "--pack-destination", temp], root),
+    )[0];
+    checkConsumerGuidance(selectDist, selectPacked);
+    for (const targets of Object.values(selectManifest.exports)) {
+      assert.match(targets.default, /\.js$/);
+      assert.match(targets.types, /\.d\.ts$/);
+      for (const target of Object.values(targets)) {
+        assert.ok(
+          selectPacked.files.some((file) => file.path === target.replace(/^\.\//, "")),
+          `Missing packed select export: ${target}`,
+        );
+      }
     }
-  }
-  assert.ok(!selectPacked.files.some(file => /\.tsx?$/.test(file.path) && !file.path.endsWith(".d.ts")));
-  for (const name of ["LoadStatus", "RefreshAction", "ActionDisclosure"]) {
-    for (const suffix of [".js", ".d.ts"]) {
-      assert.ok(reactPacked.files.some(file => file.path === `src/components/${name}${suffix}`),
-        `Missing compiled component: ${name}${suffix}`);
+    assert.ok(
+      !selectPacked.files.some((file) => /\.tsx?$/.test(file.path) && !file.path.endsWith(".d.ts")),
+    );
+    for (const name of ["LoadStatus", "RefreshAction", "ActionDisclosure"]) {
+      for (const suffix of [".js", ".d.ts"]) {
+        assert.ok(
+          reactPacked.files.some((file) => file.path === `src/components/${name}${suffix}`),
+          `Missing compiled component: ${name}${suffix}`,
+        );
+      }
+      const declarations = readFileSync(
+        join(reactDist, "src", "components", `${name}.d.ts`),
+        "utf8",
+      );
+      assert.doesNotMatch(declarations, /ui-staging|@overworld|vite\/client|\.css/);
     }
-    const declarations = readFileSync(join(reactDist, "src", "components", `${name}.d.ts`), "utf8");
-    assert.doesNotMatch(declarations, /ui-staging|@overworld|vite\/client|\.css/);
-  }
-  const publicDeclarations = readFileSync(join(reactDist, "src", "index.d.ts"), "utf8");
-  for (const name of ["LoadIssue", "LoadStatusHelp", "LoadStatusProps", "RefreshActionProps",
-    "ActionDisclosureAction", "ActionDisclosureProps"]) assert.ok(publicDeclarations.includes(name), name);
-  const packed = JSON.parse(runNpm(["pack", "--workspace=@wintermuted/ui-theme", "--json", "--pack-destination", temp], root))[0];
-  checkConsumerGuidance(join(root, "packages", "ui-theme"), packed);
-  const tarball = join(temp, packed.filename);
-  const css = join(temp, "css-only");
-  const typecheck = (file, moduleResolution) => {
-    writeFileSync(join(css, "tsconfig.json"), JSON.stringify({
-      compilerOptions: { strict: true, noEmit: true, moduleResolution,
-        module: moduleResolution === "NodeNext" ? "NodeNext" : "ESNext",
-        target: "ES2020", jsx: "react-jsx", esModuleInterop: true, skipLibCheck: false },
-      files: [file],
-    }));
-    const typescriptManifest = require.resolve("typescript/package.json");
-    const typescriptBin = JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc;
-    execFileSync(process.execPath, [resolve(dirname(typescriptManifest), typescriptBin), "-p", join(css, "tsconfig.json")],
-      { cwd: css, stdio: "inherit" });
-  };
-  const { mkdirSync } = await import("node:fs");
-  const standalone = join(temp, "standalone-select");
-  mkdirSync(standalone);
-  writeFileSync(join(standalone, "package.json"), JSON.stringify({ private: true, type: "module" }));
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", tarball,
-    `react@${reactVersion}`, `react-dom@${reactVersion}`, join(temp, selectPacked.filename)], standalone);
-  const resolveSelect = createRequire(join(standalone, "package.json"));
-  assert.throws(() => resolveSelect.resolve("@wintermuted/ui-react"), { code: "MODULE_NOT_FOUND" });
-  execFileSync(process.execPath, ["--input-type=module", "-e", `
+    const publicDeclarations = readFileSync(join(reactDist, "src", "index.d.ts"), "utf8");
+    for (const name of [
+      "LoadIssue",
+      "LoadStatusHelp",
+      "LoadStatusProps",
+      "RefreshActionProps",
+      "ActionDisclosureAction",
+      "ActionDisclosureProps",
+    ])
+      assert.ok(publicDeclarations.includes(name), name);
+    const packed = JSON.parse(
+      runNpm(
+        ["pack", "--workspace=@wintermuted/ui-theme", "--json", "--pack-destination", temp],
+        root,
+      ),
+    )[0];
+    checkConsumerGuidance(join(root, "packages", "ui-theme"), packed);
+    const tarball = join(temp, packed.filename);
+    const css = join(temp, "css-only");
+    const typecheck = (file, moduleResolution) => {
+      writeFileSync(
+        join(css, "tsconfig.json"),
+        JSON.stringify({
+          compilerOptions: {
+            strict: true,
+            noEmit: true,
+            moduleResolution,
+            module: moduleResolution === "NodeNext" ? "NodeNext" : "ESNext",
+            target: "ES2020",
+            jsx: "react-jsx",
+            esModuleInterop: true,
+            skipLibCheck: false,
+          },
+          files: [file],
+        }),
+      );
+      const typescriptManifest = require.resolve("typescript/package.json");
+      const typescriptBin = JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc;
+      execFileSync(
+        process.execPath,
+        [resolve(dirname(typescriptManifest), typescriptBin), "-p", join(css, "tsconfig.json")],
+        { cwd: css, stdio: "inherit" },
+      );
+    };
+    const { mkdirSync } = await import("node:fs");
+    const standalone = join(temp, "standalone-select");
+    mkdirSync(standalone);
+    writeFileSync(
+      join(standalone, "package.json"),
+      JSON.stringify({ private: true, type: "module" }),
+    );
+    runNpm(
+      [
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        tarball,
+        `react@${reactVersion}`,
+        `react-dom@${reactVersion}`,
+        join(temp, selectPacked.filename),
+      ],
+      standalone,
+    );
+    const resolveSelect = createRequire(join(standalone, "package.json"));
+    assert.throws(() => resolveSelect.resolve("@wintermuted/ui-react"), {
+      code: "MODULE_NOT_FOUND",
+    });
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
 import assert from "node:assert/strict";
 import React from "react";
 import {renderToString} from "react-dom/server";
 import {MultiSelect} from "@wintermuted/ui-react-select";
 assert.match(renderToString(React.createElement(MultiSelect, {options: [], "aria-label": "Standalone stops"})),
   /Standalone stops/);
-`], { cwd: standalone, stdio: "inherit" });
-  mkdirSync(css);
-  writeFileSync(join(css, "package.json"), JSON.stringify({ private: true, type: "module" }));
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", tarball], css);
-  for (const peer of ["react", "react-dom", "react-select"]) {
-    assert.equal(existsSync(join(css, "node_modules", peer)), false, `CSS consumer unexpectedly installed ${peer}`);
-  }
-  const installed = join(css, "node_modules", "@wintermuted", "ui-theme");
-  const manifest = JSON.parse(readFileSync(join(installed, "package.json"), "utf8"));
-  const legacyExports = [".", "./index.css", "./styles/tokens.css", "./styles/base.css", "./styles/components.css"];
-  for (const key of legacyExports) assert.ok(existsSync(resolve(installed, manifest.exports[key])));
-  for (const name of ["load-status", "action-disclosure"]) {
-    const key = `./styles/components/${name}.css`;
-    assert.equal(manifest.exports[key], key);
-    const content = readFileSync(resolve(installed, key), "utf8");
-    assert.match(content, /\.wm-/);
-    assert.doesNotMatch(content, /ui-staging|@overworld|planner-|places-/);
-  }
-  assert.equal(manifest.peerDependencies, undefined);
-  assert.equal(manifest.dependencies, undefined);
-  assert.ok(!existsSync(join(installed, "react")));
-  for (const entry of ["./react", "./react/select", "./theme"]) assert.equal(manifest.exports[entry], undefined);
-  const resolveInstalled = createRequire(join(css, "package.json"));
-  for (const entry of ["react", "react/select", "theme"]) {
-    assert.throws(() => resolveInstalled.resolve(`@wintermuted/ui-theme/${entry}`),
-      { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
-  }
-  assert.ok(!existsSync(join(installed, "node_modules", "react")));
+`,
+      ],
+      { cwd: standalone, stdio: "inherit" },
+    );
+    mkdirSync(css);
+    writeFileSync(join(css, "package.json"), JSON.stringify({ private: true, type: "module" }));
+    runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", tarball], css);
+    for (const peer of ["react", "react-dom", "react-select"]) {
+      assert.equal(
+        existsSync(join(css, "node_modules", peer)),
+        false,
+        `CSS consumer unexpectedly installed ${peer}`,
+      );
+    }
+    const installed = join(css, "node_modules", "@wintermuted", "ui-theme");
+    const manifest = JSON.parse(readFileSync(join(installed, "package.json"), "utf8"));
+    const legacyExports = [
+      ".",
+      "./index.css",
+      "./styles/tokens.css",
+      "./styles/base.css",
+      "./styles/components.css",
+    ];
+    for (const key of legacyExports)
+      assert.ok(existsSync(resolve(installed, manifest.exports[key])));
+    for (const name of ["load-status", "action-disclosure"]) {
+      const key = `./styles/components/${name}.css`;
+      assert.equal(manifest.exports[key], key);
+      const content = readFileSync(resolve(installed, key), "utf8");
+      assert.match(content, /\.wm-/);
+      assert.doesNotMatch(content, /ui-staging|@overworld|planner-|places-/);
+    }
+    assert.equal(manifest.peerDependencies, undefined);
+    assert.equal(manifest.dependencies, undefined);
+    assert.ok(!existsSync(join(installed, "react")));
+    for (const entry of ["./react", "./react/select", "./theme"])
+      assert.equal(manifest.exports[entry], undefined);
+    const resolveInstalled = createRequire(join(css, "package.json"));
+    for (const entry of ["react", "react/select", "theme"]) {
+      assert.throws(() => resolveInstalled.resolve(`@wintermuted/ui-theme/${entry}`), {
+        code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+      });
+    }
+    assert.ok(!existsSync(join(installed, "node_modules", "react")));
 
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund",
-    `react@${reactVersion}`, `react-dom@${reactVersion}`,
-    `@types/react@${reactMajor}`, `@types/react-dom@${reactMajor}`], css);
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", join(temp, reactPacked.filename)], css);
-  assert.throws(() => resolveInstalled.resolve("react-select"), { code: "MODULE_NOT_FOUND" });
-  assert.throws(() => resolveInstalled.resolve("@wintermuted/ui-react-select"), { code: "MODULE_NOT_FOUND" });
-  assert.throws(() => resolveInstalled.resolve("@wintermuted/ui-react/select"), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
-  const resolveReact = createRequire(join(css, "node_modules", "@wintermuted", "ui-react", "package.json"));
-  assert.throws(() => resolveReact.resolve("react-select"), { code: "MODULE_NOT_FOUND" });
-  execFileSync(process.execPath, ["--input-type=module", "-e", `
+    runNpm(
+      [
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        `react@${reactVersion}`,
+        `react-dom@${reactVersion}`,
+        `@types/react@${reactMajor}`,
+        `@types/react-dom@${reactMajor}`,
+      ],
+      css,
+    );
+    runNpm(
+      ["install", "--ignore-scripts", "--no-audit", "--no-fund", join(temp, reactPacked.filename)],
+      css,
+    );
+    assert.throws(() => resolveInstalled.resolve("react-select"), { code: "MODULE_NOT_FOUND" });
+    assert.throws(() => resolveInstalled.resolve("@wintermuted/ui-react-select"), {
+      code: "MODULE_NOT_FOUND",
+    });
+    assert.throws(() => resolveInstalled.resolve("@wintermuted/ui-react/select"), {
+      code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+    });
+    const resolveReact = createRequire(
+      join(css, "node_modules", "@wintermuted", "ui-react", "package.json"),
+    );
+    assert.throws(() => resolveReact.resolve("react-select"), { code: "MODULE_NOT_FOUND" });
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
 import assert from "node:assert/strict";
 import React from "react";
 import {renderToString} from "react-dom/server";
@@ -193,13 +323,22 @@ assert.match(html, /aria-busy="true"[^>]*>Updating records/);
 assert.match(html, /aria-expanded="false"/);
 assert.match(html, /aria-label="Edit records"/);
 assert.doesNotMatch(html, /wm-staged|ui-staging|@overworld/);
-`], { cwd: css, stdio: "inherit" });
-  if (!packageOnly) {
-    await checkStarters({
-      root, temp, runNpm, themeTarball: tarball,
-      reactTarball: join(temp, reactPacked.filename), reactVersion,
-    });
-    writeFileSync(join(css, "without-select.tsx"), `
+`,
+      ],
+      { cwd: css, stdio: "inherit" },
+    );
+    if (!packageOnly) {
+      await checkStarters({
+        root,
+        temp,
+        runNpm,
+        themeTarball: tarball,
+        reactTarball: join(temp, reactPacked.filename),
+        reactVersion,
+      });
+      writeFileSync(
+        join(css, "without-select.tsx"),
+        `
 import * as React from "react";
 import {Button, Card, ThemeProvider, ToggleGroup, FacetFilter, SortableTableHeader, StatCard, LoadStatus, RefreshAction, ActionDisclosure,
   RankedBarList, Toast, ColorPicker, NumberStepper, LanguageSelector} from "@wintermuted/ui-react";
@@ -252,20 +391,45 @@ export const controls = <>
   <LanguageSelector label="Locale" options={[{value: "ja", label: "Japanese"}]} value="ja" onChange={() => {}} variant="dropup"/>
 </>;
 initTheme();
-`);
-    for (const resolution of ["bundler", "NodeNext"]) typecheck("without-select.tsx", resolution);
-  }
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", join(temp, selectPacked.filename)], css);
-  // Node 26 keeps the failed react-select lookup above for the rest of this process, so check in a new one.
-  execFileSync(process.execPath, ["-e", 'require.resolve("react-select")'], { cwd: css, stdio: "inherit" });
-  const docs = new JSDOM(readFileSync(join(root, "packages", "showcase", "src", "pages", "foundations", "react.html"), "utf8"));
-  const example = [...docs.window.document.querySelectorAll("pre code")]
-    .map(node => node.textContent).find(code => code.startsWith("import "));
-  assert.ok(example, "Missing external React installation example");
-  execFileSync(process.execPath, ["--input-type=module", "-e",
-    example.replace('import "@wintermuted/ui-theme/index.css";', "")], { cwd: css, stdio: "inherit" });
-  docs.window.close();
-  execFileSync(process.execPath, ["--input-type=module", "-e", `
+`,
+      );
+      for (const resolution of ["bundler", "NodeNext"]) typecheck("without-select.tsx", resolution);
+    }
+    runNpm(
+      ["install", "--ignore-scripts", "--no-audit", "--no-fund", join(temp, selectPacked.filename)],
+      css,
+    );
+    // Node 26 keeps the failed react-select lookup above for the rest of this process, so check in a new one.
+    execFileSync(process.execPath, ["-e", 'require.resolve("react-select")'], {
+      cwd: css,
+      stdio: "inherit",
+    });
+    const docs = new JSDOM(
+      readFileSync(
+        join(root, "packages", "showcase", "src", "pages", "foundations", "react.html"),
+        "utf8",
+      ),
+    );
+    const example = [...docs.window.document.querySelectorAll("pre code")]
+      .map((node) => node.textContent)
+      .find((code) => code.startsWith("import "));
+    assert.ok(example, "Missing external React installation example");
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        example.replace('import "@wintermuted/ui-theme/index.css";', ""),
+      ],
+      { cwd: css, stdio: "inherit" },
+    );
+    docs.window.close();
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
 import assert from "node:assert/strict";
 import React from "react";
 import {renderToString} from "react-dom/server";
@@ -277,8 +441,16 @@ assert.match(renderToString(React.createElement(ThemeProvider, null, React.creat
 assert.match(renderToString(React.createElement(MultiSelect, {options: []})), /input/);
 assert.equal(initTheme(), "light");
 assert.ok(getThemeScript().includes("wintermuted:theme"));
-`], { cwd: css, stdio: "inherit" });
-  execFileSync(process.execPath, ["--input-type=module", "-e", `
+`,
+      ],
+      { cwd: css, stdio: "inherit" },
+    );
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
 import assert from "node:assert/strict";
 import React from "react";
 import {renderToString} from "react-dom/server";
@@ -288,9 +460,14 @@ import {initTheme} from "@wintermuted/ui-react/theme";
 assert.match(renderToString(React.createElement(Button, null, "Standalone")), /Standalone/);
 assert.match(renderToString(React.createElement(MultiSelect, {options: []})), /input/);
 assert.equal(initTheme(), "light");
-`], { cwd: css, stdio: "inherit" });
-  if (!packageOnly) {
-  writeFileSync(join(css, "consumer.tsx"), `
+`,
+      ],
+      { cwd: css, stdio: "inherit" },
+    );
+    if (!packageOnly) {
+      writeFileSync(
+        join(css, "consumer.tsx"),
+        `
 import * as React from "react";
 import {Button, Card, CardTitle, Input, Select, ListItem, Table, Dialog, Tabs, Menu, ThemeProvider, ThemeSelect} from "@wintermuted/ui-react";
 import {MultiSelect} from "@wintermuted/ui-react-select";
@@ -314,9 +491,12 @@ export const app = <ThemeProvider><Card as="article"><CardTitle as="h4">Stops</C
 <Tabs label="Views" items={[{id:"a",label:"Arrivals",content:"Times"}]}/>
 <Menu label="Actions" items={[{id:"a", label:"Refresh", onSelect: e => e.currentTarget.focus()}]}/>
 </Card></ThemeProvider>;
-`);
-  for (const resolution of ["bundler", "NodeNext"]) typecheck("consumer.tsx", resolution);
-  writeFileSync(join(css, "main.js"), `
+`,
+      );
+      for (const resolution of ["bundler", "NodeNext"]) typecheck("consumer.tsx", resolution);
+      writeFileSync(
+        join(css, "main.js"),
+        `
 import "@wintermuted/ui-theme/index.css";
 import React from "react";
 import {createRoot} from "react-dom/client";
@@ -327,26 +507,46 @@ initTheme();
 createRoot(document.getElementById("root")).render(React.createElement(ThemeProvider, null,
 React.createElement(Button, null, "Refresh"), React.createElement(ThemeSelect),
 React.createElement(MultiSelect, {options:[{label:"Main",value:1}]})));
-`);
-  writeFileSync(join(css, "index.html"), '<div id="root"></div><script type="module" src="./main.js"></script>');
-  const { build } = await import("vite");
-  await build({ root: css, configFile: false, logLevel: "warn" });
-  const webpack = require("webpack");
-  await new Promise((ok, fail) => {
-    const compiler = webpack({
-      mode: "production", context: css, entry: "./main.js",
-      output: { path: join(css, "webpack-dist"), filename: "bundle.js" },
-      module: { rules: [{ test: /\.css$/, use: [require.resolve("style-loader"), require.resolve("css-loader")] }] },
-    });
-    compiler.run((error, stats) => compiler.close(closeError => {
-      if (error || closeError || stats?.hasErrors()) fail(error || closeError || new Error(stats.toString("errors-only")));
-      else ok();
-    }));
-  });
-  console.log(`Packed CSS-only, React ${reactMajor} with/without react-select, TypeScript 7 bundler/NodeNext, Vite 8 and Webpack 5 consumers passed.`);
-  } else {
-    console.log(`Packed CSS-only install, React ${reactMajor} SSR with/without react-select, and React-free theme imports passed.`);
-  }
+`,
+      );
+      writeFileSync(
+        join(css, "index.html"),
+        '<div id="root"></div><script type="module" src="./main.js"></script>',
+      );
+      const { build } = await import("vite");
+      await build({ root: css, configFile: false, logLevel: "warn" });
+      const webpack = require("webpack");
+      await new Promise((ok, fail) => {
+        const compiler = webpack({
+          mode: "production",
+          context: css,
+          entry: "./main.js",
+          output: { path: join(css, "webpack-dist"), filename: "bundle.js" },
+          module: {
+            rules: [
+              {
+                test: /\.css$/,
+                use: [require.resolve("style-loader"), require.resolve("css-loader")],
+              },
+            ],
+          },
+        });
+        compiler.run((error, stats) =>
+          compiler.close((closeError) => {
+            if (error || closeError || stats?.hasErrors())
+              fail(error || closeError || new Error(stats.toString("errors-only")));
+            else ok();
+          }),
+        );
+      });
+      console.log(
+        `Packed CSS-only, React ${reactMajor} with/without react-select, TypeScript 7 bundler/NodeNext, Vite 8 and Webpack 5 consumers passed.`,
+      );
+    } else {
+      console.log(
+        `Packed CSS-only install, React ${reactMajor} SSR with/without react-select, and React-free theme imports passed.`,
+      );
+    }
   }
 } finally {
   rmSync(temp, { recursive: true, force: true });

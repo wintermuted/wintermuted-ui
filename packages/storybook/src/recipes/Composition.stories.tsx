@@ -11,7 +11,10 @@ const meta = {
   id: "recipes-composition",
   parameters: {
     docs: {
-      description: { component: "Shared showcase recipes using public workspace imports and application-owned state. Demo actions affect only the current mounted example. See docs/recipes.md for complete sources and persistence boundaries." },
+      description: {
+        component:
+          "Shared showcase recipes using public workspace imports and application-owned state. Demo actions affect only the current mounted example. See docs/recipes.md for complete sources and persistence boundaries.",
+      },
       story: { inline: false, height: "640px" },
     },
   },
@@ -22,14 +25,28 @@ type Story = StoryObj<typeof meta>;
 
 export const Settings: Story = { render: () => <SettingsForm /> };
 export const SettingsSaveFailure: Story = {
-  render: () => <SettingsForm onSave={async () => { throw new Error("Demo save failure"); }} />,
+  render: () => (
+    <SettingsForm
+      onSave={async () => {
+        throw new Error("Demo save failure");
+      }}
+    />
+  ),
 };
 export const SearchableList: Story = { render: () => <DocumentFilters documents={documents} /> };
 export const PaginatedDocumentList: Story = { render: () => <PaginatedList /> };
 export const EmptyList: Story = { render: () => <DocumentFilters documents={[]} /> };
-export const SortableTable: Story = { render: () => <InvoiceTable invoices={invoices} locale={locale} /> };
+export const SortableTable: Story = {
+  render: () => <InvoiceTable invoices={invoices} locale={locale} />,
+};
 export const EmptyTable: Story = { render: () => <InvoiceTable invoices={[]} locale={locale} /> };
 export const DestructiveConfirmationFlow: Story = { render: () => <DestructiveConfirmation /> };
 export const DeleteFailure: Story = {
-  render: () => <DestructiveConfirmation onDelete={async () => { throw new Error("Demo delete failure"); }} />,
+  render: () => (
+    <DestructiveConfirmation
+      onDelete={async () => {
+        throw new Error("Demo delete failure");
+      }}
+    />
+  ),
 };

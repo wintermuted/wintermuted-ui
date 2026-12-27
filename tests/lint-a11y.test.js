@@ -11,7 +11,7 @@ const cli = join(root, "node_modules", "oxlint", "bin", "oxlint");
 const config = JSON.parse(await readFile(join(root, ".oxlintrc.json"), "utf8"));
 const shared = JSON.parse(await readFile(join(root, ".oxlintrc.a11y.json"), "utf8"));
 const i18n = JSON.parse(await readFile(join(root, ".oxlintrc.i18n.json"), "utf8"));
-const severity = value => Array.isArray(value) ? value[0] : value;
+const severity = (value) => (Array.isArray(value) ? value[0] : value);
 const fixtures = await mkdtemp(join(tmpdir(), "wintermuted-a11y-"));
 after(() => rm(fixtures, { recursive: true, force: true }));
 
@@ -31,7 +31,9 @@ async function check(name, source) {
   const report = JSON.parse(raw.stdout);
   assert.equal(report.number_of_files, 1, "The fixture must actually be checked");
   const reported = report.diagnostics.length;
-  report.diagnostics = report.diagnostics.filter(diagnostic => diagnostic.code !== "react(jsx-no-literals)");
+  report.diagnostics = report.diagnostics.filter(
+    (diagnostic) => diagnostic.code !== "react(jsx-no-literals)",
+  );
   const onlyI18n = reported > 0 && report.diagnostics.length === 0;
   return { result: { ...raw, status: onlyI18n ? 0 : raw.status }, report };
 }
@@ -40,27 +42,44 @@ test("pinned native rule metadata and effective config keep this an accessibilit
   const manifest = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   assert.equal(run("--version").stdout.trim(), `Version: ${manifest.devDependencies.oxlint}`);
   const metadata = JSON.parse(run("--rules", "--format=json").stdout);
-  assert.ok(config.extends.includes("./.oxlintrc.a11y.json"), "The shared standard rule list must be extended");
+  assert.ok(
+    config.extends.includes("./.oxlintrc.a11y.json"),
+    "The shared standard rule list must be extended",
+  );
   assert.equal(Object.keys(shared.rules).length, 27);
   for (const [name, value] of Object.entries(shared.rules)) {
     assert.ok(name.startsWith("jsx-a11y/"));
     assert.equal(severity(value), "error");
-    assert.ok(metadata.some(rule => rule.scope === "jsx_a11y" && rule.value === name.split("/")[1]), name);
+    assert.ok(
+      metadata.some((rule) => rule.scope === "jsx_a11y" && rule.value === name.split("/")[1]),
+      name,
+    );
   }
   for (const [name, value] of Object.entries(config.rules)) {
-    assert.ok(name in shared.rules, `${name}: local rules may only configure the shared standard's rules`);
-    assert.equal(severity(value), "error", `${name}: local overrides must not weaken the shared standard`);
+    assert.ok(
+      name in shared.rules,
+      `${name}: local rules may only configure the shared standard's rules`,
+    );
+    assert.equal(
+      severity(value),
+      "error",
+      `${name}: local overrides must not weaken the shared standard`,
+    );
   }
   const effective = run("-c", join(root, ".oxlintrc.json"), "--print-config");
   assert.equal(effective.status, 0, effective.stderr);
   const printed = JSON.parse(effective.stdout);
-  const enabled = Object.entries(printed.rules).filter(([, value]) => !["off", "allow", 0].includes(severity(value)))
+  const enabled = Object.entries(printed.rules)
+    .filter(([, value]) => !["off", "allow", 0].includes(severity(value)))
     .filter(([name]) => !(name in i18n.rules));
   assert.equal(enabled.length, Object.keys(shared.rules).length);
   assert.ok(enabled.every(([name]) => name.startsWith("jsx_a11y/")));
   const [, label] = printed.rules["jsx_a11y/label-has-associated-control"];
   assert.equal(label.assert, "either");
-  assert.ok(label.controlComponents.includes("MultiSelect"), "Local control components must survive the merge");
+  assert.ok(
+    label.controlComponents.includes("MultiSelect"),
+    "Local control components must survive the merge",
+  );
 });
 
 test("every selected rule rejects a representative defect, including mapped wrappers", async () => {
@@ -74,37 +93,50 @@ test("every selected rule rejects a representative defect, including mapped wrap
     "aria-role": '<div role="not-a-role" />',
     "aria-unsupported-elements": '<meta aria-label="Metadata" />',
     "autocomplete-valid": '<Input autoComplete="not-a-token" />',
-    "click-events-have-key-events": '<div onClick={activate}>Activate</div>',
-    "control-has-associated-label": '<Button />',
-    "heading-has-content": '<CardTitle />',
-    "html-has-lang": '<html />',
+    "click-events-have-key-events": "<div onClick={activate}>Activate</div>",
+    "control-has-associated-label": "<Button />",
+    "heading-has-content": "<CardTitle />",
+    "html-has-lang": "<html />",
     "iframe-has-title": '<iframe src="/preview" />',
     "img-redundant-alt": '<img src="cover.png" alt="Image of a cover" />',
-    "interactive-supports-focus": '<div role="button" onClick={activate} onKeyDown={activate}>Activate</div>',
-    "label-has-associated-control": '<label>Orphan label</label>',
-    "lang": '<html lang="foo" />',
+    "interactive-supports-focus":
+      '<div role="button" onClick={activate} onKeyDown={activate}>Activate</div>',
+    "label-has-associated-control": "<label>Orphan label</label>",
+    lang: '<html lang="foo" />',
     "media-has-caption": '<video><source src="demo.mp4" /></video>',
-    "mouse-events-have-key-events": '<div onMouseOver={activate}>Hint</div>',
+    "mouse-events-have-key-events": "<div onMouseOver={activate}>Hint</div>",
     "no-access-key": '<Button accessKey="s">Save</Button>',
     "no-aria-hidden-on-focusable": '<button aria-hidden="true">Save</button>',
-    "no-distracting-elements": '<marquee>Notice</marquee>',
+    "no-distracting-elements": "<marquee>Notice</marquee>",
     "role-has-required-aria-props": '<div role="checkbox" aria-label="Enabled" />',
     "role-supports-aria-props": '<div role="heading" aria-checked="true">Heading</div>',
-    "scope": '<div scope="col">Column</div>',
-    "tabindex-no-positive": '<Button tabIndex={1}>Save</Button>',
+    scope: '<div scope="col">Column</div>',
+    "tabindex-no-positive": "<Button tabIndex={1}>Save</Button>",
   };
-  assert.deepEqual(Object.keys(bad).sort(), Object.keys(shared.rules).map(name => name.split("/")[1]).sort());
-  const source = Object.values(bad).map((jsx, index) => `const bad${index} = ${jsx};`).join("\n");
+  assert.deepEqual(
+    Object.keys(bad).sort(),
+    Object.keys(shared.rules)
+      .map((name) => name.split("/")[1])
+      .sort(),
+  );
+  const source = Object.values(bad)
+    .map((jsx, index) => `const bad${index} = ${jsx};`)
+    .join("\n");
   const { result, report } = await check("bad", source);
   assert.equal(result.status, 1, result.stdout + result.stderr);
   for (const name of Object.keys(bad)) {
-    assert.ok(report.diagnostics.some(diagnostic => diagnostic.code === `jsx-a11y(${name})`), name);
+    assert.ok(
+      report.diagnostics.some((diagnostic) => diagnostic.code === `jsx-a11y(${name})`),
+      name,
+    );
   }
-  assert.ok(report.diagnostics.every(diagnostic => diagnostic.severity === "error"));
+  assert.ok(report.diagnostics.every((diagnostic) => diagnostic.severity === "error"));
 });
 
 test("dynamic names, native labels, polymorphic primitives and public forwarding contracts remain valid", async () => {
-  const { result, report } = await check("valid", `
+  const { result, report } = await check(
+    "valid",
+    `
     const unused = 1;
     const native = <details onKeyDown={dismiss}><summary>{title}</summary><p>{content}</p></details>;
     const wrapper = <button {...props}>{children}</button>;
@@ -134,38 +166,56 @@ test("dynamic names, native labels, polymorphic primitives and public forwarding
         /* oxlint-disable-next-line jsx-a11y/role-supports-aria-props -- Preserve the deprecated ARIA 1.2 radio error-forwarding contract. */
         aria-invalid={invalid} /></label>
     </fieldset>;
-  `);
+  `,
+  );
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.deepEqual(report.diagnostics, []);
 });
 
 test("pinned radio-role metadata limitation is isolated to the deprecated invalid attribute", async () => {
-  const { result, report } = await check("radio-invalid", `
+  const { result, report } = await check(
+    "radio-invalid",
+    `
     const radio = <input type="radio" name="choice" aria-label="Email" aria-invalid={invalid} />;
-  `);
+  `,
+  );
   assert.equal(result.status, 1, result.stdout + result.stderr);
-  assert.ok(report.diagnostics.some(diagnostic =>
-    diagnostic.code === "jsx-a11y(role-supports-aria-props)" && diagnostic.message.includes("aria-invalid")));
+  assert.ok(
+    report.diagnostics.some(
+      (diagnostic) =>
+        diagnostic.code === "jsx-a11y(role-supports-aria-props)" &&
+        diagnostic.message.includes("aria-invalid"),
+    ),
+  );
 });
 
 test("polymorphic element semantics are checked, not ignored as unknown components", async () => {
-  const { result, report } = await check("polymorphic-bad", `
+  const { result, report } = await check(
+    "polymorphic-bad",
+    `
     const link = <Card as="a">Missing destination</Card>;
     const image = <Card as="img" src="cover.png" />;
-  `);
+  `,
+  );
   assert.equal(result.status, 1, result.stdout + result.stderr);
   for (const name of ["anchor-is-valid", "alt-text"]) {
-    assert.ok(report.diagnostics.some(diagnostic => diagnostic.code === `jsx-a11y(${name})`), name);
+    assert.ok(
+      report.diagnostics.some((diagnostic) => diagnostic.code === `jsx-a11y(${name})`),
+      name,
+    );
   }
 });
 
 test("stale narrow suppressions fail instead of silently weakening the gate", async () => {
-  const { result, report } = await check("stale-disable", `
+  const { result, report } = await check(
+    "stale-disable",
+    `
     // oxlint-disable-next-line jsx-a11y/alt-text
     const image = <img src="cover.png" alt="Document cover" />;
-  `);
+  `,
+  );
   assert.equal(result.status, 1, result.stdout + result.stderr);
-  assert.ok(report.diagnostics.some(diagnostic => /unused/i.test(diagnostic.message)));
+  assert.ok(report.diagnostics.some((diagnostic) => /unused/i.test(diagnostic.message)));
 });
 
 test("all JSX-owning workspaces and CI use the same uncircumvented config", async () => {
@@ -177,18 +227,30 @@ test("all JSX-owning workspaces and CI use the same uncircumvented config", asyn
     ["showcase", "packages/showcase/src/examples"],
     ["storybook", "packages/storybook/src packages/storybook/.storybook"],
   ]) {
-    const manifest = JSON.parse(await readFile(join(root, "packages", name, "package.json"), "utf8"));
+    const manifest = JSON.parse(
+      await readFile(join(root, "packages", name, "package.json"), "utf8"),
+    );
     assert.equal(manifest.nx.targets["lint:a11y"].command, `oxlint -c .oxlintrc.json ${paths}`);
     assert.ok(rootManifest.scripts["lint:a11y"].includes(name));
   }
   const nx = JSON.parse(await readFile(join(root, "nx.json"), "utf8"));
-  for (const input of [".oxlintrc.json", ".oxlintrc.a11y.json", ".oxlintrc.jsdoc.json", "tools/jsdoc-scope-plugin.mjs", ".oxlintrc.i18n.json"]) {
+  for (const input of [
+    ".oxlintrc.json",
+    ".oxlintrc.a11y.json",
+    ".oxlintrc.jsdoc.json",
+    "tools/jsdoc-scope-plugin.mjs",
+    ".oxlintrc.i18n.json",
+  ]) {
     assert.ok(nx.targetDefaults["lint:a11y"].inputs.includes(`{workspaceRoot}/${input}`), input);
   }
   for (const [name, tag] of Object.entries(config.settings["jsx-a11y"].components)) {
-    const source = await readFile(join(root, "packages", "ui-react", "src", "components", `${name}.tsx`), "utf8");
+    const source = await readFile(
+      join(root, "packages", "ui-react", "src", "components", `${name}.tsx`),
+      "utf8",
+    );
     const primitive = source.match(/primitive\("(\w+)"/);
-    if (primitive) assert.equal(tag, primitive[1], `${name} must use its canonical default element`);
+    if (primitive)
+      assert.equal(tag, primitive[1], `${name} must use its canonical default element`);
   }
   const workflow = await readFile(join(root, ".github", "workflows", "lint.yml"), "utf8");
   assert.match(workflow, /run: npm run lint\r?\n/);

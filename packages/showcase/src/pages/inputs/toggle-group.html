@@ -6,71 +6,101 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Inputs and Actions</span>
-          <h1 class="page-title">Toggle Group</h1>
-          <p class="page-lead">
-            Exclusive segmented control — pick one option from a small set. Distinct from
-            <code>.tab-bar</code> (page navigation) in that it drives a value selection, not a view switch.
-            Supports horizontal, vertical, and full-width layouts.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/toggle-group.css">styles/components/toggle-group.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Inputs and Actions</span>
+        <h1 class="page-title">Toggle Group</h1>
+        <p class="page-lead">
+          Exclusive segmented control — pick one option from a small set. Distinct from
+          <code>.tab-bar</code> (page navigation) in that it drives a value selection, not a view
+          switch. Supports horizontal, vertical, and full-width layouts.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/toggle-group.css"
+            >styles/components/toggle-group.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-        <!-- Horizontal -->
-          <h2>Horizontal (Default)</h2>
-          <p>
-            Wrap buttons in <code>.wm-toggle-group</code>. Mark the selected option with
-            <code>.wm-toggle-group-btn-active</code> or <code>aria-pressed="true"</code>. It gets an
-            accent bar along its bottom edge, so the selection doesn't rely on color alone.
-          </p>
-          <div class="wm-toggle-group" role="group" aria-label="View mode" style="margin: 0.75rem 0;">
-            <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">Day</button>
-            <button class="wm-toggle-group-btn" type="button">Week</button>
-            <button class="wm-toggle-group-btn" type="button">Month</button>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-toggle-group" role="group" aria-label="View mode"&gt;
+      <!-- Horizontal -->
+      <h2>Horizontal (Default)</h2>
+      <p>
+        Wrap buttons in <code>.wm-toggle-group</code>. Mark the selected option with
+        <code>.wm-toggle-group-btn-active</code> or <code>aria-pressed="true"</code>. It gets an
+        accent bar along its bottom edge, so the selection doesn't rely on color alone.
+      </p>
+      <div class="wm-toggle-group" role="group" aria-label="View mode" style="margin: 0.75rem 0">
+        <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">Day</button>
+        <button class="wm-toggle-group-btn" type="button">Week</button>
+        <button class="wm-toggle-group-btn" type="button">Month</button>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-toggle-group" role="group" aria-label="View mode"&gt;
   &lt;button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button"&gt;Day&lt;/button&gt;
   &lt;button class="wm-toggle-group-btn" type="button"&gt;Week&lt;/button&gt;
   &lt;button class="wm-toggle-group-btn" type="button"&gt;Month&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Vertical full-width — color palette use case -->
-          <h2>Vertical Full-Width</h2>
-          <p>
-            Add <code>.wm-toggle-group-vertical</code> and <code>.wm-toggle-group-full</code> for a stacked
-            full-width palette or option list. Ideal for sidebar controls.
-          </p>
-          <div class="wm-toggle-group wm-toggle-group-vertical wm-toggle-group-full" role="group" aria-label="Color palette" style="max-width: 280px; margin: 0.75rem 0;">
-            <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">
-              <span class="wm-toggle-group-swatch" style="background: #00ff41; border-color: #004d00;"></span>
-              Matrix
-            </button>
-            <button class="wm-toggle-group-btn" type="button">
-              <span class="wm-toggle-group-swatch" style="background: #adbac7; border-color: #444c56;"></span>
-              Classic
-            </button>
-            <button class="wm-toggle-group-btn" type="button">
-              <span class="wm-toggle-group-swatch" style="background: #ff6b35; border-color: #c0440e;"></span>
-              Ember
-            </button>
-            <button class="wm-toggle-group-btn" type="button">
-              <span class="wm-toggle-group-swatch" style="background: #7aa0e8; border-color: #2a3560;"></span>
-              Midnight
-            </button>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-toggle-group wm-toggle-group-vertical wm-toggle-group-full"
+      <!-- Vertical full-width — color palette use case -->
+      <h2>Vertical Full-Width</h2>
+      <p>
+        Add <code>.wm-toggle-group-vertical</code> and <code>.wm-toggle-group-full</code> for a
+        stacked full-width palette or option list. Ideal for sidebar controls.
+      </p>
+      <div
+        class="wm-toggle-group wm-toggle-group-vertical wm-toggle-group-full"
+        role="group"
+        aria-label="Color palette"
+        style="max-width: 280px; margin: 0.75rem 0"
+      >
+        <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">
+          <span
+            class="wm-toggle-group-swatch"
+            style="background: #00ff41; border-color: #004d00"
+          ></span>
+          Matrix
+        </button>
+        <button class="wm-toggle-group-btn" type="button">
+          <span
+            class="wm-toggle-group-swatch"
+            style="background: #adbac7; border-color: #444c56"
+          ></span>
+          Classic
+        </button>
+        <button class="wm-toggle-group-btn" type="button">
+          <span
+            class="wm-toggle-group-swatch"
+            style="background: #ff6b35; border-color: #c0440e"
+          ></span>
+          Ember
+        </button>
+        <button class="wm-toggle-group-btn" type="button">
+          <span
+            class="wm-toggle-group-swatch"
+            style="background: #7aa0e8; border-color: #2a3560"
+          ></span>
+          Midnight
+        </button>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-toggle-group wm-toggle-group-vertical wm-toggle-group-full"
      role="group" aria-label="Color palette"&gt;
   &lt;button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button"&gt;
     &lt;span class="wm-toggle-group-swatch" style="background: #00ff41;"&gt;&lt;/span&gt;
@@ -78,52 +108,66 @@
   &lt;/button&gt;
   &lt;!-- repeat --&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Disabled -->
-          <h2>Disabled State</h2>
-          <p>Apply <code>disabled</code> to individual buttons. Disabled items are 50% opaque with a not-allowed cursor.</p>
-          <div class="wm-toggle-group" role="group" aria-label="Export format" style="margin: 0.75rem 0;">
-            <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">PNG</button>
-            <button class="wm-toggle-group-btn" type="button">SVG</button>
-            <button class="wm-toggle-group-btn" type="button" disabled>PDF</button>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-toggle-group" role="group"&gt;
+      <!-- Disabled -->
+      <h2>Disabled State</h2>
+      <p>
+        Apply <code>disabled</code> to individual buttons. Disabled items are 50% opaque with a
+        not-allowed cursor.
+      </p>
+      <div
+        class="wm-toggle-group"
+        role="group"
+        aria-label="Export format"
+        style="margin: 0.75rem 0"
+      >
+        <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">PNG</button>
+        <button class="wm-toggle-group-btn" type="button">SVG</button>
+        <button class="wm-toggle-group-btn" type="button" disabled>PDF</button>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-toggle-group" role="group"&gt;
   &lt;button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button"&gt;PNG&lt;/button&gt;
   &lt;button class="wm-toggle-group-btn" type="button"&gt;SVG&lt;/button&gt;
   &lt;button class="wm-toggle-group-btn" type="button" disabled&gt;PDF&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Wrapping -->
-          <h2>Wrapping</h2>
-          <p>
-            Buttons that don't fit wrap onto rows, divided by a line, so long or translated labels
-            aren't cut off. In a narrow column, the group wraps:
-          </p>
-          <div style="max-width: 15rem; margin: 0.75rem 0;">
-            <div class="wm-toggle-group" role="group" aria-label="Display mode">
-              <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">Summary</button>
-              <button class="wm-toggle-group-btn" type="button">Unavailable</button>
-              <button class="wm-toggle-group-btn" type="button">Details</button>
-              <button class="wm-toggle-group-btn" type="button">Archived</button>
-            </div>
-          </div>
-        <hr>
+      <!-- Wrapping -->
+      <h2>Wrapping</h2>
+      <p>
+        Buttons that don't fit wrap onto rows, divided by a line, so long or translated labels
+        aren't cut off. In a narrow column, the group wraps:
+      </p>
+      <div style="max-width: 15rem; margin: 0.75rem 0">
+        <div class="wm-toggle-group" role="group" aria-label="Display mode">
+          <button class="wm-toggle-group-btn wm-toggle-group-btn-active" type="button">
+            Summary
+          </button>
+          <button class="wm-toggle-group-btn" type="button">Unavailable</button>
+          <button class="wm-toggle-group-btn" type="button">Details</button>
+          <button class="wm-toggle-group-btn" type="button">Archived</button>
+        </div>
+      </div>
+      <hr />
 
-        <!-- Differences from tab-bar -->
-          <h2>Toggle Group vs Tab Bar</h2>
-          <div class="wm-inline-panel wm-inline-panel-accent" style="margin: 0.75rem 0;">
-            Use <strong>.wm-toggle-group</strong> when selecting a value (color palette, speed preset,
-            export format). Use <strong>.tab-bar</strong> when switching between views or content panels.
-            The visual style is similar; the semantic intent differs.
-          </div>
-
-      </main>
+      <!-- Differences from tab-bar -->
+      <h2>Toggle Group vs Tab Bar</h2>
+      <div class="wm-inline-panel wm-inline-panel-accent" style="margin: 0.75rem 0">
+        Use <strong>.wm-toggle-group</strong> when selecting a value (color palette, speed preset,
+        export format). Use <strong>.tab-bar</strong> when switching between views or content
+        panels. The visual style is similar; the semantic intent differs.
+      </div>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

@@ -2,7 +2,11 @@
   color-scheme: light dark;
   --docs-page-bg: var(--wm-color-bg);
   --docs-surface: var(--wm-color-surface-solid);
-  --docs-surface-subtle: color-mix(in srgb, var(--wm-color-surface-solid) 60%, var(--wm-color-surface-muted));
+  --docs-surface-subtle: color-mix(
+    in srgb,
+    var(--wm-color-surface-solid) 60%,
+    var(--wm-color-surface-muted)
+  );
   --docs-border: var(--wm-color-border);
   --docs-border-strong: var(--wm-color-border-strong);
   --docs-nav-active-bg: color-mix(in srgb, var(--wm-color-accent-soft) 60%, transparent);
@@ -141,7 +145,8 @@ body:has(> .docs-site-footer) > .docs-shell {
   color: var(--wm-color-danger);
 }
 
-:root:is([data-site-palette="press"], [data-site-palette^="press-"]) :is(.docs-topbar, .docs-site-footer, .docs-nav-label, .docs-nav-disclosure > summary) {
+:root:is([data-site-palette="press"], [data-site-palette^="press-"])
+  :is(.docs-topbar, .docs-site-footer, .docs-nav-label, .docs-nav-disclosure > summary) {
   font-family: var(--wm-font-mono);
 }
 
@@ -156,7 +161,6 @@ body:has(> .docs-site-footer) > .docs-shell {
     max-width: 100%;
     flex-wrap: wrap;
   }
-
 }
 
 .docs-topbar {
@@ -221,7 +225,10 @@ body:has(> .docs-site-footer) > .docs-shell {
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .docs-topbar-link:hover {
@@ -357,7 +364,10 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   color: var(--wm-color-text-muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .docs-topbar-toggle:hover {
@@ -522,7 +532,10 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   -webkit-appearance: none;
   appearance: none;
   outline: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .docs-topbar-version:hover,
@@ -625,7 +638,9 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   height: 28px;
   border-radius: 50%;
   color: var(--wm-color-text-muted);
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .docs-topbar-github:hover {
@@ -717,7 +732,9 @@ body.docs-sidebar-enhanced .docs-sidebar-header {
   background: var(--docs-surface-subtle, transparent);
   color: var(--wm-color-text);
   cursor: default;
-  transition: background 0.12s ease, border-color 0.12s ease;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
 }
 
 .icon-tile:hover {
@@ -807,7 +824,9 @@ body.docs-layout-constrained .docs-shell {
   position: sticky;
   top: calc(var(--docs-topbar-height, 3.3rem) + 1rem);
   height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
-  max-height: calc(100vh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
+  max-height: calc(
+    100vh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem
+  );
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: var(--wm-radius-sm);
@@ -952,7 +971,10 @@ body.docs-layout-constrained .docs-shell {
   padding: 0.25rem 0.62rem 0.25rem calc(0.5rem - 2px);
   font-size: 0.84rem;
   font-weight: 500;
-  transition: background 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-left-color 0.15s ease;
 }
 
 .docs-nav-link:hover {
@@ -1035,7 +1057,10 @@ body.docs-layout-constrained .docs-shell {
   font-size: 0.75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
-  transition: color 0.15s ease, border-left-color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-left-color 0.15s ease,
+    background 0.15s ease;
 }
 
 .docs-outline-link:hover {
@@ -1169,7 +1194,9 @@ h2.docs-title-heading {
   align-self: start;
   position: sticky;
   top: calc(var(--docs-topbar-height, 3.3rem) + 1rem);
-  max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
+  max-height: calc(
+    100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem
+  );
   overflow-y: auto;
   padding: 0.25rem;
 }
@@ -1330,7 +1357,7 @@ label {
   border-bottom: 1px solid var(--wm-color-border);
   font-size: 0.68rem;
   font-weight: 600;
-  font-family: var(--wm-font-mono, 'SF Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace);
+  font-family: var(--wm-font-mono, "SF Mono", "Fira Code", "Cascadia Code", "Menlo", monospace);
   letter-spacing: 0.06em;
   color: var(--wm-color-text-muted);
   text-transform: lowercase;
@@ -1344,7 +1371,7 @@ pre.code-block {
   overflow-x: auto;
   font-size: 0.75rem;
   line-height: 1.7;
-  font-family: var(--wm-font-mono, 'SF Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace);
+  font-family: var(--wm-font-mono, "SF Mono", "Fira Code", "Cascadia Code", "Menlo", monospace);
   color: var(--wm-color-text-secondary);
   margin: 0;
   tab-size: 2;
@@ -1369,7 +1396,7 @@ pre.code-block {
   padding: 0 0.75rem;
   font-size: 0.65rem;
   font-weight: 500;
-  font-family: var(--wm-font-sans, 'Inter', sans-serif);
+  font-family: var(--wm-font-sans, "Inter", sans-serif);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--wm-color-text-muted);
@@ -1379,7 +1406,9 @@ pre.code-block {
   background: transparent;
   cursor: pointer;
   line-height: 2rem;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .code-copy-btn:hover,
@@ -1459,7 +1488,9 @@ pre.code-block {
   border-radius: var(--wm-radius-sm);
   border: 1px solid var(--docs-border);
   background: transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .component-card:hover {
@@ -1645,7 +1676,9 @@ pre.code-block {
     inset-block-start: 0;
     inset-inline-end: 2.25rem;
     width: min(17rem, calc(100vw - 4rem));
-    max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
+    max-height: calc(
+      100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem
+    );
     padding: 0.5rem;
     border: 1px solid var(--wm-color-border-strong);
     border-radius: var(--wm-radius-xs);
@@ -1682,7 +1715,9 @@ pre.code-block {
     position: sticky;
     inset-inline-end: auto;
     width: auto;
-    max-height: calc(100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem);
+    max-height: calc(
+      100dvh - var(--docs-topbar-height, 3.3rem) - var(--docs-footer-height, 0px) - 2rem
+    );
     overflow-y: auto;
     padding: 0.25rem;
     z-index: auto;
@@ -1878,7 +1913,10 @@ pre.code-block {
   font-size: 0.84rem;
   font-weight: 500;
   user-select: none;
-  transition: background 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-left-color 0.15s ease;
 }
 
 .docs-nav-disclosure > summary::-webkit-details-marker {
@@ -1929,7 +1967,10 @@ pre.code-block {
   padding: 0.2rem 0.62rem 0.2rem calc(0.5rem - 2px);
   font-size: 0.8rem;
   font-weight: 400;
-  transition: background 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-left-color 0.15s ease;
 }
 
 .docs-nav-sub-link:hover {
@@ -2176,7 +2217,6 @@ pre.code-block {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
-
 }
 
 /* Below 1200px the collapsed outline is a fixed tab, 2.25rem wide, on the

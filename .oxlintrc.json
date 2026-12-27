@@ -34,9 +34,12 @@
     }
   ],
   "rules": {
-    "jsx-a11y/label-has-associated-control": ["error", {
-      "assert": "either",
-      "controlComponents": ["Input", "Textarea", "Select", "Checkbox", "Slider", "MultiSelect"]
-    }]
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "assert": "either",
+        "controlComponents": ["Input", "Textarea", "Select", "Checkbox", "Slider", "MultiSelect"]
+      }
+    ]
   }
 }

@@ -29,7 +29,9 @@ export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
   const child = Children.only(children) as React.ReactElement<React.AriaAttributes>;
   useEffect(() => {
     if (!visible) return;
-    const dismiss = (event: KeyboardEvent) => { if (event.key === "Escape") setDismissed(true); };
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDismissed(true);
+    };
     document.addEventListener("keydown", dismiss);
     return () => document.removeEventListener("keydown", dismiss);
   }, [visible]);
@@ -56,22 +58,28 @@ export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
       let x = rtl ? rect.right - width : rect.left;
       // Moved into the viewport only away from the child: over it, the tooltip would take its clicks.
       const above = Math.min(rect.top, bottom) - height;
-      let y = above < top && bottom - rect.bottom > rect.top - top ? Math.max(rect.bottom, top) : above;
+      let y =
+        above < top && bottom - rect.bottom > rect.top - top ? Math.max(rect.bottom, top) : above;
       if (placement === "right") {
         const end = rtl ? rect.left - gap - width : rect.right + gap;
         const start = rtl ? rect.right + gap : rect.left - gap - width;
-        const beside = [end, start].find(value => value >= left && value + width <= right);
+        const beside = [end, start].find((value) => value >= left && value + width <= right);
         if (beside !== undefined) {
           x = beside;
-          y = Math.min(Math.max(top, rect.top + (rect.height - height) / 2), Math.max(top, bottom - height));
+          y = Math.min(
+            Math.max(top, rect.top + (rect.height - height) / 2),
+            Math.max(top, bottom - height),
+          );
         }
       }
       node!.style.inset = `${y}px auto auto ${
-        Math.min(Math.max(left, x), Math.max(left, right - width)) - gap}px`;
+        Math.min(Math.max(left, x), Math.max(left, right - width)) - gap
+      }px`;
     }
     position();
     // Follows the child when it changes size while open, such as a label that becomes a loading message.
-    const resize = typeof win.ResizeObserver === "function" ? new win.ResizeObserver(position) : undefined;
+    const resize =
+      typeof win.ResizeObserver === "function" ? new win.ResizeObserver(position) : undefined;
     resize?.observe(box);
     win.addEventListener("resize", position);
     doc.addEventListener("scroll", position, true);
@@ -86,14 +94,40 @@ export function Tooltip({ text, children, placement = "above" }: TooltipProps) {
       if (node.matches(":popover-open")) node.hidePopover();
     };
   }, [topLayer, placement, text]);
-  return <span ref={anchor} className="wm-tooltip-anchor"
-    onKeyDown={event => { if (event.key === "Escape") setDismissed(true); }}
-    onMouseEnter={() => { setHovered(true); setDismissed(false); }}
-    onMouseLeave={() => setHovered(false)}
-    onFocus={() => { setFocused(true); setDismissed(false); }}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
-    {cloneElement(child, { "aria-describedby": cx(child.props["aria-describedby"], visible && id) || undefined })}
-    {visible && <span {...(topLayer ? nativePopoverProps : {})} ref={tooltip} id={id} role="tooltip"
-      className={cx("wm-tooltip", placement === "right" && "wm-tooltip-right")}>{text}</span>}
-  </span>;
+  return (
+    <span
+      ref={anchor}
+      className="wm-tooltip-anchor"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setDismissed(true);
+      }}
+      onMouseEnter={() => {
+        setHovered(true);
+        setDismissed(false);
+      }}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => {
+        setFocused(true);
+        setDismissed(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
+      {cloneElement(child, {
+        "aria-describedby": cx(child.props["aria-describedby"], visible && id) || undefined,
+      })}
+      {visible && (
+        <span
+          {...(topLayer ? nativePopoverProps : {})}
+          ref={tooltip}
+          id={id}
+          role="tooltip"
+          className={cx("wm-tooltip", placement === "right" && "wm-tooltip-right")}
+        >
+          {text}
+        </span>
+      )}
+    </span>
+  );
 }

@@ -222,8 +222,12 @@ import "@wintermuted/ui-theme/index.css";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 
 export function DepartmentSelect() {
-  return <MultiSelect aria-label="Departments"
-    options={[{ value: "engineering", label: "Engineering" }]} />;
+  return (
+    <MultiSelect
+      aria-label="Departments"
+      options={[{ value: "engineering", label: "Engineering" }]}
+    />
+  );
 }
 ```
 
@@ -234,10 +238,10 @@ Use `Select` from `@wintermuted/ui-react` for native HTML selects. Use `MultiSel
 These integrations are not dependencies or re-exports of core `ui-react`.
 Choose the API matching who owns the rendered content:
 
-| Feature | React component | Framework-neutral API |
-| --- | --- | --- |
-| Icons | [`@wintermuted/ui-react-lucide`: `LucideIcon`](../packages/ui-react-lucide/README.md) | [`@wintermuted/ui-lucide`: `enhanceIcons`](../packages/ui-lucide/README.md) |
-| Code | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](../packages/ui-react-prism/README.md) | [`@wintermuted/ui-prism`: `initPrism`](../packages/ui-prism/README.md) |
+| Feature  | React component                                                                             | Framework-neutral API                                                                  |
+| -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Icons    | [`@wintermuted/ui-react-lucide`: `LucideIcon`](../packages/ui-react-lucide/README.md)       | [`@wintermuted/ui-lucide`: `enhanceIcons`](../packages/ui-lucide/README.md)            |
+| Code     | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](../packages/ui-react-prism/README.md)     | [`@wintermuted/ui-prism`: `initPrism`](../packages/ui-prism/README.md)                 |
 | Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](../packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](../packages/ui-mermaid/README.md) |
 
 Use the React components inside a React tree: initialization, prop updates and

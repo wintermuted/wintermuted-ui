@@ -8,7 +8,9 @@
   min-width: 0;
 }
 
-.react-doc-section > p { max-width: 72ch; }
+.react-doc-section > p {
+  max-width: 72ch;
+}
 
 .react-demo-actions {
   display: flex;

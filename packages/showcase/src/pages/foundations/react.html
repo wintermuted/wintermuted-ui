@@ -6,155 +6,364 @@
   </head>
   <body>
     <!-- site:docs-open -->
-      <main class="docs-main">
-        <header class="page-header">
-          <h1>React components</h1>
-          <p>Optional behavior, shared Wintermuted styles. The CSS-only package remains independent of React.</p>
-        </header>
-        <!-- component-reference-links -->
-        <p>Check <a href="./supported-platforms.html">supported platforms and integration requirements</a>
-          for React peers, native overlay features, tested toolchains and SSR/CSP recovery.</p>
-        <section class="react-doc-section">
-          <h2>Explore components in Storybook</h2>
-          <p>Open the <a href="../storybook/">interactive Storybook catalog</a> for
-            component API documentation, editable prop controls, interaction examples,
-            and light/dark previews. The sidebar also includes component catalogs from
-            Game of Life, Icon Builder, and Overworld.</p>
-        </section>
-        <div id="react-showcase"></div>
-        <section class="react-doc-section">
-          <h2 id="html-counterparts">HTML/CSS counterparts</h2>
-          <p>The same component styles work without React. The linked pages include native markup, working vanilla
-            demos and copyable initialization code. Demo JavaScript belongs to the showcase, not the CSS-only package.</p>
-          <div class="table-responsive">
-            <table>
-              <caption>React component documentation equivalents</caption>
-              <thead><tr><th scope="col">React export</th><th scope="col">Non-React documentation</th></tr></thead>
-              <tbody>
-                <tr data-react-components="Card CardHeader CardBody CardTitle CardText CardFooter"><td>Card and slots</td><td><a href="./cards.html#card-primitives">Canonical card primitives</a></td></tr>
-                <tr data-react-components="CodePreview"><td>CodePreview</td><td><a href="./code-block.html#code-preview">Live preview and edge-to-edge source</a></td></tr>
-                <tr data-react-components="ListGroup ListItem"><td>ListGroup, ListItem</td><td><a href="./tags.html#list-group">Divided list rows</a></td></tr>
-                <tr data-react-components="Nav Breadcrumbs"><td>Nav, Breadcrumbs</td><td><a href="./document-primitives.html#breadcrumbs">Navigation and breadcrumb markup</a></td></tr>
-                <tr data-react-components="Pagination"><td>Pagination</td><td><a href="./pagination.html#html-pagination">Bounded native-button pagination</a></td></tr>
-                <tr data-react-components="Input Select FieldGroup"><td>Input, Select, FieldGroup</td><td><a href="./forms.html#field-group">Labeled fields, hints and errors</a></td></tr>
-                <tr data-react-components="Textarea Checkbox RadioGroup"><td>Textarea, Checkbox, RadioGroup</td><td><a href="./forms.html#form-toolkit">Native form toolkit</a></td></tr>
-                <tr data-react-components="Switch"><td>Switch</td><td><a href="./toggle.html">Native checkbox switch</a></td></tr>
-                <tr data-react-components="Slider"><td>Slider</td><td><a href="./slider.html">Native range input</a></td></tr>
-                <tr data-react-components="Button"><td>Button</td><td><a href="./buttons.html">Buttons</a></td></tr>
-                <tr data-react-components="RefreshAction LoadStatus"><td>RefreshAction, LoadStatus</td><td><a href="./loading-actions.html#refresh-action">Refresh and recovery feedback</a></td></tr>
-                <tr data-react-components="ActionDisclosure"><td>ActionDisclosure</td><td><a href="./loading-actions.html#action-disclosure">Independent header action</a></td></tr>
-                <tr data-react-components="Badge Alert"><td>Badge, Alert</td><td><a href="./feedback.html#canonical-feedback">Canonical tonal feedback</a></td></tr>
-                <tr data-react-components="Spinner"><td>Spinner</td><td><a href="./feedback.html#spinner">Named loading status</a></td></tr>
-                <tr data-react-components="Skeleton"><td>Skeleton</td><td><a href="./loading-continuity.html">Decorative sizing and retained refresh content</a></td></tr>
-                <tr data-react-components="ProgressBar"><td>ProgressBar</td><td><a href="./feedback.html#progress-bar">Native progress</a></td></tr>
-                <tr data-react-components="Table SortableTableHeader"><td>Table, SortableTableHeader</td><td><a href="./tables.html#sortable-table-header">Responsive sortable table</a></td></tr>
-                <tr data-react-components="Accordion"><td>Accordion</td><td><a href="./accordion.html#accordion">Native disclosure</a></td></tr>
-                <tr data-react-components="Tabs"><td>Tabs</td><td><a href="./navigation.html#tabs">Keyboard tabs and panels</a></td></tr>
-                <tr data-react-components="Menu"><td>Menu</td><td><a href="./menu.html#menu">Action menu</a></td></tr>
-                <tr data-react-components="Tooltip"><td>Tooltip</td><td><a href="./tooltip.html#tooltip">Hover/focus descriptions</a></td></tr>
-                <tr data-react-components="Popover"><td>Popover</td><td><a href="./popover.html">Interactive contextual form and nested overlays</a></td></tr>
-                <tr data-react-components="Dialog"><td>Dialog</td><td><a href="./modal.html#dialog">Native modal dialog</a></td></tr>
-                <tr data-react-components="Drawer"><td>Drawer</td><td><a href="./drawer.html#native-drawer">Native modal edge panel, not a persistent sidebar</a></td></tr>
-                <tr data-react-components="ThemeProvider" data-react-only><td>ThemeProvider</td><td>React context only; <a href="./installation.html#theme-select">plain-JavaScript theming</a> needs no provider.</td></tr>
-                <tr data-react-components="ThemeSelect"><td>ThemeSelect</td><td><a href="./installation.html#theme-select">Light/dark/system selector</a></td></tr>
-                <tr data-react-components="ToggleGroup"><td>ToggleGroup</td><td><a href="./toggle-group.html">Exclusive value selector</a></td></tr>
-                <tr data-react-components="FacetFilter FilterPanel"><td>FacetFilter, FilterPanel</td><td><a href="./filters.html#filter-panel">Facets and responsive disclosure</a></td></tr>
-                <tr data-react-components="StatCard"><td>StatCard</td><td><a href="./data-display.html#stat-card">Default and compact metrics</a></td></tr>
-                <tr data-react-components="RankedBarList"><td>RankedBarList</td><td><a href="./ranked-bar-list.html#ranked-bar-list">Relative bars</a></td></tr>
-                <tr data-react-components="Toast"><td>Toast</td><td><a href="./toast.html">Notifications</a></td></tr>
-                <tr data-react-components="ColorPicker"><td>ColorPicker</td><td><a href="./color-picker.html#color-picker">Swatches and custom colors</a></td></tr>
-                <tr data-react-components="NumberStepper"><td>NumberStepper</td><td><a href="./number-stepper.html#number-stepper">Bounded increments</a></td></tr>
-                <tr data-react-components="LanguageSelector"><td>LanguageSelector</td><td><a href="./language-selector.html#language-selector">Native and custom selectors</a></td></tr>
-                <tr data-react-components="PageHeader"><td>PageHeader</td><td><a href="./document-primitives.html#page-header">Document heading and actions</a></td></tr>
-                <tr data-react-components="PreviewImage"><td>PreviewImage</td><td><a href="./document-primitives.html#preview-image">Image fallback and retry</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><code>useTheme</code> is a React context hook, not a visual component. The optional
-            <code>MultiSelect</code> export from <code>@wintermuted/ui-react-select</code> wraps react-select and has no
-            direct vanilla equivalent; the native Select above is not a searchable multi-select substitute.</p>
-        </section>
-        <section class="react-doc-section">
-          <h2>Document primitives</h2>
-          <p><code>PageHeader</code> uses canonical view-header styling; <code>Breadcrumbs</code>
-            composes Nav and accepts a router-independent <code>renderLink</code>.
-            <code>PreviewImage</code> renders a labeled fallback for missing or failed images and
-            retries when <code>src</code> changes. All copy, icons, routes and content belong to the caller.</p>
-          <p><code>FilterPanel</code> is a responsive <strong>non-modal disclosure</strong>,
-            inline above 48rem and expandable on narrower viewports. Controls remain mounted.
-            Escape within the disclosure, close and scrim dismissal restore toggle focus;
-            it does not trap focus or lock scrolling. Use Dialog when modality is required.</p>
-          <p>Compose loading states with <code>Spinner label="..."</code> or a status
-            <code>Alert</code> containing an icon and message. Compose error/recovery states with
-            <code>Alert role="alert" tone="danger"</code>, a heading, message and recovery content.
-            Separate LoadingState and ErrorState exports are unnecessary.</p>
-        </section>
-        <section class="react-doc-section">
-          <h2>Context-free controls</h2>
-          <p><code>ToggleGroup</code>, <code>FacetFilter</code>, <code>SortableTableHeader</code>,
-            <code>StatCard</code>, <code>RankedBarList</code>, <code>Toast</code>,
-            <code>ColorPicker</code>, <code>NumberStepper</code> and <code>LanguageSelector</code>
-            accept application-supplied data and copy. Load the theme explicitly; no router,
-            translation provider, storage or notification timer is required.</p>
-          <p>Choose <code>StatCard variant="compact"</code> for label-first metrics and
-            <code>ToggleGroup appearance="outline"</code> for an outlined selector.
-            Facet reset is independent of values named <code>all</code>. Sortable headers
-            render their own <code>th</code>; sort and direction callbacks are separate.</p>
-        </section>
-        <section class="react-doc-section">
-          <h2>Loading and action disclosures</h2>
-          <p><code>LoadStatus</code> announces supplied errors with an alert and warnings with a status.
-            Idle renders nothing. Retry calls each supplied callback once and is disabled during loading.
-            Optional help receives the exact combined message and error/warning tone; position it in the host.</p>
-          <p><code>RefreshAction</code> composes Button, prioritizes loading over retry/idle labels,
-            preserves native props and refs, and never submits a form.
-            <code>ActionDisclosure</code> defaults expanded and keeps hidden content mounted.
-            Its labeled header action is separate from the heading trigger and schedules expansion before its callback.
-            Collapse cleanup runs before hiding; applications own post-render focus.</p>
-          <p>Use native <code>Accordion</code> for simple details/summary content and
-            <code>ActionDisclosure</code> when a separate header action is required.
-            Neither component owns fetching, routing or persistence.</p>
-        </section>
-        <section class="react-doc-section">
-          <h2>Install only what you use</h2>
-          <pre tabindex="0" role="region" aria-label="Shell code sample"><code>npm install @wintermuted/ui-theme@^1.0.0 @wintermuted/ui-react@^1.0.0 react react-dom
+    <main class="docs-main">
+      <header class="page-header">
+        <h1>React components</h1>
+        <p>
+          Optional behavior, shared Wintermuted styles. The CSS-only package remains independent of
+          React.
+        </p>
+      </header>
+      <!-- component-reference-links -->
+      <p>
+        Check
+        <a href="./supported-platforms.html">supported platforms and integration requirements</a>
+        for React peers, native overlay features, tested toolchains and SSR/CSP recovery.
+      </p>
+      <section class="react-doc-section">
+        <h2>Explore components in Storybook</h2>
+        <p>
+          Open the <a href="../storybook/">interactive Storybook catalog</a> for component API
+          documentation, editable prop controls, interaction examples, and light/dark previews. The
+          sidebar also includes component catalogs from Game of Life, Icon Builder, and Overworld.
+        </p>
+      </section>
+      <div id="react-showcase"></div>
+      <section class="react-doc-section">
+        <h2 id="html-counterparts">HTML/CSS counterparts</h2>
+        <p>
+          The same component styles work without React. The linked pages include native markup,
+          working vanilla demos and copyable initialization code. Demo JavaScript belongs to the
+          showcase, not the CSS-only package.
+        </p>
+        <div class="table-responsive">
+          <table>
+            <caption>
+              React component documentation equivalents
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">React export</th>
+                <th scope="col">Non-React documentation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-react-components="Card CardHeader CardBody CardTitle CardText CardFooter">
+                <td>Card and slots</td>
+                <td><a href="./cards.html#card-primitives">Canonical card primitives</a></td>
+              </tr>
+              <tr data-react-components="CodePreview">
+                <td>CodePreview</td>
+                <td>
+                  <a href="./code-block.html#code-preview">Live preview and edge-to-edge source</a>
+                </td>
+              </tr>
+              <tr data-react-components="ListGroup ListItem">
+                <td>ListGroup, ListItem</td>
+                <td><a href="./tags.html#list-group">Divided list rows</a></td>
+              </tr>
+              <tr data-react-components="Nav Breadcrumbs">
+                <td>Nav, Breadcrumbs</td>
+                <td>
+                  <a href="./document-primitives.html#breadcrumbs"
+                    >Navigation and breadcrumb markup</a
+                  >
+                </td>
+              </tr>
+              <tr data-react-components="Pagination">
+                <td>Pagination</td>
+                <td>
+                  <a href="./pagination.html#html-pagination">Bounded native-button pagination</a>
+                </td>
+              </tr>
+              <tr data-react-components="Input Select FieldGroup">
+                <td>Input, Select, FieldGroup</td>
+                <td><a href="./forms.html#field-group">Labeled fields, hints and errors</a></td>
+              </tr>
+              <tr data-react-components="Textarea Checkbox RadioGroup">
+                <td>Textarea, Checkbox, RadioGroup</td>
+                <td><a href="./forms.html#form-toolkit">Native form toolkit</a></td>
+              </tr>
+              <tr data-react-components="Switch">
+                <td>Switch</td>
+                <td><a href="./toggle.html">Native checkbox switch</a></td>
+              </tr>
+              <tr data-react-components="Slider">
+                <td>Slider</td>
+                <td><a href="./slider.html">Native range input</a></td>
+              </tr>
+              <tr data-react-components="Button">
+                <td>Button</td>
+                <td><a href="./buttons.html">Buttons</a></td>
+              </tr>
+              <tr data-react-components="RefreshAction LoadStatus">
+                <td>RefreshAction, LoadStatus</td>
+                <td>
+                  <a href="./loading-actions.html#refresh-action">Refresh and recovery feedback</a>
+                </td>
+              </tr>
+              <tr data-react-components="ActionDisclosure">
+                <td>ActionDisclosure</td>
+                <td>
+                  <a href="./loading-actions.html#action-disclosure">Independent header action</a>
+                </td>
+              </tr>
+              <tr data-react-components="Badge Alert">
+                <td>Badge, Alert</td>
+                <td><a href="./feedback.html#canonical-feedback">Canonical tonal feedback</a></td>
+              </tr>
+              <tr data-react-components="Spinner">
+                <td>Spinner</td>
+                <td><a href="./feedback.html#spinner">Named loading status</a></td>
+              </tr>
+              <tr data-react-components="Skeleton">
+                <td>Skeleton</td>
+                <td>
+                  <a href="./loading-continuity.html"
+                    >Decorative sizing and retained refresh content</a
+                  >
+                </td>
+              </tr>
+              <tr data-react-components="ProgressBar">
+                <td>ProgressBar</td>
+                <td><a href="./feedback.html#progress-bar">Native progress</a></td>
+              </tr>
+              <tr data-react-components="Table SortableTableHeader">
+                <td>Table, SortableTableHeader</td>
+                <td><a href="./tables.html#sortable-table-header">Responsive sortable table</a></td>
+              </tr>
+              <tr data-react-components="Accordion">
+                <td>Accordion</td>
+                <td><a href="./accordion.html#accordion">Native disclosure</a></td>
+              </tr>
+              <tr data-react-components="Tabs">
+                <td>Tabs</td>
+                <td><a href="./navigation.html#tabs">Keyboard tabs and panels</a></td>
+              </tr>
+              <tr data-react-components="Menu">
+                <td>Menu</td>
+                <td><a href="./menu.html#menu">Action menu</a></td>
+              </tr>
+              <tr data-react-components="Tooltip">
+                <td>Tooltip</td>
+                <td><a href="./tooltip.html#tooltip">Hover/focus descriptions</a></td>
+              </tr>
+              <tr data-react-components="Popover">
+                <td>Popover</td>
+                <td>
+                  <a href="./popover.html">Interactive contextual form and nested overlays</a>
+                </td>
+              </tr>
+              <tr data-react-components="Dialog">
+                <td>Dialog</td>
+                <td><a href="./modal.html#dialog">Native modal dialog</a></td>
+              </tr>
+              <tr data-react-components="Drawer">
+                <td>Drawer</td>
+                <td>
+                  <a href="./drawer.html#native-drawer"
+                    >Native modal edge panel, not a persistent sidebar</a
+                  >
+                </td>
+              </tr>
+              <tr data-react-components="ThemeProvider" data-react-only>
+                <td>ThemeProvider</td>
+                <td>
+                  React context only;
+                  <a href="./installation.html#theme-select">plain-JavaScript theming</a> needs no
+                  provider.
+                </td>
+              </tr>
+              <tr data-react-components="ThemeSelect">
+                <td>ThemeSelect</td>
+                <td><a href="./installation.html#theme-select">Light/dark/system selector</a></td>
+              </tr>
+              <tr data-react-components="ToggleGroup">
+                <td>ToggleGroup</td>
+                <td><a href="./toggle-group.html">Exclusive value selector</a></td>
+              </tr>
+              <tr data-react-components="FacetFilter FilterPanel">
+                <td>FacetFilter, FilterPanel</td>
+                <td><a href="./filters.html#filter-panel">Facets and responsive disclosure</a></td>
+              </tr>
+              <tr data-react-components="StatCard">
+                <td>StatCard</td>
+                <td><a href="./data-display.html#stat-card">Default and compact metrics</a></td>
+              </tr>
+              <tr data-react-components="RankedBarList">
+                <td>RankedBarList</td>
+                <td><a href="./ranked-bar-list.html#ranked-bar-list">Relative bars</a></td>
+              </tr>
+              <tr data-react-components="Toast">
+                <td>Toast</td>
+                <td><a href="./toast.html">Notifications</a></td>
+              </tr>
+              <tr data-react-components="ColorPicker">
+                <td>ColorPicker</td>
+                <td><a href="./color-picker.html#color-picker">Swatches and custom colors</a></td>
+              </tr>
+              <tr data-react-components="NumberStepper">
+                <td>NumberStepper</td>
+                <td><a href="./number-stepper.html#number-stepper">Bounded increments</a></td>
+              </tr>
+              <tr data-react-components="LanguageSelector">
+                <td>LanguageSelector</td>
+                <td>
+                  <a href="./language-selector.html#language-selector"
+                    >Native and custom selectors</a
+                  >
+                </td>
+              </tr>
+              <tr data-react-components="PageHeader">
+                <td>PageHeader</td>
+                <td>
+                  <a href="./document-primitives.html#page-header">Document heading and actions</a>
+                </td>
+              </tr>
+              <tr data-react-components="PreviewImage">
+                <td>PreviewImage</td>
+                <td>
+                  <a href="./document-primitives.html#preview-image">Image fallback and retry</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <code>useTheme</code> is a React context hook, not a visual component. The optional
+          <code>MultiSelect</code> export from <code>@wintermuted/ui-react-select</code> wraps
+          react-select and has no direct vanilla equivalent; the native Select above is not a
+          searchable multi-select substitute.
+        </p>
+      </section>
+      <section class="react-doc-section">
+        <h2>Document primitives</h2>
+        <p>
+          <code>PageHeader</code> uses canonical view-header styling;
+          <code>Breadcrumbs</code> composes Nav and accepts a router-independent
+          <code>renderLink</code>. <code>PreviewImage</code> renders a labeled fallback for missing
+          or failed images and retries when <code>src</code> changes. All copy, icons, routes and
+          content belong to the caller.
+        </p>
+        <p>
+          <code>FilterPanel</code> is a responsive <strong>non-modal disclosure</strong>, inline
+          above 48rem and expandable on narrower viewports. Controls remain mounted. Escape within
+          the disclosure, close and scrim dismissal restore toggle focus; it does not trap focus or
+          lock scrolling. Use Dialog when modality is required.
+        </p>
+        <p>
+          Compose loading states with <code>Spinner label="..."</code> or a status
+          <code>Alert</code> containing an icon and message. Compose error/recovery states with
+          <code>Alert role="alert" tone="danger"</code>, a heading, message and recovery content.
+          Separate LoadingState and ErrorState exports are unnecessary.
+        </p>
+      </section>
+      <section class="react-doc-section">
+        <h2>Context-free controls</h2>
+        <p>
+          <code>ToggleGroup</code>, <code>FacetFilter</code>, <code>SortableTableHeader</code>,
+          <code>StatCard</code>, <code>RankedBarList</code>, <code>Toast</code>,
+          <code>ColorPicker</code>, <code>NumberStepper</code> and
+          <code>LanguageSelector</code> accept application-supplied data and copy. Load the theme
+          explicitly; no router, translation provider, storage or notification timer is required.
+        </p>
+        <p>
+          Choose <code>StatCard variant="compact"</code> for label-first metrics and
+          <code>ToggleGroup appearance="outline"</code> for an outlined selector. Facet reset is
+          independent of values named <code>all</code>. Sortable headers render their own
+          <code>th</code>; sort and direction callbacks are separate.
+        </p>
+      </section>
+      <section class="react-doc-section">
+        <h2>Loading and action disclosures</h2>
+        <p>
+          <code>LoadStatus</code> announces supplied errors with an alert and warnings with a
+          status. Idle renders nothing. Retry calls each supplied callback once and is disabled
+          during loading. Optional help receives the exact combined message and error/warning tone;
+          position it in the host.
+        </p>
+        <p>
+          <code>RefreshAction</code> composes Button, prioritizes loading over retry/idle labels,
+          preserves native props and refs, and never submits a form.
+          <code>ActionDisclosure</code> defaults expanded and keeps hidden content mounted. Its
+          labeled header action is separate from the heading trigger and schedules expansion before
+          its callback. Collapse cleanup runs before hiding; applications own post-render focus.
+        </p>
+        <p>
+          Use native <code>Accordion</code> for simple details/summary content and
+          <code>ActionDisclosure</code> when a separate header action is required. Neither component
+          owns fetching, routing or persistence.
+        </p>
+      </section>
+      <section class="react-doc-section">
+        <h2>Install only what you use</h2>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Shell code sample"
+        ><code>npm install @wintermuted/ui-theme@^1.0.0 @wintermuted/ui-react@^1.0.0 react react-dom
 # Optional searchable multi-select:
 npm install @wintermuted/ui-react-select react-select</code></pre>
-          <p>Core React components and theme runtime helpers live in
-            <code>@wintermuted/ui-react</code>; MultiSelect lives in
-            <code>@wintermuted/ui-react-select</code> with its required react-select peer.
-            The old <code>@wintermuted/ui-react/select</code> entry point is removed.
-            The CSS-only theme has no React dependencies.
-            Upgrading from 0.x? Follow the
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/migration-to-v1.md">1.0 migration guide</a>
-            after both packages are published.</p>
-          <pre tabindex="0" role="region" aria-label="JavaScript code sample"><code>import "@wintermuted/ui-theme/index.css";
+        <p>
+          Core React components and theme runtime helpers live in
+          <code>@wintermuted/ui-react</code>; MultiSelect lives in
+          <code>@wintermuted/ui-react-select</code> with its required react-select peer. The old
+          <code>@wintermuted/ui-react/select</code> entry point is removed. The CSS-only theme has
+          no React dependencies. Upgrading from 0.x? Follow the
+          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/migration-to-v1.md"
+            >1.0 migration guide</a
+          >
+          after both packages are published.
+        </p>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code>import "@wintermuted/ui-theme/index.css";
 import { Button, ThemeProvider, ThemeSelect } from "@wintermuted/ui-react";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 
 initTheme({ storageKey: "my-app:theme" }); // before createRoot
 // Use the same key on ThemeProvider.</code></pre>
-          <p>Native props and refs pass through primitives. Card slots, ListGroup, ListItem and Nav accept
-            <code>as</code> for semantic markup or router links. No router dependency or grid framework is required.</p>
-        </section>
-        <section class="react-doc-section">
-          <h2>Interaction contracts</h2>
-          <p>Tabs use arrow keys, Home and End with roving focus. Menus use arrow keys, Enter, Escape and Tab.
-            Dialog uses the browser's modal top layer, focus containment and Escape; the caller owns its open state.
-            Accordions use native details/summary. Tooltips show on focus and hover and dismiss with Escape.</p>
-          <p>FieldGroup keeps hint and error content visible together and links both to the control, preserving
-            existing descriptions. Supply <code>hintId</code> and <code>errorId</code> for explicit IDs.
-            Dialog accepts <code>titleId</code> for its heading and a <code>closeAction</code> node to replace
-            the default Close button. Custom close actions need an accessible name and must invoke the
-            controlled close callback; native Escape handling and focus restoration remain unchanged.</p>
-          <p>Theme starts in System mode. Light/Dark overrides persist; returning to System follows OS changes.
-            Put <code>getThemeScript()</code> in an inline head script with your CSP nonce for SSR first paint.
-            Theme changes touch only document theme attributes and color-scheme, never map layers.</p>
-          <p>See the <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md">React package README</a>
-            for all prop contracts, accessibility requirements, SSR and package compatibility notes.</p>
-        </section>
-      </main>
+        <p>
+          Native props and refs pass through primitives. Card slots, ListGroup, ListItem and Nav
+          accept <code>as</code> for semantic markup or router links. No router dependency or grid
+          framework is required.
+        </p>
+      </section>
+      <section class="react-doc-section">
+        <h2>Interaction contracts</h2>
+        <p>
+          Tabs use arrow keys, Home and End with roving focus. Menus use arrow keys, Enter, Escape
+          and Tab. Dialog uses the browser's modal top layer, focus containment and Escape; the
+          caller owns its open state. Accordions use native details/summary. Tooltips show on focus
+          and hover and dismiss with Escape.
+        </p>
+        <p>
+          FieldGroup keeps hint and error content visible together and links both to the control,
+          preserving existing descriptions. Supply <code>hintId</code> and <code>errorId</code> for
+          explicit IDs. Dialog accepts <code>titleId</code> for its heading and a
+          <code>closeAction</code> node to replace the default Close button. Custom close actions
+          need an accessible name and must invoke the controlled close callback; native Escape
+          handling and focus restoration remain unchanged.
+        </p>
+        <p>
+          Theme starts in System mode. Light/Dark overrides persist; returning to System follows OS
+          changes. Put <code>getThemeScript()</code> in an inline head script with your CSP nonce
+          for SSR first paint. Theme changes touch only document theme attributes and color-scheme,
+          never map layers.
+        </p>
+        <p>
+          See the
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md"
+            >React package README</a
+          >
+          for all prop contracts, accessibility requirements, SSR and package compatibility notes.
+        </p>
+      </section>
+    </main>
     <!-- site:docs-close -->
     <!-- site:scripts -->
     <script type="module" src="/examples/react.js"></script>

@@ -5,14 +5,25 @@ const { Tabs } = await import("../../packages/ui-react/src/components/Tabs.js");
 
 const items = [
   { id: "disabled", label: "Disabled", content: "Unavailable", disabled: true },
-  { id: "first", label: "First", content: h("input", { "aria-label": "Panel input", defaultValue: "Keep me" }) },
+  {
+    id: "first",
+    label: "First",
+    content: h("input", { "aria-label": "Panel input", defaultValue: "Keep me" }),
+  },
   { id: "last", label: "Last", content: "Last panel" },
 ];
 
 test("Tabs falls back from disabled selections and wraps keyboard navigation while retaining panels", async () => {
   const user = userEvent.setup();
   const changes = [];
-  render(h(Tabs, { label: "Views", items, defaultValue: "disabled", onValueChange: value => changes.push(value) }));
+  render(
+    h(Tabs, {
+      label: "Views",
+      items,
+      defaultValue: "disabled",
+      onValueChange: (value) => changes.push(value),
+    }),
+  );
   const first = screen.getByRole("tab", { name: "First" });
   const last = screen.getByRole("tab", { name: "Last" });
   const input = screen.getByRole("textbox", { name: "Panel input" });
@@ -33,7 +44,14 @@ test("Tabs falls back from disabled selections and wraps keyboard navigation whi
 test("Tabs controlled selection requests changes without updating until the parent rerenders", async () => {
   const user = userEvent.setup();
   const changes = [];
-  const view = render(h(Tabs, { label: "Views", items, value: "first", onValueChange: value => changes.push(value) }));
+  const view = render(
+    h(Tabs, {
+      label: "Views",
+      items,
+      value: "first",
+      onValueChange: (value) => changes.push(value),
+    }),
+  );
   await user.click(screen.getByRole("tab", { name: "Last" }));
   assert.deepEqual(changes, ["last"]);
   assert.equal(screen.getByRole("tab", { name: "First" }).getAttribute("aria-selected"), "true");
@@ -47,9 +65,14 @@ test("Tabs controlled selection requests changes without updating until the pare
 test("Tabs reads the tablist direction on each arrow key, preserving Home/End and controlled state", async () => {
   const user = userEvent.setup();
   const changes = [];
-  render(h(Tabs, { label: "Views", items: [...items,
-    { id: "extra", label: "Extra", content: "Extra panel" },
-  ], value: "first", onValueChange: value => changes.push(value) }));
+  render(
+    h(Tabs, {
+      label: "Views",
+      items: [...items, { id: "extra", label: "Extra", content: "Extra panel" }],
+      value: "first",
+      onValueChange: (value) => changes.push(value),
+    }),
+  );
   const tablist = screen.getByRole("tablist");
   const first = screen.getByRole("tab", { name: "First" });
   const last = screen.getByRole("tab", { name: "Last" });

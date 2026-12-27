@@ -17,14 +17,16 @@ export function reactRuntimeManifest(source) {
     ".": { types: "./src/index.d.ts", default: "./src/index.js" },
     "./bundled": { types: "./src/index.d.ts", default: "./bundled/index.js" },
   };
-  if (source.exports["./styles/prism.css"]) manifest.exports["./styles/prism.css"] = "./styles/prism.css";
+  if (source.exports["./styles/prism.css"])
+    manifest.exports["./styles/prism.css"] = "./styles/prism.css";
   return manifest;
 }
 
-export const externalReact = id => /^(react|react-dom)(\/|$)/.test(id);
+export const externalReact = (id) => /^(react|react-dom)(\/|$)/.test(id);
 
 export async function stageReactRuntime(project) {
-  if (!reactRuntimeProjects.includes(project)) throw new Error(`Unknown React runtime package: ${project}`);
+  if (!reactRuntimeProjects.includes(project))
+    throw new Error(`Unknown React runtime package: ${project}`);
   const root = fileURLToPath(new URL("..", import.meta.url));
   const source = resolve(root, "packages", project);
   const output = resolve(root, "dist", "packages", project);
@@ -32,33 +34,61 @@ export async function stageReactRuntime(project) {
   mkdirSync(output, { recursive: true });
   const require = createRequire(import.meta.url);
   const typescriptManifest = require.resolve("typescript/package.json");
-  execFileSync(process.execPath, [
-    resolve(dirname(typescriptManifest), JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc),
-    "--project", join(source, "tsconfig.json"),
-  ], { stdio: "inherit" });
+  execFileSync(
+    process.execPath,
+    [
+      resolve(
+        dirname(typescriptManifest),
+        JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc,
+      ),
+      "--project",
+      join(source, "tsconfig.json"),
+    ],
+    { stdio: "inherit" },
+  );
   const { build } = await import("vite");
   await build({
-    configFile: false, root: source, publicDir: false,
+    configFile: false,
+    root: source,
+    publicDir: false,
     build: {
-      outDir: output, emptyOutDir: false, copyPublicDir: false,
-      lib: { entry: join(source, "src", "index.ts"), formats: ["es"], fileName: () => "bundled/index.js" },
+      outDir: output,
+      emptyOutDir: false,
+      copyPublicDir: false,
+      lib: {
+        entry: join(source, "src", "index.ts"),
+        formats: ["es"],
+        fileName: () => "bundled/index.js",
+      },
       rolldownOptions: {
         external: externalReact,
-        output: { codeSplitting: false, banner: "/*! Bundled third-party licenses: bundled/licenses/NOTICES.txt */" },
+        output: {
+          codeSplitting: false,
+          banner: "/*! Bundled third-party licenses: bundled/licenses/NOTICES.txt */",
+        },
       },
     },
-    plugins: [{
-      name: "wintermuted-react-bundled-notices",
-      generateBundle() { emitBundledNotices(this, "bundled/licenses"); },
-    }],
+    plugins: [
+      {
+        name: "wintermuted-react-bundled-notices",
+        generateBundle() {
+          emitBundledNotices(this, "bundled/licenses");
+        },
+      },
+    ],
   });
   for (const file of ["README.md", "AGENTS.md"]) cpSync(join(source, file), join(output, file));
   if (project === "ui-react-prism") {
     mkdirSync(join(output, "styles"), { recursive: true });
-    cpSync(join(root, "packages", "ui-prism", "styles", "prism.css"), join(output, "styles", "prism.css"));
+    cpSync(
+      join(root, "packages", "ui-prism", "styles", "prism.css"),
+      join(output, "styles", "prism.css"),
+    );
   }
   cpSync(join(root, "LICENSE"), join(output, "LICENSE"));
-  const manifest = reactRuntimeManifest(JSON.parse(readFileSync(join(source, "package.json"), "utf8")));
+  const manifest = reactRuntimeManifest(
+    JSON.parse(readFileSync(join(source, "package.json"), "utf8")),
+  );
   writeFileSync(join(output, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 

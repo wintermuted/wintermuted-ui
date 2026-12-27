@@ -54,15 +54,12 @@ export function NumberStepper({
     const next = value + direction * step;
     const precision = Math.max(decimalPlaces(value), decimalPlaces(step));
     // toFixed supports up to 100 fractional digits; finer steps retain native precision.
-    const rounded = Number.isFinite(next) && precision <= 100 ? Number(next.toFixed(precision)) : next;
+    const rounded =
+      Number.isFinite(next) && precision <= 100 ? Number(next.toFixed(precision)) : next;
     onChange(Math.min(max, Math.max(min, rounded)));
   }
   return (
-    <div
-      className="wm-stepper"
-      role="group"
-      aria-label={label}
-    >
+    <div className="wm-stepper" role="group" aria-label={label}>
       <Tooltip text={decreaseLabel} placement={tooltipPlacement}>
         <Button
           variant="secondary"

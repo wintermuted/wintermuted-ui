@@ -66,16 +66,18 @@ Copy the published `standalone/global.js`, `styles/prism.css`, and the theme's C
 assets (preserving relative CSS imports) to your own asset directory:
 
 ```html
-<link rel="stylesheet" href="./assets/ui-theme/index.css">
-<link rel="stylesheet" href="./assets/ui-prism/styles/prism.css">
+<link rel="stylesheet" href="./assets/ui-theme/index.css" />
+<link rel="stylesheet" href="./assets/ui-prism/styles/prism.css" />
 <script src="./assets/ui-prism/standalone/global.js"></script>
 <script>
-  WintermutedPrism.initPrism().then(function (highlighter) {
-    var root = document.querySelector("#article");
-    if (root) highlighter.highlightAll(root);
-  }).catch(function (error) {
-    console.warn("Code remains readable", error);
-  });
+  WintermutedPrism.initPrism()
+    .then(function (highlighter) {
+      var root = document.querySelector("#article");
+      if (root) highlighter.highlightAll(root);
+    })
+    .catch(function (error) {
+      console.warn("Code remains readable", error);
+    });
 </script>
 ```
 
@@ -96,18 +98,18 @@ provides the package-level upstream attribution.
 initialization. Failed loads reject and can be retried. It does not highlight
 anything. Common locally shipped grammars are:
 
-| Grammar | Common aliases |
-| --- | --- |
-| markup | html, xml, svg, mathml, ssml, atom, rss |
-| css | |
-| clike | |
-| javascript | js |
-| typescript | ts |
-| jsx | |
-| tsx | |
-| bash | sh, shell |
-| json | webmanifest |
-| yaml | yml |
+| Grammar    | Common aliases                          |
+| ---------- | --------------------------------------- |
+| markup     | html, xml, svg, mathml, ssml, atom, rss |
+| css        |                                         |
+| clike      |                                         |
+| javascript | js                                      |
+| typescript | ts                                      |
+| jsx        |                                         |
+| tsx        |                                         |
+| bash       | sh, shell                               |
+| json       | webmanifest                             |
+| yaml       | yml                                     |
 
 Prism's base distribution provides markup, CSS, clike and JavaScript. Additional
 grammars load in dependency order: TypeScript, JSX, TSX, Bash, JSON, YAML.

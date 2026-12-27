@@ -2,13 +2,22 @@
   "name": "wintermuted-react-starter",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24", "npm": ">=10" },
-  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "preview": "vite preview --host 127.0.0.1" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
   "dependencies": {
-    "@wintermuted/ui-theme": "^2.0.2",
     "@wintermuted/ui-react": "^2.0.2",
+    "@wintermuted/ui-theme": "^2.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
-  "devDependencies": { "vite": "^8.3.8" }
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=10"
+  }
 }

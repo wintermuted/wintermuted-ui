@@ -21,18 +21,30 @@ test("outlines preserve authored fragments, reserve all IDs, and leave examples 
     const { document } = dom.window;
     updatePageOutline(document);
     const headings = [...document.querySelectorAll("[data-docs-heading]")];
-    assert.deepEqual(headings.map(node => node.id),
-      ["guide", "repeat-3", "custom / #", "repeat-4", "repeat-2", "details-setup", "react-section", "section-8"]);
+    assert.deepEqual(
+      headings.map((node) => node.id),
+      [
+        "guide",
+        "repeat-3",
+        "custom / #",
+        "repeat-4",
+        "repeat-2",
+        "details-setup",
+        "react-section",
+        "section-8",
+      ],
+    );
     assert.equal(document.querySelectorAll(".wm-heading-anchor").length, headings.length);
     const outline = document.querySelector('nav[aria-label="On this page"]');
     assert.equal(outline.querySelectorAll("li > a").length, headings.length);
     assert.equal(outline.querySelectorAll("a")[2].getAttribute("href"), "#custom%20%2F%20%23");
-    assert.ok([...outline.querySelectorAll("a")].every(link => !link.textContent.includes("#")));
+    assert.ok([...outline.querySelectorAll("a")].every((link) => !link.textContent.includes("#")));
     assert.equal(document.querySelector(".component-demo h3").hasAttribute("id"), false);
     assert.equal(document.querySelector(".react-doc-section div h2").hasAttribute("id"), false);
     assert.equal(document.querySelector("[hidden] h2").hasAttribute("id"), false);
     assert.equal(document.querySelector(".reference-example h2").hasAttribute("id"), false);
-    const html = document.body.innerHTML, link = outline.querySelector("a");
+    const html = document.body.innerHTML,
+      link = outline.querySelector("a");
     updatePageOutline(document);
     assert.equal(document.body.innerHTML, html);
     assert.equal(outline.querySelector("a"), link, "No-op refresh retains keyboard focus nodes");
@@ -41,10 +53,25 @@ test("outlines preserve authored fragments, reserve all IDs, and leave examples 
     added.innerHTML = "<h2>Repeat</h2>";
     document.querySelector("main").prepend(added);
     updatePageOutline(document);
-    assert.equal(outline.querySelector('a[href="#guide"]'), link, "Adding sections retains existing link nodes");
+    assert.equal(
+      outline.querySelector('a[href="#guide"]'),
+      link,
+      "Adding sections retains existing link nodes",
+    );
     assert.equal(added.querySelector("h2").id, "repeat-5");
-    assert.deepEqual(headings.map(node => node.id),
-      ["guide", "repeat-3", "custom / #", "repeat-4", "repeat-2", "details-setup", "react-section", "section-8"]);
+    assert.deepEqual(
+      headings.map((node) => node.id),
+      [
+        "guide",
+        "repeat-3",
+        "custom / #",
+        "repeat-4",
+        "repeat-2",
+        "details-setup",
+        "react-section",
+        "section-8",
+      ],
+    );
     added.remove();
     updatePageOutline(document);
     assert.equal(document.querySelectorAll("[data-page-outline] a").length, headings.length);
@@ -62,8 +89,10 @@ test("outline indentation follows heading ancestry and refreshes without replaci
   </main></div>`);
   try {
     const { document } = dom.window;
-    const depths = () => [...document.querySelectorAll(".docs-outline-links > li")]
-      .map(item => item.style.getPropertyValue("--docs-outline-depth"));
+    const depths = () =>
+      [...document.querySelectorAll(".docs-outline-links > li")].map((item) =>
+        item.style.getPropertyValue("--docs-outline-depth"),
+      );
     updatePageOutline(document);
     assert.deepEqual(depths(), ["0", "1", "2", "3", "2", "1"]);
     const link = document.querySelector('.docs-outline-link[href="#subsection"]');
@@ -88,8 +117,12 @@ test("outline indentation follows heading ancestry and refreshes without replaci
 
 test("every documentation page ships static links without changing authored fragments or standalone pages", () => {
   for (const page of site.pages) {
-    const html = readFileSync(new URL(`../packages/showcase/src/pages/${page.source}`, import.meta.url), "utf8");
-    const source = new JSDOM(html), output = new JSDOM(renderPage(html, page.file, site));
+    const html = readFileSync(
+      new URL(`../packages/showcase/src/pages/${page.source}`, import.meta.url),
+      "utf8",
+    );
+    const source = new JSDOM(html),
+      output = new JSDOM(renderPage(html, page.file, site));
     try {
       const { document } = output.window;
       for (const node of source.window.document.querySelectorAll("[id]")) {
@@ -99,14 +132,30 @@ test("every documentation page ships static links without changing authored frag
       if (page.layout === "standalone") {
         assert.equal(document.querySelector("[data-page-outline]"), null, page.file);
       } else {
-        for (const link of document.querySelectorAll("[data-page-outline] a, [data-docs-heading] > .wm-heading-anchor")) {
-          assert.ok(document.getElementById(decodeURIComponent(link.hash.slice(1))), `${page.file}: ${link.outerHTML}`);
-          for (const prefix of ["/showcase/", "/repo/previews/pr-5/showcase/", "/repo/releases/showcase-1.0.0/showcase/"]) {
+        for (const link of document.querySelectorAll(
+          "[data-page-outline] a, [data-docs-heading] > .wm-heading-anchor",
+        )) {
+          assert.ok(
+            document.getElementById(decodeURIComponent(link.hash.slice(1))),
+            `${page.file}: ${link.outerHTML}`,
+          );
+          for (const prefix of [
+            "/showcase/",
+            "/repo/previews/pr-5/showcase/",
+            "/repo/releases/showcase-1.0.0/showcase/",
+          ]) {
             const base = `https://example.test${prefix}${page.file}`;
-            assert.equal(new URL(link.getAttribute("href"), base).pathname, `${prefix}${page.file}`);
+            assert.equal(
+              new URL(link.getAttribute("href"), base).pathname,
+              `${prefix}${page.file}`,
+            );
           }
         }
-        assert.equal(document.querySelectorAll("[data-page-outline] a").length, headings.length, page.file);
+        assert.equal(
+          document.querySelectorAll("[data-page-outline] a").length,
+          headings.length,
+          page.file,
+        );
       }
     } finally {
       source.window.close();

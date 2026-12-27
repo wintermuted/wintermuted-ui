@@ -8,33 +8,48 @@ import { emitBundledNotices } from "./bundled-notices.mjs";
 
 export function runtimeManifest(source) {
   const manifest = structuredClone(source);
-  const compiled = value => value.replace(/\.ts$/, ".js");
+  const compiled = (value) => value.replace(/\.ts$/, ".js");
   delete manifest.nx;
   delete manifest.devDependencies;
   delete manifest.scripts;
   manifest.main = compiled(manifest.main);
   manifest.types = manifest.types.replace(/\.ts$/, ".d.ts");
-  manifest.exports = Object.fromEntries(Object.entries(manifest.exports).map(([key, target]) =>
-    [key, typeof target === "string" ? target : { ...target,
-      types: target.types.replace(/\.ts$/, ".d.ts"), default: compiled(target.default) }]));
+  manifest.exports = Object.fromEntries(
+    Object.entries(manifest.exports).map(([key, target]) => [
+      key,
+      typeof target === "string"
+        ? target
+        : {
+            ...target,
+            types: target.types.replace(/\.ts$/, ".d.ts"),
+            default: compiled(target.default),
+          },
+    ]),
+  );
   return manifest;
 }
 
 export function runtimeDocuments(source) {
-  const notice = ["THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES"]
-    .find(filename => existsSync(join(source, filename)));
+  const notice = ["THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES"].find((filename) =>
+    existsSync(join(source, filename)),
+  );
   if (!notice) throw new Error(`Missing third-party license notice in ${source}`);
   return ["README.md", "AGENTS.md", notice];
 }
 
 export function lazyStandalone(project, code) {
-  const name = { "ui-lucide": "WintermutedLucide", "ui-prism": "WintermutedPrism", "ui-mermaid": "WintermutedMermaid" }[project];
+  const name = {
+    "ui-lucide": "WintermutedLucide",
+    "ui-prism": "WintermutedPrism",
+    "ui-mermaid": "WintermutedMermaid",
+  }[project];
   if (!name) throw new Error(`Unknown runtime package: ${project}`);
-  const facade = project === "ui-lucide"
-    ? "{ enhanceIcons: (...args) => load().enhanceIcons(...args) }"
-    : project === "ui-prism"
-      ? "{ initPrism: (...args) => load().initPrism(...args) }"
-      : `{ createMermaidRenderer: options => {
+  const facade =
+    project === "ui-lucide"
+      ? "{ enhanceIcons: (...args) => load().enhanceIcons(...args) }"
+      : project === "ui-prism"
+        ? "{ initPrism: (...args) => load().initPrism(...args) }"
+        : `{ createMermaidRenderer: options => {
           let renderer, destroyed = false;
           const get = () => {
             if (destroyed) throw new Error("Wintermuted Mermaid: renderer is destroyed.");
@@ -73,38 +88,60 @@ export async function stageRuntime(project) {
   const output = resolve(root, "dist", "packages", project);
   const require = createRequire(join(source, "package.json"));
   const { build } = await import("vite");
-  const globals = { "ui-lucide": "WintermutedLucide", "ui-prism": "WintermutedPrism", "ui-mermaid": "WintermutedMermaid" };
+  const globals = {
+    "ui-lucide": "WintermutedLucide",
+    "ui-prism": "WintermutedPrism",
+    "ui-mermaid": "WintermutedMermaid",
+  };
   // Vite clears only this named package's output before declarations are emitted.
   await build({
     configFile: false,
     root: source,
     publicDir: false,
     build: {
-      outDir: output, emptyOutDir: true, copyPublicDir: false,
-      lib: { entry: join(source, "src", "standalone.ts"), name: globals[project],
-        formats: ["iife"], fileName: () => "standalone/global.js" },
-      rolldownOptions: { output: { codeSplitting: false,
-        banner: "/*! Bundled third-party licenses: see standalone/licenses/NOTICES.txt */" } },
-    },
-    plugins: [{
-      name: "wintermuted-bundled-notices",
-      generateBundle(_options, bundle) {
-        const entry = bundle["standalone/global.js"];
-        if (!entry || entry.type !== "chunk") throw new Error(`Missing standalone entry for ${project}`);
-        entry.code = lazyStandalone(project, entry.code);
-        emitBundledNotices(this, "standalone/licenses");
+      outDir: output,
+      emptyOutDir: true,
+      copyPublicDir: false,
+      lib: {
+        entry: join(source, "src", "standalone.ts"),
+        name: globals[project],
+        formats: ["iife"],
+        fileName: () => "standalone/global.js",
       },
-    }],
+      rolldownOptions: {
+        output: {
+          codeSplitting: false,
+          banner: "/*! Bundled third-party licenses: see standalone/licenses/NOTICES.txt */",
+        },
+      },
+    },
+    plugins: [
+      {
+        name: "wintermuted-bundled-notices",
+        generateBundle(_options, bundle) {
+          const entry = bundle["standalone/global.js"];
+          if (!entry || entry.type !== "chunk")
+            throw new Error(`Missing standalone entry for ${project}`);
+          entry.code = lazyStandalone(project, entry.code);
+          emitBundledNotices(this, "standalone/licenses");
+        },
+      },
+    ],
   });
   const typescriptManifest = require.resolve("typescript/package.json");
-  const typescript = resolve(dirname(typescriptManifest),
-    JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc);
-  execFileSync(process.execPath, [typescript, "--project", join(source, "tsconfig.json")], { stdio: "inherit" });
+  const typescript = resolve(
+    dirname(typescriptManifest),
+    JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc,
+  );
+  execFileSync(process.execPath, [typescript, "--project", join(source, "tsconfig.json")], {
+    stdio: "inherit",
+  });
   for (const filename of runtimeDocuments(source)) {
     cpSync(join(source, filename), join(output, filename));
   }
   cpSync(resolve(root, "LICENSE"), join(output, "LICENSE"));
-  if (existsSync(join(source, "styles"))) cpSync(join(source, "styles"), join(output, "styles"), { recursive: true });
+  if (existsSync(join(source, "styles")))
+    cpSync(join(source, "styles"), join(output, "styles"), { recursive: true });
   const manifest = runtimeManifest(JSON.parse(readFileSync(join(source, "package.json"), "utf8")));
   mkdirSync(output, { recursive: true });
   writeFileSync(join(output, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);

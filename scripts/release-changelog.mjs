@@ -12,7 +12,7 @@ export async function finalizeChangelogs(client, state) {
       stageChanges: false,
       gitCommit: false,
       gitTag: false,
-      gitPush: false
+      gitPush: false,
     });
   }
 }

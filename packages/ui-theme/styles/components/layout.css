@@ -212,7 +212,10 @@
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .docs-topbar-link:hover,
@@ -254,7 +257,9 @@
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-bottom-color 0.15s ease;
 }
 
 .docs-topbar-link-devdocs:hover,
@@ -301,7 +306,10 @@
   color: var(--wm-color-text-muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .docs-topbar-toggle:hover,
@@ -335,7 +343,9 @@
   cursor: pointer;
   appearance: none;
   outline: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 [dir="rtl"] .docs-topbar-version,
@@ -362,7 +372,9 @@
   height: 28px;
   border-radius: 50%;
   color: var(--wm-color-text-muted);
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .docs-topbar-github:hover,

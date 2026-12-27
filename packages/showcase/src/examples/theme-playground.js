@@ -1,5 +1,23 @@
-import { assessPair, contrastPairs, createState, editToken, exportCss, exportPreset, importPreset, presetFromHash, presetLimit, presetShareUrl, resetTheme, tokens, validateScope } from "./theme-playground-model.js";
-import { applyStarterPreset, starterPresetGroups, starterPresets } from "./theme-playground-presets.js";
+import {
+  assessPair,
+  contrastPairs,
+  createState,
+  editToken,
+  exportCss,
+  exportPreset,
+  importPreset,
+  presetFromHash,
+  presetLimit,
+  presetShareUrl,
+  resetTheme,
+  tokens,
+  validateScope,
+} from "./theme-playground-model.js";
+import {
+  applyStarterPreset,
+  starterPresetGroups,
+  starterPresets,
+} from "./theme-playground-presets.js";
 import { fontStacks, fontStackLimit } from "./theme-fonts.js";
 
 const frame = document.getElementById("theme-preview");
@@ -47,9 +65,11 @@ function renderExport() {
 function render() {
   presetLink.value = "";
   const theme = appearance.value;
-  let invalid = 0, changed = 0;
+  let invalid = 0,
+    changed = 0;
   for (const token of tokens) {
-    const entry = state[theme][token.name], control = controls.get(token.name);
+    const entry = state[theme][token.name],
+      control = controls.get(token.name);
     if (control.input.value !== entry.draft) control.input.value = entry.draft;
     control.input.setAttribute("aria-invalid", String(Boolean(entry.error)));
     control.error.textContent = entry.error ?? "";
@@ -59,21 +79,38 @@ function render() {
     if (entry.value !== entry.original) changed++;
   }
   status.textContent = `${theme === "light" ? "Light" : "Dark"} preview: ${changed} changed tokens.${invalid ? ` ${invalid} invalid drafts; preview retains last valid values. Copy is blocked.` : ""}`;
-  frame.contentWindow.postMessage({
-    type: "wm-playground-update", theme,
-    values: Object.fromEntries(tokens.map(token => [token.name, state[theme][token.name].value])),
-  }, window.location.origin);
+  frame.contentWindow.postMessage(
+    {
+      type: "wm-playground-update",
+      theme,
+      values: Object.fromEntries(
+        tokens.map((token) => [token.name, state[theme][token.name].value]),
+      ),
+    },
+    window.location.origin,
+  );
   const results = document.getElementById("contrast-results");
-  results.replaceChildren(...contrastPairs.map(pair => {
-    const assessment = assessPair(pair, state[theme]);
-    const row = element("article");
-    row.append(element("h3", pair.label));
-    row.append(element("p", `${assessment.ratio.toFixed(2)}:1 - ${assessment.passes ? "Meets" : "Warning: below"} ${assessment.threshold}:1 for ${pair.type === "boundary" ? "meaningful UI boundaries" : `${pair.type} text`}.`));
-    const names = element("p");
-    names.append(element("code", pair.foreground), document.createTextNode(" against "), element("code", pair.background));
-    row.append(names);
-    return row;
-  }));
+  results.replaceChildren(
+    ...contrastPairs.map((pair) => {
+      const assessment = assessPair(pair, state[theme]);
+      const row = element("article");
+      row.append(element("h3", pair.label));
+      row.append(
+        element(
+          "p",
+          `${assessment.ratio.toFixed(2)}:1 - ${assessment.passes ? "Meets" : "Warning: below"} ${assessment.threshold}:1 for ${pair.type === "boundary" ? "meaningful UI boundaries" : `${pair.type} text`}.`,
+        ),
+      );
+      const names = element("p");
+      names.append(
+        element("code", pair.foreground),
+        document.createTextNode(" against "),
+        element("code", pair.background),
+      );
+      row.append(names);
+      return row;
+    }),
+  );
   renderExport();
 }
 
@@ -101,7 +138,10 @@ function initializeControls() {
     const id = `token-${token.name.slice(5)}`;
     label.htmlFor = id;
     const swatch = token.kind === "color" ? element("span", null, "playground-swatch") : null;
-    if (swatch) { swatch.setAttribute("aria-hidden", "true"); label.prepend(swatch); }
+    if (swatch) {
+      swatch.setAttribute("aria-hidden", "true");
+      label.prepend(swatch);
+    }
     const input = element("input");
     input.id = id;
     input.type = "text";
@@ -126,7 +166,7 @@ function initializeControls() {
   }
 }
 
-window.addEventListener("message", event => {
+window.addEventListener("message", (event) => {
   if (event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
   if (event.data?.type === "wm-playground-error") {
     status.textContent = event.data.message;
@@ -141,36 +181,56 @@ window.addEventListener("message", event => {
       return;
     }
     initializeControls();
-    starter.replaceChildren(...starterPresetGroups.flatMap(group => {
-      const options = group.presets.map(preset => new Option(preset.label, preset.id));
-      if (!group.label) return options;
-      const optgroup = document.createElement("optgroup");
-      optgroup.label = group.label;
-      optgroup.append(...options);
-      return [optgroup];
-    }));
+    starter.replaceChildren(
+      ...starterPresetGroups.flatMap((group) => {
+        const options = group.presets.map((preset) => new Option(preset.label, preset.id));
+        if (!group.label) return options;
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = group.label;
+        optgroup.append(...options);
+        return [optgroup];
+      }),
+    );
     describeStarter();
     window.clearTimeout(loadTimeout);
     appearance.disabled = false;
     document.getElementById("reset-theme").disabled = false;
-    for (const id of ["starter-preset", "apply-starter", "download-preset", "preset-file", "preset-json", "import-preset", "share-preset"]) {
+    for (const id of [
+      "starter-preset",
+      "apply-starter",
+      "download-preset",
+      "preset-file",
+      "preset-json",
+      "import-preset",
+      "share-preset",
+    ]) {
       document.getElementById(id).disabled = false;
     }
     loadSharedPreset();
   }
   render();
 });
-frame.addEventListener("load", () => frame.contentWindow.postMessage({ type: "wm-playground-init" }, window.location.origin));
-frame.addEventListener("error", () => { status.textContent = "Could not load the preview. Reload this page to retry."; });
-appearance.addEventListener("change", () => { if (state) render(); });
+frame.addEventListener("load", () =>
+  frame.contentWindow.postMessage({ type: "wm-playground-init" }, window.location.origin),
+);
+frame.addEventListener("error", () => {
+  status.textContent = "Could not load the preview. Reload this page to retry.";
+});
+appearance.addEventListener("change", () => {
+  if (state) render();
+});
 document.getElementById("reset-theme").addEventListener("click", () => {
   starterStatus.textContent = "";
   presetStatus.textContent = "";
   resetTheme(state, appearance.value);
   render();
 });
-target.addEventListener("change", () => { if (state) renderExport(); });
-scope.addEventListener("input", () => { if (state) renderExport(); });
+target.addEventListener("change", () => {
+  if (state) renderExport();
+});
+scope.addEventListener("input", () => {
+  if (state) renderExport();
+});
 copy.addEventListener("click", async () => {
   try {
     const css = exportCss(state, appearance.value, target.value, scope.value);
@@ -194,18 +254,27 @@ function showPreset(next, message, result = presetStatus) {
 }
 
 function applyPreset(text) {
-  showPreset(importPreset(state, text), "Preset imported for light and dark. Review contrast guidance in both appearances.");
+  showPreset(
+    importPreset(state, text),
+    "Preset imported for light and dark. Review contrast guidance in both appearances.",
+  );
 }
 
 function describeStarter() {
-  document.getElementById("starter-description").textContent = starterPresets.find(preset => preset.id === starter.value).description;
+  document.getElementById("starter-description").textContent = starterPresets.find(
+    (preset) => preset.id === starter.value,
+  ).description;
 }
 
 starter.addEventListener("change", describeStarter);
 document.getElementById("apply-starter").addEventListener("click", () => {
   try {
-    const preset = starterPresets.find(item => item.id === starter.value);
-    showPreset(applyStarterPreset(state, starter.value), `${preset.label} applied to light and dark. Review contrast guidance in both appearances.`, starterStatus);
+    const preset = starterPresets.find((item) => item.id === starter.value);
+    showPreset(
+      applyStarterPreset(state, starter.value),
+      `${preset.label} applied to light and dark. Review contrast guidance in both appearances.`,
+      starterStatus,
+    );
   } catch (failure) {
     starterStatus.textContent = `Starter preset not applied: ${failure.message} Existing drafts are unchanged.`;
   }
@@ -232,7 +301,7 @@ document.getElementById("import-preset").addEventListener("click", () => {
     presetFailure(failure);
   }
 });
-document.getElementById("preset-file").addEventListener("change", async event => {
+document.getElementById("preset-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
   try {
@@ -258,7 +327,8 @@ document.getElementById("download-preset").addEventListener("click", () => {
     link.click();
     link.remove();
     presetJson.setAttribute("aria-invalid", "false");
-    presetStatus.textContent = "Preset download requested. The same JSON is available above for manual copying.";
+    presetStatus.textContent =
+      "Preset download requested. The same JSON is available above for manual copying.";
   } catch (failure) {
     presetStatus.textContent = `Cannot export preset: ${failure.message}`;
   } finally {
@@ -282,5 +352,7 @@ document.getElementById("share-preset").addEventListener("click", async () => {
     presetLink.select();
   }
 });
-window.addEventListener("hashchange", () => { if (state) loadSharedPreset(); });
+window.addEventListener("hashchange", () => {
+  if (state) loadSharedPreset();
+});
 frame.contentWindow.postMessage({ type: "wm-playground-init" }, window.location.origin);

@@ -28,15 +28,24 @@ async function markedLines() {
 function lintFixtures(config, ...args) {
   const result = spawnSync(
     process.execPath,
-    [join(root, "node_modules", "oxlint", "bin", "oxlint"), "-c", config, ...args, "-f", "json", fixtures],
+    [
+      join(root, "node_modules", "oxlint", "bin", "oxlint"),
+      "-c",
+      config,
+      ...args,
+      "-f",
+      "json",
+      fixtures,
+    ],
     { cwd: root, encoding: "utf8" },
   );
   return JSON.parse(result.stdout).diagnostics;
 }
 
-const reportedLines = (diagnostics) => diagnostics
-  .map(({ filename, labels }) => location(resolve(root, filename), labels[0].span.line))
-  .sort();
+const reportedLines = (diagnostics) =>
+  diagnostics
+    .map(({ filename, labels }) => location(resolve(root, filename), labels[0].span.line))
+    .sort();
 
 test("the JSDoc rules report exactly the fixture lines marked `// flagged`", async () => {
   const diagnostics = lintFixtures(".oxlintrc.jsdoc.json", "-A", "all");

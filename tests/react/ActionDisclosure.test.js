@@ -5,16 +5,37 @@ const { ActionDisclosure, LoadStatus, Accordion } = await import("@wintermuted/u
 
 test("ActionDisclosure defaults expanded, keeps children mounted, and collapses before hiding", async () => {
   const user = userEvent.setup();
-  let panel, collapses = 0, mounts = 0, unmounts = 0;
+  let panel,
+    collapses = 0,
+    mounts = 0,
+    unmounts = 0;
   function Records() {
     const [value, setValue] = React.useState("Original");
-    React.useEffect(() => { mounts++; return () => { unmounts++; }; }, []);
-    return h("input", { "aria-label": "Record name", value, onChange: event => setValue(event.target.value) });
+    React.useEffect(() => {
+      mounts++;
+      return () => {
+        unmounts++;
+      };
+    }, []);
+    return h("input", {
+      "aria-label": "Record name",
+      value,
+      onChange: (event) => setValue(event.target.value),
+    });
   }
-  const view = render(h(ActionDisclosure, { title: "Record options", onCollapse: () => {
-    assert.equal(panel.hidden, false);
-    collapses++;
-  } }, h(Records)));
+  const view = render(
+    h(
+      ActionDisclosure,
+      {
+        title: "Record options",
+        onCollapse: () => {
+          assert.equal(panel.hidden, false);
+          collapses++;
+        },
+      },
+      h(Records),
+    ),
+  );
   const trigger = screen.getByRole("button", { name: "Record options" });
   panel = document.getElementById(trigger.getAttribute("aria-controls"));
   assert.equal(screen.getByRole("heading", { level: 3 }).contains(trigger), true);
@@ -36,16 +57,36 @@ test("ActionDisclosure defaults expanded, keeps children mounted, and collapses 
 });
 
 test("ActionDisclosure keeps an action separate, forwards its ref, and calls it before committed expansion", async () => {
-  const user = userEvent.setup(), ref = React.createRef();
-  let panel, actions = 0, collapses = 0;
-  render(h(ActionDisclosure, { title: "Record options", defaultExpanded: false,
-    headingLevel: 2, headingId: "record-options-title", className: "host-disclosure",
-    classNames: { header: "host-header", heading: "host-heading", action: "host-edit" },
-    indicator: h("span", null, ">"), onCollapse: () => collapses++,
-    action: { label: "Edit records", buttonRef: ref, icon: h("span", null, "+"), onClick: () => {
-      assert.equal(panel.hidden, actions === 0);
-      actions++;
-    } } }, h("input", { "aria-label": "Record name" })));
+  const user = userEvent.setup(),
+    ref = React.createRef();
+  let panel,
+    actions = 0,
+    collapses = 0;
+  render(
+    h(
+      ActionDisclosure,
+      {
+        title: "Record options",
+        defaultExpanded: false,
+        headingLevel: 2,
+        headingId: "record-options-title",
+        className: "host-disclosure",
+        classNames: { header: "host-header", heading: "host-heading", action: "host-edit" },
+        indicator: h("span", null, ">"),
+        onCollapse: () => collapses++,
+        action: {
+          label: "Edit records",
+          buttonRef: ref,
+          icon: h("span", null, "+"),
+          onClick: () => {
+            assert.equal(panel.hidden, actions === 0);
+            actions++;
+          },
+        },
+      },
+      h("input", { "aria-label": "Record name" }),
+    ),
+  );
   const trigger = screen.getByRole("button", { name: "Record options" });
   panel = document.getElementById(trigger.getAttribute("aria-controls"));
   const action = screen.getByRole("button", { name: "Edit records" });
@@ -74,14 +115,31 @@ test("ActionDisclosure keeps an action separate, forwards its ref, and calls it 
 test("ActionDisclosure panel IDs stay unique and stable and text-only actions do not submit forms", async () => {
   let submissions = 0;
   const user = userEvent.setup();
-  const content = () => h("form", { onSubmit: event => { event.preventDefault(); submissions++; } },
-    h(ActionDisclosure, { title: "First records", headingLevel: 6 }, h("p", null, "First content")),
-    h(ActionDisclosure, { title: "Second records",
-      action: { label: "Edit second records", onClick() {} } }, h("p", null, "Second content")));
+  const content = () =>
+    h(
+      "form",
+      {
+        onSubmit: (event) => {
+          event.preventDefault();
+          submissions++;
+        },
+      },
+      h(
+        ActionDisclosure,
+        { title: "First records", headingLevel: 6 },
+        h("p", null, "First content"),
+      ),
+      h(
+        ActionDisclosure,
+        { title: "Second records", action: { label: "Edit second records", onClick() {} } },
+        h("p", null, "Second content"),
+      ),
+    );
   const view = render(content());
   const first = screen.getByRole("button", { name: "First records" });
   const second = screen.getByRole("button", { name: "Second records" });
-  const firstId = first.getAttribute("aria-controls"), secondId = second.getAttribute("aria-controls");
+  const firstId = first.getAttribute("aria-controls"),
+    secondId = second.getAttribute("aria-controls");
   assert.notEqual(firstId, secondId);
   await user.click(first);
   assert.equal(document.getElementById(firstId).hidden, true);
@@ -95,13 +153,24 @@ test("ActionDisclosure panel IDs stay unique and stable and text-only actions do
 });
 
 test("LoadStatus controls do not toggle a surrounding disclosure and native Accordion remains unchanged", async () => {
-  let collapses = 0, retries = 0;
+  let collapses = 0,
+    retries = 0;
   const user = userEvent.setup();
-  render(h("div", { onClick: () => collapses++, onKeyDown: () => collapses++ },
-    h(ActionDisclosure, { title: "Resources" },
-      h(LoadStatus, { issues: [{ message: "Records unavailable", retry: () => retries++ }],
-        labels: { retry: "Retry records", loading: "Loading records" } })),
-    h(Accordion, { title: "Native instructions", open: true }, "Content")));
+  render(
+    h(
+      "div",
+      { onClick: () => collapses++, onKeyDown: () => collapses++ },
+      h(
+        ActionDisclosure,
+        { title: "Resources" },
+        h(LoadStatus, {
+          issues: [{ message: "Records unavailable", retry: () => retries++ }],
+          labels: { retry: "Retry records", loading: "Loading records" },
+        }),
+      ),
+      h(Accordion, { title: "Native instructions", open: true }, "Content"),
+    ),
+  );
   const trigger = screen.getByRole("button", { name: "Resources" });
   const retry = screen.getByRole("button", { name: "Retry records" });
   await user.click(retry);

@@ -15,4 +15,6 @@
   outline-offset: 2px;
 }
 
-.wm-accordion-body { padding: var(--wm-space-4); }
+.wm-accordion-body {
+  padding: var(--wm-space-4);
+}

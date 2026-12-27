@@ -5,7 +5,9 @@ const { Tooltip } = await import("../../packages/ui-react/src/components/Tooltip
 
 test("Tooltip merges its description, dismisses on Escape, and reopens on a new hover", async () => {
   const user = userEvent.setup();
-  render(h(Tooltip, { text: "More detail" }, h("button", { "aria-describedby": "existing" }, "Help")));
+  render(
+    h(Tooltip, { text: "More detail" }, h("button", { "aria-describedby": "existing" }, "Help")),
+  );
   const button = screen.getByRole("button", { name: "Help" });
   assert.equal(screen.queryByRole("tooltip"), null);
   await user.hover(button);

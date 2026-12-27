@@ -305,7 +305,7 @@
 
 .btn-expand::before,
 .wm-btn-expand::before {
-  content: '▶';
+  content: "▶";
   display: inline-block;
   font-size: 0.6em;
   transition: transform 0.2s ease;

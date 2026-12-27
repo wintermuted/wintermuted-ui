@@ -36,11 +36,11 @@ doctype, document language, charset, title, and responsive viewport:
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Your project</title>
-    <link rel="stylesheet" href="./theme/index.css">
-    <link rel="stylesheet" href="./landing.css">
+    <link rel="stylesheet" href="./theme/index.css" />
+    <link rel="stylesheet" href="./landing.css" />
   </head>
   <body>
     <!-- Insert the landing HTML below. -->

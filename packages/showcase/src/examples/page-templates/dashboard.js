@@ -13,11 +13,15 @@ export function initialize(root = document) {
       group.querySelector("[data-empty]").hidden = remaining !== 0;
     }
   }
-  page.addEventListener("change", event => {
+  page.addEventListener("change", (event) => {
     if (!event.target.matches("[data-task]")) return;
     const task = event.target;
     const group = task.closest("[data-task-group]");
-    const action = task.checked ? group.dataset.taskGroup === "soon" ? "planned" : "resolved" : "reopened";
+    const action = task.checked
+      ? group.dataset.taskGroup === "soon"
+        ? "planned"
+        : "resolved"
+      : "reopened";
     activity.textContent = `${task.dataset.task}: ${action} in this demo.`;
     updateCounts();
   });

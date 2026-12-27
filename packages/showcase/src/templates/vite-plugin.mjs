@@ -5,17 +5,22 @@ import { agentDocumentation } from "./agent-docs.mjs";
 import { expandComponentReferences } from "./component-reference.mjs";
 
 export function discoverPages(root) {
-  return readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory()) return discoverPages(join(root, entry.name)).map((file) => `${entry.name}/${file}`);
-    return entry.isFile() && entry.name.endsWith(".html") ? [entry.name] : [];
-  }).sort();
+  return readdirSync(root, { withFileTypes: true })
+    .flatMap((entry) => {
+      if (entry.isDirectory())
+        return discoverPages(join(root, entry.name)).map((file) => `${entry.name}/${file}`);
+      return entry.isFile() && entry.name.endsWith(".html") ? [entry.name] : [];
+    })
+    .sort();
 }
 
 export function showcaseSite(site, pagesRoot) {
   const sourceFiles = discoverPages(pagesRoot);
   validateSite(site, sourceFiles);
   const pagesByFile = new Map(site.pages.map((page) => [page.file, page]));
-  const pagesBySource = new Map(site.pages.map((page) => [resolve(pagesRoot, ...page.source.split("/")), page]));
+  const pagesBySource = new Map(
+    site.pages.map((page) => [resolve(pagesRoot, ...page.source.split("/")), page]),
+  );
   const sourceRoutes = new Map(site.pages.map((page) => [`pages/${page.source}`, page]));
   return {
     name: "showcase-site-layouts",
@@ -55,7 +60,10 @@ export function showcaseSite(site, pagesRoot) {
       handler(html, context) {
         const page = pagesBySource.get(resolve(context.filename));
         if (!page) throw new Error(`Showcase site: Unregistered source page: ${context.filename}`);
-        if (html.includes("<!-- component-reference:") || html.includes("<!-- component-reference-links -->")) {
+        if (
+          html.includes("<!-- component-reference:") ||
+          html.includes("<!-- component-reference-links -->")
+        ) {
           const catalog = JSON.parse(agentDocumentation().get("agent-docs/component-catalog.json"));
           html = expandComponentReferences(html, page, catalog);
         }
@@ -68,8 +76,10 @@ export function showcaseSite(site, pagesRoot) {
         for (const page of site.pages) {
           const sourceName = `pages/${page.source}`;
           const asset = bundle[sourceName];
-          if (!asset || asset.type !== "asset") this.error(`Showcase site: Missing generated page: ${sourceName}`);
-          if (bundle[page.file]) this.error(`Showcase site: Output filename collision: ${page.file}`);
+          if (!asset || asset.type !== "asset")
+            this.error(`Showcase site: Missing generated page: ${sourceName}`);
+          if (bundle[page.file])
+            this.error(`Showcase site: Output filename collision: ${page.file}`);
           this.emitFile({ type: "asset", fileName: page.file, source: asset.source });
           delete bundle[sourceName];
         }

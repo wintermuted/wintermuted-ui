@@ -5,7 +5,9 @@
     "selector-class-pattern": null,
     "selector-pseudo-class-disallowed-list": [
       ["dir"],
-      { "message": "Use a [dir=\"rtl\"] ancestor selector: bundlers lower :dir() to :lang() lists, which follow lang instead of dir (docs/adr/0020)." }
+      {
+        "message": "Use a [dir=\"rtl\"] ancestor selector: bundlers lower :dir() to :lang() lists, which follow lang instead of dir (docs/adr/0020)."
+      }
     ]
   }
 }

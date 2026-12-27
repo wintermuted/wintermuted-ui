@@ -1,6 +1,10 @@
 import { useRef, useState } from "react";
 import {
-  DEFAULT_THEME_KEY, applyTheme, isThemePreference, readThemePreference, resolveTheme,
+  DEFAULT_THEME_KEY,
+  applyTheme,
+  isThemePreference,
+  readThemePreference,
+  resolveTheme,
 } from "../theme.js";
 import type { ThemePreference } from "../theme.js";
 import type { ThemeProviderProps } from "../interfaces.js";
@@ -27,7 +31,9 @@ export function ThemeProvider({ children, storageKey = DEFAULT_THEME_KEY }: Them
     sync();
     const query = window.matchMedia?.("(prefers-color-scheme: dark)");
     const systemChange = () => setResolvedTheme(applyTheme(currentPreference.current));
-    const storage = (event: StorageEvent) => { if (event.key === storageKey || event.key === null) sync(); };
+    const storage = (event: StorageEvent) => {
+      if (event.key === storageKey || event.key === null) sync();
+    };
     query?.addEventListener("change", systemChange);
     window.addEventListener("storage", storage);
     return () => {
@@ -36,12 +42,20 @@ export function ThemeProvider({ children, storageKey = DEFAULT_THEME_KEY }: Them
     };
   }, [storageKey]);
   function setPreference(next: ThemePreference) {
-    if (!isThemePreference(next)) throw new TypeError("Theme preference must be system, light, or dark.");
-    try { window.localStorage.setItem(storageKey, next); }
-    catch (error) { console.warn("Wintermuted theme preference could not be saved.", error); }
+    if (!isThemePreference(next))
+      throw new TypeError("Theme preference must be system, light, or dark.");
+    try {
+      window.localStorage.setItem(storageKey, next);
+    } catch (error) {
+      console.warn("Wintermuted theme preference could not be saved.", error);
+    }
     currentPreference.current = next;
     setPreferenceState(next);
     setResolvedTheme(applyTheme(next));
   }
-  return <ThemeContext.Provider value={{ preference, setPreference, resolvedTheme }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ preference, setPreference, resolvedTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }

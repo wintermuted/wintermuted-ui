@@ -6,7 +6,12 @@ import { initPrism } from "../packages/ui-prism/src/index.ts";
 
 it("imports without DOM, network access, vendor evaluation or global mutations", () => {
   const source = new URL("../packages/ui-prism/src/index.ts", import.meta.url).href;
-  execFileSync(process.execPath, ["--input-type=module", "--eval", `
+  execFileSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "--eval",
+      `
     import assert from "node:assert/strict";
     globalThis.fetch = () => { throw new Error("Unexpected network access"); };
     const before = Reflect.ownKeys(globalThis);
@@ -14,7 +19,10 @@ it("imports without DOM, network access, vendor evaluation or global mutations",
     assert.equal(typeof initPrism, "function");
     assert.deepEqual(Reflect.ownKeys(globalThis), before);
     assert.equal(globalThis.Prism, undefined);
-  `], { stdio: "pipe" });
+  `,
+    ],
+    { stdio: "pipe" },
+  );
 });
 
 describe("explicit Prism runtime", () => {
@@ -37,7 +45,11 @@ describe("explicit Prism runtime", () => {
 
   after(() => {
     dom?.window.close();
-    for (const [name, descriptor] of [["window", previousWindow], ["document", previousDocument], ["Element", previousElement]]) {
+    for (const [name, descriptor] of [
+      ["window", previousWindow],
+      ["document", previousDocument],
+      ["Element", previousElement],
+    ]) {
       if (descriptor) Object.defineProperty(globalThis, name, descriptor);
       else delete globalThis[name];
     }
@@ -46,7 +58,7 @@ describe("explicit Prism runtime", () => {
   it("initializes once without automatically highlighting the document", async () => {
     assert.equal(await initPrism(), highlighter);
     dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
-    await new Promise(resolve => setTimeout(resolve, 25));
+    await new Promise((resolve) => setTimeout(resolve, 25));
     assert.equal(dom.window.document.querySelectorAll(".token").length, 0);
     assert.equal(dom.window.Prism.manual, true);
   });
@@ -119,7 +131,10 @@ describe("explicit Prism runtime", () => {
     assert.throws(() => highlighter.registerLanguage("__proto__", {}), TypeError);
     const error = new Error("Broken grammar");
     const grammar = Object.defineProperty({}, "broken", {
-      enumerable: true, get() { throw error; },
+      enumerable: true,
+      get() {
+        throw error;
+      },
     });
     highlighter.registerLanguage("broken-test", grammar);
     const code = dom.window.document.createElement("code");

@@ -14,23 +14,33 @@ export async function* coverageReporter(events, { directory = resolve("coverage"
       ["functions", "coveredFunctionPercent"],
     ].map(([metric, key]) => {
       const percent = summary.totals[key];
-      assert.ok(Number.isFinite(percent) && percent >= 0 && percent <= 100, `Invalid ${metric} coverage`);
-      return [metric, {
-        schemaVersion: 1,
-        label: `React unit ${metric}`,
-        message: `${percent.toFixed(1)}%`,
-        color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
-      }];
+      assert.ok(
+        Number.isFinite(percent) && percent >= 0 && percent <= 100,
+        `Invalid ${metric} coverage`,
+      );
+      return [
+        metric,
+        {
+          schemaVersion: 1,
+          label: `React unit ${metric}`,
+          message: `${percent.toFixed(1)}%`,
+          color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
+        },
+      ];
     });
     const packages = new Map();
     for (const file of summary.files) {
-      const match = file.path.replaceAll("\\", "/").match(/(?:^|\/)packages\/(ui-react(?:-select)?)\/src\//);
+      const match = file.path
+        .replaceAll("\\", "/")
+        .match(/(?:^|\/)packages\/(ui-react(?:-select)?)\/src\//);
       if (!match) continue;
       const totals = packages.get(match[1]) ?? { covered: 0, total: 0 };
       assert.ok(
-        Number.isInteger(file.totalLineCount) && Number.isInteger(file.coveredLineCount)
-          && file.totalLineCount >= 0 && file.coveredLineCount >= 0
-          && file.coveredLineCount <= file.totalLineCount,
+        Number.isInteger(file.totalLineCount) &&
+          Number.isInteger(file.coveredLineCount) &&
+          file.totalLineCount >= 0 &&
+          file.coveredLineCount >= 0 &&
+          file.coveredLineCount <= file.totalLineCount,
         `Invalid line counts for ${file.path}`,
       );
       totals.covered += file.coveredLineCount;
@@ -39,13 +49,16 @@ export async function* coverageReporter(events, { directory = resolve("coverage"
     }
     for (const [name, { covered, total }] of packages) {
       assert.ok(total > 0, `No measured lines for ${name}`);
-      const percent = covered / total * 100;
-      badges.push([`${name}-lines`, {
-        schemaVersion: 1,
-        label: "unit lines",
-        message: `${percent.toFixed(1)}%`,
-        color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
-      }]);
+      const percent = (covered / total) * 100;
+      badges.push([
+        `${name}-lines`,
+        {
+          schemaVersion: 1,
+          label: "unit lines",
+          message: `${percent.toFixed(1)}%`,
+          color: percent >= 90 ? "brightgreen" : percent >= 75 ? "yellow" : "red",
+        },
+      ]);
     }
     mkdirSync(directory, { recursive: true });
     for (const [metric, badge] of badges) {

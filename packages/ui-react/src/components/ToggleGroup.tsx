@@ -16,11 +16,7 @@ export function ToggleGroup<Value extends string>({
 }: ToggleGroupProps<Value>): ReactElement {
   const groupClass = `wm-toggle-group${orientation === "vertical" ? " wm-toggle-group-vertical" : ""}${fullWidth ? " wm-toggle-group-full" : ""}${appearance !== "segmented" ? ` wm-toggle-group-${appearance}` : ""}`;
   return (
-    <div
-      className={`${groupClass} ${className}`}
-      role="group"
-      aria-label={label}
-    >
+    <div className={`${groupClass} ${className}`} role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}

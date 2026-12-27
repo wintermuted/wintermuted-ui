@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { accessible } from "./accessibility.mjs";
 
 async function focused(locator) {
-  assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
+  assert.ok(
+    await locator.evaluate((node) => node === document.activeElement),
+    "Expected keyboard focus",
+  );
 }
 
 export const accessibilityChecks = [
@@ -20,15 +23,22 @@ export const accessibilityChecks = [
       const nav = page.getByRole("navigation", { name: "Document pages", exact: true });
       await nav.waitFor();
       assert.equal(await nav.locator('[aria-current="page"]').textContent(), current);
-      assert.equal(await nav.getByRole("button", { name: "Previous page", exact: true }).isDisabled(), previousDisabled);
-      assert.equal(await nav.getByRole("button", { name: "Next page", exact: true }).isDisabled(), nextDisabled);
-      assert.ok(await nav.locator("button").count() <= 9);
+      assert.equal(
+        await nav.getByRole("button", { name: "Previous page", exact: true }).isDisabled(),
+        previousDisabled,
+      );
+      assert.equal(
+        await nav.getByRole("button", { name: "Next page", exact: true }).isDisabled(),
+        nextDisabled,
+      );
+      assert.ok((await nav.locator("button").count()) <= 9);
       if (story === "disabled") {
-        for (const button of await nav.locator("button").all()) assert.equal(await button.isDisabled(), true);
+        for (const button of await nav.locator("button").all())
+          assert.equal(await button.isDisabled(), true);
       }
       if (story === "huge-count") {
         await page.setViewportSize({ width: 320, height: 900 });
-        assert.equal(await nav.evaluate(node => node.scrollWidth <= node.clientWidth), true);
+        assert.equal(await nav.evaluate((node) => node.scrollWidth <= node.clientWidth), true);
       }
       await accessible(page, `${story} pagination`);
     },
@@ -42,7 +52,9 @@ export const accessibilityChecks = [
       const seven = nav.getByRole("button", { name: "Page 7", exact: true });
       await seven.focus();
       await page.keyboard.press("Enter");
-      await page.waitForFunction(() => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "7");
+      await page.waitForFunction(
+        () => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "7",
+      );
       const currentSeven = nav.getByRole("button", { name: "Page 7, current page", exact: true });
       await focused(currentSeven);
       await page.keyboard.press("Space");
@@ -51,14 +63,22 @@ export const accessibilityChecks = [
       const next = nav.getByRole("button", { name: "Next page", exact: true });
       await next.focus();
       await page.keyboard.press("Enter");
-      await page.waitForFunction(() => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "8");
+      await page.waitForFunction(
+        () => document.querySelector('.wm-pagination [aria-current="page"]')?.textContent === "8",
+      );
       await focused(next);
-      await page.locator("#storybook-root").evaluate(node => { node.dir = "rtl"; node.dataset.density = "compact"; });
+      await page.locator("#storybook-root").evaluate((node) => {
+        node.dir = "rtl";
+        node.dataset.density = "compact";
+      });
       await page.setViewportSize({ width: 320, height: 900 });
-      assert.equal(await nav.evaluate(node => node.scrollWidth <= node.clientWidth), true);
+      assert.equal(await nav.evaluate((node) => node.scrollWidth <= node.clientWidth), true);
       const pages = await nav.locator("button").allTextContents();
-      const numbers = pages.filter(text => text.trim()).map(Number);
-      assert.deepEqual(numbers, [...numbers].sort((a, b) => a - b));
+      const numbers = pages.filter((text) => text.trim()).map(Number);
+      assert.deepEqual(
+        numbers,
+        [...numbers].sort((a, b) => a - b),
+      );
       await accessible(page, "narrow compact RTL pagination");
     },
   },
@@ -72,7 +92,10 @@ export const accessibilityChecks = [
       await page.getByRole("status").filter({ hasText: "Page 2 of 2" }).waitFor();
       assert.equal(await next.isDisabled(), true);
       await accessible(page, "last document page");
-      const search = page.getByRole("searchbox", { name: "Search paginated documents", exact: true });
+      const search = page.getByRole("searchbox", {
+        name: "Search paginated documents",
+        exact: true,
+      });
       await search.fill("no matching record");
       await page.getByRole("status").filter({ hasText: "No matching documents." }).waitFor();
       assert.equal(await page.getByRole("navigation").count(), 0);
@@ -107,7 +130,9 @@ export const accessibilityChecks = [
       await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor();
       await accessible(page, "nested drawer confirmation");
       await page.keyboard.press("Escape");
-      await page.getByRole("dialog", { name: "Confirm review", exact: true }).waitFor({ state: "hidden" });
+      await page
+        .getByRole("dialog", { name: "Confirm review", exact: true })
+        .waitFor({ state: "hidden" });
       await focused(nested);
       assert.equal(await drawer.isVisible(), true);
       await page.keyboard.press("Escape");
@@ -123,7 +148,9 @@ export const accessibilityChecks = [
       const body = reading.getByRole("region", { name: "Reading details", exact: true });
       await focused(body);
       await page.keyboard.press("PageDown");
-      await page.waitForFunction(() => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0);
+      await page.waitForFunction(
+        () => document.querySelector(".wm-drawer[open] > .wm-dialog-body").scrollTop > 0,
+      );
       await accessible(page, "keyboard-scrolled text-only modal drawer");
       await page.keyboard.press("Escape");
       await reading.waitFor({ state: "hidden" });
@@ -139,7 +166,9 @@ export const accessibilityChecks = [
       await code.fill("const updated: number = 7;");
       await page.waitForFunction(() => {
         const code = document.querySelector(".code-block code");
-        return code?.textContent === "const updated: number = 7;" && code.querySelector(".token.keyword");
+        return (
+          code?.textContent === "const updated: number = 7;" && code.querySelector(".token.keyword")
+        );
       });
       const source = page.getByRole("textbox", { name: "Diagram source", exact: true });
       await source.fill("");
@@ -157,11 +186,15 @@ export const accessibilityChecks = [
       const code = page.getByRole("region", { name: "html code sample", exact: true });
       await code.waitFor();
       await page.waitForFunction(() => document.querySelector(".code-block code .token"));
-      assert.equal(await code.evaluate(node => node.scrollWidth > node.clientWidth), true, "The highlighted line scrolls at 320 px");
+      assert.equal(
+        await code.evaluate((node) => node.scrollWidth > node.clientWidth),
+        true,
+        "The highlighted line scrolls at 320 px",
+      );
       await page.getByRole("button", { name: "Start a project", exact: true }).focus();
       await page.keyboard.press("Tab");
       await focused(code);
-      assert.notEqual(await code.evaluate(node => getComputedStyle(node).outlineStyle), "none");
+      assert.notEqual(await code.evaluate((node) => getComputedStyle(node).outlineStyle), "none");
       await page.keyboard.press("ArrowRight");
       await page.waitForFunction(() => document.querySelector(".code-block").scrollLeft > 0);
       await accessible(page, "keyboard-scrolled narrow highlighted code");
@@ -173,13 +206,14 @@ export const accessibilityChecks = [
       const button = page.getByRole("button", { name: "Save changes", exact: true });
       await button.waitFor();
       await button.focus();
-      const initial = await button.evaluate(node => getComputedStyle(node).backgroundColor);
+      const initial = await button.evaluate((node) => getComputedStyle(node).backgroundColor);
       await accessible(page, "focused primary button");
       await button.hover();
-      assert.equal(await button.evaluate(node => node.matches(":hover")), true);
+      assert.equal(await button.evaluate((node) => node.matches(":hover")), true);
       await accessible(page, "hovered primary button");
-      const colors = await button.evaluate(node => ({
-        foreground: getComputedStyle(node).color, background: getComputedStyle(node).backgroundColor,
+      const colors = await button.evaluate((node) => ({
+        foreground: getComputedStyle(node).color,
+        background: getComputedStyle(node).backgroundColor,
       }));
       assert.notEqual(colors.background, initial, "Primary hover remains a visible treatment");
       console.log(`Primary button (${theme}): ${JSON.stringify({ initial, ...colors })}`);
@@ -201,7 +235,10 @@ export const accessibilityChecks = [
       await accessible(page, "open edited contextual form");
       await page.getByRole("button", { name: "Save project", exact: true }).click();
       await input.waitFor({ state: "hidden" });
-      await page.getByRole("status").filter({ hasText: "Saved name: Retained accessible note" }).waitFor();
+      await page
+        .getByRole("status")
+        .filter({ hasText: "Saved name: Retained accessible note" })
+        .waitFor();
       await accessible(page, "saved contextual form");
       await trigger.focus();
       await page.keyboard.press("Enter");
@@ -248,7 +285,7 @@ export const accessibilityChecks = [
       await page.keyboard.press("Enter");
       const dialog = page.getByRole("dialog", { name: "Workspace", exact: true });
       await dialog.waitFor();
-      assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+      assert.equal(await dialog.evaluate((node) => node.matches(":modal")), true);
       await accessible(page, "modal before popover");
       const inner = dialog.getByRole("button", { name: "Edit note", exact: true });
       await inner.focus();
@@ -260,7 +297,7 @@ export const accessibilityChecks = [
       await page.keyboard.press("Escape");
       await input.waitFor({ state: "hidden" });
       await focused(inner);
-      assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+      assert.equal(await dialog.evaluate((node) => node.matches(":modal")), true);
       await accessible(page, "surviving modal");
       await page.keyboard.press("Escape");
       await dialog.waitFor({ state: "hidden" });
@@ -383,8 +420,12 @@ export const accessibilityChecks = [
       await input.waitFor();
       await input.focus();
       assert.equal(await input.getAttribute("aria-invalid"), "true");
-      const descriptions = await input.evaluate(node => node.getAttribute("aria-describedby")
-        .split(/\s+/).map(id => document.getElementById(id)?.textContent));
+      const descriptions = await input.evaluate((node) =>
+        node
+          .getAttribute("aria-describedby")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent),
+      );
       assert.deepEqual(descriptions, ["Up to 200 characters.", "Shorten these notes."]);
       await accessible(page, "invalid read-only textarea with hint and error");
     },
@@ -393,8 +434,15 @@ export const accessibilityChecks = [
     id: "components-loadstatus--recovering",
     async run(page) {
       await page.getByRole("alert").filter({ hasText: "Records could not be loaded." }).waitFor();
-      assert.equal(await page.getByRole("status").count(), 0, "Recovery retains the error, not a duplicate loading announcement");
-      assert.equal(await page.getByRole("button", { name: "Retry records", exact: true }).isDisabled(), true);
+      assert.equal(
+        await page.getByRole("status").count(),
+        0,
+        "Recovery retains the error, not a duplicate loading announcement",
+      );
+      assert.equal(
+        await page.getByRole("button", { name: "Retry records", exact: true }).isDisabled(),
+        true,
+      );
       await accessible(page, "recovering error with disabled retry");
     },
   },
@@ -405,7 +453,10 @@ export const accessibilityChecks = [
       await trigger.waitFor();
       await accessible(page, "warning with help action");
       await trigger.focus();
-      const tooltip = page.getByRole("tooltip", { name: "Archived records are excluded.", exact: true });
+      const tooltip = page.getByRole("tooltip", {
+        name: "Archived records are excluded.",
+        exact: true,
+      });
       await tooltip.waitFor();
       await accessible(page, "warning help tooltip");
       await page.keyboard.press("Escape");

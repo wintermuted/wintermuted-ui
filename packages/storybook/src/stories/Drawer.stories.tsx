@@ -9,21 +9,34 @@ import { useOpenState, withOpenState } from "../decorators/withOpenState.js";
 function Example(args: DrawerProps) {
   const [open, setOpen] = useOpenState();
   const [nested, setNested] = useState(false);
-  const close = () => { setNested(false); setOpen(false); args.onClose(); };
-  return <>
-    <Button onClick={() => setOpen(true)}>Open drawer</Button>
-    <Drawer {...args} open={open} onClose={close}>
-      <p>Only explicit close actions and Escape dismiss this modal; background inertness is not page scroll locking.</p>
-      <label>Review note <input defaultValue="Ready for review" /></label>
-      <p><Button onClick={() => setNested(true)}>Open confirmation</Button></p>
-      {args.children}
-      <Button onClick={close}>Done reviewing</Button>
-      <Dialog open={nested} title="Confirm review" onClose={() => setNested(false)}>
-        <p>Escape closes only this active modal and restores focus inside the drawer.</p>
-      </Dialog>
-    </Drawer>
-    <DrawerReadingExample />
-  </>;
+  const close = () => {
+    setNested(false);
+    setOpen(false);
+    args.onClose();
+  };
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open drawer</Button>
+      <Drawer {...args} open={open} onClose={close}>
+        <p>
+          Only explicit close actions and Escape dismiss this modal; background inertness is not
+          page scroll locking.
+        </p>
+        <label>
+          Review note <input defaultValue="Ready for review" />
+        </label>
+        <p>
+          <Button onClick={() => setNested(true)}>Open confirmation</Button>
+        </p>
+        {args.children}
+        <Button onClick={close}>Done reviewing</Button>
+        <Dialog open={nested} title="Confirm review" onClose={() => setNested(false)}>
+          <p>Escape closes only this active modal and restores focus inside the drawer.</p>
+        </Dialog>
+      </Drawer>
+      <DrawerReadingExample />
+    </>
+  );
 }
 
 const meta = {
@@ -34,8 +47,15 @@ const meta = {
   render: Example,
   args: { open: false, title: "Review details", closeLabel: "Close details", onClose: fn() },
   argTypes: { placement: { control: "select", options: ["start", "end"] } },
-  parameters: { docs: { story: { inline: false, height: "480px" },
-    description: { component: "Controlled native Dialog composition at a logical start/end edge. The body scrolls without hiding the close action; there is no document scroll lock or backdrop dismissal. Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation." } } },
+  parameters: {
+    docs: {
+      story: { inline: false, height: "480px" },
+      description: {
+        component:
+          "Controlled native Dialog composition at a logical start/end edge. The body scrolls without hiding the close action; there is no document scroll lock or backdrop dismissal. Use FilterPanel for non-modal filters and sidebar layouts for persistent navigation.",
+      },
+    },
+  },
 } satisfies Meta<typeof Drawer>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -43,13 +63,26 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Start: Story = { args: { placement: "start" } };
 export const LongContent: Story = {
-  args: { children: Array.from({ length: 24 }, (_, index) => <p key={index}>Review section {index + 1}: Long content scrolls within the body while the close action stays visible.</p>) },
+  args: {
+    children: Array.from({ length: 24 }, (_, index) => (
+      <p key={index}>
+        Review section {index + 1}: Long content scrolls within the body while the close action
+        stays visible.
+      </p>
+    )),
+  },
 };
 export const TextOnlyLongCloseLabel: Story = {
   render: () => <DrawerReadingExample />,
 };
 export const RightToLeft: Story = {
-  decorators: [(Story) => <div dir="rtl"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div dir="rtl">
+        <Story />
+      </div>
+    ),
+  ],
   args: { placement: "start" },
 };
 export const OpenAndClose: Story = {

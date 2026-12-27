@@ -15,7 +15,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: "The public code-block.css supplies .code-sample, .code-block, and .code-copy-btn; the language header comes from data-lang. Load tokens.css before modular code-block.css. Plain pre/code markup is shown without a syntax-highlighting dependency. Clipboard operations and status/error feedback are application-owned, not supplied by CSS or the showcase runtime. See showcase code-block.html for the separate showcase.js/Prism integration.",
+        component:
+          "The public code-block.css supplies .code-sample, .code-block, and .code-copy-btn; the language header comes from data-lang. Load tokens.css before modular code-block.css. Plain pre/code markup is shown without a syntax-highlighting dependency. Clipboard operations and status/error feedback are application-owned, not supplied by CSS or the showcase runtime. See showcase code-block.html for the separate showcase.js/Prism integration.",
       },
     },
   },
@@ -54,11 +55,18 @@ const meta = {
           >
             {copying ? "Copying" : "Copy"}
           </button>
-          <pre className="code-block" tabIndex={0} role="region" aria-label={`${language} code sample`}>
+          <pre
+            className="code-block"
+            tabIndex={0}
+            role="region"
+            aria-label={`${language} code sample`}
+          >
             <code>{source}</code>
           </pre>
         </div>
-        <p id={statusId} role="status">{message}</p>
+        <p id={statusId} role="status">
+          {message}
+        </p>
       </>
     );
   },
@@ -71,6 +79,6 @@ export const Playground: Story = {};
 export const Multiline: Story = {
   args: {
     language: "css",
-    source: '.project-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--wm-space-2);\n}',
+    source: ".project-tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: var(--wm-space-2);\n}",
   },
 };

@@ -21,7 +21,10 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     docs: {
-      description: { component: "Application-owned templates shared with the showcase. Each has matching HTML, complete sources and standalone previews in the template gallery. Local interactions reset on reload; map artwork is illustrative and the workbench is not a simulation." },
+      description: {
+        component:
+          "Application-owned templates shared with the showcase. Each has matching HTML, complete sources and standalone previews in the template gallery. Local interactions reset on reload; map artwork is illustrative and the workbench is not a simulation.",
+      },
       story: { inline: false, height: "800px" },
     },
   },

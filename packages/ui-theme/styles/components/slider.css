@@ -68,7 +68,9 @@
   border: 2px solid var(--wm-control-on);
   box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
   margin-top: -0.375rem; /* center on track */
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
   cursor: pointer;
 }
 
@@ -121,9 +123,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wm-slider { transition: none; }
-  .wm-slider::-webkit-slider-thumb { transition: none; }
-  .wm-slider::-moz-range-thumb { transition: none; }
+  .wm-slider {
+    transition: none;
+  }
+
+  .wm-slider::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .wm-slider::-moz-range-thumb {
+    transition: none;
+  }
 }
 
 /* ── Disabled ────────────────────────────────────────────────────────────── */

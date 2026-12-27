@@ -7,16 +7,37 @@ const meta = {
   id: "components-actiondisclosure",
   component: ActionDisclosure,
   args: {
-    title: "Record options", headingLevel: 3, defaultExpanded: true, onCollapse: fn(),
-    children: <FieldGroup label="Record name"><Input defaultValue="Quarterly report" /></FieldGroup>,
+    title: "Record options",
+    headingLevel: 3,
+    defaultExpanded: true,
+    onCollapse: fn(),
+    children: (
+      <FieldGroup label="Record name">
+        <Input defaultValue="Quarterly report" />
+      </FieldGroup>
+    ),
   },
   argTypes: {
-    title: { control: "text" }, headingLevel: { control: "select", options: [2, 3, 4, 5, 6] },
-    defaultExpanded: { control: false, description: "Initial state only; use the heading button to toggle." },
-    children: { control: false }, action: { control: false }, indicator: { control: false },
-    headingId: { control: false }, classNames: { control: false },
+    title: { control: "text" },
+    headingLevel: { control: "select", options: [2, 3, 4, 5, 6] },
+    defaultExpanded: {
+      control: false,
+      description: "Initial state only; use the heading button to toggle.",
+    },
+    children: { control: false },
+    action: { control: false },
+    indicator: { control: false },
+    headingId: { control: false },
+    classNames: { control: false },
   },
-  parameters: { docs: { description: { component: "A heading button and optional sibling action, not an interactive summary. Hidden children retain state. Collapse callbacks run before hiding; action callbacks follow scheduling expansion. The host owns post-render focus and cleanup." } } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "A heading button and optional sibling action, not an interactive summary. Hidden children retain state. Collapse callbacks run before hiding; action callbacks follow scheduling expansion. The host owns post-render focus and cleanup.",
+      },
+    },
+  },
 } satisfies Meta<typeof ActionDisclosure>;
 
 export default meta;

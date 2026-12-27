@@ -12,7 +12,10 @@ import { cx } from "./utils.js";
  * @param tag - The element or component rendered when `as` is left out.
  * @param baseClass - The class name every rendered element gets.
  */
-export function primitive<Default extends React.ElementType>(tag: Default, baseClass: string): Primitive<Default> {
+export function primitive<Default extends React.ElementType>(
+  tag: Default,
+  baseClass: string,
+): Primitive<Default> {
   // forwardRef erases the relationship between `as`, native props, and the ref.
   return forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement> & { as?: React.ElementType }>(
     function Primitive({ as = tag, className, ...props }, ref) {
