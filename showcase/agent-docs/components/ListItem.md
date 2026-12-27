@@ -2,7 +2,7 @@
 
 # ListItem
 
-Documentation: source. Source revision: `d42d5981ab09c31c7f20ea2f297791ed792def79` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `8cea6beb18296bd3e70a8837f7179dbfe3ac20e5` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -80,9 +80,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"li">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/d42d5981ab09c31c7f20ea2f297791ed792def79/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/d42d5981ab09c31c7f20ea2f297791ed792def79/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/8cea6beb18296bd3e70a8837f7179dbfe3ac20e5/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
