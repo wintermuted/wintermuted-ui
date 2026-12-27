@@ -146,6 +146,8 @@ test("footer palettes persist across pages and tabs, follow appearance, and pres
     await listenTestServer(server);
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    // index.html and about.html load img.shields.io badges, so don't wait on a host we don't control (#292).
+    await context.route(externalRequests, route => route.fulfill({ body: "" }));
     await context.route("https://api.github.com/**", route => route.fulfill({ json: [] }));
     await context.route("**/styles/showcase.css?v=24", route => route.fulfill({
       contentType: "text/css", body: "/* Cached stylesheet from before the global footer. */",
