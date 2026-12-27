@@ -14188,10 +14188,10 @@
       "totalLineCount": 31,
       "totalBranchCount": 4,
       "totalFunctionCount": 1,
-      "coveredLineCount": 26,
+      "coveredLineCount": 31,
       "coveredBranchCount": 4,
       "coveredFunctionCount": 1,
-      "coveredLinePercent": 83.87096774193549,
+      "coveredLinePercent": 100,
       "coveredBranchPercent": 100,
       "coveredFunctionPercent": 100,
       "functions": [
@@ -14211,11 +14211,10 @@
           "count": 3
         },
         {
-          "line": 25,
+          "line": 28,
           "count": 1
         },
         {
-          "line": 26,
           "count": 2
         }
       ],
@@ -14326,23 +14325,23 @@
         },
         {
           "line": 27,
-          "count": 0
+          "count": 3
         },
         {
           "line": 28,
-          "count": 0
+          "count": 3
         },
         {
           "line": 29,
-          "count": 0
+          "count": 1
         },
         {
           "line": 30,
-          "count": 0
+          "count": 1
         },
         {
           "line": 31,
-          "count": 0
+          "count": 1
         }
       ]
     },
@@ -18561,10 +18560,10 @@
     "totalLineCount": 3234,
     "totalBranchCount": 839,
     "totalFunctionCount": 240,
-    "coveredLineCount": 2672,
+    "coveredLineCount": 2677,
     "coveredBranchCount": 778,
     "coveredFunctionCount": 231,
-    "coveredLinePercent": 82.6221397649969,
+    "coveredLinePercent": 82.77674706246135,
     "coveredBranchPercent": 92.72943980929678,
     "coveredFunctionPercent": 96.25
   },

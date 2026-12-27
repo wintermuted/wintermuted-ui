@@ -2,7 +2,7 @@
 
 # Spinner
 
-Documentation: source. Source revision: `0dfc00e5b1898c437007bb93e4777c8ba8bf1d17`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `5d02525ef91a5cdad851cc9633add0b8bf770de9`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -109,9 +109,9 @@ Inherited/delegated types: `React.HTMLAttributes<HTMLSpanElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/span)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/0dfc00e5b1898c437007bb93e4777c8ba8bf1d17/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/5d02525ef91a5cdad851cc9633add0b8bf770de9/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/0dfc00e5b1898c437007bb93e4777c8ba8bf1d17/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/5d02525ef91a5cdad851cc9633add0b8bf770de9/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
