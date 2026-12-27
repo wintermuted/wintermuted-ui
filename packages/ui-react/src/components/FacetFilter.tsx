@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 
 import type { FacetFilterProps } from "../interfaces.js";
+import { formatNumber } from "../utils.js";
 
 /**
  * Shows a group of checkboxes that filter a list by one facet, with a count beside each option.
@@ -18,6 +19,7 @@ export function FacetFilter<Value extends string>({
   reset,
   moreLabel,
   fewerLabel,
+  locale,
 }: FacetFilterProps<Value>): ReactElement {
   const [expanded, setExpanded] = useState(false);
   const hiddenCount = options.filter((option) => option.hidden).length;
@@ -38,7 +40,7 @@ export function FacetFilter<Value extends string>({
                   }}
                 />
                 <span className="wm-checkbox-filter-name">{reset.label}</span>
-              <span className="wm-checkbox-filter-count">{reset.count}</span>
+              <span className="wm-checkbox-filter-count">{formatNumber(reset.count, locale)}</span>
             </label>
             {options
               .filter((option) => expanded || !option.hidden)
@@ -61,7 +63,7 @@ export function FacetFilter<Value extends string>({
                     />
                     <span className="wm-checkbox-filter-name">{option.label}</span>
                   <span className="wm-checkbox-filter-count">
-                    {option.count}
+                    {formatNumber(option.count, locale)}
                   </span>
                 </label>
               ))}
