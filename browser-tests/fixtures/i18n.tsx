@@ -10,9 +10,10 @@ import { installPseudoFormats, pseudoLocalize, PSEUDO_LOCALES, type PseudoLocale
 
 // The library has no message catalog, so the wintermuted i18n standard's generator pseudo-localizes
 // the fixture's literal text: `?lng=en-XA` is accented, bracketed and about 40% longer, and
-// `?lng=en-Arab` is accented, bracketed and reads right to left. `?dir=rtl` combines long text with
-// right to left. The components format numbers for `<html lang>`, so the pseudo-locales need their
-// own formats, or the page check can't tell `1’234.5` for the locale from a hard-coded `1,234.5`.
+// `?lng=en-Arab` is accented, bracketed and writes each word right to left. `?dir=rtl` combines long
+// text with right to left. The components format numbers for `<html lang>`, so the pseudo-locales need
+// their own formats, or the page check can't tell `1’234.5` for the locale (`1 234.5` in `en-Arab`,
+// grouped with a narrow no-break space) from a hard-coded `1,234.5`.
 installPseudoFormats();
 const params = new URLSearchParams(location.search);
 const lng = params.get("lng") ?? "en";
