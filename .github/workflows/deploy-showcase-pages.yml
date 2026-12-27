@@ -6,12 +6,14 @@ name: Deploy Documentation to GitHub Pages
 # site ships with the WCAG 2.2 AA checks badge from CI's scans of the same commit (corpo's
 # accessibility standard, "Endpoint badge"). scripts/pages-badge-source.mjs skips a deploy whose
 # commit main has moved past, other than by release commits, or whose CI run has a later attempt,
-# since that run deploys instead. Deploys after Auto Release or by hand publish the badge of a finished CI push run that
-# scanned the commit they build, or the commit a release commit came from; otherwise the failing one.
+# since that run deploys instead. Deploys after Auto Release or by hand publish the badge of a
+# finished CI push run that scanned the commit they build, or the commit a release commit came
+# from. With no such run they skip, keeping the published site and badge until main's CI deploys.
 #
-# A new push to a pull request cancels that pull request's older run. Main's runs are never cancelled
-# once they start. The one job also waits in the "pages" queue it shares with preview cleanup, and
-# holds it from staging gh-pages until the site is live, so no other run can publish in between.
+# A new push to a pull request cancels that pull request's older run. Every other run has a
+# concurrency group of its own, so it's never cancelled or replaced while it waits. The one job
+# waits in the "pages" queue it shares with preview cleanup, in order, and holds it from staging
+# gh-pages until the site is live, so no other run can publish in between.
 
 on:
   pull_request:
@@ -71,7 +73,9 @@ permissions:
   deployments: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  # Only pull requests share a group here. queue: max can't be combined with cancel-in-progress,
+  # so the job's "pages" group queues every other run instead.
+  group: ${{ github.event_name == 'pull_request' && format('{0}-pull_request-{1}', github.workflow, github.event.pull_request.number) || format('{0}-{1}', github.workflow, github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

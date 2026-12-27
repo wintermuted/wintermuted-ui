@@ -13,26 +13,49 @@ import { fileURLToPath } from "node:url";
 //   run of CI on main that wasn't cancelled, kept its badge, and scanned the commit it builds.
 //   Release commits get no CI run of their own ("[skip ci]"), so a release's site carries the
 //   scans of the commit it was released from. With no such run, for example while main's CI is
-//   still running, it publishes the failing fallback, and main's CI run deploys its badge later.
+//   still running, it skips and keeps the published site and badge; main's CI run deploys later.
 
 export const artifact = "wcag-checks-badge";
 
 /** The subject Nx Release gives its version commits, from `nx.json`'s `release.git.commitMessage`. */
 export const releaseCommit = /^chore\(release\): publish\b/;
 
+/** The file names a release commit changes: package versions, the lockfile and changelogs. */
+export const releaseFiles = new Set(["package.json", "package-lock.json", "CHANGELOG.md"]);
+
 /** The most release commits in a row that a deploy looks through for the commit they came from. */
 const releaseDepth = 5;
 
 /**
+ * Returns whether `commit`, from the REST API's single-commit endpoint, is a release commit: it
+ * has Nx Release's subject and one parent, and changes only release files. The endpoint lists at
+ * most 300 files per page, so a commit with that many isn't treated as one.
+ */
+export function isReleaseCommit({ commit, parents, files }) {
+  const releaseFile = (path) => releaseFiles.has(path.split("/").at(-1));
+  return (
+    releaseCommit.test(commit.message) &&
+    parents.length === 1 &&
+    Array.isArray(files) &&
+    files.length > 0 &&
+    files.length < 300 &&
+    files.every(
+      ({ filename, previous_filename: previous }) =>
+        releaseFile(filename) && (previous === undefined || releaseFile(previous)),
+    )
+  );
+}
+
+/**
  * Returns the commits whose scans describe the site built from `sha`: `sha` itself and, while it's
- * a release commit with one parent, the commit it was released from.
+ * a release commit, the commit it was released from.
  */
 async function scannedCommits({ repository, sha, api }) {
   const commits = new Set([sha]);
   for (let depth = 0; depth < releaseDepth; depth += 1) {
-    const { commit, parents } = await api(`repos/${repository}/commits/${sha}`);
-    if (!releaseCommit.test(commit.message) || parents.length !== 1) break;
-    sha = parents[0].sha;
+    const commit = await api(`repos/${repository}/commits/${sha}`);
+    if (!isReleaseCommit(commit)) break;
+    sha = commit.parents[0].sha;
     commits.add(sha);
   }
   return commits;
@@ -98,9 +121,9 @@ export async function badgeSource({
     }
   }
   return {
-    proceed: true,
+    proceed: false,
     runId: "",
-    reason: `no finished CI push run with a badge scanned ${mainSha}, so the badge says no scans ran`,
+    reason: `no finished CI push run with a badge scanned ${mainSha}, so the published site and badge stay; main's CI run deploys when it finishes`,
   };
 }
 
