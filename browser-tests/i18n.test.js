@@ -108,6 +108,9 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
     const english = await overflow(page);
     assert.ok(english.page <= 0, `en 320px page scrolls sideways by ${english.page}px`);
     await togglesFit(page, "en 320px");
+    // Counts over 1,000 are grouped for the locale, not shown as 1234 (#285).
+    const facetCount = () => page.locator(".wm-checkbox-filter-count").first().textContent();
+    assert.equal(await facetCount(), "1,234");
 
     for (const [query, direction] of [["lng=en-XA", "ltr"], ["lng=en-Arab", "rtl"], ["lng=en-XA&dir=rtl", "rtl"]]) {
       const rtl = direction === "rtl";
@@ -115,8 +118,9 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       assert.equal(await page.locator("html").getAttribute("dir"), direction);
       await page.locator(".wm-toast").waitFor();
       // en-Arab groups with a narrow no-break space, which keeps a number together in right-to-left text.
-      const seats = query === "lng=en-Arab" ? "1\u202F234.5" : "1’234.5";
-      assert.equal(await page.locator(".wm-stepper-value").textContent(), seats, `${query} stepper formats for the pseudo-locale`);
+      const thousands = query === "lng=en-Arab" ? "1\u202F234" : "1’234";
+      assert.equal(await page.locator(".wm-stepper-value").textContent(), `${thousands}.5`, `${query} stepper formats for the pseudo-locale`);
+      assert.equal(await facetCount(), thousands, `${query} facet count formats for the pseudo-locale`);
       for (const width of [1280, 320]) {
         await page.setViewportSize({ width, height: 900 });
         const result = await overflow(page);
@@ -221,6 +225,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
     await page.locator(".wm-toast").waitFor();
     assert.equal(await page.locator('.wm-pagination [aria-current="page"]').textContent(), "٥");
     assert.equal(await page.locator(".wm-stepper-value").textContent(), "١٬٢٣٤٫٥");
+    assert.equal(await facetCount(), "١٬٢٣٤");
     await valuesReadLeftToRight(page, "ar-EG");
     assert.deepEqual(errors, []);
   } finally {

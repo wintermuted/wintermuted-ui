@@ -73,9 +73,9 @@ function Example() {
     </ThemeProvider>
     <FacetFilter label={t("Project status")} available selected={facets} onChange={setFacets}
       emptyLabel={t("No statuses")} moreLabel={t("Show more statuses")} fewerLabel={t("Show fewer statuses")}
-      reset={{ label: t("Every status"), count: 42, selected: facets.length === 0, onSelect: () => setFacets([]) }}
-      options={[{ value: "active", label: t("Actively maintained"), count: 30 },
-        { value: "archived", label: t("Archived and read only"), count: 12, hidden: true }]} />
+      reset={{ label: t("Every status"), count: 1234, selected: facets.length === 0, onSelect: () => setFacets([]) }}
+      options={[{ value: "active", label: t("Actively maintained"), count: 1200 },
+        { value: "archived", label: t("Archived and read only"), count: 34, hidden: true }]} />
     <RankedBarList label={t("Most visited projects")} maximum={120} items={[
       { id: "north", label: t("Northern regional transit planning"), value: 120, valueLabel: t("120 visits") },
       { id: "south", label: t("Southern library catalog"), value: 45, valueLabel: t("45 visits") },

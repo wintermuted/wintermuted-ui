@@ -478,7 +478,7 @@ styles set from script.
 
 Component packages follow all three: built-in English defaults are default prop
 values, decorative glyphs such as the Toast dismiss cross are named constants,
-and `Pagination` and `NumberStepper` format with a `locale` prop. So does the
+and `Pagination`, `NumberStepper` and `FacetFilter` format with a `locale` prop. So does the
 [sortable table recipe](recipes.md#create-a-sortable-table) that apps copy. The private
 showcase and Storybook are English documentation that doesn't ship, and the
 browser tests cover pseudo-localized component text instead; see

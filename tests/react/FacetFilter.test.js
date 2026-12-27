@@ -39,3 +39,20 @@ test("FacetFilter unavailable state suppresses options and expansion", () => {
   assert.equal(screen.queryByRole("checkbox"), null);
   assert.equal(screen.queryByRole("button"), null);
 });
+
+test("FacetFilter formats its counts for its locale, defaulting to the document language", t => {
+  t.after(() => { document.documentElement.lang = ""; });
+  const facets = locale => h(FacetFilter, { label: "Status", selected: [], onChange() {}, available: true,
+    emptyLabel: "No statuses", moreLabel: "More", fewerLabel: "Fewer", locale,
+    reset: { label: "Every status", count: 1234, selected: true, onSelect() {} },
+    options: [{ value: "active", label: "Active", count: 1200 }, { value: "archived", label: "Archived", count: 34 }] });
+  const counts = () => [...document.querySelectorAll(".wm-checkbox-filter-count")].map(node => node.textContent);
+  document.documentElement.lang = "en";
+  const view = render(facets());
+  assert.deepEqual(counts(), ["1,234", "1,200", "34"]);
+  view.rerender(facets("ar-EG"));
+  assert.deepEqual(counts(), ["١٬٢٣٤", "١٬٢٠٠", "٣٤"]);
+  document.documentElement.lang = "ar-EG";
+  view.rerender(facets());
+  assert.deepEqual(counts(), ["١٬٢٣٤", "١٬٢٠٠", "٣٤"]);
+});

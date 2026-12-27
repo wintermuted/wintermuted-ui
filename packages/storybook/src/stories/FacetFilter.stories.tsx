@@ -29,6 +29,7 @@ const meta = {
   },
   argTypes: {
     selected: { control: "object" }, available: { control: "boolean" }, options: { control: false }, reset: { control: false },
+    locale: { control: "text" },
   },
   parameters: { docs: { description: { component: "Controlled facet selection with counts, disabled and initially hidden options. The reset checkbox clears the selection; expansion does not discard selected values." } } },
 } satisfies Meta<FacetArgs>;
@@ -39,3 +40,16 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 export const Unavailable: Story = { args: { available: false } };
 export const AllTeams: Story = { args: { selected: [] } };
+export const ArabicDigits: Story = {
+  args: {
+    locale: "ar-EG", label: "الفرق", selected: [],
+    options: [
+      { value: "design", label: "التصميم", count: 1200 },
+      { value: "engineering", label: "الهندسة", count: 34 },
+    ],
+    emptyLabel: "لا توجد فرق.", moreLabel: "عرض المزيد من الفرق", fewerLabel: "عرض فرق أقل",
+    reset: { label: "كل الفرق", count: 1234, selected: false, onSelect: fn() },
+  },
+  decorators: [Story => <div dir="rtl" lang="ar-EG"><Story /></div>],
+  parameters: { docs: { description: { story: "locale formats the counts for that locale, with its digits and grouping. Without it, FacetFilter uses the document's lang." } } },
+};

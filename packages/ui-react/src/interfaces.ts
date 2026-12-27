@@ -542,6 +542,11 @@ export interface FacetFilterProps<Value extends string = string> {
   moreLabel: string;
   /** The text of the button that hides them again. */
   fewerLabel: string;
+  /**
+   * The BCP 47 locale the counts are formatted for, such as `ar-EG`. Defaults to the document's
+   * `lang`, or the runtime's default locale when that is missing or invalid.
+   */
+  locale?: string;
 }
 
 /** Props for `SortableTableHeader`. `Key` is the type of the column keys. */
