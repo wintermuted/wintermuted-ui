@@ -322,6 +322,16 @@ pairs, so a palette change that breaks one fails CI.
   that's 5.39:1, where secondary text would be 3.58:1. On the Wintermuted
   Mermaid adapters' darker default, `#4b4b4b`, it's 6.61:1, and secondary text
   would still be 4.40:1. Check again if you change Mermaid's `themeVariables`.
+- Headings keep `line-height: 1.2`, so a large heading's letters reach slightly
+  past its own box. With Inter, a 48px `h1` is 57.6px tall and its letters about
+  59px; with Segoe UI, a common fallback, about 64px. People see no difference,
+  but axe measures text contrast only against a background box that contains
+  the letters. A heading flush with the top or bottom edge of a box that has its
+  own background is reported as "incomplete: partially obscured by another
+  element" instead, so a low-contrast heading there passes an automated scan.
+  Give that box block padding, such as `padding-block: var(--wm-space-2)`, so
+  axe measures the heading. A margin on the heading doesn't help: without
+  padding or a border on the box, the margin collapses through the box's edge.
 
 ## Design-tool token exports
 
