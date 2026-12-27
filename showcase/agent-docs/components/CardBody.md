@@ -2,7 +2,7 @@
 
 # CardBody
 
-Documentation: source. Source revision: `a259d1b8a3cd442cb39528b6eea5ffe11e6efffb` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `30114f48d1aaebb10824c3bc807bd10c2809698f` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -68,9 +68,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"div">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

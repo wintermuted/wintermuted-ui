@@ -5,13 +5,13 @@
 Shared plain-CSS design tokens, resets, component styles, and light/dark themes for Wintermuted projects.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
-For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-theme/AGENTS.md).
+For integration in another application, read the packaged [consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/packages/ui-theme/AGENTS.md).
 
 The patch release accompanying the typed React source migration preserves the CSS-only exports and `--wm-*` tokens; React components remain in `@wintermuted/ui-react`.
 
-See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
+See the [theme architecture guide](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/packages/ui-theme/docs/architecture.md) for CSS layers, token ownership, public-path registration, and extension rules.
 
 ## Install
 
@@ -69,7 +69,7 @@ follow the theme.
 
 For complete page compositions, use the
 [Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
-and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/page-templates.md).
+and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
 minimum; the main grows above a normal-flow footer. Opt into the existing
@@ -324,6 +324,16 @@ pairs, so a palette change that breaks one fails CI.
   that's 5.39:1, where secondary text would be 3.58:1. On the Wintermuted
   Mermaid adapters' darker default, `#4b4b4b`, it's 6.61:1, and secondary text
   would still be 4.40:1. Check again if you change Mermaid's `themeVariables`.
+- Headings keep `line-height: 1.2`, so a large heading's letters reach slightly
+  past its own box. With Inter, a 48px `h1` is 57.6px tall and its letters about
+  59px; with Segoe UI, a common fallback, about 64px. People see no difference,
+  but axe measures text contrast only against a background box that contains
+  the letters. A heading flush with the top or bottom edge of a box that has its
+  own background is reported as "incomplete: partially obscured by another
+  element" instead, so a low-contrast heading there passes an automated scan.
+  Give that box block padding, such as `padding-block: var(--wm-space-2)`, so
+  axe measures the heading. A margin on the heading doesn't help: without
+  padding or a border on the box, the margin collapses through the box's edge.
 
 ## Design-tool token exports
 
@@ -658,7 +668,7 @@ overrides. Nested themes, dark-ancestor selectors and portaled components still
 need application-level verification; custom-property inheritance alone does
 not isolate them.
 
-The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/packages/showcase/README.md#theme-playground)
+The repository's [theme playground guide](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/packages/showcase/README.md#theme-playground)
 documents a private runnable showcase editor with separate light/dark drafts,
 reset, changed-only CSS export and named contrast pairs. It adds no production
 package or initialization dependency. Its curated token set follows current
@@ -693,7 +703,7 @@ one keeps them mirrored. The theme doesn't use `:dir()`, which bundlers lower
 to language-based `:lang()` lists for Vite's default build target; mirroring is
 supported for that target (Chrome and Edge 111, Firefox 114, Safari 16.4) or
 newer. Older targets get language-based fallbacks for logical properties. See
-[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/adr/0020-follow-dir-in-theme-css.md).
+[ADR 0020](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/docs/adr/0020-follow-dir-in-theme-css.md).
 
 Stylelint rejects physical `left`/`right` properties and values, and `:dir()`,
 in theme CSS. The physical-CSS rules are the shared configuration of the
@@ -734,4 +744,4 @@ import { MultiSelect } from "@wintermuted/ui-react-select";
 import { initTheme } from "@wintermuted/ui-react/theme";
 ```
 
-Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/a259d1b8a3cd442cb39528b6eea5ffe11e6efffb/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
+Install `@wintermuted/ui-react` and React/React DOM 18.3 or 19; add `@wintermuted/ui-react-select` and react-select 5.8 or newer only for the select adapter. See the [1.0 migration guide](https://github.com/wintermuted/wintermuted-ui/blob/30114f48d1aaebb10824c3bc807bd10c2809698f/docs/migration-to-v1.md) for installation, import mappings, test tooling, and release ordering.
