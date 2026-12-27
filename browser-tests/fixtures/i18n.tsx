@@ -22,6 +22,17 @@ document.documentElement.dir = params.get("dir") ?? (lng === PSEUDO_LOCALES.rtl 
 const pseudo = Object.values<string>(PSEUDO_LOCALES).includes(lng) ? lng as PseudoLocale : undefined;
 const t = (text: string, values: Record<string, string> = {}) =>
   (pseudo ? pseudoLocalize(text, pseudo) : text).replace(/\{\{(\w+)\}\}/g, (_match, name: string) => values[name]);
+// Like i18next's <Trans> with each value in <bdi translate="no">, so a value keeps the order it has on its
+// own in a right-to-left message. `?bare` puts the values in a <span translate="no">, which doesn't isolate
+// them, so the test can show the page check's order check fails them in en-Arab (#289).
+const trans = (text: string, values: Record<string, string>) =>
+  (pseudo ? pseudoLocalize(text, pseudo) : text).split(/(\u{E007B}?\{\{\w+\}\}\u{E007D}?)/u).map((part, index) => {
+    const name = /\{\{(\w+)\}\}/.exec(part)?.[1];
+    if (!name) return part;
+    const value = part.replace(`{{${name}}}`, values[name]);
+    return params.has("bare") ? <span key={index} translate="no">{value}</span> : <bdi key={index} translate="no">{value}</bdi>;
+  });
+const visits = (count: number) => trans("{{count}} visits", { count: new Intl.NumberFormat(lng).format(count) });
 document.title = t("Internationalization regression");
 
 function Example() {
@@ -77,8 +88,8 @@ function Example() {
       options={[{ value: "active", label: t("Actively maintained"), count: 1200 },
         { value: "archived", label: t("Archived and read only"), count: 34, hidden: true }]} />
     <RankedBarList label={t("Most visited projects")} maximum={120} items={[
-      { id: "north", label: t("Northern regional transit planning"), value: 120, valueLabel: t("120 visits") },
-      { id: "south", label: t("Southern library catalog"), value: 45, valueLabel: t("45 visits") },
+      { id: "north", label: t("Northern regional transit planning"), value: 120, valueLabel: visits(120) },
+      { id: "south", label: t("Southern library catalog"), value: 45, valueLabel: visits(45) },
     ]} />
     {/* At 320px the first toggle group, stretched to the column, cut off its last button even in English,
         and the second, as wide as its buttons, pushed the page sideways in en-XA (#257). */}
@@ -122,12 +133,12 @@ function Example() {
       </button>
     </div>
     <Spinner label={t("Loading projects")} />
-    <p><Button data-open-dialog onClick={() => setDialog(true)}>{t("Open workspace details")}</Button></p>
-    <Dialog open={dialog} onClose={() => setDialog(false)} title={t("Workspace details and sharing settings")}
+    <p><Button data-open-dialog onClick={() => setDialog(true)}>{t("Open sharing settings")}</Button></p>
+    <Dialog open={dialog} onClose={() => setDialog(false)} title={trans("Sharing settings for {{file}}", { file: "~/plans/q3.md" })}
       closeLabel={t("Close")}>
       <p>{t("Everyone in the workspace can see these details.")}</p>
     </Dialog>
-    <Toast open message={t("Your changes were saved to the shared workspace")} dismissLabel={t("Dismiss")}
+    <Toast open message={trans("Your changes were shared with {{channel}}", { channel: "#design-team" })} dismissLabel={t("Dismiss")}
       action={<Button size="sm" variant="ghost">{t("Undo")}</Button>} onDismiss={() => {}} />
   </div>;
 }
