@@ -45,21 +45,37 @@ const box = locator => locator.evaluate(node => {
   return { left, right };
 });
 
-// Code reads left to right in a right-to-left page, so each code element's first character is at its
-// left (#256). Code is translate="no", which the page check skips, so nothing else checks its order.
-async function codeReadsLeftToRight(page, label) {
-  const code = await page.locator("code").evaluateAll(nodes => nodes.map(node => {
-    const text = node.firstChild;
-    const left = offset => {
-      const range = document.createRange();
-      range.setStart(text, offset);
-      range.setEnd(text, offset + 1);
-      return range.getBoundingClientRect().left;
-    };
-    return { text: text.data, first: left(0), last: left(text.length - 1) };
+// Values read left to right in a right-to-left page, as they do on their own, so each one's first
+// character is at its left: code (#256) and numbers (#283). Code is translate="no" and numbers have no
+// letters, so the page check skips both and nothing else checks their order.
+const values = "code, .wm-stepper-value, .wm-pagination-button, .wm-checkbox-filter-count, .wm-ranked-count";
+// With ?dir=rtl, en-XA's 1’234.5 isn't checked: `’` splits a number in right-to-left text, but no
+// right-to-left locale groups digits with it, which is why en-Arab groups with a narrow no-break space.
+async function valuesReadLeftToRight(page, label, numbers = true) {
+  const found = await page.locator(numbers ? values : "code").evaluateAll(nodes => nodes.flatMap(node => {
+    const code = node.matches("code");
+    const tokens = [];
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+      const left = offset => {
+        const range = document.createRange();
+        range.setStart(text, offset);
+        range.setEnd(text, offset + 1);
+        return range.getBoundingClientRect();
+      };
+      // A number with its group and decimal separators, such as 1’234.5, 1 234.5 or ١٬٢٣٤٫٥.
+      const pattern = code ? /.+/g : /[\d٠-٩][\d٠-٩’.,\u202F٫٬]*[\d٠-٩]/g;
+      for (const { 0: value, index } of text.data.matchAll(pattern)) {
+        const first = left(index);
+        const last = left(index + value.length - 1);
+        if (first.width && last.width) tokens.push({ code, value, first: first.left, last: last.left });
+      }
+    }
+    return tokens;
   }));
-  assert.equal(code.length, 3);
-  for (const { text, first, last } of code) assert.ok(first < last, `${label} ${text} reads left to right`);
+  assert.equal(found.filter(({ code }) => code).length, 3);
+  if (numbers) assert.ok(found.length >= 8, `${label} checked only ${found.length} values`);
+  for (const { value, first, last } of found) assert.ok(first < last, `${label} ${value} reads left to right`);
 }
 
 // Lightning CSS versions are major << 16 | minor << 8. These match Vite's default build target
@@ -98,7 +114,9 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       await page.goto(`${base}?${query}`);
       assert.equal(await page.locator("html").getAttribute("dir"), direction);
       await page.locator(".wm-toast").waitFor();
-      assert.equal(await page.locator(".wm-stepper-value").textContent(), "1’234.5", `${query} stepper formats for the pseudo-locale`);
+      // en-Arab groups with a narrow no-break space, which keeps a number together in right-to-left text.
+      const seats = query === "lng=en-Arab" ? "1\u202F234.5" : "1’234.5";
+      assert.equal(await page.locator(".wm-stepper-value").textContent(), seats, `${query} stepper formats for the pseudo-locale`);
       for (const width of [1280, 320]) {
         await page.setViewportSize({ width, height: 900 });
         const result = await overflow(page);
@@ -139,7 +157,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
       const copy = await box(sample.locator(".code-copy-btn"));
       const frame = await box(sample);
       assert.ok(Math.abs(rtl ? copy.left - frame.left : frame.right - copy.right) <= 1, `${query} copy button is at the inline end`);
-      await codeReadsLeftToRight(page, query);
+      await valuesReadLeftToRight(page, query, query !== "lng=en-XA&dir=rtl");
       const count = await box(page.locator(".wm-checkbox-filter-count").first());
       const name = await box(page.locator(".wm-checkbox-filter-name").first());
       assert.ok(rtl ? count.right <= name.left : count.left >= name.right, `${query} facet count is at the inline end`);
@@ -203,7 +221,7 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
     await page.locator(".wm-toast").waitFor();
     assert.equal(await page.locator('.wm-pagination [aria-current="page"]').textContent(), "٥");
     assert.equal(await page.locator(".wm-stepper-value").textContent(), "١٬٢٣٤٫٥");
-    await codeReadsLeftToRight(page, "ar-EG");
+    await valuesReadLeftToRight(page, "ar-EG");
     assert.deepEqual(errors, []);
   } finally {
     await browser?.close();
