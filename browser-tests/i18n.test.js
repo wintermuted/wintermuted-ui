@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 import { axeOptions } from "./helpers/axe.js";
-import { expectPseudoLocalized } from "./helpers/pseudo-locale-page.ts";
+import { expectPseudoLocalized, findPseudoLocaleProblems } from "./helpers/pseudo-locale-page.ts";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 
 // Text-bearing boxes that must grow or wrap rather than let pseudo-localized text spill out.
@@ -218,6 +218,24 @@ test("components keep pseudo-localized long text inside their boxes, mirror righ
         await page.setViewportSize({ width, height: 900 });
         await expectPseudoLocalized(page, base, { locale,
           ready: ready => ready.locator(".wm-toast").waitFor() });
+      }
+    }
+
+    // In en-Arab the page check also fails a value drawn in a different order from how it reads on its
+    // own, and a main-content container that scrolls sideways or cuts content off. The toast and the
+    // dialog title hold values, so check with the dialog open. With ?bare the values aren't isolated, and
+    // the check must report both, or it isn't comparing the values the components draw (#289).
+    for (const width of [1280, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const bare of [false, true]) {
+        await page.goto(`${base}?lng=en-Arab${bare ? "&bare" : ""}`);
+        await page.locator(".wm-toast").waitFor();
+        await page.locator("[data-open-dialog]").evaluate(node => node.click());
+        await page.locator("dialog.wm-dialog").waitFor();
+        const problems = await findPseudoLocaleProblems(page, { locale: "en-Arab" });
+        const moved = bare ? ["#design-team", "~/plans/q3.md"] : [];
+        assert.deepEqual(problems.map(problem => /moves "([^"]+)"/.exec(problem)?.[1] ?? problem).sort(), moved,
+          `en-Arab ${width}px${bare ? " without isolation" : ""} page check`);
       }
     }
 
