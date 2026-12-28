@@ -4,7 +4,7 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
-Check [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/docs/supported-platforms.md)
+Check [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/docs/supported-platforms.md)
 for peers, native browser features, tested toolchains, CSS/SSR initialization,
 and failure/recovery routes. CI coverage is distinct from minimum requirements.
 
@@ -16,15 +16,15 @@ used by agent documentation. This is local keyword matching, not an AI service;
 the catalog's package versions still need to match your installed dependencies.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
@@ -242,9 +242,9 @@ Choose the API matching who owns the rendered content:
 
 | Feature  | React component                                                                             | Framework-neutral API                                                                  |
 | -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Icons    | [`@wintermuted/ui-react-lucide`: `LucideIcon`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-react-lucide/README.md)       | [`@wintermuted/ui-lucide`: `enhanceIcons`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-lucide/README.md)            |
-| Code     | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-react-prism/README.md)     | [`@wintermuted/ui-prism`: `initPrism`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-prism/README.md)                 |
-| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-mermaid/README.md) |
+| Icons    | [`@wintermuted/ui-react-lucide`: `LucideIcon`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-react-lucide/README.md)       | [`@wintermuted/ui-lucide`: `enhanceIcons`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-lucide/README.md)            |
+| Code     | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-react-prism/README.md)     | [`@wintermuted/ui-prism`: `initPrism`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-prism/README.md)                 |
+| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/packages/ui-mermaid/README.md) |
 
 Use the React components inside a React tree: initialization, prop updates and
 cleanup are component-owned. Do not separately enhance/highlight/render their
@@ -281,7 +281,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/2a6ef4fc85c02e4fc547ce08b93483cda977e232/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.
@@ -310,3 +310,13 @@ Share the [production index](https://wintermuted.github.io/wintermuted-ui/showca
 For installed packages, prefer the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
 
 Each catalog records component package versions and the CSS package version. `agent-docs/documentation.json` distinguishes `source` deployments from sealed `release` snapshots, recording the actual source commit and, for releases, verified npm checksums. Source manifest versions alone do not prove publication. No matching snapshot means guidance for that combination has not been archived; inspect the installed declarations/exports rather than claim latest docs match. Historical archives without sealed evidence are not backfilled. Snapshot component catalogs link to pinned Storybook source because live Storybook is not version-archived.
+
+### If the documentation moves
+
+The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/`, is set once in `scripts/documentation-url.json`. If it moves to another address:
+
+- The new root serves the whole tree first: `showcase/`, `storybook/` and every sealed snapshot under `releases/`, with `releases/llms.txt` and `releases/index.json`. A snapshot keeps its path under `releases/`, so a pinned version is at the same place under the new root.
+- From the next release on, this repository's links, the package READMEs, the design-to-code skill and the generated `llms.txt` name the new root.
+- The old root shows a notice that the documentation moved, with a link to the new root, at every old address, including the showcase and Storybook. It doesn't redirect by itself.
+- The old `releases/` tree, including `releases/llms.txt` and `releases/index.json`, stays unchanged for 12 months after the move, so agents and checks pinned to the old index still find their snapshots. Then the notice replaces it too.
+- Package READMEs already published to npm can't change, so they keep linking to the old root and reach the notice. Use the new root's `releases/llms.txt` for those versions too.
