@@ -946,6 +946,10 @@ The showcase uses lightweight build-time layouts within this package; it is not 
 
 `src/site.config.mjs` owns branding, repository/release settings, page titles, asset profiles, and the sidebar tree. Every HTML source under `src/pages` must have exactly one page registration. A page's `source` is relative to `src/pages`; its `file` is the stable public filename. Navigation references public filenames; registration alone does not add a sidebar link. Standalone layout mocks remain unlisted.
 
+The build doesn't assume a host. Its links are relative, so the same output works at a domain root, under a path, in PR previews and in release snapshots, with no base path to configure. The site URL comes only from the `SITE_URL` deploy setting, which names the deployment root: the showcase is its `showcase/` directory, and the homepage's canonical and `og:url` tags and the About page's badges use it. The Pages workflow sets it to the URL Pages reports, and Auto Release reads the same URL from the Pages API. Without it, which is the default for local and CI builds, pages omit those two tags and the badges say "not published". `src/templates/hosting.mjs` validates the setting: an `https` URL without credentials, query or fragment.
+
+`src/apps.json` sets the URL of each other app the showcase links to, once, and the Storybook workspace composes the catalogs of the apps that list a `storybook` directory. Link to an app with `href="app:<id>"`. Show a badge for JSON this site publishes with `src="site-badge:<path>"`, where `<path>` is relative to the showcase and `alt` directly follows `src`. Rendering resolves both and fails on an unknown app or an unresolved marker.
+
 `src/templates/layout.mjs` renders shared markup and validates the contract. `src/templates/vite-plugin.mjs` connects it to Vite. Keep page-specific styles, module entries, demo markup, and inline scripts in their HTML files. `public/showcase.js` enhances the rendered controls and provides the existing theme, outline, code-copy, and demo behavior; it does not construct site navigation.
 
 Pages with breadcrumbs omit the redundant direct `.page-header > .page-kicker`
@@ -965,6 +969,7 @@ validates the Storybook artifact before publishing both sites together.
 
 ```text
 src/
+  apps.json
   site.config.mjs
   pages/
     foundations/
@@ -990,7 +995,8 @@ The public project gallery is `projects.html`, authored in `src/pages/foundation
 Keep it separate from `gallery.html`, which documents the gallery component. To add or
 refresh a listing, verify the repository is public and contains a theme dependency or
 import, check the live site, and include a description, site link, source link, and
-dependency/import evidence link. Update the last-checked date when reviewing the list.
+dependency/import evidence link. Set the site link's URL in `src/apps.json` and link to
+it with `href="app:<id>"`. Update the last-checked date when reviewing the list.
 Do not publish private repository details. The gallery is static and needs no runtime
 GitHub API access; additional consumers can be suggested through the linked issue form.
 

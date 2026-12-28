@@ -54,7 +54,8 @@
           "^default",
           "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*",
           "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*",
-          "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx"
+          "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx",
+          "{workspaceRoot}/packages/showcase/src/apps.json"
         ],
         "command": "storybook build --output-dir ../../dist/packages/storybook --disable-telemetry",
         "options": {
@@ -70,7 +71,8 @@
           "^default",
           "{workspaceRoot}/packages/showcase/src/examples/recipes/**/*",
           "{workspaceRoot}/packages/showcase/src/examples/page-templates/**/*",
-          "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx"
+          "{workspaceRoot}/packages/showcase/src/examples/reference/DrawerExample.tsx",
+          "{workspaceRoot}/packages/showcase/src/apps.json"
         ],
         "command": "tsc --project packages/storybook/tsconfig.json --noEmit"
       }

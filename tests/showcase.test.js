@@ -7,6 +7,7 @@ import { createServer } from "vite";
 import { listenTestServer } from "../scripts/vite-test-server.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage, validateSite } from "../packages/showcase/src/templates/layout.mjs";
+import { resolveHostedUrls } from "../packages/showcase/src/templates/hosting.mjs";
 import { navigationIcons } from "../packages/showcase/src/navigation-icons.mjs";
 import { discoverPages, showcaseSite } from "../packages/showcase/src/templates/vite-plugin.mjs";
 import viteConfig from "../packages/showcase/vite.config.mjs";
@@ -235,8 +236,8 @@ test("responsive composition links keep existing local destinations and preview-
       destination.window.close();
       for (const prefix of [
         "/showcase/",
-        "/wintermuted-ui/previews/pr-115/showcase/",
-        "/wintermuted-ui/releases/showcase-1.0.0/showcase/",
+        "/docs/previews/pr-115/showcase/",
+        "/docs/releases/showcase-1.0.0/showcase/",
       ]) {
         assert.equal(
           new URL(href, `https://example.com${prefix}layout.html`).pathname,
@@ -401,7 +402,7 @@ test("theme playground discovery uses a separate unlisted standalone preview", (
     ).length,
     0,
   );
-  for (const prefix of ["/showcase/", "/wintermuted-ui/previews/pr-70/showcase/"]) {
+  for (const prefix of ["/showcase/", "/docs/previews/pr-70/showcase/"]) {
     assert.equal(
       new URL(
         editor.window.document.querySelector("iframe").getAttribute("src"),
@@ -707,7 +708,8 @@ test("every registered source page expands its slots and retains its content", (
   const files = discoverPages(fileURLToPath(root));
   validateSite(site, files);
   for (const page of site.pages) {
-    const source = new JSDOM(readPage(page.file));
+    // App links and site badges are the only source attributes that rendering rewrites.
+    const source = new JSDOM(resolveHostedUrls(readPage(page.file), site, page.file));
     const output = render(page.file);
     const docs = (page.layout ?? "docs") !== "standalone";
     const selector = docs
@@ -1094,8 +1096,8 @@ test("docs navigation, the homepage and React introduction link to the sibling S
     if (docs && page.section !== "blog") {
       assert.equal(links[0].textContent, "Storybook");
       assert.equal(links[0].hasAttribute("aria-current"), false);
-      for (const prefix of ["/wintermuted-ui/", "/wintermuted-ui/previews/pr-48/"]) {
-        const base = `https://wintermuted.github.io${prefix}showcase/${page.file}`;
+      for (const prefix of ["/", "/docs/", "/docs/previews/pr-48/"]) {
+        const base = `https://docs.example.test${prefix}showcase/${page.file}`;
         assert.equal(new URL(links[0].getAttribute("href"), base).pathname, `${prefix}storybook/`);
       }
     }
@@ -1120,9 +1122,9 @@ test("docs navigation, the homepage and React introduction link to the sibling S
           ["Browse React components in Storybook", "../storybook/"],
         ],
       );
-      for (const prefix of ["/wintermuted-ui/", "/wintermuted-ui/previews/pr-48/"]) {
+      for (const prefix of ["/", "/docs/", "/docs/previews/pr-48/"]) {
         assert.equal(
-          new URL("../storybook/", `https://wintermuted.github.io${prefix}showcase/index.html`)
+          new URL("../storybook/", `https://docs.example.test${prefix}showcase/index.html`)
             .pathname,
           `${prefix}storybook/`,
         );
@@ -1264,10 +1266,6 @@ test("registry errors identify invalid filenames, references, profiles and sourc
       (config) => config.navigation[0].items.push("layout-example-sidebar.html"),
       /Standalone page cannot appear/,
     ],
-    [
-      (config) => delete config.url,
-      /Described page requires a site url for its link preview: index.html/,
-    ],
     [(config) => (config.url = "http://example.test/showcase"), /absolute https directory URL/],
     [(config) => (config.pages[0].description = " "), /Empty description for index.html/],
   ];
@@ -1325,34 +1323,41 @@ test("only the homepage publishes the product title, description and link-previe
   const title = "Wintermuted UI | CSS theme and React components";
   const description =
     "Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook.";
-  const url = "https://wintermuted.github.io/wintermuted-ui/showcase/";
   const previewTags =
     'meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"]';
-  const home = render("index.html");
-  const { head } = home.window.document;
-  const values = (selector) =>
-    [...head.querySelectorAll(selector)].map(
-      (element) => element.getAttribute("content") ?? element.getAttribute("href"),
+  const unhosted = { ...site };
+  delete unhosted.url;
+  for (const url of [
+    undefined,
+    "https://docs.example.test/showcase/",
+    "https://docs.example.test/ui/showcase/",
+  ]) {
+    const home = render("index.html", url ? { ...unhosted, url } : unhosted);
+    const { head } = home.window.document;
+    const values = (selector) =>
+      [...head.querySelectorAll(selector)].map(
+        (element) => element.getAttribute("content") ?? element.getAttribute("href"),
+      );
+    assert.deepEqual(
+      [...head.querySelectorAll("title")].map((element) => element.textContent),
+      [title],
     );
-  assert.deepEqual(
-    [...head.querySelectorAll("title")].map((element) => element.textContent),
-    [title],
-  );
-  for (const [selector, expected] of [
-    ['meta[name="description"]', description],
-    ['link[rel="canonical"]', url],
-    ['meta[property="og:type"]', "website"],
-    ['meta[property="og:site_name"]', "Wintermuted UI"],
-    ['meta[property="og:title"]', title],
-    ['meta[property="og:description"]', description],
-    ['meta[property="og:url"]', url],
-    ['meta[name="twitter:card"]', "summary"],
-    ['meta[name="twitter:title"]', title],
-    ['meta[name="twitter:description"]', description],
-  ])
-    assert.deepEqual(values(selector), [expected], selector);
-  assert.equal(head.querySelectorAll(previewTags).length, 10);
-  home.window.close();
+    for (const [selector, expected] of [
+      ['meta[name="description"]', description],
+      ['link[rel="canonical"]', url],
+      ['meta[property="og:type"]', "website"],
+      ['meta[property="og:site_name"]', "Wintermuted UI"],
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', description],
+      ['meta[property="og:url"]', url],
+      ['meta[name="twitter:card"]', "summary"],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', description],
+    ])
+      assert.deepEqual(values(selector), expected ? [expected] : [], `${selector} at ${url}`);
+    assert.equal(head.querySelectorAll(previewTags).length, url ? 10 : 8);
+    home.window.close();
+  }
   for (const page of site.pages.filter((page) => page.file !== "index.html")) {
     const dom = render(page.file);
     assert.equal(dom.window.document.head.querySelectorAll(previewTags).length, 0, page.file);
@@ -1475,8 +1480,9 @@ test("nested sources keep flat release filenames and deployment-relative asset U
     for (const [index, url] of urls.entries()) {
       const reference = bundle[page.file].source.split("\n")[index];
       for (const base of [
-        "https://wintermuted.github.io/wintermuted-ui/showcase/",
-        "https://wintermuted.github.io/wintermuted-ui/previews/pr-47/showcase/",
+        "https://docs.example.test/showcase/",
+        "https://docs.example.test/ui/showcase/",
+        "https://docs.example.test/ui/previews/pr-47/showcase/",
       ]) {
         assert.equal(new URL(reference, `${base}${page.file}`).href, `${base}${url}`);
       }

@@ -54,12 +54,9 @@ test("foundation pages compile with the native Docs loader and preserve local li
       );
     }
     for (const [, link] of source.matchAll(/href="(\.\.\/showcase\/[^"]+)"/g)) {
-      const production = new URL(link, "https://example.test/wintermuted-ui/storybook/");
-      const preview = new URL(link, "https://example.test/wintermuted-ui/previews/pr-1/storybook/");
-      assert.equal(
-        preview.pathname,
-        production.pathname.replace("/wintermuted-ui/", "/wintermuted-ui/previews/pr-1/"),
-      );
+      const production = new URL(link, "https://example.test/docs/storybook/");
+      const preview = new URL(link, "https://example.test/docs/previews/pr-1/storybook/");
+      assert.equal(preview.pathname, production.pathname.replace("/docs/", "/docs/previews/pr-1/"));
       const config = await readFile(new URL("packages/showcase/src/site.config.mjs", root), "utf8");
       assert.ok(config.includes(`file: "${link.split("/").at(-1)}"`), link);
     }

@@ -41,7 +41,13 @@ export function checkStorybook(directory) {
   assert.ok(Object.keys(index.entries).length > 0, "Storybook has no published stories or docs");
 }
 
-export function stagePages({ showcaseDir, storybookDir, pagesDir, previewNumber }) {
+export function stagePages({
+  showcaseDir,
+  storybookDir,
+  pagesDir,
+  previewNumber,
+  siteConfig = site,
+}) {
   assert.ok(
     previewNumber === undefined || /^[1-9]\d*$/.test(String(previewNumber)),
     "Invalid PR number",
@@ -63,7 +69,7 @@ export function stagePages({ showcaseDir, storybookDir, pagesDir, previewNumber 
   cpSync(showcaseDir, target, { recursive: true });
   cpSync(storybookDir, resolve(target, "storybook"), { recursive: true });
   // Generated here, not in the showcase build, so sealed release archives keep only `.nojekyll` and `showcase/`.
-  writeFileSync(resolve(target, "index.html"), renderPagesRoot(site));
+  writeFileSync(resolve(target, "index.html"), renderPagesRoot(siteConfig));
   writeFileSync(resolve(pagesDir, ".nojekyll"), "");
 }
 

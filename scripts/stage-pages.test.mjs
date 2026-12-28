@@ -166,12 +166,13 @@ test("the Pages root lands on the showcase and previews like its homepage at bot
     new URL(`../packages/showcase/src/pages/${home.source}`, import.meta.url),
     "utf8",
   );
-  const showcase = new JSDOM(renderPage(source, "index.html", site));
+  const hosted = { ...site, url: "https://docs.example.test/ui/showcase/" };
+  const showcase = new JSDOM(renderPage(source, "index.html", hosted));
   const expected = tags(showcase.window.document);
   showcase.window.close();
   assert.equal(expected.length, 11);
   for (const previewNumber of [7, undefined]) {
-    stagePages({ ...options, previewNumber });
+    stagePages({ ...options, previewNumber, siteConfig: hosted });
     if (previewNumber)
       assert.ok(
         !existsSync(resolve(options.pagesDir, "index.html")),

@@ -29,22 +29,35 @@ Use the theme toolbar to select light or dark. This applies the existing theme r
 ## Other project catalogs
 
 Storybook composition adds independently hosted project catalogs to the sidebar:
+Game of Life, Icon Builder and Overworld. `.storybook/main.ts` composes each app
+in the showcase's `packages/showcase/src/apps.json` that lists a `storybook`
+directory, from that directory under the app's URL. The showcase's project links
+read the same file, so an app's URL changes in one place when it moves.
 
-| Project      | Production Storybook                                  |
-| ------------ | ----------------------------------------------------- |
-| Game of Life | https://wintermuted.github.io/game-of-life/storybook/ |
-| Icon Builder | https://wintermuted.github.io/icon-builder/storybook/ |
-| Overworld    | https://wintermuted.github.io/overworld/storybook/    |
-
-References are configured in `.storybook/main.ts` and use stable production URLs,
-not temporary PR previews. All three production catalogs are published.
-Inventory is not included because its production Pages site does not yet serve
-a Storybook catalog.
+References use stable production URLs, not temporary PR previews. All three
+production catalogs are published. Inventory is not included because its
+production Pages site does not yet serve a Storybook catalog.
 
 Remote stories remain owned, built, and styled by their source projects. The local
-theme toolbar and decorators do not apply to them. External hosting must allow
-the story index to be fetched and the preview to be framed; an unavailable remote
-catalog does not prevent local component development.
+theme toolbar and decorators do not apply to them. An unavailable remote catalog
+does not prevent local component development.
+
+A composed catalog on another origin needs its host to allow the story index to be
+fetched and the preview to be framed. GitHub Pages sends
+`Access-Control-Allow-Origin: *` and no framing limits, so it needs no setup. Any
+other host must send:
+
+- `Access-Control-Allow-Origin: *`, or this Storybook's origin, on the catalog's
+  `index.json`, `metadata.json` and, if it serves one, `stories.json`, and on any
+  redirect from them. The build marks a reference as checked when its
+  `iframe.html` returns 200, and the browser then fetches these files without
+  credentials.
+- If the build can't reach `iframe.html`, the browser fetches them with
+  credentials, which needs `Access-Control-Allow-Origin` set to this Storybook's
+  exact origin, `Access-Control-Allow-Credentials: true` and `Vary: Origin`.
+- No `X-Frame-Options: DENY` or `SAMEORIGIN`, and no
+  `Content-Security-Policy: frame-ancestors` that excludes this Storybook, on
+  `iframe.html`.
 
 ## Foundations documentation
 
