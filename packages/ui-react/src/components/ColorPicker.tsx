@@ -13,6 +13,9 @@ import type { ColorPickerProps } from "../interfaces.js";
  *
  * The hex field's draft is internal unless `draftValue` and `onDraftChange` are given; throws an
  * `Error` if only one of them is.
+ *
+ * Hex codes read left to right in any page direction: each swatch's `title` wraps its value in
+ * U+2068 and U+2069, and the hex field is `dir="ltr"`.
  */
 export function ColorPicker({
   value,
@@ -111,7 +114,7 @@ export function ColorPicker({
                   style={{ backgroundColor: choice.value }}
                   aria-label={choice.label}
                   aria-pressed={value.toLowerCase() === choice.value.toLowerCase()}
-                  title={choice.value}
+                  title={`\u2068${choice.value}\u2069`}
                   disabled={disabled}
                   onClick={() => {
                     setDraft(choice.value);
@@ -145,6 +148,7 @@ export function ColorPicker({
             <input
               className="wm-color-hex-input"
               type="text"
+              dir="ltr"
               value={draft}
               disabled={disabled}
               aria-label={hexLabel}

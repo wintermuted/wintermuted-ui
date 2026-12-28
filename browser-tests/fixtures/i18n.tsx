@@ -8,6 +8,7 @@ import {
   CardBody,
   CardFooter,
   CardHeader,
+  ColorPicker,
   Dialog,
   FacetFilter,
   LanguageSelector,
@@ -79,6 +80,7 @@ function Example() {
   const [count, setCount] = useState(1234.5);
   const [language, setLanguage] = useState("es");
   const [facets, setFacets] = useState<string[]>([]);
+  const [color, setColor] = useState("#f97316");
   return (
     <div style={{ display: "grid", gap: "1rem", padding: "1rem" }}>
       <header className="wm-docs-topbar">
@@ -295,6 +297,29 @@ function Example() {
         </button>
       </div>
       <Spinner label={t("Loading projects")} />
+      {/* A hex code that starts with a letter, such as #f97316, draws as f97316# in a right-to-left
+        page unless it's isolated; one that starts with a digit doesn't move (#291). */}
+      <ColorPicker
+        value={color}
+        onSelect={(value) => setColor(value)}
+        onChange={setColor}
+        label={t("Highlight color")}
+        inputLabel={t("Custom color")}
+        hexLabel={t("Hex code")}
+        invalidLabel={t("Use six hexadecimal digits")}
+        groups={[
+          {
+            id: "brand",
+            label: t("Brand colors"),
+            choices: [
+              { value: "#f97316", label: t("Orange") },
+              { value: "#137333", label: t("Green") },
+              { value: "#c084fc", label: t("Violet") },
+              { value: "#e11d48", label: t("Rose") },
+            ],
+          },
+        ]}
+      />
       <p>
         <Button data-open-dialog onClick={() => setDialog(true)}>
           {t("Open sharing settings")}
