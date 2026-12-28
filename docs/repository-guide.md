@@ -542,7 +542,7 @@ Deployments consume built output, not copied source. Production replacements pre
 
 ### Moving the documentation
 
-`docs/documentation-url.json` sets the documentation's root URL once. The generated `llms.txt` and the published-consumer check read it. `node --test scripts/documentation-url.test.mjs` fails when a tracked file links to another documentation root, including through a badge's endpoint URL. It skips changelogs, ADRs and tests, which keep their history and example hosts.
+`scripts/documentation-url.json` sets the documentation's root URL once. The generated `llms.txt` and the published-consumer check read it. `node --test scripts/documentation-url.test.mjs` fails when a tracked file links to another documentation root, including through a badge's endpoint URL. It skips changelogs, ADRs and tests, which keep their history and example hosts.
 
 Once the new root serves the whole tree, including `releases/`, point every link at it:
 

@@ -73,7 +73,7 @@ test("moving the documentation rewrites its links and the setting, and nothing e
   const readme = (url) =>
     `[Showcase](${url}showcase/)\n![WCAG](https://img.shields.io/endpoint?url=${encoded(url)})\n`;
   const files = {
-    "docs/documentation-url.json": `${JSON.stringify({ url: documentationUrl }, null, 2)}\n`,
+    "scripts/documentation-url.json": `${JSON.stringify({ url: documentationUrl }, null, 2)}\n`,
     "README.md": readme(documentationUrl),
     "tests/fixtures/pins.json": `{ "index": "${documentationUrl}releases/index.json" }\n`,
     "packages/theme/CHANGELOG.md": `See ${documentationUrl}showcase/.\n`,
@@ -106,7 +106,7 @@ test("moving the documentation rewrites its links and the setting, and nothing e
     assert.equal(result(file), files[file], file);
   assert.throws(() => setDocumentationUrl("http://docs.example.test/", root), /https/);
   writeFileSync(
-    join(root, "docs/documentation-url.json"),
+    join(root, "scripts/documentation-url.json"),
     '{ "url": "https://docs.example.test/ui" }',
   );
   assert.throws(() => readDocumentationUrl(root), /ending in a slash/);

@@ -311,7 +311,7 @@ Each catalog records component package versions and the CSS package version. `ag
 
 ### If the documentation moves
 
-The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/`, is set once in `docs/documentation-url.json`. If it moves to another address:
+The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/`, is set once in `scripts/documentation-url.json`. If it moves to another address:
 
 - The new root serves the whole tree first: `showcase/`, `storybook/` and every sealed snapshot under `releases/`, with `releases/llms.txt` and `releases/index.json`. A snapshot keeps its path under `releases/`, so a pinned version is at the same place under the new root.
 - From the next release on, this repository's links, the package READMEs, the design-to-code skill and the generated `llms.txt` name the new root.

@@ -1,4 +1,4 @@
-// The published documentation's root URL, set once in docs/documentation-url.json. The showcase,
+// The published documentation's root URL, set once in scripts/documentation-url.json. The showcase,
 // Storybook and released snapshots live under it at showcase/, storybook/ and releases/. Generated
 // files and the published-consumer check read it from here; Markdown, which can't read a setting,
 // is checked against it and rewritten by `node scripts/documentation-url.mjs <new-url>`.
@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
-export const settingFile = "docs/documentation-url.json";
+export const settingFile = "scripts/documentation-url.json";
 
 // Paths that only the documentation deployment serves, after its root.
 const documentationPath =
