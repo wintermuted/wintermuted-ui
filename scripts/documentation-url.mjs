@@ -47,9 +47,9 @@ export function readDocumentationUrl(root = repositoryRoot) {
 
 export const documentationUrl = readDocumentationUrl();
 
-// Tracked text files that can link to the documentation. Changelogs and ADRs are history, and
-// tests use example hosts, so they're left as they are.
-export function documentationFiles(root = repositoryRoot) {
+// Tracked text files that a move rewrites: every link to the old root, as written. Changelogs and
+// ADRs are history, so they keep the address they were written with.
+export function movableFiles(root = repositoryRoot) {
   return execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
     .split("\0")
     .filter((file) => /\.(md|html|mjs|js|cjs|ts|tsx|json|ya?ml|txt)$/.test(file))
@@ -58,11 +58,19 @@ export function documentationFiles(root = repositoryRoot) {
         file !== settingFile &&
         file !== "package-lock.json" &&
         !/(^|\/)CHANGELOG\.md$/.test(file) &&
-        !file.startsWith("docs/adr/") &&
-        !file.startsWith("browser-tests/") &&
-        !(file.startsWith("tests/") && !file.startsWith("tests/fixtures/")) &&
-        !/\.test\.[cm]?[jt]sx?$/.test(file),
+        !file.startsWith("docs/adr/"),
     );
+}
+
+// The movable files whose documentation links must all use the setting. Tests are left out: they
+// also link to example hosts and preview paths, which aren't the documentation's root.
+export function documentationFiles(root = repositoryRoot) {
+  return movableFiles(root).filter(
+    (file) =>
+      !file.startsWith("browser-tests/") &&
+      !(file.startsWith("tests/") && !file.startsWith("tests/fixtures/")) &&
+      !/\.test\.[cm]?[jt]sx?$/.test(file),
+  );
 }
 
 // The documentation roots that a text links to, including through shields.io endpoint badges.
@@ -102,7 +110,7 @@ export function setDocumentationUrl(value, root = repositoryRoot) {
   const to = directoryUrl(value);
   const from = readDocumentationUrl(root);
   const changed = [];
-  for (const file of documentationFiles(root)) {
+  for (const file of movableFiles(root)) {
     const path = join(root, file);
     const text = readFileSync(path, "utf8");
     const moved = moveDocumentationUrl(text, from, to);

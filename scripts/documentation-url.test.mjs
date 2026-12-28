@@ -66,19 +66,21 @@ test("documentation roots are found in links and badge endpoints, not on other h
   assert.deepEqual([...documentationRoots(badge)], [moved]);
 });
 
-test("moving the documentation rewrites its links and the setting, and nothing else", (t) => {
+test("moving the documentation rewrites its links, tests and the setting, and nothing else", (t) => {
   const root = mkdtempSync(join(tmpdir(), "documentation-url-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const encoded = (url) => encodeURIComponent(`${url}badges/accessibility.json`);
   const readme = (url) =>
     `[Showcase](${url}showcase/)\n![WCAG](https://img.shields.io/endpoint?url=${encoded(url)})\n`;
+  const assertion = (url) =>
+    `assert.equal(canonical, "${url}showcase/");\nnew URL(link, "https://example.com/showcase/");\n`;
   const files = {
     "scripts/documentation-url.json": `${JSON.stringify({ url: documentationUrl }, null, 2)}\n`,
     "README.md": readme(documentationUrl),
     "tests/fixtures/pins.json": `{ "index": "${documentationUrl}releases/index.json" }\n`,
+    "tests/links.test.js": assertion(documentationUrl),
     "packages/theme/CHANGELOG.md": `See ${documentationUrl}showcase/.\n`,
     "docs/adr/0001-record.md": `See ${documentationUrl}showcase/.\n`,
-    "tests/links.test.js": `const url = "${documentationUrl}showcase/";\n`,
     "untracked.md": `See ${documentationUrl}showcase/.\n`,
   };
   for (const [file, text] of Object.entries(files)) {
@@ -92,17 +94,15 @@ test("moving the documentation rewrites its links and the setting, and nothing e
   assert.deepEqual(setDocumentationUrl(moved.slice(0, -1), root).sort(), [
     "README.md",
     "tests/fixtures/pins.json",
+    "tests/links.test.js",
   ]);
   const result = (file) => readFileSync(join(root, file), "utf8");
   assert.equal(result("README.md"), readme(moved));
   assert.equal(result("tests/fixtures/pins.json"), `{ "index": "${moved}releases/index.json" }\n`);
+  // Tests that expect the production URL move with it; their example hosts stay.
+  assert.equal(result("tests/links.test.js"), assertion(moved));
   assert.equal(readDocumentationUrl(root), moved);
-  for (const file of [
-    "packages/theme/CHANGELOG.md",
-    "docs/adr/0001-record.md",
-    "tests/links.test.js",
-    "untracked.md",
-  ])
+  for (const file of ["packages/theme/CHANGELOG.md", "docs/adr/0001-record.md", "untracked.md"])
     assert.equal(result(file), files[file], file);
   assert.throws(() => setDocumentationUrl("http://docs.example.test/", root), /https/);
   writeFileSync(

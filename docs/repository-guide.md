@@ -542,7 +542,7 @@ Deployments consume built output, not copied source. Production replacements pre
 
 ### Moving the documentation
 
-`scripts/documentation-url.json` sets the documentation's root URL once. The generated `llms.txt` and the published-consumer check read it. `node --test scripts/documentation-url.test.mjs` fails when a tracked file links to another documentation root, including through a badge's endpoint URL. It skips changelogs, ADRs and tests, which keep their history and example hosts.
+`scripts/documentation-url.json` sets the documentation's root URL once. The generated `llms.txt` and the published-consumer check read it. `node --test scripts/documentation-url.test.mjs` fails when a tracked file links to another documentation root, including through a badge's endpoint URL. It doesn't check changelogs and ADRs, which keep their history, or tests, which also use example hosts.
 
 Once the new root serves the whole tree, including `releases/`, point every link at it:
 
@@ -550,7 +550,7 @@ Once the new root serves the whole tree, including `releases/`, point every link
 node scripts/documentation-url.mjs https://docs.example.test/
 ```
 
-The script rewrites each link to the old root, as written and percent-encoded, then the setting, and lists the files it changed. Commit them; the next releases publish READMEs, the skill and `llms.txt` with the new links. Set the new host's deploy settings separately. The [agent usage guide](agent-usage.md#if-the-documentation-moves) covers what stays at the old address and for how long.
+The script rewrites each link to the old root, as written and percent-encoded, in every tracked file except changelogs and ADRs, including tests that expect the production URL. Then it updates the setting and lists the files it changed. Commit them; the next releases publish READMEs, the skill and `llms.txt` with the new links. Set the new host's deploy settings separately. The [agent usage guide](agent-usage.md#if-the-documentation-moves) covers what stays at the old address and for how long.
 
 ## Nx Release
 
