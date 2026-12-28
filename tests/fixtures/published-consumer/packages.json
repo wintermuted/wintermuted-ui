@@ -1,6 +1,5 @@
 {
   "registry": "https://registry.npmjs.org",
-  "documentationIndex": "https://wintermuted.github.io/wintermuted-ui/releases/index.json",
   "packages": {
     "@wintermuted/ui-theme": {
       "version": "2.2.1",

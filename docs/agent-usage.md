@@ -308,3 +308,13 @@ Share the [production index](https://wintermuted.github.io/wintermuted-ui/showca
 For installed packages, prefer the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
 
 Each catalog records component package versions and the CSS package version. `agent-docs/documentation.json` distinguishes `source` deployments from sealed `release` snapshots, recording the actual source commit and, for releases, verified npm checksums. Source manifest versions alone do not prove publication. No matching snapshot means guidance for that combination has not been archived; inspect the installed declarations/exports rather than claim latest docs match. Historical archives without sealed evidence are not backfilled. Snapshot component catalogs link to pinned Storybook source because live Storybook is not version-archived.
+
+### If the documentation moves
+
+The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/`, is set once in `docs/documentation-url.json`. If it moves to another address:
+
+- The new root serves the whole tree first: `showcase/`, `storybook/` and every sealed snapshot under `releases/`, with `releases/llms.txt` and `releases/index.json`. A snapshot keeps its path under `releases/`, so a pinned version is at the same place under the new root.
+- From the next release on, this repository's links, the package READMEs, the design-to-code skill and the generated `llms.txt` name the new root.
+- The old root shows a notice that the documentation moved, with a link to the new root, at every old address, including the showcase and Storybook. It doesn't redirect by itself.
+- The old `releases/` tree, including `releases/llms.txt` and `releases/index.json`, stays unchanged for 12 months after the move, so agents and checks pinned to the old index still find their snapshots. Then the notice replaces it too.
+- Package READMEs already published to npm can't change, so they keep linking to the old root and reach the notice. Use the new root's `releases/llms.txt` for those versions too.
