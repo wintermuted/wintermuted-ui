@@ -1,4 +1,20 @@
+import { readFileSync } from "node:fs";
 import type { StorybookConfig } from "@storybook/react-vite";
+
+/** An app that the showcase links to, with its Storybook directory when it publishes one. */
+type App = { title: string; url: string; storybook?: string };
+
+// Each app's URL is set once in the showcase's apps.json, which also feeds the showcase's links.
+const apps: Record<string, App> = JSON.parse(
+  readFileSync(new URL("../../showcase/src/apps.json", import.meta.url), "utf8"),
+);
+const refs = Object.fromEntries(
+  Object.entries(apps).flatMap(([id, app]) =>
+    app.storybook
+      ? [[id, { title: app.title, url: new URL(app.storybook, app.url).href }] as const]
+      : [],
+  ),
+);
 
 const config: StorybookConfig = {
   framework: "@storybook/react-vite",
@@ -11,20 +27,7 @@ const config: StorybookConfig = {
     "../src/integrations/**/*.stories.tsx",
   ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
-  refs: {
-    "game-of-life": {
-      title: "Game of Life",
-      url: "https://wintermuted.github.io/game-of-life/storybook/",
-    },
-    "icon-builder": {
-      title: "Icon Builder",
-      url: "https://wintermuted.github.io/icon-builder/storybook/",
-    },
-    overworld: {
-      title: "Overworld",
-      url: "https://wintermuted.github.io/overworld/storybook/",
-    },
-  },
+  refs,
   typescript: { reactDocgen: "react-docgen" },
   core: { disableTelemetry: true },
   viteFinal(config) {

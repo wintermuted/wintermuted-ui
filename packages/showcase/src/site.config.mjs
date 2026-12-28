@@ -1,4 +1,5 @@
 import { referenceGuidance } from "./templates/component-catalog-data.mjs";
+import { deploymentUrl } from "./templates/hosting.mjs";
 
 const examplesNavigation = [
   {
@@ -27,12 +28,15 @@ const referencePages = Object.entries(referenceGuidance).map(([name, reference])
   profile: "icons",
   themeOwner: reference.example === "ThemeExample" ? "react" : "classic",
 }));
+// The showcase's published URL comes only from the SITE_URL deploy setting. The default build has
+// none, works at any path because its links are relative, and omits canonical and og:url tags.
+const deployment = deploymentUrl();
 
 export const site = {
   title: "Wintermuted UI Library Docs",
   brand: "Wintermuted UI",
   repository: "wintermuted/wintermuted-ui",
-  url: "https://wintermuted.github.io/wintermuted-ui/showcase/",
+  ...(deployment ? { url: new URL("showcase/", deployment).href } : {}),
   themeStorageKey: "wm-showcase-theme",
   pages: [
     {

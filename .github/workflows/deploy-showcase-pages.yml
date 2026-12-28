@@ -141,19 +141,21 @@ jobs:
           name: react-unit-coverage
           path: coverage
           if-no-files-found: error
+      - name: Configure Pages
+        id: pages
+        if: steps.source.outputs.proceed != 'false'
+        uses: actions/configure-pages@v5
       - run: npm run showcase:build
         if: steps.source.outputs.proceed != 'false'
+        # Canonical and og:url tags name the deployed site; Pages reports its URL.
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: npm run storybook:build
         if: steps.source.outputs.proceed != 'false'
       - run: npm run test:showcase-output
         if: steps.source.outputs.proceed != 'false'
       - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs scripts/showcase-axe-badge.test.mjs
         if: steps.source.outputs.proceed != 'false'
-
-      - name: Configure Pages
-        id: pages
-        if: steps.source.outputs.proceed != 'false'
-        uses: actions/configure-pages@v5
 
       - name: Configure git identity
         if: steps.source.outputs.proceed != 'false'
@@ -211,6 +213,7 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Upload Pages artifact
         if: steps.source.outputs.proceed != 'false'

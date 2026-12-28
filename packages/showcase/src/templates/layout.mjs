@@ -9,6 +9,7 @@ import {
   fontStackPattern,
 } from "../examples/theme-fonts.js";
 import { designTokenFiles } from "../../../../scripts/export-design-tokens.mjs";
+import { resolveHostedUrls } from "./hosting.mjs";
 
 const profiles = {
   docs: { fonts: true, prism: true, icons: true, favicon: true, runtime: true },
@@ -85,7 +86,6 @@ export function validateSite(site, sourceFiles) {
     if (page.description !== undefined) {
       if (typeof page.description !== "string" || !page.description.trim())
         fail(`Empty description for ${page.file}`);
-      if (!site.url) fail(`Described page requires a site url for its link preview: ${page.file}`);
     }
     pages.set(page.file, page);
   }
@@ -182,24 +182,28 @@ function pageTitle(site, page) {
   return page.title ?? `${page.label} | ${site.title}`;
 }
 
-// Described pages declare their published URL as canonical, including from PR previews and release snapshots.
+// Described pages declare their published URL as canonical, including from PR previews and release
+// snapshots. Without a site URL they still describe themselves, but name no absolute URL.
 function renderLinkPreview(site, page) {
   if (!page.description) return "";
   const title = escapeHtml(pageTitle(site, page));
   const description = escapeHtml(page.description);
-  const url = escapeHtml(new URL(page.file === "index.html" ? "" : page.file, site.url).href);
+  const url =
+    site.url && escapeHtml(new URL(page.file === "index.html" ? "" : page.file, site.url).href);
   return [
     `<meta name="description" content="${description}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    url && `<link rel="canonical" href="${url}" />`,
     '<meta property="og:type" content="website" />',
     `<meta property="og:site_name" content="${escapeHtml(site.brand)}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:url" content="${url}" />`,
+    url && `<meta property="og:url" content="${url}" />`,
     '<meta name="twitter:card" content="summary" />',
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
-  ].join("\n    ");
+  ]
+    .filter(Boolean)
+    .join("\n    ");
 }
 
 // The Pages deployment root links visitors to the showcase homepage and previews exactly like it when shared.
@@ -583,6 +587,7 @@ export function renderPage(html, file, site) {
       fail(`${file} requires exactly one docs main for breadcrumbs; found ${mainCount}`);
   }
   if (/<!--\s*site:/.test(html)) fail(`Unknown or unsupported template slot in ${file}`);
+  html = resolveHostedUrls(html, site, file);
   if (docs) {
     const dom = new JSDOM(html, { includeNodeLocations: true });
     try {
