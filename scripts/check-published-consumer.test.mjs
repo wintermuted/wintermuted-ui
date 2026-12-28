@@ -16,6 +16,7 @@ import { test } from "node:test";
 import {
   matchingRelease,
   preparePublishedJavaScript,
+  releaseSnapshotUrl,
   runPublishedCompiler,
   verifyInstalledOrigin,
   verifyPackageBytes,
@@ -112,6 +113,27 @@ test("release lookup requires the exact independent installed combination and se
     assert.equal(matchingRelease({ schemaVersion: 1, snapshots: [mismatch] }, pins.packages), null);
   }
   assert.equal(matchingRelease({ schemaVersion: 1, snapshots: [] }, pins.packages), null);
+});
+
+test("sealed snapshots sit beside the release index, at a domain root or under a path", () => {
+  for (const index of [
+    "https://docs.example.test/releases/index.json",
+    "https://docs.example.test/ui/releases/index.json",
+  ]) {
+    const releases = new URL("./", index).href;
+    assert.equal(
+      releaseSnapshotUrl(index, "showcase-1.2.3/showcase/llms.txt").href,
+      `${releases}showcase-1.2.3/showcase/llms.txt`,
+    );
+    for (const path of [
+      "../showcase-1.2.3/showcase/llms.txt",
+      "https://elsewhere.example.test/releases/showcase-1.2.3/showcase/llms.txt",
+      "showcase-1.2.3/showcase/../../../llms.txt",
+      "showcase-latest/showcase/llms.txt",
+      "showcase-1.2.3/showcase/index.html",
+    ])
+      assert.throws(() => releaseSnapshotUrl(index, path), assert.AssertionError, path);
+  }
 });
 
 test("published archive verification rejects changed bytes instead of substituting source", () => {

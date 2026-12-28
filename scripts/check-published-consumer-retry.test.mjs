@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { retryingFetch } from "./check-published-consumer.mjs";
+import { documentationIndex as url, retryingFetch } from "./check-published-consumer.mjs";
 import { inspectPublication } from "./release-publication.mjs";
-
-const url = "https://wintermuted.github.io/wintermuted-ui/releases/index.json";
 
 // Answers each request with the next scripted reply: a status code, a Response or an error to throw.
 function scripted(replies) {

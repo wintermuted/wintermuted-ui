@@ -540,6 +540,18 @@ Production documentation remains at [Showcase](https://wintermuted.github.io/win
 
 Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. A new push to a pull request cancels that pull request's older deployment run. Every other deployment run has a concurrency group of its own, so it's never cancelled, whether it's running or still waiting. The deployment job and the cleanup workflow also share the `pages` concurrency group, whose `queue: max` keeps pending cleanup runs from being replaced by newer runs (up to GitHub's 100-pending-run limit). The deployment job holds that group from staging `gh-pages` until the site is live, so no other run can publish in between. Production always builds `main`'s current commit, not the commit that triggered the run, so runs that finish waiting out of order can't publish older content. A deploy after CI skips itself when `main` has moved past the commit CI scanned, or when that CI run has a later attempt, because the newer run deploys instead. Release commits on top of the scanned commit don't count as moving past it, so CI's deploy still publishes a release that Auto Release pushed before CI finished. A release commit has Nx Release's `chore(release): publish` subject and one parent, and changes only `package.json`, `package-lock.json` and `CHANGELOG.md` files; a commit with that subject that changes anything else needs its own scan. Deploys after Auto Release or by hand publish the badge of the newest finished, uncancelled CI push run that scanned the commit they build or, for a release commit, which gets no CI run of its own, the commit it was released from. With no such run, for example while `main`'s CI is still running, the deploy skips with a notice and the published site and badge stay until `main`'s CI run deploys. A missing or malformed badge from the chosen run publishes as `failing · no scans ran`. Previews never change the root badge. Cleanup republishes an existing Pages tree even if no preview needs removing, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
 
+### Moving the documentation
+
+`scripts/documentation-url.json` sets the documentation's root URL once. The generated `llms.txt` and the published-consumer check read it. `node --test scripts/documentation-url.test.mjs` fails when a tracked file links to another documentation root, including through a badge's endpoint URL. It doesn't check changelogs and ADRs, which keep their history, or tests, which also use example hosts.
+
+Once the new root serves the whole tree, including `releases/`, point every link at it:
+
+```sh
+node scripts/documentation-url.mjs https://docs.example.test/
+```
+
+The script rewrites each link to the old root, as written and percent-encoded, in every tracked file except changelogs and ADRs, including tests that expect the production URL. Then it updates the setting and lists the files it changed. Commit them; the next releases publish READMEs, the skill and `llms.txt` with the new links. Set the new host's deploy settings separately. The [agent usage guide](agent-usage.md#if-the-documentation-moves) covers what stays at the old address and for how long.
+
 ## Nx Release
 
 See the [release runbook](releases.md) for the full workflow, authentication boundaries, first-publication checklist, and failure-stage recovery.

@@ -10,6 +10,10 @@ import { listenTestServer } from "./vite-test-server.mjs";
 import { chromium } from "playwright";
 import { inspectPublication } from "./release-publication.mjs";
 import { exportDesignSkill } from "./export-design-skill.mjs";
+import { documentationUrl } from "./documentation-url.mjs";
+
+// The released documentation's combination index, under the documentation URL setting.
+export const documentationIndex = new URL("releases/index.json", documentationUrl).href;
 
 const require = createRequire(import.meta.url);
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -24,6 +28,16 @@ export async function waitForFiniteAnimations() {
     .filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
   // CSS transitions can be cancelled by theme/state changes; cancellation also settles the wait.
   await Promise.allSettled(finite.map((animation) => animation.finished));
+}
+
+// The llms.txt of a sealed snapshot that the combination index lists, which must be a
+// releases/showcase-X.Y.Z/showcase/ directory beside the index wherever the documentation lives.
+export function releaseSnapshotUrl(index, path) {
+  const releases = new URL("./", index).href;
+  const url = new URL(path, index);
+  assert.ok(url.href.startsWith(releases), `Snapshot is outside ${releases}: ${url.href}`);
+  assert.match(url.href.slice(releases.length), /^showcase-\d+\.\d+\.\d+\/showcase\/llms\.txt$/);
+  return url;
 }
 
 export function matchingRelease(index, packages) {
@@ -126,15 +140,10 @@ export async function checkPublishedConsumer({
   );
   const dependencies = { ...pins.peers };
   const origins = {};
-  const snapshot = matchingRelease(await json(pins.documentationIndex), pins.packages);
-  let documentation = { status: "no-verified-match", index: pins.documentationIndex };
+  const snapshot = matchingRelease(await json(documentationIndex), pins.packages);
+  let documentation = { status: "no-verified-match", index: documentationIndex };
   if (snapshot) {
-    const indexUrl = new URL(snapshot.path, pins.documentationIndex);
-    assert.equal(indexUrl.origin, new URL(pins.documentationIndex).origin);
-    assert.match(
-      indexUrl.pathname,
-      /^\/wintermuted-ui\/releases\/showcase-\d+\.\d+\.\d+\/showcase\/llms\.txt$/,
-    );
+    const indexUrl = releaseSnapshotUrl(documentationIndex, snapshot.path);
     const identity = await json(new URL("agent-docs/documentation.json", indexUrl));
     const { path, releaseUrl, archiveUrl, ...expectedIdentity } = snapshot;
     assert.deepEqual(identity, expectedIdentity, "Snapshot identity differs from sealed index");

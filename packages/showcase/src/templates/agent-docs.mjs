@@ -7,6 +7,7 @@ import { cssImportsMarkdown } from "./css-imports.mjs";
 import { documentationIdentity } from "./documentation-identity.mjs";
 import { referenceMarkdown, referenceSections } from "./component-reference.mjs";
 import { pageTemplates } from "../examples/page-templates/catalog.mjs";
+import { documentationUrl } from "../../../../scripts/documentation-url.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const repositoryUrl = "https://github.com/wintermuted/wintermuted-ui/blob/main/";
@@ -346,7 +347,7 @@ ${Object.entries(identity.packages)
 
 [Machine-readable identity](./agent-docs/documentation.json) records the complete independently versioned combination${identity.kind === "release" ? " and verified npm content checksums" : "; manifest versions are not npm publication evidence"}.
 
-[Released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt) lists preserved snapshots. Match every installed Wintermuted package version, not just the showcase version; if no exact combination exists, do not substitute latest documentation as a version match.
+[Released documentation index](${new URL("releases/llms.txt", documentationUrl).href}) lists preserved snapshots. Match every installed Wintermuted package version, not just the showcase version; if no exact combination exists, do not substitute latest documentation as a version match.
 
 ## Guides
 
