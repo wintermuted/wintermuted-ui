@@ -8,11 +8,11 @@ on:
     workflows: ["Pull Request Closed"]
     types: [completed]
   workflow_dispatch:
-    inputs:
-      pr_number:
-        description: Closed pull request whose documentation preview should be removed
-        required: true
-        type: string
+  # Some closures never produce a completed relay run: GitHub doesn't run
+  # pull_request workflows for a pull request with merge conflicts, and a run
+  # that needs approval doesn't complete until someone approves it.
+  schedule:
+    - cron: "23 6 * * *"
 
 permissions: {}
 
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   cleanup:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.event_name == 'schedule' || (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -32,50 +32,43 @@ jobs:
       ready: ${{ steps.remove.outputs.ready }}
       artifact_name: ${{ format('github-pages-{0}', github.run_attempt) }}
     steps:
-      - name: Verify closed pull request
-        id: validate
+      - name: List open pull requests
+        id: open
         uses: actions/github-script@v7
         with:
           script: |
-            const relay = context.eventName === 'workflow_run' ? context.payload.workflow_run : undefined;
-            const input = relay
-              ? /^Pull request #(\S+) closed$/.exec(relay.display_title ?? '')?.[1] ?? ''
-              : context.payload.inputs.pr_number;
-            const number = Number(input);
-            if (!/^[1-9]\d*$/.test(input) || !Number.isSafeInteger(number)) {
-              throw new Error('pr_number must be a positive safe integer');
-            }
-            const { data: pull } = await github.rest.pulls.get({
+            // Every run keeps only open pull requests' previews, so it doesn't
+            // matter which closure triggered it or whether one was missed.
+            const pulls = await github.paginate(github.rest.pulls.list, {
               ...context.repo,
-              pull_number: number,
+              state: 'open',
+              per_page: 100,
             });
-            if (pull.state !== 'closed') {
-              core.info(`PR #${number} is open; leaving its preview untouched.`);
-              return;
+            const numbers = pulls.map((pull) => pull.number);
+            if (!numbers.every((number) => Number.isSafeInteger(number) && number > 0)) {
+              throw new Error('The pull request API returned an invalid number');
             }
-            // The relay's run name is untrusted; GitHub sets its head commit and repository.
-            if (relay && (pull.head.sha !== relay.head_sha || pull.head.repo?.full_name !== relay.head_repository?.full_name)) {
-              throw new Error(`Relay run for ${relay.head_sha} does not match the head of PR #${number}`);
-            }
-            core.setOutput('pr_number', String(number));
+            core.info(
+              numbers.length
+                ? `Keeping previews for open PRs ${numbers.map((number) => `#${number}`).join(', ')}.`
+                : 'No pull requests are open.',
+            );
+            core.setOutput('numbers', numbers.join(' '));
 
       - name: Checkout
-        if: steps.validate.outputs.pr_number != ''
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Configure git identity
-        if: steps.validate.outputs.pr_number != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Remove preview directory from gh-pages
+      - name: Remove previews for closed pull requests from gh-pages
         id: remove
-        if: steps.validate.outputs.pr_number != ''
         env:
-          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
+          OPEN_PRS: ${{ steps.open.outputs.numbers }}
         run: |
           if ! git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
             echo "gh-pages does not exist; nothing to clean."
@@ -85,14 +78,37 @@ jobs:
           git fetch origin gh-pages
           git worktree add --detach ./gh-pages-out FETCH_HEAD
 
-          preview_dir="gh-pages-out/previews/pr-${PR_NUMBER}"
-          rm -rf "$preview_dir"
+          closed=()
+          for preview in gh-pages-out/previews/pr-*; do
+            if [ -L "$preview" ] || [ ! -d "$preview" ]; then
+              continue
+            fi
+            number="${preview##*/pr-}"
+            case "$number" in
+              "" | 0* | *[!0-9]*)
+                echo "Leaving unexpected preview directory ${preview#gh-pages-out/}"
+                continue
+                ;;
+            esac
+            case " ${OPEN_PRS} " in
+              *" ${number} "*) continue ;;
+            esac
+            rm -rf "$preview"
+            closed+=("$number")
+          done
 
           cd gh-pages-out
           git add -A
           if ! git diff --staged --quiet; then
-            git commit -m "Cleanup preview for PR #${PR_NUMBER}"
+            list=""
+            for number in $(printf '%s\n' "${closed[@]}" | sort -n); do
+              list+="${list:+ }#${number}"
+            done
+            echo "Removing previews for closed PRs ${list}"
+            git commit -m "Remove previews for closed PRs ${list}"
             git push origin HEAD:refs/heads/gh-pages
+          else
+            echo "No previews for closed PRs remain."
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
 

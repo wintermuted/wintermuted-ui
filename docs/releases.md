@@ -250,15 +250,16 @@ workflow fix is on `main`. Do not rerun an old `pull_request` cleanup run:
 its PR ref remains disallowed by the protected `github-pages` environment.
 Runs that ended in `startup_failure` from the retired `pull_request_target`
 trigger cannot be rerun either.
-Dispatch cleanup on `main` with the closed PR number instead:
+Dispatch cleanup on `main` instead, or wait for its daily scheduled run:
 
 ```powershell
-gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui --ref main -f pr_number=69
+gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui --ref main
 ```
 
-Cleanup rechecks that the PR is closed and republishes the current `gh-pages`
-tree even if its preview is already absent. It preserves production, release
-archives, and other previews, and shares the Pages deployment queue. If the
+Cleanup removes the preview of every PR that isn't open and republishes the
+current `gh-pages` tree even if no preview needed removing. It preserves
+production, release archives, and open PRs' previews, and shares the Pages
+deployment queue. If the
 preview already returns 404 and production is healthy, no immediate redeployment
 is required solely to remove it; historical failed runs remain historical.
 
