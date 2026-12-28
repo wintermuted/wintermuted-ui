@@ -202,7 +202,8 @@ function renderLinkPreview(site, page) {
   ].join("\n    ");
 }
 
-// The Pages deployment root sends visitors to the showcase homepage and previews exactly like it when shared.
+// The Pages deployment root links visitors to the showcase homepage and previews exactly like it when shared.
+// It doesn't redirect: an instant meta refresh is a pattern phishing pages use and filters can count against.
 export function renderPagesRoot(site) {
   const home = validateSite(site).get("index.html");
   if (!home?.description) fail("The Pages root requires a described index.html");
@@ -214,7 +215,6 @@ export function renderPagesRoot(site) {
     <meta name="color-scheme" content="light dark" />
     <title>${escapeHtml(pageTitle(site, home))}</title>
     ${renderLinkPreview(site, home)}
-    <meta http-equiv="refresh" content="0; url=./showcase/" />
     <link rel="icon" type="image/png" sizes="32x32" href="./showcase/logo.png" />
     <style>body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }</style>
   </head>
