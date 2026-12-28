@@ -1,1 +1,0 @@
-import{a as e,d as t,i as n,l as r,n as i}from"./Button-CkE1innx.js";var a=t(r(),1),o=i(),s=(0,a.forwardRef)(function({className:t,...n},r){return(0,o.jsx)(`input`,{...n,ref:r,type:`checkbox`,className:e(`wm-checkbox`,t)})}),c=n(`select`,`wm-select`);export{s as n,c as t};

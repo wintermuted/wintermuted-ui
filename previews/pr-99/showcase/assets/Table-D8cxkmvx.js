@@ -1,1 +1,0 @@
-import{a as e,d as t,l as n,n as r}from"./Button-CkE1innx.js";var i=t(n(),1),a=r(),o=(0,i.forwardRef)(function({responsive:t=!1,className:n,...r},i){let o=(0,a.jsx)(`table`,{...r,ref:i,className:e(`wm-table`,n)});return t?(0,a.jsx)(`div`,{className:`wm-table-responsive`,tabIndex:0,role:`region`,"aria-label":r[`aria-label`]||`Scrollable table`,children:o}):o});export{o as t};
