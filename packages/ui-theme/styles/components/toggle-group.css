@@ -60,7 +60,9 @@
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
   white-space: nowrap;
 }
 
@@ -181,7 +183,11 @@
 }
 
 @media (forced-colors: active) {
-  .wm-toggle-group-btn:is(.wm-toggle-group-btn-active, [aria-pressed="true"], [data-active="true"]) {
+  .wm-toggle-group-btn:is(
+    .wm-toggle-group-btn-active,
+    [aria-pressed="true"],
+    [data-active="true"]
+  ) {
     outline: 2px solid Highlight;
     outline-offset: -5px;
     font-weight: 700;

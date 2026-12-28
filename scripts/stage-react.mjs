@@ -16,10 +16,15 @@ mkdirSync(target, { recursive: true });
 const require = createRequire(import.meta.url);
 const typescriptManifest = require.resolve("typescript/package.json");
 const typescriptBin = JSON.parse(readFileSync(typescriptManifest, "utf8")).bin.tsc;
-execFileSync(process.execPath, [
-  resolve(dirname(typescriptManifest), typescriptBin),
-  "--project", fileURLToPath(new URL("tsconfig.json", source)),
-], { stdio: "inherit" });
+execFileSync(
+  process.execPath,
+  [
+    resolve(dirname(typescriptManifest), typescriptBin),
+    "--project",
+    fileURLToPath(new URL("tsconfig.json", source)),
+  ],
+  { stdio: "inherit" },
+);
 for (const file of ["README.md", "AGENTS.md", "LICENSE"]) {
   cpSync(new URL(file, source), new URL(file, target), { recursive: true });
 }
@@ -30,14 +35,23 @@ if (Object.keys(manifest.scripts).length === 0) delete manifest.scripts;
 const compiled = (path, types = false) => path.replace(/\.tsx?$/, types ? ".d.ts" : ".js");
 manifest.main = compiled(manifest.main);
 manifest.types = compiled(manifest.types, true);
-manifest.exports = Object.fromEntries(Object.entries(manifest.exports).map(([name, targets]) => [
-  name, { types: compiled(targets.types, true), default: compiled(targets.default) },
-]));
+manifest.exports = Object.fromEntries(
+  Object.entries(manifest.exports).map(([name, targets]) => [
+    name,
+    { types: compiled(targets.types, true), default: compiled(targets.default) },
+  ]),
+);
 if (manifest.typesVersions) {
-  manifest.typesVersions = Object.fromEntries(Object.entries(manifest.typesVersions).map(([range, paths]) => [
-    range, Object.fromEntries(Object.entries(paths).map(([name, targets]) => [
-      name, targets.map(path => compiled(path, true)),
-    ])),
-  ]));
+  manifest.typesVersions = Object.fromEntries(
+    Object.entries(manifest.typesVersions).map(([range, paths]) => [
+      range,
+      Object.fromEntries(
+        Object.entries(paths).map(([name, targets]) => [
+          name,
+          targets.map((path) => compiled(path, true)),
+        ]),
+      ),
+    ]),
+  );
 }
 writeFileSync(new URL("package.json", target), `${JSON.stringify(manifest, null, 2)}\n`);

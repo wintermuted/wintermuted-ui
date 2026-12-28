@@ -81,25 +81,25 @@ Each record's `Date` is its recording date. Retrospective records also list
 dated `Implementation evidence` from local Git history; those dates are not
 inferred approval dates.
 
-| ADR | Title | Status |
-| --- | --- | --- |
-| [0001](0001-record-architecture-decisions.md) | Record significant architecture decisions in the repository | Accepted |
-| [0002](0002-nx-workspaces-and-independent-releases.md) | Use Nx, npm workspaces, and independent releases | Accepted |
-| [0003](0003-framework-independent-css-theme.md) | Keep the CSS theme independent of React | Accepted |
-| [0004](0004-canonical-typescript-and-compiled-react-packages.md) | Author canonical TypeScript and publish compiled React artifacts | Accepted |
-| [0005](0005-standalone-react-select-adapter.md) | Isolate react-select in a standalone adapter | Accepted |
-| [0006](0006-complementary-showcase-and-storybook.md) | Keep the static showcase and interactive Storybook complementary | Accepted |
-| [0007](0007-verified-publication-and-source-preserving-recovery.md) | Verify publication and preserve source identity during recovery | Accepted |
-| [0008](0008-layered-accessibility-and-visual-validation.md) | Layer static, behavioral, browser, accessibility, and visual checks | Accepted |
-| [0009](0009-generated-and-versioned-agent-documentation.md) | Generate agent documentation and preserve verified release snapshots | Accepted |
-| [0010](0010-css-authoritative-design-token-exports.md) | Generate one-way design-token exports from canonical CSS | Accepted |
-| [0011](0011-portable-skill-and-isolated-published-consumers.md) | Distribute a portable skill and verify isolated published consumers | Accepted |
-| [0012](0012-reviewable-public-api-change-reports.md) | Reviewable public API change reports | Proposed |
-| [0013](0013-framework-neutral-runtime-adapters.md) | Isolate framework-neutral third-party runtime adapters | Proposed |
-| [0014](0014-optional-react-runtime-transports.md) | Optional React runtime packages with external and bundled ESM | Proposed |
-| [0015](0015-unified-component-reference-pilots.md) | Generate unified component references from the existing catalog | Proposed |
-| [0016](0016-integrated-component-documentation.md) | Include React contracts in the HTML/CSS component guides | Proposed |
-| [0017](0017-adopt-wintermuted-adr-standard.md) | Adopt the wintermuted ADR standard | Accepted |
-| [0018](0018-adopt-wintermuted-accessibility-standard.md) | Adopt the wintermuted accessibility standard | Accepted |
-| [0019](0019-library-neutral-internationalization-contract.md) | Keep the component packages free of an i18n library | Accepted |
-| [0020](0020-follow-dir-in-theme-css.md) | Follow dir with attribute selectors in theme CSS | Proposed |
+| ADR                                                                 | Title                                                                | Status   |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- |
+| [0001](0001-record-architecture-decisions.md)                       | Record significant architecture decisions in the repository          | Accepted |
+| [0002](0002-nx-workspaces-and-independent-releases.md)              | Use Nx, npm workspaces, and independent releases                     | Accepted |
+| [0003](0003-framework-independent-css-theme.md)                     | Keep the CSS theme independent of React                              | Accepted |
+| [0004](0004-canonical-typescript-and-compiled-react-packages.md)    | Author canonical TypeScript and publish compiled React artifacts     | Accepted |
+| [0005](0005-standalone-react-select-adapter.md)                     | Isolate react-select in a standalone adapter                         | Accepted |
+| [0006](0006-complementary-showcase-and-storybook.md)                | Keep the static showcase and interactive Storybook complementary     | Accepted |
+| [0007](0007-verified-publication-and-source-preserving-recovery.md) | Verify publication and preserve source identity during recovery      | Accepted |
+| [0008](0008-layered-accessibility-and-visual-validation.md)         | Layer static, behavioral, browser, accessibility, and visual checks  | Accepted |
+| [0009](0009-generated-and-versioned-agent-documentation.md)         | Generate agent documentation and preserve verified release snapshots | Accepted |
+| [0010](0010-css-authoritative-design-token-exports.md)              | Generate one-way design-token exports from canonical CSS             | Accepted |
+| [0011](0011-portable-skill-and-isolated-published-consumers.md)     | Distribute a portable skill and verify isolated published consumers  | Accepted |
+| [0012](0012-reviewable-public-api-change-reports.md)                | Reviewable public API change reports                                 | Proposed |
+| [0013](0013-framework-neutral-runtime-adapters.md)                  | Isolate framework-neutral third-party runtime adapters               | Proposed |
+| [0014](0014-optional-react-runtime-transports.md)                   | Optional React runtime packages with external and bundled ESM        | Proposed |
+| [0015](0015-unified-component-reference-pilots.md)                  | Generate unified component references from the existing catalog      | Proposed |
+| [0016](0016-integrated-component-documentation.md)                  | Include React contracts in the HTML/CSS component guides             | Proposed |
+| [0017](0017-adopt-wintermuted-adr-standard.md)                      | Adopt the wintermuted ADR standard                                   | Accepted |
+| [0018](0018-adopt-wintermuted-accessibility-standard.md)            | Adopt the wintermuted accessibility standard                         | Accepted |
+| [0019](0019-library-neutral-internationalization-contract.md)       | Keep the component packages free of an i18n library                  | Accepted |
+| [0020](0020-follow-dir-in-theme-css.md)                             | Follow dir with attribute selectors in theme CSS                     | Proposed |

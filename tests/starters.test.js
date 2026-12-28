@@ -27,11 +27,17 @@ test("starters are external manifests with public exports and complete entry fil
     assert.equal(manifest.dependencies.react, mode === "css-only" ? undefined : "^18.3.1");
     assert.equal(manifest.dependencies["react-dom"], mode === "css-only" ? undefined : "^18.3.1");
     assert.equal(readdirSync(directory).includes("package-lock.json"), false);
-    const entry = readFileSync(new URL(mode === "ssr" ? "client.js" : "main.js", directory), "utf8");
+    const entry = readFileSync(
+      new URL(mode === "ssr" ? "client.js" : "main.js", directory),
+      "utf8",
+    );
     assert.match(entry, /import "@wintermuted\/ui-theme\/index\.css"/);
-    for (const file of readdirSync(directory).filter(file => /\.(?:js|mjs)$/.test(file))) {
+    for (const file of readdirSync(directory).filter((file) => /\.(?:js|mjs)$/.test(file))) {
       const code = readFileSync(new URL(file, directory), "utf8");
-      assert.doesNotMatch(code, /packages\/|workspace:|file:|@wintermuted\/ui-theme\/(?:react|theme)/);
+      assert.doesNotMatch(
+        code,
+        /packages\/|workspace:|file:|@wintermuted\/ui-theme\/(?:react|theme)/,
+      );
       for (const match of code.matchAll(/from "(\.[^"]+)"|import "(\.[^"]+)"/g)) {
         assert.doesNotThrow(() => readFileSync(new URL(match[1] ?? match[2], directory)));
       }
@@ -50,7 +56,9 @@ test("client starter increments and persists its labeled theme choice", () => {
 
 test("CSS-only entry supplies native behavior without a React runtime", () => {
   document.body.innerHTML = new window.DOMParser().parseFromString(
-    readFileSync(new URL("css-only/index.html", base), "utf8"), "text/html").body.innerHTML;
+    readFileSync(new URL("css-only/index.html", base), "utf8"),
+    "text/html",
+  ).body.innerHTML;
   try {
     const entry = readFileSync(new URL("css-only/main.js", base), "utf8");
     window.eval(entry.replace(/^import "[^"]+";\r?$/gm, ""));
@@ -62,7 +70,11 @@ test("CSS-only entry supplies native behavior without a React runtime", () => {
 });
 
 test("SSR bootstrap precedes CSS and hydrates deterministic markup with saved preferences", async () => {
-  const html = renderDocument({ nonce: "test-nonce", cssHrefs: ["/assets/theme.css"], clientSrc: "/assets/client.js" });
+  const html = renderDocument({
+    nonce: "test-nonce",
+    cssHrefs: ["/assets/theme.css"],
+    clientSrc: "/assets/client.js",
+  });
   const parsed = new window.DOMParser().parseFromString(html, "text/html");
   const bootstrap = parsed.querySelector("head script");
   assert.equal(bootstrap.nonce, "test-nonce");
@@ -80,9 +92,11 @@ test("SSR bootstrap precedes CSS and hydrates deterministic markup with saved pr
   let root;
   try {
     theme.initTheme({ storageKey });
-    await act(() => { root = hydrateRoot(document.getElementById("root"), h(SsrApp), {
-      onRecoverableError: error => errors.push(error),
-    }); });
+    await act(() => {
+      root = hydrateRoot(document.getElementById("root"), h(SsrApp), {
+        onRecoverableError: (error) => errors.push(error),
+      });
+    });
     assert.equal(screen.getByLabelText("Appearance").value, "dark");
     assert.deepEqual(errors, []);
     fireEvent.click(screen.getByRole("button", { name: "Add one" }));
@@ -101,9 +115,16 @@ test("SSR server serves manifest assets, fresh nonces, and honest HTTP failures"
   const temp = mkdtempSync(join(tmpdir(), "wm-starter-server-"));
   mkdirSync(join(temp, ".vite"));
   mkdirSync(join(temp, "assets"));
-  writeFileSync(join(temp, ".vite", "manifest.json"), JSON.stringify({
-    "client.js": { isEntry: true, file: "assets/client.js", css: ["assets/theme.css", "assets/app.css"] },
-  }));
+  writeFileSync(
+    join(temp, ".vite", "manifest.json"),
+    JSON.stringify({
+      "client.js": {
+        isEntry: true,
+        file: "assets/client.js",
+        css: ["assets/theme.css", "assets/app.css"],
+      },
+    }),
+  );
   writeFileSync(join(temp, "assets", "client.js"), "// client fixture");
   writeFileSync(join(temp, "assets", "theme.css"), ":root { color-scheme: light; }");
   writeFileSync(join(temp, "assets", "app.css"), ".starter { padding: 2rem; }");
@@ -117,7 +138,13 @@ test("SSR server serves manifest assets, fresh nonces, and honest HTTP failures"
     const body = await first.text();
     const nonce = body.match(/nonce="([^"]+)"/)[1];
     assert.ok(first.headers.get("content-security-policy").includes(`'nonce-${nonce}'`));
-    assert.ok(!first.headers.get("content-security-policy").split("script-src")[1].split(";")[0].includes("unsafe-inline"));
+    assert.ok(
+      !first.headers
+        .get("content-security-policy")
+        .split("script-src")[1]
+        .split(";")[0]
+        .includes("unsafe-inline"),
+    );
     assert.equal(first.headers.get("cache-control"), "no-store");
     assert.match(body, /\/assets\/theme\.css/);
     assert.match(body, /\/assets\/app\.css/);
@@ -132,14 +159,22 @@ test("SSR server serves manifest assets, fresh nonces, and honest HTTP failures"
     assert.equal((await fetch(`${url}/favicon.ico`)).status, 204);
     assert.equal((await fetch(url, { method: "POST" })).status, 405);
     assert.equal(await (await fetch(url, { method: "HEAD" })).text(), "");
-    writeFileSync(join(temp, ".vite", "manifest.json"), '{"client.js":{"isEntry":true,"file":"assets/client.js"}}');
+    writeFileSync(
+      join(temp, ".vite", "manifest.json"),
+      '{"client.js":{"isEntry":true,"file":"assets/client.js"}}',
+    );
     assert.throws(() => createStarterServer(dist), /Missing client entry or theme CSS/);
-    writeFileSync(join(temp, ".vite", "manifest.json"), JSON.stringify({
-      "client.js": { isEntry: true, file: "assets/missing.js", css: ["assets/theme.css"] },
-    }));
+    writeFileSync(
+      join(temp, ".vite", "manifest.json"),
+      JSON.stringify({
+        "client.js": { isEntry: true, file: "assets/missing.js", css: ["assets/theme.css"] },
+      }),
+    );
     assert.throws(() => createStarterServer(dist), /ENOENT/);
   } finally {
-    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    await new Promise((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
     rmSync(temp, { recursive: true, force: true });
   }
 });

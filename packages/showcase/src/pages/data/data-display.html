@@ -7,72 +7,92 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Dense UI</span>
-          <h1 class="page-title">Data Display Overview</h1>
-          <p class="page-lead">
-            Data display patterns prioritize scan speed. Tables, summary cards, and grouped values should remain clear
-            across themes and viewport widths.
-          </p>
-          <p class="component-source">
-            Source files:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/base.css">styles/base.css</a>,
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/card.css">styles/components/card.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Dense UI</span>
+        <h1 class="page-title">Data Display Overview</h1>
+        <p class="page-lead">
+          Data display patterns prioritize scan speed. Tables, summary cards, and grouped values
+          should remain clear across themes and viewport widths.
+        </p>
+        <p class="component-source">
+          Source files:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/base.css"
+            >styles/base.css</a
+          >,
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/card.css"
+            >styles/components/card.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-          <h2>Summary Cards</h2>
-          <div class="component-index">
-            <div class="component-card">
-              <h3>$83.97</h3>
-              <p>Current monthly spend</p>
-            </div>
-            <div class="component-card">
-              <h3>$1,007.64</h3>
-              <p>Projected annual spend</p>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-card card"&gt;
+      <h2>Summary Cards</h2>
+      <div class="component-index">
+        <div class="component-card">
+          <h3>$83.97</h3>
+          <p>Current monthly spend</p>
+        </div>
+        <div class="component-card">
+          <h3>$1,007.64</h3>
+          <p>Projected annual spend</p>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-card card"&gt;
   &lt;h3&gt;$83.97&lt;/h3&gt;
   &lt;p&gt;Current monthly spend&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
-        <!-- Stat Cards -->
-          <h2>Stat Cards — <code>.stats-grid</code> / <code>.stat-card</code></h2>
-          <p style="margin-bottom:0.5rem;">
-            Compact metric display. Use <code>.stats-grid</code> as a responsive wrapper and
-            <code>.stat-card</code> for each cell. Inner <code>.stat-value</code> and
-            <code>.stat-label</code> position the number and descriptor.
-          </p>
-          <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:1rem;">
-            Source: <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/stat-card.css">styles/components/stat-card.css</a>
-          </p>
-          <div class="stats-grid" style="margin-bottom:1rem;">
-            <div class="stat-card">
-              <div class="stat-value">$214</div>
-              <div class="stat-label">Monthly spend</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">7</div>
-              <div class="stat-label">Subscriptions</div>
-            </div>
-            <div class="stat-card stat-card-success">
-              <div class="stat-value">$48</div>
-              <div class="stat-label">Savings realized</div>
-            </div>
-            <div class="stat-card stat-card-warning">
-              <div class="stat-value">$24</div>
-              <div class="stat-label">Projected savings</div>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="stats-grid"&gt;
+      </div>
+      <hr />
+      <!-- Stat Cards -->
+      <h2>Stat Cards — <code>.stats-grid</code> / <code>.stat-card</code></h2>
+      <p style="margin-bottom: 0.5rem">
+        Compact metric display. Use <code>.stats-grid</code> as a responsive wrapper and
+        <code>.stat-card</code> for each cell. Inner <code>.stat-value</code> and
+        <code>.stat-label</code> position the number and descriptor.
+      </p>
+      <p style="font-size: 0.8rem; color: var(--wm-color-text-muted); margin-bottom: 1rem">
+        Source:
+        <a
+          href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/stat-card.css"
+          >styles/components/stat-card.css</a
+        >
+      </p>
+      <div class="stats-grid" style="margin-bottom: 1rem">
+        <div class="stat-card">
+          <div class="stat-value">$214</div>
+          <div class="stat-label">Monthly spend</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Subscriptions</div>
+        </div>
+        <div class="stat-card stat-card-success">
+          <div class="stat-value">$48</div>
+          <div class="stat-label">Savings realized</div>
+        </div>
+        <div class="stat-card stat-card-warning">
+          <div class="stat-value">$24</div>
+          <div class="stat-label">Projected savings</div>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="stats-grid"&gt;
   &lt;div class="stat-card"&gt;
     &lt;div class="stat-value"&gt;$214&lt;/div&gt;
     &lt;div class="stat-label"&gt;Monthly spend&lt;/div&gt;
@@ -86,62 +106,76 @@
     &lt;div class="stat-label"&gt;Projected savings&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Dedicated Data Views</h2>
-          <p>
-            Detailed table, chart, and gallery patterns now live on focused pages.
-            Use this overview for metric-card composition and jump to the dedicated docs below.
-          </p>
-          <div class="component-index">
-            <a href="./tables.html">
-              <div class="component-card">
-                <h3>Tables</h3>
-                <p>Structured, responsive tabular patterns for transactional data.</p>
-              </div>
-            </a>
-            <a href="./sample-data.html">
-              <div class="component-card">
-                <h3>Sample Data Showcase</h3>
-                <p>Realistic composition of stat cards, chart bars, and merchant table rows.</p>
-              </div>
-            </a>
-            <a href="./charts.html">
-              <div class="component-card">
-                <h3>Charts</h3>
-                <p>Token-aligned chart containers and empty-state examples.</p>
-              </div>
-            </a>
-            <a href="./gallery.html">
-              <div class="component-card">
-                <h3>Gallery</h3>
-                <p>Image grid, caption overlays, and lightbox patterns.</p>
-              </div>
-            </a>
+      <h2>Dedicated Data Views</h2>
+      <p>
+        Detailed table, chart, and gallery patterns now live on focused pages. Use this overview for
+        metric-card composition and jump to the dedicated docs below.
+      </p>
+      <div class="component-index">
+        <a href="./tables.html">
+          <div class="component-card">
+            <h3>Tables</h3>
+            <p>Structured, responsive tabular patterns for transactional data.</p>
           </div>
+        </a>
+        <a href="./sample-data.html">
+          <div class="component-card">
+            <h3>Sample Data Showcase</h3>
+            <p>Realistic composition of stat cards, chart bars, and merchant table rows.</p>
+          </div>
+        </a>
+        <a href="./charts.html">
+          <div class="component-card">
+            <h3>Charts</h3>
+            <p>Token-aligned chart containers and empty-state examples.</p>
+          </div>
+        </a>
+        <a href="./gallery.html">
+          <div class="component-card">
+            <h3>Gallery</h3>
+            <p>Image grid, caption overlays, and lightbox patterns.</p>
+          </div>
+        </a>
+      </div>
 
-        <h2 id="stat-card">StatCard default and compact variants</h2>
-        <p>React StatCard uses <code>.wm-stat-card</code> from <code>styles/components/stat-card.css</code>.
-          Default places value first; <code>.wm-stat-card-compact</code> places label first.
-          Info, success, warning and danger tones affect the value; keep the label explicit.</p>
-        <div id="stat-card-example" class="component-demo component-demo-flow" data-demo="static">
-          <article class="wm-stat-card">
-            <p class="wm-stat-value">18</p><p class="wm-stat-label">Documents</p>
-          </article>
-          <article class="wm-stat-card wm-stat-card-compact wm-stat-card-success">
-            <p class="wm-stat-label">Published</p><p class="wm-stat-value">12</p>
-          </article>
-          <article class="wm-stat-card wm-stat-card-compact wm-stat-card-warning">
-            <p class="wm-stat-label">Pending review</p><p class="wm-stat-value">6</p>
-          </article>
-        </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="stat-card-example"></code></pre>
-        </div>
-        <p><a href="./ranked-bar-list.html">RankedBarList</a> · <a href="./react.html">React StatCard</a>.</p>
-      </main>
+      <h2 id="stat-card">StatCard default and compact variants</h2>
+      <p>
+        React StatCard uses <code>.wm-stat-card</code> from
+        <code>styles/components/stat-card.css</code>. Default places value first;
+        <code>.wm-stat-card-compact</code> places label first. Info, success, warning and danger
+        tones affect the value; keep the label explicit.
+      </p>
+      <div id="stat-card-example" class="component-demo component-demo-flow" data-demo="static">
+        <article class="wm-stat-card">
+          <p class="wm-stat-value">18</p>
+          <p class="wm-stat-label">Documents</p>
+        </article>
+        <article class="wm-stat-card wm-stat-card-compact wm-stat-card-success">
+          <p class="wm-stat-label">Published</p>
+          <p class="wm-stat-value">12</p>
+        </article>
+        <article class="wm-stat-card wm-stat-card-compact wm-stat-card-warning">
+          <p class="wm-stat-label">Pending review</p>
+          <p class="wm-stat-value">6</p>
+        </article>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="stat-card-example"></code></pre>
+      </div>
+      <p>
+        <a href="./ranked-bar-list.html">RankedBarList</a> ·
+        <a href="./react.html">React StatCard</a>.
+      </p>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

@@ -2,25 +2,36 @@
   "name": "@wintermuted/ui-react-select",
   "version": "0.4.0",
   "description": "Theme-aware react-select components for Wintermuted UI.",
-  "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=24" },
-  "main": "./src/index.tsx",
-  "types": "./src/index.tsx",
-  "exports": {
-    ".": { "types": "./src/index.tsx", "default": "./src/index.tsx" }
-  },
-  "files": ["src/**/*.js", "src/**/*.d.ts", "README.md", "AGENTS.md", "LICENSE"],
-  "scripts": {
-    "prepack": "node ../../scripts/block-react-source-pack.mjs"
-  },
-  "sideEffects": false,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
     "directory": "packages/ui-react-select"
   },
-  "publishConfig": { "registry": "https://registry.npmjs.org", "access": "public" },
+  "files": [
+    "src/**/*.js",
+    "src/**/*.d.ts",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "exports": {
+    ".": {
+      "types": "./src/index.tsx",
+      "default": "./src/index.tsx"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/block-react-source-pack.mjs"
+  },
   "dependencies": {
     "@wintermuted/ui-theme": "^2.3.0"
   },
@@ -29,11 +40,18 @@
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-select": "^5.8.0"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "nx": {
     "name": "ui-react-select",
-    "tags": ["type:library"],
+    "tags": [
+      "type:library"
+    ],
     "release": {
-      "version": { "fallbackCurrentVersionResolver": "disk" }
+      "version": {
+        "fallbackCurrentVersionResolver": "disk"
+      }
     },
     "targets": {
       "lint:a11y": {
@@ -41,19 +59,27 @@
       },
       "build": {
         "command": "node scripts/stage-react.mjs ui-react-select",
-        "outputs": ["{workspaceRoot}/dist/packages/ui-react-select"]
+        "outputs": [
+          "{workspaceRoot}/dist/packages/ui-react-select"
+        ]
       },
       "typecheck": {
         "command": "tsc --project packages/ui-react-select/tsconfig.json --noEmit"
       },
       "pack": {
-        "dependsOn": ["build"],
+        "dependsOn": [
+          "build"
+        ],
         "command": "npm pack ./dist/packages/ui-react-select"
       },
       "nx-release-publish": {
         "executor": "@nx/js:release-publish",
-        "dependsOn": ["build"],
-        "options": { "packageRoot": "dist/packages/ui-react-select" }
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "packageRoot": "dist/packages/ui-react-select"
+        }
       }
     }
   }

@@ -57,15 +57,15 @@ source references, not proof of matching installed releases. In the portable
 distribution they are pinned HTTPS links; do not treat their transitive `main`
 links as release contracts. Prefer snapshot assets or installed package files:
 
-| Need | Canonical source |
-| --- | --- |
-| Component selection data | [Existing catalog generator](../../../packages/showcase/src/templates/component-catalog.mjs) |
-| Generated reference assets | [Existing documentation generator](../../../packages/showcase/src/templates/agent-docs.mjs) |
-| Core API, native/controlled behavior | [React README](../../../packages/ui-react/README.md) and its linked consumer guide |
-| Searchable selection | [Adapter README](../../../packages/ui-react-select/README.md) and its linked consumer guide |
-| CSS dependencies and token export semantics | [Theme README](../../../packages/ui-theme/README.md) and its linked consumer guide |
-| Canonical token definitions | [CSS tokens](../../../packages/ui-theme/styles/tokens.css) |
-| Compositions and application state | [Recipes](../../../docs/recipes.md) |
+| Need                                        | Canonical source                                                                             |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Component selection data                    | [Existing catalog generator](../../../packages/showcase/src/templates/component-catalog.mjs) |
+| Generated reference assets                  | [Existing documentation generator](../../../packages/showcase/src/templates/agent-docs.mjs)  |
+| Core API, native/controlled behavior        | [React README](../../../packages/ui-react/README.md) and its linked consumer guide           |
+| Searchable selection                        | [Adapter README](../../../packages/ui-react-select/README.md) and its linked consumer guide  |
+| CSS dependencies and token export semantics | [Theme README](../../../packages/ui-theme/README.md) and its linked consumer guide           |
+| Canonical token definitions                 | [CSS tokens](../../../packages/ui-theme/styles/tokens.css)                                   |
+| Compositions and application state          | [Recipes](../../../docs/recipes.md)                                                          |
 
 Use the existing generated catalog when available. Do not build, copy, or
 hand-maintain another catalog to use this skill. If reference assets are

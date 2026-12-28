@@ -18,7 +18,7 @@ export interface Primitive<Default extends React.ElementType> {
   (props: { as?: Default } & React.ComponentPropsWithRef<Default>): React.ReactElement | null;
   /** Renders the element or component in `as`, with its props and ref. */
   <T extends React.ElementType>(
-    props: { as: T } & Omit<React.ComponentPropsWithRef<T>, "as">
+    props: { as: T } & Omit<React.ComponentPropsWithRef<T>, "as">,
   ): React.ReactElement | null;
 }
 
@@ -133,7 +133,7 @@ export interface ActionDisclosureProps {
 /** Props for `Badge`. Other props go to the `span`. */
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** The badge's color. Defaults to `neutral`. */
-  tone?: Tone
+  tone?: Tone;
 }
 /** Props for `CodePreview`. Other props go to the root `div`. */
 export interface CodePreviewProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
@@ -145,12 +145,12 @@ export interface CodePreviewProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 /** Props for `Alert`. Other props go to the `div`. */
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   /** The alert's color. Defaults to `info`. */
-  tone?: Tone
+  tone?: Tone;
 }
 /** Props for `Spinner`. Other props go to the root `span`. */
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** The text announced to screen readers. Defaults to `Loading`. */
-  label?: string
+  label?: string;
 }
 /** Props for `Skeleton`. */
 export interface SkeletonProps {
@@ -186,12 +186,12 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
    * Whether the table scrolls sideways in a focusable region when it is too wide. Defaults to
    * `false`. The region is named by `regionLabel`.
    */
-  responsive?: boolean
+  responsive?: boolean;
   /**
    * The accessible name of the scrolling region when `responsive` is set. Defaults to
    * `aria-label`, or `Scrollable table` when that is left out too.
    */
-  regionLabel?: string
+  regionLabel?: string;
 }
 
 /** The props that `FieldGroup` reads from and sets on its child control. */
@@ -202,7 +202,7 @@ export interface ControlProps extends React.AriaAttributes {
    * The `id` of the focusable input inside a composite control, such as a select adapter, when it
    * differs from the control's root. `FieldGroup` points its label at it.
    */
-  inputId?: string
+  inputId?: string;
 }
 /** Props for `Textarea`, the native `textarea` attributes. */
 export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
@@ -216,14 +216,20 @@ export interface SwitchProps extends Omit<CheckboxProps, "role"> {
 /** Props for `Slider`, the native range `input` attributes. */
 export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {}
 /** An option in a `RadioGroup`. Other props go to the option's radio `input`. */
-export interface RadioOption extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "name" | "checked" | "defaultChecked" | "value" | "children"> {
+export interface RadioOption extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "type" | "name" | "checked" | "defaultChecked" | "value" | "children"
+> {
   /** The option's value. It must be unique in the group. */
   value: string;
   /** The text shown beside the radio button. */
   label: React.ReactNode;
 }
 /** Props for `RadioGroup`. Other props go to the `fieldset`. */
-export interface RadioGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "children" | "defaultValue"> {
+export interface RadioGroupProps extends Omit<
+  React.FieldsetHTMLAttributes<HTMLFieldSetElement>,
+  "children" | "defaultValue"
+> {
   /** The `name` shared by the radio inputs, used when the form is submitted. */
   name: string;
   /** The options, in the order shown. */
@@ -270,7 +276,10 @@ export interface FieldGroupProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   children: React.ReactElement;
 }
 /** Props for `Accordion`. Other props go to the `details` element. */
-export interface AccordionProps extends Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, "title"> {
+export interface AccordionProps extends Omit<
+  React.DetailsHTMLAttributes<HTMLDetailsElement>,
+  "title"
+> {
   /** The text in the always-visible summary that toggles the content. */
   title: React.ReactNode;
 }
@@ -284,10 +293,13 @@ export interface TabItem {
   /** The panel content shown while the tab is selected. */
   content: React.ReactNode;
   /** Whether the tab can't be selected. */
-  disabled?: boolean
+  disabled?: boolean;
 }
 /** Props for `Tabs`. Other props go to the root `div`. */
-export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+export interface TabsProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "defaultValue" | "onChange"
+> {
   /** The tabs, in the order shown. */
   items: TabItem[];
   /** The `id` of the selected tab. When it is given, the selection is controlled. */
@@ -335,7 +347,7 @@ export interface TooltipProps {
   /** The single element the tooltip describes. It must accept `aria-describedby`. */
   children: React.ReactElement;
   /** Where the tooltip appears relative to its element. Defaults to `above`. */
-  placement?: "above" | "right"
+  placement?: "above" | "right";
 }
 /**
  * Why a `Popover` opened or closed.
@@ -385,17 +397,26 @@ export interface PopoverProps {
   /** A ref to the trigger's `button` element. */
   triggerRef?: React.Ref<HTMLButtonElement>;
   /** Props for the trigger button. Its `onClick` runs first and can prevent the toggle. */
-  triggerProps?: Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "aria-expanded" | "aria-controls" | "aria-haspopup" | "type">;
+  triggerProps?: Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "aria-expanded" | "aria-controls" | "aria-haspopup" | "type"
+  >;
   /**
    * Renders a custom trigger from the props it must spread onto a native `button`. Defaults to a
    * `Button`.
    */
   trigger?: (props: PopoverTriggerProps) => React.ReactElement;
   /** Props for the panel element. Its `className` is added to the panel's classes. */
-  panelProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "popover">;
+  panelProps?: Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "children" | "role" | "tabIndex" | "popover"
+  >;
 }
 /** Props for `Dialog`. Other props go to the native `dialog`. */
-export interface DialogProps extends Omit<React.DialogHTMLAttributes<HTMLDialogElement>, "open" | "onClose" | "title"> {
+export interface DialogProps extends Omit<
+  React.DialogHTMLAttributes<HTMLDialogElement>,
+  "open" | "onClose" | "title"
+> {
   /** Whether the dialog is open. */
   open: boolean;
   /** Called when the user asks to close the dialog, such as with Escape or the close button. */
@@ -437,7 +458,10 @@ export interface DrawerProps extends Omit<DialogProps, "closeAction" | "bodyProp
   /** Named visible action wired to onClose; otherwise closeLabel renders a Button. */
   closeAction?: React.ReactElement;
   /** Additive body attributes; Drawer owns the named keyboard-scrollable region. */
-  bodyProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "role" | "tabIndex" | "aria-label" | "aria-labelledby">;
+  bodyProps?: Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "children" | "role" | "tabIndex" | "aria-label" | "aria-labelledby"
+  >;
 }
 
 /** The theme state that `ThemeProvider` provides and `useTheme` returns. */
@@ -457,10 +481,13 @@ export interface ThemeProviderProps {
   /** The part of the app that can read the theme. */
   children: React.ReactNode;
   /** The `localStorage` key that stores the preference. Defaults to `wintermuted:theme`. */
-  storageKey?: string
+  storageKey?: string;
 }
 /** Props for `ThemeSelect`. Other props go to the `select`. */
-export interface ThemeSelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "value" | "defaultValue" | "onChange"> {
+export interface ThemeSelectProps extends Omit<
+  React.SelectHTMLAttributes<HTMLSelectElement>,
+  "value" | "defaultValue" | "onChange"
+> {
   /** The label shown above the dropdown. Defaults to `Appearance`. */
   label?: string;
   /** The names of the options. Each one left out defaults to `System`, `Light` or `Dark`. */
@@ -819,7 +846,10 @@ export interface BreadcrumbsProps {
 }
 
 /** Props for `Pagination`. Other props go to the `nav` element. */
-export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, "children" | "onChange" | "aria-label"> {
+export interface PaginationProps extends Omit<
+  React.HTMLAttributes<HTMLElement>,
+  "children" | "onChange" | "aria-label"
+> {
   /** The current page, from `1` to `totalPages`. Must be `1` when there are no pages. */
   currentPage: number;
   /** The number of pages. When it is `0`, nothing is shown. */
@@ -890,8 +920,19 @@ export interface FilterPanelProps {
   /** The close button's content. Defaults to the close label. */
   closeIcon?: React.ReactNode;
   /** Extra class names for the parts of the toolbar and panel. */
-  classNames?: Partial<Record<
-    "toolbar" | "search" | "toggle" | "toggleLabel" | "scrim" | "controls" |
-    "controlsOpen" | "panelHeader" | "close" | "summary", string
-  >>;
+  classNames?: Partial<
+    Record<
+      | "toolbar"
+      | "search"
+      | "toggle"
+      | "toggleLabel"
+      | "scrim"
+      | "controls"
+      | "controlsOpen"
+      | "panelHeader"
+      | "close"
+      | "summary",
+      string
+    >
+  >;
 }

@@ -6,7 +6,13 @@ const meta = {
   id: "components-spinner",
   component: Spinner,
   args: { label: "Loading projects" },
-  argTypes: { label: { control: "text", description: "Accessible loading announcement; the decorative indicator is hidden from assistive technology." } },
+  argTypes: {
+    label: {
+      control: "text",
+      description:
+        "Accessible loading announcement; the decorative indicator is hidden from assistive technology.",
+    },
+  },
 } satisfies Meta<typeof Spinner>;
 
 export default meta;

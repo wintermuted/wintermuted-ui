@@ -19,7 +19,10 @@ export function validateFontStack(draft) {
   if (typeof draft !== "string") return { error: "Enter a font-family stack." };
   const value = draft.trim().replace(/\s+/g, " ");
   if (!value || value.length > fontStackLimit || !fontStackPattern.test(value)) {
-    return { error: "Use comma-separated font names (quote names with spaces), up to 512 characters. CSS functions, escapes and declarations are not allowed." };
+    return {
+      error:
+        "Use comma-separated font names (quote names with spaces), up to 512 characters. CSS functions, escapes and declarations are not allowed.",
+    };
   }
   return { value };
 }

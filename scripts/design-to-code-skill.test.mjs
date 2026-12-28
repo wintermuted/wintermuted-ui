@@ -16,11 +16,13 @@ const skill = read(skillUrl);
 test("the repository skill has standard discovery metadata without tool preapproval", () => {
   const frontmatter = skill.match(/^---\n([\s\S]+?)\n---\n/);
   assert.ok(frontmatter, "SKILL.md requires YAML frontmatter");
-  const fields = Object.fromEntries(frontmatter[1].split("\n").map((line) => {
-    const field = line.match(/^([a-z-]+): (.+)$/);
-    assert.ok(field, `Unsupported frontmatter field: ${line}`);
-    return field.slice(1);
-  }));
+  const fields = Object.fromEntries(
+    frontmatter[1].split("\n").map((line) => {
+      const field = line.match(/^([a-z-]+): (.+)$/);
+      assert.ok(field, `Unsupported frontmatter field: ${line}`);
+      return field.slice(1);
+    }),
+  );
   assert.deepEqual(Object.keys(fields).sort(), ["description", "name"]);
   assert.equal(fields.name, skillUrl.pathname.split("/").at(-2));
   assert.match(fields.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -32,7 +34,10 @@ test("skill source links resolve and usage documentation makes the skill discove
   assert.ok(links.length > 0);
   for (const target of links) {
     if (target.startsWith("https://")) continue;
-    assert.ok(existsSync(new URL(target.split("#")[0], skillUrl)), `Missing skill reference: ${target}`);
+    assert.ok(
+      existsSync(new URL(target.split("#")[0], skillUrl)),
+      `Missing skill reference: ${target}`,
+    );
   }
   const usageUrl = new URL("../docs/agent-usage.md", import.meta.url);
   const usage = read(usageUrl);
@@ -52,9 +57,9 @@ test("portable skill preserves workflow and pins every source link without a che
   const root = fileURLToPath(new URL("../", import.meta.url));
   const revision = "a".repeat(40);
   const portable = portableSkill(root, { sourceRevision: revision });
-  const targets = [...portable.matchAll(/\]\(([^)]+)\)/g)].map(match => match[1]);
+  const targets = [...portable.matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1]);
   assert.ok(targets.length > 10);
-  assert.ok(targets.every(target => target.startsWith("https://")));
+  assert.ok(targets.every((target) => target.startsWith("https://")));
   assert.match(portable, new RegExp(`blob/${revision}/docs/agent-usage.md`));
   assert.equal(portable.replace(/\]\([^)]+\)/g, "]()"), skill.replace(/\]\([^)]+\)/g, "]()"));
   assert.match(portable, /no matching release snapshot/i);
@@ -76,8 +81,9 @@ test("portable skill preserves workflow and pins every source link without a che
 
 test("skill asset references use the existing generated documentation", () => {
   const files = agentDocumentation();
-  const references = [...skill.matchAll(/`((?:agent-docs\/[\w./-]+\.(?:json|md))|llms\.txt)`/g)]
-    .map((match) => match[1]);
+  const references = [
+    ...skill.matchAll(/`((?:agent-docs\/[\w./-]+\.(?:json|md))|llms\.txt)`/g),
+  ].map((match) => match[1]);
   assert.ok(references.length > 0);
   for (const filename of references) {
     assert.ok(files.has(filename), `Skill references missing generated asset: ${filename}`);

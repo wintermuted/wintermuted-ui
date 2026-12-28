@@ -30,11 +30,11 @@ Use the theme toolbar to select light or dark. This applies the existing theme r
 
 Storybook composition adds independently hosted project catalogs to the sidebar:
 
-| Project | Production Storybook |
-| --- | --- |
+| Project      | Production Storybook                                  |
+| ------------ | ----------------------------------------------------- |
 | Game of Life | https://wintermuted.github.io/game-of-life/storybook/ |
 | Icon Builder | https://wintermuted.github.io/icon-builder/storybook/ |
-| Overworld | https://wintermuted.github.io/overworld/storybook/ |
+| Overworld    | https://wintermuted.github.io/overworld/storybook/    |
 
 References are configured in `.storybook/main.ts` and use stable production URLs,
 not temporary PR previews. All three production catalogs are published.
@@ -84,44 +84,44 @@ All public React components are represented in the component groups below. Card'
 
 The sidebar organizes component pages into Actions, Forms, Layout, Navigation, Data display, Feedback, Overlays, and Theming. Components are alphabetical within each section. Explicit component IDs preserve existing story and Docs links when sidebar titles change.
 
-| Component | Examples and interactions |
-| --- | --- |
-| Button | Variants, small size, disabled state, and click actions |
-| RefreshAction | Supplied idle/retry/loading content, loading precedence, and caller disabling |
-| LoadStatus | Idle, loading, warning, aggregate retry, recovery, and caller-positioned help |
-| ActionDisclosure | Keyboard disclosure, retained field state, and separate text/icon actions |
-| Accordion | Native disclosure and initially expanded content |
-| Alert, Badge | Semantic tones, status, warning, and error content |
-| Card, CardHeader, CardBody, CardTitle, CardText, CardFooter | Complete composition and individual slot examples |
-| CodePreview | Padded preview and flush source slots, interactive preview state and caller-owned code updates |
-| ListGroup, ListItem | Native and ordered lists, plus an item with status |
-| Nav | Active-section links without leaving Storybook |
-| Pagination | Controlled first/middle/last/one/zero/disabled/huge-count windows, RTL, compact/comfortable density and narrow Canvas |
-| Input | Labeled native input with synchronized value controls |
-| Textarea | Multiline editing, disabled and invalid states with FieldGroup |
-| Checkbox | Controlled native checked state and uncontrolled form reset |
-| RadioGroup | Native options, group-label associations, disabled and invalid states |
-| Switch | Controlled native switch and FieldGroup validation |
-| Slider | Controlled range/readout, RTL progress fill and keys, forced-colors focus, and uncontrolled native reset |
-| Select | Controlled native selection, disabled control, and unavailable option |
-| FieldGroup | Associated label, hint, validation error, and disabled input |
-| Spinner, ProgressBar | Accessible loading announcement, empty and completed progress |
-| Skeleton | Explicit rectangle/circle sizing, decorative semantics, animated and static placeholders; reduced motion keeps the static footprint |
-| Table, SortableTableHeader | Semantic table, empty state, and working row sorting |
-| Tabs | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override |
-| Menu, Tooltip | Keyboard navigation, dismissal, focus, and placement |
-| Popover | Contextual form, custom Button trigger, nested dismissal and native Dialog containment |
-| Dialog | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration |
-| Drawer | Native Dialog composition, logical start/end including RTL, long scrolling body, controlled reopening, nested modal dismissal and keyboard/axe coverage |
-| MultiSelect | Labeled typed options, selection, disabled state, grouped options, and the no-match, no-options and loading menus via the standalone select package |
-| ToggleGroup | Segmented, outline, vertical, swatch, disabled states and inherited RTL |
-| FacetFilter | Selection, reset, hidden/disabled options, and unavailable state |
-| StatCard, RankedBarList | Compact metrics, zero values, ranked sample data, and empty state |
-| Toast | Dismissal, reopening, hidden state, and optional action |
-| ColorPicker | Presets, custom hex validation, placement, and disabled editing |
-| NumberStepper | Fractional stepping, disabled state, and range boundaries |
-| LanguageSelector | Native/dropup selection, empty options, and unavailable state |
-| ThemeProvider, ThemeSelect | Real context, appearance selection, and isolated persistence |
+| Component                                                   | Examples and interactions                                                                                                                               |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button                                                      | Variants, small size, disabled state, and click actions                                                                                                 |
+| RefreshAction                                               | Supplied idle/retry/loading content, loading precedence, and caller disabling                                                                           |
+| LoadStatus                                                  | Idle, loading, warning, aggregate retry, recovery, and caller-positioned help                                                                           |
+| ActionDisclosure                                            | Keyboard disclosure, retained field state, and separate text/icon actions                                                                               |
+| Accordion                                                   | Native disclosure and initially expanded content                                                                                                        |
+| Alert, Badge                                                | Semantic tones, status, warning, and error content                                                                                                      |
+| Card, CardHeader, CardBody, CardTitle, CardText, CardFooter | Complete composition and individual slot examples                                                                                                       |
+| CodePreview                                                 | Padded preview and flush source slots, interactive preview state and caller-owned code updates                                                          |
+| ListGroup, ListItem                                         | Native and ordered lists, plus an item with status                                                                                                      |
+| Nav                                                         | Active-section links without leaving Storybook                                                                                                          |
+| Pagination                                                  | Controlled first/middle/last/one/zero/disabled/huge-count windows, RTL, compact/comfortable density and narrow Canvas                                   |
+| Input                                                       | Labeled native input with synchronized value controls                                                                                                   |
+| Textarea                                                    | Multiline editing, disabled and invalid states with FieldGroup                                                                                          |
+| Checkbox                                                    | Controlled native checked state and uncontrolled form reset                                                                                             |
+| RadioGroup                                                  | Native options, group-label associations, disabled and invalid states                                                                                   |
+| Switch                                                      | Controlled native switch and FieldGroup validation                                                                                                      |
+| Slider                                                      | Controlled range/readout, RTL progress fill and keys, forced-colors focus, and uncontrolled native reset                                                |
+| Select                                                      | Controlled native selection, disabled control, and unavailable option                                                                                   |
+| FieldGroup                                                  | Associated label, hint, validation error, and disabled input                                                                                            |
+| Spinner, ProgressBar                                        | Accessible loading announcement, empty and completed progress                                                                                           |
+| Skeleton                                                    | Explicit rectangle/circle sizing, decorative semantics, animated and static placeholders; reduced motion keeps the static footprint                     |
+| Table, SortableTableHeader                                  | Semantic table, empty state, and working row sorting                                                                                                    |
+| Tabs                                                        | Controlled selection, keyboard navigation, disabled item, inherited RTL and nested LTR override                                                         |
+| Menu, Tooltip                                               | Keyboard navigation, dismissal, focus, and placement                                                                                                    |
+| Popover                                                     | Contextual form, custom Button trigger, nested dismissal and native Dialog containment                                                                  |
+| Dialog                                                      | Native modal with an opening trigger, nested modal reopening, close/Escape handling, and focus restoration                                              |
+| Drawer                                                      | Native Dialog composition, logical start/end including RTL, long scrolling body, controlled reopening, nested modal dismissal and keyboard/axe coverage |
+| MultiSelect                                                 | Labeled typed options, selection, disabled state, grouped options, and the no-match, no-options and loading menus via the standalone select package     |
+| ToggleGroup                                                 | Segmented, outline, vertical, swatch, disabled states and inherited RTL                                                                                 |
+| FacetFilter                                                 | Selection, reset, hidden/disabled options, and unavailable state                                                                                        |
+| StatCard, RankedBarList                                     | Compact metrics, zero values, ranked sample data, and empty state                                                                                       |
+| Toast                                                       | Dismissal, reopening, hidden state, and optional action                                                                                                 |
+| ColorPicker                                                 | Presets, custom hex validation, placement, and disabled editing                                                                                         |
+| NumberStepper                                               | Fractional stepping, disabled state, and range boundaries                                                                                               |
+| LanguageSelector                                            | Native/dropup selection, empty options, and unavailable state                                                                                           |
+| ThemeProvider, ThemeSelect                                  | Real context, appearance selection, and isolated persistence                                                                                            |
 
 Use Canvas for isolated development, Docs for generated component documentation, Controls to edit props, and Actions to inspect callbacks. Dialog, Toast, and theme-context examples use iframes in Docs to isolate modal/fixed content and document-wide theme effects.
 
@@ -339,24 +339,24 @@ that a rendered-state scan cannot reach.
 across light/dark)** to the existing interaction matrix. It does not replace
 any prior keyboard, recipe, CSF replay, responsive, cross-browser or visual check:
 
-| Stable Canvas ID | Additional scanned states |
-| --- | --- |
+| Stable Canvas ID                                                                                                               | Additional scanned states                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `components-pagination--first`, `--last`, `--one-page`, `--disabled`, `--huge-count`, `--comfortable`, `--rtl`, `--playground` | Eight controlled states covering native boundaries, bounded windows, focused updates, narrow compact RTL and both appearances |
-| `recipes-composition--paginated-document-list` | Last-page keyboard activation, empty results, filtering reset and surviving search focus |
-| `integrations-react-runtimes--editable` | Code edits, readable diagram errors and recovery |
-| `components-codepreview--highlighted` | Prism code that scrolls at a 320 px viewport, reached with Tab, outlined and scrolled with the arrow keys |
-| `components-button--playground` | Focused primary button and settled pointer hover, with actual foreground/background diagnostics |
-| `components-popover--contextual-form` | Closed trigger, open edited form, saved result, reopened saved value with Escape focus return |
-| `components-popover--nested` | Outer open, both popovers open with edited note, surviving outer after inner Escape |
-| `components-popover--inside-dialog` | Native modal before opening its popover, edited popover inside modal, surviving modal after inner Escape |
-| `components-tooltip--playground` | Keyboard-visible associated description, dismissed tooltip with focus retained |
-| `components-colorpicker--playground` | Open picker, invalid hex with associated error, committed custom color, selected preset |
-| `components-toast--with-action` | Visible notification with focused action, dismissed notification, reopened notification |
-| `components-actiondisclosure--with-icon-action` | Collapsed sibling icon action, expanded edited field, collapsed draft, reopened retained draft |
-| `components-numberstepper--at-maximum` | Disabled upper-bound action, stepped value with action re-enabled |
-| `components-textarea--invalid` | Focused read-only invalid field with hint/error associations |
-| `components-loadstatus--recovering` | Retained error and disabled retry, without a duplicate loading announcement |
-| `components-loadstatus--with-help` | Warning/help action, keyboard-visible help tooltip |
+| `recipes-composition--paginated-document-list`                                                                                 | Last-page keyboard activation, empty results, filtering reset and surviving search focus                                      |
+| `integrations-react-runtimes--editable`                                                                                        | Code edits, readable diagram errors and recovery                                                                              |
+| `components-codepreview--highlighted`                                                                                          | Prism code that scrolls at a 320 px viewport, reached with Tab, outlined and scrolled with the arrow keys                     |
+| `components-button--playground`                                                                                                | Focused primary button and settled pointer hover, with actual foreground/background diagnostics                               |
+| `components-popover--contextual-form`                                                                                          | Closed trigger, open edited form, saved result, reopened saved value with Escape focus return                                 |
+| `components-popover--nested`                                                                                                   | Outer open, both popovers open with edited note, surviving outer after inner Escape                                           |
+| `components-popover--inside-dialog`                                                                                            | Native modal before opening its popover, edited popover inside modal, surviving modal after inner Escape                      |
+| `components-tooltip--playground`                                                                                               | Keyboard-visible associated description, dismissed tooltip with focus retained                                                |
+| `components-colorpicker--playground`                                                                                           | Open picker, invalid hex with associated error, committed custom color, selected preset                                       |
+| `components-toast--with-action`                                                                                                | Visible notification with focused action, dismissed notification, reopened notification                                       |
+| `components-actiondisclosure--with-icon-action`                                                                                | Collapsed sibling icon action, expanded edited field, collapsed draft, reopened retained draft                                |
+| `components-numberstepper--at-maximum`                                                                                         | Disabled upper-bound action, stepped value with action re-enabled                                                             |
+| `components-textarea--invalid`                                                                                                 | Focused read-only invalid field with hint/error associations                                                                  |
+| `components-loadstatus--recovering`                                                                                            | Retained error and disabled retry, without a duplicate loading announcement                                                   |
+| `components-loadstatus--with-help`                                                                                             | Warning/help action, keyboard-visible help tooltip                                                                            |
 
 The reopened contextual form also verifies its saved value and native Escape
 focus return. Native ColorPicker `summary` is selected by its accessible-label attribute
@@ -432,10 +432,10 @@ not guarantee that the controlled render has committed.
 Two dedicated Canvas stories expose named `play` steps and awaited assertions in
 the **Interactions** panel, which is built into Storybook 10.6.7:
 
-| Story | Replayable scenario |
-| --- | --- |
-| Tabs / ControlledInteraction (`components-tabs--controlled-interaction`) | Select Settings, assert its panel and callback, skip disabled Billing with ArrowRight, and restore Overview and focus |
-| Dialog / OpenAndClose (`components-dialog--open-and-close`) | Open the native modal, assert `:modal` and close-button focus, close through the controlled callback, verify trigger focus, then reopen and close again |
+| Story                                                                    | Replayable scenario                                                                                                                                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tabs / ControlledInteraction (`components-tabs--controlled-interaction`) | Select Settings, assert its panel and callback, skip disabled Billing with ArrowRight, and restore Overview and focus                                   |
+| Dialog / OpenAndClose (`components-dialog--open-and-close`)              | Open the native modal, assert `:modal` and close-button focus, close through the controlled callback, verify trigger focus, then reopen and close again |
 
 Open Interactions before using **Rerun**; avoid moving focus or changing Controls
 while the play is running. Each story restores its initial controlled state.
@@ -518,20 +518,20 @@ Whole-viewport capture includes portaled menus and the native dialog/backdrop.
 The additional 54 screenshots use existing current-main stories and real
 observable states, rather than a blanket catalog snapshot:
 
-| Stable Canvas ID | Captured state | Viewports | PNGs (both themes) |
-| --- | --- | --- | --- |
-| `components-table--default-density`, `--compact-density`, `--comfortable-density` (same component prefix) | Preset controls/table with nested comfortable/default reset scopes | Narrow, wide | 12 |
-| `components-textarea--invalid` | Read-only invalid notes and visible error | Narrow, wide | 4 |
-| `components-checkbox--playground` | Checked with Space; focused | Narrow, wide | 4 |
-| `components-radio-group--playground` | SMS selected with ArrowRight, skipping disabled Fax; focused | Narrow, wide | 4 |
-| `components-switch--disabled` | Checked, disabled switch | Narrow, wide | 4 |
-| `components-slider--playground` | 30% after ArrowRight; updated readout and focus | Narrow, wide | 4 |
-| `components-filterpanel--narrow` | Collapsed search and expanded refinement fields/scrim | Narrow only | 4 |
-| `components-filterpanel--wide` | Inline fields without toggle/scrim | Wide only | 2 |
-| `recipes-composition--settings` | Pristine populated form, disabled save/discard | Narrow, wide | 4 |
-| `recipes-composition--searchable-list` | Search for `reference`, two matching documents | Narrow, wide | 4 |
-| `recipes-composition--sortable-table` | Numeric total descending, sorted rows and active header | Narrow, wide | 4 |
-| `recipes-composition--destructive-confirmation-flow` | Native confirmation open, Keep list focused | Narrow, wide | 4 |
+| Stable Canvas ID                                                                                          | Captured state                                                     | Viewports    | PNGs (both themes) |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------ | ------------------ |
+| `components-table--default-density`, `--compact-density`, `--comfortable-density` (same component prefix) | Preset controls/table with nested comfortable/default reset scopes | Narrow, wide | 12                 |
+| `components-textarea--invalid`                                                                            | Read-only invalid notes and visible error                          | Narrow, wide | 4                  |
+| `components-checkbox--playground`                                                                         | Checked with Space; focused                                        | Narrow, wide | 4                  |
+| `components-radio-group--playground`                                                                      | SMS selected with ArrowRight, skipping disabled Fax; focused       | Narrow, wide | 4                  |
+| `components-switch--disabled`                                                                             | Checked, disabled switch                                           | Narrow, wide | 4                  |
+| `components-slider--playground`                                                                           | 30% after ArrowRight; updated readout and focus                    | Narrow, wide | 4                  |
+| `components-filterpanel--narrow`                                                                          | Collapsed search and expanded refinement fields/scrim              | Narrow only  | 4                  |
+| `components-filterpanel--wide`                                                                            | Inline fields without toggle/scrim                                 | Wide only    | 2                  |
+| `recipes-composition--settings`                                                                           | Pristine populated form, disabled save/discard                     | Narrow, wide | 4                  |
+| `recipes-composition--searchable-list`                                                                    | Search for `reference`, two matching documents                     | Narrow, wide | 4                  |
+| `recipes-composition--sortable-table`                                                                     | Numeric total descending, sorted rows and active header            | Narrow, wide | 4                  |
+| `recipes-composition--destructive-confirmation-flow`                                                      | Native confirmation open, Keep list focused                        | Narrow, wide | 4                  |
 
 Fixed responsive stories run only at their documented size (six other
 project/case combinations are explicitly skipped). The free-size controls,

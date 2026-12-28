@@ -36,18 +36,32 @@ function report(name: string, error: unknown) {
  */
 async function enhance() {
   if (profile?.dataset.icons === "true") {
-    try { enhanceIcons(document, icons); } catch (error) { report("Icons", error); }
+    try {
+      enhanceIcons(document, icons);
+    } catch (error) {
+      report("Icons", error);
+    }
   }
   if (highlighter) {
-    try { (await highlighter).highlightAll(document); } catch (error) { report("Highlighting", error); }
+    try {
+      (await highlighter).highlightAll(document);
+    } catch (error) {
+      report("Highlighting", error);
+    }
   }
   const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   if (theme === renderedTheme) return;
   renderedTheme = theme;
   for (const target of document.querySelectorAll<HTMLElement>(".mermaid")) {
-    try { await renderer.render(target, { theme }); } catch (error) { report("Diagrams", error); }
+    try {
+      await renderer.render(target, { theme });
+    } catch (error) {
+      report("Diagrams", error);
+    }
   }
 }
 
-document.addEventListener("wm-showcase-content", () => { void enhance(); });
+document.addEventListener("wm-showcase-content", () => {
+  void enhance();
+});
 void enhance();

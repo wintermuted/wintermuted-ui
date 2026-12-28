@@ -4,10 +4,16 @@ import { storageKey } from "./theme-config.js";
 
 export function App() {
   const [count, setCount] = useState(0);
-  return h(ThemeProvider, { storageKey },
-    h("main", { className: "starter" },
+  return h(
+    ThemeProvider,
+    { storageKey },
+    h(
+      "main",
+      { className: "starter" },
       h("h1", null, "React starter"),
       h(ThemeSelect, { label: "Appearance" }),
-      h(Button, { onClick: () => setCount(value => value + 1) }, "Add one"),
-      h("p", { role: "status" }, `Count: ${count}`)));
+      h(Button, { onClick: () => setCount((value) => value + 1) }, "Add one"),
+      h("p", { role: "status" }, `Count: ${count}`),
+    ),
+  );
 }

@@ -1,23 +1,34 @@
-const words = text => text.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().match(/[a-z0-9]+/g) ?? [];
-const normalize = text => words(text).join(" ");
+const words = (text) =>
+  text
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .match(/[a-z0-9]+/g) ?? [];
+const normalize = (text) => words(text).join(" ");
 
 export function searchComponents(components, query) {
   const terms = [...new Set(words(query))];
   if (!terms.length) return [];
   const phrase = normalize(query);
-  return components.map(entry => {
-    const name = normalize(entry.name);
-    const compactName = entry.name.toLowerCase();
-    const names = `${name} ${compactName}`;
-    const purpose = normalize(entry.purpose);
-    const guidance = normalize(entry.accessibility);
-    const matches = text => terms.filter(term => text.includes(term)).length;
-    if (!terms.every(term => `${names} ${purpose} ${guidance}`.includes(term))) return null;
-    const score = (name === phrase || compactName === terms.join("") ? 100 : 0) + (purpose.includes(phrase) ? 20 : 0)
-      + matches(names) * 10 + matches(purpose) * 3 + matches(guidance);
-    return { entry, score };
-  }).filter(Boolean).sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name))
-    .map(result => result.entry);
+  return components
+    .map((entry) => {
+      const name = normalize(entry.name);
+      const compactName = entry.name.toLowerCase();
+      const names = `${name} ${compactName}`;
+      const purpose = normalize(entry.purpose);
+      const guidance = normalize(entry.accessibility);
+      const matches = (text) => terms.filter((term) => text.includes(term)).length;
+      if (!terms.every((term) => `${names} ${purpose} ${guidance}`.includes(term))) return null;
+      const score =
+        (name === phrase || compactName === terms.join("") ? 100 : 0) +
+        (purpose.includes(phrase) ? 20 : 0) +
+        matches(names) * 10 +
+        matches(purpose) * 3 +
+        matches(guidance);
+      return { entry, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name))
+    .map((result) => result.entry);
 }
 
 export async function initializeComponentDiscovery(window, fetcher = window.fetch.bind(window)) {
@@ -44,24 +55,42 @@ export async function initializeComponentDiscovery(window, fetcher = window.fetc
     node.href = url.href;
     return node;
   };
-  const result = entry => {
+  const result = (entry) => {
     const item = element("li");
     const article = element("article", undefined, "component-card");
     article.append(element("h3", entry.name), element("p", entry.purpose));
     const imports = element("pre");
-    imports.append(element("code", `import "${entry.css.aggregate}";\nimport { ${entry.name} } from "${entry.importPath}";`));
+    imports.append(
+      element(
+        "code",
+        `import "${entry.css.aggregate}";\nimport { ${entry.name} } from "${entry.importPath}";`,
+      ),
+    );
     article.append(imports, element("p", `Package: ${entry.importPath}@${entry.packageVersion}.`));
     const peers = Object.entries(entry.peers ?? {}).map(([name, range]) => `${name} ${range}`);
     if (peers.length) article.append(element("p", `Peer dependencies: ${peers.join(", ")}.`));
     article.append(element("p", entry.accessibility));
     const references = element("p", undefined, "component-result-links");
-    references.append(link("Component contract", entry.documentation), link(`Run example: ${entry.showcase.name}`, entry.showcase.url));
+    references.append(
+      link("Component contract", entry.documentation),
+      link(`Run example: ${entry.showcase.name}`, entry.showcase.url),
+    );
     if (entry.reference) references.append(link("Unified reference", entry.reference.url));
     article.append(references);
     const stories = element("details");
-    stories.append(element("summary", catalog.documentation.kind === "release" ? "Storybook source (not archived)" : "Storybook examples (separate site)"));
+    stories.append(
+      element(
+        "summary",
+        catalog.documentation.kind === "release"
+          ? "Storybook source (not archived)"
+          : "Storybook examples (separate site)",
+      ),
+    );
     const examples = element("ul");
-    const storyEntries = catalog.documentation.kind === "release" ? [{ name: "View pinned Storybook source", url: entry.stories.source }] : entry.stories.examples;
+    const storyEntries =
+      catalog.documentation.kind === "release"
+        ? [{ name: "View pinned Storybook source", url: entry.stories.source }]
+        : entry.stories.examples;
     for (const story of storyEntries) {
       const row = element("li");
       row.append(link(story.name, story.url));
@@ -86,9 +115,11 @@ export async function initializeComponentDiscovery(window, fetcher = window.fetc
     if (!catalog) return;
     const query = input.value.trim();
     const matches = searchComponents(catalog.components, query);
-    results.replaceChildren(...matches.map(entry => cards.get(entry)));
-    status.textContent = !words(query).length ? "Enter a component name or task, or choose an example search."
-      : matches.length ? `${matches.length} matching component${matches.length === 1 ? "" : "s"} for "${query}".`
+    results.replaceChildren(...matches.map((entry) => cards.get(entry)));
+    status.textContent = !words(query).length
+      ? "Enter a component name or task, or choose an example search."
+      : matches.length
+        ? `${matches.length} matching component${matches.length === 1 ? "" : "s"} for "${query}".`
         : `No components match "${query}". Try fewer words or browse the component pages below.`;
     const url = new URL(window.location.href);
     if (query) url.searchParams.set("q", query);
@@ -106,10 +137,15 @@ export async function initializeComponentDiscovery(window, fetcher = window.fetc
       const response = await fetcher(catalogUrl.href);
       if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
       const data = await response.json();
-      if (data.schemaVersion !== 1 || !Array.isArray(data.components) || !data.components.length
-        || !["source", "release"].includes(data.documentation?.kind)) throw new Error("Unsupported component catalog.");
+      if (
+        data.schemaVersion !== 1 ||
+        !Array.isArray(data.components) ||
+        !data.components.length ||
+        !["source", "release"].includes(data.documentation?.kind)
+      )
+        throw new Error("Unsupported component catalog.");
       catalog = data;
-      cards = new Map(catalog.components.map(entry => [entry, result(entry)]));
+      cards = new Map(catalog.components.map((entry) => [entry, result(entry)]));
       search();
       for (const control of form.elements) control.disabled = false;
       if (restoreFocus) input.focus();
@@ -121,9 +157,15 @@ export async function initializeComponentDiscovery(window, fetcher = window.fetc
       if (restoreFocus) retry.focus();
     }
   }
-  input.value = (new URL(window.location.href).searchParams.get("q") ?? "").slice(0, input.maxLength);
+  input.value = (new URL(window.location.href).searchParams.get("q") ?? "").slice(
+    0,
+    input.maxLength,
+  );
   input.addEventListener("input", search);
-  form.addEventListener("submit", event => { event.preventDefault(); search(); });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    search();
+  });
   document.getElementById("component-search-clear").addEventListener("click", () => {
     input.value = "";
     search();

@@ -20,7 +20,6 @@
   font-size: 0.8rem;
 }
 
-
 .wm-language-menu {
   position: absolute;
   inset-inline-end: 0;
@@ -52,7 +51,6 @@
   background: color-mix(in srgb, var(--wm-color-surface-muted) 78%, transparent);
   color: var(--wm-color-text);
 }
-
 
 .wm-language-trigger:focus-visible,
 .wm-language-option:focus-visible {

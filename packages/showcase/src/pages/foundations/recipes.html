@@ -9,53 +9,83 @@
     <main class="docs-main">
       <header class="page-header wm-card card">
         <h1 class="page-title">Composition recipes</h1>
-        <p class="page-lead">Complete workflows assembled from existing components. Application code owns the data and decisions.</p>
+        <p class="page-lead">
+          Complete workflows assembled from existing components. Application code owns the data and
+          decisions.
+        </p>
       </header>
       <nav aria-label="Recipe workflows">
         <a href="#settings">Settings form</a> · <a href="#search">Searchable list</a> ·
-        <a href="#pagination">Paginated list</a> · <a href="#sorting">Sortable table</a> · <a href="#confirmation">Destructive confirmation</a> ·
+        <a href="#pagination">Paginated list</a> · <a href="#sorting">Sortable table</a> ·
+        <a href="#confirmation">Destructive confirmation</a> ·
         <a href="#stress">Composition stress</a>
       </nav>
-      <p>These examples use neutral demo data and do not contact a server. See the
-        <a href="./agent-docs/recipes.md">canonical recipe guide and complete sources</a> for imports,
-        application boundaries, validation, and integration notes. Use <a href="../storybook/">Storybook</a>
-        to explore the Recipes group independently in light and dark themes.</p>
+      <p>
+        These examples use neutral demo data and do not contact a server. See the
+        <a href="./agent-docs/recipes.md">canonical recipe guide and complete sources</a> for
+        imports, application boundaries, validation, and integration notes. Use
+        <a href="../storybook/">Storybook</a> to explore the Recipes group independently in light
+        and dark themes.
+      </p>
       <section id="settings" class="react-doc-section" aria-labelledby="settings-title">
         <h2 id="settings-title">Complete settings form</h2>
-        <p>Edit workspace details and notification preferences. Save validates and commits the draft; discard restores the last saved values.</p>
+        <p>
+          Edit workspace details and notification preferences. Save validates and commits the draft;
+          discard restores the last saved values.
+        </p>
         <div id="settings-recipe"></div>
       </section>
       <section id="search" class="react-doc-section" aria-labelledby="search-title">
         <h2 id="search-title">Searchable document list</h2>
-        <p>Combine text search with category filters. Selected categories remain removable even when their count reaches zero.</p>
+        <p>
+          Combine text search with category filters. Selected categories remain removable even when
+          their count reaches zero.
+        </p>
         <div id="search-recipe"></div>
       </section>
       <section id="sorting" class="react-doc-section" aria-labelledby="sorting-title">
         <h2 id="sorting-title">Sortable invoice table</h2>
-        <p>Select a column to sort ascending, or use its separate direction control. Equal values use stable record IDs as a tie-breaker.</p>
+        <p>
+          Select a column to sort ascending, or use its separate direction control. Equal values use
+          stable record IDs as a tie-breaker.
+        </p>
         <div id="table-recipe"></div>
       </section>
       <section id="pagination" class="react-doc-section" aria-labelledby="pagination-title">
         <h2 id="pagination-title">Paginated document list</h2>
-        <p>Browse two documents per page. Search resets the controlled page in the same
-          application event as the query change; empty results hide pagination.</p>
+        <p>
+          Browse two documents per page. Search resets the controlled page in the same application
+          event as the query change; empty results hide pagination.
+        </p>
         <div id="pagination-recipe"></div>
       </section>
       <section id="confirmation" class="react-doc-section" aria-labelledby="confirmation-title">
         <h2 id="confirmation-title">Destructive confirmation</h2>
-        <p>Review the named target and consequences before deletion. Keep list or Escape cancels; successful deletion moves focus to the result.</p>
+        <p>
+          Review the named target and consequences before deletion. Keep list or Escape cancels;
+          successful deletion moves focus to the result.
+        </p>
         <div id="confirmation-recipe"></div>
       </section>
       <section id="stress" class="react-doc-section" aria-labelledby="stress-title">
         <h2 id="stress-title">Composition stress: narrow, dense and nested</h2>
-        <p>A 320px container combines long invoice names, compact controls and a modal with nested note/checklist popovers.
-          Search and sort records, then review a note using the keyboard. The table intentionally scrolls horizontally;
-          the page and toolbar should not. All drafts reset on remount.</p>
-        <p>Storybook's <strong>Recipes / Content stress</strong> also provides long illustrative translations
-          and measured rem-based text enlargement. The enlargement fixture is not browser text-only or page zoom.</p>
+        <p>
+          A 320px container combines long invoice names, compact controls and a modal with nested
+          note/checklist popovers. Search and sort records, then review a note using the keyboard.
+          The table intentionally scrolls horizontally; the page and toolbar should not. All drafts
+          reset on remount.
+        </p>
+        <p>
+          Storybook's <strong>Recipes / Content stress</strong> also provides long illustrative
+          translations and measured rem-based text enlargement. The enlargement fixture is not
+          browser text-only or page zoom.
+        </p>
         <div id="stress-recipe"></div>
       </section>
-      <noscript>Enable JavaScript to run these React workflows. The recipe guide remains readable without JavaScript.</noscript>
+      <noscript
+        >Enable JavaScript to run these React workflows. The recipe guide remains readable without
+        JavaScript.</noscript
+      >
     </main>
     <!-- site:docs-close -->
     <!-- site:vendors -->

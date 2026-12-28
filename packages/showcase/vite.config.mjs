@@ -11,7 +11,7 @@ const root = resolve(packageRoot, "src");
 const pagesRoot = resolve(root, "pages");
 const sitePlugin = showcaseSite(site, pagesRoot);
 const input = Object.fromEntries(
-  site.pages.map((page) => [page.file.slice(0, -5), resolve(pagesRoot, ...page.source.split("/"))])
+  site.pages.map((page) => [page.file.slice(0, -5), resolve(pagesRoot, ...page.source.split("/"))]),
 );
 
 export default defineConfig(({ command }) => ({
@@ -23,21 +23,21 @@ export default defineConfig(({ command }) => ({
     // Page source directories are flattened in the published site.
     renderBuiltUrl(filename, { hostType }) {
       if (hostType === "html") return `./${filename}`;
-    }
+    },
   },
   server: {
     host: "127.0.0.1",
     port: 4174,
-    strictPort: true
+    strictPort: true,
   },
   preview: {
     host: "127.0.0.1",
     port: 4174,
-    strictPort: true
+    strictPort: true,
   },
   build: {
     outDir: resolve(packageRoot, "../../dist/packages/showcase/showcase"),
     emptyOutDir: true,
-    rolldownOptions: { input }
-  }
+    rolldownOptions: { input },
+  },
 }));

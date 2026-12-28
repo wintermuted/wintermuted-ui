@@ -5,49 +5,75 @@ import type { GroupBase, Props, StylesConfig } from "react-select";
 import type { CSSObjectWithLabel, MenuListProps } from "react-select";
 
 /** Props for {@link MultiSelect}: the react-select props, with `isMulti` defaulting to `true`. */
-export type MultiSelectProps<Option = unknown, IsMulti extends boolean = true,
-  Group extends GroupBase<Option> = GroupBase<Option>> = Props<Option, IsMulti, Group>;
+export type MultiSelectProps<
+  Option = unknown,
+  IsMulti extends boolean = true,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+> = Props<Option, IsMulti, Group>;
 
 /**
  * Returns react-select styles that use the Wintermuted theme tokens.
  *
  * Inline values are CSS variables so open menus follow a theme change immediately.
  */
-function themeStyles<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(): StylesConfig<Option, IsMulti, Group> {
+function themeStyles<
+  Option,
+  IsMulti extends boolean,
+  Group extends GroupBase<Option>,
+>(): StylesConfig<Option, IsMulti, Group> {
   const muted = (base: CSSObjectWithLabel) => ({ ...base, color: "var(--wm-color-text-muted)" });
   return {
-  control: (base, state) => ({ ...base,
-    backgroundColor: "var(--wm-color-bg)", color: "var(--wm-color-text)",
-    borderColor: state.isFocused ? "var(--wm-color-accent)" : "var(--wm-color-border-strong)",
-    borderRadius: "var(--wm-radius-xs)",
-    boxShadow: state.isFocused ? "0 0 0 2px var(--wm-color-accent-border)" : "none",
-    ":hover": { borderColor: "var(--wm-color-accent)" },
-  }),
-  menu: base => ({ ...base, backgroundColor: "var(--wm-color-surface-solid)",
-    color: "var(--wm-color-text)", border: "1px solid var(--wm-color-border)" }),
-  menuPortal: base => ({ ...base, color: "var(--wm-color-text)" }),
-  groupHeading: muted,
-  noOptionsMessage: muted,
-  loadingMessage: muted,
-  option: (base, state) => ({ ...base,
-    backgroundColor: state.isSelected ? "var(--wm-color-accent-soft)"
-      : state.isFocused ? "var(--wm-color-surface-strong)" : "transparent",
-    color: state.isDisabled ? "var(--wm-color-text-muted)" : "var(--wm-color-text)",
-    ":active": { backgroundColor: "var(--wm-color-accent-soft)" },
-  }),
-  singleValue: base => ({ ...base, color: "var(--wm-color-text)" }),
-  input: base => ({ ...base, color: "var(--wm-color-text)" }),
-  placeholder: muted,
-  multiValue: base => ({ ...base, backgroundColor: "var(--wm-color-surface-strong)" }),
-  multiValueLabel: base => ({ ...base, color: "var(--wm-color-text)" }),
-  multiValueRemove: base => ({ ...base, color: "var(--wm-color-text-secondary)",
-    ":hover": { backgroundColor: "var(--wm-color-danger-soft)", color: "var(--wm-color-danger)" } }),
+    control: (base, state) => ({
+      ...base,
+      backgroundColor: "var(--wm-color-bg)",
+      color: "var(--wm-color-text)",
+      borderColor: state.isFocused ? "var(--wm-color-accent)" : "var(--wm-color-border-strong)",
+      borderRadius: "var(--wm-radius-xs)",
+      boxShadow: state.isFocused ? "0 0 0 2px var(--wm-color-accent-border)" : "none",
+      ":hover": { borderColor: "var(--wm-color-accent)" },
+    }),
+    menu: (base) => ({
+      ...base,
+      backgroundColor: "var(--wm-color-surface-solid)",
+      color: "var(--wm-color-text)",
+      border: "1px solid var(--wm-color-border)",
+    }),
+    menuPortal: (base) => ({ ...base, color: "var(--wm-color-text)" }),
+    groupHeading: muted,
+    noOptionsMessage: muted,
+    loadingMessage: muted,
+    option: (base, state) => ({
+      ...base,
+      backgroundColor: state.isSelected
+        ? "var(--wm-color-accent-soft)"
+        : state.isFocused
+          ? "var(--wm-color-surface-strong)"
+          : "transparent",
+      color: state.isDisabled ? "var(--wm-color-text-muted)" : "var(--wm-color-text)",
+      ":active": { backgroundColor: "var(--wm-color-accent-soft)" },
+    }),
+    singleValue: (base) => ({ ...base, color: "var(--wm-color-text)" }),
+    input: (base) => ({ ...base, color: "var(--wm-color-text)" }),
+    placeholder: muted,
+    multiValue: (base) => ({ ...base, backgroundColor: "var(--wm-color-surface-strong)" }),
+    multiValueLabel: (base) => ({ ...base, color: "var(--wm-color-text)" }),
+    multiValueRemove: (base) => ({
+      ...base,
+      color: "var(--wm-color-text-secondary)",
+      ":hover": { backgroundColor: "var(--wm-color-danger-soft)", color: "var(--wm-color-danger)" },
+    }),
   };
 }
 
 // Hides the menu status from sight but not from screen readers.
-const visuallyHidden: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden",
-  clipPath: "inset(50%)", whiteSpace: "nowrap" };
+const visuallyHidden: CSSProperties = {
+  position: "absolute",
+  width: 1,
+  height: 1,
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+};
 
 /**
  * Wraps a react-select menu list so that a menu showing only the no-options or loading message
@@ -75,17 +101,25 @@ function withMenuMessages<Option, IsMulti extends boolean, Group extends GroupBa
   return function MessageAwareMenuList(props: MenuListProps<Option, IsMulti, Group>) {
     const node = useRef<HTMLDivElement | null>(null);
     const hasOptions = Array.isArray(props.children);
-    const unannounced = !hasOptions && (props.selectProps.isLoading || !props.selectProps.options.length);
-    useEffect(() => announce(unannounced ? node.current?.textContent ?? "" : ""));
+    const unannounced =
+      !hasOptions && (props.selectProps.isLoading || !props.selectProps.options.length);
+    useEffect(() => announce(unannounced ? (node.current?.textContent ?? "") : ""));
     useEffect(() => () => announce(""), []);
-    return <MenuList {...props}
-      // react-select types innerRef as any Ref, but always passes its own callback.
-      innerRef={element => {
-        node.current = element;
-        (props.innerRef as RefCallback<HTMLDivElement>)(element);
-      }}
-      innerProps={hasOptions ? props.innerProps
-        : { ...props.innerProps, role: undefined, "aria-multiselectable": undefined }} />;
+    return (
+      <MenuList
+        {...props}
+        // react-select types innerRef as any Ref, but always passes its own callback.
+        innerRef={(element) => {
+          node.current = element;
+          (props.innerRef as RefCallback<HTMLDivElement>)(element);
+        }}
+        innerProps={
+          hasOptions
+            ? props.innerProps
+            : { ...props.innerProps, role: undefined, "aria-multiselectable": undefined }
+        }
+      />
+    );
   };
 }
 
@@ -100,19 +134,39 @@ function withMenuMessages<Option, IsMulti extends boolean, Group extends GroupBa
  * react-select announces search results itself. Like react-select's own live region, the status
  * follows the `aria-live` prop.
  */
-export function MultiSelect<Option = unknown, IsMulti extends boolean = true,
-  Group extends GroupBase<Option> = GroupBase<Option>>({
-  styles: overrides, isMulti, id, className, components, ...props
+export function MultiSelect<
+  Option = unknown,
+  IsMulti extends boolean = true,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+>({
+  styles: overrides,
+  isMulti,
+  id,
+  className,
+  components,
+  ...props
 }: MultiSelectProps<Option, IsMulti, Group>) {
   const generated = useId();
   const [message, setMessage] = useState("");
   const menuList = components?.MenuList ?? defaultComponents.MenuList;
-  const MenuList = useMemo(() => withMenuMessages<Option, IsMulti, Group>(menuList, setMessage), [menuList]);
-  return <><ReactSelect<Option, IsMulti, Group>
-    instanceId={generated} {...props} inputId={props.inputId ?? id}
-    className={["wm-search-select", className].filter(Boolean).join(" ")}
-    isMulti={isMulti === undefined ? (true as IsMulti) : isMulti}
-    styles={mergeStyles(themeStyles<Option, IsMulti, Group>(), overrides)}
-    components={{ ...components, MenuList }}
-  /><span role="status" aria-live={props["aria-live"]} style={visuallyHidden}>{message}</span></>;
+  const MenuList = useMemo(
+    () => withMenuMessages<Option, IsMulti, Group>(menuList, setMessage),
+    [menuList],
+  );
+  return (
+    <>
+      <ReactSelect<Option, IsMulti, Group>
+        instanceId={generated}
+        {...props}
+        inputId={props.inputId ?? id}
+        className={["wm-search-select", className].filter(Boolean).join(" ")}
+        isMulti={isMulti === undefined ? (true as IsMulti) : isMulti}
+        styles={mergeStyles(themeStyles<Option, IsMulti, Group>(), overrides)}
+        components={{ ...components, MenuList }}
+      />
+      <span role="status" aria-live={props["aria-live"]} style={visuallyHidden}>
+        {message}
+      </span>
+    </>
+  );
 }

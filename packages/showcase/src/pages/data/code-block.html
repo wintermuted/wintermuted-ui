@@ -6,88 +6,118 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <!-- component-reference-links -->
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Components</span>
-          <h1 class="page-title">Code Block</h1>
-          <p class="page-lead">
-            A composed component built from <code>.code-sample</code>, <code>.code-block</code>, and
-            <code>.code-copy-btn</code>. Supports Prism.js syntax highlighting, a CSS-generated
-            language header bar, and a one-click copy button.
-          </p>
-          <p class="component-source">
-            Source files:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/src/styles/showcase.css">showcase/src/styles/showcase.css</a>,
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/public/showcase.js">showcase/showcase.js</a>
-          </p>
-        </header>
-        <section aria-labelledby="css-pattern-guidance">
-          <h2 class="docs-title-heading" id="css-pattern-guidance">Pattern ownership and alternatives</h2>
-          <p>The shell shown here is HTML/CSS with showcase-owned copy behavior, not a
-            core React CodeBlock export. Preserve semantic <code>pre</code>/<code>code</code>,
-            escaped text, scroll access and a named keyboard-operable copy button.
-            Do not rely on syntax color alone. Applications own clipboard failure feedback.</p>
-          <p>Use plain <code>pre</code>/<code>code</code> when highlighting is unnecessary.
-            Optional <a href="./react-runtimes.html">PrismCodeBlock</a> and the framework-neutral
-            Prism adapter own their separate runtime/CSS contracts and explicit initialization;
-            importing the theme does not initialize Prism or copy behavior.</p>
-        </section>
+    <main class="docs-main">
+      <!-- component-reference-links -->
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Components</span>
+        <h1 class="page-title">Code Block</h1>
+        <p class="page-lead">
+          A composed component built from <code>.code-sample</code>, <code>.code-block</code>, and
+          <code>.code-copy-btn</code>. Supports Prism.js syntax highlighting, a CSS-generated
+          language header bar, and a one-click copy button.
+        </p>
+        <p class="component-source">
+          Source files:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/src/styles/showcase.css"
+            >showcase/src/styles/showcase.css</a
+          >,
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/public/showcase.js"
+            >showcase/showcase.js</a
+          >
+        </p>
+      </header>
+      <section aria-labelledby="css-pattern-guidance">
+        <h2 class="docs-title-heading" id="css-pattern-guidance">
+          Pattern ownership and alternatives
+        </h2>
+        <p>
+          The shell shown here is HTML/CSS with showcase-owned copy behavior, not a core React
+          CodeBlock export. Preserve semantic <code>pre</code>/<code>code</code>, escaped text,
+          scroll access and a named keyboard-operable copy button. Do not rely on syntax color
+          alone. Applications own clipboard failure feedback.
+        </p>
+        <p>
+          Use plain <code>pre</code>/<code>code</code> when highlighting is unnecessary. Optional
+          <a href="./react-runtimes.html">PrismCodeBlock</a> and the framework-neutral Prism adapter
+          own their separate runtime/CSS contracts and explicit initialization; importing the theme
+          does not initialize Prism or copy behavior.
+        </p>
+      </section>
 
-        <!-- Anatomy -->
-          <h2>Anatomy</h2>
-          <p>Three elements compose a full code sample:</p>
-          <ul class="wm-list" style="margin: 0.75rem 0;">
-            <li>
-              <strong><code>.code-sample</code></strong> — Outer wrapper. Sets <code>position: relative</code>
-              and holds a <code>data-lang</code> attribute used by the <code>::before</code> pseudo-element
-              to render the header bar label.
-            </li>
-            <li>
-              <strong><code>.code-copy-btn</code></strong> — Absolutely positioned button in the header bar.
-              Reads the <code>&lt;pre&gt;</code> text content and writes to the clipboard. Shows "Copied!"
-              feedback for 1.5 s.
-            </li>
-            <li>
-              <strong><code>.code-block</code></strong> — The <code>&lt;pre&gt;</code> element that contains a
-              <code>&lt;code class="language-*"&gt;</code> child for Prism.js tokenization. Code blocks and
-              inline code read left to right, even in a right-to-left page.
-            </li>
-          </ul>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
+      <!-- Anatomy -->
+      <h2>Anatomy</h2>
+      <p>Three elements compose a full code sample:</p>
+      <ul class="wm-list" style="margin: 0.75rem 0">
+        <li>
+          <strong><code>.code-sample</code></strong> — Outer wrapper. Sets
+          <code>position: relative</code> and holds a <code>data-lang</code> attribute used by the
+          <code>::before</code> pseudo-element to render the header bar label.
+        </li>
+        <li>
+          <strong><code>.code-copy-btn</code></strong> — Absolutely positioned button in the header
+          bar. Reads the <code>&lt;pre&gt;</code> text content and writes to the clipboard. Shows
+          "Copied!" feedback for 1.5 s.
+        </li>
+        <li>
+          <strong><code>.code-block</code></strong> — The <code>&lt;pre&gt;</code> element that
+          contains a <code>&lt;code class="language-*"&gt;</code> child for Prism.js tokenization.
+          Code blocks and inline code read left to right, even in a right-to-left page.
+        </li>
+      </ul>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="code-sample" data-lang="html"&gt;
   &lt;button class="code-copy-btn" type="button" data-copy&gt;Copy&lt;/button&gt;
   &lt;pre class="code-block"&gt;&lt;code class="language-html"&gt;
     &lt;!-- your escaped HTML here --&gt;
   &lt;/code&gt;&lt;/pre&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2 id="code-preview">Preview and source</h2>
-          <p>Use <code>.wm-code-preview</code> to pair a padded live preview with an
-            edge-to-edge source pane. Load <code>styles/components/code-preview.css</code>
-            and tokens, or the complete theme. The sheet includes code-block styling;
-            load preview controls' styles separately. Highlighting, source updates,
-            line numbers and clipboard feedback remain application-owned.</p>
-          <div class="wm-code-preview">
-            <div class="wm-code-preview-demo">
-              <a class="wm-btn wm-btn-primary" href="./installation.html">Start a project</a>
-            </div>
-            <div class="wm-code-preview-source">
-              <div class="code-sample" data-lang="html">
-                <pre class="code-block" tabindex="0" role="region" aria-label="Preview link source"><code class="language-html">&lt;a class="wm-btn wm-btn-primary" href="./installation.html"&gt;Start a project&lt;/a&gt;</code></pre>
-              </div>
-            </div>
+      <h2 id="code-preview">Preview and source</h2>
+      <p>
+        Use <code>.wm-code-preview</code> to pair a padded live preview with an edge-to-edge source
+        pane. Load <code>styles/components/code-preview.css</code> and tokens, or the complete
+        theme. The sheet includes code-block styling; load preview controls' styles separately.
+        Highlighting, source updates, line numbers and clipboard feedback remain application-owned.
+      </p>
+      <div class="wm-code-preview">
+        <div class="wm-code-preview-demo">
+          <a class="wm-btn wm-btn-primary" href="./installation.html">Start a project</a>
+        </div>
+        <div class="wm-code-preview-source">
+          <div class="code-sample" data-lang="html">
+            <pre
+              class="code-block"
+              tabindex="0"
+              role="region"
+              aria-label="Preview link source"
+            ><code class="language-html">&lt;a class="wm-btn wm-btn-primary" href="./installation.html"&gt;Start a project&lt;/a&gt;</code></pre>
           </div>
-          <p>Place preview content in <code>.wm-code-preview-demo</code> and a code
-            sample in <code>.wm-code-preview-source</code>. Both remain mounted in
-            document order. React's <code>CodePreview</code> exposes preview children
-            and a rendered <code>code</code> slot, without adding a Prism dependency:</p>
-          <div class="code-sample" data-lang="tsx">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
+        </div>
+      </div>
+      <p>
+        Place preview content in <code>.wm-code-preview-demo</code> and a code sample in
+        <code>.wm-code-preview-source</code>. Both remain mounted in document order. React's
+        <code>CodePreview</code> exposes preview children and a rendered <code>code</code> slot,
+        without adding a Prism dependency:
+      </p>
+      <div class="code-sample" data-lang="tsx">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="TSX code sample"
+        ><code class="language-tsx">import { Button, CodePreview } from "@wintermuted/ui-react";
 
 const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start a project&lt;/button&gt;';
 
@@ -100,42 +130,65 @@ const source = '&lt;button class="wm-btn wm-btn-primary" type="button"&gt;Start 
 }&gt;
   &lt;Button&gt;Start a project&lt;/Button&gt;
 &lt;/CodePreview&gt;;</code></pre>
-          </div>
-          <p>Try the live <a href="./react.html">React examples</a>, or compose the
-            optional <a href="./react-runtimes.html#prism-external">PrismCodeBlock</a>
-            in the code slot with its own explicitly loaded syntax stylesheet.</p>
-        <hr>
+      </div>
+      <p>
+        Try the live <a href="./react.html">React examples</a>, or compose the optional
+        <a href="./react-runtimes.html#prism-external">PrismCodeBlock</a> in the code slot with its
+        own explicitly loaded syntax stylesheet.
+      </p>
+      <hr />
 
-        <!-- Language: HTML -->
-          <h2>HTML</h2>
-          <p>Set <code>data-lang="html"</code> and <code>class="language-html"</code> on the inner <code>&lt;code&gt;</code>.</p>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
+      <!-- Language: HTML -->
+      <h2>HTML</h2>
+      <p>
+        Set <code>data-lang="html"</code> and <code>class="language-html"</code> on the inner
+        <code>&lt;code&gt;</code>.
+      </p>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-card card" style="padding: 1rem;"&gt;
   &lt;h3&gt;Card Title&lt;/h3&gt;
   &lt;p&gt;Card body text.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Language: JavaScript -->
-          <h2>JavaScript</h2>
-          <p>Use <code>data-lang="js"</code> and <code>class="language-js"</code> (or <code>language-javascript</code>).</p>
-          <div class="code-sample" data-lang="js">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
+      <!-- Language: JavaScript -->
+      <h2>JavaScript</h2>
+      <p>
+        Use <code>data-lang="js"</code> and <code>class="language-js"</code> (or
+        <code>language-javascript</code>).
+      </p>
+      <div class="code-sample" data-lang="js">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript">const saved = localStorage.getItem('wm-showcase-theme');
 if (saved === 'dark') {
   document.documentElement.setAttribute('data-theme', 'dark');
 }</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Language: CSS -->
-          <h2>CSS</h2>
-          <p>Use <code>data-lang="css"</code> and <code>class="language-css"</code>.</p>
-          <div class="code-sample" data-lang="css">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">:root {
+      <!-- Language: CSS -->
+      <h2>CSS</h2>
+      <p>Use <code>data-lang="css"</code> and <code>class="language-css"</code>.</p>
+      <div class="code-sample" data-lang="css">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="CSS code sample"
+        ><code class="language-css">:root {
   --wm-color-accent: #3b82f6;
   --wm-radius-md: 0.5rem;
 }
@@ -144,45 +197,57 @@ if (saved === 'dark') {
   --wm-color-bg: #141414;
   --wm-color-surface: #1a1a1a;
 }</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Language: Bash -->
-          <h2>Bash / Shell</h2>
-          <p>Use <code>data-lang="bash"</code> and <code>class="language-bash"</code>.</p>
-          <div class="code-sample" data-lang="bash">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="Shell code sample"><code class="language-bash">npm install @wintermuted/ui-theme
+      <!-- Language: Bash -->
+      <h2>Bash / Shell</h2>
+      <p>Use <code>data-lang="bash"</code> and <code>class="language-bash"</code>.</p>
+      <div class="code-sample" data-lang="bash">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="Shell code sample"
+        ><code class="language-bash">npm install @wintermuted/ui-theme
 # or
 yarn add @wintermuted/ui-theme</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Mermaid Diagrams -->
-          <h2>Mermaid Diagrams</h2>
-          <p>
-            Mermaid usage now has a dedicated component page with setup guidance, rendering examples,
-            and docs patterns.
-          </p>
-          <p>
-            <a class="btn btn-secondary btn-sm" href="./mermaid.html">Open Mermaid component docs</a>
-          </p>
-        <hr>
+      <!-- Mermaid Diagrams -->
+      <h2>Mermaid Diagrams</h2>
+      <p>
+        Mermaid usage now has a dedicated component page with setup guidance, rendering examples,
+        and docs patterns.
+      </p>
+      <p>
+        <a class="btn btn-secondary btn-sm" href="./mermaid.html">Open Mermaid component docs</a>
+      </p>
+      <hr />
 
-        <!-- Copy Button Behavior -->
-          <h2>Copy Button Behavior</h2>
-          <p>
-            The <code>.code-copy-btn</code> element requires a <code>data-copy</code> attribute to be wired
-            by <code>showcase.js</code>. On click, the script reads <code>pre.textContent.trim()</code>
-            (post-Prism tokenization) and calls <code>navigator.clipboard.writeText()</code>. The button
-            label changes to "Copied!" for 1.5 seconds, then resets.
-          </p>
-          <p style="margin-top: 0.5rem;">
-            The copy button is always visible — positioned absolutely in the header bar. No hover required.
-          </p>
-          <div class="code-sample" data-lang="js">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">// showcase.js — wireCopyButtons()
+      <!-- Copy Button Behavior -->
+      <h2>Copy Button Behavior</h2>
+      <p>
+        The <code>.code-copy-btn</code> element requires a <code>data-copy</code> attribute to be
+        wired by <code>showcase.js</code>. On click, the script reads
+        <code>pre.textContent.trim()</code> (post-Prism tokenization) and calls
+        <code>navigator.clipboard.writeText()</code>. The button label changes to "Copied!" for 1.5
+        seconds, then resets.
+      </p>
+      <p style="margin-top: 0.5rem">
+        The copy button is always visible — positioned absolutely in the header bar. No hover
+        required.
+      </p>
+      <div class="code-sample" data-lang="js">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript">// showcase.js — wireCopyButtons()
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const pre = btn.closest('.code-sample').querySelector('pre');
@@ -192,19 +257,25 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
     });
   });
 });</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Header Bar via CSS -->
-          <h2>Header Bar via CSS</h2>
-          <p>
-            The language label in the header bar is generated entirely in CSS using the <code>::before</code>
-            pseudo-element and the <code>attr()</code> function. No JavaScript reads the <code>data-lang</code>
-            attribute — the label is purely decorative metadata for the reader.
-          </p>
-          <div class="code-sample" data-lang="css">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="CSS code sample"><code class="language-css">/* showcase.css */
+      <!-- Header Bar via CSS -->
+      <h2>Header Bar via CSS</h2>
+      <p>
+        The language label in the header bar is generated entirely in CSS using the
+        <code>::before</code> pseudo-element and the <code>attr()</code> function. No JavaScript
+        reads the <code>data-lang</code>
+        attribute — the label is purely decorative metadata for the reader.
+      </p>
+      <div class="code-sample" data-lang="css">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="CSS code sample"
+        ><code class="language-css">/* showcase.css */
 .code-sample {
   position: relative;
 }
@@ -221,18 +292,23 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   letter-spacing: 0.06em;
   color: var(--wm-color-text-muted);
 }</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Prism Integration -->
-          <h2>Prism.js Integration</h2>
-          <p>
-            Highlighting uses <code>@wintermuted/ui-prism</code> with explicit local grammars.
-            Load its stylesheet and initialize after adding code samples. No remote autoloader is used.
-          </p>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
+      <!-- Prism Integration -->
+      <h2>Prism.js Integration</h2>
+      <p>
+        Highlighting uses <code>@wintermuted/ui-prism</code> with explicit local grammars. Load its
+        stylesheet and initialize after adding code samples. No remote autoloader is used.
+      </p>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;!-- In &lt;head&gt; --&gt;
 &lt;link
   rel="stylesheet"
   href="./assets/ui-prism/styles/prism.css"
@@ -243,17 +319,22 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   src="./assets/ui-prism/standalone/global.js"
 &gt;&lt;/script&gt;
 &lt;!-- Copy the package's styles and standalone directories intact. --&gt;</code></pre>
-          </div>
-          <div class="code-sample" data-lang="js">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
+      </div>
+      <div class="code-sample" data-lang="js">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript">const highlighter = await WintermutedPrism.initPrism();
 highlighter.highlightAll(document);
 
 // npm: import { initPrism } from "@wintermuted/ui-prism";
 // const highlighter = await initPrism();
 // import "@wintermuted/ui-prism/styles/prism.css";</code></pre>
-          </div>
-      </main>
+      </div>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

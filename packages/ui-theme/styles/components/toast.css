@@ -40,7 +40,10 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s 0.2s;
 }
 
 .wm-toast[hidden] {
@@ -79,7 +82,9 @@
   font-size: 0.75rem;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.1s ease, color 0.1s ease;
+  transition:
+    background 0.1s ease,
+    color 0.1s ease;
 
   /* override base.css width:100% on button */
   width: auto;

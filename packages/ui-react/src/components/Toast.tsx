@@ -26,7 +26,9 @@ export function Toast({
       aria-live="polite"
       aria-hidden={!open}
       hidden={!open}
-      ref={(element) => { element?.toggleAttribute("inert", !open); }}
+      ref={(element) => {
+        element?.toggleAttribute("inert", !open);
+      }}
     >
       <span>{message}</span>
       {action}

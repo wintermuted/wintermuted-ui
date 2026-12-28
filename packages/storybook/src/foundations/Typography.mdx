@@ -18,7 +18,12 @@ iframe so Storybook Docs styles cannot replace the theme's document rules.
 The two examples explicitly select light and dark with story globals.
 Their iframe appearance is fixed, independent of the Docs toolbar.
 
-<Canvas of={Examples.Typography} meta={Examples} story={{ inline: false, height: "400px" }} sourceState="shown" />
+<Canvas
+  of={Examples.Typography}
+  meta={Examples}
+  story={{ inline: false, height: "400px" }}
+  sourceState="shown"
+/>
 <Canvas of={Examples.DarkTypography} meta={Examples} story={{ inline: false, height: "400px" }} />
 
 ## Canonical document rules

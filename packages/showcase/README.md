@@ -837,29 +837,29 @@ controls and native-select fallbacks keep their existing treatment. Keyboard
 navigation scrolls only the menu, not the article.
 Presets without a dedicated heading font use their own body-font fallback.
 
-| Book reference | Theme name | Source background | Source foreground |
-| --- | --- | --- | --- |
-| [Nomad Letters](https://stripe.press/book/nomad-letters) | Nomad | `#e2e9f0` | `#1c1b19` |
-| [Built to Grow](https://stripe.press/book/built-to-grow) | Grow | `#292432` | `#dbc895` |
-| [Maintenance](https://stripe.press/book/maintenance-part-one) | Maintenance | `#6e665b` | `#dfc78e` |
-| [The Art of Doing Science and Engineering](https://stripe.press/book/the-art-of-doing-science-and-engineering) | Science | `#303328` | `#f9c350` |
-| [The Origins of Efficiency](https://stripe.press/book/origins-of-efficiency) | Efficiency | `#0d121f` | `#d0d1d4` |
-| [Poor Charlie's Almanack](https://stripe.press/book/poor-charlies-almanack) | Almanack | `#18185e` | `#c1b676` |
-| [The Making of Prince of Persia](https://stripe.press/book/the-making-of-prince-of-persia) | Persia | `#2328a0` | `#ef9e40` |
-| [The Scaling Era](https://stripe.press/book/scaling) | Scaling Era | `#e2e2e2` | `#504f4f` |
-| [Boom](https://stripe.press/book/boom) | Boom | `#4d1a28` | `#ebadcb` |
-| [Scaling People](https://stripe.press/book/scaling-people) | Scaling People | `#143199` | `#dee6ff` |
-| [Where Is My Flying Car?](https://stripe.press/book/where-is-my-flying-car) | Flying Car | `#96dced` | `#3d3d3d` |
-| [The Big Score](https://stripe.press/book/the-big-score) | Big Score | `#442c25` | `#e48244` |
-| [Pieces of the Action](https://stripe.press/book/pieces-of-the-action) | Action | `#93935f` | `#333032` |
-| [Working in Public](https://stripe.press/book/working-in-public) | Public | `#ffb55e` | `#0b1743` |
-| [Scientific Freedom](https://stripe.press/book/scientific-freedom) | Scientific Freedom | `#222222` | `#ff4445` |
-| [Get Together](https://stripe.press/book/get-together) | Get Together | `#ff9e5a` | `#452121` |
-| [An Elegant Puzzle](https://stripe.press/book/an-elegant-puzzle) | Elegant Puzzle | `#2f2f2f` | `#dbdbdb` |
-| [The Revolt of the Public](https://stripe.press/book/the-revolt-of-the-public) | Revolt | `#201e8e` | `#f366ff` |
-| [Stubborn Attachments](https://stripe.press/book/stubborn-attachments) | Stubborn Attachments | `#ffa6a6` | `#222222` |
-| [The Dream Machine](https://stripe.press/book/the-dream-machine) | Dream Machine | `#e2e9f0` | `#222222` |
-| [High Growth Handbook](https://stripe.press/book/high-growth-handbook) | High Growth | `#353f54` | `#0aeb9a` |
+| Book reference                                                                                                 | Theme name           | Source background | Source foreground |
+| -------------------------------------------------------------------------------------------------------------- | -------------------- | ----------------- | ----------------- |
+| [Nomad Letters](https://stripe.press/book/nomad-letters)                                                       | Nomad                | `#e2e9f0`         | `#1c1b19`         |
+| [Built to Grow](https://stripe.press/book/built-to-grow)                                                       | Grow                 | `#292432`         | `#dbc895`         |
+| [Maintenance](https://stripe.press/book/maintenance-part-one)                                                  | Maintenance          | `#6e665b`         | `#dfc78e`         |
+| [The Art of Doing Science and Engineering](https://stripe.press/book/the-art-of-doing-science-and-engineering) | Science              | `#303328`         | `#f9c350`         |
+| [The Origins of Efficiency](https://stripe.press/book/origins-of-efficiency)                                   | Efficiency           | `#0d121f`         | `#d0d1d4`         |
+| [Poor Charlie's Almanack](https://stripe.press/book/poor-charlies-almanack)                                    | Almanack             | `#18185e`         | `#c1b676`         |
+| [The Making of Prince of Persia](https://stripe.press/book/the-making-of-prince-of-persia)                     | Persia               | `#2328a0`         | `#ef9e40`         |
+| [The Scaling Era](https://stripe.press/book/scaling)                                                           | Scaling Era          | `#e2e2e2`         | `#504f4f`         |
+| [Boom](https://stripe.press/book/boom)                                                                         | Boom                 | `#4d1a28`         | `#ebadcb`         |
+| [Scaling People](https://stripe.press/book/scaling-people)                                                     | Scaling People       | `#143199`         | `#dee6ff`         |
+| [Where Is My Flying Car?](https://stripe.press/book/where-is-my-flying-car)                                    | Flying Car           | `#96dced`         | `#3d3d3d`         |
+| [The Big Score](https://stripe.press/book/the-big-score)                                                       | Big Score            | `#442c25`         | `#e48244`         |
+| [Pieces of the Action](https://stripe.press/book/pieces-of-the-action)                                         | Action               | `#93935f`         | `#333032`         |
+| [Working in Public](https://stripe.press/book/working-in-public)                                               | Public               | `#ffb55e`         | `#0b1743`         |
+| [Scientific Freedom](https://stripe.press/book/scientific-freedom)                                             | Scientific Freedom   | `#222222`         | `#ff4445`         |
+| [Get Together](https://stripe.press/book/get-together)                                                         | Get Together         | `#ff9e5a`         | `#452121`         |
+| [An Elegant Puzzle](https://stripe.press/book/an-elegant-puzzle)                                               | Elegant Puzzle       | `#2f2f2f`         | `#dbdbdb`         |
+| [The Revolt of the Public](https://stripe.press/book/the-revolt-of-the-public)                                 | Revolt               | `#201e8e`         | `#f366ff`         |
+| [Stubborn Attachments](https://stripe.press/book/stubborn-attachments)                                         | Stubborn Attachments | `#ffa6a6`         | `#222222`         |
+| [The Dream Machine](https://stripe.press/book/the-dream-machine)                                               | Dream Machine        | `#e2e9f0`         | `#222222`         |
+| [High Growth Handbook](https://stripe.press/book/high-growth-handbook)                                         | High Growth          | `#353f54`         | `#0aeb9a`         |
 
 Inventory-inspired presets retain the original radii; Press explicitly sets
 the editable control and card radii to zero in both appearances.
@@ -1000,13 +1000,13 @@ Keep their source attribution below when refreshing assets. The JSON Resume mark
 comes from its public project listing; Overworld uses its approved map-and-transit
 SVG, pinned to the adoption commit below.
 
-| Asset | Original source |
-| --- | --- |
-| `game-of-life.svg` | [Game of Life app icon](https://github.com/wintermuted/game-of-life/blob/HEAD/packages/app/public/gol-mark.svg) |
-| `icon-builder.svg` | [Icon Builder's preview favicon](https://github.com/wintermuted/icon-builder/blob/HEAD/assets/svg/wintermuted-brand/wm-wintermuted-mark.svg) |
-| `blog.png` | [Blog logo](https://github.com/wintermuted/blog/blob/HEAD/logo.png) |
-| `jsonresume.svg` | [JSON Resume project mark](https://github.com/wintermuted/blog/blob/HEAD/assets/img/projects/jsonresume-theme-wintermuted/jsonresume-theme-wintermuted-mark.svg) |
-| `overworld.svg` | [Overworld app icon](https://github.com/wintermuted/overworld/blob/c7ea00c1c44a5a75410c2dae651ad4dfefdc7309/public/overworld-icon.svg) |
+| Asset              | Original source                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `game-of-life.svg` | [Game of Life app icon](https://github.com/wintermuted/game-of-life/blob/HEAD/packages/app/public/gol-mark.svg)                                                  |
+| `icon-builder.svg` | [Icon Builder's preview favicon](https://github.com/wintermuted/icon-builder/blob/HEAD/assets/svg/wintermuted-brand/wm-wintermuted-mark.svg)                     |
+| `blog.png`         | [Blog logo](https://github.com/wintermuted/blog/blob/HEAD/logo.png)                                                                                              |
+| `jsonresume.svg`   | [JSON Resume project mark](https://github.com/wintermuted/blog/blob/HEAD/assets/img/projects/jsonresume-theme-wintermuted/jsonresume-theme-wintermuted-mark.svg) |
+| `overworld.svg`    | [Overworld app icon](https://github.com/wintermuted/overworld/blob/c7ea00c1c44a5a75410c2dae651ad4dfefdc7309/public/overworld-icon.svg)                           |
 
 Create an HTML file in the appropriate category, such as `src/pages/foundations/example.html`:
 
@@ -1040,15 +1040,15 @@ Add `{ file: "example.html", source: "foundations/example.html", label: "Example
 
 ### Layouts, assets, and slots
 
-| Setting | Behavior |
-| --- | --- |
-| `layout: "docs"` (default) | Shared header/sidebar/shell; keep `<main class="docs-main">` and its attributes in the page. |
-| `layout: "standalone"` | No docs chrome; omit `docs-open`/`docs-close` slots and author the full body. |
-| `profile: "docs"` (docs-layout default) | Inter, theme/showcase CSS, favicons, Prism, Lucide, and shared runtime. |
-| `profile: "icons"` | Same document styling, Lucide and runtime, without Prism JavaScript. |
-| `profile: "react"` | Theme/showcase CSS and shared runtime; reference `/styles/react.css` and `/examples/react.js` in the page. |
-| `profile: "standalone"` (standalone-layout default) | Theme/showcase CSS and favicons; no shared runtime or vendor scripts. |
-| `themeOwner: "react"` | Leave theme state to the React examples; omit the classic theme toggle. |
+| Setting                                             | Behavior                                                                                                   |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `layout: "docs"` (default)                          | Shared header/sidebar/shell; keep `<main class="docs-main">` and its attributes in the page.               |
+| `layout: "standalone"`                              | No docs chrome; omit `docs-open`/`docs-close` slots and author the full body.                              |
+| `profile: "docs"` (docs-layout default)             | Inter, theme/showcase CSS, favicons, Prism, Lucide, and shared runtime.                                    |
+| `profile: "icons"`                                  | Same document styling, Lucide and runtime, without Prism JavaScript.                                       |
+| `profile: "react"`                                  | Theme/showcase CSS and shared runtime; reference `/styles/react.css` and `/examples/react.js` in the page. |
+| `profile: "standalone"` (standalone-layout default) | Theme/showcase CSS and favicons; no shared runtime or vendor scripts.                                      |
+| `themeOwner: "react"`                               | Leave theme state to the React examples; omit the classic theme toggle.                                    |
 
 Each page requires exactly one `site:head`, `site:vendors`, and `site:scripts` slot. Docs pages additionally require one `site:docs-open` and `site:docs-close`, surrounding the main element. Empty asset slots are valid for profiles that do not use them. Unknown, missing, or duplicate slots fail with a filename-specific error instead of emitting a partial site.
 

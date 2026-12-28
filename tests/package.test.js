@@ -18,7 +18,11 @@ test("consumer guidance has valid package-local README links and declared packag
       const content = await readFile(new URL(file, source), "utf8");
       if (anchor) {
         const headings = [...content.matchAll(/^#+ (.+)$/gm)].map(([, heading]) =>
-          heading.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s/g, "-"));
+          heading
+            .toLowerCase()
+            .replace(/[^\w\s-]/g, "")
+            .replace(/\s/g, "-"),
+        );
         assert.ok(headings.includes(anchor), `${project}: ${target}`);
       }
     }
@@ -58,19 +62,45 @@ test("transferred controls retain context-free sources, explicit CSS and public 
   const reactRoot = new URL("../ui-react/src/", root);
   const barrel = await readFile(new URL("index.tsx", reactRoot), "utf8");
   const interfaces = await readFile(new URL("interfaces.ts", reactRoot), "utf8");
-  for (const name of ["ToggleGroup", "FacetFilter", "SortableTableHeader", "StatCard", "RankedBarList",
-    "Toast", "ColorPicker", "NumberStepper", "LanguageSelector", "PageHeader", "Breadcrumbs", "PreviewImage", "FilterPanel",
-    "LoadStatus", "RefreshAction", "ActionDisclosure"]) {
+  for (const name of [
+    "ToggleGroup",
+    "FacetFilter",
+    "SortableTableHeader",
+    "StatCard",
+    "RankedBarList",
+    "Toast",
+    "ColorPicker",
+    "NumberStepper",
+    "LanguageSelector",
+    "PageHeader",
+    "Breadcrumbs",
+    "PreviewImage",
+    "FilterPanel",
+    "LoadStatus",
+    "RefreshAction",
+    "ActionDisclosure",
+  ]) {
     assert.ok(barrel.includes(`export { ${name} } from "./components/${name}.js"`), name);
     assert.ok(barrel.includes(`${name}Props`), `${name} public props`);
     assert.ok(interfaces.includes(`export interface ${name}Props`), name);
     const source = await readFile(new URL(`components/${name}.tsx`, reactRoot), "utf8");
-    assert.doesNotMatch(source, /wm-staged|game-of-life|ui-staging|@inventory\/|lucide|react-router|i18next|localStorage|indexedDB|setTimeout|App\.css/);
+    assert.doesNotMatch(
+      source,
+      /wm-staged|game-of-life|ui-staging|@inventory\/|lucide|react-router|i18next|localStorage|indexedDB|setTimeout|App\.css/,
+    );
     assert.doesNotMatch(source, /import\s+["'][^"']+\.css["']/);
-    for (const match of source.matchAll(/from\s+["'](\.[^"']+)["']/g)) assert.ok(match[1].endsWith(".js"), match[1]);
+    for (const match of source.matchAll(/from\s+["'](\.[^"']+)["']/g))
+      assert.ok(match[1].endsWith(".js"), match[1]);
   }
-  for (const name of ["color-picker", "ranked-bar-list", "number-stepper", "language-selector", "filter-panel",
-    "load-status", "action-disclosure"]) {
+  for (const name of [
+    "color-picker",
+    "ranked-bar-list",
+    "number-stepper",
+    "language-selector",
+    "filter-panel",
+    "load-status",
+    "action-disclosure",
+  ]) {
     const css = await readFile(new URL(`styles/components/${name}.css`, root), "utf8");
     assert.doesNotMatch(css, /wm-staged|grid-overlay-controls|play-about|App\.css/);
   }
@@ -83,24 +113,41 @@ test("loading and disclosure transfer resolves only package-owned modules withou
     for (const [, specifier] of source.matchAll(/(?:from\s+|import\s*)["']([^"']+)["']/g)) {
       if (specifier === "react") continue;
       assert.match(specifier, /^\.\.?\/[^/]+\.js$/, `${name}: ${specifier}`);
-      const target = new URL(specifier.replace(/\.js$/, specifier.includes("interfaces") || specifier.includes("utils") ? ".ts" : ".tsx"),
-        new URL(`components/${name}.tsx`, reactRoot));
+      const target = new URL(
+        specifier.replace(
+          /\.js$/,
+          specifier.includes("interfaces") || specifier.includes("utils") ? ".ts" : ".tsx",
+        ),
+        new URL(`components/${name}.tsx`, reactRoot),
+      );
       await access(target);
     }
-    assert.doesNotMatch(source, /@overworld|ui-staging|react-router|mapbox|localStorage|sessionStorage|fetch\s*\(|Date\.now|navigator\.|TriMet|Portland|planner-|places-|arrival/i);
+    assert.doesNotMatch(
+      source,
+      /@overworld|ui-staging|react-router|mapbox|localStorage|sessionStorage|fetch\s*\(|Date\.now|navigator\.|TriMet|Portland|planner-|places-|arrival/i,
+    );
     assert.doesNotMatch(source, /vite\/client|\.css["']/);
   }
   const barrel = await readFile(new URL("index.tsx", reactRoot), "utf8");
   assert.equal(barrel.replace(/export[\s\S]*?from\s+["'][^"']+["'];/g, "").trim(), "");
-  for (const name of ["LoadIssue", "LoadStatusHelp", "ActionDisclosureAction"]) assert.ok(barrel.includes(name), name);
+  for (const name of ["LoadIssue", "LoadStatusHelp", "ActionDisclosureAction"])
+    assert.ok(barrel.includes(name), name);
   const storybook = JSON.parse(await readFile(new URL("../storybook/package.json", root), "utf8"));
   const lock = JSON.parse(await readFile(new URL("../../package-lock.json", root), "utf8"));
   for (const name of ["ui-react", "ui-react-select", "ui-theme"]) {
     const dependency = `@wintermuted/${name}`;
-    assert.equal(storybook.dependencies[dependency], "*", "Private stories must follow workspace releases without stale version pins");
+    assert.equal(
+      storybook.dependencies[dependency],
+      "*",
+      "Private stories must follow workspace releases without stale version pins",
+    );
     assert.equal(lock.packages[`node_modules/${dependency}`].resolved, `packages/${name}`);
     assert.equal(lock.packages[`node_modules/${dependency}`].link, true);
-    assert.equal(lock.packages[`packages/storybook/node_modules/${dependency}`], undefined, "Stories must not install a separate published package");
+    assert.equal(
+      lock.packages[`packages/storybook/node_modules/${dependency}`],
+      undefined,
+      "Stories must not install a separate published package",
+    );
   }
 });
 
@@ -113,7 +160,10 @@ test("React integration depends on the theme, not the reverse", async () => {
   assert.equal(react.peerDependenciesMeta, undefined);
   assert.equal(react.exports["./select"], undefined);
   assert.equal(react.typesVersions["*"].select, undefined);
-  assert.doesNotMatch(await readFile(new URL("../ui-react/src/index.tsx", root), "utf8"), /react-select/);
+  assert.doesNotMatch(
+    await readFile(new URL("../ui-react/src/index.tsx", root), "utf8"),
+    /react-select/,
+  );
 });
 
 test("standalone select package owns its required peers and typed adapter without core React imports", async () => {
@@ -144,7 +194,10 @@ for (const project of ["ui-react", "ui-react-select"]) {
     const react = JSON.parse(await readFile(new URL("package.json", source), "utf8"));
     const [command, ...args] = react.scripts.prepack.split(" ");
     assert.equal(command, "node");
-    const result = spawnSync(process.execPath, args, { cwd: fileURLToPath(source), encoding: "utf8" });
+    const result = spawnSync(process.execPath, args, {
+      cwd: fileURLToPath(source),
+      encoding: "utf8",
+    });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /Cannot pack or publish.*TSX source workspace/);
     assert.ok(result.stderr.includes(`dist/packages/${project}`));
@@ -163,26 +216,40 @@ test("local linking links CSS-only theme without preparing React sources", async
     await mkdir(join(repo, "scripts"), { recursive: true });
     await mkdir(join(repo, "packages", "ui-theme"), { recursive: true });
     await mkdir(bin);
-    await cp(new URL("../scripts/link-local.sh", import.meta.url), join(repo, "scripts", "link-local.sh"));
+    await cp(
+      new URL("../scripts/link-local.sh", import.meta.url),
+      join(repo, "scripts", "link-local.sh"),
+    );
     await cp(new URL("package.json", root), join(repo, "packages", "ui-theme", "package.json"));
     for (const consumer of ["consumer one", "consumer two"]) await mkdir(join(temp, consumer));
-    await writeFile(join(bin, "npm"), `#!/usr/bin/env bash
+    await writeFile(
+      join(bin, "npm"),
+      `#!/usr/bin/env bash
 set -euo pipefail
 if [ "$2" = "--workspace=@wintermuted/ui-theme" ]; then
   node -e 'const assert = require("node:assert/strict"); const pkg = require("./packages/ui-theme/package.json"); assert.equal(pkg.peerDependencies, undefined); assert.equal(pkg.exports["./react"], undefined);'
 fi
 echo "npm $*"
-`, { mode: 0o755 });
-    const output = execFileSync("bash", [join(repo, "scripts", "link-local.sh"), "consumer one", "consumer two"], {
-      cwd: temp,
-      env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
-      encoding: "utf8"
-    });
-    assert.deepEqual(output.split(/\r?\n/).filter(line => line.startsWith("npm ")), [
-      "npm link --workspace=@wintermuted/ui-theme",
-      "npm link @wintermuted/ui-theme",
-      "npm link @wintermuted/ui-theme"
-    ]);
+`,
+      { mode: 0o755 },
+    );
+    const output = execFileSync(
+      "bash",
+      [join(repo, "scripts", "link-local.sh"), "consumer one", "consumer two"],
+      {
+        cwd: temp,
+        env: { ...process.env, PATH: `${bin}${delimiter}${process.env.PATH}` },
+        encoding: "utf8",
+      },
+    );
+    assert.deepEqual(
+      output.split(/\r?\n/).filter((line) => line.startsWith("npm ")),
+      [
+        "npm link --workspace=@wintermuted/ui-theme",
+        "npm link @wintermuted/ui-theme",
+        "npm link @wintermuted/ui-theme",
+      ],
+    );
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

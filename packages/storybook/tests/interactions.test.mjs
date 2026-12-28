@@ -7,71 +7,100 @@ import { preview } from "vite";
 import { accessible } from "./accessibility.mjs";
 import { accessibilityChecks } from "./accessibility-cases.mjs";
 import {
-  FORCE_REMOUNT, PLAY_FUNCTION_THREW_EXCEPTION, RESET_STORY_ARGS, UPDATE_STORY_ARGS,
-  STORY_FINISHED, STORY_RENDER_PHASE_CHANGED, UNHANDLED_ERRORS_WHILE_PLAYING,
+  FORCE_REMOUNT,
+  PLAY_FUNCTION_THREW_EXCEPTION,
+  RESET_STORY_ARGS,
+  UPDATE_STORY_ARGS,
+  STORY_FINISHED,
+  STORY_RENDER_PHASE_CHANGED,
+  UNHANDLED_ERRORS_WHILE_PLAYING,
 } from "storybook/internal/core-events";
 
 const output = new URL("../../../dist/packages/storybook/", import.meta.url);
 
 async function observePlay(page, storyId) {
-  await page.addInitScript(({ storyId, events }) => {
-    const state = () => ({ played: false, result: null, errors: [], updates: [] });
-    window.wmStorybookPlay = state();
-    // Attach before the first render so fast plays and caught assertion errors cannot be missed.
-    Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
-      configurable: true,
-      set(channel) {
-        Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
-          configurable: true, writable: true, value: channel,
-        });
-        channel.on(events.phase, ({ storyId: id, newPhase }) => {
-          if (id === storyId && newPhase === "played") window.wmStorybookPlay.played = true;
-        });
-        channel.on(events.finished, result => {
-          // useArgs rerenders can finish while the outer play is still running.
-          if (result.storyId === storyId && (window.wmStorybookPlay.played || result.status === "error")) {
-            window.wmStorybookPlay.result = result;
-          }
-        });
-        for (const event of [events.exception, events.unhandled]) {
-          channel.on(event, error => {
-            window.wmStorybookPlay.errors.push(error);
-            window.wmStorybookPlay.result = { status: "error" };
+  await page.addInitScript(
+    ({ storyId, events }) => {
+      const state = () => ({ played: false, result: null, errors: [], updates: [] });
+      window.wmStorybookPlay = state();
+      // Attach before the first render so fast plays and caught assertion errors cannot be missed.
+      Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+        configurable: true,
+        set(channel) {
+          Object.defineProperty(window, "__STORYBOOK_ADDONS_CHANNEL__", {
+            configurable: true,
+            writable: true,
+            value: channel,
           });
-        }
-        channel.on(events.args, ({ storyId: id, updatedArgs }) => {
-          if (id === storyId) window.wmStorybookPlay.updates.push({ value: updatedArgs.value, open: updatedArgs.open });
-        });
-      },
-    });
-  }, {
-    storyId,
-    events: {
-      phase: STORY_RENDER_PHASE_CHANGED, finished: STORY_FINISHED,
-      exception: PLAY_FUNCTION_THREW_EXCEPTION, unhandled: UNHANDLED_ERRORS_WHILE_PLAYING,
-      args: UPDATE_STORY_ARGS,
+          channel.on(events.phase, ({ storyId: id, newPhase }) => {
+            if (id === storyId && newPhase === "played") window.wmStorybookPlay.played = true;
+          });
+          channel.on(events.finished, (result) => {
+            // useArgs rerenders can finish while the outer play is still running.
+            if (
+              result.storyId === storyId &&
+              (window.wmStorybookPlay.played || result.status === "error")
+            ) {
+              window.wmStorybookPlay.result = result;
+            }
+          });
+          for (const event of [events.exception, events.unhandled]) {
+            channel.on(event, (error) => {
+              window.wmStorybookPlay.errors.push(error);
+              window.wmStorybookPlay.result = { status: "error" };
+            });
+          }
+          channel.on(events.args, ({ storyId: id, updatedArgs }) => {
+            if (id === storyId)
+              window.wmStorybookPlay.updates.push({
+                value: updatedArgs.value,
+                open: updatedArgs.open,
+              });
+          });
+        },
+      });
     },
-  });
+    {
+      storyId,
+      events: {
+        phase: STORY_RENDER_PHASE_CHANGED,
+        finished: STORY_FINISHED,
+        exception: PLAY_FUNCTION_THREW_EXCEPTION,
+        unhandled: UNHANDLED_ERRORS_WHILE_PLAYING,
+        args: UPDATE_STORY_ARGS,
+      },
+    },
+  );
 }
 
 async function completedPlay(page) {
   await page.waitForFunction(() => window.wmStorybookPlay?.result != null);
   const state = await page.evaluate(() => window.wmStorybookPlay);
   assert.deepEqual(state.errors, [], `Storybook play failed: ${JSON.stringify(state.errors)}`);
-  assert.equal(state.result.status, "success", `Storybook play result: ${JSON.stringify(state.result)}`);
+  assert.equal(
+    state.result.status,
+    "success",
+    `Storybook play result: ${JSON.stringify(state.result)}`,
+  );
   assert.equal(state.played, true, "Storybook must execute the complete play, not just render");
   return state;
 }
 
 async function replay(page, storyId) {
-  await page.evaluate(({ event, storyId }) => {
-    window.wmStorybookPlay = { played: false, result: null, errors: [], updates: [] };
-    window.__STORYBOOK_ADDONS_CHANNEL__.emit(event, { storyId });
-  }, { event: FORCE_REMOUNT, storyId });
+  await page.evaluate(
+    ({ event, storyId }) => {
+      window.wmStorybookPlay = { played: false, result: null, errors: [], updates: [] };
+      window.__STORYBOOK_ADDONS_CHANNEL__.emit(event, { storyId });
+    },
+    { event: FORCE_REMOUNT, storyId },
+  );
 }
 
 async function focused(locator) {
-  assert.ok(await locator.evaluate(node => node === document.activeElement), "Expected keyboard focus");
+  assert.ok(
+    await locator.evaluate((node) => node === document.activeElement),
+    "Expected keyboard focus",
+  );
 }
 
 const checks = [
@@ -87,11 +116,17 @@ const checks = [
       for (const attempt of ["initial play", "replay"]) {
         if (attempt === "replay") await replay(page, id);
         const state = await completedPlay(page);
-        assert.ok(state.updates.some(update => update[arg] === changed), `${attempt}: controlled arg changed`);
+        assert.ok(
+          state.updates.some((update) => update[arg] === changed),
+          `${attempt}: controlled arg changed`,
+        );
         assert.equal(state.updates.at(-1)?.[arg], initial, `${attempt}: controlled arg restored`);
         if (arg === "value") {
-          assert.deepEqual(state.updates.map(update => update.value), [changed, initial],
-            `${attempt}: selecting the active tab must not schedule a redundant arg rerender`);
+          assert.deepEqual(
+            state.updates.map((update) => update.value),
+            [changed, initial],
+            `${attempt}: selecting the active tab must not schedule a redundant arg rerender`,
+          );
         }
         await accessible(page, `${id} ${attempt}`);
       }
@@ -100,7 +135,7 @@ const checks = [
         await page.evaluate(() => {
           const story = window.__STORYBOOK_PREVIEW__.currentRender.story;
           window.wmOriginalPlay = story.playFunction;
-          story.playFunction = async context => {
+          story.playFunction = async (context) => {
             await window.wmOriginalPlay(context);
             throw new Error("Intentional play failure probe");
           };
@@ -128,18 +163,27 @@ const checks = [
       await page.keyboard.press("ArrowLeft");
       await page.getByText("Current volume: 30%", { exact: true }).waitFor();
       assert.equal(await control.inputValue(), "30");
-      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      assert.equal(
+        await control.evaluate((node) => node.style.getPropertyValue("--wm-slider-progress")),
+        "30%",
+      );
       await accessible(page, "native RTL slider");
       await page.emulateMedia({ forcedColors: "active" });
-      assert.equal(await control.evaluate(node => getComputedStyle(node).appearance), "auto");
+      assert.equal(await control.evaluate((node) => getComputedStyle(node).appearance), "auto");
       await page.keyboard.press("Home");
       await page.getByText("Current volume: 0%", { exact: true }).waitFor();
       assert.equal(await control.inputValue(), "0");
-      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "0%");
+      assert.equal(
+        await control.evaluate((node) => node.style.getPropertyValue("--wm-slider-progress")),
+        "0%",
+      );
       await page.keyboard.press("ArrowLeft");
       await page.getByText("Current volume: 5%", { exact: true }).waitFor();
       assert.equal(await control.inputValue(), "5");
-      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "5%");
+      assert.equal(
+        await control.evaluate((node) => node.style.getPropertyValue("--wm-slider-progress")),
+        "5%",
+      );
       await focused(control);
     },
   },
@@ -151,15 +195,21 @@ const checks = [
       assert.equal(await placeholder.getAttribute("aria-hidden"), "true");
       assert.equal(await page.getByRole("status").count(), 0);
       await page.emulateMedia({ reducedMotion: "no-preference" });
-      assert.equal(await placeholder.evaluate(node => getComputedStyle(node).animationName), "wm-skeleton-pulse");
+      assert.equal(
+        await placeholder.evaluate((node) => getComputedStyle(node).animationName),
+        "wm-skeleton-pulse",
+      );
       await page.emulateMedia({ reducedMotion: "reduce" });
-      assert.equal(await placeholder.evaluate(node => getComputedStyle(node).animationName), "none");
-      assert.equal(await placeholder.evaluate(node => node.getBoundingClientRect().height), 24);
+      assert.equal(
+        await placeholder.evaluate((node) => getComputedStyle(node).animationName),
+        "none",
+      );
+      assert.equal(await placeholder.evaluate((node) => node.getBoundingClientRect().height), 24);
       assert.equal(await placeholder.isVisible(), true);
       await accessible(page, "static reduced-motion skeleton");
     },
   },
-  ...["initial-load", "background-refresh"].map(scenario => ({
+  ...["initial-load", "background-refresh"].map((scenario) => ({
     id: `recipes-loading-continuity--${scenario}`,
     async run(page) {
       const example = page.getByRole("region", { name: "Loading continuity example" });
@@ -180,8 +230,11 @@ const checks = [
       assert.match(await example.getByRole("alert").textContent(), /last successful snapshot/);
       assert.equal(await note.inputValue(), "Retained draft");
       const retry = example.getByRole("button", { name: "Retry records" });
-      await page.waitForFunction(() => [...document.querySelectorAll("#storybook-root button:not(:disabled)")]
-        .every(node => getComputedStyle(node).opacity === "1"));
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll("#storybook-root button:not(:disabled)")].every(
+          (node) => getComputedStyle(node).opacity === "1",
+        ),
+      );
       await accessible(page, "retained snapshot after failure");
       await retry.focus();
       await page.keyboard.press("Enter");
@@ -191,7 +244,7 @@ const checks = [
       assert.match(await example.locator("[data-retained-content]").textContent(), /snapshot 2/);
     },
   })),
-  ...["compact", "comfortable"].map(density => ({
+  ...["compact", "comfortable"].map((density) => ({
     id: `components-table--${density}-density`,
     async run(page) {
       const input = page.getByRole("textbox", { name: "Project name" });
@@ -206,11 +259,14 @@ const checks = [
       await page.keyboard.press("ArrowDown");
       await focused(menu.getByRole("menuitem", { name: "Export project" }));
       if (density === "comfortable") {
-        assert.ok(await input.evaluate(node => node.getBoundingClientRect().height >= 48));
-        assert.ok(await menu.getByRole("menuitem", { name: "Export project" })
-          .evaluate(node => node.getBoundingClientRect().height >= 44));
+        assert.ok(await input.evaluate((node) => node.getBoundingClientRect().height >= 48));
+        assert.ok(
+          await menu
+            .getByRole("menuitem", { name: "Export project" })
+            .evaluate((node) => node.getBoundingClientRect().height >= 44),
+        );
       } else {
-        assert.equal(await input.evaluate(node => getComputedStyle(node).minHeight), "36px");
+        assert.equal(await input.evaluate((node) => getComputedStyle(node).minHeight), "36px");
       }
       await accessible(page, `open ${density} density menu`);
       await page.keyboard.press("Escape");
@@ -218,7 +274,10 @@ const checks = [
       await focused(trigger);
       assert.equal(await input.inputValue(), "Retained project");
       await page.getByRole("button", { name: "Board", exact: true }).click();
-      assert.equal(await page.getByRole("button", { name: "Board", exact: true }).getAttribute("aria-pressed"), "true");
+      assert.equal(
+        await page.getByRole("button", { name: "Board", exact: true }).getAttribute("aria-pressed"),
+        "true",
+      );
     },
   })),
   {
@@ -227,7 +286,9 @@ const checks = [
       const control = page.getByRole("textbox", { name: "Project notes" });
       await control.waitFor();
       await control.fill("A multiline\nproject note");
-      await page.waitForFunction(() => document.querySelector("textarea")?.value === "A multiline\nproject note");
+      await page.waitForFunction(
+        () => document.querySelector("textarea")?.value === "A multiline\nproject note",
+      );
       assert.equal(await control.inputValue(), "A multiline\nproject note");
       await accessible(page, "controlled textarea");
     },
@@ -266,9 +327,14 @@ const checks = [
       await page.keyboard.press("Tab");
       await focused(control);
       await page.keyboard.press("ArrowRight");
-      await page.waitForFunction(() => document.querySelector('input[type="range"]')?.value === "30");
+      await page.waitForFunction(
+        () => document.querySelector('input[type="range"]')?.value === "30",
+      );
       assert.equal(await control.inputValue(), "30");
-      assert.equal(await control.evaluate(node => node.style.getPropertyValue("--wm-slider-progress")), "30%");
+      assert.equal(
+        await control.evaluate((node) => node.style.getPropertyValue("--wm-slider-progress")),
+        "30%",
+      );
       assert.equal(await page.getByText("Current volume: 30%").count(), 1);
       await accessible(page, "controlled slider");
     },
@@ -310,7 +376,7 @@ const checks = [
       await accessible(page, "direction-aware controlled tabs");
       await page.emulateMedia({ forcedColors: "active" });
       assert.equal(await page.evaluate(() => matchMedia("(forced-colors: active)").matches), true);
-      const style = await overview.evaluate(node => {
+      const style = await overview.evaluate((node) => {
         const style = getComputedStyle(node);
         return { outline: style.outlineStyle, underline: style.textDecorationLine };
       });
@@ -337,7 +403,10 @@ const checks = [
       await accessible(page, "settings validation errors");
       await page.keyboard.type("Shared reading room");
       await page.getByRole("checkbox", { name: "Receive activity notifications" }).click();
-      assert.equal(await page.getByRole("combobox", { name: "Digest frequency" }).isDisabled(), true);
+      assert.equal(
+        await page.getByRole("combobox", { name: "Digest frequency" }).isDisabled(),
+        true,
+      );
       await page.getByRole("button", { name: "Save settings" }).click();
       await page.getByRole("status").filter({ hasText: "Settings saved" }).waitFor();
       assert.equal(await page.getByRole("button", { name: "Save settings" }).isDisabled(), true);
@@ -382,8 +451,12 @@ const checks = [
       await total.waitFor();
       await total.focus();
       await page.keyboard.press("Enter");
-      assert.equal(await page.getByRole("columnheader", { name: /Total/ }).getAttribute("aria-sort"), "ascending");
-      const values = () => page.getByRole("table", { name: "Invoices" }).locator("tbody td").allTextContents();
+      assert.equal(
+        await page.getByRole("columnheader", { name: /Total/ }).getAttribute("aria-sort"),
+        "ascending",
+      );
+      const values = () =>
+        page.getByRole("table", { name: "Invoices" }).locator("tbody td").allTextContents();
       assert.deepEqual(await values(), ["$85.50", "$120.00", "$120.00", "$240.00"]);
       await page.getByRole("button", { name: "Sort total descending" }).focus();
       await page.keyboard.press("Enter");
@@ -434,7 +507,10 @@ const checks = [
       await page.getByRole("button", { name: action }).click();
       await page.getByRole("alert").filter({ hasText: error }).waitFor();
       if (id.includes("settings")) {
-        assert.equal(await page.getByRole("textbox", { name: "Workspace name" }).inputValue(), "Retained retry draft");
+        assert.equal(
+          await page.getByRole("textbox", { name: "Workspace name" }).inputValue(),
+          "Retained retry draft",
+        );
       } else {
         assert.equal(await page.getByRole("dialog").isVisible(), true);
         assert.equal(await page.getByRole("button", { name: "Confirm delete" }).isEnabled(), true);
@@ -493,7 +569,10 @@ const checks = [
       await page.keyboard.press("ArrowDown");
       await menu.waitFor();
       await focused(menu.getByRole("menuitem", { name: "Edit project" }));
-      assert.equal(await menu.getByRole("menuitem", { name: "Archive project" }).getAttribute("aria-disabled"), "true");
+      assert.equal(
+        await menu.getByRole("menuitem", { name: "Archive project" }).getAttribute("aria-disabled"),
+        "true",
+      );
       await page.keyboard.press("ArrowDown");
       await focused(menu.getByRole("menuitem", { name: "Duplicate project" }));
       await page.keyboard.press("ArrowDown");
@@ -528,7 +607,7 @@ const checks = [
         await trigger.focus();
         await page.keyboard.press("Enter");
         await child.waitFor();
-        assert.equal(await child.evaluate(node => node.matches(":modal")), true);
+        assert.equal(await child.evaluate((node) => node.matches(":modal")), true);
         const close = child.getByRole("button", { name: "Close dialog" });
         await focused(close);
         for (const key of ["Tab", "Shift+Tab"]) {
@@ -539,7 +618,7 @@ const checks = [
         await page.keyboard.press("Escape");
         await child.waitFor({ state: "hidden" });
         await focused(trigger);
-        assert.equal(await parent.evaluate(node => node.matches(":modal")), true);
+        assert.equal(await parent.evaluate((node) => node.matches(":modal")), true);
       }
       await accessible(page, "surviving parent dialog");
       await page.keyboard.press("Escape");
@@ -549,7 +628,12 @@ const checks = [
   },
   ...[
     ["components-dialog--playground", "Open dialog", "Project details", "Close dialog"],
-    ["components-dialog--custom-close-action", "Open preferences", "Preferences", "Close preferences"],
+    [
+      "components-dialog--custom-close-action",
+      "Open preferences",
+      "Preferences",
+      "Close preferences",
+    ],
   ].map(([id, triggerName, title, closeName]) => ({
     id,
     async run(page) {
@@ -585,27 +669,45 @@ const checks = [
       const storyId = "components-drawer--playground";
       const trigger = page.getByRole("button", { name: "Open drawer", exact: true });
       const drawer = page.getByRole("dialog", { name: "Review details" });
-      const settled = () => page.waitForFunction(() => {
-        const render = window.__STORYBOOK_PREVIEW__.currentRender;
-        return render?.phase === "finished" && !render.rerenderEnqueued;
-      });
+      const settled = () =>
+        page.waitForFunction(() => {
+          const render = window.__STORYBOOK_PREVIEW__.currentRender;
+          return render?.phase === "finished" && !render.rerenderEnqueued;
+        });
       await trigger.waitFor();
       for (const change of ["Controls", "reset"]) {
         await settled();
         const button = await trigger.elementHandle();
-        await page.evaluate(({ button, change, storyId, events }) => {
-          const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-          // An unchanged arg update starts a render, so the next updates are queued behind it.
-          channel.emit(events.update, { storyId, updatedArgs: { title: "Review details" } });
-          if (!window.__STORYBOOK_PREVIEW__.currentRender.isPending()) throw new Error("Expected a render in progress");
-          button.click();
-          if (change === "Controls") channel.emit(events.update, { storyId, updatedArgs: { open: false } });
-          else channel.emit(events.reset, { storyId });
-        }, { button, change, storyId, events: { update: UPDATE_STORY_ARGS, reset: RESET_STORY_ARGS } });
+        await page.evaluate(
+          ({ button, change, storyId, events }) => {
+            const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+            // An unchanged arg update starts a render, so the next updates are queued behind it.
+            channel.emit(events.update, { storyId, updatedArgs: { title: "Review details" } });
+            if (!window.__STORYBOOK_PREVIEW__.currentRender.isPending())
+              throw new Error("Expected a render in progress");
+            button.click();
+            if (change === "Controls")
+              channel.emit(events.update, { storyId, updatedArgs: { open: false } });
+            else channel.emit(events.reset, { storyId });
+          },
+          {
+            button,
+            change,
+            storyId,
+            events: { update: UPDATE_STORY_ARGS, reset: RESET_STORY_ARGS },
+          },
+        );
         await settled();
-        const args = await page.evaluate(id => window.__STORYBOOK_PREVIEW__.storyStoreValue.args.get(id), storyId);
+        const args = await page.evaluate(
+          (id) => window.__STORYBOOK_PREVIEW__.storyStoreValue.args.get(id),
+          storyId,
+        );
         assert.equal(args.open, false, `${change}: open arg`);
-        assert.equal(await drawer.isVisible(), false, `${change}: the drawer follows the latest open arg`);
+        assert.equal(
+          await drawer.isVisible(),
+          false,
+          `${change}: the drawer follows the latest open arg`,
+        );
       }
     },
   },
@@ -627,9 +729,16 @@ const checks = [
       await page.keyboard.press("Tab");
       await focused(input);
       assert.equal(await input.getAttribute("aria-invalid"), "true");
-      const description = await input.evaluate(node =>
-        node.getAttribute("aria-describedby").split(/\s+/).map(id => document.getElementById(id)?.textContent));
-      assert.deepEqual(description, ["Use a name your team will recognize.", "Enter a project name before saving."]);
+      const description = await input.evaluate((node) =>
+        node
+          .getAttribute("aria-describedby")
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent),
+      );
+      assert.deepEqual(description, [
+        "Use a name your team will recognize.",
+        "Enter a project name before saving.",
+      ]);
       await page.keyboard.type("Documentation checks");
       assert.equal(await input.inputValue(), "Documentation checks");
       await accessible(page, "labeled invalid field with hint and error");
@@ -673,8 +782,11 @@ const checks = [
       const menu = page.locator("[id$='-listbox']");
       await menu.getByText(text, { exact: true }).waitFor();
       assert.equal(await menu.getAttribute("role"), role, "only a menu with options is a list box");
-      assert.equal(await page.getByRole("status").textContent(), status,
-        "the status announces only what react-select's live region doesn't");
+      assert.equal(
+        await page.getByRole("status").textContent(),
+        status,
+        "the status announces only what react-select's live region doesn't",
+      );
       const input = page.getByRole("combobox", { name: "Project teams" });
       assert.equal(await input.getAttribute("aria-controls"), await menu.getAttribute("id"));
       await accessible(page, `open menu showing ${text}`);
@@ -688,26 +800,35 @@ const checks = [
 describe("documented Storybook controls preserve keyboard behavior and automated accessibility", () => {
   let server, browser, base;
 
-  before(async () => {
-    base = process.env.STORYBOOK_TEST_URL;
-    if (!base) {
-      // Serve CI's existing output; this command never builds packages or Storybook.
-      await access(new URL("iframe.html", output));
-      await access(new URL("index.json", output));
-      server = await preview({
-        configFile: false,
-        build: { outDir: fileURLToPath(output) },
-        preview: { host: "127.0.0.1", port: 0, open: false },
-      });
-      base = `http://127.0.0.1:${server.httpServer.address().port}/`;
-    }
-    assert.ok(base.endsWith("/"), "STORYBOOK_TEST_URL must include the base path and trailing slash");
-    browser = await chromium.launch();
-  }, { timeout: 60000 });
+  before(
+    async () => {
+      base = process.env.STORYBOOK_TEST_URL;
+      if (!base) {
+        // Serve CI's existing output; this command never builds packages or Storybook.
+        await access(new URL("iframe.html", output));
+        await access(new URL("index.json", output));
+        server = await preview({
+          configFile: false,
+          build: { outDir: fileURLToPath(output) },
+          preview: { host: "127.0.0.1", port: 0, open: false },
+        });
+        base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+      }
+      assert.ok(
+        base.endsWith("/"),
+        "STORYBOOK_TEST_URL must include the base path and trailing slash",
+      );
+      browser = await chromium.launch();
+    },
+    { timeout: 60000 },
+  );
 
   after(async () => {
     await browser?.close();
-    if (server) await new Promise((resolve, reject) => server.httpServer.close(error => error ? reject(error) : resolve()));
+    if (server)
+      await new Promise((resolve, reject) =>
+        server.httpServer.close((error) => (error ? reject(error) : resolve())),
+      );
   });
 
   test("every case has a canonical story in the Storybook index", { timeout: 25000 }, async () => {
@@ -732,10 +853,14 @@ describe("documented Storybook controls preserve keyboard behavior and automated
           const page = await context.newPage();
           page.setDefaultTimeout(5000);
           const errors = [];
-          page.on("pageerror", error => errors.push(error.message));
+          page.on("pageerror", (error) => errors.push(error.message));
           if (check.play) await observePlay(page, check.id);
           const url = new URL("iframe.html", base);
-          url.search = new URLSearchParams({ id: check.id, viewMode: "story", globals: `theme:${theme}` }).toString();
+          url.search = new URLSearchParams({
+            id: check.id,
+            viewMode: "story",
+            globals: `theme:${theme}`,
+          }).toString();
           await page.goto(url.href);
           await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
           await check.run(page, theme);

@@ -2,16 +2,22 @@
   "name": "@wintermuted/ui-theme",
   "version": "2.3.0",
   "description": "Shared Wintermuted UI theme (design tokens, base resets, and component styles) derived from the CV styling language.",
-  "type": "module",
-  "engines": { "node": ">=24" },
-  "main": "./index.js",
-  "license": "MIT",
   "keywords": [
     "css",
     "design-system",
     "theme",
     "ui"
   ],
+  "homepage": "https://github.com/wintermuted/ui-theme#readme",
+  "bugs": {
+    "url": "https://github.com/wintermuted/ui-theme/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
+    "directory": "packages/ui-theme"
+  },
   "files": [
     "index.js",
     "index.css",
@@ -21,19 +27,8 @@
     "AGENTS.md",
     "LICENSE"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
-    "directory": "packages/ui-theme"
-  },
-  "bugs": {
-    "url": "https://github.com/wintermuted/ui-theme/issues"
-  },
-  "homepage": "https://github.com/wintermuted/ui-theme#readme",
-  "publishConfig": {
-    "registry": "https://registry.npmjs.org",
-    "access": "public"
-  },
+  "type": "module",
+  "main": "./index.js",
   "exports": {
     ".": "./index.js",
     "./index.css": "./index.css",
@@ -95,19 +90,30 @@
     "./styles/components/action-disclosure.css": "./styles/components/action-disclosure.css",
     "./styles/components/editorial-label.css": "./styles/components/editorial-label.css"
   },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
     "lint": "stylelint \"styles/**/*.css\" \"index.css\""
   },
+  "engines": {
+    "node": ">=24"
+  },
   "nx": {
     "name": "ui-theme",
-    "tags": ["type:library"],
+    "tags": [
+      "type:library"
+    ],
     "targets": {
       "pack": {
         "command": "npm pack --workspace=@wintermuted/ui-theme"
       },
       "nx-release-publish": {
         "executor": "@nx/js:release-publish",
-        "options": { "packageRoot": "packages/ui-theme" }
+        "options": {
+          "packageRoot": "packages/ui-theme"
+        }
       }
     }
   }

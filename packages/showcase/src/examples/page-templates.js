@@ -15,7 +15,11 @@ if (preview) {
   applyPreviewTheme(options.theme);
 }
 
-for (const [id, source] of Object.entries({ "landing-html-source": html, "landing-css-source": css, "landing-react-source": react })) {
+for (const [id, source] of Object.entries({
+  "landing-html-source": html,
+  "landing-css-source": css,
+  "landing-react-source": react,
+})) {
   const target = document.getElementById(id);
   if (target) target.textContent = source.trim();
 }
@@ -31,7 +35,8 @@ function syncPreviewThemes() {
 }
 for (const frame of frames) frame.addEventListener("load", syncPreviewThemes);
 new MutationObserver(syncPreviewThemes).observe(document.documentElement, {
-  attributes: true, attributeFilter: ["data-theme"],
+  attributes: true,
+  attributeFilter: ["data-theme"],
 });
 syncPreviewThemes();
 document.dispatchEvent(new CustomEvent("wm-showcase-content"));

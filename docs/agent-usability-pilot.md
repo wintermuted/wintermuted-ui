@@ -6,11 +6,11 @@ Collected on 2026-11-29: **three actual responses, one per evaluator task**, fro
 
 Documentation, source contracts, and evaluator were pinned to `7e51d9029368aada00e479911ff8ebd094b94ff0`. Evaluator PR [#60](https://github.com/wintermuted/wintermuted-ui/pull/60) was confirmed merged at that revision before sampling. The evaluator reports version 1.
 
-| Package | Source-manifest version |
-| --- | --- |
-| `@wintermuted/ui-theme` | `2.0.2` |
-| `@wintermuted/ui-react` | `2.0.2` |
-| `@wintermuted/ui-react-select` | `0.1.2` |
+| Package                        | Source-manifest version |
+| ------------------------------ | ----------------------- |
+| `@wintermuted/ui-theme`        | `2.0.2`                 |
+| `@wintermuted/ui-react`        | `2.0.2`                 |
+| `@wintermuted/ui-react-select` | `0.1.2`                 |
 
 These are source-reference identities, not evidence of published versions or an installed consumer. No npm consumer package was installed for this pilot.
 
@@ -24,11 +24,11 @@ Private session artifacts retain the exact invocation prompts, task contracts, o
 
 The existing non-executing evaluator returned exit code **1**: **0/3 supported static passes**, **3/3 samples requiring manual review**. These counts are not an integration failure rate.
 
-| Task (one response each) | Automated findings | Textual triage |
-| --- | --- | --- |
-| `search-input` | 2 unsupported, 1 accessible-name, 1 controlled-state, 1 task-contract | Namespace `React.useState`, generated `React.useId`, and `FieldGroup` label composition are outside the checked binding/name subset. The text contains empty state, matching setter/event payload, and label composition; the downstream findings do not establish broken state or missing runtime naming. |
-| `native-select` | 1 unsupported, 1 accessible-name | Generated `useId` is not a literal binding, so the static label association is unresolved. The text associates label/control through the same ID and contains the required options, initial state, and callback. |
-| `searchable-multi-select` | 1 unsupported, 1 task-contract | A top-level typed options array is not resolved by the local-literal subset. The text contains the required values, empty selection state, direct selection callback, and enabled search/multiple selection. |
+| Task (one response each)  | Automated findings                                                    | Textual triage                                                                                                                                                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search-input`            | 2 unsupported, 1 accessible-name, 1 controlled-state, 1 task-contract | Namespace `React.useState`, generated `React.useId`, and `FieldGroup` label composition are outside the checked binding/name subset. The text contains empty state, matching setter/event payload, and label composition; the downstream findings do not establish broken state or missing runtime naming. |
+| `native-select`           | 1 unsupported, 1 accessible-name                                      | Generated `useId` is not a literal binding, so the static label association is unresolved. The text associates label/control through the same ID and contains the required options, initial state, and callback.                                                                                           |
+| `searchable-multi-select` | 1 unsupported, 1 task-contract                                        | A top-level typed options array is not resolved by the local-literal subset. The text contains the required values, empty selection state, direct selection callback, and enabled search/multiple selection.                                                                                               |
 
 There were **9 diagnostic entries across 3 samples**, including **4 unsupported entries across all 3 samples**. All three received no export, CSS-import, package-selection, or syntax findings. That absence applies only to those static checks.
 

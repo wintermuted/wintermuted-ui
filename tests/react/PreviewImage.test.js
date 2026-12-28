@@ -4,8 +4,13 @@ import { h, render, screen, fireEvent } from "./setup.js";
 const { PreviewImage } = await import("../../packages/ui-react/src/components/PreviewImage.js");
 
 test("PreviewImage retains failure for the same source and retries each new source with a labeled fallback", () => {
-  const props = { alt: "Document cover", fallbackLabel: "Cover unavailable", fallback: "No cover",
-    className: "cover", fallbackClassName: "empty" };
+  const props = {
+    alt: "Document cover",
+    fallbackLabel: "Cover unavailable",
+    fallback: "No cover",
+    className: "cover",
+    fallbackClassName: "empty",
+  };
   const view = render(h(PreviewImage, { ...props, src: "/broken.png" }));
   assert.equal(screen.getByRole("img", { name: props.alt }).getAttribute("loading"), "lazy");
   fireEvent.error(screen.getByRole("img", { name: props.alt }));

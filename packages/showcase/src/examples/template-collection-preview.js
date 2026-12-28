@@ -27,7 +27,7 @@ async function mount() {
   root.dataset.templateReady = "true";
 }
 
-mount().catch(error => {
+mount().catch((error) => {
   root.replaceChildren();
   root.setAttribute("role", "alert");
   root.textContent = `Unable to open template. ${error.message}`;

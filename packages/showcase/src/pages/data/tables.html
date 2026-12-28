@@ -7,58 +7,66 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Visual Data</span>
-          <h1 class="page-title">Tables</h1>
-          <p class="page-lead">
-            Responsive tables for dense business data. Keep columns scannable, status values concise,
-            and wrap in <code>.table-responsive</code> to preserve usability on narrow screens.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/base.css">styles/base.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Visual Data</span>
+        <h1 class="page-title">Tables</h1>
+        <p class="page-lead">
+          Responsive tables for dense business data. Keep columns scannable, status values concise,
+          and wrap in <code>.table-responsive</code> to preserve usability on narrow screens.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/base.css"
+            >styles/base.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-        <h2>Default Data Table</h2>
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Merchant</th>
-                <th>Amount</th>
-                <th>Frequency</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Netflix</td>
-                <td>$18.99</td>
-                <td>Monthly</td>
-                <td>Confirmed</td>
-              </tr>
-              <tr>
-                <td>Figma</td>
-                <td>$15.00</td>
-                <td>Monthly</td>
-                <td>Pending Cancel</td>
-              </tr>
-              <tr>
-                <td>Adobe</td>
-                <td>$239.99</td>
-                <td>Annual</td>
-                <td>Detected</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <h2>Default Data Table</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Merchant</th>
+              <th>Amount</th>
+              <th>Frequency</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Netflix</td>
+              <td>$18.99</td>
+              <td>Monthly</td>
+              <td>Confirmed</td>
+            </tr>
+            <tr>
+              <td>Figma</td>
+              <td>$15.00</td>
+              <td>Monthly</td>
+              <td>Pending Cancel</td>
+            </tr>
+            <tr>
+              <td>Adobe</td>
+              <td>$239.99</td>
+              <td>Annual</td>
+              <td>Detected</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="table-responsive"&gt;
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="table-responsive"&gt;
   &lt;table&gt;
     &lt;thead&gt;
       &lt;tr&gt;
@@ -78,53 +86,105 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre>
-        </div>
+      </div>
 
-        <hr>
+      <hr />
 
-        <h2>Guidelines</h2>
-        <ul class="token-list">
-          <li>Use short headers and keep high-value columns leftmost.</li>
-          <li>Avoid more than 6-7 visible columns on desktop without horizontal segmentation.</li>
-          <li>Represent status with concise text and consistent vocabulary.</li>
-        </ul>
-        <h2 id="sortable-table-header">SortableTableHeader</h2>
-        <p>Use <code>.wm-sort-head</code>, <code>.wm-sort-btn</code> and <code>.wm-sort-dir-btn</code> from
-          <code>styles/components/table.css</code>. The column button selects the sort column;
-          the separate direction button selects that column and reverses direction. Set aria-sort on the th,
-          not the button. The application owns sorting; this demo actually reorders rows.</p>
-        <div id="sorting-example" class="component-demo wm-table-responsive" role="region" aria-label="Sortable documents"
-          tabindex="0" data-demo="sorting">
-          <table class="wm-table">
-            <caption>Documents sorted by merchant and amount</caption>
-            <thead><tr>
-              <th scope="col" data-column="merchant" aria-sort="ascending"><div class="wm-sort-head">
-                <button class="wm-sort-btn is-active" type="button" data-sort>Merchant</button>
-                <button class="wm-sort-dir-btn is-active" type="button" data-direction aria-label="Reverse: sort merchant descending">Reverse</button>
-              </div></th>
-              <th scope="col" data-column="amount" aria-sort="none"><div class="wm-sort-head">
-                <button class="wm-sort-btn" type="button" data-sort>Amount</button>
-                <button class="wm-sort-dir-btn" type="button" data-direction aria-label="Reverse: sort amount descending">Reverse</button>
-              </div></th>
-            </tr></thead>
-            <tbody>
-              <tr data-merchant="Adobe" data-amount="239.99"><td>Adobe</td><td>$239.99</td></tr>
-              <tr data-merchant="Figma" data-amount="15"><td>Figma</td><td>$15.00</td></tr>
-              <tr data-merchant="Netflix" data-amount="18.99"><td>Netflix</td><td>$18.99</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="sorting-example"></code></pre>
-        </div>
-        <div class="code-sample" data-lang="javascript">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript" data-demo-script="sorting-example"></code></pre>
-        </div>
-        <p>The responsive wrapper is focusable for horizontal scrolling. Keep display values separate from
-          numeric sort values. <a href="./react.html">React Table and SortableTableHeader</a>.</p>
-      </main>
+      <h2>Guidelines</h2>
+      <ul class="token-list">
+        <li>Use short headers and keep high-value columns leftmost.</li>
+        <li>Avoid more than 6-7 visible columns on desktop without horizontal segmentation.</li>
+        <li>Represent status with concise text and consistent vocabulary.</li>
+      </ul>
+      <h2 id="sortable-table-header">SortableTableHeader</h2>
+      <p>
+        Use <code>.wm-sort-head</code>, <code>.wm-sort-btn</code> and
+        <code>.wm-sort-dir-btn</code> from <code>styles/components/table.css</code>. The column
+        button selects the sort column; the separate direction button selects that column and
+        reverses direction. Set aria-sort on the th, not the button. The application owns sorting;
+        this demo actually reorders rows.
+      </p>
+      <div
+        id="sorting-example"
+        class="component-demo wm-table-responsive"
+        role="region"
+        aria-label="Sortable documents"
+        tabindex="0"
+        data-demo="sorting"
+      >
+        <table class="wm-table">
+          <caption>
+            Documents sorted by merchant and amount
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" data-column="merchant" aria-sort="ascending">
+                <div class="wm-sort-head">
+                  <button class="wm-sort-btn is-active" type="button" data-sort>Merchant</button>
+                  <button
+                    class="wm-sort-dir-btn is-active"
+                    type="button"
+                    data-direction
+                    aria-label="Reverse: sort merchant descending"
+                  >
+                    Reverse
+                  </button>
+                </div>
+              </th>
+              <th scope="col" data-column="amount" aria-sort="none">
+                <div class="wm-sort-head">
+                  <button class="wm-sort-btn" type="button" data-sort>Amount</button>
+                  <button
+                    class="wm-sort-dir-btn"
+                    type="button"
+                    data-direction
+                    aria-label="Reverse: sort amount descending"
+                  >
+                    Reverse
+                  </button>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-merchant="Adobe" data-amount="239.99">
+              <td>Adobe</td>
+              <td>$239.99</td>
+            </tr>
+            <tr data-merchant="Figma" data-amount="15">
+              <td>Figma</td>
+              <td>$15.00</td>
+            </tr>
+            <tr data-merchant="Netflix" data-amount="18.99">
+              <td>Netflix</td>
+              <td>$18.99</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="sorting-example"></code></pre>
+      </div>
+      <div class="code-sample" data-lang="javascript">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript" data-demo-script="sorting-example"></code></pre>
+      </div>
+      <p>
+        The responsive wrapper is focusable for horizontal scrolling. Keep display values separate
+        from numeric sort values. <a href="./react.html">React Table and SortableTableHeader</a>.
+      </p>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

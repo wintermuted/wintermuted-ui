@@ -12,36 +12,54 @@ import { inspectPublication } from "./release-publication.mjs";
 import { exportDesignSkill } from "./export-design-skill.mjs";
 
 const require = createRequire(import.meta.url);
-const readJson = path => JSON.parse(readFileSync(path, "utf8"));
+const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const within = (parent, child) => {
   const path = relative(parent, child);
   return path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path);
 };
 
 export async function waitForFiniteAnimations() {
-  const finite = document.getAnimations().filter(animation =>
-    animation.effect?.getTiming().iterations !== Infinity);
+  const finite = document
+    .getAnimations()
+    .filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
   // CSS transitions can be cancelled by theme/state changes; cancellation also settles the wait.
-  await Promise.allSettled(finite.map(animation => animation.finished));
+  await Promise.allSettled(finite.map((animation) => animation.finished));
 }
 
 export function matchingRelease(index, packages) {
   assert.equal(index.schemaVersion, 1);
   assert.ok(Array.isArray(index.snapshots));
-  return [...index.snapshots].reverse().find(snapshot =>
-    snapshot.schemaVersion === 1 && snapshot.kind === "release" && snapshot.sourceDirty === false &&
-    /^[a-f0-9]{40,64}$/.test(snapshot.sourceRevision) &&
-    Object.entries(packages).every(([name, data]) =>
-      snapshot.packages?.[name]?.version === data.version &&
-      snapshot.packages[name].integrity === data.integrity &&
-      snapshot.packages[name].shasum === data.shasum &&
-      snapshot.packages[name].registry === "https://registry.npmjs.org")) ?? null;
+  return (
+    [...index.snapshots]
+      .reverse()
+      .find(
+        (snapshot) =>
+          snapshot.schemaVersion === 1 &&
+          snapshot.kind === "release" &&
+          snapshot.sourceDirty === false &&
+          /^[a-f0-9]{40,64}$/.test(snapshot.sourceRevision) &&
+          Object.entries(packages).every(
+            ([name, data]) =>
+              snapshot.packages?.[name]?.version === data.version &&
+              snapshot.packages[name].integrity === data.integrity &&
+              snapshot.packages[name].shasum === data.shasum &&
+              snapshot.packages[name].registry === "https://registry.npmjs.org",
+          ),
+      ) ?? null
+  );
 }
 
 export function verifyPackageBytes(bytes, expected) {
-  assert.equal(createHash("sha1").update(bytes).digest("hex"), expected.shasum, "Published SHA-1 differs");
-  assert.equal(`sha512-${createHash("sha512").update(bytes).digest("base64")}`, expected.integrity,
-    "Published SHA-512 differs");
+  assert.equal(
+    createHash("sha1").update(bytes).digest("hex"),
+    expected.shasum,
+    "Published SHA-1 differs",
+  );
+  assert.equal(
+    `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
+    expected.integrity,
+    "Published SHA-512 differs",
+  );
 }
 
 export function verifyInstalledOrigin(app, directory, entry) {
@@ -53,12 +71,16 @@ export function verifyInstalledOrigin(app, directory, entry) {
 }
 
 const retryDelays = [500, 1000, 2000];
-const transient = status => status === 429 || status >= 500;
+const transient = (status) => status === 429 || status >= 500;
 
 // Pages and the npm registry sometimes answer a single request with a 5xx or a 429, or drop it.
 // Retries those with a short backoff, each attempt with its own 30 s timeout, and returns any
 // other response, such as a 404, at once so callers keep handling it themselves (#276).
-export async function retryingFetch(url, options = {}, { request = fetch, delays = retryDelays, wait = setTimeout } = {}) {
+export async function retryingFetch(
+  url,
+  options = {},
+  { request = fetch, delays = retryDelays, wait = setTimeout } = {},
+) {
   let failure;
   for (let attempt = 0; attempt <= delays.length; attempt++) {
     if (attempt) await wait(delays[attempt - 1]);
@@ -80,7 +102,14 @@ async function json(url) {
   return response.json();
 }
 
-export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, releaseAssets, reportPath }) {
+export async function checkPublishedConsumer({
+  root,
+  temp,
+  runNpm,
+  packageOnly,
+  releaseAssets,
+  reportPath,
+}) {
   const fixture = join(root, "tests", "fixtures", "published-consumer");
   const pins = readJson(join(fixture, "packages.json"));
   const app = join(temp, "published-app");
@@ -91,8 +120,10 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
   const skill = readJson(join(skillDirectory, "provenance.json"));
   skill.installedPath = ".github/skills/wintermuted-design-to-code";
   cpSync(join(fixture, "main.tsx"), join(app, "main.tsx"));
-  writeFileSync(join(app, "index.html"),
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Published consumer</title></head><body><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>');
+  writeFileSync(
+    join(app, "index.html"),
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Published consumer</title></head><body><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>',
+  );
   const dependencies = { ...pins.peers };
   const origins = {};
   const snapshot = matchingRelease(await json(pins.documentationIndex), pins.packages);
@@ -100,46 +131,92 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
   if (snapshot) {
     const indexUrl = new URL(snapshot.path, pins.documentationIndex);
     assert.equal(indexUrl.origin, new URL(pins.documentationIndex).origin);
-    assert.match(indexUrl.pathname, /^\/wintermuted-ui\/releases\/showcase-\d+\.\d+\.\d+\/showcase\/llms\.txt$/);
+    assert.match(
+      indexUrl.pathname,
+      /^\/wintermuted-ui\/releases\/showcase-\d+\.\d+\.\d+\/showcase\/llms\.txt$/,
+    );
     const identity = await json(new URL("agent-docs/documentation.json", indexUrl));
     const { path, releaseUrl, archiveUrl, ...expectedIdentity } = snapshot;
     assert.deepEqual(identity, expectedIdentity, "Snapshot identity differs from sealed index");
-    documentation = { status: "sealed-release-match", index: indexUrl.href,
-      sourceRevision: identity.sourceRevision, releaseTag: identity.releaseTag };
+    documentation = {
+      status: "sealed-release-match",
+      index: indexUrl.href,
+      sourceRevision: identity.sourceRevision,
+      releaseTag: identity.releaseTag,
+    };
   } else {
-    console.warn("No verified release documentation matches these packages; use installed exports/declarations, not latest source.");
+    console.warn(
+      "No verified release documentation matches these packages; use installed exports/declarations, not latest source.",
+    );
   }
   for (const [name, data] of Object.entries(pins.packages)) {
     const project = name.split("/")[1];
     if (releaseAssets) {
-      const release = JSON.parse(execFileSync("gh", ["api",
-        `repos/wintermuted/wintermuted-ui/releases/tags/${encodeURIComponent(`${project}@${data.version}`)}`],
-      { encoding: "utf8" }));
+      const release = JSON.parse(
+        execFileSync(
+          "gh",
+          [
+            "api",
+            `repos/wintermuted/wintermuted-ui/releases/tags/${encodeURIComponent(`${project}@${data.version}`)}`,
+          ],
+          { encoding: "utf8" },
+        ),
+      );
       assert.equal(release.tag_name, `${project}@${data.version}`);
       assert.equal(release.draft, false);
       const filename = `wintermuted-${project}-${data.version}.tgz`;
-      const assets = release.assets.filter(asset => asset.name === filename);
+      const assets = release.assets.filter((asset) => asset.name === filename);
       assert.equal(assets.length, 1, `Missing/ambiguous official asset: ${filename}`);
       const asset = assets[0];
-      const bytes = execFileSync("gh", ["api", `repos/wintermuted/wintermuted-ui/releases/assets/${asset.id}`,
-        "-H", "Accept: application/octet-stream"], { maxBuffer: 20 * 1024 * 1024 });
+      const bytes = execFileSync(
+        "gh",
+        [
+          "api",
+          `repos/wintermuted/wintermuted-ui/releases/assets/${asset.id}`,
+          "-H",
+          "Accept: application/octet-stream",
+        ],
+        { maxBuffer: 20 * 1024 * 1024 },
+      );
       verifyPackageBytes(bytes, data);
       assert.ok(snapshot, "Asset transport requires sealed npm publication evidence");
       const tarball = join(temp, filename);
       writeFileSync(tarball, bytes);
       dependencies[name] = tarball;
-      origins[name] = { transport: "official-release-asset", url: asset.browser_download_url, ...data };
+      origins[name] = {
+        transport: "official-release-asset",
+        url: asset.browser_download_url,
+        ...data,
+      };
     } else {
-      const publication = await inspectPublication(name, data.version, retryingFetch, { includeTarball: true });
+      const publication = await inspectPublication(name, data.version, retryingFetch, {
+        includeTarball: true,
+      });
       assert.ok(publication, `Package is not published: ${name}@${data.version}`);
       verifyPackageBytes(publication.bytes, data);
       dependencies[name] = data.version;
       origins[name] = { transport: "npm", url: publication.tarball, ...data };
     }
   }
-  writeFileSync(join(app, "package.json"), JSON.stringify({ private: true, type: "module", dependencies }));
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund",
-    ...(releaseAssets ? [] : ["--registry=https://registry.npmjs.org", "--@wintermuted:registry=https://registry.npmjs.org"])], app);
+  writeFileSync(
+    join(app, "package.json"),
+    JSON.stringify({ private: true, type: "module", dependencies }),
+  );
+  runNpm(
+    [
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      ...(releaseAssets
+        ? []
+        : [
+            "--registry=https://registry.npmjs.org",
+            "--@wintermuted:registry=https://registry.npmjs.org",
+          ]),
+    ],
+    app,
+  );
   const installed = createRequire(join(app, "package.json"));
   const lock = readJson(join(app, "package-lock.json"));
   for (const [name, version] of Object.entries(pins.peers)) {
@@ -162,16 +239,32 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     for (const targets of Object.values(manifest.exports)) {
       const paths = typeof targets === "string" ? [targets] : Object.values(targets);
       for (const path of paths) {
-        assert.ok(within(real, realpathSync(resolve(real, path))), `Export escapes installed package: ${path}`);
+        assert.ok(
+          within(real, realpathSync(resolve(real, path))),
+          `Export escapes installed package: ${path}`,
+        );
       }
     }
   }
-  assert.equal(Object.keys(lock.packages).filter(path => /node_modules\/@wintermuted\//.test(path)).length, 3,
-    "Unexpected nested or duplicate Wintermuted dependency");
-  assert.throws(() => installed.resolve("@wintermuted/ui-react/select"), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
-  assert.throws(() => installed.resolve("@wintermuted/ui-theme/react"), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
-  const server = await createServer({ root: app, configFile: false, publicDir: false, logLevel: "warn",
-    cacheDir: join(app, "node_modules", ".vite"), server: { host: "127.0.0.1", port: 0 } });
+  assert.equal(
+    Object.keys(lock.packages).filter((path) => /node_modules\/@wintermuted\//.test(path)).length,
+    3,
+    "Unexpected nested or duplicate Wintermuted dependency",
+  );
+  assert.throws(() => installed.resolve("@wintermuted/ui-react/select"), {
+    code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  });
+  assert.throws(() => installed.resolve("@wintermuted/ui-theme/react"), {
+    code: "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  });
+  const server = await createServer({
+    root: app,
+    configFile: false,
+    publicDir: false,
+    logLevel: "warn",
+    cacheDir: join(app, "node_modules", ".vite"),
+    server: { host: "127.0.0.1", port: 0 },
+  });
   let browser;
   const appearances = {};
   try {
@@ -179,8 +272,10 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     browser = await chromium.launch();
     const page = await browser.newPage({ reducedMotion: "reduce" });
     const failures = [];
-    page.on("pageerror", error => failures.push(error.message));
-    page.on("console", message => { if (message.type() === "error") failures.push(message.text()); });
+    page.on("pageerror", (error) => failures.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") failures.push(message.text());
+    });
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}`);
     const name = page.getByRole("textbox", { name: "Display name" });
     await name.waitFor();
@@ -188,8 +283,10 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     assert.equal(await name.getAttribute("aria-invalid"), "true");
     const descriptions = (await name.getAttribute("aria-describedby")).split(/\s+/);
     assert.equal(descriptions.length, 2);
-    assert.deepEqual(await Promise.all(descriptions.map(id => page.locator(`[id="${id}"]`).textContent())),
-      ["Shown on your profile.", "Enter a name."]);
+    assert.deepEqual(
+      await Promise.all(descriptions.map((id) => page.locator(`[id="${id}"]`).textContent())),
+      ["Shown on your profile.", "Enter a name."],
+    );
     await name.fill("Ada");
     await page.getByLabel("Region", { exact: true }).selectOption("us");
     assert.equal(await page.getByLabel("Region", { exact: true }).inputValue(), "us");
@@ -206,22 +303,26 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     await review.click();
     const dialog = page.getByRole("dialog", { name: "Confirm profile" });
     await dialog.waitFor();
-    assert.equal(await dialog.evaluate(node => node.matches(":modal")), true);
+    assert.equal(await dialog.evaluate((node) => node.matches(":modal")), true);
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
-    assert.equal(await review.evaluate(node => node === document.activeElement), true);
+    assert.equal(await review.evaluate((node) => node === document.activeElement), true);
     await review.click();
     await dialog.getByRole("button", { name: "Cancel changes" }).click();
     await dialog.waitFor({ state: "hidden" });
-    assert.equal(await review.evaluate(node => node === document.activeElement), true);
+    assert.equal(await review.evaluate((node) => node === document.activeElement), true);
     await review.click();
     const confirm = page.getByRole("button", { name: "Confirm save" });
     await confirm.focus();
     await page.keyboard.press("Tab");
-    assert.equal(await dialog.getByRole("button", { name: "Cancel changes", exact: true })
-      .evaluate(node => node === document.activeElement), true);
+    assert.equal(
+      await dialog
+        .getByRole("button", { name: "Cancel changes", exact: true })
+        .evaluate((node) => node === document.activeElement),
+      true,
+    );
     await page.keyboard.press("Shift+Tab");
-    assert.equal(await confirm.evaluate(node => node === document.activeElement), true);
+    assert.equal(await confirm.evaluate((node) => node === document.activeElement), true);
     await page.getByRole("button", { name: "Confirm save" }).click();
     await dialog.waitFor({ state: "hidden" });
     assert.equal(await page.getByRole("status").filter({ hasText: "Saved Ada." }).count(), 1);
@@ -229,14 +330,22 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
       await page.getByLabel("Appearance", { exact: true }).selectOption(theme);
       await page.locator(`html[data-theme="${theme}"]`).waitFor({ state: "attached" });
       await page.evaluate(waitForFiniteAnimations);
-      assert.equal(await page.evaluate(() => localStorage.getItem("published-consumer:theme")), theme);
+      assert.equal(
+        await page.evaluate(() => localStorage.getItem("published-consumer:theme")),
+        theme,
+      );
       for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 900 });
-        const appearance = await name.evaluate(node => {
+        const appearance = await name.evaluate((node) => {
           const style = getComputedStyle(node);
-          return { background: style.backgroundColor, border: style.borderStyle,
-            token: getComputedStyle(document.documentElement).getPropertyValue("--wm-color-bg").trim(),
-            overflow: document.documentElement.scrollWidth > innerWidth };
+          return {
+            background: style.backgroundColor,
+            border: style.borderStyle,
+            token: getComputedStyle(document.documentElement)
+              .getPropertyValue("--wm-color-bg")
+              .trim(),
+            overflow: document.documentElement.scrollWidth > innerWidth,
+          };
         });
         assert.equal(appearance.border, "solid", "Explicit theme CSS must style native controls");
         assert.notEqual(appearance.background, "rgba(0, 0, 0, 0)");
@@ -253,25 +362,38 @@ export async function checkPublishedConsumer({ root, temp, runNpm, packageOnly, 
     assert.deepEqual(failures, [], "Published app has runtime/console errors");
     const unstyled = await browser.newPage();
     let blockedCss = 0;
-    await unstyled.route(/\/@wintermuted\/ui-theme\/index\.css(?:\?|$)/, route => {
+    await unstyled.route(/\/@wintermuted\/ui-theme\/index\.css(?:\?|$)/, (route) => {
       blockedCss++;
       return route.fulfill({ contentType: "application/javascript", body: "" });
     });
     await unstyled.goto(`http://127.0.0.1:${server.httpServer.address().port}`);
     await unstyled.getByRole("textbox", { name: "Display name" }).waitFor();
     assert.ok(blockedCss > 0, "Negative control must intercept the explicit theme import");
-    assert.equal(await unstyled.evaluate(() =>
-      getComputedStyle(document.documentElement).getPropertyValue("--wm-color-bg").trim()), "",
-    "Missing CSS must not be hidden by workspace/global styles");
+    assert.equal(
+      await unstyled.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue("--wm-color-bg").trim(),
+      ),
+      "",
+      "Missing CSS must not be hidden by workspace/global styles",
+    );
     await unstyled.close();
   } finally {
     await browser?.close();
     await server.close();
   }
   if (!packageOnly) await checkPublishedBuilds(app, runNpm);
-  const report = { schemaVersion: 1, isolatedOutsideRepository: true, skill, packages: origins, peers: pins.peers,
-    documentation, appearances, missingCssNegativeControl: "passed",
-    rendered: "passed", buildsAndDeclarations: packageOnly ? "not-run" : "passed" };
+  const report = {
+    schemaVersion: 1,
+    isolatedOutsideRepository: true,
+    skill,
+    packages: origins,
+    peers: pins.peers,
+    documentation,
+    appearances,
+    missingCssNegativeControl: "passed",
+    rendered: "passed",
+    buildsAndDeclarations: packageOnly ? "not-run" : "passed",
+  };
   if (reportPath) {
     mkdirSync(dirname(reportPath), { recursive: true });
     writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
@@ -285,35 +407,80 @@ export function runPublishedCompiler(app, args, execute = execFileSync) {
   return execute(process.execPath, [compiler, ...args], { cwd: app, stdio: "inherit" });
 }
 
-export function preparePublishedJavaScript(app, compile = args => runPublishedCompiler(app, args)) {
+export function preparePublishedJavaScript(
+  app,
+  compile = (args) => runPublishedCompiler(app, args),
+) {
   writeFileSync(join(app, "styles.d.ts"), 'declare module "@wintermuted/ui-theme/index.css";\n');
   for (const moduleResolution of ["bundler", "NodeNext"]) {
-    writeFileSync(join(app, "tsconfig.json"), JSON.stringify({
-      compilerOptions: { strict: true, noEmit: true, moduleResolution,
-        module: moduleResolution === "NodeNext" ? "NodeNext" : "ESNext",
-        target: "ES2020", jsx: "react-jsx", esModuleInterop: true, skipLibCheck: false,
-        noUncheckedSideEffectImports: true },
-      files: ["main.tsx", "styles.d.ts"],
-    }));
+    writeFileSync(
+      join(app, "tsconfig.json"),
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          noEmit: true,
+          moduleResolution,
+          module: moduleResolution === "NodeNext" ? "NodeNext" : "ESNext",
+          target: "ES2020",
+          jsx: "react-jsx",
+          esModuleInterop: true,
+          skipLibCheck: false,
+          noUncheckedSideEffectImports: true,
+        },
+        files: ["main.tsx", "styles.d.ts"],
+      }),
+    );
     compile(["-p", join(app, "tsconfig.json")]);
   }
-  compile(["-p", join(app, "tsconfig.json"), "--noEmit", "false", "--module", "ESNext",
-    "--moduleResolution", "bundler", "--outDir", join(app, "webpack-entry")]);
+  compile([
+    "-p",
+    join(app, "tsconfig.json"),
+    "--noEmit",
+    "false",
+    "--module",
+    "ESNext",
+    "--moduleResolution",
+    "bundler",
+    "--outDir",
+    join(app, "webpack-entry"),
+  ]);
   return "./webpack-entry/main.js";
 }
 
 async function checkPublishedBuilds(app, runNpm) {
-  runNpm(["install", "--ignore-scripts", "--no-audit", "--no-fund", "--save-dev", "@types/react@18", "@types/react-dom@18"], app);
+  runNpm(
+    [
+      "install",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--save-dev",
+      "@types/react@18",
+      "@types/react-dom@18",
+    ],
+    app,
+  );
   const entry = preparePublishedJavaScript(app);
   await build({ root: app, configFile: false, logLevel: "warn" });
   const webpack = require("webpack");
   await new Promise((ok, fail) => {
-    const compiler = webpack({ mode: "production", context: app, entry,
+    const compiler = webpack({
+      mode: "production",
+      context: app,
+      entry,
       output: { path: join(app, "webpack-dist"), filename: "bundle.js" },
-      module: { rules: [{ test: /\.css$/, use: [require.resolve("style-loader"), require.resolve("css-loader")] }] } });
-    compiler.run((error, stats) => compiler.close(closeError => {
-      if (error || closeError || stats?.hasErrors()) fail(error || closeError || new Error(stats.toString("errors-only")));
-      else ok();
-    }));
+      module: {
+        rules: [
+          { test: /\.css$/, use: [require.resolve("style-loader"), require.resolve("css-loader")] },
+        ],
+      },
+    });
+    compiler.run((error, stats) =>
+      compiler.close((closeError) => {
+        if (error || closeError || stats?.hasErrors())
+          fail(error || closeError || new Error(stats.toString("errors-only")));
+        else ok();
+      }),
+    );
   });
 }

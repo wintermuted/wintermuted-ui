@@ -6,19 +6,34 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const baseline = new URL("baselines/light-narrow/components-button--playground.png", import.meta.url);
+const baseline = new URL(
+  "baselines/light-narrow/components-button--playground.png",
+  import.meta.url,
+);
 const original = await readFile(baseline);
 const artifacts = new URL("../../../test-results/visual/probes/", import.meta.url);
 await mkdir(artifacts, { recursive: true });
 
 async function rejected(label, message) {
   const output = new URL(`${label}/`, artifacts);
-  const result = spawnSync(process.execPath, [
-    require.resolve("@playwright/test/cli"),
-    "test", "--config", "packages/storybook/visual/playwright.config.mjs",
-    "--project", "light-narrow", "--grep", "components-button--playground",
-    "--reporter", "line", "--output", fileURLToPath(output),
-  ], { cwd: root, encoding: "utf8", timeout: 60000 });
+  const result = spawnSync(
+    process.execPath,
+    [
+      require.resolve("@playwright/test/cli"),
+      "test",
+      "--config",
+      "packages/storybook/visual/playwright.config.mjs",
+      "--project",
+      "light-narrow",
+      "--grep",
+      "components-button--playground",
+      "--reporter",
+      "line",
+      "--output",
+      fileURLToPath(output),
+    ],
+    { cwd: root, encoding: "utf8", timeout: 60000 },
+  );
   if (result.error) throw result.error;
   const log = `${result.stdout}\n${result.stderr}`;
   await writeFile(new URL(`${label}.txt`, artifacts), log);
@@ -33,10 +48,18 @@ try {
   await unlink(baseline);
   await rejected("missing-baseline", /snapshot.*doesn't exist/i);
   await assert.rejects(access(baseline), { code: "ENOENT" });
-  await writeFile(baseline, await readFile(new URL("baselines/dark-narrow/components-button--playground.png", import.meta.url)));
+  await writeFile(
+    baseline,
+    await readFile(
+      new URL("baselines/dark-narrow/components-button--playground.png", import.meta.url),
+    ),
+  );
   const output = await rejected("changed-appearance", /pixels.*different/i);
   const files = await readdir(output, { recursive: true });
-  assert.ok(files.some(file => file.endsWith("-diff.png")), "Visual mismatch must produce a diff PNG");
+  assert.ok(
+    files.some((file) => file.endsWith("-diff.png")),
+    "Visual mismatch must produce a diff PNG",
+  );
 } finally {
   await writeFile(baseline, original);
 }

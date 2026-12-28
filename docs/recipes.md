@@ -91,7 +91,9 @@ import "@wintermuted/ui-theme/index.css";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, FieldGroup, Input } from "@wintermuted/ui-react";
 
-export function ContactForm({ onSave }: {
+export function ContactForm({
+  onSave,
+}: {
   onSave: (contact: { name: string; email: string }) => Promise<void>;
 }) {
   const [name, setName] = useState("");
@@ -103,7 +105,8 @@ export function ContactForm({ onSave }: {
   const emailRef = useRef<HTMLInputElement>(null);
   const nameError = name.trim() ? undefined : "Enter a name.";
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-    ? undefined : "Enter a valid email address.";
+    ? undefined
+    : "Enter a valid email address.";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -119,32 +122,68 @@ export function ContactForm({ onSave }: {
       await onSave({ name: name.trim(), email: email.trim() });
       setNotice({ error: false, text: "Contact saved." });
     } catch (error) {
-      setNotice({ error: true, text: error instanceof Error ? error.message : "Could not save the contact." });
+      setNotice({
+        error: true,
+        text: error instanceof Error ? error.message : "Could not save the contact.",
+      });
     } finally {
       setSaving(false);
     }
   }
 
-  return <form noValidate onSubmit={submit} aria-busy={saving}>
-    <fieldset disabled={saving}>
-      <legend>Contact details</legend>
-      <FieldGroup label="Name" hint="Use the name shown on correspondence."
-        error={submitted ? nameError : undefined}>
-        <Input ref={nameRef} name="name" autoComplete="name" required
-          value={name} onChange={event => { setName(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <FieldGroup label="Email" hint="We will use this address to contact you."
-        error={submitted ? emailError : undefined}>
-        <Input ref={emailRef} name="email" type="email" autoComplete="email" required
-          value={email} onChange={event => { setEmail(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
-    </fieldset>
-    {submitted && (nameError || emailError)
-      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
-    {notice ? <Alert tone={notice.error ? "danger" : "success"}
-      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
-  </form>;
+  return (
+    <form noValidate onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}>
+        <legend>Contact details</legend>
+        <FieldGroup
+          label="Name"
+          hint="Use the name shown on correspondence."
+          error={submitted ? nameError : undefined}
+        >
+          <Input
+            ref={nameRef}
+            name="name"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <FieldGroup
+          label="Email"
+          hint="We will use this address to contact you."
+          error={submitted ? emailError : undefined}
+        >
+          <Input
+            ref={emailRef}
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
+      </fieldset>
+      {submitted && (nameError || emailError) ? (
+        <Alert tone="danger" role="alert">
+          Correct the indicated fields before saving.
+        </Alert>
+      ) : null}
+      {notice ? (
+        <Alert tone={notice.error ? "danger" : "success"} role={notice.error ? "alert" : "status"}>
+          {notice.text}
+        </Alert>
+      ) : null}
+    </form>
+  );
 }
 ```
 
@@ -179,7 +218,11 @@ type Sort = {
 };
 
 /** Shows invoices in a table that the user can sort by customer or total. */
-export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
+export function InvoiceTable({
+  invoices,
+  locale,
+  label = "Invoices",
+}: {
   /** The invoices to show. The table sorts a copy. */
   invoices: readonly Invoice[];
   /** The application's active locale, used to format totals and order customer names. */
@@ -189,10 +232,13 @@ export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
 }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
-    const comparison = sort.key === "total"
-      ? left.total - right.total : left.customer.localeCompare(right.customer, locale);
-    return (sort.direction === "asc" ? comparison : -comparison)
-      || left.id.localeCompare(right.id, "en");
+    const comparison =
+      sort.key === "total"
+        ? left.total - right.total
+        : left.customer.localeCompare(right.customer, locale);
+    return (
+      (sort.direction === "asc" ? comparison : -comparison) || left.id.localeCompare(right.id, "en")
+    );
   });
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
 
@@ -200,31 +246,51 @@ export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
     setSort({ key, direction: "asc" });
   }
   function reverseColumn(key: SortKey) {
-    setSort(current => ({
-      key, direction: current.key === key && current.direction === "desc" ? "asc" : "desc",
+    setSort((current) => ({
+      key,
+      direction: current.key === key && current.direction === "desc" ? "asc" : "desc",
     }));
   }
 
-  return <Table responsive aria-label={label}>
-    <caption>Invoices in US dollars</caption>
-    <thead><tr>
-      {(["customer", "total"] as const).map(key => {
-        const next = sort.key === key && sort.direction === "desc" ? "ascending" : "descending";
-        const label = key === "customer" ? "Customer" : "Total";
-        return <SortableTableHeader key={key} column={key} label={label}
-          active={sort.key === key} direction={sort.direction}
-          onSort={selectColumn} onDirection={reverseColumn}
-          directionLabel={`Sort ${label.toLowerCase()} ${next}`}
-          directionIcon={<span aria-hidden="true">{next === "ascending" ? "+" : "-"}</span>} />;
-      })}
-    </tr></thead>
-    <tbody>
-      {rows.map(invoice => <tr key={invoice.id}>
-        <th scope="row">{invoice.customer}</th><td>{money.format(invoice.total)}</td>
-      </tr>)}
-      {rows.length === 0 ? <tr><td colSpan={2}>No invoices available.</td></tr> : null}
-    </tbody>
-  </Table>;
+  return (
+    <Table responsive aria-label={label}>
+      <caption>Invoices in US dollars</caption>
+      <thead>
+        <tr>
+          {(["customer", "total"] as const).map((key) => {
+            const next = sort.key === key && sort.direction === "desc" ? "ascending" : "descending";
+            const label = key === "customer" ? "Customer" : "Total";
+            return (
+              <SortableTableHeader
+                key={key}
+                column={key}
+                label={label}
+                active={sort.key === key}
+                direction={sort.direction}
+                onSort={selectColumn}
+                onDirection={reverseColumn}
+                directionLabel={`Sort ${label.toLowerCase()} ${next}`}
+                directionIcon={<span aria-hidden="true">{next === "ascending" ? "+" : "-"}</span>}
+              />
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((invoice) => (
+          <tr key={invoice.id}>
+            <th scope="row">{invoice.customer}</th>
+            <td>{money.format(invoice.total)}</td>
+          </tr>
+        ))}
+        {rows.length === 0 ? (
+          <tr>
+            <td colSpan={2}>No invoices available.</td>
+          </tr>
+        ) : null}
+      </tbody>
+    </Table>
+  );
 }
 ```
 
@@ -237,7 +303,15 @@ Save this as `DocumentFilters.tsx` and pass the current document records. Search
 ```tsx
 import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
-import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
+import {
+  Button,
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  ListGroup,
+  ListItem,
+} from "@wintermuted/ui-react";
 
 /** The category a document belongs to. */
 type Category = "guide" | "reference";
@@ -259,34 +333,76 @@ const categories: readonly { value: Category; label: string }[] = [
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);
-  const searchResults = documents.filter(record =>
-    record.title.toLowerCase().includes(query.trim().toLowerCase()));
-  const options = categories.map(category => {
-    const count = searchResults.filter(record => record.category === category.value).length;
+  const searchResults = documents.filter((record) =>
+    record.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const options = categories.map((category) => {
+    const count = searchResults.filter((record) => record.category === category.value).length;
     return { ...category, count, disabled: count === 0 && !selected.includes(category.value) };
   });
-  const results = searchResults.filter(record =>
-    selected.length === 0 || selected.includes(record.category));
+  const results = searchResults.filter(
+    (record) => selected.length === 0 || selected.includes(record.category),
+  );
 
-  return <section aria-label="Document library">
-    <FilterPanel
-      labels={{ toggle: "Show filters", panel: "Document filters", title: "Filter documents",
-        dismiss: "Dismiss filters", close: "Close filters" }}
-      search={<FieldGroup label="Search documents">
-        <Input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-      </FieldGroup>}
-      summary={<p role="status">{results.length} {results.length === 1 ? "document" : "documents"} found</p>}>
-      <FacetFilter<Category> label="Category" options={options} selected={selected}
-        onChange={setSelected} available={documents.length > 0} emptyLabel="No categories available."
-        reset={{ label: "All categories", count: searchResults.length,
-          selected: selected.length === 0, onSelect: () => setSelected([]) }}
-        moreLabel="Show more categories" fewerLabel="Show fewer categories" />
-    </FilterPanel>
-    {results.length ? <ListGroup>{results.map(record =>
-      <ListItem key={record.id}>{record.title}</ListItem>)}</ListGroup> : <p>No matching documents.</p>}
-    <Button variant="secondary" disabled={!query && selected.length === 0}
-      onClick={() => { setQuery(""); setSelected([]); }}>Clear search and filters</Button>
-  </section>;
+  return (
+    <section aria-label="Document library">
+      <FilterPanel
+        labels={{
+          toggle: "Show filters",
+          panel: "Document filters",
+          title: "Filter documents",
+          dismiss: "Dismiss filters",
+          close: "Close filters",
+        }}
+        search={
+          <FieldGroup label="Search documents">
+            <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </FieldGroup>
+        }
+        summary={
+          <p role="status">
+            {results.length} {results.length === 1 ? "document" : "documents"} found
+          </p>
+        }
+      >
+        <FacetFilter<Category>
+          label="Category"
+          options={options}
+          selected={selected}
+          onChange={setSelected}
+          available={documents.length > 0}
+          emptyLabel="No categories available."
+          reset={{
+            label: "All categories",
+            count: searchResults.length,
+            selected: selected.length === 0,
+            onSelect: () => setSelected([]),
+          }}
+          moreLabel="Show more categories"
+          fewerLabel="Show fewer categories"
+        />
+      </FilterPanel>
+      {results.length ? (
+        <ListGroup>
+          {results.map((record) => (
+            <ListItem key={record.id}>{record.title}</ListItem>
+          ))}
+        </ListGroup>
+      ) : (
+        <p>No matching documents.</p>
+      )}
+      <Button
+        variant="secondary"
+        disabled={!query && selected.length === 0}
+        onClick={() => {
+          setQuery("");
+          setSelected([]);
+        }}
+      >
+        Clear search and filters
+      </Button>
+    </section>
+  );
 }
 ```
 
@@ -353,13 +469,17 @@ import { storageKey } from "./theme-config";
 export function App() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  return <main>
-    <h1>Document library</h1>
-    {mounted ? <ThemeProvider storageKey={storageKey}>
-      <ThemeSelect label="Appearance" />
-    </ThemeProvider> : null}
-    <p>Theme styling is available before these controls mount.</p>
-  </main>;
+  return (
+    <main>
+      <h1>Document library</h1>
+      {mounted ? (
+        <ThemeProvider storageKey={storageKey}>
+          <ThemeSelect label="Appearance" />
+        </ThemeProvider>
+      ) : null}
+      <p>Theme styling is available before these controls mount.</p>
+    </main>
+  );
 }
 ```
 
@@ -371,23 +491,34 @@ import { getThemeScript } from "@wintermuted/ui-react/theme";
 import { App } from "./App";
 import { storageKey } from "./theme-config";
 
-export function renderDocument({ nonce, cssHref, clientSrc }: {
-  nonce: string; cssHref: string; clientSrc: string;
+export function renderDocument({
+  nonce,
+  cssHref,
+  clientSrc,
+}: {
+  nonce: string;
+  cssHref: string;
+  clientSrc: string;
 }) {
   const appMarkup = renderToString(<App />);
-  return "<!doctype html>" + renderToStaticMarkup(<html lang="en">
-    <head>
-      <meta charSet="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Document library</title>
-      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
-      <link rel="stylesheet" href={cssHref} />
-    </head>
-    <body>
-      <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
-      <script type="module" nonce={nonce} src={clientSrc} />
-    </body>
-  </html>);
+  return (
+    "<!doctype html>" +
+    renderToStaticMarkup(
+      <html lang="en">
+        <head>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <title>Document library</title>
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
+          <link rel="stylesheet" href={cssHref} />
+        </head>
+        <body>
+          <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
+          <script type="module" nonce={nonce} src={clientSrc} />
+        </body>
+      </html>,
+    )
+  );
 }
 ```
 

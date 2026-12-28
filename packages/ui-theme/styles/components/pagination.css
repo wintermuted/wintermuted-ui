@@ -17,7 +17,8 @@
   box-sizing: border-box;
   min-block-size: var(--wm-control-height);
   min-inline-size: var(--wm-control-height);
-  padding: var(--wm-control-padding-block, var(--wm-space-2)) var(--wm-control-padding-inline, var(--wm-space-2));
+  padding: var(--wm-control-padding-block, var(--wm-space-2))
+    var(--wm-control-padding-inline, var(--wm-space-2));
   border: 1px solid var(--wm-color-border-strong);
   border-radius: var(--wm-radius-xs);
   background: var(--wm-color-surface-solid);

@@ -10,7 +10,8 @@ import { optionalRuntimeProjects as runtimeProjects } from "./public-packages.mj
 function fixture(t, includeShowcase = true, includeSelect = true) {
   const cwd = mkdtempSync(join(tmpdir(), "wm-release-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const git = (...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "--quiet");
   git("config", "user.name", "Release test");
   git("config", "user.email", "release-test@example.invalid");
@@ -24,14 +25,17 @@ function fixture(t, includeShowcase = true, includeSelect = true) {
 
   if (includeShowcase) {
     mkdirSync(join(cwd, "packages", "showcase"), { recursive: true });
-    writeFileSync(join(cwd, "packages", "showcase", "package.json"), '{"version":"0.1.0","private":true}');
+    writeFileSync(
+      join(cwd, "packages", "showcase", "package.json"),
+      '{"version":"0.1.0","private":true}',
+    );
   }
   git("add", ".");
   git("commit", "--quiet", "-m", "chore: initialize");
   return { cwd, git };
 }
 
-test("runtime packages bootstrap from their introduction without fake tags and then use independent release baselines", async t => {
+test("runtime packages bootstrap from their introduction without fake tags and then use independent release baselines", async (t) => {
   const { cwd, git } = fixture(t);
   git("tag", "ui-theme@2.3.0");
   const parent = git("rev-parse", "HEAD");
@@ -81,9 +85,11 @@ test("legacy baseline uses the latest reachable semver release and is removed af
 test("existing Nx baseline is preserved; temporary baselines are cleaned up on failure", async (t) => {
   const { cwd, git } = fixture(t);
   git("tag", "v0.21.7");
-  await assert.rejects(withThemeBaseline(async () => {
-    execFileSync(process.execPath, ["-e", "process.exit(1)"]);
-  }, cwd));
+  await assert.rejects(
+    withThemeBaseline(async () => {
+      execFileSync(process.execPath, ["-e", "process.exit(1)"]);
+    }, cwd),
+  );
   assert.equal(git("tag", "--list", "ui-theme@*"), "");
   assert.equal(git("tag", "--list", "ui-react@*"), "");
   git("tag", "ui-theme@0.22.0");
@@ -95,7 +101,10 @@ test("existing Nx baseline is preserved; temporary baselines are cleaned up on f
 
 test("missing history fails instead of resetting to a first release", async (t) => {
   const { cwd } = fixture(t);
-  await assert.rejects(withThemeBaseline(async () => assert.fail("must not release"), cwd), /Fetch full release history/);
+  await assert.rejects(
+    withThemeBaseline(async () => assert.fail("must not release"), cwd),
+    /Fetch full release history/,
+  );
 });
 
 test("showcase bootstrap has no fabricated tag and later releases use their own baseline", async (t) => {
@@ -119,7 +128,10 @@ test("showcase bootstrap has no fabricated tag and later releases use their own 
 test("missing showcase history rejects preparation and cleans up temporary public package tags", async (t) => {
   const { cwd, git } = fixture(t, false);
   git("tag", "v0.21.7");
-  await assert.rejects(withThemeBaseline(async () => assert.fail("must not release"), cwd), /No showcase package history/);
+  await assert.rejects(
+    withThemeBaseline(async () => assert.fail("must not release"), cwd),
+    /No showcase package history/,
+  );
   assert.equal(git("tag", "--list", "ui-theme@*"), "");
   assert.equal(git("tag", "--list", "ui-react@*"), "");
 });
@@ -145,7 +157,10 @@ test("select bootstrap includes its introduction and later releases use their ow
 test("missing select introduction history fails and cleans up temporary tags", async (t) => {
   const { cwd, git } = fixture(t, true, false);
   git("tag", "v0.21.7");
-  await assert.rejects(withThemeBaseline(async () => assert.fail("must not release"), cwd), /No react-select package history/);
+  await assert.rejects(
+    withThemeBaseline(async () => assert.fail("must not release"), cwd),
+    /No react-select package history/,
+  );
   assert.equal(git("tag", "--list", "ui-theme@*"), "");
   assert.equal(git("tag", "--list", "ui-react@*"), "");
 });

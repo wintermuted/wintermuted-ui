@@ -64,14 +64,14 @@ export shape is an evidence failure, not a finding about compatibility.
 
 ## Interpretation and limits
 
-| Finding | What it establishes |
-| --- | --- |
-| `package-export-removed/added/changed` | A manifest subpath or its declared targets/conditions changed; a target move is not necessarily a break |
-| `symbol-removed/added` | A named export disappeared/appeared in a resolved public declaration entry; local aliases and export-star are followed |
-| `direct-member-required` | A direct interface or object-type property or method was added without `?`, or lost `?`; inherited members are not resolved |
-| `literal-type-narrowed` | A direct property or type alias syntactically restricts a primitive/literal union to a strict subset |
-| `declaration-review` | A reachable declaration file changed beyond comments/formatting; inspect its full JSON text |
-| `token-removed/added/changed` | A canonical CSS custom property or effective value changed in a named appearance/density contract |
+| Finding                                | What it establishes                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `package-export-removed/added/changed` | A manifest subpath or its declared targets/conditions changed; a target move is not necessarily a break                     |
+| `symbol-removed/added`                 | A named export disappeared/appeared in a resolved public declaration entry; local aliases and export-star are followed      |
+| `direct-member-required`               | A direct interface or object-type property or method was added without `?`, or lost `?`; inherited members are not resolved |
+| `literal-type-narrowed`                | A direct property or type alias syntactically restricts a primitive/literal union to a strict subset                        |
+| `declaration-review`                   | A reachable declaration file changed beyond comments/formatting; inspect its full JSON text                                 |
+| `token-removed/added/changed`          | A canonical CSS custom property or effective value changed in a named appearance/density contract                           |
 
 These are structural observations and potential break signals, not guaranteed
 consumer errors. Required-member findings also cover non-prop interfaces and

@@ -32,36 +32,33 @@ export function FacetFilter<Value extends string>({
         ) : (
           <>
             <label className="wm-checkbox-filter-label">
-                <input
-                  type="checkbox"
-                  checked={reset.selected}
-                  onChange={(event) => {
-                    if (event.target.checked) reset.onSelect();
-                  }}
-                />
-                <span className="wm-checkbox-filter-name">{reset.label}</span>
+              <input
+                type="checkbox"
+                checked={reset.selected}
+                onChange={(event) => {
+                  if (event.target.checked) reset.onSelect();
+                }}
+              />
+              <span className="wm-checkbox-filter-name">{reset.label}</span>
               <span className="wm-checkbox-filter-count">{formatNumber(reset.count, locale)}</span>
             </label>
             {options
               .filter((option) => expanded || !option.hidden)
               .map((option) => (
-                <label
-                  key={option.value}
-                  className="wm-checkbox-filter-label"
-                >
-                    <input
-                      type="checkbox"
-                      checked={selected.includes(option.value)}
-                      disabled={option.disabled}
-                      onChange={(event) =>
-                        onChange(
-                          event.target.checked
-                            ? [...selected, option.value]
-                            : selected.filter((value) => value !== option.value),
-                        )
-                      }
-                    />
-                    <span className="wm-checkbox-filter-name">{option.label}</span>
+                <label key={option.value} className="wm-checkbox-filter-label">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(option.value)}
+                    disabled={option.disabled}
+                    onChange={(event) =>
+                      onChange(
+                        event.target.checked
+                          ? [...selected, option.value]
+                          : selected.filter((value) => value !== option.value),
+                      )
+                    }
+                  />
+                  <span className="wm-checkbox-filter-name">{option.label}</span>
                   <span className="wm-checkbox-filter-count">
                     {formatNumber(option.count, locale)}
                   </span>

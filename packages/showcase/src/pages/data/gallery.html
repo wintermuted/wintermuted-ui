@@ -6,35 +6,76 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Components</span>
-          <h1 class="page-title">Gallery</h1>
-          <p class="page-lead">
-            Responsive screenshot and thumbnail grids with subtle lift and optional caption overlays.
-            This pattern was extracted from CV project screenshots and generalized for product galleries.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/gallery.css">styles/components/gallery.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Components</span>
+        <h1 class="page-title">Gallery</h1>
+        <p class="page-lead">
+          Responsive screenshot and thumbnail grids with subtle lift and optional caption overlays.
+          This pattern was extracted from CV project screenshots and generalized for product
+          galleries.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/gallery.css"
+            >styles/components/gallery.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-          <h2>Base Gallery</h2>
-          <p>
-            Use <code>.gallery</code> for the grid and <code>.gallery-item</code> for each tile.
-            The component enforces a consistent 16:10 image ratio and token-based surface styling.
-          </p>
-          <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;">
-            <div class="gallery-item"><img src="/templates/dashboard-light-thumb.png" alt="Overview dashboard with linked counts and priority lists" width="640" height="400" loading="lazy" /></div>
-            <div class="gallery-item"><img src="/templates/collection-light-thumb.png" alt="Searchable collection with category filters" width="640" height="400" loading="lazy" /></div>
-            <div class="gallery-item"><img src="/templates/workbench-light-thumb.png" alt="Workbench with an editable cell canvas and inspector" width="640" height="400" loading="lazy" /></div>
-            <div class="gallery-item"><img src="/templates/map-explorer-light-thumb.png" alt="Map beside selectable places and location details" width="640" height="400" loading="lazy" /></div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="gallery"&gt;
+      <h2>Base Gallery</h2>
+      <p>
+        Use <code>.gallery</code> for the grid and <code>.gallery-item</code> for each tile. The
+        component enforces a consistent 16:10 image ratio and token-based surface styling.
+      </p>
+      <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0">
+        <div class="gallery-item">
+          <img
+            src="/templates/dashboard-light-thumb.png"
+            alt="Overview dashboard with linked counts and priority lists"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="/templates/collection-light-thumb.png"
+            alt="Searchable collection with category filters"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="/templates/workbench-light-thumb.png"
+            alt="Workbench with an editable cell canvas and inspector"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="/templates/map-explorer-light-thumb.png"
+            alt="Map beside selectable places and location details"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="gallery"&gt;
   &lt;div class="gallery-item"&gt;
     &lt;img src="screenshot-1.png" alt="Dashboard overview" /&gt;
   &lt;/div&gt;
@@ -42,75 +83,116 @@
     &lt;img src="screenshot-2.png" alt="Subscription list" /&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Caption Overlay</h2>
-          <p>
-            Add an optional <code>.gallery-item-caption</code> to reveal context on hover.
-            Useful for project names, environments, or release tags.
-          </p>
-          <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;">
-            <div class="gallery-item">
-              <img src="/templates/project-light-thumb.png" alt="Project page with a product preview and section navigation" width="640" height="400" loading="lazy" />
-              <span class="gallery-item-caption">Project showcase · light theme</span>
-            </div>
-            <div class="gallery-item">
-              <img src="/templates/dashboard-dark-thumb.png" alt="Overview dashboard in the dark theme" width="640" height="400" loading="lazy" />
-              <span class="gallery-item-caption">Overview dashboard · dark theme</span>
-            </div>
-            <div class="gallery-item">
-              <img src="/templates/editorial-light-thumb.png" alt="Article with section navigation and a metadata sidebar" width="640" height="400" loading="lazy" />
-              <span class="gallery-item-caption">Editorial article · light theme</span>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="gallery-item"&gt;
+      <h2>Caption Overlay</h2>
+      <p>
+        Add an optional <code>.gallery-item-caption</code> to reveal context on hover. Useful for
+        project names, environments, or release tags.
+      </p>
+      <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0">
+        <div class="gallery-item">
+          <img
+            src="/templates/project-light-thumb.png"
+            alt="Project page with a product preview and section navigation"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+          <span class="gallery-item-caption">Project showcase · light theme</span>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="/templates/dashboard-dark-thumb.png"
+            alt="Overview dashboard in the dark theme"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+          <span class="gallery-item-caption">Overview dashboard · dark theme</span>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="/templates/editorial-light-thumb.png"
+            alt="Article with section navigation and a metadata sidebar"
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+          <span class="gallery-item-caption">Editorial article · light theme</span>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="gallery-item"&gt;
   &lt;img src="project-shot.png" alt="Project screenshot" /&gt;
   &lt;span class="gallery-item-caption"&gt;Project screenshot&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Resume-Style Project Entry</h2>
-          <p>
-            The CV uses a project entry block with a title/date row, summary text, and a gallery grid of
-            <code>&lt;figure&gt;</code> tiles. This variant includes both screenshot figures and a Mermaid
-            diagram figure, each with persistent <code>&lt;figcaption&gt;</code> labels.
-          </p>
-          <div style="max-width: 56rem; margin: 0.75rem 0;">
-            <div class="entry-header" style="margin-bottom: 0.35rem;">
-              <strong style="font-size: 0.95rem;">Deal Monitoring UI</strong>
-              <span class="entry-date">Jan 2025 - Oct 2025</span>
-            </div>
-            <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--wm-color-text-secondary);">
-              Full-stack monitoring surface with virtualized tables, URL-synced filters, and reusable
-              component architecture.
-            </p>
-            <div class="gallery" style="max-width: 56rem;">
-              <figure class="gallery-item gallery-item-figure">
-                <img src="/templates/collection-dark-thumb.png" alt="Collection of editable items beside search and category filters" width="640" height="400" loading="lazy" />
-                <figcaption>Collection view with search and category filters</figcaption>
-              </figure>
-              <figure class="gallery-item gallery-item-figure">
-                <img src="/templates/map-explorer-dark-thumb.png" alt="Map beside a list of selectable places" width="640" height="400" loading="lazy" />
-                <figcaption>Map explorer with selectable places and details</figcaption>
-              </figure>
-              <figure class="gallery-item gallery-item-figure gallery-item-diagram">
-                <div class="mermaid">flowchart LR
+      <h2>Resume-Style Project Entry</h2>
+      <p>
+        The CV uses a project entry block with a title/date row, summary text, and a gallery grid of
+        <code>&lt;figure&gt;</code> tiles. This variant includes both screenshot figures and a
+        Mermaid diagram figure, each with persistent <code>&lt;figcaption&gt;</code> labels.
+      </p>
+      <div style="max-width: 56rem; margin: 0.75rem 0">
+        <div class="entry-header" style="margin-bottom: 0.35rem">
+          <strong style="font-size: 0.95rem">Deal Monitoring UI</strong>
+          <span class="entry-date">Jan 2025 - Oct 2025</span>
+        </div>
+        <p style="margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--wm-color-text-secondary)">
+          Full-stack monitoring surface with virtualized tables, URL-synced filters, and reusable
+          component architecture.
+        </p>
+        <div class="gallery" style="max-width: 56rem">
+          <figure class="gallery-item gallery-item-figure">
+            <img
+              src="/templates/collection-dark-thumb.png"
+              alt="Collection of editable items beside search and category filters"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption>Collection view with search and category filters</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item-figure">
+            <img
+              src="/templates/map-explorer-dark-thumb.png"
+              alt="Map beside a list of selectable places"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption>Map explorer with selectable places and details</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item-figure gallery-item-diagram">
+            <!-- prettier-ignore -->
+            <div class="mermaid">flowchart LR
   accTitle: Table data flow
   accDescr: The data API feeds an adapter, which builds a view model for the virtualized table.
   A[Data API] --> B[Adapter]
   B --> C[View Model]
   C --> D[Virtualized Table]</div>
-                <figcaption>Data flow diagram used in architecture notes</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="entry-header"&gt;
+            <figcaption>Data flow diagram used in architecture notes</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="entry-header"&gt;
   &lt;strong&gt;Deal Monitoring UI&lt;/strong&gt;
   &lt;span class="entry-date"&gt;Jan 2025 - Oct 2025&lt;/span&gt;
 &lt;/div&gt;
@@ -134,141 +216,196 @@ flowchart LR
     &lt;figcaption&gt;Data flow diagram used in architecture notes&lt;/figcaption&gt;
   &lt;/figure&gt;
 &lt;/div&gt;</code></pre>
+      </div>
+      <hr />
+
+      <h2 id="media-viewer">Opt-in Media Viewer</h2>
+      <p>
+        Add <code>.wm-gallery-lightbox-viewer</code> to the existing overlay for SVG previews,
+        wrapping header metadata, chevron controls and caption/counter layout. Existing image-only
+        lightboxes keep their defaults. This inline specimen is not a dialog: controls are disabled
+        and no viewer controller is installed.
+      </p>
+      <div
+        class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer wm-active"
+        role="group"
+        aria-labelledby="gallery-preview-title"
+        style="
+          position: relative;
+          inset: auto;
+          height: 30rem;
+          max-width: calc(100vw - 3rem);
+          z-index: auto;
+          margin-block: 1rem;
+        "
+      >
+        <header class="wm-gallery-lightbox-header">
+          <h3 class="wm-gallery-lightbox-title" id="gallery-preview-title">Service architecture</h3>
+          <span class="wm-gallery-lightbox-meta">Jan 2026 - Nov 2026</span>
+        </header>
+        <button
+          class="wm-gallery-lightbox-close"
+          type="button"
+          aria-label="Close preview (static specimen)"
+          disabled
+        >
+          &times;
+        </button>
+        <button
+          class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-prev"
+          type="button"
+          aria-label="Previous media (static specimen)"
+          disabled
+        >
+          <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
+        </button>
+        <div class="wm-gallery-lightbox-content">
+          <div class="wm-gallery-lightbox-svg">
+            <svg viewBox="0 0 640 360" role="img" aria-labelledby="gallery-diagram-title">
+              <title id="gallery-diagram-title">Requests flow from client to API to storage</title>
+              <g fill="var(--wm-color-accent-soft)" stroke="var(--wm-color-accent)">
+                <rect x="30" y="130" width="160" height="100" rx="8" />
+                <rect x="240" y="130" width="160" height="100" rx="8" />
+                <rect x="450" y="130" width="160" height="100" rx="8" />
+                <path d="M190 180h50m160 0h50" />
+              </g>
+              <g fill="var(--wm-color-text)" text-anchor="middle" font-size="24">
+                <text x="110" y="188">Client</text>
+                <text x="320" y="188">API</text>
+                <text x="530" y="188">Storage</text>
+              </g>
+            </svg>
           </div>
-        <hr>
+        </div>
+        <button
+          class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-next"
+          type="button"
+          aria-label="Next media (static specimen)"
+          disabled
+        >
+          <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
+        </button>
+        <div class="wm-gallery-lightbox-status">
+          <p class="wm-gallery-lightbox-caption">
+            A contained SVG preview with theme-aware diagram colors.
+          </p>
+          <span class="wm-gallery-lightbox-counter">1 / 1</span>
+        </div>
+      </div>
+      <p>
+        Use <code>.wm-gallery-lightbox-content</code> around an existing
+        <code>.wm-gallery-lightbox-img</code> and/or <code>.wm-gallery-lightbox-svg</code>. Set
+        <code>hidden</code> on inactive media; supply SVGs with a <code>viewBox</code>. Reuse
+        <code>.wm-gallery-lightbox-nav-prev</code>/<code>-next</code> with a decorative
+        <code>.wm-gallery-lightbox-nav-icon</code>. Native <code>disabled</code> prevents
+        activation; <code>aria-disabled="true"</code> only styles the state and requires application
+        guards. Hide controls entirely for a single item when appropriate.
+      </p>
+      <p>
+        The header uses <code>-header</code>, <code>-title</code> and <code>-meta</code> slots. Put
+        <code>-caption</code> and <code>-counter</code> inside the existing <code>-status</code>.
+        All slots use the <code>wm-gallery-lightbox</code> prefix. On narrow screens controls move
+        below the media. SVG surfaces fill the stage rather than matching the resume's
+        intrinsic-size panel; metadata is brighter for readability.
+      </p>
+      <p>
+        Use the overlay as a native <code>&lt;dialog&gt;</code> opened with
+        <code>showModal()</code>, as the lightboxes below do: the browser then moves focus in, makes
+        the page inert, closes it on Escape and returns focus. Applications still own dialog naming,
+        arrow keys, scroll locking, item/index updates, safe SVG content and Mermaid rendering/theme
+        refresh; with a <code>&lt;div&gt;</code> overlay they also own <code>.wm-active</code>/<code
+          >aria-hidden</code
+        >
+        synchronization, focus trapping/return, Escape and the inert background. These classes do
+        not implement a controller. The package README contains the full markup contract; consumer
+        adoption requires a published release.
+      </p>
+      <hr />
 
-          <h2 id="media-viewer">Opt-in Media Viewer</h2>
-          <p>
-            Add <code>.wm-gallery-lightbox-viewer</code> to the existing overlay for SVG previews,
-            wrapping header metadata, chevron controls and caption/counter layout. Existing
-            image-only lightboxes keep their defaults. This inline specimen is not a dialog:
-            controls are disabled and no viewer controller is installed.
-          </p>
-          <div class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer wm-active"
-               role="group" aria-labelledby="gallery-preview-title"
-               style="position: relative; inset: auto; height: 30rem; max-width: calc(100vw - 3rem); z-index: auto; margin-block: 1rem;">
-            <header class="wm-gallery-lightbox-header">
-              <h3 class="wm-gallery-lightbox-title" id="gallery-preview-title">Service architecture</h3>
-              <span class="wm-gallery-lightbox-meta">Jan 2026 - Nov 2026</span>
-            </header>
-            <button class="wm-gallery-lightbox-close" type="button" aria-label="Close preview (static specimen)" disabled>&times;</button>
-            <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-prev" type="button" aria-label="Previous media (static specimen)" disabled>
-              <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
-            </button>
-            <div class="wm-gallery-lightbox-content">
-              <div class="wm-gallery-lightbox-svg">
-                <svg viewBox="0 0 640 360" role="img" aria-labelledby="gallery-diagram-title">
-                  <title id="gallery-diagram-title">Requests flow from client to API to storage</title>
-                  <g fill="var(--wm-color-accent-soft)" stroke="var(--wm-color-accent)">
-                    <rect x="30" y="130" width="160" height="100" rx="8" />
-                    <rect x="240" y="130" width="160" height="100" rx="8" />
-                    <rect x="450" y="130" width="160" height="100" rx="8" />
-                    <path d="M190 180h50m160 0h50" />
-                  </g>
-                  <g fill="var(--wm-color-text)" text-anchor="middle" font-size="24">
-                    <text x="110" y="188">Client</text>
-                    <text x="320" y="188">API</text>
-                    <text x="530" y="188">Storage</text>
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-next" type="button" aria-label="Next media (static specimen)" disabled>
-              <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
-            </button>
-            <div class="wm-gallery-lightbox-status">
-              <p class="wm-gallery-lightbox-caption">A contained SVG preview with theme-aware diagram colors.</p>
-              <span class="wm-gallery-lightbox-counter">1 / 1</span>
-            </div>
-          </div>
-          <p>
-            Use <code>.wm-gallery-lightbox-content</code> around an existing
-            <code>.wm-gallery-lightbox-img</code> and/or <code>.wm-gallery-lightbox-svg</code>.
-            Set <code>hidden</code> on inactive media; supply SVGs with a <code>viewBox</code>.
-            Reuse <code>.wm-gallery-lightbox-nav-prev</code>/<code>-next</code> with a decorative
-            <code>.wm-gallery-lightbox-nav-icon</code>. Native <code>disabled</code> prevents
-            activation; <code>aria-disabled="true"</code> only styles the state and requires
-            application guards. Hide controls entirely for a single item when appropriate.
-          </p>
-          <p>
-            The header uses <code>-header</code>, <code>-title</code> and <code>-meta</code> slots.
-            Put <code>-caption</code> and <code>-counter</code> inside the existing <code>-status</code>.
-            All slots use the <code>wm-gallery-lightbox</code> prefix. On narrow screens controls
-            move below the media. SVG surfaces fill the stage rather than matching the resume's
-            intrinsic-size panel; metadata is brighter for readability.
-          </p>
-          <p>
-            Use the overlay as a native <code>&lt;dialog&gt;</code> opened with
-            <code>showModal()</code>, as the lightboxes below do: the browser then moves focus in,
-            makes the page inert, closes it on Escape and returns focus. Applications still own
-            dialog naming, arrow keys, scroll locking, item/index updates, safe SVG content and
-            Mermaid rendering/theme refresh; with a <code>&lt;div&gt;</code> overlay they also own
-            <code>.wm-active</code>/<code>aria-hidden</code> synchronization, focus trapping/return,
-            Escape and the inert background. These classes do not implement a controller. The
-            package README contains the full markup contract; consumer adoption requires a
-            published release.
-          </p>
-        <hr>
+      <h2>Gallery + Lightbox Setup</h2>
+      <p>
+        Wrap each tile's image in a <code>.gallery-item-trigger</code> button with
+        <code>data-lightbox-trigger</code>, and include a single lightbox
+        <code>&lt;dialog&gt;</code> at page root. The button is named by the image's alt text, opens
+        with Enter, Space or a click, and only tiles with a trigger show a pointer.
+        <code>showModal()</code> moves focus into the dialog and makes the rest of the page inert.
+        The browser closes it on Escape and returns focus to the tile.
+      </p>
+      <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0" data-gallery-lightbox-demo>
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-src="./templates/documentation-light.png"
+            data-lightbox-alt="Documentation page with category navigation and an on-page outline"
+          >
+            <img
+              src="/templates/documentation-light-thumb.png"
+              alt="Documentation page with category navigation and an on-page outline"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Full-size documentation page</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-src="./templates/workbench-dark.png"
+            data-lightbox-alt="Workbench with controls, an inspector and live diagnostics"
+          >
+            <img
+              src="/templates/workbench-dark-thumb.png"
+              alt="Workbench with controls, an inspector and live diagnostics"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Workbench controls</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-src="./templates/dashboard-light.png"
+            data-lightbox-alt="Overview dashboard with linked counts and priority lists"
+          >
+            <img
+              src="/templates/dashboard-light-thumb.png"
+              alt="Overview dashboard with linked counts and priority lists"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Dashboard priority lists</figcaption>
+        </figure>
+      </div>
 
-          <h2>Gallery + Lightbox Setup</h2>
-          <p>
-            Wrap each tile's image in a <code>.gallery-item-trigger</code> button with
-            <code>data-lightbox-trigger</code>, and include a single lightbox <code>&lt;dialog&gt;</code>
-            at page root. The button is named by the image's alt text, opens with Enter, Space or a click,
-            and only tiles with a trigger show a pointer. <code>showModal()</code> moves focus into the
-            dialog and makes the rest of the page inert. The browser closes it on Escape and returns focus
-            to the tile.
-          </p>
-          <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;" data-gallery-lightbox-demo>
-            <figure class="gallery-item gallery-item-figure">
-              <button
-                class="gallery-item-trigger"
-                type="button"
-                aria-haspopup="dialog"
-                data-lightbox-trigger
-                data-lightbox-src="./templates/documentation-light.png"
-                data-lightbox-alt="Documentation page with category navigation and an on-page outline"
-              >
-                <img src="/templates/documentation-light-thumb.png" alt="Documentation page with category navigation and an on-page outline" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Full-size documentation page</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-item-figure">
-              <button
-                class="gallery-item-trigger"
-                type="button"
-                aria-haspopup="dialog"
-                data-lightbox-trigger
-                data-lightbox-src="./templates/workbench-dark.png"
-                data-lightbox-alt="Workbench with controls, an inspector and live diagnostics"
-              >
-                <img src="/templates/workbench-dark-thumb.png" alt="Workbench with controls, an inspector and live diagnostics" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Workbench controls</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-item-figure">
-              <button
-                class="gallery-item-trigger"
-                type="button"
-                aria-haspopup="dialog"
-                data-lightbox-trigger
-                data-lightbox-src="./templates/dashboard-light.png"
-                data-lightbox-alt="Overview dashboard with linked counts and priority lists"
-              >
-                <img src="/templates/dashboard-light-thumb.png" alt="Overview dashboard with linked counts and priority lists" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Dashboard priority lists</figcaption>
-            </figure>
-          </div>
+      <dialog class="gallery-lightbox-overlay" data-gallery-lightbox aria-label="Image preview">
+        <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">
+          &times;
+        </button>
+        <img class="gallery-lightbox-img" src="" alt="" />
+      </dialog>
 
-          <dialog class="gallery-lightbox-overlay" data-gallery-lightbox aria-label="Image preview">
-            <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
-            <img class="gallery-lightbox-img" src="" alt="" />
-          </dialog>
-
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
   &lt;button
     class="gallery-item-trigger"
     type="button"
@@ -286,11 +423,16 @@ flowchart LR
   &lt;button class="gallery-lightbox-close" type="button" aria-label="Close lightbox"&gt;&amp;times;&lt;/button&gt;
   &lt;img class="gallery-lightbox-img" src="" alt="" /&gt;
 &lt;/dialog&gt;</code></pre>
-          </div>
+      </div>
 
-          <div class="code-sample" data-lang="js">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox]');
+      <div class="code-sample" data-lang="js">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox]');
 const lightboxImg = dialog.querySelector('.gallery-lightbox-img');
 
 document.querySelectorAll('[data-lightbox-trigger]').forEach((trigger) =&gt; {
@@ -308,47 +450,123 @@ dialog.addEventListener('click', (event) =&gt; {
     dialog.close();
   }
 });</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Paginated Lightbox Setup</h2>
-          <p>
-            For project sets, group triggers with <code>data-lightbox-group</code> so the lightbox can
-            page between items with its previous and next buttons or the arrow keys. The counter is a
-            polite live region, so screen readers announce the new position.
-          </p>
-          <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;" data-gallery-lightbox-paginated-demo>
-            <figure class="gallery-item gallery-item-figure">
-              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/editorial-dark.png" data-lightbox-alt="Editorial article in the dark theme">
-                <img src="/templates/editorial-dark-thumb.png" alt="Editorial article in the dark theme" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Slide 1 · Editorial article</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-item-figure">
-              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/project-dark.png" data-lightbox-alt="Project page in the dark theme">
-                <img src="/templates/project-dark-thumb.png" alt="Project page in the dark theme" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Slide 2 · Project showcase</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-item-figure">
-              <button class="gallery-item-trigger" type="button" aria-haspopup="dialog" data-lightbox-trigger data-lightbox-group="deal-monitoring" data-lightbox-src="./templates/documentation-dark.png" data-lightbox-alt="Documentation page in the dark theme">
-                <img src="/templates/documentation-dark-thumb.png" alt="Documentation page in the dark theme" width="640" height="400" loading="lazy" />
-              </button>
-              <figcaption>Slide 3 · Documentation portal</figcaption>
-            </figure>
-          </div>
+      <h2>Paginated Lightbox Setup</h2>
+      <p>
+        For project sets, group triggers with <code>data-lightbox-group</code> so the lightbox can
+        page between items with its previous and next buttons or the arrow keys. The counter is a
+        polite live region, so screen readers announce the new position.
+      </p>
+      <div
+        class="gallery"
+        style="max-width: 52rem; margin: 0.75rem 0"
+        data-gallery-lightbox-paginated-demo
+      >
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-group="deal-monitoring"
+            data-lightbox-src="./templates/editorial-dark.png"
+            data-lightbox-alt="Editorial article in the dark theme"
+          >
+            <img
+              src="/templates/editorial-dark-thumb.png"
+              alt="Editorial article in the dark theme"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Slide 1 · Editorial article</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-group="deal-monitoring"
+            data-lightbox-src="./templates/project-dark.png"
+            data-lightbox-alt="Project page in the dark theme"
+          >
+            <img
+              src="/templates/project-dark-thumb.png"
+              alt="Project page in the dark theme"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Slide 2 · Project showcase</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item-figure">
+          <button
+            class="gallery-item-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            data-lightbox-trigger
+            data-lightbox-group="deal-monitoring"
+            data-lightbox-src="./templates/documentation-dark.png"
+            data-lightbox-alt="Documentation page in the dark theme"
+          >
+            <img
+              src="/templates/documentation-dark-thumb.png"
+              alt="Documentation page in the dark theme"
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+          </button>
+          <figcaption>Slide 3 · Documentation portal</figcaption>
+        </figure>
+      </div>
 
-          <dialog class="gallery-lightbox-overlay" data-gallery-lightbox-paginated aria-label="Project screenshots">
-            <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
-            <button class="gallery-lightbox-nav gallery-lightbox-nav-prev" type="button" aria-label="Previous image">&#8249;</button>
-            <img class="gallery-lightbox-img" src="" alt="" />
-            <button class="gallery-lightbox-nav gallery-lightbox-nav-next" type="button" aria-label="Next image">&#8250;</button>
-            <div class="gallery-lightbox-status" data-gallery-lightbox-status aria-live="polite" aria-atomic="true">1 / 1</div>
-          </dialog>
+      <dialog
+        class="gallery-lightbox-overlay"
+        data-gallery-lightbox-paginated
+        aria-label="Project screenshots"
+      >
+        <button class="gallery-lightbox-close" type="button" aria-label="Close lightbox">
+          &times;
+        </button>
+        <button
+          class="gallery-lightbox-nav gallery-lightbox-nav-prev"
+          type="button"
+          aria-label="Previous image"
+        >
+          &#8249;
+        </button>
+        <img class="gallery-lightbox-img" src="" alt="" />
+        <button
+          class="gallery-lightbox-nav gallery-lightbox-nav-next"
+          type="button"
+          aria-label="Next image"
+        >
+          &#8250;
+        </button>
+        <div
+          class="gallery-lightbox-status"
+          data-gallery-lightbox-status
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          1 / 1
+        </div>
+      </dialog>
 
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;figure class="gallery-item gallery-item-figure"&gt;
   &lt;button
     class="gallery-item-trigger"
     type="button"
@@ -370,11 +588,16 @@ dialog.addEventListener('click', (event) =&gt; {
   &lt;button class="gallery-lightbox-nav gallery-lightbox-nav-next" type="button" aria-label="Next image"&gt;&amp;#8250;&lt;/button&gt;
   &lt;div class="gallery-lightbox-status" data-gallery-lightbox-status aria-live="polite" aria-atomic="true"&gt;1 / 1&lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
-          </div>
+      </div>
 
-          <div class="code-sample" data-lang="js">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript code sample"><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox-paginated]');
+      <div class="code-sample" data-lang="js">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript code sample"
+        ><code class="language-javascript">const dialog = document.querySelector('[data-gallery-lightbox-paginated]');
 const img = dialog.querySelector('.gallery-lightbox-img');
 const status = dialog.querySelector('[data-gallery-lightbox-status]');
 
@@ -415,47 +638,52 @@ dialog.addEventListener('click', (event) =&gt; {
     dialog.close();
   }
 });</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Placeholder Image Design</h2>
-          <p>
-            Use <code>.gallery-placeholder</code> inside <code>.gallery-item</code> to represent missing
-            screenshots without breaking layout rhythm. This keeps spacing and visual weight consistent
-            while teams wait for final assets.
-          </p>
-          <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0;">
-            <div class="gallery-item">
-              <div class="gallery-placeholder">
-                <div class="gallery-placeholder-content">
-                  <p class="gallery-placeholder-title">Screenshot Pending</p>
-                  <p class="gallery-placeholder-meta">Dashboard · Desktop</p>
-                </div>
-              </div>
-              <span class="gallery-item-caption">Planned view</span>
-            </div>
-            <div class="gallery-item">
-              <div class="gallery-placeholder">
-                <div class="gallery-placeholder-content">
-                  <p class="gallery-placeholder-title">Asset In Review</p>
-                  <p class="gallery-placeholder-meta">Billing Flow · Mobile</p>
-                </div>
-              </div>
-              <span class="gallery-item-caption">Design review</span>
-            </div>
-            <div class="gallery-item">
-              <div class="gallery-placeholder">
-                <div class="gallery-placeholder-content">
-                  <p class="gallery-placeholder-title">Final Export Needed</p>
-                  <p class="gallery-placeholder-meta">Analytics · Dark Theme</p>
-                </div>
-              </div>
-              <span class="gallery-item-caption">Queued for capture</span>
+      <h2>Placeholder Image Design</h2>
+      <p>
+        Use <code>.gallery-placeholder</code> inside <code>.gallery-item</code> to represent missing
+        screenshots without breaking layout rhythm. This keeps spacing and visual weight consistent
+        while teams wait for final assets.
+      </p>
+      <div class="gallery" style="max-width: 52rem; margin: 0.75rem 0">
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <div class="gallery-placeholder-content">
+              <p class="gallery-placeholder-title">Screenshot Pending</p>
+              <p class="gallery-placeholder-meta">Dashboard · Desktop</p>
             </div>
           </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="gallery-item"&gt;
+          <span class="gallery-item-caption">Planned view</span>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <div class="gallery-placeholder-content">
+              <p class="gallery-placeholder-title">Asset In Review</p>
+              <p class="gallery-placeholder-meta">Billing Flow · Mobile</p>
+            </div>
+          </div>
+          <span class="gallery-item-caption">Design review</span>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <div class="gallery-placeholder-content">
+              <p class="gallery-placeholder-title">Final Export Needed</p>
+              <p class="gallery-placeholder-meta">Analytics · Dark Theme</p>
+            </div>
+          </div>
+          <span class="gallery-item-caption">Queued for capture</span>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="gallery-item"&gt;
   &lt;div class="gallery-placeholder"&gt;
     &lt;div class="gallery-placeholder-content"&gt;
       &lt;p class="gallery-placeholder-title"&gt;Screenshot Pending&lt;/p&gt;
@@ -464,9 +692,8 @@ dialog.addEventListener('click', (event) =&gt; {
   &lt;/div&gt;
   &lt;span class="gallery-item-caption"&gt;Planned view&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-
-      </main>
+      </div>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->
@@ -479,7 +706,9 @@ dialog.addEventListener('click', (event) =&gt; {
         const value = trigger.getAttribute("data-lightbox-src");
         if (!value) return "";
         const url = new URL(value, document.baseURI);
-        return url.origin === window.location.origin && /^https?:$/.test(url.protocol) ? url.href : "";
+        return url.origin === window.location.origin && /^https?:$/.test(url.protocol)
+          ? url.href
+          : "";
       }
 
       function closeOnBackdropOrButton(dialog) {
@@ -496,13 +725,15 @@ dialog.addEventListener('click', (event) =&gt; {
 
         const img = dialog.querySelector(".gallery-lightbox-img");
 
-        document.querySelectorAll("[data-lightbox-trigger]:not([data-lightbox-group])").forEach((trigger) => {
-          trigger.addEventListener("click", () => {
-            img.src = lightboxSource(trigger);
-            img.alt = trigger.getAttribute("data-lightbox-alt") || "";
-            dialog.showModal();
+        document
+          .querySelectorAll("[data-lightbox-trigger]:not([data-lightbox-group])")
+          .forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+              img.src = lightboxSource(trigger);
+              img.alt = trigger.getAttribute("data-lightbox-alt") || "";
+              dialog.showModal();
+            });
           });
-        });
 
         closeOnBackdropOrButton(dialog);
         dialog.addEventListener("close", () => {
@@ -534,19 +765,25 @@ dialog.addEventListener('click', (event) =&gt; {
           render();
         }
 
-        document.querySelectorAll("[data-lightbox-trigger][data-lightbox-group]").forEach((trigger) => {
-          trigger.addEventListener("click", () => {
-            const groupName = trigger.getAttribute("data-lightbox-group");
-            groupNodes = Array.from(
-              document.querySelectorAll(`[data-lightbox-trigger][data-lightbox-group="${groupName}"]`)
-            );
-            activeIndex = Math.max(0, groupNodes.indexOf(trigger));
-            render();
-            dialog.showModal();
+        document
+          .querySelectorAll("[data-lightbox-trigger][data-lightbox-group]")
+          .forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+              const groupName = trigger.getAttribute("data-lightbox-group");
+              groupNodes = Array.from(
+                document.querySelectorAll(
+                  `[data-lightbox-trigger][data-lightbox-group="${groupName}"]`,
+                ),
+              );
+              activeIndex = Math.max(0, groupNodes.indexOf(trigger));
+              render();
+              dialog.showModal();
+            });
           });
-        });
 
-        dialog.querySelector(".gallery-lightbox-nav-prev").addEventListener("click", () => step(-1));
+        dialog
+          .querySelector(".gallery-lightbox-nav-prev")
+          .addEventListener("click", () => step(-1));
         dialog.querySelector(".gallery-lightbox-nav-next").addEventListener("click", () => step(1));
         dialog.addEventListener("keydown", (event) => {
           if (event.key === "ArrowLeft") step(-1);

@@ -6,87 +6,121 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Inputs and Actions</span>
-          <h1 class="page-title">Slider</h1>
-          <p class="page-lead">
-            Custom-styled <code>&lt;input type="range"&gt;</code> with accent track, thumb, and tick label
-            support. Uses <code>-webkit-</code> and <code>-moz-</code> prefixes for cross-browser
-            consistency.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/slider.css">styles/components/slider.css</a>
-          </p>
-          <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-top:0.5rem;">
-            Slider track/thumb colors use the same OpenAI-style control tokens as toggles for visual consistency.
-            Active track and thumb ring use <code>#0285ff</code>.
-          </p>
-        </header>
-        <!-- component-reference-links -->
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Inputs and Actions</span>
+        <h1 class="page-title">Slider</h1>
+        <p class="page-lead">
+          Custom-styled <code>&lt;input type="range"&gt;</code> with accent track, thumb, and tick
+          label support. Uses <code>-webkit-</code> and <code>-moz-</code> prefixes for
+          cross-browser consistency.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/slider.css"
+            >styles/components/slider.css</a
+          >
+        </p>
+        <p style="font-size: 0.8rem; color: var(--wm-color-text-muted); margin-top: 0.5rem">
+          Slider track/thumb colors use the same OpenAI-style control tokens as toggles for visual
+          consistency. Active track and thumb ring use <code>#0285ff</code>.
+        </p>
+      </header>
+      <!-- component-reference-links -->
 
-        <!-- Default -->
-          <h2>Default</h2>
-          <p>Apply <code>.wm-slider</code> to any <code>&lt;input type="range"&gt;</code>.</p>
-          <div style="max-width: 320px; margin: 0.75rem 0;">
-            <input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" />
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" /&gt;</code></pre>
-          </div>
-        <hr>
+      <!-- Default -->
+      <h2>Default</h2>
+      <p>Apply <code>.wm-slider</code> to any <code>&lt;input type="range"&gt;</code>.</p>
+      <div style="max-width: 320px; margin: 0.75rem 0">
+        <input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" />
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Volume" min="1" max="10" value="5" /&gt;</code></pre>
+      </div>
+      <hr />
 
-        <!-- With label row -->
-          <h2>With Label Row</h2>
-          <p>
-            Wrap in <code>.wm-slider-row</code> with a <code>.wm-slider-label</code> and optional
-            <code>.wm-slider-value</code> to show the current value inline.
-          </p>
-          <div style="max-width: 320px; margin: 0.75rem 0;">
-            <div class="wm-slider-row">
-              <label class="wm-slider-label" for="slider-demo">Generation Speed</label>
-              <span class="wm-slider-value" id="slider-demo-value">5</span>
-            </div>
-            <input type="range" class="wm-slider" id="slider-demo" min="1" max="10" value="5"
-              oninput="document.getElementById('slider-demo-value').textContent = this.value" />
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="wm-slider-row"&gt;
+      <!-- With label row -->
+      <h2>With Label Row</h2>
+      <p>
+        Wrap in <code>.wm-slider-row</code> with a <code>.wm-slider-label</code> and optional
+        <code>.wm-slider-value</code> to show the current value inline.
+      </p>
+      <div style="max-width: 320px; margin: 0.75rem 0">
+        <div class="wm-slider-row">
+          <label class="wm-slider-label" for="slider-demo">Generation Speed</label>
+          <span class="wm-slider-value" id="slider-demo-value">5</span>
+        </div>
+        <input
+          type="range"
+          class="wm-slider"
+          id="slider-demo"
+          min="1"
+          max="10"
+          value="5"
+          oninput="document.getElementById('slider-demo-value').textContent = this.value"
+        />
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="wm-slider-row"&gt;
   &lt;label class="wm-slider-label" for="speed"&gt;Generation Speed&lt;/label&gt;
   &lt;span class="wm-slider-value" id="val"&gt;5&lt;/span&gt;
 &lt;/div&gt;
 &lt;input type="range" class="wm-slider" id="speed" min="1" max="10" value="5"
   oninput="document.getElementById('val').textContent = this.value" /&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- With tick labels -->
-          <h2>With Tick Labels</h2>
-          <p>
-            Add a <code>.wm-slider-ticks</code> row of <code>.wm-slider-tick</code> spans below the input
-            to indicate key values. These are decorative — use <code>step</code> on the input for snapping.
-          </p>
-          <div style="max-width: 320px; margin: 0.75rem 0;">
-            <div class="wm-slider-row">
-              <label class="wm-slider-label" for="zoom-slider">Zoom</label>
-              <span class="wm-slider-value" id="zoom-val">50</span>
-            </div>
-            <input type="range" class="wm-slider" id="zoom-slider" min="0" max="100" value="50" step="10"
-              oninput="document.getElementById('zoom-val').textContent = this.value" />
-            <div class="wm-slider-ticks">
-              <span class="wm-slider-tick">0</span>
-              <span class="wm-slider-tick">25</span>
-              <span class="wm-slider-tick">50</span>
-              <span class="wm-slider-tick">75</span>
-              <span class="wm-slider-tick">100</span>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Zoom" min="0" max="100" value="50" step="10" /&gt;
+      <!-- With tick labels -->
+      <h2>With Tick Labels</h2>
+      <p>
+        Add a <code>.wm-slider-ticks</code> row of <code>.wm-slider-tick</code> spans below the
+        input to indicate key values. These are decorative — use <code>step</code> on the input for
+        snapping.
+      </p>
+      <div style="max-width: 320px; margin: 0.75rem 0">
+        <div class="wm-slider-row">
+          <label class="wm-slider-label" for="zoom-slider">Zoom</label>
+          <span class="wm-slider-value" id="zoom-val">50</span>
+        </div>
+        <input
+          type="range"
+          class="wm-slider"
+          id="zoom-slider"
+          min="0"
+          max="100"
+          value="50"
+          step="10"
+          oninput="document.getElementById('zoom-val').textContent = this.value"
+        />
+        <div class="wm-slider-ticks">
+          <span class="wm-slider-tick">0</span>
+          <span class="wm-slider-tick">25</span>
+          <span class="wm-slider-tick">50</span>
+          <span class="wm-slider-tick">75</span>
+          <span class="wm-slider-tick">100</span>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Zoom" min="0" max="100" value="50" step="10" /&gt;
 &lt;div class="wm-slider-ticks"&gt;
   &lt;span class="wm-slider-tick"&gt;0&lt;/span&gt;
   &lt;span class="wm-slider-tick"&gt;25&lt;/span&gt;
@@ -94,25 +128,40 @@
   &lt;span class="wm-slider-tick"&gt;75&lt;/span&gt;
   &lt;span class="wm-slider-tick"&gt;100&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Disabled -->
-          <h2>Disabled State</h2>
-          <p>Apply the native <code>disabled</code> attribute. Opacity drops and thumb cursor changes to not-allowed.</p>
-          <div style="max-width: 320px; margin: 0.75rem 0;">
-            <div class="wm-slider-row">
-              <label class="wm-slider-label" for="slider-disabled">Speed (locked)</label>
-              <span class="wm-slider-value">3</span>
-            </div>
-            <input type="range" class="wm-slider" id="slider-disabled" min="1" max="10" value="3" disabled />
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Speed" min="1" max="10" value="3" disabled /&gt;</code></pre>
-          </div>
-
-      </main>
+      <!-- Disabled -->
+      <h2>Disabled State</h2>
+      <p>
+        Apply the native <code>disabled</code> attribute. Opacity drops and thumb cursor changes to
+        not-allowed.
+      </p>
+      <div style="max-width: 320px; margin: 0.75rem 0">
+        <div class="wm-slider-row">
+          <label class="wm-slider-label" for="slider-disabled">Speed (locked)</label>
+          <span class="wm-slider-value">3</span>
+        </div>
+        <input
+          type="range"
+          class="wm-slider"
+          id="slider-disabled"
+          min="1"
+          max="10"
+          value="3"
+          disabled
+        />
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;input type="range" class="wm-slider" aria-label="Speed" min="1" max="10" value="3" disabled /&gt;</code></pre>
+      </div>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

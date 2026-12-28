@@ -5,10 +5,15 @@ import { Tabs, type TabsProps } from "@wintermuted/ui-react";
 
 function TabsExample(args: TabsProps) {
   const [, updateArgs] = useArgs<TabsProps>();
-  return <Tabs {...args} onValueChange={value => {
-    if (value !== args.value) updateArgs({ value });
-    args.onValueChange?.(value);
-  }} />;
+  return (
+    <Tabs
+      {...args}
+      onValueChange={(value) => {
+        if (value !== args.value) updateArgs({ value });
+        args.onValueChange?.(value);
+      }}
+    />
+  );
 }
 
 const meta = {
@@ -32,7 +37,12 @@ const meta = {
     items: { control: false },
   },
   parameters: {
-    docs: { description: { component: "Controlled tabs with a disabled item. Use Left/Right, Home, and End to navigate; selection stays synchronized with Controls." } },
+    docs: {
+      description: {
+        component:
+          "Controlled tabs with a disabled item. Use Left/Right, Home, and End to navigate; selection stays synchronized with Controls.",
+      },
+    },
   },
 } satisfies Meta<typeof Tabs>;
 
@@ -57,7 +67,12 @@ export const TwoColumnGrid: Story = {
     ],
   },
   parameters: {
-    docs: { description: { story: "The theme's opt-in wm-tabs-grid class arranges the existing tab bar into two columns, including at narrow widths. Left/Right, Home/End, disabled-item skipping and controlled state are unchanged; no React-specific grid implementation is needed." } },
+    docs: {
+      description: {
+        story:
+          "The theme's opt-in wm-tabs-grid class arranges the existing tab bar into two columns, including at narrow widths. Left/Right, Home/End, disabled-item skipping and controlled state are unchanged; no React-specific grid implementation is needed.",
+      },
+    },
   },
 };
 
@@ -67,7 +82,12 @@ export const ControlledInteraction: Story = {
   args: { onValueChange: interactionValueChange },
   parameters: {
     test: { restoreMocks: false },
-    docs: { description: { story: "Replay the Interactions panel to select Settings, skip disabled Billing with ArrowRight, and restore Overview. The same useArgs render keeps Controls synchronized." } },
+    docs: {
+      description: {
+        story:
+          "Replay the Interactions panel to select Settings, skip disabled Billing with ArrowRight, and restore Overview. The same useArgs render keeps Controls synchronized.",
+      },
+    },
   },
   play: async ({ args, canvas, userEvent, step }) => {
     interactionValueChange.mockClear();
@@ -98,11 +118,32 @@ export const ControlledInteraction: Story = {
 
 export const RightToLeft: Story = {
   args: { dir: "rtl" },
-  parameters: { docs: { description: { story: "Inherited RTL: Left moves forward in source order, Right moves backward. Home/End are unchanged. Enable a Windows contrast theme to inspect selected underline and keyboard focus." } } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Inherited RTL: Left moves forward in source order, Right moves backward. Home/End are unchanged. Enable a Windows contrast theme to inspect selected underline and keyboard focus.",
+      },
+    },
+  },
 };
 
 export const NestedDirection: Story = {
-  decorators: [Story => <div dir="rtl"><p>RTL parent with an independent LTR tablist.</p><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div dir="rtl">
+        <p>RTL parent with an independent LTR tablist.</p>
+        <Story />
+      </div>
+    ),
+  ],
   args: { dir: "ltr" },
-  parameters: { docs: { description: { story: "A nested native dir override wins over the parent's RTL layout. Selection and retained panels keep their ordinary controlled contract." } } },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A nested native dir override wins over the parent's RTL layout. Selection and retained panels keep their ordinary controlled contract.",
+      },
+    },
+  },
 };

@@ -50,7 +50,9 @@
   /* The fill and thumb are below 3:1 on a light page, so the border identifies an unchecked switch
      (WCAG 1.4.11). The checked and invalid states replace its color. */
   border: 1px solid var(--wm-color-border-strong);
-  transition: background 0.18s ease, border-color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
 }
 
 /* ── Thumb ───────────────────────────────────────────────────────────────── */
@@ -92,7 +94,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wm-toggle-track,
-  .wm-toggle-thumb { transition: none; }
+  .wm-toggle-thumb {
+    transition: none;
+  }
 }
 
 /* ── Label text ──────────────────────────────────────────────────────────── */

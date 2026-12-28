@@ -16,7 +16,8 @@ function Example({ integration }: Props) {
     if (!target) return;
     let active = true;
     const renderer = createMermaidRenderer();
-    const source = integration === "icons" ? document.createElement("i") : document.createElement("pre");
+    const source =
+      integration === "icons" ? document.createElement("i") : document.createElement("pre");
     if (integration === "icons") source.setAttribute("data-lucide", "sun");
     if (integration === "highlighting") {
       source.className = "code-block";
@@ -25,7 +26,8 @@ function Example({ integration }: Props) {
       code.textContent = "const answer = 42;";
       source.append(code);
     }
-    if (integration === "diagrams") source.textContent = "flowchart LR\n A[Tokens] -->|styles| B[Components]";
+    if (integration === "diagrams")
+      source.textContent = "flowchart LR\n A[Tokens] -->|styles| B[Components]";
     target.replaceChildren(source);
     async function render() {
       try {
@@ -35,25 +37,49 @@ function Example({ integration }: Props) {
           if (active) highlighter.highlightAll(target!);
         }
         if (integration === "diagrams" && active) {
-          await renderer.render(source, { theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light" });
+          await renderer.render(source, {
+            theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+          });
         }
       } catch (failure) {
         if (active) setError(failure instanceof Error ? failure.message : String(failure));
       }
     }
-    const observer = new MutationObserver(() => { void render(); });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const observer = new MutationObserver(() => {
+      void render();
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     void render();
-    return () => { active = false; observer.disconnect(); renderer.destroy(); target.replaceChildren(); };
+    return () => {
+      active = false;
+      observer.disconnect();
+      renderer.destroy();
+      target.replaceChildren();
+    };
   }, [integration]);
-  return <section aria-label={`${integration} integration`}><div ref={root} />{error && <p role="alert">{error}</p>}</section>;
+  return (
+    <section aria-label={`${integration} integration`}>
+      <div ref={root} />
+      {error && <p role="alert">{error}</p>}
+    </section>
+  );
 }
 
 const meta = {
   title: "Integrations/Runtime adapters",
   id: "integrations-runtime-adapters",
   component: Example,
-  parameters: { docs: { description: { component: "Framework-neutral packages consumed directly through public npm exports. This demonstration manages their DOM lifecycle manually. For production React wrappers, see Integrations / Optional React runtimes and the separate ui-react-* packages. Initialization and CSS loading are explicit." } } },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Framework-neutral packages consumed directly through public npm exports. This demonstration manages their DOM lifecycle manually. For production React wrappers, see Integrations / Optional React runtimes and the separate ui-react-* packages. Initialization and CSS loading are explicit.",
+      },
+    },
+  },
 } satisfies Meta<typeof Example>;
 export default meta;
 type Story = StoryObj<typeof meta>;

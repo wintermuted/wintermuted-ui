@@ -11,9 +11,15 @@ const output = new URL("../packages/showcase/public/templates/", import.meta.url
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    deviceScaleFactor: 1,
+  });
   const page = await context.newPage();
-  const thumbnails = await browser.newContext({ viewport: { width: 640, height: 400 }, deviceScaleFactor: 1 });
+  const thumbnails = await browser.newContext({
+    viewport: { width: 640, height: 400 },
+    deviceScaleFactor: 1,
+  });
   const thumbnail = await thumbnails.newPage();
   for (const template of pageTemplates) {
     for (const theme of ["light", "dark"]) {
@@ -28,9 +34,13 @@ try {
         await page.screenshot({ path: fileURLToPath(capture), animations: "disabled" });
       }
       const source = (await readFile(capture)).toString("base64");
-      await thumbnail.setContent(`<style>body{margin:0}img{display:block;width:640px;height:400px}</style><img alt="" src="data:image/png;base64,${source}">`);
-      await thumbnail.locator("img").evaluate(image => image.decode());
-      await thumbnail.screenshot({ path: fileURLToPath(new URL(`${template.id}-${theme}-thumb.png`, output)) });
+      await thumbnail.setContent(
+        `<style>body{margin:0}img{display:block;width:640px;height:400px}</style><img alt="" src="data:image/png;base64,${source}">`,
+      );
+      await thumbnail.locator("img").evaluate((image) => image.decode());
+      await thumbnail.screenshot({
+        path: fileURLToPath(new URL(`${template.id}-${theme}-thumb.png`, output)),
+      });
       console.log(`${template.id}: ${theme}`);
     }
   }

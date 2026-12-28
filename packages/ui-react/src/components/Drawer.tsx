@@ -10,10 +10,31 @@ import { Dialog } from "./Dialog.js";
  * It is a {@link Dialog} whose body is a scrollable region named by the title, with a close button
  * unless `closeAction` replaces it.
  */
-export function Drawer({ closeLabel, closeAction, placement = "end", className, titleId, bodyProps, ...props }: DrawerProps) {
+export function Drawer({
+  closeLabel,
+  closeAction,
+  placement = "end",
+  className,
+  titleId,
+  bodyProps,
+  ...props
+}: DrawerProps) {
   const generatedTitleId = useId();
   const resolvedTitleId = titleId ?? generatedTitleId;
-  return <Dialog {...props} titleId={resolvedTitleId} className={cx("wm-drawer", className)} data-placement={placement}
-    bodyProps={{ ...bodyProps, role: "region", tabIndex: 0, "aria-labelledby": resolvedTitleId }}
-    closeAction={closeAction ?? <Button variant="ghost" onClick={props.onClose}>{closeLabel}</Button>} />;
+  return (
+    <Dialog
+      {...props}
+      titleId={resolvedTitleId}
+      className={cx("wm-drawer", className)}
+      data-placement={placement}
+      bodyProps={{ ...bodyProps, role: "region", tabIndex: 0, "aria-labelledby": resolvedTitleId }}
+      closeAction={
+        closeAction ?? (
+          <Button variant="ghost" onClick={props.onClose}>
+            {closeLabel}
+          </Button>
+        )
+      }
+    />
+  );
 }

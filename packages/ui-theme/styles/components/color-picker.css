@@ -176,7 +176,12 @@
     outline-offset: 2px;
   }
 
-  :is(.wm-color-picker-trigger, .wm-color-swatch, .wm-color-hex-input, .wm-color-native-input):focus-visible {
+  :is(
+    .wm-color-picker-trigger,
+    .wm-color-swatch,
+    .wm-color-hex-input,
+    .wm-color-native-input
+  ):focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: 4px;
   }

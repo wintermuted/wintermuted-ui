@@ -1,7 +1,12 @@
 import { navigationIcons } from "../navigation-icons.mjs";
 
 function normalize(value) {
-  return value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 }
 
 function words(value) {
@@ -16,7 +21,11 @@ function distance(left, right, limit) {
   for (let i = 1; i <= left.length; i++) {
     const current = [i];
     for (let j = 1; j <= right.length; j++) {
-      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + Number(left[i - 1] !== right[j - 1]));
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + Number(left[i - 1] !== right[j - 1]),
+      );
       if (i > 1 && j > 1 && left[i - 1] === right[j - 2] && left[i - 2] === right[j - 1]) {
         current[j] = Math.min(current[j], previousPrevious[j - 2] + 1);
       }
@@ -29,7 +38,7 @@ function distance(left, right, limit) {
 }
 
 export function prepareArticles(articles) {
-  return articles.map(article => ({
+  return articles.map((article) => ({
     ...article,
     titleWords: words(article.title),
     nameWords: words(article.component?.name ?? ""),
@@ -41,9 +50,13 @@ export function prepareArticles(articles) {
 
 function wordScore(term, candidate) {
   const limit = term.length >= 8 ? 2 : term.length >= 4 ? 1 : 0;
-  return candidate === term ? 1
-    : candidate.startsWith(term) ? 0.85
-    : limit && distance(term, candidate, limit) <= limit ? 0.55 : 0;
+  return candidate === term
+    ? 1
+    : candidate.startsWith(term)
+      ? 0.85
+      : limit && distance(term, candidate, limit) <= limit
+        ? 0.55
+        : 0;
 }
 
 export function searchArticles(articles, query) {
@@ -62,26 +75,48 @@ export function searchArticles(articles, query) {
     }
     return best;
   }
-  return articles.flatMap(article => {
-    const exactName = normalize(article.component?.name ?? "") === normalize(query);
-    let score = article.tokens.some(token => normalize(token) === normalize(query)) ? 3000
-      : exactName ? 2000 : normalize(article.title) === normalize(query) ? 1000 : 0;
-    for (const term of terms) {
-      const relevance = Math.max(match(term, article.nameWords) * 12, match(term, article.titleWords) * 12,
-        match(term, article.headingWords) * 5, match(term, article.textWords));
-      if (!relevance) return [];
-      score += relevance;
-    }
-    return [{ article, score }];
-  }).sort((left, right) => right.score - left.score || (left.article.title < right.article.title ? -1
-    : left.article.title > right.article.title ? 1 : left.article.url < right.article.url ? -1 : left.article.url > right.article.url ? 1 : 0))
-    .map(result => result.article);
+  return articles
+    .flatMap((article) => {
+      const exactName = normalize(article.component?.name ?? "") === normalize(query);
+      let score = article.tokens.some((token) => normalize(token) === normalize(query))
+        ? 3000
+        : exactName
+          ? 2000
+          : normalize(article.title) === normalize(query)
+            ? 1000
+            : 0;
+      for (const term of terms) {
+        const relevance = Math.max(
+          match(term, article.nameWords) * 12,
+          match(term, article.titleWords) * 12,
+          match(term, article.headingWords) * 5,
+          match(term, article.textWords),
+        );
+        if (!relevance) return [];
+        score += relevance;
+      }
+      return [{ article, score }];
+    })
+    .sort(
+      (left, right) =>
+        right.score - left.score ||
+        (left.article.title < right.article.title
+          ? -1
+          : left.article.title > right.article.title
+            ? 1
+            : left.article.url < right.article.url
+              ? -1
+              : left.article.url > right.article.url
+                ? 1
+                : 0),
+    )
+    .map((result) => result.article);
 }
 
 function* matchingWords(text, query) {
   const terms = words(query.slice(0, 160));
   for (const match of text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)) {
-    if (terms.some(term => wordScore(term, normalize(match[0])))) {
+    if (terms.some((term) => wordScore(term, normalize(match[0])))) {
       yield { start: match.index, end: match.index + match[0].length };
     }
   }
@@ -137,11 +172,18 @@ export function initDocsSearch(document, window) {
     const searchUrl = new URL("./search.html", window.location.href);
     if (input.value) searchUrl.searchParams.set("q", input.value);
     if (permalink) permalink.href = `${searchUrl.pathname}${searchUrl.search}`;
-    if (pageMode) window.history.replaceState(null, "", `${searchUrl.pathname}${searchUrl.search}${window.location.hash}`);
+    if (pageMode)
+      window.history.replaceState(
+        null,
+        "",
+        `${searchUrl.pathname}${searchUrl.search}${window.location.hash}`,
+      );
     if (!articles) return;
     const matches = searchArticles(articles, input.value);
-    status.textContent = !words(input.value).length ? `Search ${articles.length} documentation articles by title or content. Typos are okay.`
-      : matches.length ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found. Showing ${Math.min(visible, matches.length)}.`
+    status.textContent = !words(input.value).length
+      ? `Search ${articles.length} documentation articles by title or content. Typos are okay.`
+      : matches.length
+        ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found. Showing ${Math.min(visible, matches.length)}.`
         : "No articles found. Try fewer words or another term.";
     more.hidden = matches.length <= visible;
     for (const article of matches.slice(0, visible)) {
@@ -151,10 +193,19 @@ export function initDocsSearch(document, window) {
       link.title = article.section;
       const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       for (const [name, value] of Object.entries({
-        class: "docs-search-result-icon", width: "16", height: "16", viewBox: "0 0 24 24",
-        fill: "none", stroke: "currentColor", "stroke-width": "2",
-        "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false",
-      })) icon.setAttribute(name, value);
+        class: "docs-search-result-icon",
+        width: "16",
+        height: "16",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+        focusable: "false",
+      }))
+        icon.setAttribute(name, value);
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("d", navigationIcons[article.icon]);
       icon.append(path);
@@ -165,10 +216,13 @@ export function initDocsSearch(document, window) {
       const description = document.createElement("span");
       appendHighlighted(description, excerpt(article, input.value), input.value);
       const type = document.createElement("small");
-      const token = article.tokens.find(token => normalize(token) === normalize(input.value));
-      type.textContent = token ? `Token reference · ${token}`
-        : `${({ component: "Component", recipe: "Recipe", guide: "Guide" })[article.kind]
-          ?? (["Getting started", "Foundations"].includes(article.section) ? "Guide" : "Article")} · ${article.section}`;
+      const token = article.tokens.find((token) => normalize(token) === normalize(input.value));
+      type.textContent = token
+        ? `Token reference · ${token}`
+        : `${
+            { component: "Component", recipe: "Recipe", guide: "Guide" }[article.kind] ??
+            (["Getting started", "Foundations"].includes(article.section) ? "Guide" : "Article")
+          } · ${article.section}`;
       copy.append(title, type, description);
       link.append(icon, copy);
       item.append(link);
@@ -185,19 +239,38 @@ export function initDocsSearch(document, window) {
     const controller = new window.AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      pending = window.fetch(indexUrl, { headers: { Accept: "application/json" }, signal: controller.signal });
+      pending = window.fetch(indexUrl, {
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
       const response = await pending;
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      if (!Array.isArray(data) || !data.length || !data.every(article =>
-        article && typeof article.title === "string" && typeof article.headings === "string"
-        && typeof article.section === "string" && article.section.trim()
-        && typeof article.icon === "string" && Object.hasOwn(navigationIcons, article.icon)
-        && typeof article.text === "string"
-        && (article.kind === undefined || ["page", "component", "recipe", "guide"].includes(article.kind))
-        && (article.tokenNames === undefined || (Array.isArray(article.tokenNames)
-          && article.tokenNames.every(token => typeof token === "string" && /^--wm-[\w-]+$/.test(token))))
-        && /^\.\/(?:[a-z0-9-]+\.html(?:#[\w-]+)?|agent-docs\/(?:theme|customization|recipes\/[a-z0-9-]+)\.md)$/.test(article.url))) {
+      if (
+        !Array.isArray(data) ||
+        !data.length ||
+        !data.every(
+          (article) =>
+            article &&
+            typeof article.title === "string" &&
+            typeof article.headings === "string" &&
+            typeof article.section === "string" &&
+            article.section.trim() &&
+            typeof article.icon === "string" &&
+            Object.hasOwn(navigationIcons, article.icon) &&
+            typeof article.text === "string" &&
+            (article.kind === undefined ||
+              ["page", "component", "recipe", "guide"].includes(article.kind)) &&
+            (article.tokenNames === undefined ||
+              (Array.isArray(article.tokenNames) &&
+                article.tokenNames.every(
+                  (token) => typeof token === "string" && /^--wm-[\w-]+$/.test(token),
+                ))) &&
+            /^\.\/(?:[a-z0-9-]+\.html(?:#[\w-]+)?|agent-docs\/(?:theme|customization|recipes\/[a-z0-9-]+)\.md)$/.test(
+              article.url,
+            ),
+        )
+      ) {
         throw new Error("Invalid documentation index");
       }
       articles = prepareArticles(data);
@@ -213,32 +286,52 @@ export function initDocsSearch(document, window) {
     }
   }
 
-  if (!pageMode) panel.addEventListener("toggle", event => {
-    if (event.newState === "open") {
-      positionPanel();
-      input.focus();
-      if (!failed) void load();
-    }
+  if (!pageMode)
+    panel.addEventListener("toggle", (event) => {
+      if (event.newState === "open") {
+        positionPanel();
+        input.focus();
+        if (!failed) void load();
+      }
+    });
+  input.addEventListener("input", () => {
+    visible = 20;
+    render();
   });
-  input.addEventListener("input", () => { visible = 20; render(); });
-  form.addEventListener("submit", event => { event.preventDefault(); visible = 20; render(); });
-  clear.addEventListener("click", () => { input.value = ""; visible = 20; render(); input.focus(); });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    visible = 20;
+    render();
+  });
+  clear.addEventListener("click", () => {
+    input.value = "";
+    visible = 20;
+    render();
+    input.focus();
+  });
   more.addEventListener("click", () => {
     const previous = results.querySelectorAll("a").length;
     visible += 20;
     render();
     results.querySelectorAll("a")[previous]?.focus();
   });
-  panel.addEventListener("keydown", event => {
+  panel.addEventListener("keydown", (event) => {
     if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
     const links = [...results.querySelectorAll("a")];
-    if (!links.length || (document.activeElement !== input && !links.includes(document.activeElement))) return;
+    if (
+      !links.length ||
+      (document.activeElement !== input && !links.includes(document.activeElement))
+    )
+      return;
     event.preventDefault();
     const index = links.indexOf(document.activeElement);
     if (event.key === "ArrowUp" && index <= 0) input.focus();
     else links[Math.min(index + (event.key === "ArrowDown" ? 1 : -1), links.length - 1)].focus();
   });
-  retry.addEventListener("click", () => { input.focus(); void load(); });
+  retry.addEventListener("click", () => {
+    input.focus();
+    void load();
+  });
   clear.disabled = false;
   panel.hidden = false;
   if (pageMode) {

@@ -5,11 +5,22 @@ const { ToggleGroup } = await import("@wintermuted/ui-react");
 
 test("ToggleGroup preserves controlled selection, disabled choices and canonical variants", () => {
   const changes = [];
-  const props = { label: "Documents", value: "receipts", onChange: value => changes.push(value),
-    options: [{ value: "invoices", label: "Invoices", swatchColor: "#123456" },
-      { value: "receipts", label: "Receipts", disabled: true }] };
-  const view = render(h(ToggleGroup, { ...props, appearance: "outline", orientation: "vertical", fullWidth: true }));
-  assert.equal(screen.getByRole("button", { name: "Receipts" }).getAttribute("aria-pressed"), "true");
+  const props = {
+    label: "Documents",
+    value: "receipts",
+    onChange: (value) => changes.push(value),
+    options: [
+      { value: "invoices", label: "Invoices", swatchColor: "#123456" },
+      { value: "receipts", label: "Receipts", disabled: true },
+    ],
+  };
+  const view = render(
+    h(ToggleGroup, { ...props, appearance: "outline", orientation: "vertical", fullWidth: true }),
+  );
+  assert.equal(
+    screen.getByRole("button", { name: "Receipts" }).getAttribute("aria-pressed"),
+    "true",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Receipts" }));
   fireEvent.click(screen.getByRole("button", { name: "Invoices" }));
   assert.deepEqual(changes, ["invoices"]);

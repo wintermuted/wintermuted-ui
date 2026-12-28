@@ -19,13 +19,15 @@ Use `var(--wm-...)` in application CSS rather than copying resolved values.
 Load overrides after the theme and declare them on the intended DOM scope.
 This example deliberately reuses existing roles instead of adding a new palette:
 
-<Source language="css" code={`.project-theme[data-theme="light"] {
+<Source
+  language="css"
+  code={`.project-theme[data-theme="light"] {
   --wm-color-surface: var(--wm-color-surface-solid);
-}
-
+}\n
 .project-theme[data-theme="dark"] {
   --wm-color-surface: var(--wm-color-surface-solid);
-}`} />
+}`}
+/>
 
 Put the class and `data-theme` attribute on the same element. For document-wide
 overrides, use `:root[data-theme="light"]` and `:root[data-theme="dark"]`.
@@ -53,7 +55,5 @@ radii, shadows and layers; no hard-coded value catalog is maintained here.
 
 <Source code={tokenCss} language="css" />
 
-Browse <a href="./?path=/docs/foundations-semantic-colors--docs" target="_parent">semantic colors</a>,
-<a href="./?path=/docs/foundations-typography--docs" target="_parent">typography</a>,
-<a href="./?path=/docs/foundations-spacing--docs" target="_parent">spacing</a> and
-<a href="./?path=/docs/foundations-density--docs" target="_parent">density</a> for focused usage.
+Browse <a href="./?path=/docs/foundations-semantic-colors--docs" target="_parent">semantic colors</a>, <a href="./?path=/docs/foundations-typography--docs" target="_parent">typography</a>, <a href="./?path=/docs/foundations-spacing--docs" target="_parent">spacing</a>
+and <a href="./?path=/docs/foundations-density--docs" target="_parent">density</a> for focused usage.

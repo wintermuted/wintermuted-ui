@@ -25,13 +25,13 @@ flowchart LR
 
 An installed dependency is not the same as a runtime import. `ui-react` declares its dependency on the theme, but does not inject the theme's global CSS. The application chooses when and how to load styles.
 
-| Location | Owns | Does not own |
-| --- | --- | --- |
-| `packages/ui-theme` | Tokens, base styles, component CSS, stylesheet exports | React code, theme preference JavaScript, or React peers |
-| `packages/ui-react/src` | Core React components, declarations, theme runtime helpers | react-select dependencies, a second CSS implementation, bundled React, or implicit global CSS loading |
-| `packages/ui-react-select/src` | Typed MultiSelect adapter and declarations | Core component copies, bundled peers, or implicit global CSS loading |
-| `packages/showcase` | Versioned static HTML documentation, internal shared site layouts, runnable React examples, documentation-specific presentation | A public npm package, external site framework, or an alternative component implementation |
-| `scripts` | Staging, consumer linking, release baselines, and output checks | Hand-maintained copies of public component code |
+| Location                       | Owns                                                                                                                            | Does not own                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `packages/ui-theme`            | Tokens, base styles, component CSS, stylesheet exports                                                                          | React code, theme preference JavaScript, or React peers                                               |
+| `packages/ui-react/src`        | Core React components, declarations, theme runtime helpers                                                                      | react-select dependencies, a second CSS implementation, bundled React, or implicit global CSS loading |
+| `packages/ui-react-select/src` | Typed MultiSelect adapter and declarations                                                                                      | Core component copies, bundled peers, or implicit global CSS loading                                  |
+| `packages/showcase`            | Versioned static HTML documentation, internal shared site layouts, runnable React examples, documentation-specific presentation | A public npm package, external site framework, or an alternative component implementation             |
+| `scripts`                      | Staging, consumer linking, release baselines, and output checks                                                                 | Hand-maintained copies of public component code                                                       |
 
 The repository root is private. Consumers install a published workspace package, not the entire monorepo. See the [migration guide](migration-to-v1.md) for the removed 0.x exports.
 
@@ -99,11 +99,11 @@ Light/dark appearance is controlled by document theme attributes and CSS tokens.
 
 React components are authored in TypeScript/TSX and published as JavaScript with generated `.d.ts` declarations:
 
-| Entry point | Purpose | Runtime boundary |
-| --- | --- | --- |
-| `@wintermuted/ui-react` | Components, `ThemeProvider`, `useTheme`, `ThemeSelect` | Imports React; does not import react-select or inject CSS |
-| `@wintermuted/ui-react-select` | `MultiSelect` adapter | Requires react-select as a peer; independent of ui-react |
-| `@wintermuted/ui-react/theme` | `initTheme`, `getThemeScript`, preference helpers | Helper implementation has no React imports |
+| Entry point                    | Purpose                                                | Runtime boundary                                          |
+| ------------------------------ | ------------------------------------------------------ | --------------------------------------------------------- |
+| `@wintermuted/ui-react`        | Components, `ThemeProvider`, `useTheme`, `ThemeSelect` | Imports React; does not import react-select or inject CSS |
+| `@wintermuted/ui-react-select` | `MultiSelect` adapter                                  | Requires react-select as a peer; independent of ui-react  |
+| `@wintermuted/ui-react/theme`  | `initTheme`, `getThemeScript`, preference helpers      | Helper implementation has no React imports                |
 
 Primitives map native props and refs onto semantic elements and shared CSS classes. Stateful components own their interaction behavior, not application routing, data fetching, or grid layout. The [React README](../packages/ui-react/README.md) is the contract for accessibility, controlled state, keyboard behavior, and supported props.
 
@@ -153,12 +153,12 @@ The graph supports cache invalidation, task ordering, and independent release de
 
 The showcase uses both workspaces locally. Categorized HTML sources live under `packages/showcase/src/pages`, shared layouts and the Vite plugin under `src/templates`, CSS under `src/styles`, and the React example entry under `src/examples`. `src/site.config.mjs` is the single page/navigation registry: each page maps a nested `source` to a stable public `file`. Vite derives build inputs from that registry and recursively validates that every HTML source is registered, rather than maintaining a separate entry list.
 
-| Surface | Location |
-| --- | --- |
-| Development | `http://localhost:4174/showcase/` |
-| Built HTML | `dist/packages/showcase/showcase` |
-| Production | `https://wintermuted.github.io/wintermuted-ui/showcase/` |
-| PR preview | `/wintermuted-ui/previews/pr-<number>/showcase/` on the Pages host |
+| Surface     | Location                                                           |
+| ----------- | ------------------------------------------------------------------ |
+| Development | `http://localhost:4174/showcase/`                                  |
+| Built HTML  | `dist/packages/showcase/showcase`                                  |
+| Production  | `https://wintermuted.github.io/wintermuted-ui/showcase/`           |
+| PR preview  | `/wintermuted-ui/previews/pr-<number>/showcase/` on the Pages host |
 
 Development uses `/showcase/`; the site plugin maps flat public page requests to nested sources and preserves canonical hot-reload URLs. Production emits the same flat HTML filenames with relative asset URLs so the same output works under nested previews. Source asset URLs resolve from Vite's `src` root, not each page's category folder. The shared classic script is `packages/showcase/public/showcase.js`. Preserve its runtime assets, including the logo, as well as page-local scripts and styles.
 
@@ -191,17 +191,17 @@ Markdown architecture/release documentation stays in `docs` on GitHub; it is not
 
 ## Validation responsibilities
 
-| Check | Protects |
-| --- | --- |
-| `npm test` | Component behavior, CSS exports, local linking, release selection, and baseline cleanup |
-| `npm run test:pack` | Real packed installation, no React in CSS-only consumers, and standalone React imports |
-| `npm run test:browser` | Native browser interactions |
-| `npm run test:showcase-axe` | WCAG 2.2 AA axe scan of every built showcase page in light and dark themes |
-| CI consumer checks | TypeScript declarations, React 18 compatibility, Vite and Webpack integration |
-| [Public API reports](api-reports.md) | Reviewable declaration, CSS export and token differences from published release contracts; not a compatibility proof |
-| Published consumer mode | Exact checksum-pinned npm packages in an isolated rendered app, installed origins, release-documentation matching; CI adds declarations and bundlers |
-| CI showcase output checks | All HTML pages and nested deployment asset paths |
-| CI lint/typecheck/build | CSS quality, static JSX accessibility, declaration correctness, and distributable application output |
+| Check                                | Protects                                                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                           | Component behavior, CSS exports, local linking, release selection, and baseline cleanup                                                              |
+| `npm run test:pack`                  | Real packed installation, no React in CSS-only consumers, and standalone React imports                                                               |
+| `npm run test:browser`               | Native browser interactions                                                                                                                          |
+| `npm run test:showcase-axe`          | WCAG 2.2 AA axe scan of every built showcase page in light and dark themes                                                                           |
+| CI consumer checks                   | TypeScript declarations, React 18 compatibility, Vite and Webpack integration                                                                        |
+| [Public API reports](api-reports.md) | Reviewable declaration, CSS export and token differences from published release contracts; not a compatibility proof                                 |
+| Published consumer mode              | Exact checksum-pinned npm packages in an isolated rendered app, installed origins, release-documentation matching; CI adds declarations and bundlers |
+| CI showcase output checks            | All HTML pages and nested deployment asset paths                                                                                                     |
+| CI lint/typecheck/build              | CSS quality, static JSX accessibility, declaration correctness, and distributable application output                                                 |
 
 Leave lint, typecheck, and builds to CI. For implementation work, run the smallest existing behavioral or packaging check that covers the change. Pure documentation changes do not require a local build.
 

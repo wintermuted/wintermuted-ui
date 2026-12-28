@@ -7,39 +7,48 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Status</span>
-          <h1 class="page-title">Feedback</h1>
-          <p class="page-lead">
-            Feedback components communicate outcomes quickly using semantic colors and compact shapes.
-            This page captures alerts, statuses, and badge treatments.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/badge.css">styles/components/badge.css</a>
-          </p>
-        </header>
-        <!-- component-reference-links -->
-        <p>Empty states are CSS-only compositions, not a core React EmptyState export.
-          Load tokens and <code>@wintermuted/ui-theme/styles/components/empty-state.css</code>
-          or the aggregate theme, plus styles for supplied actions. Use a meaningful heading,
-          explain why content is absent and name the next action. Applications own actions
-          and announcements; do not make a static empty state an urgent alert.
-          Use <a href="./reference-load-status.html">LoadStatus</a> for loading/retry feedback
-          rather than replacing useful stale content during refresh.</p>
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Status</span>
+        <h1 class="page-title">Feedback</h1>
+        <p class="page-lead">
+          Feedback components communicate outcomes quickly using semantic colors and compact shapes.
+          This page captures alerts, statuses, and badge treatments.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/badge.css"
+            >styles/components/badge.css</a
+          >
+        </p>
+      </header>
+      <!-- component-reference-links -->
+      <p>
+        Empty states are CSS-only compositions, not a core React EmptyState export. Load tokens and
+        <code>@wintermuted/ui-theme/styles/components/empty-state.css</code> or the aggregate theme,
+        plus styles for supplied actions. Use a meaningful heading, explain why content is absent
+        and name the next action. Applications own actions and announcements; do not make a static
+        empty state an urgent alert. Use <a href="./reference-load-status.html">LoadStatus</a> for
+        loading/retry feedback rather than replacing useful stale content during refresh.
+      </p>
 
-          <h2>Badges</h2>
-          <div class="row">
-            <span class="badge badge-high">High</span>
-            <span class="badge badge-medium">Medium</span>
-            <span class="badge badge-low">Low</span>
-            <span class="badge badge-monthly">Monthly</span>
-            <span class="badge badge-annual">Annual</span>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;span class="badge"&gt;Default&lt;/span&gt;
+      <h2>Badges</h2>
+      <div class="row">
+        <span class="badge badge-high">High</span>
+        <span class="badge badge-medium">Medium</span>
+        <span class="badge badge-low">Low</span>
+        <span class="badge badge-monthly">Monthly</span>
+        <span class="badge badge-annual">Annual</span>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;span class="badge"&gt;Default&lt;/span&gt;
 
 &lt;!-- Semantic variants --&gt;
 &lt;span class="badge badge-high"&gt;High&lt;/span&gt;
@@ -47,117 +56,182 @@
 &lt;span class="badge badge-low"&gt;Low&lt;/span&gt;
 &lt;span class="badge badge-monthly"&gt;Monthly&lt;/span&gt;
 &lt;span class="badge badge-annual"&gt;Annual&lt;/span&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-          <h2>Alerts</h2>
-          <div class="alerts">
-            <div class="alert success">Payment captured successfully.</div>
-            <div class="alert warning">Card expires in 9 days.</div>
-            <div class="alert danger">Cancellation failed.</div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="alert success"&gt;Payment captured successfully.&lt;/div&gt;
+      <h2>Alerts</h2>
+      <div class="alerts">
+        <div class="alert success">Payment captured successfully.</div>
+        <div class="alert warning">Card expires in 9 days.</div>
+        <div class="alert danger">Cancellation failed.</div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="alert success"&gt;Payment captured successfully.&lt;/div&gt;
 &lt;div class="alert warning"&gt;Card expires in 9 days.&lt;/div&gt;
 &lt;div class="alert danger"&gt;Cancellation failed.&lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Empty State -->
-          <h2>Empty State — <code>.empty-state</code></h2>
-          <p style="margin-bottom:0.5rem;">
-            Centered placeholder for zero-data views. Use inside any container to communicate that
-            no items exist yet. Pair with a CTA button to guide the next action.
-          </p>
-          <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:1rem;">
-            Source: <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/empty-state.css">styles/components/empty-state.css</a>
-          </p>
-          <div style="border:1px solid var(--wm-color-border);border-radius:var(--wm-radius-base,8px);margin-bottom:1rem;">
-            <div class="empty-state">
-              <h3>No subscriptions yet</h3>
-              <p>Import transactions first, then run detection to find recurring charges.</p>
-              <button class="btn btn-primary btn-sm" type="button">Import Transactions</button>
-            </div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="empty-state"&gt;
+      <!-- Empty State -->
+      <h2>Empty State — <code>.empty-state</code></h2>
+      <p style="margin-bottom: 0.5rem">
+        Centered placeholder for zero-data views. Use inside any container to communicate that no
+        items exist yet. Pair with a CTA button to guide the next action.
+      </p>
+      <p style="font-size: 0.8rem; color: var(--wm-color-text-muted); margin-bottom: 1rem">
+        Source:
+        <a
+          href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/empty-state.css"
+          >styles/components/empty-state.css</a
+        >
+      </p>
+      <div
+        style="
+          border: 1px solid var(--wm-color-border);
+          border-radius: var(--wm-radius-base, 8px);
+          margin-bottom: 1rem;
+        "
+      >
+        <div class="empty-state">
+          <h3>No subscriptions yet</h3>
+          <p>Import transactions first, then run detection to find recurring charges.</p>
+          <button class="btn btn-primary btn-sm" type="button">Import Transactions</button>
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="empty-state"&gt;
   &lt;h3&gt;No subscriptions yet&lt;/h3&gt;
   &lt;p&gt;Import transactions first, then run detection.&lt;/p&gt;
   &lt;button class="btn btn-primary btn-sm" type="button"&gt;Import Transactions&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-          </div>
-        <hr>
+      </div>
+      <hr />
 
-        <!-- Inline Panels -->
-          <h2>Inline Panels — <code>.inline-panel</code></h2>
-          <p style="margin-bottom:0.5rem;">
-            Tonal in-context info blocks used inside cards or below form fields. Lighter and
-            more contextual than a full <code>.alert</code> bar — surface information at the
-            point of relevance without interrupting the page flow.
-          </p>
-          <p style="font-size:0.8rem;color:var(--wm-color-text-muted);margin-bottom:1rem;">
-            Source: <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/inline-panel.css">styles/components/inline-panel.css</a>
-          </p>
-          <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;">
-            <div class="inline-panel">Default muted panel — use for neutral notes or hints.</div>
-            <div class="inline-panel inline-panel-accent">Accent panel — new info, links, or calls to action.</div>
-            <div class="inline-panel inline-panel-success">Success panel — cancellation confirmed. <a href="#">View details</a></div>
-            <div class="inline-panel inline-panel-warning">Warning panel — cancellation flagged as pending.</div>
-            <div class="inline-panel inline-panel-danger">Danger panel — action failed or requires attention.</div>
-          </div>
-          <div class="code-sample" data-lang="html">
-            <button class="code-copy-btn" type="button" data-copy>Copy</button>
-            <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;div class="inline-panel"&gt;Neutral note.&lt;/div&gt;
+      <!-- Inline Panels -->
+      <h2>Inline Panels — <code>.inline-panel</code></h2>
+      <p style="margin-bottom: 0.5rem">
+        Tonal in-context info blocks used inside cards or below form fields. Lighter and more
+        contextual than a full <code>.alert</code> bar — surface information at the point of
+        relevance without interrupting the page flow.
+      </p>
+      <p style="font-size: 0.8rem; color: var(--wm-color-text-muted); margin-bottom: 1rem">
+        Source:
+        <a
+          href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/inline-panel.css"
+          >styles/components/inline-panel.css</a
+        >
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem">
+        <div class="inline-panel">Default muted panel — use for neutral notes or hints.</div>
+        <div class="inline-panel inline-panel-accent">
+          Accent panel — new info, links, or calls to action.
+        </div>
+        <div class="inline-panel inline-panel-success">
+          Success panel — cancellation confirmed. <a href="#">View details</a>
+        </div>
+        <div class="inline-panel inline-panel-warning">
+          Warning panel — cancellation flagged as pending.
+        </div>
+        <div class="inline-panel inline-panel-danger">
+          Danger panel — action failed or requires attention.
+        </div>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;div class="inline-panel"&gt;Neutral note.&lt;/div&gt;
 &lt;div class="inline-panel inline-panel-accent"&gt;Accent info.&lt;/div&gt;
 &lt;div class="inline-panel inline-panel-success"&gt;Confirmed.&lt;/div&gt;
 &lt;div class="inline-panel inline-panel-warning"&gt;Pending.&lt;/div&gt;
 &lt;div class="inline-panel inline-panel-danger"&gt;Failed.&lt;/div&gt;</code></pre>
-          </div>
-        <h2 id="canonical-feedback">Canonical Badge and Alert</h2>
-        <p>React Badge and Alert use <code>.wm-badge-*</code> and <code>.wm-alert-*</code> tone classes from
-          <code>styles/components/badge.css</code> and <code>styles/components/alert.css</code>.
-          Alert defaults to a polite status; use role alert for an urgent error. Text must convey the meaning of the tone.</p>
-        <div id="canonical-feedback-example" class="component-demo" data-demo="static">
-          <span class="wm-badge wm-badge-success">Published</span>
-          <div class="wm-alert wm-alert-info" role="status">Your draft was saved.</div>
-          <div class="wm-alert wm-alert-danger" role="alert">Document upload failed. Choose a smaller file and retry.</div>
+      </div>
+      <h2 id="canonical-feedback">Canonical Badge and Alert</h2>
+      <p>
+        React Badge and Alert use <code>.wm-badge-*</code> and <code>.wm-alert-*</code> tone classes
+        from <code>styles/components/badge.css</code> and <code>styles/components/alert.css</code>.
+        Alert defaults to a polite status; use role alert for an urgent error. Text must convey the
+        meaning of the tone.
+      </p>
+      <div id="canonical-feedback-example" class="component-demo" data-demo="static">
+        <span class="wm-badge wm-badge-success">Published</span>
+        <div class="wm-alert wm-alert-info" role="status">Your draft was saved.</div>
+        <div class="wm-alert wm-alert-danger" role="alert">
+          Document upload failed. Choose a smaller file and retry.
         </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="canonical-feedback-example"></code></pre>
-        </div>
-        <h2 id="spinner">Spinner</h2>
-        <p>Use <code>.wm-spinner</code> and <code>.wm-spinner-indicator</code> from
-          <code>styles/components/spinner.css</code>. The status has a text label; hide only the decorative indicator.
-          The stylesheet respects reduced motion.</p>
-        <div id="spinner-example" class="component-demo" data-demo="static">
-          <span class="wm-spinner" role="status">
-            <span class="wm-spinner-indicator" aria-hidden="true"></span>
-            <span class="wm-sr-only">Loading documents</span>
-          </span>
-        </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="spinner-example"></code></pre>
-        </div>
-        <h2 id="progress-bar">ProgressBar</h2>
-        <p>Use native progress and <code>.wm-progress</code> from <code>styles/components/progress.css</code>.
-          Supply a positive maximum and clamp the value between zero and that maximum.
-          A progress element without value is indeterminate; React ProgressBar defaults to a determinate zero.</p>
-        <div id="progress-example" class="component-demo" data-demo="static">
-          <label for="document-progress">Document import: 6 of 10</label>
-          <progress id="document-progress" class="wm-progress" max="10" value="6">6 of 10</progress>
-          <label for="pending-progress">Waiting for import size</label>
-          <progress id="pending-progress" class="wm-progress">Waiting</progress>
-        </div>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html" data-demo-markup="progress-example"></code></pre>
-        </div>
-        <p><a href="./loading-actions.html">Refresh and recovery states</a> · <a href="./react.html">React counterparts</a>.</p>
-      </main>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="canonical-feedback-example"></code></pre>
+      </div>
+      <h2 id="spinner">Spinner</h2>
+      <p>
+        Use <code>.wm-spinner</code> and <code>.wm-spinner-indicator</code> from
+        <code>styles/components/spinner.css</code>. The status has a text label; hide only the
+        decorative indicator. The stylesheet respects reduced motion.
+      </p>
+      <div id="spinner-example" class="component-demo" data-demo="static">
+        <span class="wm-spinner" role="status">
+          <span class="wm-spinner-indicator" aria-hidden="true"></span>
+          <span class="wm-sr-only">Loading documents</span>
+        </span>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="spinner-example"></code></pre>
+      </div>
+      <h2 id="progress-bar">ProgressBar</h2>
+      <p>
+        Use native progress and <code>.wm-progress</code> from
+        <code>styles/components/progress.css</code>. Supply a positive maximum and clamp the value
+        between zero and that maximum. A progress element without value is indeterminate; React
+        ProgressBar defaults to a determinate zero.
+      </p>
+      <div id="progress-example" class="component-demo" data-demo="static">
+        <label for="document-progress">Document import: 6 of 10</label>
+        <progress id="document-progress" class="wm-progress" max="10" value="6">6 of 10</progress>
+        <label for="pending-progress">Waiting for import size</label>
+        <progress id="pending-progress" class="wm-progress">Waiting</progress>
+      </div>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html" data-demo-markup="progress-example"></code></pre>
+      </div>
+      <p>
+        <a href="./loading-actions.html">Refresh and recovery states</a> ·
+        <a href="./react.html">React counterparts</a>.
+      </p>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

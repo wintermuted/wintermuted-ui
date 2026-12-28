@@ -11,7 +11,8 @@ import { cx, useClientLayoutEffect } from "../utils.js";
 function syncProgress(input: HTMLInputElement) {
   const min = input.min === "" || !Number.isFinite(Number(input.min)) ? 0 : Number(input.min);
   const max = input.max === "" || !Number.isFinite(Number(input.max)) ? 100 : Number(input.max);
-  const progress = max > min ? Math.max(0, Math.min(100, (input.valueAsNumber - min) / (max - min) * 100)) : 0;
+  const progress =
+    max > min ? Math.max(0, Math.min(100, ((input.valueAsNumber - min) / (max - min)) * 100)) : 0;
   input.style.setProperty("--wm-slider-progress", `${progress}%`);
 }
 
@@ -20,7 +21,10 @@ function syncProgress(input: HTMLInputElement) {
  *
  * The fill follows user input, prop changes and form resets.
  */
-export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider({ className, onInput, ...props }, ref) {
+export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
+  { className, onInput, ...props },
+  ref,
+) {
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current!);
   useClientLayoutEffect(() => {
@@ -46,9 +50,16 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
       form?.removeEventListener("reset", reset);
     };
   }, [props.form]);
-  return <input {...props} ref={inputRef} type="range" className={cx("wm-slider", className)}
-    onInput={event => {
-      if (props.value === undefined) syncProgress(event.currentTarget);
-      onInput?.(event);
-    }} />;
+  return (
+    <input
+      {...props}
+      ref={inputRef}
+      type="range"
+      className={cx("wm-slider", className)}
+      onInput={(event) => {
+        if (props.value === undefined) syncProgress(event.currentTarget);
+        onInput?.(event);
+      }}
+    />
+  );
 });

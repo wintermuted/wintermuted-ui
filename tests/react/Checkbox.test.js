@@ -7,11 +7,25 @@ test("Checkbox preserves native checked/default state, reset, form value, ref an
   const ref = React.createRef();
   const user = userEvent.setup();
   const changes = [];
-  const view = render(h("form", null,
-    h(FieldGroup, { label: "Accept terms", error: "Acceptance required" },
-      h(Checkbox, { ref, name: "terms", value: "yes", required: true, defaultChecked: true,
-        onChange: event => changes.push(event.currentTarget.checked) })),
-    h("button", { type: "reset" }, "Reset")));
+  const view = render(
+    h(
+      "form",
+      null,
+      h(
+        FieldGroup,
+        { label: "Accept terms", error: "Acceptance required" },
+        h(Checkbox, {
+          ref,
+          name: "terms",
+          value: "yes",
+          required: true,
+          defaultChecked: true,
+          onChange: (event) => changes.push(event.currentTarget.checked),
+        }),
+      ),
+      h("button", { type: "reset" }, "Reset"),
+    ),
+  );
   const checkbox = screen.getByRole("checkbox", { name: "Accept terms" });
   assert.equal(ref.current, checkbox);
   assert.equal(checkbox.getAttribute("aria-invalid"), "true");
@@ -22,7 +36,14 @@ test("Checkbox preserves native checked/default state, reset, form value, ref an
   assert.equal(checkbox.validity.valueMissing, true);
   await user.click(screen.getByText("Reset"));
   assert.equal(checkbox.checked, true);
-  view.rerender(h(Checkbox, { "aria-label": "Accept terms", checked: false, disabled: true, onChange: () => {} }));
+  view.rerender(
+    h(Checkbox, {
+      "aria-label": "Accept terms",
+      checked: false,
+      disabled: true,
+      onChange: () => {},
+    }),
+  );
   await user.click(screen.getByRole("checkbox"));
   assert.equal(screen.getByRole("checkbox").checked, false);
 });

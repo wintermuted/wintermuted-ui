@@ -5,10 +5,16 @@ const { Menu } = await import("../../packages/ui-react/src/components/Menu.js");
 
 test("Menu opens at the last enabled action with ArrowUp and supports Home, End, and Escape", async () => {
   const user = userEvent.setup();
-  render(h(Menu, { label: "Actions", items: [
-    { id: "first", label: "First" }, { id: "disabled", label: "Disabled", disabled: true },
-    { id: "last", label: "Last", href: "#last" },
-  ] }));
+  render(
+    h(Menu, {
+      label: "Actions",
+      items: [
+        { id: "first", label: "First" },
+        { id: "disabled", label: "Disabled", disabled: true },
+        { id: "last", label: "Last", href: "#last" },
+      ],
+    }),
+  );
   const trigger = screen.getByRole("button", { name: "Actions" });
   trigger.focus();
   await user.keyboard("{ArrowUp}");
@@ -28,10 +34,27 @@ test("Menu blocks disabled links and passes selection events before restoring tr
   const user = userEvent.setup();
   let selected;
   let disabledSelections = 0;
-  render(h(Menu, { label: "Actions", items: [
-    { id: "disabled", label: "Disabled", href: "#disabled", disabled: true, onSelect: () => disabledSelections++ },
-    { id: "enabled", label: "Run", onSelect: event => { selected = event.currentTarget.textContent; } },
-  ] }));
+  render(
+    h(Menu, {
+      label: "Actions",
+      items: [
+        {
+          id: "disabled",
+          label: "Disabled",
+          href: "#disabled",
+          disabled: true,
+          onSelect: () => disabledSelections++,
+        },
+        {
+          id: "enabled",
+          label: "Run",
+          onSelect: (event) => {
+            selected = event.currentTarget.textContent;
+          },
+        },
+      ],
+    }),
+  );
   const trigger = screen.getByRole("button", { name: "Actions" });
   await user.click(trigger);
   const disabled = screen.getByRole("menuitem", { name: "Disabled" });

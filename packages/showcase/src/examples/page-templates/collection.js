@@ -17,13 +17,21 @@ export function initialize(root = document) {
     const query = search.value.trim().toLowerCase();
     const items = [...list.querySelectorAll("[data-item]")];
     items.sort((a, b) => {
-      const byName = a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "en");
-      return sort.value === "category" ? a.dataset.category.localeCompare(b.dataset.category, "en") || byName : byName;
+      const byName = a
+        .querySelector("h3")
+        .textContent.localeCompare(b.querySelector("h3").textContent, "en");
+      return sort.value === "category"
+        ? a.dataset.category.localeCompare(b.dataset.category, "en") || byName
+        : byName;
     });
     let visible = 0;
     for (const item of items) {
-      item.hidden = !((category.value === "all" || item.dataset.category === category.value) &&
-        `${item.querySelector("h3").textContent} ${item.querySelector("[data-note]").textContent}`.toLowerCase().includes(query));
+      item.hidden = !(
+        (category.value === "all" || item.dataset.category === category.value) &&
+        `${item.querySelector("h3").textContent} ${item.querySelector("[data-note]").textContent}`
+          .toLowerCase()
+          .includes(query)
+      );
       if (!item.hidden) visible++;
       list.append(item);
     }
@@ -35,13 +43,15 @@ export function initialize(root = document) {
   search.addEventListener("input", filterItems);
   category.addEventListener("change", filterItems);
   sort.addEventListener("change", filterItems);
-  view.addEventListener("change", () => { list.dataset.view = view.value; });
+  view.addEventListener("change", () => {
+    list.dataset.view = view.value;
+  });
   page.querySelector("[data-clear]").addEventListener("click", () => {
     search.value = "";
     category.value = "all";
     filterItems();
   });
-  list.addEventListener("click", event => {
+  list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-toggle]");
     if (!button) return;
     const item = button.closest("[data-item]");
@@ -54,7 +64,7 @@ export function initialize(root = document) {
     message.textContent = `${name} is now ${available ? "available" : "unavailable"}.`;
   });
   nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = nameInput.value.trim();
     if (!name) {

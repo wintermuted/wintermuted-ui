@@ -6,105 +6,127 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Layout</span>
-          <h1 class="page-title">Layout Utilities — Opt-in Helpers</h1>
-          <p class="page-lead">
-            Optional utility classes that extend layout primitives without forcing one-size-fits-all
-            behavior. Use these for app-specific shells where nav density, rail width, divider treatment,
-            or sticky controls differ from docs defaults.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/layout.css">styles/components/layout.css</a>
-          </p>
-        </header>
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Layout</span>
+        <h1 class="page-title">Layout Utilities — Opt-in Helpers</h1>
+        <p class="page-lead">
+          Optional utility classes that extend layout primitives without forcing one-size-fits-all
+          behavior. Use these for app-specific shells where nav density, rail width, divider
+          treatment, or sticky controls differ from docs defaults.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/styles/components/layout.css"
+            >styles/components/layout.css</a
+          >
+        </p>
+      </header>
 
-        <h2>Available Utilities</h2>
-        <p>For a complete viewport-minimum page with bottom-aligned or scroll-sticky footer,
-          use the <a href="./template-page-shell.html">page shell and landing-page template</a>.
-          Bottom alignment on a short page does not require sticky positioning.</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Utility</th>
-              <th>Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>.wm-app-nav-nowrap</code></td>
-              <td>Keeps nav links on one row and enables horizontal scrolling instead of wrapping. Links keep their width even where an ancestor sets <code>overflow-wrap: anywhere</code>.</td>
-            </tr>
-            <tr>
-              <td><code>--wm-sidebar-aside-width</code></td>
-              <td>Sets the base aside width for <code>.wm-sidebar-layout-aside</code> (default: <code>220px</code>).</td>
-            </tr>
-            <tr>
-              <td><code>--wm-sidebar-aside-min-width</code></td>
-              <td>Sets a floor for rail width when flex sizing would otherwise shrink too far. Side by side only: at 768px and below the stacked rail fills the layout's width.</td>
-            </tr>
-            <tr>
-              <td><code>--wm-sidebar-aside-max-width</code></td>
-              <td>Sets a ceiling for rail width when parent layouts provide extra space.</td>
-            </tr>
-            <tr>
-              <td><code>.wm-sidebar-layout-stretch</code></td>
-              <td>Makes the sidebar layout consume available vertical space inside app shells.</td>
-            </tr>
-            <tr>
-              <td><code>.wm-sidebar-layout-aside-no-divider</code></td>
-              <td>Removes the vertical divider and right padding from the aside rail.</td>
-            </tr>
-            <tr>
-              <td><code>.wm-sticky-bottom</code></td>
-              <td>Pins a toolbar or control region to the bottom of its scrolling container.</td>
-            </tr>
-          </tbody>
-        </table>
+      <h2>Available Utilities</h2>
+      <p>
+        For a complete viewport-minimum page with bottom-aligned or scroll-sticky footer, use the
+        <a href="./template-page-shell.html">page shell and landing-page template</a>. Bottom
+        alignment on a short page does not require sticky positioning.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Utility</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.wm-app-nav-nowrap</code></td>
+            <td>
+              Keeps nav links on one row and enables horizontal scrolling instead of wrapping. Links
+              keep their width even where an ancestor sets <code>overflow-wrap: anywhere</code>.
+            </td>
+          </tr>
+          <tr>
+            <td><code>--wm-sidebar-aside-width</code></td>
+            <td>
+              Sets the base aside width for <code>.wm-sidebar-layout-aside</code> (default:
+              <code>220px</code>).
+            </td>
+          </tr>
+          <tr>
+            <td><code>--wm-sidebar-aside-min-width</code></td>
+            <td>
+              Sets a floor for rail width when flex sizing would otherwise shrink too far. Side by
+              side only: at 768px and below the stacked rail fills the layout's width.
+            </td>
+          </tr>
+          <tr>
+            <td><code>--wm-sidebar-aside-max-width</code></td>
+            <td>Sets a ceiling for rail width when parent layouts provide extra space.</td>
+          </tr>
+          <tr>
+            <td><code>.wm-sidebar-layout-stretch</code></td>
+            <td>Makes the sidebar layout consume available vertical space inside app shells.</td>
+          </tr>
+          <tr>
+            <td><code>.wm-sidebar-layout-aside-no-divider</code></td>
+            <td>Removes the vertical divider and right padding from the aside rail.</td>
+          </tr>
+          <tr>
+            <td><code>.wm-sticky-bottom</code></td>
+            <td>Pins a toolbar or control region to the bottom of its scrolling container.</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <h2>Live Demo</h2>
-        <div class="layout-utils-demo-frame">
-          <div class="app-shell layout-utils-demo-shell">
-            <header class="app-header layout-utils-demo-header">
-              <div class="app-brand">
-                <h2 class="layout-utils-demo-title">Workspace Shell</h2>
-                <p class="app-byline">With opt-in utility tuning</p>
-              </div>
-              <nav class="app-nav wm-app-nav-nowrap layout-utils-demo-nav" aria-label="Main navigation">
-                <a href="#" class="active">Overview</a>
-                <a href="#">Diagnostics</a>
-                <a href="#">Patterns</a>
-                <a href="#">Rules</a>
-                <a href="#">Snapshots</a>
-                <a href="#">Automation</a>
-              </nav>
-              <div class="app-header-actions">
-                <button class="btn btn-secondary btn-sm" type="button">Settings</button>
-              </div>
-            </header>
+      <h2>Live Demo</h2>
+      <div class="layout-utils-demo-frame">
+        <div class="app-shell layout-utils-demo-shell">
+          <header class="app-header layout-utils-demo-header">
+            <div class="app-brand">
+              <h2 class="layout-utils-demo-title">Workspace Shell</h2>
+              <p class="app-byline">With opt-in utility tuning</p>
+            </div>
+            <nav
+              class="app-nav wm-app-nav-nowrap layout-utils-demo-nav"
+              aria-label="Main navigation"
+            >
+              <a href="#" class="active">Overview</a>
+              <a href="#">Diagnostics</a>
+              <a href="#">Patterns</a>
+              <a href="#">Rules</a>
+              <a href="#">Snapshots</a>
+              <a href="#">Automation</a>
+            </nav>
+            <div class="app-header-actions">
+              <button class="btn btn-secondary btn-sm" type="button">Settings</button>
+            </div>
+          </header>
 
-            <div class="sidebar-layout layout-utils-demo-workspace">
-              <div class="sidebar-layout-aside wm-sidebar-layout-aside-no-divider layout-utils-demo-aside">
-                <p class="sidebar-section-title">Right Rail Pattern</p>
-                <p class="layout-utils-demo-aside-copy">
-                  Wider rail, no divider, app-owned spacing.
-                </p>
-              </div>
-              <div class="sidebar-layout-main layout-utils-demo-main">
-                <div class="layout-utils-demo-main-surface">Main content region</div>
-                <div class="card card-body wm-sticky-bottom layout-utils-demo-controls">
-                  Sticky controls region
-                </div>
+          <div class="sidebar-layout layout-utils-demo-workspace">
+            <div
+              class="sidebar-layout-aside wm-sidebar-layout-aside-no-divider layout-utils-demo-aside"
+            >
+              <p class="sidebar-section-title">Right Rail Pattern</p>
+              <p class="layout-utils-demo-aside-copy">Wider rail, no divider, app-owned spacing.</p>
+            </div>
+            <div class="sidebar-layout-main layout-utils-demo-main">
+              <div class="layout-utils-demo-main-surface">Main content region</div>
+              <div class="card card-body wm-sticky-bottom layout-utils-demo-controls">
+                Sticky controls region
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;nav class="app-nav wm-app-nav-nowrap" aria-label="Main navigation"&gt;
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;nav class="app-nav wm-app-nav-nowrap" aria-label="Main navigation"&gt;
   &lt;a href="#" class="active"&gt;Overview&lt;/a&gt;
   &lt;a href="#"&gt;Diagnostics&lt;/a&gt;
   &lt;a href="#"&gt;Patterns&lt;/a&gt;
@@ -120,16 +142,21 @@
     &lt;div class="wm-sticky-bottom"&gt;Controls&lt;/div&gt;
   &lt;/main&gt;
 &lt;/div&gt;</code></pre>
-        </div>
+      </div>
 
-        <h2>Game Workspace Recipe</h2>
-        <p>
-          This is the exact pattern used by the Game of Life app shell: stretched two-column workspace,
-          no rail divider, sticky control dock, and tokenized rail sizing.
-        </p>
-        <div class="code-sample" data-lang="tsx">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="TSX code sample"><code class="language-tsx">&lt;section
+      <h2>Game Workspace Recipe</h2>
+      <p>
+        This is the exact pattern used by the Game of Life app shell: stretched two-column
+        workspace, no rail divider, sticky control dock, and tokenized rail sizing.
+      </p>
+      <div class="code-sample" data-lang="tsx">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="TSX code sample"
+        ><code class="language-tsx">&lt;section
   className="App wm-sidebar-layout wm-sidebar-layout-stretch"
   style={{
     ['--wm-sidebar-aside-width' as string]: '390px',
@@ -147,17 +174,33 @@
     {/* cards */}
   &lt;/aside&gt;
 &lt;/section&gt;</code></pre>
-        </div>
+      </div>
 
-        <h2>When to Use</h2>
-        <ul>
-          <li>Use <code>.wm-app-nav-nowrap</code> when app nav labels are numerous and should not collapse into multiple rows.</li>
-          <li>Use <code>--wm-sidebar-aside-width</code> plus <code>--wm-sidebar-aside-min-width</code> when a rail needs more than quick filters (e.g., pattern browser, diagnostics, details).</li>
-          <li>Use <code>.wm-sidebar-layout-stretch</code> when the workspace should fill available vertical space.</li>
-          <li>Use <code>.wm-sidebar-layout-aside-no-divider</code> when the app surface intentionally avoids split lines.</li>
-          <li>Use <code>.wm-sticky-bottom</code> for control docks that should remain available during vertical scrolling.</li>
-        </ul>
-      </main>
+      <h2>When to Use</h2>
+      <ul>
+        <li>
+          Use <code>.wm-app-nav-nowrap</code> when app nav labels are numerous and should not
+          collapse into multiple rows.
+        </li>
+        <li>
+          Use <code>--wm-sidebar-aside-width</code> plus
+          <code>--wm-sidebar-aside-min-width</code> when a rail needs more than quick filters (e.g.,
+          pattern browser, diagnostics, details).
+        </li>
+        <li>
+          Use <code>.wm-sidebar-layout-stretch</code> when the workspace should fill available
+          vertical space.
+        </li>
+        <li>
+          Use <code>.wm-sidebar-layout-aside-no-divider</code> when the app surface intentionally
+          avoids split lines.
+        </li>
+        <li>
+          Use <code>.wm-sticky-bottom</code> for control docks that should remain available during
+          vertical scrolling.
+        </li>
+      </ul>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

@@ -43,7 +43,9 @@ export function readThemePreference(storageKey = DEFAULT_THEME_KEY): ThemePrefer
  */
 export function resolveTheme(preference: ThemePreference): ResolvedTheme {
   return preference === "system"
-    ? (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    ? typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light"
     : preference;
 }
 
@@ -72,7 +74,9 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
  *
  * @returns The theme that was applied.
  */
-export function initTheme({ storageKey = DEFAULT_THEME_KEY }: { storageKey?: string } = {}): ResolvedTheme {
+export function initTheme({
+  storageKey = DEFAULT_THEME_KEY,
+}: { storageKey?: string } = {}): ResolvedTheme {
   return applyTheme(readThemePreference(storageKey));
 }
 

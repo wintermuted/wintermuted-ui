@@ -22,43 +22,88 @@ export function checkShowcase(output) {
     const dom = new JSDOM(html);
     const docs = (registry.get(page).layout ?? "docs") === "docs";
     const shared = (registry.get(page).layout ?? "docs") !== "standalone";
-    const navigationFiles = pageNavigation(site, registry.get(page)).flatMap((section) => section.items.flatMap((item) =>
-      typeof item === "object" && item.items ? item.items : [item]
-    )).map((item) => typeof item === "string" ? item : item.page);
-    assert.equal(dom.window.document.querySelectorAll(".docs-topbar-global").length, shared ? 1 : 0, `Incorrect layout for ${page}`);
-    assert.equal(dom.window.document.querySelectorAll(".docs-sidebar .docs-nav-group").length, docs ? 1 : 0, `Missing or duplicate static navigation in ${page}`);
+    const navigationFiles = pageNavigation(site, registry.get(page))
+      .flatMap((section) =>
+        section.items.flatMap((item) =>
+          typeof item === "object" && item.items ? item.items : [item],
+        ),
+      )
+      .map((item) => (typeof item === "string" ? item : item.page));
+    assert.equal(
+      dom.window.document.querySelectorAll(".docs-topbar-global").length,
+      shared ? 1 : 0,
+      `Incorrect layout for ${page}`,
+    );
+    assert.equal(
+      dom.window.document.querySelectorAll(".docs-sidebar .docs-nav-group").length,
+      docs ? 1 : 0,
+      `Missing or duplicate static navigation in ${page}`,
+    );
     const links = Array.from(dom.window.document.querySelectorAll(".docs-sidebar [data-page]"));
-    assert.deepEqual(links.map((link) => link.getAttribute("data-page")), docs ? navigationFiles : [], `Incorrect static navigation entries in ${page}`);
-    assert.equal(dom.window.document.querySelectorAll(".docs-sidebar [aria-current=page]").length, docs && navigationFiles.includes(page) ? 1 : 0, `Incorrect active-page state in ${page}`);
+    assert.deepEqual(
+      links.map((link) => link.getAttribute("data-page")),
+      docs ? navigationFiles : [],
+      `Incorrect static navigation entries in ${page}`,
+    );
+    assert.equal(
+      dom.window.document.querySelectorAll(".docs-sidebar [aria-current=page]").length,
+      docs && navigationFiles.includes(page) ? 1 : 0,
+      `Incorrect active-page state in ${page}`,
+    );
     const navLink = dom.window.document.querySelector(`.docs-sidebar [data-page="${page}"]`);
     if (navLink) {
-      assert.equal(navLink.getAttribute("aria-current"), "page", `Missing static active-page state in ${page}`);
+      assert.equal(
+        navLink.getAttribute("aria-current"),
+        "page",
+        `Missing static active-page state in ${page}`,
+      );
       const disclosure = navLink.closest("details");
       if (disclosure) assert.ok(disclosure.open, `Active navigation group is closed in ${page}`);
     }
-    for (const element of dom.window.document.querySelectorAll("a[href], link[href], script[src], img[src]")) {
+    for (const element of dom.window.document.querySelectorAll(
+      "a[href], link[href], script[src], img[src]",
+    )) {
       const reference = element.getAttribute("href") ?? element.getAttribute("src");
       if (!reference || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(reference)) continue;
-      assert.ok(!reference.startsWith("/"), `${page} has a root-relative asset/link that breaks previews: ${reference}`);
+      assert.ok(
+        !reference.startsWith("/"),
+        `${page} has a root-relative asset/link that breaks previews: ${reference}`,
+      );
       // Storybook is a separate artifact validated by stage-pages.mjs before deployment.
       const local = decodeURIComponent(reference.split(/[?#]/)[0]);
       if (element.tagName === "A" && local === "../storybook/") continue;
-      assert.ok(existsSync(resolve(output, local)), `${page} references missing output: ${reference}`);
+      assert.ok(
+        existsSync(resolve(output, local)),
+        `${page} references missing output: ${reference}`,
+      );
     }
     dom.window.close();
   }
   assert.ok(existsSync(resolve(output, "showcase.js")), "Missing shared classic showcase script");
-  assert.ok(existsSync(resolve(output, "logo.png")), "Missing logo used by the shared script's runtime header image");
+  assert.ok(
+    existsSync(resolve(output, "logo.png")),
+    "Missing logo used by the shared script's runtime header image",
+  );
   for (const [filename, content] of agentDocumentation()) {
-    assert.equal(readFileSync(resolve(output, filename), "utf8"), content, `Missing or stale agent documentation: ${filename}`);
+    assert.equal(
+      readFileSync(resolve(output, filename), "utf8"),
+      content,
+      `Missing or stale agent documentation: ${filename}`,
+    );
   }
   for (const [filename, content] of documentationSearchAssets(site, source)) {
-    assert.equal(readFileSync(resolve(output, filename), "utf8"), content, `Missing or stale search asset: ${filename}`);
+    assert.equal(
+      readFileSync(resolve(output, filename), "utf8"),
+      content,
+      `Missing or stale search asset: ${filename}`,
+    );
   }
   return pages.length;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const output = fileURLToPath(new URL("../dist/packages/showcase/showcase/", import.meta.url));
-  console.log(`Verified ${checkShowcase(output)} built pages and relative assets for production and nested PR previews.`);
+  console.log(
+    `Verified ${checkShowcase(output)} built pages and relative assets for production and nested PR previews.`,
+  );
 }

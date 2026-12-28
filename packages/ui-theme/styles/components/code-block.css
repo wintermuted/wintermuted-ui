@@ -57,7 +57,9 @@
   background: transparent;
   cursor: pointer;
   line-height: 2rem;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .code-copy-btn:hover,

@@ -9,13 +9,19 @@ type InputArgs = ComponentPropsWithoutRef<"input">;
 function InputExample(args: InputArgs) {
   const id = useId();
   const [, updateArgs] = useArgs<InputArgs>();
-  return <div className="wm-storybook-field">
-    <label htmlFor={id}>Project name</label>
-    <Input {...args} id={id} onChange={event => {
-      updateArgs({ value: event.currentTarget.value });
-      args.onChange?.(event);
-    }} />
-  </div>;
+  return (
+    <div className="wm-storybook-field">
+      <label htmlFor={id}>Project name</label>
+      <Input
+        {...args}
+        id={id}
+        onChange={(event) => {
+          updateArgs({ value: event.currentTarget.value });
+          args.onChange?.(event);
+        }}
+      />
+    </div>
+  );
 }
 
 const meta = {
@@ -24,12 +30,20 @@ const meta = {
   render: InputExample,
   args: { value: "", placeholder: "e.g. Wintermuted", disabled: false, onChange: fn() },
   argTypes: {
-    value: { control: "text", description: "Controlled input value; typing also updates Controls." },
+    value: {
+      control: "text",
+      description: "Controlled input value; typing also updates Controls.",
+    },
     placeholder: { control: "text" },
     disabled: { control: "boolean" },
   },
   parameters: {
-    docs: { description: { component: "A native input styled with the theme. The example adds an associated label and keeps its value synchronized with Controls." } },
+    docs: {
+      description: {
+        component:
+          "A native input styled with the theme. The example adds an associated label and keeps its value synchronized with Controls.",
+      },
+    },
   },
 } satisfies Meta<InputArgs>;
 

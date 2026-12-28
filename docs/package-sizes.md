@@ -21,15 +21,15 @@ library output can include module-path comments. Each CI invocation measures
 twice and requires identical reports/hashes, retaining both output sets. A
 pre-existing scratch path fails instead of deleting another process's files.
 
-| Case | Public imports | Measurement |
-| --- | --- | --- |
-| theme-aggregate | Theme root (all CSS) | CSS plus any emitted JS loader |
-| theme-modular | Tokens, global base, Button CSS | Selected CSS plus any emitted JS |
-| core-button-library / consumer | Button from core barrel | Library contribution / reachable peer-inclusive output |
-| core-interactive-library / consumer | Dialog, Tabs, Menu from core barrel | Library contribution / reachable peer-inclusive output |
-| theme-helper | initTheme, getThemeScript from ui-react/theme | React-free JavaScript |
-| select-library / consumer | MultiSelect from standalone adapter | Adapter contribution / reachable peer-inclusive output |
-| core-all-library | All runtime core exports | Full-barrel tree-shaking reference, also budgeted |
+| Case                                | Public imports                                | Measurement                                            |
+| ----------------------------------- | --------------------------------------------- | ------------------------------------------------------ |
+| theme-aggregate                     | Theme root (all CSS)                          | CSS plus any emitted JS loader                         |
+| theme-modular                       | Tokens, global base, Button CSS               | Selected CSS plus any emitted JS                       |
+| core-button-library / consumer      | Button from core barrel                       | Library contribution / reachable peer-inclusive output |
+| core-interactive-library / consumer | Dialog, Tabs, Menu from core barrel           | Library contribution / reachable peer-inclusive output |
+| theme-helper                        | initTheme, getThemeScript from ui-react/theme | React-free JavaScript                                  |
+| select-library / consumer           | MultiSelect from standalone adapter           | Adapter contribution / reachable peer-inclusive output |
+| core-all-library                    | All runtime core exports                      | Full-barrel tree-shaking reference, also budgeted      |
 
 **Library** cases exclude only React and React DOM (and their subpaths); the
 adapter additionally excludes react-select and its subpaths. All other
@@ -354,10 +354,10 @@ Measured locally with this measurement's Vite configuration, which reproduces
 the 118.2617 KB raw, 14.7070 KB gzip and 12.6982 KB Brotli that PR #169's
 collection run recorded for main:
 
-| Case | Main (raw / gzip / Brotli) | Change | Saving |
-| --- | --- | --- | --- |
+| Case            | Main (raw / gzip / Brotli)      | Change                          | Saving                  |
+| --------------- | ------------------------------- | ------------------------------- | ----------------------- |
 | theme-aggregate | 118.2617 / 14.7070 / 12.6982 KB | 115.1953 / 14.6670 / 12.6611 KB | 3.0664 KB / 41 B / 38 B |
-| theme-modular | 22.2998 / 3.0332 / 2.6289 KB | 21.3945 / 3.0264 / 2.6133 KB | 0.9053 KB / 7 B / 16 B |
+| theme-modular   | 22.2998 / 3.0332 / 2.6289 KB    | 21.3945 / 3.0264 / 2.6133 KB    | 0.9053 KB / 7 B / 16 B  |
 
 The aggregate raw limit returns to its value before PR #169, **117.9375 KB**,
 leaving 2.74 KB of headroom. The gzip and Brotli savings are

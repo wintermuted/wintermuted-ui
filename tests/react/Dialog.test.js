@@ -10,9 +10,21 @@ test("Dialog body attributes are opt-in and never change default semantics or le
   const body = dialog.querySelector(".wm-dialog-body");
   assert.equal(body.hasAttribute("role"), false);
   assert.equal(body.hasAttribute("tabindex"), false);
-  view.rerender(h(Dialog, { ...props, bodyProps: {
-    role: "region", tabIndex: 0, "aria-label": "Reading content", className: "reading-content",
-  } }, h("p", null, "Plain content")));
+  view.rerender(
+    h(
+      Dialog,
+      {
+        ...props,
+        bodyProps: {
+          role: "region",
+          tabIndex: 0,
+          "aria-label": "Reading content",
+          className: "reading-content",
+        },
+      },
+      h("p", null, "Plain content"),
+    ),
+  );
   assert.equal(screen.getByRole("region", { name: "Reading content" }), body);
   assert.equal(body.tabIndex, 0);
   assert.equal(body.className, "wm-dialog-body reading-content");
@@ -25,16 +37,32 @@ test("Dialog body attributes are opt-in and never change default semantics or le
 });
 
 test("Dialog's title bar adds no landmark, even outside sectioning content", () => {
-  render(h("footer", null, h(Dialog, { open: true, title: "Feature flags", onClose: () => {} }, h("p", null, "Flags"))));
+  render(
+    h(
+      "footer",
+      null,
+      h(Dialog, { open: true, title: "Feature flags", onClose: () => {} }, h("p", null, "Flags")),
+    ),
+  );
   const dialog = screen.getByRole("dialog", { name: "Feature flags" });
-  assert.deepEqual(screen.queryAllByRole("banner").filter(node => dialog.contains(node)), []);
+  assert.deepEqual(
+    screen.queryAllByRole("banner").filter((node) => dialog.contains(node)),
+    [],
+  );
   assert.equal(dialog.querySelector(".wm-dialog-header").tagName, "DIV");
 });
 
-test("Dialog wraps Tab focus around enabled visible controls", async t => {
-  render(h(Dialog, { open: true, title: "Settings", onClose: () => {} },
-    h("input", { "aria-label": "Name" }), h("button", null, "Save"),
-    h("button", { disabled: true }, "Disabled"), h("button", { style: { visibility: "hidden" } }, "Hidden")));
+test("Dialog wraps Tab focus around enabled visible controls", async (t) => {
+  render(
+    h(
+      Dialog,
+      { open: true, title: "Settings", onClose: () => {} },
+      h("input", { "aria-label": "Name" }),
+      h("button", null, "Save"),
+      h("button", { disabled: true }, "Disabled"),
+      h("button", { style: { visibility: "hidden" } }, "Hidden"),
+    ),
+  );
   const dialog = screen.getByRole("dialog", { name: "Settings" });
   const first = screen.getByRole("button", { name: "Close dialog" });
   const last = screen.getByRole("button", { name: "Save" });
@@ -52,9 +80,9 @@ test("Dialog wraps Tab focus around enabled visible controls", async t => {
   await act(async () => {});
 });
 
-test("Dialog respects cancelled Escape requests and distinguishes external from controlled closes", async t => {
+test("Dialog respects cancelled Escape requests and distinguishes external from controlled closes", async (t) => {
   const onClose = t.mock.fn();
-  const onCancel = t.mock.fn(event => event.preventDefault());
+  const onCancel = t.mock.fn((event) => event.preventDefault());
   const view = render(h(Dialog, { open: true, title: "Settings", onClose, onCancel }));
   const dialog = screen.getByRole("dialog", { name: "Settings" });
   fireEvent(dialog, new Event("cancel", { cancelable: true }));
@@ -72,9 +100,15 @@ test("Dialog respects cancelled Escape requests and distinguishes external from 
   assert.equal(onClose.mock.callCount(), 2);
 });
 
-test("Dialog lets a caller prevent its keyboard focus trap", t => {
-  const onKeyDown = t.mock.fn(event => event.preventDefault());
-  render(h(Dialog, { open: true, title: "Settings", onClose: () => {}, onKeyDown }, h("button", null, "Save")));
+test("Dialog lets a caller prevent its keyboard focus trap", (t) => {
+  const onKeyDown = t.mock.fn((event) => event.preventDefault());
+  render(
+    h(
+      Dialog,
+      { open: true, title: "Settings", onClose: () => {}, onKeyDown },
+      h("button", null, "Save"),
+    ),
+  );
   const last = screen.getByRole("button", { name: "Save" });
   last.focus();
   fireEvent.keyDown(last, { key: "Tab" });
@@ -82,12 +116,17 @@ test("Dialog lets a caller prevent its keyboard focus trap", t => {
   assert.equal(document.activeElement, last);
 });
 
-test("Dialog ignores nested native cancel and close events", async t => {
+test("Dialog ignores nested native cancel and close events", async (t) => {
   const parentClose = t.mock.fn();
   const parentCancel = t.mock.fn();
   const childClose = t.mock.fn();
-  render(h(Dialog, { open: true, title: "Parent", onClose: parentClose, onCancel: parentCancel },
-    h(Dialog, { open: true, title: "Child", onClose: childClose })));
+  render(
+    h(
+      Dialog,
+      { open: true, title: "Parent", onClose: parentClose, onCancel: parentCancel },
+      h(Dialog, { open: true, title: "Child", onClose: childClose }),
+    ),
+  );
   const child = screen.getByRole("dialog", { name: "Child" });
   fireEvent(child, new Event("cancel", { cancelable: true }));
   assert.equal(childClose.mock.callCount(), 1);
@@ -99,15 +138,26 @@ test("Dialog ignores nested native cancel and close events", async t => {
   assert.equal(screen.getByRole("dialog", { name: "Parent" }).open, true);
 });
 
-test("Dialog composes a named custom close action while preserving focus wrapping and restoration", async t => {
+test("Dialog composes a named custom close action while preserving focus wrapping and restoration", async (t) => {
   const onClose = t.mock.fn();
   const dialogProps = {
-    open: false, title: h("span", null, "Preferences"), titleId: "preferences-heading", onClose,
-    closeAction: h("button", { type: "button", "aria-label": "Dismiss preferences", onClick: onClose }, "X"),
+    open: false,
+    title: h("span", null, "Preferences"),
+    titleId: "preferences-heading",
+    onClose,
+    closeAction: h(
+      "button",
+      { type: "button", "aria-label": "Dismiss preferences", onClick: onClose },
+      "X",
+    ),
   };
   function Example() {
-    return h("div", null, h("button", null, "Open preferences"),
-      h(Dialog, dialogProps, h("button", null, "Save preferences")));
+    return h(
+      "div",
+      null,
+      h("button", null, "Open preferences"),
+      h(Dialog, dialogProps, h("button", null, "Save preferences")),
+    );
   }
   const view = render(h(Example));
   const trigger = screen.getByRole("button", { name: "Open preferences" });
@@ -139,9 +189,15 @@ test("Dialog composes a named custom close action while preserving focus wrappin
   assert.equal(document.activeElement, trigger);
 });
 
-test("Dialog allows omitting its close action without removing the heading or Escape handling", t => {
+test("Dialog allows omitting its close action without removing the heading or Escape handling", (t) => {
   const onClose = t.mock.fn();
-  render(h(Dialog, { open: true, title: "Confirmation", closeAction: null, onClose }, "Review the changes."));
+  render(
+    h(
+      Dialog,
+      { open: true, title: "Confirmation", closeAction: null, onClose },
+      "Review the changes.",
+    ),
+  );
   const dialog = screen.getByRole("dialog", { name: "Confirmation" });
   assert.equal(screen.queryByRole("button"), null);
   assert.ok(screen.getByRole("heading", { name: "Confirmation" }).id);

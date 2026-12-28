@@ -6,7 +6,7 @@ function fixture(errors = [], port = 0) {
   const warnings = [];
   let attempts = 0;
   const server = {
-    config: { server: { port }, logger: { warn: message => warnings.push(message) } },
+    config: { server: { port }, logger: { warn: (message) => warnings.push(message) } },
     async listen() {
       const error = errors[attempts++];
       if (error) throw error;
@@ -19,7 +19,8 @@ function fixture(errors = [], port = 0) {
 test("ephemeral Vite startup retries address collisions and returns the listening server", async () => {
   for (const collisions of [0, 1, 2]) {
     const { server, warnings, attempts } = fixture(
-      Array.from({ length: collisions }, () => new Error("Port 44179 is already in use")));
+      Array.from({ length: collisions }, () => new Error("Port 44179 is already in use")),
+    );
     assert.equal(await listenTestServer(server), server);
     assert.equal(attempts(), collisions + 1);
     assert.equal(warnings.length, collisions);
@@ -30,7 +31,7 @@ test("ephemeral Vite startup retries address collisions and returns the listenin
 test("persistent collisions fail after three startup attempts", async () => {
   const error = new Error("Port 44179 is already in use");
   const { server, warnings, attempts } = fixture([error, error, error]);
-  await assert.rejects(listenTestServer(server), failure => failure === error);
+  await assert.rejects(listenTestServer(server), (failure) => failure === error);
   assert.equal(attempts(), 3);
   assert.equal(warnings.length, 2);
 });
@@ -44,36 +45,44 @@ test("fixed ports and unrelated startup errors fail immediately without retrying
     [0, "Startup rejected without an Error"],
   ]) {
     const { server, warnings, attempts } = fixture([error], port);
-    await assert.rejects(listenTestServer(server), failure => failure === error);
+    await assert.rejects(listenTestServer(server), (failure) => failure === error);
     assert.equal(attempts(), 1);
     assert.deepEqual(warnings, []);
   }
 });
 
-test("a real Vite server remains usable after losing its probed port", { timeout: 30000 }, async t => {
-  const { createServer } = await import("vite");
-  const server = await createServer({
-    configFile: false,
-    logLevel: "silent",
-    server: { host: "127.0.0.1", port: 0, watch: null, hmr: false },
-    optimizeDeps: { noDiscovery: true, include: [] },
-    plugins: [{
-      name: "test-health",
-      configureServer(instance) {
-        instance.middlewares.use("/health", (_request, response) => response.end("ready"));
-      },
-    }],
-  });
-  t.after(() => server.close());
-  const http = server.httpServer;
-  const listen = http.listen;
-  http.listen = function () {
-    this.listen = listen;
-    queueMicrotask(() => this.emit("error", Object.assign(new Error("Port was claimed"), { code: "EADDRINUSE" })));
-    return this;
-  };
-  assert.equal(await listenTestServer(server), server);
-  const response = await fetch(`http://127.0.0.1:${http.address().port}/health`);
-  assert.equal(response.status, 200);
-  assert.equal(await response.text(), "ready");
-});
+test(
+  "a real Vite server remains usable after losing its probed port",
+  { timeout: 30000 },
+  async (t) => {
+    const { createServer } = await import("vite");
+    const server = await createServer({
+      configFile: false,
+      logLevel: "silent",
+      server: { host: "127.0.0.1", port: 0, watch: null, hmr: false },
+      optimizeDeps: { noDiscovery: true, include: [] },
+      plugins: [
+        {
+          name: "test-health",
+          configureServer(instance) {
+            instance.middlewares.use("/health", (_request, response) => response.end("ready"));
+          },
+        },
+      ],
+    });
+    t.after(() => server.close());
+    const http = server.httpServer;
+    const listen = http.listen;
+    http.listen = function () {
+      this.listen = listen;
+      queueMicrotask(() =>
+        this.emit("error", Object.assign(new Error("Port was claimed"), { code: "EADDRINUSE" })),
+      );
+      return this;
+    };
+    assert.equal(await listenTestServer(server), server);
+    const response = await fetch(`http://127.0.0.1:${http.address().port}/health`);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), "ready");
+  },
+);

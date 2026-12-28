@@ -6,11 +6,15 @@ import { enhanceIcons } from "../packages/ui-lucide/src/index.ts";
 
 const dom = new JSDOM("<!doctype html><main></main><aside><i data-lucide='moon'></i></aside>");
 globalThis.document = dom.window.document;
-after(() => { delete globalThis.document; dom.window.close(); });
+after(() => {
+  delete globalThis.document;
+  dom.window.close();
+});
 
 test("Lucide scopes rendering and preserves attributes and accessible names", () => {
   const root = document.querySelector("main");
-  root.innerHTML = '<i data-lucide="sun" class="custom" width="16" stroke-width="1" aria-label="Day"></i>';
+  root.innerHTML =
+    '<i data-lucide="sun" class="custom" width="16" stroke-width="1" aria-label="Day"></i>';
   const [svg] = enhanceIcons(root, { Sun });
   assert.equal(svg.tagName, "svg");
   assert.equal(svg.getAttribute("width"), "16");

@@ -6,48 +6,64 @@
   <body>
     <!-- site:docs-open -->
 
-      <main class="docs-main">
-        <header class="page-header wm-card card">
-          <span class="page-kicker">Components</span>
-          <h1 class="page-title">Mermaid Diagrams</h1>
-          <p class="page-lead">
-            Mermaid lets you author architecture diagrams as text in docs. Use it when you want
-            a high-level visual map before code demos.
-          </p>
-          <p>
-            Official docs:
-            <a href="https://mermaid.js.org/intro/" target="_blank" rel="noopener">Intro</a>,
-            <a href="https://mermaid.js.org/intro/getting-started.html" target="_blank" rel="noopener">Getting Started</a>,
-            <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener">Flowchart Syntax</a>,
-            <a href="https://mermaid.js.org/syntax/" target="_blank" rel="noopener">All Syntax</a>.
-          </p>
-          <p class="component-source">
-            Source file:
-            <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/src/pages/data/mermaid.html">showcase/src/pages/data/mermaid.html</a>
-          </p>
-        </header>
-
-        <h2>When To Use Mermaid</h2>
-        <ul class="token-list">
-          <li>Show overall structure before implementation details.</li>
-          <li>Communicate layout regions, data flow, or lifecycle at a glance.</li>
-          <li>Keep diagrams versionable in plain text inside docs pages.</li>
-        </ul>
-        <hr>
-
-        <h2>Setup</h2>
-        <p>
-          Install <code>@wintermuted/ui-mermaid</code> and its Mermaid peer, or copy
-          the package's self-contained <code>standalone/global.js</code>.
-          Rendering is explicit and defaults to strict security, not loose mode.
-          For bundlers, deployment options, and advanced configuration, see
-          <a href="https://mermaid.js.org/config/usage.html" target="_blank" rel="noopener">Usage</a>
-          and
-          <a href="https://mermaid.js.org/config/setup/mermaid/interfaces/MermaidConfig.html" target="_blank" rel="noopener">MermaidConfig reference</a>.
+    <main class="docs-main">
+      <header class="page-header wm-card card">
+        <span class="page-kicker">Components</span>
+        <h1 class="page-title">Mermaid Diagrams</h1>
+        <p class="page-lead">
+          Mermaid lets you author architecture diagrams as text in docs. Use it when you want a
+          high-level visual map before code demos.
         </p>
-        <div class="code-sample" data-lang="html">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="HTML code sample"><code class="language-html">&lt;script src="./assets/ui-mermaid/standalone/global.js"&gt;&lt;/script&gt;
+        <p>
+          Official docs:
+          <a href="https://mermaid.js.org/intro/" target="_blank" rel="noopener">Intro</a>,
+          <a href="https://mermaid.js.org/intro/getting-started.html" target="_blank" rel="noopener"
+            >Getting Started</a
+          >,
+          <a href="https://mermaid.js.org/syntax/flowchart.html" target="_blank" rel="noopener"
+            >Flowchart Syntax</a
+          >, <a href="https://mermaid.js.org/syntax/" target="_blank" rel="noopener">All Syntax</a>.
+        </p>
+        <p class="component-source">
+          Source file:
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/showcase/src/pages/data/mermaid.html"
+            >showcase/src/pages/data/mermaid.html</a
+          >
+        </p>
+      </header>
+
+      <h2>When To Use Mermaid</h2>
+      <ul class="token-list">
+        <li>Show overall structure before implementation details.</li>
+        <li>Communicate layout regions, data flow, or lifecycle at a glance.</li>
+        <li>Keep diagrams versionable in plain text inside docs pages.</li>
+      </ul>
+      <hr />
+
+      <h2>Setup</h2>
+      <p>
+        Install <code>@wintermuted/ui-mermaid</code> and its Mermaid peer, or copy the package's
+        self-contained <code>standalone/global.js</code>. Rendering is explicit and defaults to
+        strict security, not loose mode. For bundlers, deployment options, and advanced
+        configuration, see
+        <a href="https://mermaid.js.org/config/usage.html" target="_blank" rel="noopener">Usage</a>
+        and
+        <a
+          href="https://mermaid.js.org/config/setup/mermaid/interfaces/MermaidConfig.html"
+          target="_blank"
+          rel="noopener"
+          >MermaidConfig reference</a
+        >.
+      </p>
+      <div class="code-sample" data-lang="html">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML code sample"
+        ><code class="language-html">&lt;script src="./assets/ui-mermaid/standalone/global.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   const renderer = WintermutedMermaid.createMermaidRenderer();
   renderer.render(document.querySelector(".mermaid")).catch(error =&gt; {
@@ -55,64 +71,81 @@
   });
 &lt;/script&gt;
 &lt;!-- npm: import { createMermaidRenderer } from "@wintermuted/ui-mermaid"; --&gt;</code></pre>
-        </div>
-        <hr>
+      </div>
+      <hr />
 
-        <h2>Basic Flow Diagram</h2>
-        <p>Write diagram text in a <code>.mermaid</code> block; Mermaid renders it into an SVG. Start it with
-          <code>accTitle</code> and an <code>accDescr</code> that says what the arrows show, so screen readers get the
-          relationships rather than a list of box labels.</p>
-        <div class="wm-card card" style="padding: 0.85rem 1rem;">
-          <div class="mermaid">flowchart LR
+      <h2>Basic Flow Diagram</h2>
+      <p>
+        Write diagram text in a <code>.mermaid</code> block; Mermaid renders it into an SVG. Start
+        it with <code>accTitle</code> and an <code>accDescr</code> that says what the arrows show,
+        so screen readers get the relationships rather than a list of box labels.
+      </p>
+      <div class="wm-card card" style="padding: 0.85rem 1rem">
+        <!-- prettier-ignore -->
+        <div class="mermaid">flowchart LR
   accTitle: From design tokens to the consumer app
   accDescr: Design tokens feed components, which feed the showcase docs, which feed the consumer app.
   A[Design Tokens] --> B[Components]
   B --> C[Showcase Docs]
   C --> D[Consumer App]</div>
-        </div>
-        <div class="code-sample" data-lang="mermaid">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Mermaid code sample"><code class="language-text">flowchart LR
+      </div>
+      <div class="code-sample" data-lang="mermaid">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="Mermaid code sample"
+        ><code class="language-text">flowchart LR
   accTitle: From design tokens to the consumer app
   accDescr: Design tokens feed components, which feed the showcase docs, which feed the consumer app.
   A[Design Tokens] --> B[Components]
   B --> C[Showcase Docs]
   C --> D[Consumer App]</code></pre>
-        </div>
-        <hr>
+      </div>
+      <hr />
 
-        <h2>Layout Architecture Example</h2>
-        <p>Use Mermaid to describe high-level regions before inset demos.</p>
-        <div class="wm-card card" style="padding: 0.85rem 1rem;">
-          <div class="mermaid">flowchart TB
+      <h2>Layout Architecture Example</h2>
+      <p>Use Mermaid to describe high-level regions before inset demos.</p>
+      <div class="wm-card card" style="padding: 0.85rem 1rem">
+        <!-- prettier-ignore -->
+        <div class="mermaid">flowchart TB
   accTitle: Page layout regions
   accDescr: The topbar sits above the page frame, which holds the sidebar, the main content and the outline rail.
   A[Topbar] --> B[Page Frame]
   B --> C[Sidebar]
   B --> D[Main Content]
   B --> E[Outline Rail]</div>
-        </div>
-        <div class="code-sample" data-lang="mermaid">
-          <button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Mermaid code sample"><code class="language-text">flowchart TB
+      </div>
+      <div class="code-sample" data-lang="mermaid">
+        <button class="code-copy-btn" type="button" data-copy>Copy</button>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="Mermaid code sample"
+        ><code class="language-text">flowchart TB
   accTitle: Page layout regions
   accDescr: The topbar sits above the page frame, which holds the sidebar, the main content and the outline rail.
   A[Topbar] --> B[Page Frame]
   B --> C[Sidebar]
   B --> D[Main Content]
   B --> E[Outline Rail]</code></pre>
-        </div>
-        <hr>
+      </div>
+      <hr />
 
-        <h2>Recommended Pattern In Docs</h2>
-        <ol class="wm-list" style="margin: 0.75rem 0;">
-          <li>Title the section as "Architecture".</li>
-          <li>Place Mermaid diagram first for context.</li>
-          <li>Give every diagram an <code>accTitle</code> and an <code>accDescr</code> that describes the flow.</li>
-          <li>Follow with concise explanation and a live inset component demo.</li>
-          <li>Optionally link to a full-page mock for complete context.</li>
-        </ol>
-      </main>
+      <h2>Recommended Pattern In Docs</h2>
+      <ol class="wm-list" style="margin: 0.75rem 0">
+        <li>Title the section as "Architecture".</li>
+        <li>Place Mermaid diagram first for context.</li>
+        <li>
+          Give every diagram an <code>accTitle</code> and an <code>accDescr</code> that describes
+          the flow.
+        </li>
+        <li>Follow with concise explanation and a live inset component demo.</li>
+        <li>Optionally link to a full-page mock for complete context.</li>
+      </ol>
+    </main>
     <!-- site:docs-close -->
 
     <!-- site:vendors -->

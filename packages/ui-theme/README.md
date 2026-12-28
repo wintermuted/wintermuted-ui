@@ -198,7 +198,12 @@ border and corner radius, retaining its language header and copy-button styles.
   </div>
   <div class="wm-code-preview-source">
     <div class="code-sample" data-lang="html">
-      <pre class="code-block" tabindex="0" role="region" aria-label="Link source"><code>&lt;a class="wm-btn wm-btn-primary" href="/start"&gt;Start a project&lt;/a&gt;</code></pre>
+      <pre
+        class="code-block"
+        tabindex="0"
+        role="region"
+        aria-label="Link source"
+      ><code>&lt;a class="wm-btn wm-btn-primary" href="/start"&gt;Start a project&lt;/a&gt;</code></pre>
     </div>
   </div>
 </div>
@@ -226,15 +231,47 @@ base resets are optional.
 ```html
 <div class="wm-tabs wm-tabs-grid">
   <div class="wm-tab-bar" role="tablist" aria-label="Component examples">
-    <button class="wm-tab-btn wm-tab-btn-active" type="button" role="tab"
-      id="choice-buttons" aria-controls="example-buttons" aria-selected="true">Buttons</button>
-    <button class="wm-tab-btn" type="button" role="tab"
-      id="choice-fields" aria-controls="example-fields" aria-selected="false" tabindex="-1">Fields</button>
+    <button
+      class="wm-tab-btn wm-tab-btn-active"
+      type="button"
+      role="tab"
+      id="choice-buttons"
+      aria-controls="example-buttons"
+      aria-selected="true"
+    >
+      Buttons
+    </button>
+    <button
+      class="wm-tab-btn"
+      type="button"
+      role="tab"
+      id="choice-fields"
+      aria-controls="example-fields"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Fields
+    </button>
   </div>
-  <div class="wm-tab-panel" id="example-buttons" role="tabpanel"
-    aria-labelledby="choice-buttons" tabindex="0">Button examples</div>
-  <div class="wm-tab-panel" id="example-fields" role="tabpanel"
-    aria-labelledby="choice-fields" tabindex="0" hidden>Field examples</div>
+  <div
+    class="wm-tab-panel"
+    id="example-buttons"
+    role="tabpanel"
+    aria-labelledby="choice-buttons"
+    tabindex="0"
+  >
+    Button examples
+  </div>
+  <div
+    class="wm-tab-panel"
+    id="example-fields"
+    role="tabpanel"
+    aria-labelledby="choice-fields"
+    tabindex="0"
+    hidden
+  >
+    Field examples
+  </div>
 </div>
 ```
 
@@ -341,13 +378,13 @@ CSS remains the source of truth; these files do not change runtime styling or
 load JavaScript. The following public paths are available under
 `@wintermuted/ui-theme/`:
 
-| Export | Contents |
-| --- | --- |
-| `tokens/light.tokens.json` | Complete `:root` snapshot |
-| `tokens/dark.tokens.json` | Complete snapshot with dark overrides applied |
-| `tokens/density-compact.tokens.json` | Compact density declarations only |
-| `tokens/density-comfortable.tokens.json` | Comfortable density declarations only |
-| `tokens/density-default.tokens.json` | Default density declarations and CSS reset metadata |
+| Export                                   | Contents                                            |
+| ---------------------------------------- | --------------------------------------------------- |
+| `tokens/light.tokens.json`               | Complete `:root` snapshot                           |
+| `tokens/dark.tokens.json`                | Complete snapshot with dark overrides applied       |
+| `tokens/density-compact.tokens.json`     | Compact density declarations only                   |
+| `tokens/density-comfortable.tokens.json` | Comfortable density declarations only               |
+| `tokens/density-default.tokens.json`     | Default density declarations and CSS reset metadata |
 
 Open the JSON files from an installed package's `tokens` directory, or from
 `packages/ui-theme/tokens` in a source checkout, in a DTCG-compatible tool or
@@ -443,7 +480,9 @@ chevrons, indented sublinks, connector lines and subsection labels:
       <ul class="wm-side-nav-sublist" id="experience-links">
         <li class="wm-side-nav-subgroup-label">Recent roles</li>
         <li class="wm-side-nav-subitem">
-          <a class="wm-side-nav-sublink" href="#current-role" aria-current="location">Current role</a>
+          <a class="wm-side-nav-sublink" href="#current-role" aria-current="location"
+            >Current role</a
+          >
         </li>
       </ul>
     </li>
@@ -491,15 +530,23 @@ text names it, it opens with Enter, Space or a click, and the tile shows its foc
 outline. Only tiles with a trigger show a pointer cursor.
 
 ```html
-<dialog class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
-        aria-labelledby="preview-title">
+<dialog
+  class="wm-gallery-lightbox-overlay wm-gallery-lightbox-viewer"
+  aria-labelledby="preview-title"
+>
   <header class="wm-gallery-lightbox-header">
     <h2 class="wm-gallery-lightbox-title" id="preview-title">Architecture</h2>
     <span class="wm-gallery-lightbox-meta">2026</span>
   </header>
-  <button class="wm-gallery-lightbox-close" type="button" aria-label="Close preview">&times;</button>
-  <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-prev"
-          type="button" aria-label="Previous media" disabled>
+  <button class="wm-gallery-lightbox-close" type="button" aria-label="Close preview">
+    &times;
+  </button>
+  <button
+    class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-prev"
+    type="button"
+    aria-label="Previous media"
+    disabled
+  >
     <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
   </button>
   <div class="wm-gallery-lightbox-content">
@@ -510,8 +557,11 @@ outline. Only tiles with a trigger show a pointer cursor.
       </svg>
     </div>
   </div>
-  <button class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-next"
-          type="button" aria-label="Next media">
+  <button
+    class="wm-gallery-lightbox-nav wm-gallery-lightbox-nav-next"
+    type="button"
+    aria-label="Next media"
+  >
     <span class="wm-gallery-lightbox-nav-icon" aria-hidden="true"></span>
   </button>
   <div class="wm-gallery-lightbox-status" aria-live="polite" aria-atomic="true">
@@ -584,7 +634,7 @@ inheritance; unknown values do not reset an ancestor's preset.
 ```html
 <section data-density="compact" aria-label="Desktop workspace">
   <label for="project-name">Project name</label>
-  <input id="project-name" class="wm-input">
+  <input id="project-name" class="wm-input" />
   <button class="wm-btn">Save project</button>
   <div data-density="comfortable">
     <button class="wm-btn">Touch-friendly action</button>
@@ -593,18 +643,18 @@ inheritance; unknown values do not reset an ancestor's preset.
 </section>
 ```
 
-| Token | Compact | Comfortable | Unselected/default |
-| --- | --- | --- | --- |
-| `--wm-control-height` | 2.25rem | 3rem | 2.75rem |
-| `--wm-control-padding-block` | 0.25rem | 0.625rem | Component fallback |
-| `--wm-control-padding-inline` | 0.5rem | 1rem | Component fallback |
-| `--wm-button-padding-block` | 0.35rem | 0.85rem | 0.7rem |
-| `--wm-button-padding-inline` | 0.75rem | 1.25rem | 1rem |
-| `--wm-table-cell-padding-block` | 0.5rem | 1rem | `--wm-space-3` |
-| `--wm-table-cell-padding-inline` | 0.75rem | 1.25rem | `--wm-space-4` |
-| `--wm-menu-item-height` | 2rem | 2.75rem | Component fallback |
-| `--wm-menu-padding` | 0.25rem | 0.5rem | `--wm-space-1` |
-| `--wm-density-gap` | 0.25rem | 0.75rem | Component fallback |
+| Token                            | Compact | Comfortable | Unselected/default |
+| -------------------------------- | ------- | ----------- | ------------------ |
+| `--wm-control-height`            | 2.25rem | 3rem        | 2.75rem            |
+| `--wm-control-padding-block`     | 0.25rem | 0.625rem    | Component fallback |
+| `--wm-control-padding-inline`    | 0.5rem  | 1rem        | Component fallback |
+| `--wm-button-padding-block`      | 0.35rem | 0.85rem     | 0.7rem             |
+| `--wm-button-padding-inline`     | 0.75rem | 1.25rem     | 1rem               |
+| `--wm-table-cell-padding-block`  | 0.5rem  | 1rem        | `--wm-space-3`     |
+| `--wm-table-cell-padding-inline` | 0.75rem | 1.25rem     | `--wm-space-4`     |
+| `--wm-menu-item-height`          | 2rem    | 2.75rem     | Component fallback |
+| `--wm-menu-padding`              | 0.25rem | 0.5rem      | `--wm-space-1`     |
+| `--wm-density-gap`               | 0.25rem | 0.75rem     | Component fallback |
 
 Covered styles are standard buttons (including `.btn` aliases), `.wm-input`,
 `.wm-select`, `.wm-field`, `.wm-table` cells and sort actions, `.wm-menu-items`

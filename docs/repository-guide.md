@@ -51,9 +51,9 @@ cases, compressed transfer sizes, and reviewed finite headroom.
 
 Private workspaces are not published to npm:
 
-| Workspace | Nx project | Purpose |
-| --- | --- | --- |
-| `packages/showcase` | `showcase` | Private, versioned static documentation and React examples powered by Vite |
+| Workspace            | Nx project  | Purpose                                                                        |
+| -------------------- | ----------- | ------------------------------------------------------------------------------ |
+| `packages/showcase`  | `showcase`  | Private, versioned static documentation and React examples powered by Vite     |
 | `packages/storybook` | `storybook` | Private React component playground and interactive documentation; not released |
 
 ## Setup
@@ -106,11 +106,11 @@ and failure recovery before choosing an integration.
 Icons, highlighting and diagrams are optional. Neither the CSS theme nor core
 `ui-react` installs or re-exports these integrations.
 
-| Need | React-owned rendering and cleanup | Explicit DOM/JavaScript API, without React |
-| --- | --- | --- |
-| Icons | [`ui-react-lucide`: `LucideIcon`](../packages/ui-react-lucide/README.md) | [`ui-lucide`: `enhanceIcons`](../packages/ui-lucide/README.md) |
-| Code highlighting | [`ui-react-prism`: `PrismCodeBlock`](../packages/ui-react-prism/README.md) | [`ui-prism`: `initPrism`](../packages/ui-prism/README.md) |
-| Diagrams | [`ui-react-mermaid`: `MermaidDiagram`](../packages/ui-react-mermaid/README.md) | [`ui-mermaid`: `createMermaidRenderer`](../packages/ui-mermaid/README.md) |
+| Need              | React-owned rendering and cleanup                                              | Explicit DOM/JavaScript API, without React                                |
+| ----------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Icons             | [`ui-react-lucide`: `LucideIcon`](../packages/ui-react-lucide/README.md)       | [`ui-lucide`: `enhanceIcons`](../packages/ui-lucide/README.md)            |
+| Code highlighting | [`ui-react-prism`: `PrismCodeBlock`](../packages/ui-react-prism/README.md)     | [`ui-prism`: `initPrism`](../packages/ui-prism/README.md)                 |
+| Diagrams          | [`ui-react-mermaid`: `MermaidDiagram`](../packages/ui-react-mermaid/README.md) | [`ui-mermaid`: `createMermaidRenderer`](../packages/ui-mermaid/README.md) |
 
 All package names above use the `@wintermuted/` scope. Use the React components
 inside React trees; they manage updates and cleanup. Use the framework-neutral
@@ -121,10 +121,10 @@ Do not let both APIs modify the same DOM subtree.
 
 For each optional React integration, choose one entry:
 
-| Entry | Install | Prefer when |
-| --- | --- | --- |
-| Package root, such as `@wintermuted/ui-react-lucide` | The component plus its documented adapter/vendor peers | Sharing dependencies or tree-shaking selected Lucide icons. |
-| `/bundled`, such as `@wintermuted/ui-react-lucide/bundled` | The component; no separate adapter/vendor install | You want a prebuilt vendor-inclusive module. Bundled Lucide includes the full catalog. |
+| Entry                                                      | Install                                                | Prefer when                                                                            |
+| ---------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Package root, such as `@wintermuted/ui-react-lucide`       | The component plus its documented adapter/vendor peers | Sharing dependencies or tree-shaking selected Lucide icons.                            |
+| `/bundled`, such as `@wintermuted/ui-react-lucide/bundled` | The component; no separate adapter/vendor install      | You want a prebuilt vendor-inclusive module. Bundled Lucide includes the full catalog. |
 
 **External does not mean excluded from your application's final bundle.** The
 default entry leaves dependencies for your application bundler to resolve,
@@ -225,9 +225,10 @@ that pull request's older CI run; a run on `main` is never cancelled once it sta
 The root `package.json` defines the standard `lint`, `format:check`, `typecheck`,
 `test` and `build` scripts, and CI runs all five. `format:check` runs
 [oxfmt](https://oxc.rs/docs/guide/usage/formatter); `npm run format` writes its
-fixes. Files listed under "Not formatted yet" in `.oxfmtrc.json` predate it, and
-every other file, including new ones, is checked. oxfmt writes LF line endings, so
-check from a checkout with LF endings.
+fixes. It checks every file except the generated files, lint fixtures and corpo
+copies that `.oxfmtrc.json` ignores. Put `<!-- prettier-ignore -->` before an HTML
+element whose text must keep its line breaks, such as a Mermaid diagram's source.
+oxfmt writes LF line endings, so check from a checkout with LF endings.
 
 Behavioral and package checks are available locally:
 
@@ -279,14 +280,14 @@ records the standard's adoption. Any failing layer fails CI. The
 checks cover, the last manual check, and the known limitations, one for each
 open barrier issue.
 
-| Layer | What CI checks | Where | Workflow |
-| --- | --- | --- | --- |
-| Static JSX lint | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility) | Lint: `npm run test:lint-a11y`, `npm run lint:a11y` |
-| Storybook | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks) | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan | React package compatibility: `npm run test:storybook` |
-| Showcase pages | An axe scan of every page registered in `packages/showcase/src/site.config.mjs`, in light and dark themes at 1280 px, against the built site; plus axe scans of selected pages and sections across viewports and, for overlays, Chromium, Firefox and WebKit | `browser-tests/every-page/axe.test.js` runs the full scan; the others are `browser-tests/*.test.js`. Both use `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:showcase-axe`, `npm run test:browser` |
-| Showcase palettes | An axe scan of each Theme menu palette other than the default, in light and dark themes at 1280 px, on the built home, code block, tables, forms and feedback pages; plus a contrast check of every palette's text, accent, status and slider-value colors on its surfaces | `browser-tests/every-page/palettes.test.js` and `tests/showcase-palette-contrast.test.js` | React package compatibility: `npm run test:showcase-palettes`; Test: `npm test` |
-| Behavior | Accessible names, keyboard behavior and native state in source tests for each React component | `tests/react/*.test.js` | React package compatibility |
-| Visual | Reviewed screenshot baselines of selected stories | `packages/storybook/visual` | React package compatibility: `npm run test:visual` |
+| Layer             | What CI checks                                                                                                                                                                                                                                                             | Where                                                                                                                                        | Workflow                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Static JSX lint   | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook                                                                                                                              | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility)                                       | Lint: `npm run test:lint-a11y`, `npm run lint:a11y`                              |
+| Storybook         | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks)         | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan                                                                        | React package compatibility: `npm run test:storybook`                            |
+| Showcase pages    | An axe scan of every page registered in `packages/showcase/src/site.config.mjs`, in light and dark themes at 1280 px, against the built site; plus axe scans of selected pages and sections across viewports and, for overlays, Chromium, Firefox and WebKit               | `browser-tests/every-page/axe.test.js` runs the full scan; the others are `browser-tests/*.test.js`. Both use `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:showcase-axe`, `npm run test:browser` |
+| Showcase palettes | An axe scan of each Theme menu palette other than the default, in light and dark themes at 1280 px, on the built home, code block, tables, forms and feedback pages; plus a contrast check of every palette's text, accent, status and slider-value colors on its surfaces | `browser-tests/every-page/palettes.test.js` and `tests/showcase-palette-contrast.test.js`                                                    | React package compatibility: `npm run test:showcase-palettes`; Test: `npm test`  |
+| Behavior          | Accessible names, keyboard behavior and native state in source tests for each React component                                                                                                                                                                              | `tests/react/*.test.js`                                                                                                                      | React package compatibility                                                      |
+| Visual            | Reviewed screenshot baselines of selected stories                                                                                                                                                                                                                          | `packages/storybook/visual`                                                                                                                  | React package compatibility: `npm run test:visual`                               |
 
 Every axe scan selects the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
 `wcag22aa`, and explicitly enables `target-size` (2.5.8), which axe-core 4.14.1
@@ -381,11 +382,11 @@ than editing it. `.oxlintrc.json` keeps this repository's wrapper mappings and
 Oxlint's default correctness category is off so unrelated lint behavior does not
 change:
 
-| Area | Rules (all prefixed `jsx-a11y/`) |
-| --- | --- |
-| Names and semantics | `alt-text`, `anchor-has-content`, `anchor-is-valid`, `control-has-associated-label`, `heading-has-content`, `html-has-lang`, `iframe-has-title`, `img-redundant-alt`, `label-has-associated-control`, `lang`, `scope` |
-| ARIA | `aria-activedescendant-has-tabindex`, `aria-props`, `aria-proptypes`, `aria-role`, `aria-unsupported-elements`, `no-aria-hidden-on-focusable`, `role-has-required-aria-props`, `role-supports-aria-props` |
-| Interaction and media | `autocomplete-valid`, `click-events-have-key-events`, `interactive-supports-focus`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-distracting-elements`, `tabindex-no-positive` |
+| Area                  | Rules (all prefixed `jsx-a11y/`)                                                                                                                                                                                      |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Names and semantics   | `alt-text`, `anchor-has-content`, `anchor-is-valid`, `control-has-associated-label`, `heading-has-content`, `html-has-lang`, `iframe-has-title`, `img-redundant-alt`, `label-has-associated-control`, `lang`, `scope` |
+| ARIA                  | `aria-activedescendant-has-tabindex`, `aria-props`, `aria-proptypes`, `aria-role`, `aria-unsupported-elements`, `no-aria-hidden-on-focusable`, `role-has-required-aria-props`, `role-supports-aria-props`             |
+| Interaction and media | `autocomplete-valid`, `click-events-have-key-events`, `interactive-supports-focus`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-distracting-elements`, `tabindex-no-positive`           |
 
 `.oxlintrc.json` also extends `.oxlintrc.jsdoc.json`, which applies the
 [JSDoc standard](https://github.com/wintermuted/corpo/blob/main/jsdoc/STANDARD.md)'s
@@ -456,10 +457,10 @@ run in CI, from unchanged copies of the shared files in corpo's `i18n/` folder:
 `.oxlintrc.i18n.json`, `tools/i18n-plugin.mjs` and `.stylelintrc.i18n.json`. To
 change a rule, copy the updated corpo files rather than editing them.
 
-| Check | Flags | Runs on |
-| --- | --- | --- |
-| `react/jsx-no-literals` | Text written in JSX, and string values of user-facing attributes such as `aria-label`, `title` and `placeholder` | Every package, through `npm run lint:jsdoc` and the `lint:a11y` Nx targets |
-| `wintermuted-i18n/active-locale` | `toLocaleString()`, `toLocaleDateString()`, `toLocaleTimeString()` and `Intl` formatters with no locale, `undefined` or `[]`, or a hard-coded `en-US` or `en` | The same |
+| Check                                                                                   | Flags                                                                                                                                                                                                                                                         | Runs on                                                                                        |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `react/jsx-no-literals`                                                                 | Text written in JSX, and string values of user-facing attributes such as `aria-label`, `title` and `placeholder`                                                                                                                                              | Every package, through `npm run lint:jsdoc` and the `lint:a11y` Nx targets                     |
+| `wintermuted-i18n/active-locale`                                                        | `toLocaleString()`, `toLocaleDateString()`, `toLocaleTimeString()` and `Intl` formatters with no locale, `undefined` or `[]`, or a hard-coded `en-US` or `en`                                                                                                 | The same                                                                                       |
 | Stylelint's `property-disallowed-list` and `declaration-property-value-disallowed-list` | Physical properties such as `margin-left` and `right`; `left` and `right` values of `float`, `text-align` and `justify-*`; `left` and `right` positions and gradients; and four-value shorthands and `border-radius` values whose left and right sides differ | Every stylesheet, through `npm run lint:logical-css`, and theme CSS through `npm run lint` too |
 
 `.oxlintrc.json` extends `.oxlintrc.i18n.json` last, and that file loads the local

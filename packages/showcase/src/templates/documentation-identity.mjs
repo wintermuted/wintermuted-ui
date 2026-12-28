@@ -10,10 +10,17 @@ export function documentationIdentity(root) {
   assert.match(revision, /^[a-f0-9]{40,64}$/);
   const packages = {};
   for (const project of releaseProjects) {
-    const manifest = JSON.parse(readFileSync(resolve(root, "packages", project, "package.json"), "utf8"));
+    const manifest = JSON.parse(
+      readFileSync(resolve(root, "packages", project, "package.json"), "utf8"),
+    );
     assert.equal(manifest.name, `@wintermuted/${project}`);
     packages[manifest.name] = { version: manifest.version };
   }
-  return { schemaVersion: 1, kind: "source", sourceRevision: revision,
-    sourceDirty: git("status", "--porcelain") !== "", packages };
+  return {
+    schemaVersion: 1,
+    kind: "source",
+    sourceRevision: revision,
+    sourceDirty: git("status", "--porcelain") !== "",
+    packages,
+  };
 }

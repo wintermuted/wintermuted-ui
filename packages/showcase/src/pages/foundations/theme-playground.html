@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <!-- site:head -->
-    <link rel="stylesheet" href="/styles/theme-playground.css">
+    <link rel="stylesheet" href="/styles/theme-playground.css" />
   </head>
   <body>
     <!-- site:docs-open -->
@@ -14,27 +14,50 @@
            FORM: A focused documentation extension, not a new visual identity. -->
       <header class="page-header">
         <h1 class="page-title">Theme playground</h1>
-        <p class="page-lead">Tune existing tokens without changing this site's appearance. Preview real CSS components, inspect contrast pairs, then copy only your changes.</p>
-        <p><a href="./customization.html">Choose a customization level</a> before applying exported CSS:
-          compare imports, instance styles, application classes and inherited scope limits.</p>
+        <p class="page-lead">
+          Tune existing tokens without changing this site's appearance. Preview real CSS components,
+          inspect contrast pairs, then copy only your changes.
+        </p>
+        <p>
+          <a href="./customization.html">Choose a customization level</a> before applying exported
+          CSS: compare imports, instance styles, application classes and inherited scope limits.
+        </p>
       </header>
-      <noscript>This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain CSS customization examples.</noscript>
+      <noscript
+        >This editor needs JavaScript. See <a href="./installation.html">Installation</a> for plain
+        CSS customization examples.</noscript
+      >
       <p id="playground-status" role="status">Loading the isolated preview...</p>
       <div class="playground-toolbar">
-        <label for="starter-preset">Starter preset
+        <label for="starter-preset"
+          >Starter preset
           <select id="starter-preset" aria-describedby="starter-contract" disabled></select>
         </label>
-        <button id="apply-starter" class="wm-btn wm-btn-secondary" type="button" disabled>Apply starter preset</button>
+        <button id="apply-starter" class="wm-btn wm-btn-secondary" type="button" disabled>
+          Apply starter preset
+        </button>
       </div>
-      <p id="starter-contract"><span id="starter-description"></span> Applying replaces both drafts. Edit, export or share below; the site's theme stays unchanged.</p>
+      <p id="starter-contract">
+        <span id="starter-description"></span> Applying replaces both drafts. Edit, export or share
+        below; the site's theme stays unchanged.
+      </p>
       <p id="starter-status" role="status"></p>
       <div class="playground-toolbar">
-        <label for="preview-theme">Preview appearance
-          <select id="preview-theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
+        <label for="preview-theme"
+          >Preview appearance
+          <select id="preview-theme" disabled>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
         </label>
-        <button id="reset-theme" class="wm-btn wm-btn-secondary" type="button" disabled>Reset selected appearance</button>
+        <button id="reset-theme" class="wm-btn wm-btn-secondary" type="button" disabled>
+          Reset selected appearance
+        </button>
       </div>
-      <p>Light and dark keep separate drafts for this visit only. Reset restores the selected appearance's original theme values.</p>
+      <p>
+        Light and dark keep separate drafts for this visit only. Reset restores the selected
+        appearance's original theme values.
+      </p>
       <nav aria-label="Playground sections">
         <a href="#preview-heading">Jump to preview</a> &middot;
         <a href="#token-heading">Token controls</a> &middot;
@@ -45,57 +68,133 @@
       <div class="playground-workbench">
         <section aria-labelledby="token-heading">
           <h2 class="docs-title-heading" id="token-heading">Token controls</h2>
-          <p>Colors accept opaque #rgb or #rrggbb. Lengths accept 0, px or rem, up to 64px or 4rem. Fonts accept suggested or custom comma-separated family names, up to 512 characters; CSS functions and declarations are rejected. Font files must already be installed or loaded by your application. Invalid drafts remain visible; the preview keeps the last valid value.</p>
+          <p>
+            Colors accept opaque #rgb or #rrggbb. Lengths accept 0, px or rem, up to 64px or 4rem.
+            Fonts accept suggested or custom comma-separated family names, up to 512 characters; CSS
+            functions and declarations are rejected. Font files must already be installed or loaded
+            by your application. Invalid drafts remain visible; the preview keeps the last valid
+            value.
+          </p>
           <div id="token-controls"></div>
         </section>
         <section class="playground-specimen" aria-labelledby="preview-heading">
           <h2 class="docs-title-heading" id="preview-heading">Live component preview</h2>
-          <p>The frame owns its theme. Card, native form controls and semantic buttons use the existing theme CSS.</p>
-          <iframe id="theme-preview" title="Isolated theme component preview" src="./theme-playground-preview.html"></iframe>
+          <p>
+            The frame owns its theme. Card, native form controls and semantic buttons use the
+            existing theme CSS.
+          </p>
+          <iframe
+            id="theme-preview"
+            title="Isolated theme component preview"
+            src="./theme-playground-preview.html"
+          ></iframe>
         </section>
       </div>
       <section aria-labelledby="contrast-heading">
         <h2 class="docs-title-heading" id="contrast-heading">Contrast guidance</h2>
-        <p>WCAG AA thresholds: normal text 4.5:1; large text 3:1 (24px regular or approximately 18.67px bold); meaningful UI boundaries 3:1. Ratios below use opaque sRGB colors and unrounded comparisons.</p>
-        <p>These named pairs cover the preview's resting text and input boundaries, not all components, hover states, focus indicators, transparency, portals or accessibility requirements. A warning is not comprehensive certification; subtle decorative borders do not necessarily need 3:1.</p>
+        <p>
+          WCAG AA thresholds: normal text 4.5:1; large text 3:1 (24px regular or approximately
+          18.67px bold); meaningful UI boundaries 3:1. Ratios below use opaque sRGB colors and
+          unrounded comparisons.
+        </p>
+        <p>
+          These named pairs cover the preview's resting text and input boundaries, not all
+          components, hover states, focus indicators, transparency, portals or accessibility
+          requirements. A warning is not comprehensive certification; subtle decorative borders do
+          not necessarily need 3:1.
+        </p>
         <div id="contrast-results" class="playground-contrast"></div>
       </section>
       <section aria-labelledby="export-heading">
         <h2 class="docs-title-heading" id="export-heading">CSS overrides</h2>
         <div class="playground-toolbar">
-          <label for="export-target">Export target
-            <select id="export-target"><option value="class">Scoped class</option><option value="document">Document root</option></select>
+          <label for="export-target"
+            >Export target
+            <select id="export-target">
+              <option value="class">Scoped class</option>
+              <option value="document">Document root</option>
+            </select>
           </label>
-          <label for="export-scope">Scope class (without a dot)
-            <input id="export-scope" value="wm-theme-preview" aria-describedby="scope-error" spellcheck="false">
+          <label for="export-scope"
+            >Scope class (without a dot)
+            <input
+              id="export-scope"
+              value="wm-theme-preview"
+              aria-describedby="scope-error"
+              spellcheck="false"
+            />
           </label>
         </div>
         <p id="scope-error" class="playground-error"></p>
-        <p id="export-contract">Load overrides after the theme CSS. Put the class and the exported data-theme attribute on the same element. Document export targets the html element. Only changed tokens for the selected appearance are emitted in a fixed order.</p>
-        <p>Inheritance does not isolate nested themes or portaled content. Apply the scope to portal containers as needed and verify selectors that consult dark ancestors. Exporting does not apply changes to this document or save consumer preferences.</p>
+        <p id="export-contract">
+          Load overrides after the theme CSS. Put the class and the exported data-theme attribute on
+          the same element. Document export targets the html element. Only changed tokens for the
+          selected appearance are emitted in a fixed order.
+        </p>
+        <p>
+          Inheritance does not isolate nested themes or portaled content. Apply the scope to portal
+          containers as needed and verify selectors that consult dark ancestors. Exporting does not
+          apply changes to this document or save consumer preferences.
+        </p>
         <label for="css-output">Copyable CSS</label>
-        <textarea id="css-output" readonly rows="10" aria-describedby="export-contract" spellcheck="false"></textarea>
+        <textarea
+          id="css-output"
+          readonly
+          rows="10"
+          aria-describedby="export-contract"
+          spellcheck="false"
+        ></textarea>
         <button id="copy-css" type="button" class="wm-btn wm-btn-primary" disabled>Copy CSS</button>
         <p id="copy-status" role="status"></p>
       </section>
       <section aria-labelledby="preset-heading">
         <h2 class="docs-title-heading" id="preset-heading">Portable presets</h2>
-        <p id="preset-contract">Save all curated token values for both light and dark. Import replaces both appearances, including unfinished drafts, only after the whole preset validates. Reset still restores this page's original theme values. Presets do not change your site's theme or save browser preferences.</p>
+        <p id="preset-contract">
+          Save all curated token values for both light and dark. Import replaces both appearances,
+          including unfinished drafts, only after the whole preset validates. Reset still restores
+          this page's original theme values. Presets do not change your site's theme or save browser
+          preferences.
+        </p>
         <div class="playground-toolbar">
-          <button id="download-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Download preset</button>
-          <label for="preset-file">Choose a preset JSON file
-            <input id="preset-file" type="file" accept=".json,application/json" aria-describedby="preset-contract" disabled>
+          <button id="download-preset" type="button" class="wm-btn wm-btn-secondary" disabled>
+            Download preset
+          </button>
+          <label for="preset-file"
+            >Choose a preset JSON file
+            <input
+              id="preset-file"
+              type="file"
+              accept=".json,application/json"
+              aria-describedby="preset-contract"
+              disabled
+            />
           </label>
         </div>
         <label for="preset-json">Preset JSON</label>
-        <textarea id="preset-json" rows="8" maxlength="16384" spellcheck="false" aria-describedby="preset-contract preset-status" placeholder="Paste an exported Wintermuted theme preset." disabled></textarea>
+        <textarea
+          id="preset-json"
+          rows="8"
+          maxlength="16384"
+          spellcheck="false"
+          aria-describedby="preset-contract preset-status"
+          placeholder="Paste an exported Wintermuted theme preset."
+          disabled
+        ></textarea>
         <div class="playground-toolbar">
-          <button id="import-preset" type="button" class="wm-btn wm-btn-secondary" disabled>Import preset JSON</button>
-          <button id="share-preset" type="button" class="wm-btn wm-btn-primary" disabled>Copy share link</button>
+          <button id="import-preset" type="button" class="wm-btn wm-btn-secondary" disabled>
+            Import preset JSON
+          </button>
+          <button id="share-preset" type="button" class="wm-btn wm-btn-primary" disabled>
+            Copy share link
+          </button>
         </div>
-        <p>The share link includes the preset in its URL fragment; no upload service is used. It opens against the linked documentation's theme. Share only values you intend to disclose. Contrast guidance is recalculated, not an accessibility certificate.</p>
+        <p>
+          The share link includes the preset in its URL fragment; no upload service is used. It
+          opens against the linked documentation's theme. Share only values you intend to disclose.
+          Contrast guidance is recalculated, not an accessibility certificate.
+        </p>
         <label for="preset-link">Copyable share link</label>
-        <input id="preset-link" type="text" readonly spellcheck="false">
+        <input id="preset-link" type="text" readonly spellcheck="false" />
         <p id="preset-status" role="status"></p>
       </section>
     </main>

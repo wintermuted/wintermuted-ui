@@ -23,9 +23,18 @@ const nativePopoverProps = { popover: "manual" as const };
  * enabled, focusable element in the panel.
  */
 export function Popover({
-  label, children, open: controlledOpen, defaultOpen, onOpenChange,
-  placement = "below", align = "start", initialFocusRef, triggerRef,
-  triggerProps = {}, trigger: renderTrigger, panelProps = {},
+  label,
+  children,
+  open: controlledOpen,
+  defaultOpen,
+  onOpenChange,
+  placement = "below",
+  align = "start",
+  initialFocusRef,
+  triggerRef,
+  triggerProps = {},
+  trigger: renderTrigger,
+  panelProps = {},
 }: PopoverProps) {
   const id = useId();
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false);
@@ -41,8 +50,10 @@ export function Popover({
   if (controlledOpen !== undefined && !onOpenChange) {
     throw new Error("Popover controlled open requires onOpenChange.");
   }
-  if (controlled.current !== (controlledOpen !== undefined)
-    || (controlledOpen !== undefined && defaultOpen !== undefined)) {
+  if (
+    controlled.current !== (controlledOpen !== undefined) ||
+    (controlledOpen !== undefined && defaultOpen !== undefined)
+  ) {
     throw new Error("Popover must keep one state mode; do not combine open and defaultOpen.");
   }
   function change(next: boolean, reason: PopoverChangeReason) {
@@ -55,15 +66,22 @@ export function Popover({
     const node = panel.current;
     const anchor = trigger.current;
     if (!open || !node) return;
-    if (!anchor || anchor.tagName !== "BUTTON") throw new Error("Popover trigger must forward its ref to a native button.");
+    if (!anchor || anchor.tagName !== "BUTTON")
+      throw new Error("Popover trigger must forward its ref to a native button.");
     const doc = node.ownerDocument;
     const win = doc.defaultView!;
-    if (typeof node.showPopover !== "function" || typeof node.hidePopover !== "function"
-      || typeof win.ResizeObserver !== "function") {
+    if (
+      typeof node.showPopover !== "function" ||
+      typeof node.hidePopover !== "function" ||
+      typeof win.ResizeObserver !== "function"
+    ) {
       throw new Error("Popover requires native Popover API and ResizeObserver support.");
     }
     const focus = latest.current.initialFocusRef?.current;
-    if (focus && (!node.contains(focus) || focus.matches(":disabled") || focus.closest("[inert]"))) {
+    if (
+      focus &&
+      (!node.contains(focus) || focus.matches(":disabled") || focus.closest("[inert]"))
+    ) {
       throw new Error("Popover initialFocusRef must reference an enabled panel descendant.");
     }
     dismissal.current = null;
@@ -81,8 +99,10 @@ export function Popover({
       const above = Math.max(0, rect.top - top - 8);
       const below = Math.max(0, bottom - rect.bottom - 8);
       let side = latest.current.placement;
-      if (height > (side === "above" ? above : below)
-        && (side === "above" ? below > above : above > below)) {
+      if (
+        height > (side === "above" ? above : below) &&
+        (side === "above" ? below > above : above > below)
+      ) {
         side = side === "above" ? "below" : "above";
       }
       node!.style.maxHeight = `${side === "above" ? above : below}px`;
@@ -96,7 +116,10 @@ export function Popover({
       node!.dataset.placement = side;
     }
     position();
-    if (focus && (focus.getClientRects().length === 0 || win.getComputedStyle(focus).visibility !== "visible")) {
+    if (
+      focus &&
+      (focus.getClientRects().length === 0 || win.getComputedStyle(focus).visibility !== "visible")
+    ) {
       node.hidePopover();
       throw new Error("Popover initialFocusRef must reference a visible enabled panel descendant.");
     }
@@ -128,24 +151,42 @@ export function Popover({
     win.visualViewport?.addEventListener("scroll", position);
     const topmost = () => stack.at(-1) === node;
     // Native child popovers/dialogs own their dismissal before the parent; tooltips don't.
-    const childOverlay = () => Array.from(doc.querySelectorAll(":modal, :popover-open"))
-      .some(other => other !== node && !other.contains(node) && other.getAttribute("role") !== "tooltip"
-        && !stack.some(entry => entry === other));
-    const contains = (event: Event) => event.composedPath().some(target => target === node || target === anchor);
+    const childOverlay = () =>
+      Array.from(doc.querySelectorAll(":modal, :popover-open")).some(
+        (other) =>
+          other !== node &&
+          !other.contains(node) &&
+          other.getAttribute("role") !== "tooltip" &&
+          !stack.some((entry) => entry === other),
+      );
+    const contains = (event: Event) =>
+      event.composedPath().some((target) => target === node || target === anchor);
     const describedEscapes = new WeakSet<Event>();
     function describeEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      const described = event.composedPath().some(target => target instanceof win.HTMLElement
-        && target.getAttribute("aria-describedby")?.split(/\s+/)
-          .some(id => doc.getElementById(id)?.getAttribute("role") === "tooltip"));
+      const described = event.composedPath().some(
+        (target) =>
+          target instanceof win.HTMLElement &&
+          target
+            .getAttribute("aria-describedby")
+            ?.split(/\s+/)
+            .some((id) => doc.getElementById(id)?.getAttribute("role") === "tooltip"),
+      );
       if (described) describedEscapes.add(event);
     }
     function outside(event: PointerEvent) {
-      if (!event.defaultPrevented && topmost() && !childOverlay() && !contains(event)) change(false, "outside");
+      if (!event.defaultPrevented && topmost() && !childOverlay() && !contains(event))
+        change(false, "outside");
     }
     function escape(event: KeyboardEvent) {
-      if (event.key !== "Escape" || event.defaultPrevented || describedEscapes.has(event)
-        || !topmost() || childOverlay()) return;
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        describedEscapes.has(event) ||
+        !topmost() ||
+        childOverlay()
+      )
+        return;
       event.preventDefault();
       event.stopPropagation();
       change(false, "escape");
@@ -178,13 +219,21 @@ export function Popover({
       doc.removeEventListener("focusin", focusOut);
       node.removeEventListener("toggle", synchronize);
       const active = doc.activeElement;
-      const shouldRestore = restore.current || (dismissal.current === null && node.contains(active));
+      const shouldRestore =
+        restore.current || (dismissal.current === null && node.contains(active));
       node.hidePopover();
       queueMicrotask(() => {
-        if (!node.matches(":popover-open") && shouldRestore && anchor.isConnected
-          && !anchor.disabled && !anchor.closest("[inert]") && anchor.getClientRects().length) {
+        if (
+          !node.matches(":popover-open") &&
+          shouldRestore &&
+          anchor.isConnected &&
+          !anchor.disabled &&
+          !anchor.closest("[inert]") &&
+          anchor.getClientRects().length
+        ) {
           const current = doc.activeElement;
-          if (current === doc.body || current === active || node.contains(current)) anchor.focus({ preventScroll: true });
+          if (current === doc.body || current === active || node.contains(current))
+            anchor.focus({ preventScroll: true });
         }
         restore.current = false;
       });
@@ -198,21 +247,32 @@ export function Popover({
     type: "button",
     "aria-expanded": open,
     "aria-controls": panelProps.id ?? id,
-    ref: node => {
+    ref: (node) => {
       trigger.current = node;
       if (typeof triggerRef === "function") return triggerRef(node);
       if (triggerRef) (triggerRef as MutableRefObject<HTMLButtonElement | null>).current = node;
     },
-    onClick: event => {
+    onClick: (event) => {
       triggerProps.onClick?.(event);
       if (!event.defaultPrevented) change(!open, "trigger");
     },
     children: triggerProps.children ?? label,
   };
-  return <div className="wm-popover-anchor">
-    {renderTrigger ? renderTrigger(buttonProps) : <Button variant="secondary" {...buttonProps} />}
-    <div {...panelProps} {...nativePopoverProps} id={panelProps.id ?? id} ref={panel} role="group"
-      tabIndex={-1} aria-label={panelProps["aria-label"] ?? label}
-      className={cx("wm-popover", panelProps.className)}>{children}</div>
-  </div>;
+  return (
+    <div className="wm-popover-anchor">
+      {renderTrigger ? renderTrigger(buttonProps) : <Button variant="secondary" {...buttonProps} />}
+      <div
+        {...panelProps}
+        {...nativePopoverProps}
+        id={panelProps.id ?? id}
+        ref={panel}
+        role="group"
+        tabIndex={-1}
+        aria-label={panelProps["aria-label"] ?? label}
+        className={cx("wm-popover", panelProps.className)}
+      >
+        {children}
+      </div>
+    </div>
+  );
 }

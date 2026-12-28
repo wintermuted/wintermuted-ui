@@ -6,7 +6,8 @@
 
 .wm-table th,
 .wm-table td {
-  padding: var(--wm-table-cell-padding-block, var(--wm-space-3)) var(--wm-table-cell-padding-inline, var(--wm-space-4));
+  padding: var(--wm-table-cell-padding-block, var(--wm-space-3))
+    var(--wm-table-cell-padding-inline, var(--wm-space-4));
   text-align: start;
   border-bottom: 1px solid var(--wm-color-border);
 }

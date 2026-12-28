@@ -15,15 +15,36 @@ const gapGlyph = "\u2026";
  * integers, `currentPage` is outside `1` to `totalPages` (or isn't `1` when there are no pages), or
  * `windowSize` isn't an integer from `1` to `9`.
  */
-export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination({
-  currentPage, totalPages, onPageChange, label, previousLabel, nextLabel, pageLabel,
-  windowSize = 5, disabled = false, locale, className, ...props
-}, ref) {
-  if (!Number.isSafeInteger(totalPages) || totalPages < 0 ||
-      !Number.isSafeInteger(currentPage) || currentPage < 1 ||
-      currentPage > Math.max(1, totalPages) ||
-      !Number.isInteger(windowSize) || windowSize < 1 || windowSize > 9) {
-    throw new RangeError("Pagination requires safe integer pages within bounds and windowSize in 1..9; zero pages requires currentPage=1.");
+export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
+  {
+    currentPage,
+    totalPages,
+    onPageChange,
+    label,
+    previousLabel,
+    nextLabel,
+    pageLabel,
+    windowSize = 5,
+    disabled = false,
+    locale,
+    className,
+    ...props
+  },
+  ref,
+) {
+  if (
+    !Number.isSafeInteger(totalPages) ||
+    totalPages < 0 ||
+    !Number.isSafeInteger(currentPage) ||
+    currentPage < 1 ||
+    currentPage > Math.max(1, totalPages) ||
+    !Number.isInteger(windowSize) ||
+    windowSize < 1 ||
+    windowSize > 9
+  ) {
+    throw new RangeError(
+      "Pagination requires safe integer pages within bounds and windowSize in 1..9; zero pages requires currentPage=1.",
+    );
   }
   if (totalPages === 0) return null;
 
@@ -40,24 +61,58 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
   }
   return (
     <nav {...props} ref={ref} className={cx("wm-pagination", className)} aria-label={label}>
-      <button type="button" className="wm-pagination-button" aria-label={previousLabel}
-        disabled={disabled || currentPage === 1} onClick={() => change(currentPage - 1)}>
-        <svg className="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <button
+        type="button"
+        className="wm-pagination-button"
+        aria-label={previousLabel}
+        disabled={disabled || currentPage === 1}
+        onClick={() => change(currentPage - 1)}
+      >
+        <svg
+          className="wm-pagination-icon"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </button>
       {pages.map((page, index) => (
         <span className="wm-pagination-item" key={page}>
-          {index > 0 && page - pages[index - 1] > 1 &&
-            <span className="wm-pagination-ellipsis" aria-hidden="true">{gapGlyph}</span>}
-          <button type="button" className="wm-pagination-button" aria-label={pageLabel(page, page === currentPage)}
-            aria-current={page === currentPage ? "page" : undefined} disabled={disabled}
-            onClick={() => change(page)}>{formatNumber(page, locale, { useGrouping: false })}</button>
+          {index > 0 && page - pages[index - 1] > 1 && (
+            <span className="wm-pagination-ellipsis" aria-hidden="true">
+              {gapGlyph}
+            </span>
+          )}
+          <button
+            type="button"
+            className="wm-pagination-button"
+            aria-label={pageLabel(page, page === currentPage)}
+            aria-current={page === currentPage ? "page" : undefined}
+            disabled={disabled}
+            onClick={() => change(page)}
+          >
+            {formatNumber(page, locale, { useGrouping: false })}
+          </button>
         </span>
       ))}
-      <button type="button" className="wm-pagination-button" aria-label={nextLabel}
-        disabled={disabled || currentPage === totalPages} onClick={() => change(currentPage + 1)}>
-        <svg className="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <button
+        type="button"
+        className="wm-pagination-button"
+        aria-label={nextLabel}
+        disabled={disabled || currentPage === totalPages}
+        onClick={() => change(currentPage + 1)}
+      >
+        <svg
+          className="wm-pagination-icon"
+          viewBox="0 0 16 16"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          focusable="false"
+        >
           <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </button>

@@ -12,9 +12,12 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const cwd = join(root, "source");
   mkdirSync(cwd);
-  const git = (...args) => execFileSync("git", args, {
-    cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"]
-  }).trim();
+  const git = (...args) =>
+    execFileSync("git", args, {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
   git("init", "--bare", "--quiet", join(root, "origin.git"));
   git("init", "--quiet", "-b", "main");
   git("config", "user.name", "Release test");
@@ -61,7 +64,7 @@ test("release push fast-forwards when main has not moved", (t) => {
   assert.equal(git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0], state.commit);
 });
 
-test("the standalone copied reconciliation helper atomically pushes all runtime tags", t => {
+test("the standalone copied reconciliation helper atomically pushes all runtime tags", (t) => {
   const { cwd, git, state } = fixture(t);
   for (const project of runtimeProjects) {
     git("tag", `${project}@0.1.0`);
@@ -74,7 +77,10 @@ test("the standalone copied reconciliation helper atomically pushes all runtime 
   copyFileSync(new URL("./release-push.mjs", import.meta.url), helper);
   execFileSync(process.execPath, [helper], { cwd, stdio: "pipe" });
   for (const [project, data] of Object.entries(state.projectsVersionData)) {
-    assert.equal(git("ls-remote", "origin", `refs/tags/${project}@${data.newVersion}`).split(/\s/)[0], state.commit);
+    assert.equal(
+      git("ls-remote", "origin", `refs/tags/${project}@${data.newVersion}`).split(/\s/)[0],
+      state.commit,
+    );
   }
   assert.equal(git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0], state.commit);
 });

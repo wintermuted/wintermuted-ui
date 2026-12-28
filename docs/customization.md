@@ -5,15 +5,15 @@ React components use the same classes and accept native `className` and `style`
 props. No provider, styling engine, or copied component implementation is needed
 to customize CSS.
 
-| Your goal | Customization level |
-| --- | --- |
-| Adopt the complete visual system | Import aggregate CSS once |
-| Keep your application's document defaults | Import tokens and selected component sheets |
-| Change shared visual roles | Override semantic tokens on the document or a scope |
-| Adjust one instance | Use a native style prop or a local class |
-| Reuse an application treatment | Add an application-owned class beside `wm-*` classes |
-| Change control spacing | Use a density preset before writing size overrides |
-| Change interaction or domain state | Keep state in the application; style real native/ARIA states |
+| Your goal                                 | Customization level                                          |
+| ----------------------------------------- | ------------------------------------------------------------ |
+| Adopt the complete visual system          | Import aggregate CSS once                                    |
+| Keep your application's document defaults | Import tokens and selected component sheets                  |
+| Change shared visual roles                | Override semantic tokens on the document or a scope          |
+| Adjust one instance                       | Use a native style prop or a local class                     |
+| Reuse an application treatment            | Add an application-owned class beside `wm-*` classes         |
+| Change control spacing                    | Use a density preset before writing size overrides           |
+| Change interaction or domain state        | Keep state in the application; style real native/ARIA states |
 
 Run the [customization examples](../packages/showcase/src/pages/foundations/customization.html)
 in the showcase's **Customization** page. The generated `agent-docs/customization.md`

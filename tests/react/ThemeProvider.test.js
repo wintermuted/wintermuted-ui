@@ -23,9 +23,12 @@ test("ThemeProvider initializes custom storage and follows system appearance onl
   assert.equal(document.documentElement.dataset.theme, "dark");
 });
 
-test("ThemeProvider synchronizes storage events for its key and cleans up subscriptions", async t => {
+test("ThemeProvider synchronizes storage events for its key and cleans up subscriptions", async (t) => {
   let context;
-  function Observer() { context = useTheme(); return null; }
+  function Observer() {
+    context = useTheme();
+    return null;
+  }
   const removed = t.mock.method(window, "removeEventListener");
   const view = render(h(ThemeProvider, { storageKey: "app:theme" }, h(Observer)));
   await act(() => {
@@ -33,7 +36,9 @@ test("ThemeProvider synchronizes storage events for its key and cleans up subscr
     window.dispatchEvent(new dom.window.StorageEvent("storage", { key: "unrelated" }));
   });
   assert.equal(context.preference, "system");
-  await act(() => window.dispatchEvent(new dom.window.StorageEvent("storage", { key: "app:theme" })));
+  await act(() =>
+    window.dispatchEvent(new dom.window.StorageEvent("storage", { key: "app:theme" })),
+  );
   assert.equal(context.preference, "dark");
   await act(() => {
     window.localStorage.clear();
@@ -41,22 +46,31 @@ test("ThemeProvider synchronizes storage events for its key and cleans up subscr
   });
   assert.equal(context.preference, "system");
   view.unmount();
-  assert.ok(removed.mock.calls.some(call => call.arguments[0] === "storage"));
+  assert.ok(removed.mock.calls.some((call) => call.arguments[0] === "storage"));
 });
 
-test("ThemeProvider rejects invalid preferences and warns on failed persistence without losing in-memory changes", async t => {
+test("ThemeProvider rejects invalid preferences and warns on failed persistence without losing in-memory changes", async (t) => {
   let context;
-  function Observer() { context = useTheme(); return null; }
+  function Observer() {
+    context = useTheme();
+    return null;
+  }
   render(h(ThemeProvider, null, h(Observer)));
   assert.throws(() => context.setPreference("invalid"), {
-    name: "TypeError", message: "Theme preference must be system, light, or dark.",
+    name: "TypeError",
+    message: "Theme preference must be system, light, or dark.",
   });
   const failure = new Error("Storage unavailable");
-  t.mock.method(dom.window.Storage.prototype, "setItem", () => { throw failure; });
+  t.mock.method(dom.window.Storage.prototype, "setItem", () => {
+    throw failure;
+  });
   const warnings = t.mock.method(console, "warn", () => {});
   await act(() => context.setPreference("light"));
   assert.equal(context.preference, "light");
   assert.equal(context.resolvedTheme, "light");
   assert.equal(document.documentElement.dataset.theme, "light");
-  assert.deepEqual(warnings.mock.calls[0].arguments, ["Wintermuted theme preference could not be saved.", failure]);
+  assert.deepEqual(warnings.mock.calls[0].arguments, [
+    "Wintermuted theme preference could not be saved.",
+    failure,
+  ]);
 });
