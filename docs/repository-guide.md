@@ -230,6 +230,24 @@ copies that `.oxfmtrc.json` ignores. Put `<!-- prettier-ignore -->` before an HT
 element whose text must keep its line breaks, such as a Mermaid diagram's source.
 oxfmt writes LF line endings, so check from a checkout with LF endings.
 
+`.git-blame-ignore-revs` lists commits that reformat code, such as
+[#294](https://github.com/wintermuted/wintermuted-ui/pull/294), which formatted
+the existing code, so `git blame` shows the commit that wrote each line
+instead. GitHub's blame view reads it automatically. To use it locally, run
+this once in your checkout:
+
+```sh
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
+Blame gives each line a listed commit changed to the commit before it, so it
+also hides the few lines that commit changed on purpose; run
+`git blame --ignore-revs-file=` (with nothing after `=`) to see them. Lines the
+commit added, such as a closing `);` on its own line, have no earlier version
+and still show it; run `git config blame.markUnblamableLines true` to mark them
+with `*`. Add a commit only if it's almost all formatting, after its pull
+request merges, with a comment naming the pull request.
+
 Behavioral and package checks are available locally:
 
 ```sh

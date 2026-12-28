@@ -1,0 +1,7 @@
+# Commits that `git blame` skips. GitHub's blame view reads this file. To use it
+# locally, run once: git config blame.ignoreRevsFile .git-blame-ignore-revs
+# List only commits that are almost all formatting, after their pull request
+# merges, with a comment naming the pull request. See docs/repository-guide.md.
+
+# style: format the existing code and empty the not-formatted-yet list (#294, for #180)
+de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1
