@@ -2,7 +2,7 @@
 
 # Input
 
-Documentation: source. Source revision: `17c6c42e2f48a9a7fb5cc7147bc9ffed2930469a`. Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `e1eff88fe43b175c5c3a5554ee9dc0652e41bfa1`. Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -104,9 +104,9 @@ Inherited/delegated types: `React.ComponentPropsWithRef<"input">`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/17c6c42e2f48a9a7fb5cc7147bc9ffed2930469a/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/e1eff88fe43b175c5c3a5554ee9dc0652e41bfa1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/17c6c42e2f48a9a7fb5cc7147bc9ffed2930469a/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/e1eff88fe43b175c5c3a5554ee9dc0652e41bfa1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
