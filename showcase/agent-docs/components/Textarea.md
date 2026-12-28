@@ -2,7 +2,7 @@
 
 # Textarea
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -38,22 +38,51 @@ This live React composition imports the public package and includes this export 
 
 ```tsx
 import React from "react";
-import { Checkbox, FieldGroup, Input, RadioGroup, Select, Slider, Switch, Textarea } from "@wintermuted/ui-react";
+import {
+  Checkbox,
+  FieldGroup,
+  Input,
+  RadioGroup,
+  Select,
+  Slider,
+  Switch,
+  Textarea,
+} from "@wintermuted/ui-react";
 
 /** Shows each form control, labeled by a field group where it needs one. */
 export default function FormControlsExample() {
-  return <>
-    <FieldGroup label="Project title"><Input defaultValue="Atlas" /></FieldGroup>
-    <FieldGroup label="Summary"><Textarea defaultValue="Document the next milestone." rows={3} /></FieldGroup>
-    <FieldGroup label="Department"><Select defaultValue="engineering">
-      <option value="engineering">Engineering</option><option value="design">Design</option>
-    </Select></FieldGroup>
-    <FieldGroup label="Include archived projects"><Checkbox defaultChecked /></FieldGroup>
-    <Switch label="Send notifications" defaultChecked />
-    <RadioGroup name="reference-priority" label="Priority" defaultValue="normal"
-      options={[{ value: "normal", label: "Normal" }, { value: "high", label: "High" }]} />
-    <FieldGroup label="Capacity" hint="Use arrow keys to adjust."><Slider min={0} max={10} defaultValue={5} /></FieldGroup>
-  </>;
+  return (
+    <>
+      <FieldGroup label="Project title">
+        <Input defaultValue="Atlas" />
+      </FieldGroup>
+      <FieldGroup label="Summary">
+        <Textarea defaultValue="Document the next milestone." rows={3} />
+      </FieldGroup>
+      <FieldGroup label="Department">
+        <Select defaultValue="engineering">
+          <option value="engineering">Engineering</option>
+          <option value="design">Design</option>
+        </Select>
+      </FieldGroup>
+      <FieldGroup label="Include archived projects">
+        <Checkbox defaultChecked />
+      </FieldGroup>
+      <Switch label="Send notifications" defaultChecked />
+      <RadioGroup
+        name="reference-priority"
+        label="Priority"
+        defaultValue="normal"
+        options={[
+          { value: "normal", label: "Normal" },
+          { value: "high", label: "High" },
+        ]}
+      />
+      <FieldGroup label="Capacity" hint="Use arrow keys to adjust.">
+        <Slider min={0} max={10} defaultValue={5} />
+      </FieldGroup>
+    </>
+  );
 }
 ```
 
@@ -73,9 +102,9 @@ Inherited/delegated types: `React.TextareaHTMLAttributes<HTMLTextAreaElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

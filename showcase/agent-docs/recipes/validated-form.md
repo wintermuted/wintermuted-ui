@@ -11,7 +11,9 @@ import "@wintermuted/ui-theme/index.css";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, FieldGroup, Input } from "@wintermuted/ui-react";
 
-export function ContactForm({ onSave }: {
+export function ContactForm({
+  onSave,
+}: {
   onSave: (contact: { name: string; email: string }) => Promise<void>;
 }) {
   const [name, setName] = useState("");
@@ -23,7 +25,8 @@ export function ContactForm({ onSave }: {
   const emailRef = useRef<HTMLInputElement>(null);
   const nameError = name.trim() ? undefined : "Enter a name.";
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-    ? undefined : "Enter a valid email address.";
+    ? undefined
+    : "Enter a valid email address.";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,32 +42,68 @@ export function ContactForm({ onSave }: {
       await onSave({ name: name.trim(), email: email.trim() });
       setNotice({ error: false, text: "Contact saved." });
     } catch (error) {
-      setNotice({ error: true, text: error instanceof Error ? error.message : "Could not save the contact." });
+      setNotice({
+        error: true,
+        text: error instanceof Error ? error.message : "Could not save the contact.",
+      });
     } finally {
       setSaving(false);
     }
   }
 
-  return <form noValidate onSubmit={submit} aria-busy={saving}>
-    <fieldset disabled={saving}>
-      <legend>Contact details</legend>
-      <FieldGroup label="Name" hint="Use the name shown on correspondence."
-        error={submitted ? nameError : undefined}>
-        <Input ref={nameRef} name="name" autoComplete="name" required
-          value={name} onChange={event => { setName(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <FieldGroup label="Email" hint="We will use this address to contact you."
-        error={submitted ? emailError : undefined}>
-        <Input ref={emailRef} name="email" type="email" autoComplete="email" required
-          value={email} onChange={event => { setEmail(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
-    </fieldset>
-    {submitted && (nameError || emailError)
-      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
-    {notice ? <Alert tone={notice.error ? "danger" : "success"}
-      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
-  </form>;
+  return (
+    <form noValidate onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}>
+        <legend>Contact details</legend>
+        <FieldGroup
+          label="Name"
+          hint="Use the name shown on correspondence."
+          error={submitted ? nameError : undefined}
+        >
+          <Input
+            ref={nameRef}
+            name="name"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <FieldGroup
+          label="Email"
+          hint="We will use this address to contact you."
+          error={submitted ? emailError : undefined}
+        >
+          <Input
+            ref={emailRef}
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
+      </fieldset>
+      {submitted && (nameError || emailError) ? (
+        <Alert tone="danger" role="alert">
+          Correct the indicated fields before saving.
+        </Alert>
+      ) : null}
+      {notice ? (
+        <Alert tone={notice.error ? "danger" : "success"} role={notice.error ? "alert" : "status"}>
+          {notice.text}
+        </Alert>
+      ) : null}
+    </form>
+  );
 }
 ```
 

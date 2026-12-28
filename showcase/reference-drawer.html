@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="Drawer">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="drawer" aria-label="Drawer" data-docs-heading="Drawer"><a class="wm-heading-anchor" href="#drawer" aria-label="Link to Drawer">#</a>Drawer</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./drawer.html#react-drawer">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/Drawer.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -97,15 +97,25 @@ import { Button, Dialog, Drawer } from &quot;@wintermuted/ui-react&quot;;
 /** Shows a button that opens a drawer of long text that can be read with the keyboard. */
 export function DrawerReadingExample() {
   const [open, setOpen] = useState(false);
-  return &lt;&gt;
-    &lt;p&gt;Text-only content can be read with the keyboard, even with long translated close copy.&lt;/p&gt;
-    &lt;Button onClick={() =&gt; setOpen(true)}&gt;Open reading drawer&lt;/Button&gt;
-    &lt;Drawer open={open} title=&quot;Reading details&quot;
-      closeLabel=&quot;Close reading details and return to the previous workspace without making any changes&quot;
-      onClose={() =&gt; setOpen(false)}&gt;
-      {Array.from({ length: 30 }, (_, index) =&gt; &lt;p key={index}&gt;Reading section {index + 1}: Focus the named content region with Tab, then use Page Down or arrow keys to read the remaining text. Escape returns to the opener.&lt;/p&gt;)}
-    &lt;/Drawer&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;p&gt;Text-only content can be read with the keyboard, even with long translated close copy.&lt;/p&gt;
+      &lt;Button onClick={() =&gt; setOpen(true)}&gt;Open reading drawer&lt;/Button&gt;
+      &lt;Drawer
+        open={open}
+        title=&quot;Reading details&quot;
+        closeLabel=&quot;Close reading details and return to the previous workspace without making any changes&quot;
+        onClose={() =&gt; setOpen(false)}
+      &gt;
+        {Array.from({ length: 30 }, (_, index) =&gt; (
+          &lt;p key={index}&gt;
+            Reading section {index + 1}: Focus the named content region with Tab, then use Page Down
+            or arrow keys to read the remaining text. Escape returns to the opener.
+          &lt;/p&gt;
+        ))}
+      &lt;/Drawer&gt;
+    &lt;/&gt;
+  );
 }
 
 /**
@@ -116,27 +126,58 @@ export default function DrawerExample() {
   const [open, setOpen] = useState(false);
   const [nested, setNested] = useState(false);
   const [placement, setPlacement] = useState&lt;&quot;start&quot; | &quot;end&quot;&gt;(&quot;end&quot;);
-  const close = () =&gt; { setNested(false); setOpen(false); };
-  return &lt;&gt;
-    &lt;p&gt;Choose a logical edge, then open the modal. Escape closes the active nested dialog first.&lt;/p&gt;
-    &lt;label&gt;Drawer edge{&quot; &quot;}
-      &lt;select value={placement} onChange={event =&gt; setPlacement(event.currentTarget.value === &quot;start&quot; ? &quot;start&quot; : &quot;end&quot;)}&gt;
-        &lt;option value=&quot;start&quot;&gt;Start&lt;/option&gt;&lt;option value=&quot;end&quot;&gt;End&lt;/option&gt;
-      &lt;/select&gt;
-    &lt;/label&gt;{&quot; &quot;}
-    &lt;Button onClick={() =&gt; setOpen(true)}&gt;Open review drawer&lt;/Button&gt;
-    &lt;Drawer open={open} title=&quot;Review details&quot; closeLabel=&quot;Close details&quot; onClose={close} placement={placement}&gt;
-      &lt;p&gt;This modal protects focus while you review a long draft. Closing does not save changes.&lt;/p&gt;
-      &lt;label&gt;Review note &lt;input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/label&gt;
-      &lt;p&gt;&lt;Button onClick={() =&gt; setNested(true)}&gt;Open confirmation&lt;/Button&gt;&lt;/p&gt;
-      {Array.from({ length: 24 }, (_, index) =&gt; &lt;p key={index}&gt;Draft section {index + 1}: Review the content and retain your place in this independently scrolling body.&lt;/p&gt;)}
-      &lt;Button onClick={close}&gt;Done reviewing&lt;/Button&gt;
-      &lt;Dialog open={nested} title=&quot;Confirm review&quot; onClose={() =&gt; setNested(false)}&gt;
-        &lt;p&gt;Escape returns to Open confirmation; the drawer remains modal.&lt;/p&gt;
-      &lt;/Dialog&gt;
-    &lt;/Drawer&gt;
-    &lt;DrawerReadingExample /&gt;
-  &lt;/&gt;;
+  const close = () =&gt; {
+    setNested(false);
+    setOpen(false);
+  };
+  return (
+    &lt;&gt;
+      &lt;p&gt;
+        Choose a logical edge, then open the modal. Escape closes the active nested dialog first.
+      &lt;/p&gt;
+      &lt;label&gt;
+        Drawer edge{&quot; &quot;}
+        &lt;select
+          value={placement}
+          onChange={(event) =&gt;
+            setPlacement(event.currentTarget.value === &quot;start&quot; ? &quot;start&quot; : &quot;end&quot;)
+          }
+        &gt;
+          &lt;option value=&quot;start&quot;&gt;Start&lt;/option&gt;
+          &lt;option value=&quot;end&quot;&gt;End&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;{&quot; &quot;}
+      &lt;Button onClick={() =&gt; setOpen(true)}&gt;Open review drawer&lt;/Button&gt;
+      &lt;Drawer
+        open={open}
+        title=&quot;Review details&quot;
+        closeLabel=&quot;Close details&quot;
+        onClose={close}
+        placement={placement}
+      &gt;
+        &lt;p&gt;
+          This modal protects focus while you review a long draft. Closing does not save changes.
+        &lt;/p&gt;
+        &lt;label&gt;
+          Review note &lt;input defaultValue=&quot;Ready for review&quot; /&gt;
+        &lt;/label&gt;
+        &lt;p&gt;
+          &lt;Button onClick={() =&gt; setNested(true)}&gt;Open confirmation&lt;/Button&gt;
+        &lt;/p&gt;
+        {Array.from({ length: 24 }, (_, index) =&gt; (
+          &lt;p key={index}&gt;
+            Draft section {index + 1}: Review the content and retain your place in this
+            independently scrolling body.
+          &lt;/p&gt;
+        ))}
+        &lt;Button onClick={close}&gt;Done reviewing&lt;/Button&gt;
+        &lt;Dialog open={nested} title=&quot;Confirm review&quot; onClose={() =&gt; setNested(false)}&gt;
+          &lt;p&gt;Escape returns to Open confirmation; the drawer remains modal.&lt;/p&gt;
+        &lt;/Dialog&gt;
+      &lt;/Drawer&gt;
+      &lt;DrawerReadingExample /&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="drawer.html#native-drawer">Native modal edge panel</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -146,8 +187,8 @@ export default function DrawerExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;DialogProps, &quot;closeAction&quot; | &quot;bodyProps&quot;&gt;</code>, <code>Omit&lt;React.DialogHTMLAttributes&lt;HTMLDialogElement&gt;, &quot;open&quot; | &quot;onClose&quot; | &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Load the aggregate theme, or tokens plus <code>styles/components/drawer.css</code> (which imports Dialog and Button CSS). <code>.wm-drawer</code> adds edge layout to <code>.wm-dialog</code>; the existing header and body slots remain theme-owned. <code>--wm-dialog-width</code> bounds the inline size and <code>--wm-dialog-backdrop</code> colors the native backdrop. The panel fits the viewport; the body scrolls independently with overscroll containment, keeping the header and close action visible. Long close labels wrap within the header rather than clipping at narrow widths. No animation delays native closing or focus restoration, including reduced motion.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

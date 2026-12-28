@@ -2,7 +2,7 @@
 
 # CodePreview
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -43,13 +43,17 @@ import { Button, CodePreview } from "@wintermuted/ui-react";
 /** Shows a code preview whose counter button and source update together. */
 export default function CodePreviewExample() {
   const [count, setCount] = useState(0);
-  return <CodePreview code={
-    <pre className="code-block" tabIndex={0} role="region" aria-label="Button source">
-      <code>{`<button class="wm-btn wm-btn-primary" type="button">Count: ${count}</button>`}</code>
-    </pre>
-  }>
-    <Button onClick={() => setCount(value => value + 1)}>Count: {count}</Button>
-  </CodePreview>;
+  return (
+    <CodePreview
+      code={
+        <pre className="code-block" tabIndex={0} role="region" aria-label="Button source">
+          <code>{`<button class="wm-btn wm-btn-primary" type="button">Count: ${count}</button>`}</code>
+        </pre>
+      }
+    >
+      <Button onClick={() => setCount((value) => value + 1)}>Count: {count}</Button>
+    </CodePreview>
+  );
 }
 ```
 
@@ -72,9 +76,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

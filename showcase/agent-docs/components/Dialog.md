@@ -2,7 +2,7 @@
 
 # Dialog
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -45,13 +45,15 @@ import { Button, Dialog } from "@wintermuted/ui-react";
 /** Shows a button that opens a dialog, which closes without saving anything. */
 export default function DialogExample() {
   const [open, setOpen] = useState(false);
-  return <div>
-    <Button onClick={() => setOpen(true)}>Open reference dialog</Button>
-    <Dialog open={open} onClose={() => setOpen(false)} title="Review draft">
-      <p>This example changes local state only; it does not save data.</p>
-      <Button onClick={() => setOpen(false)}>Return to reference</Button>
-    </Dialog>
-  </div>;
+  return (
+    <div>
+      <Button onClick={() => setOpen(true)}>Open reference dialog</Button>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Review draft">
+        <p>This example changes local state only; it does not save data.</p>
+        <Button onClick={() => setOpen(false)}>Return to reference</Button>
+      </Dialog>
+    </div>
+  );
 }
 ```
 
@@ -79,9 +81,9 @@ Inherited/delegated types: `Omit<React.DialogHTMLAttributes<HTMLDialogElement>, 
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

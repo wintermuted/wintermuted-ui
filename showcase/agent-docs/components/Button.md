@@ -2,7 +2,7 @@
 
 # Button
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -44,11 +44,13 @@ import { Button } from "@wintermuted/ui-react";
 /** Shows a button that counts its activations, and a disabled button. */
 export default function ButtonExample() {
   const [count, setCount] = useState(0);
-  return <div>
-    <Button onClick={() => setCount(count + 1)}>Count activation</Button>
-    <p role="status">Activations: {count}</p>
-    <Button disabled>Unavailable action</Button>
-  </div>;
+  return (
+    <div>
+      <Button onClick={() => setCount(count + 1)}>Count activation</Button>
+      <p role="status">Activations: {count}</p>
+      <Button disabled>Unavailable action</Button>
+    </div>
+  );
 }
 ```
 
@@ -72,9 +74,9 @@ Inherited/delegated types: `React.ButtonHTMLAttributes<HTMLButtonElement>`.
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

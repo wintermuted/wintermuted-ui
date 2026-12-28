@@ -63,110 +63,212 @@
 
       <section class="docs-section" aria-labelledby="library">
         <h2 class="section-title wm-heading" id="library" aria-label="The library" data-docs-heading="The library"><a class="wm-heading-anchor" href="#library" aria-label="Link to The library">#</a>The library</h2>
-        <p>Wintermuted UI combines a framework-independent CSS theme with optional typed React components.
-          Use semantic HTML and the theme on their own, or add React components for reusable interactions.
-          Both use the same styles and design tokens, rather than maintaining separate visual systems.</p>
-        <p>The library covers controls, navigation, layout primitives, data display, and feedback.
+        <p>
+          Wintermuted UI combines a framework-independent CSS theme with optional typed React
+          components. Use semantic HTML and the theme on their own, or add React components for
+          reusable interactions. Both use the same styles and design tokens, rather than maintaining
+          separate visual systems.
+        </p>
+        <p>
+          The library covers controls, navigation, layout primitives, data display, and feedback.
           <a href="./components.html">Find a component</a> by what you need it to do, or
-          <a href="./examples.html">explore working examples</a> to see the pieces together.</p>
+          <a href="./examples.html">explore working examples</a> to see the pieces together.
+        </p>
       </section>
 
       <section class="docs-section" aria-labelledby="philosophy">
         <h2 class="section-title wm-heading" id="philosophy" aria-label="Design philosophy" data-docs-heading="Design philosophy"><a class="wm-heading-anchor" href="#philosophy" aria-label="Link to Design philosophy">#</a>Design philosophy</h2>
         <h3 id="design-goals">Design goals</h3>
         <ul class="token-list">
-          <li><strong>Small and lightweight.</strong> Keep the foundation lean, support modular CSS
-            imports, and avoid unnecessary runtime code.</li>
-          <li><strong>No external libraries unless desired.</strong> Use the CSS theme with native HTML
-            on its own. Opt into React components or integrations such as the react-select adapter
-            only when needed; those integrations require their documented peers.</li>
+          <li>
+            <strong>Small and lightweight.</strong> Keep the foundation lean, support modular CSS
+            imports, and avoid unnecessary runtime code.
+          </li>
+          <li>
+            <strong>No external libraries unless desired.</strong> Use the CSS theme with native
+            HTML on its own. Opt into React components or integrations such as the react-select
+            adapter only when needed; those integrations require their documented peers.
+          </li>
         </ul>
         <h4 id="design-goals-evidence">Current evidence</h4>
-        <p>These are the same live package-size, build, accessibility-lint, accessibility-check and
-          coverage badges shown in the repository README. They describe published packages or main-branch results,
-          not this documentation preview.</p>
         <p>
-          <a href="https://www.npmjs.com/package/@wintermuted/ui-theme"><img src="https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=ui-theme%20unpacked" alt="ui-theme unpacked size" /></a>
-          <a href="https://www.npmjs.com/package/@wintermuted/ui-react"><img src="https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react?label=ui-react%20unpacked" alt="ui-react unpacked size" /></a>
+          These are the same live package-size, build, accessibility-lint, accessibility-check and
+          coverage badges shown in the repository README. They describe published packages or
+          main-branch results, not this documentation preview.
         </p>
         <p>
-          <a href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml?query=branch%3Amain"><img src="https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml/badge.svg?branch=main" alt="Build and compatibility" /></a>
-          <a href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain"><img src="https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main" alt="CSS and JSX accessibility lint" /></a>
+          <a href="https://www.npmjs.com/package/@wintermuted/ui-theme"
+            ><img
+              src="https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-theme?label=ui-theme%20unpacked"
+              alt="ui-theme unpacked size"
+          /></a>
+          <a href="https://www.npmjs.com/package/@wintermuted/ui-react"
+            ><img
+              src="https://img.shields.io/npm/unpacked-size/%40wintermuted%2Fui-react?label=ui-react%20unpacked"
+              alt="ui-react unpacked size"
+          /></a>
         </p>
         <p>
-          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md" hreflang="en"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fbadges%2Faccessibility.json" alt="WCAG 2.2 AA checks" /></a>
-          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md#manual-checks" hreflang="en"><img src="https://img.shields.io/badge/manual_check-not_yet-6e7781" alt="Manual accessibility check: not yet" /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml?query=branch%3Amain"
+            ><img
+              src="https://github.com/wintermuted/wintermuted-ui/actions/workflows/react-package.yml/badge.svg?branch=main"
+              alt="Build and compatibility"
+          /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml?query=branch%3Amain"
+            ><img
+              src="https://github.com/wintermuted/wintermuted-ui/actions/workflows/lint.yml/badge.svg?branch=main"
+              alt="CSS and JSX accessibility lint"
+          /></a>
         </p>
-        <p>Wintermuted UI aims to meet WCAG 2.2 Level AA. Its
-          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md" hreflang="en">Accessibility</a>
-          statement says what the checks cover, what doesn't work yet and how to report a barrier.</p>
         <p>
-          <a href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Flines.json" alt="React unit line coverage" /></a>
-          <a href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fbranches.json" alt="React unit branch coverage" /></a>
-          <a href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Ffunctions.json" alt="React unit function coverage" /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md"
+            hreflang="en"
+            ><img
+              src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fbadges%2Faccessibility.json"
+              alt="WCAG 2.2 AA checks"
+          /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md#manual-checks"
+            hreflang="en"
+            ><img
+              src="https://img.shields.io/badge/manual_check-not_yet-6e7781"
+              alt="Manual accessibility check: not yet"
+          /></a>
         </p>
-        <p>Size badges report each latest npm release's unpacked package size, not minified browser
+        <p>
+          Wintermuted UI aims to meet WCAG 2.2 Level AA. Its
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/accessibility.md"
+            hreflang="en"
+            >Accessibility</a
+          >
+          statement says what the checks cover, what doesn't work yet and how to report a barrier.
+        </p>
+        <p>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"
+            ><img
+              src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Flines.json"
+              alt="React unit line coverage"
+          /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"
+            ><img
+              src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fbranches.json"
+              alt="React unit branch coverage"
+          /></a>
+          <a
+            href="https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain"
+            ><img
+              src="https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Ffunctions.json"
+              alt="React unit function coverage"
+          /></a>
+        </p>
+        <p>
+          Size badges report each latest npm release's unpacked package size, not minified browser
           bundles or dependencies. Coverage measures React library code exercised by unit tests,
           excluding tooling and CSS, and is published from successful main deployments.
-          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/package-sizes.md">Package
-          size budgets</a> separately measure packed CSS and JavaScript import costs, including
-          compressed and peer-inclusive cases.</p>
+          <a href="https://github.com/wintermuted/wintermuted-ui/blob/main/docs/package-sizes.md"
+            >Package size budgets</a
+          >
+          separately measure packed CSS and JavaScript import costs, including compressed and
+          peer-inclusive cases.
+        </p>
         <div class="wm-table-responsive" tabindex="0" role="region" aria-label="Library packages">
           <table class="wm-table">
-            <caption>Public packages and their dependency boundaries. Package names link to their documentation.</caption>
+            <caption>
+              Public packages and their dependency boundaries. Package names link to their
+              documentation.
+            </caption>
             <thead>
-              <tr><th scope="col">Package</th><th scope="col">Purpose</th><th scope="col">Runtime requirements</th></tr>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Runtime requirements</th>
+              </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/README.md">@wintermuted/ui-theme</a></th>
+                <th scope="row">
+                  <a
+                    href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-theme/README.md"
+                    >@wintermuted/ui-theme</a
+                  >
+                </th>
                 <td>CSS theme, design tokens, and component styles.</td>
                 <td>No runtime dependencies or peers.</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md">@wintermuted/ui-react</a></th>
+                <th scope="row">
+                  <a
+                    href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react/README.md"
+                    >@wintermuted/ui-react</a
+                  >
+                </th>
                 <td>Typed React components and theme helpers.</td>
                 <td>Depends on ui-theme; requires React and React DOM peers.</td>
               </tr>
               <tr>
-                <th scope="row"><a href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-select/README.md">@wintermuted/ui-react-select</a></th>
+                <th scope="row">
+                  <a
+                    href="https://github.com/wintermuted/wintermuted-ui/blob/main/packages/ui-react-select/README.md"
+                    >@wintermuted/ui-react-select</a
+                  >
+                </th>
                 <td>Optional typed MultiSelect adapter.</td>
                 <td>Depends on ui-theme; requires React, React DOM, and react-select peers.</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p>The CSS-only foundation needs no external runtime library; optional integrations are not
-          dependency-free. The linked package documentation describes current repository source.</p>
+        <p>
+          The CSS-only foundation needs no external runtime library; optional integrations are not
+          dependency-free. The linked package documentation describes current repository source.
+        </p>
         <h3>One visual source of truth</h3>
-        <p>Shared <code>--wm-*</code> CSS custom properties define the theme.
-          Scoped component styles build on those tokens, so HTML and React consumers can share
-          typography, color, spacing, and light/dark appearance without copying CSS implementations.</p>
+        <p>
+          Shared <code>--wm-*</code> CSS custom properties define the theme. Scoped component styles
+          build on those tokens, so HTML and React consumers can share typography, color, spacing,
+          and light/dark appearance without copying CSS implementations.
+        </p>
         <h3>Native foundations, explicit behavior</h3>
-        <p>Semantic elements, native props and refs, keyboard interaction, and visible focus are part
+        <p>
+          Semantic elements, native props and refs, keyboard interaction, and visible focus are part
           of the component contract. Accessibility still depends on integration: applications must
-          provide meaningful labels, preserve focus, and verify their own content and workflows.</p>
+          provide meaningful labels, preserve focus, and verify their own content and workflows.
+        </p>
         <h3>Compose without handing over your application</h3>
-        <p>Components own their interactions; your application owns routing, records, data fetching,
+        <p>
+          Components own their interactions; your application owns routing, records, data fetching,
           validation, and persistence. Styling is loaded explicitly, and optional integrations stay
-          separate so a simple button does not require a searchable-select dependency.</p>
+          separate so a simple button does not require a searchable-select dependency.
+        </p>
         <h3>Adapt to the person and the task</h3>
-        <p>Light/dark themes and scoped density presets let interfaces adapt without replacing their
+        <p>
+          Light/dark themes and scoped density presets let interfaces adapt without replacing their
           content or application state. Respect system appearance, retain explicit user choices, and
-          choose spacing for the input method rather than treating compactness as a universal goal.</p>
+          choose spacing for the input method rather than treating compactness as a universal goal.
+        </p>
       </section>
 
       <section class="docs-section" aria-labelledby="architecture">
         <h2 class="section-title wm-heading" id="architecture" aria-label="Architecture" data-docs-heading="Architecture"><a class="wm-heading-anchor" href="#architecture" aria-label="Link to Architecture">#</a>Architecture</h2>
-        <p>Explore the <a href="./architecture.html">library architecture</a> for package boundaries,
-          dependency diagrams, and the theme initialization lifecycle.</p>
+        <p>
+          Explore the <a href="./architecture.html">library architecture</a> for package boundaries,
+          dependency diagrams, and the theme initialization lifecycle.
+        </p>
       </section>
 
       <section class="docs-section" aria-labelledby="get-started">
         <h2 class="section-title wm-heading" id="get-started" aria-label="Start building" data-docs-heading="Start building"><a class="wm-heading-anchor" href="#get-started" aria-label="Link to Start building">#</a>Start building</h2>
-        <p>Follow <a href="./installation.html">installation and usage</a> to choose your packages,
+        <p>
+          Follow <a href="./installation.html">installation and usage</a> to choose your packages,
           try the <a href="./theme-playground.html">theme playground</a> to explore appearance, or
-          use <a href="./recipes.html">composition recipes</a> for application-owned workflows.</p>
+          use <a href="./recipes.html">composition recipes</a> for application-owned workflows.
+        </p>
       </section>
     </main>
     </div><footer class="docs-site-footer" aria-label="Showcase theme settings">

@@ -2,7 +2,7 @@
 
 # FieldGroup
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -44,10 +44,15 @@ import { FieldGroup, Input } from "@wintermuted/ui-react";
 /** Shows a project name field with a hint, and an error while the name is too short. */
 export default function FieldGroupExample() {
   const [name, setName] = useState("");
-  return <FieldGroup label="Project name" hint="Use at least three characters."
-    error={name.length > 0 && name.length < 3 ? "Enter at least three characters." : undefined}>
-    <Input value={name} onChange={event => setName(event.currentTarget.value)} />
-  </FieldGroup>;
+  return (
+    <FieldGroup
+      label="Project name"
+      hint="Use at least three characters."
+      error={name.length > 0 && name.length < 3 ? "Enter at least three characters." : undefined}
+    >
+      <Input value={name} onChange={(event) => setName(event.currentTarget.value)} />
+    </FieldGroup>
+  );
 }
 ```
 
@@ -76,9 +81,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "children
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

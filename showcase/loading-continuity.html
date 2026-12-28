@@ -80,34 +80,60 @@
     <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"></path></svg></button><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#loading-continuity">Loading continuity</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#skeleton-sizing">Skeleton sizing</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#initial-load-refresh-failure-and-retry">Initial load, refresh, failure and retry</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#application-owned-policy">Application-owned policy</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#react-api-and-examples">React API and examples</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-load-status">LoadStatus</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-load-status-heading-8">Storybook</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-skeleton">Skeleton</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-skeleton-heading-8">Storybook</a></li></ol></div></details></nav><main class="docs-main" style="min-width: 0"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#components"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span>Components</span></a></li><li><span><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/></svg><span>Status and Messaging</span></span></li><li><span aria-current="page">Loading Continuity</span></li></ol></nav>
       <header class="page-header wm-card card">
         <h1 class="page-title wm-heading" id="loading-continuity" aria-label="Loading continuity" data-docs-heading="Loading continuity"><a class="wm-heading-anchor" href="#loading-continuity" aria-label="Link to Loading continuity">#</a>Loading continuity</h1>
-        <p class="page-lead">Reserve space before the first result. Keep useful content during refresh.</p>
+        <p class="page-lead">
+          Reserve space before the first result. Keep useful content during refresh.
+        </p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-load-status">LoadStatus</a> | <a href="#react-skeleton">Skeleton</a>.</p></nav>
       <h2 id="skeleton-sizing" aria-label="Skeleton sizing" data-docs-heading="Skeleton sizing" class="wm-heading"><a class="wm-heading-anchor" href="#skeleton-sizing" aria-label="Link to Skeleton sizing">#</a>Skeleton sizing</h2>
-      <p>Use known layout dimensions, not random line widths. Circles require equal width and height.
-        Skeleton is decorative, never a progress report. Reduced motion stops its pulse without hiding it.
-        Matching the eventual content footprint can reduce movement, but does not guarantee zero layout shift.</p>
+      <p>
+        Use known layout dimensions, not random line widths. Circles require equal width and height.
+        Skeleton is decorative, never a progress report. Reduced motion stops its pulse without
+        hiding it. Matching the eventual content footprint can reduce movement, but does not
+        guarantee zero layout shift.
+      </p>
       <div aria-hidden="true">
         <span class="wm-skeleton wm-skeleton-circle" style="width: 3rem; height: 3rem"></span>
-        <span class="wm-skeleton" style="width: 16rem; max-width: 100%; height: 1.5rem; margin-top: var(--wm-space-2)"></span>
+        <span
+          class="wm-skeleton"
+          style="width: 16rem; max-width: 100%; height: 1.5rem; margin-top: var(--wm-space-2)"
+        ></span>
       </div>
-      <pre class="code-block" tabindex="0" role="region" aria-label="JSX sample: Skeleton sizing"><code>&lt;Skeleton width="100%" height="8rem" /&gt;
+      <pre
+        class="code-block"
+        tabindex="0"
+        role="region"
+        aria-label="JSX sample: Skeleton sizing"
+      ><code>&lt;Skeleton width="100%" height="8rem" /&gt;
 &lt;Skeleton width="3rem" height="3rem" shape="circle" animated={false} /&gt;</code></pre>
       <h2 id="initial-load-refresh-failure-and-retry" aria-label="Initial load, refresh, failure and retry" data-docs-heading="Initial load, refresh, failure and retry" class="wm-heading"><a class="wm-heading-anchor" href="#initial-load-refresh-failure-and-retry" aria-label="Link to Initial load, refresh, failure and retry">#</a>Initial load, refresh, failure and retry</h2>
-      <p>Complete the initial request, edit a note, then refresh and fail the request. The successful snapshot
-        and draft stay mounted and readable. Retry retains them until the next successful response.</p>
+      <p>
+        Complete the initial request, edit a note, then refresh and fail the request. The successful
+        snapshot and draft stay mounted and readable. Retry retains them until the next successful
+        response.
+      </p>
       <div id="loading-continuity-root"></div>
       <h2 id="application-owned-policy" aria-label="Application-owned policy" data-docs-heading="Application-owned policy" class="wm-heading"><a class="wm-heading-anchor" href="#application-owned-policy" aria-label="Link to Application-owned policy">#</a>Application-owned policy</h2>
-      <p>This example uses one LoadStatus for initial loading, refresh or failure, and one RefreshAction for retry.
-        Do not wrap it in another live region or use an announcing Spinner as its decorative icon.
-        The retained content is not hidden, dimmed or put inside a busy live region. The button's busy state
-        applies only to the request action. Request completion updates the visible snapshot; no extra live region is added.</p>
-      <p>Requests, cancellation, race protection, timers, snapshot retention and domain state belong to your
-        application. In a real request, commit a new snapshot only on success; on failure keep the previous
-        snapshot and report that it may be stale. Avoid clearing data at the start of a refresh.</p>
-      <p><a href="./loading-actions.html">Loading and action contracts</a> ·
-        <a href="../storybook/?path=/story/recipes-loading-continuity--initial-load">Interactive recipe in Storybook</a></p>
+      <p>
+        This example uses one LoadStatus for initial loading, refresh or failure, and one
+        RefreshAction for retry. Do not wrap it in another live region or use an announcing Spinner
+        as its decorative icon. The retained content is not hidden, dimmed or put inside a busy live
+        region. The button's busy state applies only to the request action. Request completion
+        updates the visible snapshot; no extra live region is added.
+      </p>
+      <p>
+        Requests, cancellation, race protection, timers, snapshot retention and domain state belong
+        to your application. In a real request, commit a new snapshot only on success; on failure
+        keep the previous snapshot and report that it may be stale. Avoid clearing data at the start
+        of a refresh.
+      </p>
+      <p>
+        <a href="./loading-actions.html">Loading and action contracts</a> ·
+        <a href="../storybook/?path=/story/recipes-loading-continuity--initial-load"
+          >Interactive recipe in Storybook</a
+        >
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="LoadStatus">
@@ -131,25 +157,56 @@ import &quot;@wintermuted/ui-theme/styles/components/load-status.css&quot;;</cod
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="FeedbackExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { Alert, Badge, Button, LoadStatus, ProgressBar, RefreshAction, Skeleton, Spinner, Toast } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Alert,
+  Badge,
+  Button,
+  LoadStatus,
+  ProgressBar,
+  RefreshAction,
+  Skeleton,
+  Spinner,
+  Toast,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /** Shows the feedback components, including a failed load that can be retried and a toast. */
 export default function FeedbackExample() {
   const [failed, setFailed] = useState(true);
   const [notice, setNotice] = useState(false);
-  return &lt;&gt;
-    &lt;Badge tone=&quot;info&quot;&gt;Draft&lt;/Badge&gt;
-    &lt;Alert tone=&quot;info&quot;&gt;Changes in this example are local only.&lt;/Alert&gt;
-    &lt;LoadStatus issues={failed ? [{ message: &quot;The demonstration request failed.&quot;, retry: () =&gt; setFailed(false) }] : []}
-      labels={{ retry: &quot;Retry demonstration&quot;, loading: &quot;Loading projects&quot; }} /&gt;
-    &lt;RefreshAction loading={false} error={failed} onRefresh={() =&gt; setFailed(false)}
-      labels={{ idle: &quot;Refresh demonstration&quot;, loading: &quot;Refreshing projects&quot;, retry: &quot;Retry refresh&quot; }} /&gt;
-    &lt;Spinner label=&quot;Loading project preview&quot; /&gt;
-    &lt;Skeleton width=&quot;100%&quot; height=&quot;2rem&quot; /&gt;
-    &lt;ProgressBar value={3} max={10} label=&quot;Review progress&quot; /&gt;
-    &lt;Button onClick={() =&gt; setNotice(true)}&gt;Show saved notice&lt;/Button&gt;
-    &lt;Toast open={notice} message=&quot;Demonstration saved locally.&quot; dismissLabel=&quot;Dismiss saved notice&quot; onDismiss={() =&gt; setNotice(false)} /&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Badge tone=&quot;info&quot;&gt;Draft&lt;/Badge&gt;
+      &lt;Alert tone=&quot;info&quot;&gt;Changes in this example are local only.&lt;/Alert&gt;
+      &lt;LoadStatus
+        issues={
+          failed
+            ? [{ message: &quot;The demonstration request failed.&quot;, retry: () =&gt; setFailed(false) }]
+            : []
+        }
+        labels={{ retry: &quot;Retry demonstration&quot;, loading: &quot;Loading projects&quot; }}
+      /&gt;
+      &lt;RefreshAction
+        loading={false}
+        error={failed}
+        onRefresh={() =&gt; setFailed(false)}
+        labels={{
+          idle: &quot;Refresh demonstration&quot;,
+          loading: &quot;Refreshing projects&quot;,
+          retry: &quot;Retry refresh&quot;,
+        }}
+      /&gt;
+      &lt;Spinner label=&quot;Loading project preview&quot; /&gt;
+      &lt;Skeleton width=&quot;100%&quot; height=&quot;2rem&quot; /&gt;
+      &lt;ProgressBar value={3} max={10} label=&quot;Review progress&quot; /&gt;
+      &lt;Button onClick={() =&gt; setNotice(true)}&gt;Show saved notice&lt;/Button&gt;
+      &lt;Toast
+        open={notice}
+        message=&quot;Demonstration saved locally.&quot;
+        dismissLabel=&quot;Dismiss saved notice&quot;
+        onDismiss={() =&gt; setNotice(false)}
+      /&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="loading-continuity.html">LoadStatus HTML/CSS anatomy and examples</a></p></section>
 <section id="react-load-status-reference-3"><h4 id="react-load-status-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-load-status-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -158,8 +215,8 @@ export default function FeedbackExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="LoadStatus props"><table><caption>Explicit library props for LoadStatus</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>issues</code></td><td><code>readonly LoadIssue[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>warnings</code></td><td><code>readonly string[]</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>loading</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>labels</code></td><td><code>{ retry: string; loading: string }</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>formatMessage</code></td><td><code>(errors: readonly string[], warnings: readonly string[]) =&gt; string</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>renderHelp</code></td><td><code>(help: LoadStatusHelp) =&gt; React.ReactNode</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>retryIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>loadingIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-load-status-reference-4"><h4 id="react-load-status-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-load-status-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>RefreshAction uses Button&#39;s variant/size/native styling APIs. LoadStatus exposes className; Spinner accepts native span styling. Skeleton accepts dimensions, shape, animated, className and style; explicit dimensions win over style. ProgressBar accepts native progress styling. Use each reference&#39;s generated modular CSS plan; load-status.css includes spinner.css transitively.</p></section>
 <section id="react-load-status-reference-5"><h4 id="react-load-status-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-load-status-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>
@@ -197,8 +254,8 @@ import &quot;@wintermuted/ui-theme/styles/components/skeleton.css&quot;;</code><
 <div class="reference-table" tabindex="0" role="region" aria-label="Skeleton props"><table><caption>Explicit library props for Skeleton</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>style</code></td><td><code>React.CSSProperties</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>width</code></td><td><code>NonNullable&lt;React.CSSProperties[&quot;width&quot;]&gt;</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>height</code></td><td><code>NonNullable&lt;React.CSSProperties[&quot;height&quot;]&gt;</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>shape</code></td><td><code>&quot;rectangle&quot; | &quot;circle&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>animated</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-skeleton-reference-4"><h4 id="react-skeleton-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-skeleton-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>RefreshAction uses Button&#39;s variant/size/native styling APIs. LoadStatus exposes className; Spinner accepts native span styling. Skeleton accepts dimensions, shape, animated, className and style; explicit dimensions win over style. ProgressBar accepts native progress styling. Use each reference&#39;s generated modular CSS plan; load-status.css includes spinner.css transitively.</p></section>
 <section id="react-skeleton-reference-5"><h4 id="react-skeleton-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-skeleton-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

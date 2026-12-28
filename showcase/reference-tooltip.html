@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="Tooltip">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="tooltip" aria-label="Tooltip" data-docs-heading="Tooltip"><a class="wm-heading-anchor" href="#tooltip" aria-label="Link to Tooltip">#</a>Tooltip</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./tooltip.html#react-tooltip">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/Tooltip.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -92,7 +92,17 @@ import &quot;@wintermuted/ui-theme/styles/components/tooltip.css&quot;;</code></
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="DisclosureExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Accordion,
+  ActionDisclosure,
+  Button,
+  FieldGroup,
+  Input,
+  Menu,
+  Popover,
+  Tabs,
+  Tooltip,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
@@ -100,20 +110,47 @@ import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, 
  */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
-  return &lt;&gt;
-    &lt;Accordion title=&quot;Project details&quot;&gt;&lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;&lt;/Accordion&gt;
-    &lt;ActionDisclosure title=&quot;Review checklist&quot; action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions(value =&gt; value + 1) }}&gt;
-      &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
-    &lt;/ActionDisclosure&gt;
-    &lt;Tabs label=&quot;Project views&quot; items={[
-      { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
-      { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
-    ]} /&gt;
-    &lt;Menu label=&quot;Project actions&quot; items={[{ id: &quot;record&quot;, label: &quot;Record review&quot;, onSelect: () =&gt; setActions(value =&gt; value + 1) }]} /&gt;
-    &lt;Tooltip text=&quot;Records one local review&quot;&gt;&lt;Button onClick={() =&gt; setActions(value =&gt; value + 1)}&gt;Record review&lt;/Button&gt;&lt;/Tooltip&gt;
-    &lt;Popover label=&quot;Edit project note&quot;&gt;&lt;FieldGroup label=&quot;Note&quot;&gt;&lt;Input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/FieldGroup&gt;&lt;/Popover&gt;
-    &lt;p&gt;&lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Accordion title=&quot;Project details&quot;&gt;
+        &lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;
+      &lt;/Accordion&gt;
+      &lt;ActionDisclosure
+        title=&quot;Review checklist&quot;
+        action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions((value) =&gt; value + 1) }}
+      &gt;
+        &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
+      &lt;/ActionDisclosure&gt;
+      &lt;Tabs
+        label=&quot;Project views&quot;
+        items={[
+          { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
+          { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
+        ]}
+      /&gt;
+      &lt;Menu
+        label=&quot;Project actions&quot;
+        items={[
+          {
+            id: &quot;record&quot;,
+            label: &quot;Record review&quot;,
+            onSelect: () =&gt; setActions((value) =&gt; value + 1),
+          },
+        ]}
+      /&gt;
+      &lt;Tooltip text=&quot;Records one local review&quot;&gt;
+        &lt;Button onClick={() =&gt; setActions((value) =&gt; value + 1)}&gt;Record review&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Popover label=&quot;Edit project note&quot;&gt;
+        &lt;FieldGroup label=&quot;Note&quot;&gt;
+          &lt;Input defaultValue=&quot;Ready for review&quot; /&gt;
+        &lt;/FieldGroup&gt;
+      &lt;/Popover&gt;
+      &lt;p&gt;
+        &lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="tooltip.html">Tooltip HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -122,8 +159,8 @@ export default function DisclosureExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="Tooltip props"><table><caption>Explicit library props for Tooltip</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>children</code></td><td><code>React.ReactElement</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;above&quot; | &quot;right&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Use documented text and placement with tooltip.css. The child owns its own styling. Tooltip exposes no className/style or interactive-content slot.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

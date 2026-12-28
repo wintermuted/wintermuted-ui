@@ -2,7 +2,7 @@
 
 # Toast
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -38,25 +38,56 @@ This live React composition imports the public package and includes this export 
 
 ```tsx
 import React, { useState } from "react";
-import { Alert, Badge, Button, LoadStatus, ProgressBar, RefreshAction, Skeleton, Spinner, Toast } from "@wintermuted/ui-react";
+import {
+  Alert,
+  Badge,
+  Button,
+  LoadStatus,
+  ProgressBar,
+  RefreshAction,
+  Skeleton,
+  Spinner,
+  Toast,
+} from "@wintermuted/ui-react";
 
 /** Shows the feedback components, including a failed load that can be retried and a toast. */
 export default function FeedbackExample() {
   const [failed, setFailed] = useState(true);
   const [notice, setNotice] = useState(false);
-  return <>
-    <Badge tone="info">Draft</Badge>
-    <Alert tone="info">Changes in this example are local only.</Alert>
-    <LoadStatus issues={failed ? [{ message: "The demonstration request failed.", retry: () => setFailed(false) }] : []}
-      labels={{ retry: "Retry demonstration", loading: "Loading projects" }} />
-    <RefreshAction loading={false} error={failed} onRefresh={() => setFailed(false)}
-      labels={{ idle: "Refresh demonstration", loading: "Refreshing projects", retry: "Retry refresh" }} />
-    <Spinner label="Loading project preview" />
-    <Skeleton width="100%" height="2rem" />
-    <ProgressBar value={3} max={10} label="Review progress" />
-    <Button onClick={() => setNotice(true)}>Show saved notice</Button>
-    <Toast open={notice} message="Demonstration saved locally." dismissLabel="Dismiss saved notice" onDismiss={() => setNotice(false)} />
-  </>;
+  return (
+    <>
+      <Badge tone="info">Draft</Badge>
+      <Alert tone="info">Changes in this example are local only.</Alert>
+      <LoadStatus
+        issues={
+          failed
+            ? [{ message: "The demonstration request failed.", retry: () => setFailed(false) }]
+            : []
+        }
+        labels={{ retry: "Retry demonstration", loading: "Loading projects" }}
+      />
+      <RefreshAction
+        loading={false}
+        error={failed}
+        onRefresh={() => setFailed(false)}
+        labels={{
+          idle: "Refresh demonstration",
+          loading: "Refreshing projects",
+          retry: "Retry refresh",
+        }}
+      />
+      <Spinner label="Loading project preview" />
+      <Skeleton width="100%" height="2rem" />
+      <ProgressBar value={3} max={10} label="Review progress" />
+      <Button onClick={() => setNotice(true)}>Show saved notice</Button>
+      <Toast
+        open={notice}
+        message="Demonstration saved locally."
+        dismissLabel="Dismiss saved notice"
+        onDismiss={() => setNotice(false)}
+      />
+    </>
+  );
 }
 ```
 
@@ -81,9 +112,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

@@ -75,28 +75,42 @@
         <h1 class="page-title wm-heading" id="accordion-2" aria-label="Accordion" data-docs-heading="Accordion"><a class="wm-heading-anchor" href="#accordion-2" aria-label="Link to Accordion">#</a>Accordion</h1>
         <p>Native disclosure with the same markup and styles as React Accordion.</p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-accordion">Accordion</a>.</p></nav>
       <h2 id="accordion" aria-label="Details and summary" data-docs-heading="Details and summary" class="wm-heading"><a class="wm-heading-anchor" href="#accordion" aria-label="Link to Details and summary">#</a>Details and summary</h2>
-      <p>Use <code>.wm-accordion</code> and <code>.wm-accordion-body</code> from
-        <code>styles/components/accordion.css</code>. Enter or Space toggles the summary;
-        the browser supplies expanded semantics. Add <code>open</code> for an initially expanded item.</p>
+      <p>
+        Use <code>.wm-accordion</code> and <code>.wm-accordion-body</code> from
+        <code>styles/components/accordion.css</code>. Enter or Space toggles the summary; the
+        browser supplies expanded semantics. Add <code>open</code> for an initially expanded item.
+      </p>
       <div id="accordion-example" class="component-demo" data-demo="static">
         <details class="wm-accordion" open>
           <summary>Installation requirements</summary>
-          <div class="wm-accordion-body">Load the theme stylesheet once. No React or JavaScript is needed.</div>
+          <div class="wm-accordion-body">
+            Load the theme stylesheet once. No React or JavaScript is needed.
+          </div>
         </details>
         <details class="wm-accordion">
           <summary>Can multiple sections stay open?</summary>
-          <div class="wm-accordion-body">Yes. Each disclosure is independent; hidden content remains mounted.</div>
+          <div class="wm-accordion-body">
+            Yes. Each disclosure is independent; hidden content remains mounted.
+          </div>
         </details>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Details and summary"><code class="language-html" data-demo-markup="accordion-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Details and summary"
+        ><code class="language-html" data-demo-markup="accordion-example"></code></pre>
       </div>
-      <p>For a separate header action, use <a href="./loading-actions.html#action-disclosure">ActionDisclosure</a>,
-        not an interactive button nested inside summary. <a href="./react.html">React counterpart</a>.</p>
+      <p>
+        For a separate header action, use
+        <a href="./loading-actions.html#action-disclosure">ActionDisclosure</a>, not an interactive
+        button nested inside summary. <a href="./react.html">React counterpart</a>.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="Accordion">
@@ -119,7 +133,17 @@ import &quot;@wintermuted/ui-theme/styles/components/accordion.css&quot;;</code>
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="DisclosureExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Accordion,
+  ActionDisclosure,
+  Button,
+  FieldGroup,
+  Input,
+  Menu,
+  Popover,
+  Tabs,
+  Tooltip,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
@@ -127,20 +151,47 @@ import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, 
  */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
-  return &lt;&gt;
-    &lt;Accordion title=&quot;Project details&quot;&gt;&lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;&lt;/Accordion&gt;
-    &lt;ActionDisclosure title=&quot;Review checklist&quot; action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions(value =&gt; value + 1) }}&gt;
-      &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
-    &lt;/ActionDisclosure&gt;
-    &lt;Tabs label=&quot;Project views&quot; items={[
-      { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
-      { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
-    ]} /&gt;
-    &lt;Menu label=&quot;Project actions&quot; items={[{ id: &quot;record&quot;, label: &quot;Record review&quot;, onSelect: () =&gt; setActions(value =&gt; value + 1) }]} /&gt;
-    &lt;Tooltip text=&quot;Records one local review&quot;&gt;&lt;Button onClick={() =&gt; setActions(value =&gt; value + 1)}&gt;Record review&lt;/Button&gt;&lt;/Tooltip&gt;
-    &lt;Popover label=&quot;Edit project note&quot;&gt;&lt;FieldGroup label=&quot;Note&quot;&gt;&lt;Input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/FieldGroup&gt;&lt;/Popover&gt;
-    &lt;p&gt;&lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Accordion title=&quot;Project details&quot;&gt;
+        &lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;
+      &lt;/Accordion&gt;
+      &lt;ActionDisclosure
+        title=&quot;Review checklist&quot;
+        action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions((value) =&gt; value + 1) }}
+      &gt;
+        &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
+      &lt;/ActionDisclosure&gt;
+      &lt;Tabs
+        label=&quot;Project views&quot;
+        items={[
+          { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
+          { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
+        ]}
+      /&gt;
+      &lt;Menu
+        label=&quot;Project actions&quot;
+        items={[
+          {
+            id: &quot;record&quot;,
+            label: &quot;Record review&quot;,
+            onSelect: () =&gt; setActions((value) =&gt; value + 1),
+          },
+        ]}
+      /&gt;
+      &lt;Tooltip text=&quot;Records one local review&quot;&gt;
+        &lt;Button onClick={() =&gt; setActions((value) =&gt; value + 1)}&gt;Record review&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Popover label=&quot;Edit project note&quot;&gt;
+        &lt;FieldGroup label=&quot;Note&quot;&gt;
+          &lt;Input defaultValue=&quot;Ready for review&quot; /&gt;
+        &lt;/FieldGroup&gt;
+      &lt;/Popover&gt;
+      &lt;p&gt;
+        &lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="accordion.html">Accordion HTML/CSS anatomy and examples</a></p></section>
 <section id="react-accordion-reference-3"><h4 id="react-accordion-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-accordion-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -150,8 +201,8 @@ export default function DisclosureExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.DetailsHTMLAttributes&lt;HTMLDetailsElement&gt;, &quot;title&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-accordion-reference-4"><h4 id="react-accordion-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-accordion-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use native className/style and details open state with accordion.css. Keep summary focus visible and expanded/collapsed content understandable.</p></section>
 <section id="react-accordion-reference-5"><h4 id="react-accordion-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-accordion-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

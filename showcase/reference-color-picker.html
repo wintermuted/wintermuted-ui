@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="ColorPicker">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="colorpicker" aria-label="ColorPicker" data-docs-heading="ColorPicker"><a class="wm-heading-anchor" href="#colorpicker" aria-label="Link to ColorPicker">#</a>ColorPicker</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./color-picker.html#react-color-picker">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/ColorPicker.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -98,17 +98,45 @@ import { ColorPicker, NumberStepper } from &quot;@wintermuted/ui-react&quot;;
 export default function ValueControlsExample() {
   const [value, setValue] = useState(3);
   const [color, setColor] = useState(&quot;#336699&quot;);
-  return &lt;&gt;
-    &lt;NumberStepper value={value} min={1} max={10} step={1} onChange={setValue}
-      label=&quot;Reviewers&quot; decreaseLabel=&quot;Remove reviewer&quot; increaseLabel=&quot;Add reviewer&quot; valueLabel={`${value} reviewers`}
-      decreaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;-&lt;/span&gt;} increaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;} /&gt;
-    &lt;ColorPicker value={color} onChange={setColor} onSelect={setColor}
-      label=&quot;Project color&quot; inputLabel=&quot;Custom color&quot; hexLabel=&quot;Hex&quot; invalidLabel=&quot;Enter a six-digit hex color&quot;
-      groups={[{ id: &quot;project&quot;, label: &quot;Project colors&quot;, choices: [
-        { value: &quot;#336699&quot;, label: &quot;Ocean&quot; }, { value: &quot;#996633&quot;, label: &quot;Clay&quot; },
-      ] }]} /&gt;
-    &lt;p&gt;Reviewers: {value}. Project color: {color}.&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;NumberStepper
+        value={value}
+        min={1}
+        max={10}
+        step={1}
+        onChange={setValue}
+        label=&quot;Reviewers&quot;
+        decreaseLabel=&quot;Remove reviewer&quot;
+        increaseLabel=&quot;Add reviewer&quot;
+        valueLabel={`${value} reviewers`}
+        decreaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;-&lt;/span&gt;}
+        increaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;}
+      /&gt;
+      &lt;ColorPicker
+        value={color}
+        onChange={setColor}
+        onSelect={setColor}
+        label=&quot;Project color&quot;
+        inputLabel=&quot;Custom color&quot;
+        hexLabel=&quot;Hex&quot;
+        invalidLabel=&quot;Enter a six-digit hex color&quot;
+        groups={[
+          {
+            id: &quot;project&quot;,
+            label: &quot;Project colors&quot;,
+            choices: [
+              { value: &quot;#336699&quot;, label: &quot;Ocean&quot; },
+              { value: &quot;#996633&quot;, label: &quot;Clay&quot; },
+            ],
+          },
+        ]}
+      /&gt;
+      &lt;p&gt;
+        Reviewers: {value}. Project color: {color}.
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="color-picker.html">ColorPicker HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -117,8 +145,8 @@ export default function ValueControlsExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="ColorPicker props"><table><caption>Explicit library props for ColorPicker</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>groups</code></td><td><code>readonly ColorGroup[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onSelect</code></td><td><code>(value: string, group: string, index: number) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onChange</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onCommit</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>inputLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>hexLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>invalidLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>inputId</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>draftValue</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>onDraftChange</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;above&quot; | &quot;right&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>triggerClassName</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Use className, triggerClassName and placement with color-picker.css. Keep swatch selection, invalid draft, disabled and focus states legible. Use named colors as well as color chips.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

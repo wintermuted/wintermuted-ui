@@ -38,11 +38,11 @@ doctype, document language, charset, title, and responsive viewport:
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Your project</title>
-    <link rel="stylesheet" href="./theme/index.css">
-    <link rel="stylesheet" href="./landing.css">
+    <link rel="stylesheet" href="./theme/index.css" />
+    <link rel="stylesheet" href="./landing.css" />
   </head>
   <body>
     <!-- Insert the landing HTML below. -->
@@ -59,7 +59,7 @@ Keep one main landmark and unique IDs.
 
 ### HTML
 
-[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/page-templates/landing.html)
+[Shared HTML source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/page-templates/landing.html)
 
 ```html
 <div class="landing-page">
@@ -76,8 +76,10 @@ Keep one main landmark and unique IDs.
     <section class="landing-page__hero" aria-labelledby="landing-title">
       <div class="wm-app-shell landing-page__intro">
         <h1 id="landing-title">Make room for your next idea.</h1>
-        <p>A starting point for a personal site, product introduction, or small app.
-          Enough structure to begin, with space to make it yours.</p>
+        <p>
+          A starting point for a personal site, product introduction, or small app. Enough structure
+          to begin, with space to make it yours.
+        </p>
         <a class="wm-btn wm-btn-primary" href="#page-notes">Explore the page notes</a>
       </div>
     </section>
@@ -85,27 +87,35 @@ Keep one main landmark and unique IDs.
       <details>
         <summary id="page-notes">Page notes: try a longer page</summary>
         <h2>Start with the shell</h2>
-        <p>The outer page owns the viewport minimum. Its main region grows into
-          the room left by the header and footer. The hero fills that region,
-          rather than demanding another full viewport.</p>
+        <p>
+          The outer page owns the viewport minimum. Its main region grows into the room left by the
+          header and footer. The hero fills that region, rather than demanding another full
+          viewport.
+        </p>
         <h2>Keep content in flow</h2>
-        <p>Expand this section, enlarge your text, or make the window shorter.
-          Content determines the page height when it needs more room. Nothing is
-          cropped, and the footer stays after the main content in source order.</p>
+        <p>
+          Expand this section, enlarge your text, or make the window shorter. Content determines the
+          page height when it needs more room. Nothing is cropped, and the footer stays after the
+          main content in source order.
+        </p>
         <h2>Choose footer behavior</h2>
-        <p>The default footer sits at the bottom of short pages and follows long
-          content. Add the existing wm-sticky-bottom class to keep it visible
-          at the bottom of the viewport while scrolling. Sticky positioning still
-          participates in flow; it is not a fixed overlay.</p>
+        <p>
+          The default footer sits at the bottom of short pages and follows long content. Add the
+          existing wm-sticky-bottom class to keep it visible at the bottom of the viewport while
+          scrolling. Sticky positioning still participates in flow; it is not a fixed overlay.
+        </p>
         <h2>Make it your own</h2>
-        <p>Replace this sample copy and navigation with your content and routes.
-          Keep the main landmark, heading hierarchy, skip link, visible focus,
-          and readable contrast. The header is optional; the main region grows
-          automatically when you remove it.</p>
+        <p>
+          Replace this sample copy and navigation with your content and routes. Keep the main
+          landmark, heading hierarchy, skip link, visible focus, and readable contrast. The header
+          is optional; the main region grows automatically when you remove it.
+        </p>
         <h2>Use your document theme</h2>
-        <p>Colors and typography come from Wintermuted tokens. The application
-          chooses light or dark on the document root and owns preference
-          persistence. The layout itself needs neither JavaScript nor React.</p>
+        <p>
+          Colors and typography come from Wintermuted tokens. The application chooses light or dark
+          on the document root and owns preference persistence. The layout itself needs neither
+          JavaScript nor React.
+        </p>
       </details>
     </div>
   </main>
@@ -139,7 +149,7 @@ if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(<LandingPage />);
 ```
 
-[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/page-templates/LandingPage.tsx)
+[Shared React source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/page-templates/LandingPage.tsx)
 
 ```tsx
 /** Props for {@link LandingPage}. */
@@ -153,61 +163,83 @@ interface LandingPageProps {
 }
 
 /** Shows a landing page template with an optional header, a hero, page notes and a footer. */
-export function LandingPage({ showHeader = true, stickyFooter = false, longContent = false }: LandingPageProps) {
-  return <div className="landing-page">
-    <a className="landing-page__skip" href="#main-content">Skip to content</a>
-    {showHeader && <header className="landing-page__header">
-      <div className="wm-app-shell landing-page__bar">
-        <a href="./templates.html">Your project</a>
-        <nav className="wm-app-nav" aria-label="Primary">
-          <a href="#page-notes">Page notes</a>
-        </nav>
-      </div>
-    </header>}
-    <main className="landing-page__main" id="main-content" tabIndex={-1}>
-      <section className="landing-page__hero" aria-labelledby="landing-title">
-        <div className="wm-app-shell landing-page__intro">
-          <h1 id="landing-title">Make room for your next idea.</h1>
-          <p>A starting point for a personal site, product introduction, or small app.
-            Enough structure to begin, with space to make it yours.</p>
-          <a className="wm-btn wm-btn-primary" href="#page-notes">Explore the page notes</a>
+export function LandingPage({
+  showHeader = true,
+  stickyFooter = false,
+  longContent = false,
+}: LandingPageProps) {
+  return (
+    <div className="landing-page">
+      <a className="landing-page__skip" href="#main-content">
+        Skip to content
+      </a>
+      {showHeader && (
+        <header className="landing-page__header">
+          <div className="wm-app-shell landing-page__bar">
+            <a href="./templates.html">Your project</a>
+            <nav className="wm-app-nav" aria-label="Primary">
+              <a href="#page-notes">Page notes</a>
+            </nav>
+          </div>
+        </header>
+      )}
+      <main className="landing-page__main" id="main-content" tabIndex={-1}>
+        <section className="landing-page__hero" aria-labelledby="landing-title">
+          <div className="wm-app-shell landing-page__intro">
+            <h1 id="landing-title">Make room for your next idea.</h1>
+            <p>
+              A starting point for a personal site, product introduction, or small app. Enough
+              structure to begin, with space to make it yours.
+            </p>
+            <a className="wm-btn wm-btn-primary" href="#page-notes">
+              Explore the page notes
+            </a>
+          </div>
+        </section>
+        <div className="wm-app-shell landing-page__notes">
+          <details open={longContent}>
+            <summary id="page-notes">Page notes: try a longer page</summary>
+            <h2>Start with the shell</h2>
+            <p>
+              The outer page owns the viewport minimum. Its main region grows into the room left by
+              the header and footer. The hero fills that region, rather than demanding another full
+              viewport.
+            </p>
+            <h2>Keep content in flow</h2>
+            <p>
+              Expand this section, enlarge your text, or make the window shorter. Content determines
+              the page height when it needs more room. Nothing is cropped, and the footer stays
+              after the main content in source order.
+            </p>
+            <h2>Choose footer behavior</h2>
+            <p>
+              The default footer sits at the bottom of short pages and follows long content. Add the
+              existing wm-sticky-bottom class to keep it visible at the bottom of the viewport while
+              scrolling. Sticky positioning still participates in flow; it is not a fixed overlay.
+            </p>
+            <h2>Make it your own</h2>
+            <p>
+              Replace this sample copy and navigation with your content and routes. Keep the main
+              landmark, heading hierarchy, skip link, visible focus, and readable contrast. The
+              header is optional; the main region grows automatically when you remove it.
+            </p>
+            <h2>Use your document theme</h2>
+            <p>
+              Colors and typography come from Wintermuted tokens. The application chooses light or
+              dark on the document root and owns preference persistence. The layout itself needs
+              neither JavaScript nor React.
+            </p>
+          </details>
         </div>
-      </section>
-      <div className="wm-app-shell landing-page__notes">
-        <details open={longContent}>
-          <summary id="page-notes">Page notes: try a longer page</summary>
-          <h2>Start with the shell</h2>
-          <p>The outer page owns the viewport minimum. Its main region grows into
-            the room left by the header and footer. The hero fills that region,
-            rather than demanding another full viewport.</p>
-          <h2>Keep content in flow</h2>
-          <p>Expand this section, enlarge your text, or make the window shorter.
-            Content determines the page height when it needs more room. Nothing is
-            cropped, and the footer stays after the main content in source order.</p>
-          <h2>Choose footer behavior</h2>
-          <p>The default footer sits at the bottom of short pages and follows long
-            content. Add the existing wm-sticky-bottom class to keep it visible
-            at the bottom of the viewport while scrolling. Sticky positioning still
-            participates in flow; it is not a fixed overlay.</p>
-          <h2>Make it your own</h2>
-          <p>Replace this sample copy and navigation with your content and routes.
-            Keep the main landmark, heading hierarchy, skip link, visible focus,
-            and readable contrast. The header is optional; the main region grows
-            automatically when you remove it.</p>
-          <h2>Use your document theme</h2>
-          <p>Colors and typography come from Wintermuted tokens. The application
-            chooses light or dark on the document root and owns preference
-            persistence. The layout itself needs neither JavaScript nor React.</p>
-        </details>
-      </div>
-    </main>
-    <footer className={`landing-page__footer${stickyFooter ? " wm-sticky-bottom" : ""}`}>
-      <div className="wm-app-shell landing-page__bar">
-        <span>Your project</span>
-        <a href="./template-page-shell.html">Template guide</a>
-      </div>
-    </footer>
-  </div>;
+      </main>
+      <footer className={`landing-page__footer${stickyFooter ? " wm-sticky-bottom" : ""}`}>
+        <div className="wm-app-shell landing-page__bar">
+          <span>Your project</span>
+          <a href="./template-page-shell.html">Template guide</a>
+        </div>
+      </footer>
+    </div>
+  );
 }
 ```
 
@@ -221,7 +253,7 @@ Keep routing and theme state in your application.
 
 ### Application CSS: landing.css
 
-[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/page-templates/landing.css)
+[Shared application CSS source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/page-templates/landing.css)
 
 ```css
 .landing-page {
@@ -384,7 +416,7 @@ long content must remain reachable by ordinary document scrolling.
 
 - [Composition recipes](./recipes.md): forms, lists, tables and application state.
 - [Customization](./customization.md): application classes, tokens and import choices.
-- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/starters/README.md): complete CSS-only, React and SSR projects.
+- [Consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/starters/README.md): complete CSS-only, React and SSR projects.
 
 ## Additional page and app templates
 
@@ -418,7 +450,7 @@ overview; Overworld's Nearby map/results view; and this documentation shell.
 Sample copy, product illustration and map are purpose-built for these examples.
 No application data, service credentials or third-party map assets are included.
 
-Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/page-templates/)
+Browse the [shared template sources](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/page-templates/)
 for each template's HTML, React, CSS, and optional behavior module, including
 `TemplateFrame.tsx` and `template-base.css`.
 
@@ -588,18 +620,28 @@ import type { ReactNode } from "react";
  * primary navigation, the `children` in `main`, and a sample-content footer.
  */
 export function TemplateFrame({ brand, children }: { brand: string; children: ReactNode }) {
-  return <div className="template-page">
-    <a className="template-skip" href="#template-main">Skip to content</a>
-    <header className="template-topbar">
-      <a className="template-brand" href="./templates.html">{brand}</a>
-      <nav aria-label="Primary">
-        <a href="#template-main">Overview</a>
-        <a href="./templates.html">Template gallery</a>
-      </nav>
-    </header>
-    <main id="template-main" tabIndex={-1} className="template-body">{children}</main>
-    <footer className="template-footer">Sample content. Adapt routes and data for your application.</footer>
-  </div>;
+  return (
+    <div className="template-page">
+      <a className="template-skip" href="#template-main">
+        Skip to content
+      </a>
+      <header className="template-topbar">
+        <a className="template-brand" href="./templates.html">
+          {brand}
+        </a>
+        <nav aria-label="Primary">
+          <a href="#template-main">Overview</a>
+          <a href="./templates.html">Template gallery</a>
+        </nav>
+      </header>
+      <main id="template-main" tabIndex={-1} className="template-body">
+        {children}
+      </main>
+      <footer className="template-footer">
+        Sample content. Adapt routes and data for your application.
+      </footer>
+    </div>
+  );
 }
 ```
 
@@ -618,14 +660,19 @@ Copy `template-base.css`, `editorial.css`, and the HTML or React source below. R
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Fieldwork journal</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
     <div class="editorial-template">
       <header class="editorial-template__heading">
         <h1>Leave a little room for the unknown.</h1>
         <p>A field note on making a project small enough to begin, and open enough to change.</p>
-        <p class="template-muted">Fieldwork editorial team · <time datetime="2026-11-18">18 November 2026</time> · 4 minute read</p>
+        <p class="template-muted">
+          Fieldwork editorial team · <time datetime="2026-11-18">18 November 2026</time> · 4 minute
+          read
+        </p>
       </header>
       <div class="template-layout">
         <nav class="template-sidebar editorial-template__outline" aria-label="Article sections">
@@ -635,40 +682,104 @@ Copy `template-base.css`, `editorial.css`, and the HTML or React source below. R
           <a href="#editorial-space">Make space for change</a>
           <a href="#editorial-practice">Try it on your next project</a>
         </nav>
-        <article class="template-prose editorial-template__article" aria-label="Leave a little room for the unknown">
-          <p class="editorial-template__lead">A project rarely arrives as a tidy brief. More often, it starts with a repeated frustration, a sketch in a notebook, or a question nobody has found time to ask.</p>
-          <p>Our fictional field notebook, Tidepool, began with one question: how could a small team preserve the context behind an observation without turning every note into a report? This is the working approach we chose for that sample project.</p>
+        <article
+          class="template-prose editorial-template__article"
+          aria-label="Leave a little room for the unknown"
+        >
+          <p class="editorial-template__lead">
+            A project rarely arrives as a tidy brief. More often, it starts with a repeated
+            frustration, a sketch in a notebook, or a question nobody has found time to ask.
+          </p>
+          <p>
+            Our fictional field notebook, Tidepool, began with one question: how could a small team
+            preserve the context behind an observation without turning every note into a report?
+            This is the working approach we chose for that sample project.
+          </p>
           <section aria-labelledby="editorial-question">
             <h2 id="editorial-question">Start with a question</h2>
-            <p>Before choosing a feature, describe a moment. Someone returns from a site visit with photographs, a few measurements, and an explanation that still lives mostly in their memory. What would help a teammate understand it tomorrow?</p>
-            <p>That question gives the first version a boundary. We need a place for an observation, its location, and the reason it matters. We do not yet need a system for every kind of knowledge the team might collect.</p>
-            <blockquote><p>A useful first version makes one conversation easier. It does not need to predict every conversation that follows.</p></blockquote>
+            <p>
+              Before choosing a feature, describe a moment. Someone returns from a site visit with
+              photographs, a few measurements, and an explanation that still lives mostly in their
+              memory. What would help a teammate understand it tomorrow?
+            </p>
+            <p>
+              That question gives the first version a boundary. We need a place for an observation,
+              its location, and the reason it matters. We do not yet need a system for every kind of
+              knowledge the team might collect.
+            </p>
+            <blockquote>
+              <p>
+                A useful first version makes one conversation easier. It does not need to predict
+                every conversation that follows.
+              </p>
+            </blockquote>
           </section>
           <section aria-labelledby="editorial-evidence">
             <h2 id="editorial-evidence">Keep the evidence</h2>
-            <p>Separate what happened from what you think it means. A note that says “the path was closed” is different from a proposal to move the entrance. Keeping both visible lets the next reader test the interpretation.</p>
-            <p>We use three prompts in the sample notebook: what we noticed, what we are unsure about, and what we will check next. A short, honest uncertainty is more useful than a confident conclusion with no source.</p>
-            <ul><li>Capture the observation in plain language.</li><li>Attach the context needed to revisit it.</li><li>Name the next question, not just the next task.</li></ul>
+            <p>
+              Separate what happened from what you think it means. A note that says “the path was
+              closed” is different from a proposal to move the entrance. Keeping both visible lets
+              the next reader test the interpretation.
+            </p>
+            <p>
+              We use three prompts in the sample notebook: what we noticed, what we are unsure
+              about, and what we will check next. A short, honest uncertainty is more useful than a
+              confident conclusion with no source.
+            </p>
+            <ul>
+              <li>Capture the observation in plain language.</li>
+              <li>Attach the context needed to revisit it.</li>
+              <li>Name the next question, not just the next task.</li>
+            </ul>
           </section>
           <section aria-labelledby="editorial-space">
             <h2 id="editorial-space">Make space for change</h2>
-            <p>Leave some decisions reversible. Labels can change as a vocabulary emerges. A sketch can remain a sketch until someone needs a more precise view. The structure should help people find their work without demanding that they finish thinking first.</p>
-            <p>This is not an argument for avoiding decisions. Write down the choices you make, the constraint behind each one, and the evidence that would cause you to reconsider. A small decision record makes change deliberate rather than accidental.</p>
+            <p>
+              Leave some decisions reversible. Labels can change as a vocabulary emerges. A sketch
+              can remain a sketch until someone needs a more precise view. The structure should help
+              people find their work without demanding that they finish thinking first.
+            </p>
+            <p>
+              This is not an argument for avoiding decisions. Write down the choices you make, the
+              constraint behind each one, and the evidence that would cause you to reconsider. A
+              small decision record makes change deliberate rather than accidental.
+            </p>
           </section>
           <section aria-labelledby="editorial-practice">
             <h2 id="editorial-practice">Try it on your next project</h2>
-            <p>Choose one real moment your project should improve. Describe it in a paragraph, sketch the smallest useful response, and invite someone to walk through it. Keep the questions they ask alongside the design.</p>
-            <p>At the end of the week, return to that paragraph. If your understanding has changed, revise it. The point of a first version is not to prove the first idea right. It is to give the next idea something solid to stand on.</p>
+            <p>
+              Choose one real moment your project should improve. Describe it in a paragraph, sketch
+              the smallest useful response, and invite someone to walk through it. Keep the
+              questions they ask alongside the design.
+            </p>
+            <p>
+              At the end of the week, return to that paragraph. If your understanding has changed,
+              revise it. The point of a first version is not to prove the first idea right. It is to
+              give the next idea something solid to stand on.
+            </p>
           </section>
           <nav class="editorial-template__pagination" aria-label="Previous and next templates">
-            <a href="./template-preview.html?template=project&amp;format=html"><span class="template-muted">Previous template</span><strong>Project showcase</strong></a>
-            <a href="./template-preview.html?template=documentation&amp;format=html"><span class="template-muted">Next template</span><strong>Documentation portal</strong></a>
+            <a href="./template-preview.html?template=project&amp;format=html"
+              ><span class="template-muted">Previous template</span
+              ><strong>Project showcase</strong></a
+            >
+            <a href="./template-preview.html?template=documentation&amp;format=html"
+              ><span class="template-muted">Next template</span
+              ><strong>Documentation portal</strong></a
+            >
           </nav>
         </article>
         <aside class="template-sidebar">
           <details class="template-panel editorial-template__metadata" open>
             <summary>About this note</summary>
-            <dl><dt>Collection</dt><dd>Working in the open</dd><dt>Written by</dt><dd>Fieldwork editorial team</dd><dt>Topics</dt><dd>Prototyping, research, small teams</dd></dl>
+            <dl>
+              <dt>Collection</dt>
+              <dd>Working in the open</dd>
+              <dt>Written by</dt>
+              <dd>Fieldwork editorial team</dd>
+              <dt>Topics</dt>
+              <dd>Prototyping, research, small teams</dd>
+            </dl>
             <p class="template-muted">An original sample article for a fictional journal.</p>
             <a href="#editorial-practice">Jump to the exercise</a>
           </details>
@@ -676,14 +787,16 @@ Copy `template-base.css`, `editorial.css`, and the HTML or React source below. R
       </div>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
 ### React: EditorialPage.tsx
 
 ```tsx
-import { TemplateFrame } from './TemplateFrame';
+import { TemplateFrame } from "./TemplateFrame";
 
 /** Shows an editorial article template, with an outline of the article's sections beside it. */
 export function EditorialPage() {
@@ -693,50 +806,123 @@ export function EditorialPage() {
         <header className="editorial-template__heading">
           <h1>Leave a little room for the unknown.</h1>
           <p>A field note on making a project small enough to begin, and open enough to change.</p>
-          <p className="template-muted">Fieldwork editorial team · <time dateTime="2026-11-18">18 November 2026</time> · 4 minute read</p>
+          <p className="template-muted">
+            Fieldwork editorial team · <time dateTime="2026-11-18">18 November 2026</time> · 4
+            minute read
+          </p>
         </header>
         <div className="template-layout">
-          <nav className="template-sidebar editorial-template__outline" aria-label="Article sections">
+          <nav
+            className="template-sidebar editorial-template__outline"
+            aria-label="Article sections"
+          >
             <h2>In this article</h2>
             <a href="#editorial-question">Start with a question</a>
             <a href="#editorial-evidence">Keep the evidence</a>
             <a href="#editorial-space">Make space for change</a>
             <a href="#editorial-practice">Try it on your next project</a>
           </nav>
-          <article className="template-prose editorial-template__article" aria-label="Leave a little room for the unknown">
-            <p className="editorial-template__lead">A project rarely arrives as a tidy brief. More often, it starts with a repeated frustration, a sketch in a notebook, or a question nobody has found time to ask.</p>
-            <p>Our fictional field notebook, Tidepool, began with one question: how could a small team preserve the context behind an observation without turning every note into a report? This is the working approach we chose for that sample project.</p>
+          <article
+            className="template-prose editorial-template__article"
+            aria-label="Leave a little room for the unknown"
+          >
+            <p className="editorial-template__lead">
+              A project rarely arrives as a tidy brief. More often, it starts with a repeated
+              frustration, a sketch in a notebook, or a question nobody has found time to ask.
+            </p>
+            <p>
+              Our fictional field notebook, Tidepool, began with one question: how could a small
+              team preserve the context behind an observation without turning every note into a
+              report? This is the working approach we chose for that sample project.
+            </p>
             <section aria-labelledby="editorial-question">
               <h2 id="editorial-question">Start with a question</h2>
-              <p>Before choosing a feature, describe a moment. Someone returns from a site visit with photographs, a few measurements, and an explanation that still lives mostly in their memory. What would help a teammate understand it tomorrow?</p>
-              <p>That question gives the first version a boundary. We need a place for an observation, its location, and the reason it matters. We do not yet need a system for every kind of knowledge the team might collect.</p>
-              <blockquote><p>A useful first version makes one conversation easier. It does not need to predict every conversation that follows.</p></blockquote>
+              <p>
+                Before choosing a feature, describe a moment. Someone returns from a site visit with
+                photographs, a few measurements, and an explanation that still lives mostly in their
+                memory. What would help a teammate understand it tomorrow?
+              </p>
+              <p>
+                That question gives the first version a boundary. We need a place for an
+                observation, its location, and the reason it matters. We do not yet need a system
+                for every kind of knowledge the team might collect.
+              </p>
+              <blockquote>
+                <p>
+                  A useful first version makes one conversation easier. It does not need to predict
+                  every conversation that follows.
+                </p>
+              </blockquote>
             </section>
             <section aria-labelledby="editorial-evidence">
               <h2 id="editorial-evidence">Keep the evidence</h2>
-              <p>Separate what happened from what you think it means. A note that says “the path was closed” is different from a proposal to move the entrance. Keeping both visible lets the next reader test the interpretation.</p>
-              <p>We use three prompts in the sample notebook: what we noticed, what we are unsure about, and what we will check next. A short, honest uncertainty is more useful than a confident conclusion with no source.</p>
-              <ul><li>Capture the observation in plain language.</li><li>Attach the context needed to revisit it.</li><li>Name the next question, not just the next task.</li></ul>
+              <p>
+                Separate what happened from what you think it means. A note that says “the path was
+                closed” is different from a proposal to move the entrance. Keeping both visible lets
+                the next reader test the interpretation.
+              </p>
+              <p>
+                We use three prompts in the sample notebook: what we noticed, what we are unsure
+                about, and what we will check next. A short, honest uncertainty is more useful than
+                a confident conclusion with no source.
+              </p>
+              <ul>
+                <li>Capture the observation in plain language.</li>
+                <li>Attach the context needed to revisit it.</li>
+                <li>Name the next question, not just the next task.</li>
+              </ul>
             </section>
             <section aria-labelledby="editorial-space">
               <h2 id="editorial-space">Make space for change</h2>
-              <p>Leave some decisions reversible. Labels can change as a vocabulary emerges. A sketch can remain a sketch until someone needs a more precise view. The structure should help people find their work without demanding that they finish thinking first.</p>
-              <p>This is not an argument for avoiding decisions. Write down the choices you make, the constraint behind each one, and the evidence that would cause you to reconsider. A small decision record makes change deliberate rather than accidental.</p>
+              <p>
+                Leave some decisions reversible. Labels can change as a vocabulary emerges. A sketch
+                can remain a sketch until someone needs a more precise view. The structure should
+                help people find their work without demanding that they finish thinking first.
+              </p>
+              <p>
+                This is not an argument for avoiding decisions. Write down the choices you make, the
+                constraint behind each one, and the evidence that would cause you to reconsider. A
+                small decision record makes change deliberate rather than accidental.
+              </p>
             </section>
             <section aria-labelledby="editorial-practice">
               <h2 id="editorial-practice">Try it on your next project</h2>
-              <p>Choose one real moment your project should improve. Describe it in a paragraph, sketch the smallest useful response, and invite someone to walk through it. Keep the questions they ask alongside the design.</p>
-              <p>At the end of the week, return to that paragraph. If your understanding has changed, revise it. The point of a first version is not to prove the first idea right. It is to give the next idea something solid to stand on.</p>
+              <p>
+                Choose one real moment your project should improve. Describe it in a paragraph,
+                sketch the smallest useful response, and invite someone to walk through it. Keep the
+                questions they ask alongside the design.
+              </p>
+              <p>
+                At the end of the week, return to that paragraph. If your understanding has changed,
+                revise it. The point of a first version is not to prove the first idea right. It is
+                to give the next idea something solid to stand on.
+              </p>
             </section>
-            <nav className="editorial-template__pagination" aria-label="Previous and next templates">
-              <a href="./template-preview.html?template=project&amp;format=html"><span className="template-muted">Previous template</span><strong>Project showcase</strong></a>
-              <a href="./template-preview.html?template=documentation&amp;format=html"><span className="template-muted">Next template</span><strong>Documentation portal</strong></a>
+            <nav
+              className="editorial-template__pagination"
+              aria-label="Previous and next templates"
+            >
+              <a href="./template-preview.html?template=project&amp;format=html">
+                <span className="template-muted">Previous template</span>
+                <strong>Project showcase</strong>
+              </a>
+              <a href="./template-preview.html?template=documentation&amp;format=html">
+                <span className="template-muted">Next template</span>
+                <strong>Documentation portal</strong>
+              </a>
             </nav>
           </article>
           <aside className="template-sidebar">
             <details className="template-panel editorial-template__metadata" open>
               <summary>About this note</summary>
-              <dl><dt>Collection</dt><dd>Working in the open</dd><dt>Written by</dt><dd>Fieldwork editorial team</dd><dt>Topics</dt><dd>Prototyping, research, small teams</dd></dl>
+              <dl>
+                <dt>Collection</dt>
+                <dd>Working in the open</dd>
+                <dt>Written by</dt>
+                <dd>Fieldwork editorial team</dd>
+                <dt>Topics</dt>
+                <dd>Prototyping, research, small teams</dd>
+              </dl>
               <p className="template-muted">An original sample article for a fictional journal.</p>
               <a href="#editorial-practice">Jump to the exercise</a>
             </details>
@@ -861,84 +1047,191 @@ Copy `template-base.css`, `project.css`, and the HTML or React source below. Rea
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Fieldwork studio</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
     <div class="project-template">
       <header class="project-template__heading">
         <div class="project-template__identity" aria-hidden="true">T</div>
-        <div><h1>Tidepool</h1><p>A field notebook for observations worth returning to.</p><p class="template-muted">Fictional project · Interface concept · In progress</p></div>
+        <div>
+          <h1>Tidepool</h1>
+          <p>A field notebook for observations worth returning to.</p>
+          <p class="template-muted">Fictional project · Interface concept · In progress</p>
+        </div>
       </header>
       <nav class="project-template__sections" aria-label="Project sections">
-        <a href="#project-overview">Overview</a><a href="#project-architecture">Architecture</a><a href="#project-roadmap">Roadmap</a>
+        <a href="#project-overview">Overview</a><a href="#project-architecture">Architecture</a
+        ><a href="#project-roadmap">Roadmap</a>
       </nav>
       <div class="project-template__layout">
         <article class="template-stack" aria-label="Tidepool project details">
           <section id="project-overview" aria-labelledby="project-overview-heading">
             <h2 id="project-overview-heading">A little context goes a long way.</h2>
-            <p class="template-prose">Tidepool is a sample project exploring how a small research team could connect field observations with the questions behind them. The concept keeps notes, places, and follow-up work together without turning a notebook into a reporting tool.</p>
+            <p class="template-prose">
+              Tidepool is a sample project exploring how a small research team could connect field
+              observations with the questions behind them. The concept keeps notes, places, and
+              follow-up work together without turning a notebook into a reporting tool.
+            </p>
             <figure class="project-template__figure">
-              <svg class="project-template__illustration" viewBox="0 0 800 440" role="img" aria-labelledby="project-illustration-title project-illustration-description">
+              <svg
+                class="project-template__illustration"
+                viewBox="0 0 800 440"
+                role="img"
+                aria-labelledby="project-illustration-title project-illustration-description"
+              >
                 <title id="project-illustration-title">Tidepool notebook concept</title>
-                <desc id="project-illustration-description">An illustrated notebook interface with a list of three field observations and a selected note about the north inlet. The note records low water, exposed roots, and a question for the next visit.</desc>
-                <rect class="project-template__svg-base" x="1" y="1" width="798" height="438" rx="12"/>
-                <path class="project-template__svg-rule" d="M1 62H799M250 62V439"/>
-                <text x="28" y="39" class="project-template__svg-label">Tidepool / Field notebook</text>
+                <desc id="project-illustration-description">
+                  An illustrated notebook interface with a list of three field observations and a
+                  selected note about the north inlet. The note records low water, exposed roots,
+                  and a question for the next visit.
+                </desc>
+                <rect
+                  class="project-template__svg-base"
+                  x="1"
+                  y="1"
+                  width="798"
+                  height="438"
+                  rx="12"
+                />
+                <path class="project-template__svg-rule" d="M1 62H799M250 62V439" />
+                <text x="28" y="39" class="project-template__svg-label">
+                  Tidepool / Field notebook
+                </text>
                 <text x="28" y="106" class="project-template__svg-small">OBSERVATIONS</text>
-                <rect class="project-template__svg-selected" x="16" y="126" width="218" height="76" rx="6"/>
+                <rect
+                  class="project-template__svg-selected"
+                  x="16"
+                  y="126"
+                  width="218"
+                  height="76"
+                  rx="6"
+                />
                 <text x="30" y="155" class="project-template__svg-label">North inlet</text>
                 <text x="30" y="181" class="project-template__svg-small">Low tide · 09:20</text>
                 <text x="30" y="242" class="project-template__svg-label">Cedar footbridge</text>
-                <text x="30" y="267" class="project-template__svg-small">Path condition · 10:05</text>
+                <text x="30" y="267" class="project-template__svg-small">
+                  Path condition · 10:05
+                </text>
                 <text x="30" y="328" class="project-template__svg-label">East meadow</text>
                 <text x="30" y="353" class="project-template__svg-small">Plant survey · 11:10</text>
-                <text x="286" y="108" class="project-template__svg-small">VISIT NOTES / NORTH INLET</text>
-                <text x="286" y="153" class="project-template__svg-title">The water leaves a trace.</text>
-                <path class="project-template__svg-water" d="M286 196Q344 166 402 196T518 196T634 196T750 196V280H286Z"/>
-                <path class="project-template__svg-shore" d="M286 255Q365 220 442 252T596 251T750 245"/>
+                <text x="286" y="108" class="project-template__svg-small">
+                  VISIT NOTES / NORTH INLET
+                </text>
+                <text x="286" y="153" class="project-template__svg-title">
+                  The water leaves a trace.
+                </text>
+                <path
+                  class="project-template__svg-water"
+                  d="M286 196Q344 166 402 196T518 196T634 196T750 196V280H286Z"
+                />
+                <path
+                  class="project-template__svg-shore"
+                  d="M286 255Q365 220 442 252T596 251T750 245"
+                />
                 <text x="286" y="317" class="project-template__svg-label">Noticed</text>
-                <text x="286" y="345" class="project-template__svg-small">Low water exposed roots along the bank.</text>
-                <text x="286" y="387" class="project-template__svg-label">Next visit: compare after rainfall.</text>
+                <text x="286" y="345" class="project-template__svg-small">
+                  Low water exposed roots along the bank.
+                </text>
+                <text x="286" y="387" class="project-template__svg-label">
+                  Next visit: compare after rainfall.
+                </text>
               </svg>
-              <figcaption>Original interface illustration with synthetic field notes. This is a concept, not a connected application.</figcaption>
+              <figcaption>
+                Original interface illustration with synthetic field notes. This is a concept, not a
+                connected application.
+              </figcaption>
             </figure>
             <h3>The working idea</h3>
-            <p class="template-prose">Start with an observation, add its context, and leave one clear question for the next visit. A teammate should be able to understand a note without needing its author in the room.</p>
+            <p class="template-prose">
+              Start with an observation, add its context, and leave one clear question for the next
+              visit. A teammate should be able to understand a note without needing its author in
+              the room.
+            </p>
           </section>
           <section id="project-architecture" aria-labelledby="project-architecture-heading">
             <h2 id="project-architecture-heading">Architecture</h2>
-            <p class="template-prose">The proposed model separates observations from interpretations. These boundaries describe the concept; this template does not connect to storage or a service.</p>
+            <p class="template-prose">
+              The proposed model separates observations from interpretations. These boundaries
+              describe the concept; this template does not connect to storage or a service.
+            </p>
             <dl class="project-template__architecture">
-              <div><dt>Notebook</dt><dd>A collection of visits and the questions that connect them.</dd></div>
-              <div><dt>Observation</dt><dd>A dated note with a place, evidence, and an optional follow-up question.</dd></div>
-              <div><dt>Review</dt><dd>A human-written summary linking back to the original observations.</dd></div>
+              <div>
+                <dt>Notebook</dt>
+                <dd>A collection of visits and the questions that connect them.</dd>
+              </div>
+              <div>
+                <dt>Observation</dt>
+                <dd>A dated note with a place, evidence, and an optional follow-up question.</dd>
+              </div>
+              <div>
+                <dt>Review</dt>
+                <dd>A human-written summary linking back to the original observations.</dd>
+              </div>
             </dl>
           </section>
           <section id="project-roadmap" aria-labelledby="project-roadmap-heading">
             <h2 id="project-roadmap-heading">Roadmap</h2>
-            <p class="template-prose">An illustrative plan for testing the idea, not a release commitment.</p>
-            <ol class="project-template__roadmap"><li><strong>Explore · Current</strong><p>Sketch the note-taking flow and collect questions from a small team.</p></li><li><strong>Prototype · Next</strong><p>Test adding a note, finding it later, and following up after another visit.</p></li><li><strong>Evaluate · Later</strong><p>Decide whether an offline draft and a portable export solve a real need.</p></li></ol>
+            <p class="template-prose">
+              An illustrative plan for testing the idea, not a release commitment.
+            </p>
+            <ol class="project-template__roadmap">
+              <li>
+                <strong>Explore · Current</strong>
+                <p>Sketch the note-taking flow and collect questions from a small team.</p>
+              </li>
+              <li>
+                <strong>Prototype · Next</strong>
+                <p>Test adding a note, finding it later, and following up after another visit.</p>
+              </li>
+              <li>
+                <strong>Evaluate · Later</strong>
+                <p>Decide whether an offline draft and a portable export solve a real need.</p>
+              </li>
+            </ol>
           </section>
         </article>
         <aside class="template-sidebar template-stack">
-          <section class="template-panel project-template__info" aria-labelledby="project-info-heading">
+          <section
+            class="template-panel project-template__info"
+            aria-labelledby="project-info-heading"
+          >
             <h2 id="project-info-heading">Project information</h2>
-            <dl><dt>Made by</dt><dd>Fieldwork studio</dd><dt>Discipline</dt><dd>Research tools</dd><dt>Status</dt><dd>Exploration</dd><dt>Scope</dt><dd>Notebook, observation, review</dd></dl>
+            <dl>
+              <dt>Made by</dt>
+              <dd>Fieldwork studio</dd>
+              <dt>Discipline</dt>
+              <dd>Research tools</dd>
+              <dt>Status</dt>
+              <dd>Exploration</dd>
+              <dt>Scope</dt>
+              <dd>Notebook, observation, review</dd>
+            </dl>
           </section>
-          <nav class="project-template__links" aria-label="Project resources"><h2>Explore the concept</h2><a href="#project-overview">View interface illustration</a><a href="#project-architecture">Read the proposed model</a><a href="#project-roadmap">See planned research</a></nav>
-          <p class="template-muted">Sample project and data. Replace these with your own work, links, and project status.</p>
+          <nav class="project-template__links" aria-label="Project resources">
+            <h2>Explore the concept</h2>
+            <a href="#project-overview">View interface illustration</a
+            ><a href="#project-architecture">Read the proposed model</a
+            ><a href="#project-roadmap">See planned research</a>
+          </nav>
+          <p class="template-muted">
+            Sample project and data. Replace these with your own work, links, and project status.
+          </p>
         </aside>
       </div>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
 ### React: ProjectPage.tsx
 
 ```tsx
-import { TemplateFrame } from './TemplateFrame';
+import { TemplateFrame } from "./TemplateFrame";
 
 /**
  * Shows a project template for a fictional field notebook, with its overview, architecture and
@@ -949,67 +1242,187 @@ export function ProjectPage() {
     <TemplateFrame brand="Fieldwork studio">
       <div className="project-template">
         <header className="project-template__heading">
-          <div className="project-template__identity" aria-hidden="true">T</div>
-          <div><h1>Tidepool</h1><p>A field notebook for observations worth returning to.</p><p className="template-muted">Fictional project · Interface concept · In progress</p></div>
+          <div className="project-template__identity" aria-hidden="true">
+            T
+          </div>
+          <div>
+            <h1>Tidepool</h1>
+            <p>A field notebook for observations worth returning to.</p>
+            <p className="template-muted">Fictional project · Interface concept · In progress</p>
+          </div>
         </header>
         <nav className="project-template__sections" aria-label="Project sections">
-          <a href="#project-overview">Overview</a><a href="#project-architecture">Architecture</a><a href="#project-roadmap">Roadmap</a>
+          <a href="#project-overview">Overview</a>
+          <a href="#project-architecture">Architecture</a>
+          <a href="#project-roadmap">Roadmap</a>
         </nav>
         <div className="project-template__layout">
           <article className="template-stack" aria-label="Tidepool project details">
             <section id="project-overview" aria-labelledby="project-overview-heading">
               <h2 id="project-overview-heading">A little context goes a long way.</h2>
-              <p className="template-prose">Tidepool is a sample project exploring how a small research team could connect field observations with the questions behind them. The concept keeps notes, places, and follow-up work together without turning a notebook into a reporting tool.</p>
+              <p className="template-prose">
+                Tidepool is a sample project exploring how a small research team could connect field
+                observations with the questions behind them. The concept keeps notes, places, and
+                follow-up work together without turning a notebook into a reporting tool.
+              </p>
               <figure className="project-template__figure">
-                <svg className="project-template__illustration" viewBox="0 0 800 440" role="img" aria-labelledby="project-illustration-title project-illustration-description">
+                <svg
+                  className="project-template__illustration"
+                  viewBox="0 0 800 440"
+                  role="img"
+                  aria-labelledby="project-illustration-title project-illustration-description"
+                >
                   <title id="project-illustration-title">Tidepool notebook concept</title>
-                  <desc id="project-illustration-description">An illustrated notebook interface with a list of three field observations and a selected note about the north inlet. The note records low water, exposed roots, and a question for the next visit.</desc>
-                  <rect className="project-template__svg-base" x="1" y="1" width="798" height="438" rx="12" />
+                  <desc id="project-illustration-description">
+                    An illustrated notebook interface with a list of three field observations and a
+                    selected note about the north inlet. The note records low water, exposed roots,
+                    and a question for the next visit.
+                  </desc>
+                  <rect
+                    className="project-template__svg-base"
+                    x="1"
+                    y="1"
+                    width="798"
+                    height="438"
+                    rx="12"
+                  />
                   <path className="project-template__svg-rule" d="M1 62H799M250 62V439" />
-                  <text x="28" y="39" className="project-template__svg-label">Tidepool / Field notebook</text>
-                  <text x="28" y="106" className="project-template__svg-small">OBSERVATIONS</text>
-                  <rect className="project-template__svg-selected" x="16" y="126" width="218" height="76" rx="6" />
-                  <text x="30" y="155" className="project-template__svg-label">North inlet</text>
-                  <text x="30" y="181" className="project-template__svg-small">Low tide · 09:20</text>
-                  <text x="30" y="242" className="project-template__svg-label">Cedar footbridge</text>
-                  <text x="30" y="267" className="project-template__svg-small">Path condition · 10:05</text>
-                  <text x="30" y="328" className="project-template__svg-label">East meadow</text>
-                  <text x="30" y="353" className="project-template__svg-small">Plant survey · 11:10</text>
-                  <text x="286" y="108" className="project-template__svg-small">VISIT NOTES / NORTH INLET</text>
-                  <text x="286" y="153" className="project-template__svg-title">The water leaves a trace.</text>
-                  <path className="project-template__svg-water" d="M286 196Q344 166 402 196T518 196T634 196T750 196V280H286Z" />
-                  <path className="project-template__svg-shore" d="M286 255Q365 220 442 252T596 251T750 245" />
-                  <text x="286" y="317" className="project-template__svg-label">Noticed</text>
-                  <text x="286" y="345" className="project-template__svg-small">Low water exposed roots along the bank.</text>
-                  <text x="286" y="387" className="project-template__svg-label">Next visit: compare after rainfall.</text>
+                  <text x="28" y="39" className="project-template__svg-label">
+                    Tidepool / Field notebook
+                  </text>
+                  <text x="28" y="106" className="project-template__svg-small">
+                    OBSERVATIONS
+                  </text>
+                  <rect
+                    className="project-template__svg-selected"
+                    x="16"
+                    y="126"
+                    width="218"
+                    height="76"
+                    rx="6"
+                  />
+                  <text x="30" y="155" className="project-template__svg-label">
+                    North inlet
+                  </text>
+                  <text x="30" y="181" className="project-template__svg-small">
+                    Low tide · 09:20
+                  </text>
+                  <text x="30" y="242" className="project-template__svg-label">
+                    Cedar footbridge
+                  </text>
+                  <text x="30" y="267" className="project-template__svg-small">
+                    Path condition · 10:05
+                  </text>
+                  <text x="30" y="328" className="project-template__svg-label">
+                    East meadow
+                  </text>
+                  <text x="30" y="353" className="project-template__svg-small">
+                    Plant survey · 11:10
+                  </text>
+                  <text x="286" y="108" className="project-template__svg-small">
+                    VISIT NOTES / NORTH INLET
+                  </text>
+                  <text x="286" y="153" className="project-template__svg-title">
+                    The water leaves a trace.
+                  </text>
+                  <path
+                    className="project-template__svg-water"
+                    d="M286 196Q344 166 402 196T518 196T634 196T750 196V280H286Z"
+                  />
+                  <path
+                    className="project-template__svg-shore"
+                    d="M286 255Q365 220 442 252T596 251T750 245"
+                  />
+                  <text x="286" y="317" className="project-template__svg-label">
+                    Noticed
+                  </text>
+                  <text x="286" y="345" className="project-template__svg-small">
+                    Low water exposed roots along the bank.
+                  </text>
+                  <text x="286" y="387" className="project-template__svg-label">
+                    Next visit: compare after rainfall.
+                  </text>
                 </svg>
-                <figcaption>Original interface illustration with synthetic field notes. This is a concept, not a connected application.</figcaption>
+                <figcaption>
+                  Original interface illustration with synthetic field notes. This is a concept, not
+                  a connected application.
+                </figcaption>
               </figure>
               <h3>The working idea</h3>
-              <p className="template-prose">Start with an observation, add its context, and leave one clear question for the next visit. A teammate should be able to understand a note without needing its author in the room.</p>
+              <p className="template-prose">
+                Start with an observation, add its context, and leave one clear question for the
+                next visit. A teammate should be able to understand a note without needing its
+                author in the room.
+              </p>
             </section>
             <section id="project-architecture" aria-labelledby="project-architecture-heading">
               <h2 id="project-architecture-heading">Architecture</h2>
-              <p className="template-prose">The proposed model separates observations from interpretations. These boundaries describe the concept; this template does not connect to storage or a service.</p>
+              <p className="template-prose">
+                The proposed model separates observations from interpretations. These boundaries
+                describe the concept; this template does not connect to storage or a service.
+              </p>
               <dl className="project-template__architecture">
-                <div><dt>Notebook</dt><dd>A collection of visits and the questions that connect them.</dd></div>
-                <div><dt>Observation</dt><dd>A dated note with a place, evidence, and an optional follow-up question.</dd></div>
-                <div><dt>Review</dt><dd>A human-written summary linking back to the original observations.</dd></div>
+                <div>
+                  <dt>Notebook</dt>
+                  <dd>A collection of visits and the questions that connect them.</dd>
+                </div>
+                <div>
+                  <dt>Observation</dt>
+                  <dd>A dated note with a place, evidence, and an optional follow-up question.</dd>
+                </div>
+                <div>
+                  <dt>Review</dt>
+                  <dd>A human-written summary linking back to the original observations.</dd>
+                </div>
               </dl>
             </section>
             <section id="project-roadmap" aria-labelledby="project-roadmap-heading">
               <h2 id="project-roadmap-heading">Roadmap</h2>
-              <p className="template-prose">An illustrative plan for testing the idea, not a release commitment.</p>
-              <ol className="project-template__roadmap"><li><strong>Explore · Current</strong><p>Sketch the note-taking flow and collect questions from a small team.</p></li><li><strong>Prototype · Next</strong><p>Test adding a note, finding it later, and following up after another visit.</p></li><li><strong>Evaluate · Later</strong><p>Decide whether an offline draft and a portable export solve a real need.</p></li></ol>
+              <p className="template-prose">
+                An illustrative plan for testing the idea, not a release commitment.
+              </p>
+              <ol className="project-template__roadmap">
+                <li>
+                  <strong>Explore · Current</strong>
+                  <p>Sketch the note-taking flow and collect questions from a small team.</p>
+                </li>
+                <li>
+                  <strong>Prototype · Next</strong>
+                  <p>Test adding a note, finding it later, and following up after another visit.</p>
+                </li>
+                <li>
+                  <strong>Evaluate · Later</strong>
+                  <p>Decide whether an offline draft and a portable export solve a real need.</p>
+                </li>
+              </ol>
             </section>
           </article>
           <aside className="template-sidebar template-stack">
-            <section className="template-panel project-template__info" aria-labelledby="project-info-heading">
+            <section
+              className="template-panel project-template__info"
+              aria-labelledby="project-info-heading"
+            >
               <h2 id="project-info-heading">Project information</h2>
-              <dl><dt>Made by</dt><dd>Fieldwork studio</dd><dt>Discipline</dt><dd>Research tools</dd><dt>Status</dt><dd>Exploration</dd><dt>Scope</dt><dd>Notebook, observation, review</dd></dl>
+              <dl>
+                <dt>Made by</dt>
+                <dd>Fieldwork studio</dd>
+                <dt>Discipline</dt>
+                <dd>Research tools</dd>
+                <dt>Status</dt>
+                <dd>Exploration</dd>
+                <dt>Scope</dt>
+                <dd>Notebook, observation, review</dd>
+              </dl>
             </section>
-            <nav className="project-template__links" aria-label="Project resources"><h2>Explore the concept</h2><a href="#project-overview">View interface illustration</a><a href="#project-architecture">Read the proposed model</a><a href="#project-roadmap">See planned research</a></nav>
-            <p className="template-muted">Sample project and data. Replace these with your own work, links, and project status.</p>
+            <nav className="project-template__links" aria-label="Project resources">
+              <h2>Explore the concept</h2>
+              <a href="#project-overview">View interface illustration</a>
+              <a href="#project-architecture">Read the proposed model</a>
+              <a href="#project-roadmap">See planned research</a>
+            </nav>
+            <p className="template-muted">
+              Sample project and data. Replace these with your own work, links, and project status.
+            </p>
           </aside>
         </div>
       </div>
@@ -1201,7 +1614,9 @@ Copy `template-base.css`, `collection.css`, and the HTML or React source below. 
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Cedar kitchen</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
     <div class="collection-page" data-collection>
@@ -1213,39 +1628,178 @@ Copy `template-base.css`, `collection.css`, and the HTML or React source below. 
       <div class="collection-page__workspace">
         <aside class="collection-page__filters" aria-labelledby="collection-filter-title">
           <h2 id="collection-filter-title">Find an item</h2>
-          <label class="collection-page__field" for="collection-search">Search collection
-            <input class="wm-input" id="collection-search" type="search" placeholder="Name or location" data-search>
+          <label class="collection-page__field" for="collection-search"
+            >Search collection
+            <input
+              class="wm-input"
+              id="collection-search"
+              type="search"
+              placeholder="Name or location"
+              data-search
+            />
           </label>
-          <label class="collection-page__field" for="collection-category">Category
-            <select class="wm-select" id="collection-category" data-category><option value="all">All categories</option><option>Ingredients</option><option>Leftovers</option><option>Tools</option></select>
+          <label class="collection-page__field" for="collection-category"
+            >Category
+            <select class="wm-select" id="collection-category" data-category>
+              <option value="all">All categories</option>
+              <option>Ingredients</option>
+              <option>Leftovers</option>
+              <option>Tools</option>
+            </select>
           </label>
           <button class="wm-btn wm-btn-secondary" type="button" data-clear>Clear filters</button>
           <p class="template-muted">Search by item name, storage location, or note.</p>
         </aside>
         <section class="collection-page__results" aria-labelledby="collection-results-title">
           <div class="collection-page__toolbar">
-            <div><h2 id="collection-results-title">Your items</h2><p role="status" data-count>6 of 6 items</p></div>
-            <label class="collection-page__field" for="collection-sort">Sort by
-              <select class="wm-select" id="collection-sort" data-sort><option value="name">Name A–Z</option><option value="category">Category, then name</option></select>
+            <div>
+              <h2 id="collection-results-title">Your items</h2>
+              <p role="status" data-count>6 of 6 items</p>
+            </div>
+            <label class="collection-page__field" for="collection-sort"
+              >Sort by
+              <select class="wm-select" id="collection-sort" data-sort>
+                <option value="name">Name A–Z</option>
+                <option value="category">Category, then name</option>
+              </select>
             </label>
-            <label class="collection-page__field" for="collection-view">View
-              <select class="wm-select" id="collection-view" data-view-control><option value="grid">Grid</option><option value="list">List</option></select>
+            <label class="collection-page__field" for="collection-view"
+              >View
+              <select class="wm-select" id="collection-view" data-view-control>
+                <option value="grid">Grid</option>
+                <option value="list">List</option>
+              </select>
             </label>
           </div>
-          <ul class="collection-page__items" data-view="grid" data-items aria-label="Collection items">
-            <li data-item data-category="Ingredients"><article class="collection-page__card"><p class="collection-page__category">Ingredients</p><h3>Arborio rice</h3><p class="template-muted" data-note>Pantry · 500 g</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Arborio rice">Mark unavailable</button></article></li>
-            <li data-item data-category="Ingredients"><article class="collection-page__card"><p class="collection-page__category">Ingredients</p><h3>Baby spinach</h3><p class="template-muted" data-note>Fridge · 1 bag</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Baby spinach">Mark unavailable</button></article></li>
-            <li data-item data-category="Tools"><article class="collection-page__card"><p class="collection-page__category">Tools</p><h3>Cast iron skillet</h3><p class="template-muted" data-note>Hanging rail · 26 cm</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Cast iron skillet">Mark unavailable</button></article></li>
-            <li data-item data-category="Tools"><article class="collection-page__card"><p class="collection-page__category">Tools</p><h3>Digital kitchen scale</h3><p class="template-muted" data-note>Pantry · Battery needed</p><p class="collection-page__status" data-status>Unavailable</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark available: Digital kitchen scale">Mark available</button></article></li>
-            <li data-item data-category="Leftovers"><article class="collection-page__card"><p class="collection-page__category">Leftovers</p><h3>Lemon lentils</h3><p class="template-muted" data-note>Freezer · 3 portions</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Lemon lentils">Mark unavailable</button></article></li>
-            <li data-item data-category="Leftovers"><article class="collection-page__card"><p class="collection-page__category">Leftovers</p><h3>Roasted tomato soup</h3><p class="template-muted" data-note>Fridge · 2 portions</p><p class="collection-page__status" data-status>Available</p><button class="wm-btn wm-btn-secondary" type="button" data-toggle aria-label="Mark unavailable: Roasted tomato soup">Mark unavailable</button></article></li>
+          <ul
+            class="collection-page__items"
+            data-view="grid"
+            data-items
+            aria-label="Collection items"
+          >
+            <li data-item data-category="Ingredients">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Ingredients</p>
+                <h3>Arborio rice</h3>
+                <p class="template-muted" data-note>Pantry · 500 g</p>
+                <p class="collection-page__status" data-status>Available</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark unavailable: Arborio rice"
+                >
+                  Mark unavailable
+                </button>
+              </article>
+            </li>
+            <li data-item data-category="Ingredients">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Ingredients</p>
+                <h3>Baby spinach</h3>
+                <p class="template-muted" data-note>Fridge · 1 bag</p>
+                <p class="collection-page__status" data-status>Available</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark unavailable: Baby spinach"
+                >
+                  Mark unavailable
+                </button>
+              </article>
+            </li>
+            <li data-item data-category="Tools">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Tools</p>
+                <h3>Cast iron skillet</h3>
+                <p class="template-muted" data-note>Hanging rail · 26 cm</p>
+                <p class="collection-page__status" data-status>Available</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark unavailable: Cast iron skillet"
+                >
+                  Mark unavailable
+                </button>
+              </article>
+            </li>
+            <li data-item data-category="Tools">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Tools</p>
+                <h3>Digital kitchen scale</h3>
+                <p class="template-muted" data-note>Pantry · Battery needed</p>
+                <p class="collection-page__status" data-status>Unavailable</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark available: Digital kitchen scale"
+                >
+                  Mark available
+                </button>
+              </article>
+            </li>
+            <li data-item data-category="Leftovers">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Leftovers</p>
+                <h3>Lemon lentils</h3>
+                <p class="template-muted" data-note>Freezer · 3 portions</p>
+                <p class="collection-page__status" data-status>Available</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark unavailable: Lemon lentils"
+                >
+                  Mark unavailable
+                </button>
+              </article>
+            </li>
+            <li data-item data-category="Leftovers">
+              <article class="collection-page__card">
+                <p class="collection-page__category">Leftovers</p>
+                <h3>Roasted tomato soup</h3>
+                <p class="template-muted" data-note>Fridge · 2 portions</p>
+                <p class="collection-page__status" data-status>Available</p>
+                <button
+                  class="wm-btn wm-btn-secondary"
+                  type="button"
+                  data-toggle
+                  aria-label="Mark unavailable: Roasted tomato soup"
+                >
+                  Mark unavailable
+                </button>
+              </article>
+            </li>
           </ul>
-          <div class="collection-page__empty" data-empty hidden><h3>No matching items</h3><p>Try another name or location, or clear the filters.</p></div>
+          <div class="collection-page__empty" data-empty hidden>
+            <h3>No matching items</h3>
+            <p>Try another name or location, or clear the filters.</p>
+          </div>
           <details class="collection-page__add">
             <summary>Add an item</summary>
             <form class="collection-page__form" data-add-form>
-              <label class="collection-page__field" for="collection-new-name">Item name<input class="wm-input" id="collection-new-name" name="itemName" required maxlength="80"></label>
-              <label class="collection-page__field" for="collection-new-category">Item category<select class="wm-select" id="collection-new-category" name="itemCategory"><option>Ingredients</option><option>Leftovers</option><option>Tools</option></select></label>
+              <label class="collection-page__field" for="collection-new-name"
+                >Item name<input
+                  class="wm-input"
+                  id="collection-new-name"
+                  name="itemName"
+                  required
+                  maxlength="80"
+              /></label>
+              <label class="collection-page__field" for="collection-new-category"
+                >Item category<select
+                  class="wm-select"
+                  id="collection-new-category"
+                  name="itemCategory"
+                >
+                  <option>Ingredients</option>
+                  <option>Leftovers</option>
+                  <option>Tools</option>
+                </select></label
+              >
               <button class="wm-btn wm-btn-primary" type="submit">Add to collection</button>
             </form>
           </details>
@@ -1254,7 +1808,9 @@ Copy `template-base.css`, `collection.css`, and the HTML or React source below. 
       </div>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
@@ -1282,13 +1838,21 @@ export function initialize(root = document) {
     const query = search.value.trim().toLowerCase();
     const items = [...list.querySelectorAll("[data-item]")];
     items.sort((a, b) => {
-      const byName = a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "en");
-      return sort.value === "category" ? a.dataset.category.localeCompare(b.dataset.category, "en") || byName : byName;
+      const byName = a
+        .querySelector("h3")
+        .textContent.localeCompare(b.querySelector("h3").textContent, "en");
+      return sort.value === "category"
+        ? a.dataset.category.localeCompare(b.dataset.category, "en") || byName
+        : byName;
     });
     let visible = 0;
     for (const item of items) {
-      item.hidden = !((category.value === "all" || item.dataset.category === category.value) &&
-        `${item.querySelector("h3").textContent} ${item.querySelector("[data-note]").textContent}`.toLowerCase().includes(query));
+      item.hidden = !(
+        (category.value === "all" || item.dataset.category === category.value) &&
+        `${item.querySelector("h3").textContent} ${item.querySelector("[data-note]").textContent}`
+          .toLowerCase()
+          .includes(query)
+      );
       if (!item.hidden) visible++;
       list.append(item);
     }
@@ -1300,13 +1864,15 @@ export function initialize(root = document) {
   search.addEventListener("input", filterItems);
   category.addEventListener("change", filterItems);
   sort.addEventListener("change", filterItems);
-  view.addEventListener("change", () => { list.dataset.view = view.value; });
+  view.addEventListener("change", () => {
+    list.dataset.view = view.value;
+  });
   page.querySelector("[data-clear]").addEventListener("click", () => {
     search.value = "";
     category.value = "all";
     filterItems();
   });
-  list.addEventListener("click", event => {
+  list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-toggle]");
     if (!button) return;
     const item = button.closest("[data-item]");
@@ -1319,7 +1885,7 @@ export function initialize(root = document) {
     message.textContent = `${name} is now ${available ? "available" : "unavailable"}.`;
   });
   nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = nameInput.value.trim();
     if (!name) {
@@ -1373,11 +1939,35 @@ type Item = {
 };
 const initialItems: Item[] = [
   { id: 1, name: "Arborio rice", category: "Ingredients", note: "Pantry · 500 g", available: true },
-  { id: 2, name: "Roasted tomato soup", category: "Leftovers", note: "Fridge · 2 portions", available: true },
-  { id: 3, name: "Cast iron skillet", category: "Tools", note: "Hanging rail · 26 cm", available: true },
+  {
+    id: 2,
+    name: "Roasted tomato soup",
+    category: "Leftovers",
+    note: "Fridge · 2 portions",
+    available: true,
+  },
+  {
+    id: 3,
+    name: "Cast iron skillet",
+    category: "Tools",
+    note: "Hanging rail · 26 cm",
+    available: true,
+  },
   { id: 4, name: "Baby spinach", category: "Ingredients", note: "Fridge · 1 bag", available: true },
-  { id: 5, name: "Lemon lentils", category: "Leftovers", note: "Freezer · 3 portions", available: true },
-  { id: 6, name: "Digital kitchen scale", category: "Tools", note: "Pantry · Battery needed", available: false },
+  {
+    id: 5,
+    name: "Lemon lentils",
+    category: "Leftovers",
+    note: "Freezer · 3 portions",
+    available: true,
+  },
+  {
+    id: 6,
+    name: "Digital kitchen scale",
+    category: "Tools",
+    note: "Pantry · Battery needed",
+    available: false,
+  },
 ];
 
 /**
@@ -1391,12 +1981,17 @@ export function CollectionPage() {
   const [sort, setSort] = useState("name");
   const [view, setView] = useState("grid");
   const [message, setMessage] = useState("");
-  const results = items.filter(item =>
-    (category === "all" || item.category === category) &&
-    `${item.name} ${item.note}`.toLowerCase().includes(query.trim().toLowerCase())
-  ).sort((a, b) => sort === "category"
-    ? a.category.localeCompare(b.category, "en") || a.name.localeCompare(b.name, "en")
-    : a.name.localeCompare(b.name, "en"));
+  const results = items
+    .filter(
+      (item) =>
+        (category === "all" || item.category === category) &&
+        `${item.name} ${item.note}`.toLowerCase().includes(query.trim().toLowerCase()),
+    )
+    .sort((a, b) =>
+      sort === "category"
+        ? a.category.localeCompare(b.category, "en") || a.name.localeCompare(b.name, "en")
+        : a.name.localeCompare(b.name, "en"),
+    );
 
   function addItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -1409,13 +2004,16 @@ export function CollectionPage() {
       return;
     }
     const data = new FormData(form);
-    setItems(current => [...current, {
-      id: Math.max(...current.map(item => item.id)) + 1,
-      name,
-      category: data.get("itemCategory") as Category,
-      note: "Unassigned · Added in this demo",
-      available: true,
-    }]);
+    setItems((current) => [
+      ...current,
+      {
+        id: Math.max(...current.map((item) => item.id)) + 1,
+        name,
+        category: data.get("itemCategory") as Category,
+        note: "Unassigned · Added in this demo",
+        available: true,
+      },
+    ]);
     setQuery("");
     setCategory("all");
     setMessage(`Added ${name}. Search and category filters were cleared.`);
@@ -1423,73 +2021,154 @@ export function CollectionPage() {
     nameInput.focus();
   }
 
-  return <TemplateFrame brand="Cedar kitchen">
-    <div className="collection-page">
-      <header className="collection-page__header">
-        <h1>Kitchen collection</h1>
-        <p className="template-muted">A little order for everything you cook with.</p>
-        <p className="template-muted">Local demo. Changes last only until you reload this page.</p>
-      </header>
-      <div className="collection-page__workspace">
-        <aside className="collection-page__filters" aria-labelledby="collection-filter-title">
-          <h2 id="collection-filter-title">Find an item</h2>
-          <label className="collection-page__field" htmlFor="collection-search">Search collection
-            <Input id="collection-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Name or location" />
-          </label>
-          <label className="collection-page__field" htmlFor="collection-category">Category
-            <Select id="collection-category" value={category} onChange={event => setCategory(event.target.value)}>
-              <option value="all">All categories</option><option>Ingredients</option><option>Leftovers</option><option>Tools</option>
-            </Select>
-          </label>
-          <Button variant="secondary" onClick={() => { setQuery(""); setCategory("all"); }}>Clear filters</Button>
-          <p className="template-muted">Search by item name, storage location, or note.</p>
-        </aside>
-        <section className="collection-page__results" aria-labelledby="collection-results-title">
-          <div className="collection-page__toolbar">
-            <div><h2 id="collection-results-title">Your items</h2><p role="status">{results.length} of {items.length} items</p></div>
-            <label className="collection-page__field" htmlFor="collection-sort">Sort by
-              <Select id="collection-sort" value={sort} onChange={event => setSort(event.target.value)}>
-                <option value="name">Name A–Z</option><option value="category">Category, then name</option>
+  return (
+    <TemplateFrame brand="Cedar kitchen">
+      <div className="collection-page">
+        <header className="collection-page__header">
+          <h1>Kitchen collection</h1>
+          <p className="template-muted">A little order for everything you cook with.</p>
+          <p className="template-muted">
+            Local demo. Changes last only until you reload this page.
+          </p>
+        </header>
+        <div className="collection-page__workspace">
+          <aside className="collection-page__filters" aria-labelledby="collection-filter-title">
+            <h2 id="collection-filter-title">Find an item</h2>
+            <label className="collection-page__field" htmlFor="collection-search">
+              Search collection
+              <Input
+                id="collection-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Name or location"
+              />
+            </label>
+            <label className="collection-page__field" htmlFor="collection-category">
+              Category
+              <Select
+                id="collection-category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                <option value="all">All categories</option>
+                <option>Ingredients</option>
+                <option>Leftovers</option>
+                <option>Tools</option>
               </Select>
             </label>
-            <label className="collection-page__field" htmlFor="collection-view">View
-              <Select id="collection-view" value={view} onChange={event => setView(event.target.value)}>
-                <option value="grid">Grid</option><option value="list">List</option>
-              </Select>
-            </label>
-          </div>
-          <ul className="collection-page__items" data-view={view} aria-label="Collection items">
-            {results.map(item => <li key={item.id}>
-              <article className="collection-page__card">
-                <p className="collection-page__category">{item.category}</p>
-                <h3>{item.name}</h3>
-                <p className="template-muted">{item.note}</p>
-                <p className="collection-page__status">{item.available ? "Available" : "Unavailable"}</p>
-                <Button variant="secondary" aria-label={`${item.available ? "Mark unavailable" : "Mark available"}: ${item.name}`} onClick={() => {
-                  setItems(current => current.map(value => value.id === item.id ? { ...value, available: !value.available } : value));
-                  setMessage(`${item.name} is now ${item.available ? "unavailable" : "available"}.`);
-                }}>{item.available ? "Mark unavailable" : "Mark available"}</Button>
-              </article>
-            </li>)}
-          </ul>
-          {results.length === 0 && <div className="collection-page__empty"><h3>No matching items</h3><p>Try another name or location, or clear the filters.</p></div>}
-          <details className="collection-page__add">
-            <summary>Add an item</summary>
-            <form className="collection-page__form" onSubmit={addItem}>
-              <label className="collection-page__field" htmlFor="collection-new-name">Item name
-                <Input id="collection-new-name" name="itemName" required maxLength={80} onInput={event => event.currentTarget.setCustomValidity("")} />
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
+            >
+              Clear filters
+            </Button>
+            <p className="template-muted">Search by item name, storage location, or note.</p>
+          </aside>
+          <section className="collection-page__results" aria-labelledby="collection-results-title">
+            <div className="collection-page__toolbar">
+              <div>
+                <h2 id="collection-results-title">Your items</h2>
+                <p role="status">
+                  {results.length} of {items.length} items
+                </p>
+              </div>
+              <label className="collection-page__field" htmlFor="collection-sort">
+                Sort by
+                <Select
+                  id="collection-sort"
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                >
+                  <option value="name">Name A–Z</option>
+                  <option value="category">Category, then name</option>
+                </Select>
               </label>
-              <label className="collection-page__field" htmlFor="collection-new-category">Item category
-                <Select id="collection-new-category" name="itemCategory"><option>Ingredients</option><option>Leftovers</option><option>Tools</option></Select>
+              <label className="collection-page__field" htmlFor="collection-view">
+                View
+                <Select
+                  id="collection-view"
+                  value={view}
+                  onChange={(event) => setView(event.target.value)}
+                >
+                  <option value="grid">Grid</option>
+                  <option value="list">List</option>
+                </Select>
               </label>
-              <Button type="submit">Add to collection</Button>
-            </form>
-          </details>
-          <p className="template-muted" role="status">{message}</p>
-        </section>
+            </div>
+            <ul className="collection-page__items" data-view={view} aria-label="Collection items">
+              {results.map((item) => (
+                <li key={item.id}>
+                  <article className="collection-page__card">
+                    <p className="collection-page__category">{item.category}</p>
+                    <h3>{item.name}</h3>
+                    <p className="template-muted">{item.note}</p>
+                    <p className="collection-page__status">
+                      {item.available ? "Available" : "Unavailable"}
+                    </p>
+                    <Button
+                      variant="secondary"
+                      aria-label={`${item.available ? "Mark unavailable" : "Mark available"}: ${item.name}`}
+                      onClick={() => {
+                        setItems((current) =>
+                          current.map((value) =>
+                            value.id === item.id
+                              ? { ...value, available: !value.available }
+                              : value,
+                          ),
+                        );
+                        setMessage(
+                          `${item.name} is now ${item.available ? "unavailable" : "available"}.`,
+                        );
+                      }}
+                    >
+                      {item.available ? "Mark unavailable" : "Mark available"}
+                    </Button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            {results.length === 0 && (
+              <div className="collection-page__empty">
+                <h3>No matching items</h3>
+                <p>Try another name or location, or clear the filters.</p>
+              </div>
+            )}
+            <details className="collection-page__add">
+              <summary>Add an item</summary>
+              <form className="collection-page__form" onSubmit={addItem}>
+                <label className="collection-page__field" htmlFor="collection-new-name">
+                  Item name
+                  <Input
+                    id="collection-new-name"
+                    name="itemName"
+                    required
+                    maxLength={80}
+                    onInput={(event) => event.currentTarget.setCustomValidity("")}
+                  />
+                </label>
+                <label className="collection-page__field" htmlFor="collection-new-category">
+                  Item category
+                  <Select id="collection-new-category" name="itemCategory">
+                    <option>Ingredients</option>
+                    <option>Leftovers</option>
+                    <option>Tools</option>
+                  </Select>
+                </label>
+                <Button type="submit">Add to collection</Button>
+              </form>
+            </details>
+            <p className="template-muted" role="status">
+              {message}
+            </p>
+          </section>
+        </div>
       </div>
-    </div>
-  </TemplateFrame>;
+    </TemplateFrame>
+  );
 }
 ```
 
@@ -1646,66 +2325,175 @@ Copy `template-base.css`, `dashboard.css`, and the HTML or React source below. R
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Cedar kitchen</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
     <div class="dashboard-page" data-dashboard>
       <header class="dashboard-page__header">
         <h1>Your kitchen, at a glance</h1>
         <p class="template-muted">Know what you have. Make a plan for what comes next.</p>
-        <p class="template-muted">Local demo with sample inventory. Changes are not saved and do not remove stock.</p>
+        <p class="template-muted">
+          Local demo with sample inventory. Changes are not saved and do not remove stock.
+        </p>
       </header>
       <nav class="dashboard-page__stats" aria-label="Inventory summary">
-        <a class="dashboard-page__stat" href="#dashboard-leftovers"><strong>3</strong><span>Leftovers</span></a>
-        <a class="dashboard-page__stat" href="#dashboard-ingredients"><strong>4</strong><span>Ingredients</span></a>
-        <a class="dashboard-page__stat" href="#dashboard-tools"><strong>2</strong><span>Tools</span></a>
-        <a class="dashboard-page__stat" href="#dashboard-locations"><strong>3</strong><span>Locations</span></a>
+        <a class="dashboard-page__stat" href="#dashboard-leftovers"
+          ><strong>3</strong><span>Leftovers</span></a
+        >
+        <a class="dashboard-page__stat" href="#dashboard-ingredients"
+          ><strong>4</strong><span>Ingredients</span></a
+        >
+        <a class="dashboard-page__stat" href="#dashboard-tools"
+          ><strong>2</strong><span>Tools</span></a
+        >
+        <a class="dashboard-page__stat" href="#dashboard-locations"
+          ><strong>3</strong><span>Locations</span></a
+        >
       </nav>
       <div class="dashboard-page__columns">
-        <section class="dashboard-page__section" data-task-group="soon" aria-labelledby="dashboard-soon-title">
+        <section
+          class="dashboard-page__section"
+          data-task-group="soon"
+          aria-labelledby="dashboard-soon-title"
+        >
           <header class="dashboard-page__section-header">
             <h2 id="dashboard-soon-title">Use soon</h2>
-            <p class="template-muted">Plan these into your next meal. Check an item once planned.</p>
+            <p class="template-muted">
+              Plan these into your next meal. Check an item once planned.
+            </p>
             <p role="status" data-remaining>3 remaining</p>
           </header>
           <ul class="dashboard-page__tasks">
-            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Roasted tomato soup"><span><strong>Roasted tomato soup</strong><small>Fridge · 2 portions · Plan for today</small></span></label></li>
-            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Baby spinach"><span><strong>Baby spinach</strong><small>Fridge · 1 bag · Plan for tomorrow</small></span></label></li>
-            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Roasted vegetables"><span><strong>Roasted vegetables</strong><small>Fridge · 1 portion · Plan for tomorrow</small></span></label></li>
+            <li>
+              <label class="dashboard-page__task"
+                ><input type="checkbox" data-task="Roasted tomato soup" /><span
+                  ><strong>Roasted tomato soup</strong
+                  ><small>Fridge · 2 portions · Plan for today</small></span
+                ></label
+              >
+            </li>
+            <li>
+              <label class="dashboard-page__task"
+                ><input type="checkbox" data-task="Baby spinach" /><span
+                  ><strong>Baby spinach</strong
+                  ><small>Fridge · 1 bag · Plan for tomorrow</small></span
+                ></label
+              >
+            </li>
+            <li>
+              <label class="dashboard-page__task"
+                ><input type="checkbox" data-task="Roasted vegetables" /><span
+                  ><strong>Roasted vegetables</strong
+                  ><small>Fridge · 1 portion · Plan for tomorrow</small></span
+                ></label
+              >
+            </li>
           </ul>
-          <p class="dashboard-page__empty" data-empty hidden>Everything is planned. Uncheck an item to put it back on your list.</p>
+          <p class="dashboard-page__empty" data-empty hidden>
+            Everything is planned. Uncheck an item to put it back on your list.
+          </p>
         </section>
-        <section class="dashboard-page__section" data-task-group="attention" aria-labelledby="dashboard-attention-title">
+        <section
+          class="dashboard-page__section"
+          data-task-group="attention"
+          aria-labelledby="dashboard-attention-title"
+        >
           <header class="dashboard-page__section-header">
             <h2 id="dashboard-attention-title">Needs attention</h2>
-            <p class="template-muted">A short maintenance list. Check a task when it is resolved.</p>
+            <p class="template-muted">
+              A short maintenance list. Check a task when it is resolved.
+            </p>
             <p role="status" data-remaining>2 remaining</p>
           </header>
           <ul class="dashboard-page__tasks">
-            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Restock oats"><span><strong>Restock oats</strong><small>Pantry · Running low</small></span></label></li>
-            <li><label class="dashboard-page__task"><input type="checkbox" data-task="Check vegetable peeler"><span><strong>Check vegetable peeler</strong><small>Hanging rail · Handle is loose</small></span></label></li>
+            <li>
+              <label class="dashboard-page__task"
+                ><input type="checkbox" data-task="Restock oats" /><span
+                  ><strong>Restock oats</strong><small>Pantry · Running low</small></span
+                ></label
+              >
+            </li>
+            <li>
+              <label class="dashboard-page__task"
+                ><input type="checkbox" data-task="Check vegetable peeler" /><span
+                  ><strong>Check vegetable peeler</strong
+                  ><small>Hanging rail · Handle is loose</small></span
+                ></label
+              >
+            </li>
           </ul>
-          <p class="dashboard-page__empty" data-empty hidden>Nothing needs attention. Uncheck a task to reopen it.</p>
+          <p class="dashboard-page__empty" data-empty hidden>
+            Nothing needs attention. Uncheck a task to reopen it.
+          </p>
         </section>
       </div>
       <section class="dashboard-page__context" aria-labelledby="dashboard-activity-title">
         <h2 id="dashboard-activity-title">This session</h2>
-        <p role="status" data-activity>No changes yet. Start by planning a meal or resolving a task.</p>
+        <p role="status" data-activity>
+          No changes yet. Start by planning a meal or resolving a task.
+        </p>
         <button class="wm-btn wm-btn-secondary" type="button" data-reset>Reset demo tasks</button>
       </section>
       <section class="dashboard-page__context" aria-labelledby="dashboard-inventory-title">
         <h2 id="dashboard-inventory-title">Inventory reference</h2>
-        <p class="template-muted">Nine tracked items across three locations. Planning a meal marks a task, not an item as used.</p>
+        <p class="template-muted">
+          Nine tracked items across three locations. Planning a meal marks a task, not an item as
+          used.
+        </p>
         <div class="dashboard-page__inventory">
-          <section id="dashboard-leftovers" tabindex="-1" aria-labelledby="dashboard-leftovers-heading"><h3 id="dashboard-leftovers-heading">Leftovers</h3><ul><li>Roasted tomato soup</li><li>Lemon lentils</li><li>Roasted vegetables</li></ul></section>
-          <section id="dashboard-ingredients" tabindex="-1" aria-labelledby="dashboard-ingredients-heading"><h3 id="dashboard-ingredients-heading">Ingredients</h3><ul><li>Baby spinach</li><li>Arborio rice</li><li>Oats</li><li>Olive oil</li></ul></section>
-          <section id="dashboard-tools" tabindex="-1" aria-labelledby="dashboard-tools-heading"><h3 id="dashboard-tools-heading">Tools</h3><ul><li>Cast iron skillet</li><li>Vegetable peeler</li></ul></section>
-          <section id="dashboard-locations" tabindex="-1" aria-labelledby="dashboard-locations-heading"><h3 id="dashboard-locations-heading">Locations</h3><ul><li>Fridge</li><li>Pantry</li><li>Hanging rail</li></ul></section>
+          <section
+            id="dashboard-leftovers"
+            tabindex="-1"
+            aria-labelledby="dashboard-leftovers-heading"
+          >
+            <h3 id="dashboard-leftovers-heading">Leftovers</h3>
+            <ul>
+              <li>Roasted tomato soup</li>
+              <li>Lemon lentils</li>
+              <li>Roasted vegetables</li>
+            </ul>
+          </section>
+          <section
+            id="dashboard-ingredients"
+            tabindex="-1"
+            aria-labelledby="dashboard-ingredients-heading"
+          >
+            <h3 id="dashboard-ingredients-heading">Ingredients</h3>
+            <ul>
+              <li>Baby spinach</li>
+              <li>Arborio rice</li>
+              <li>Oats</li>
+              <li>Olive oil</li>
+            </ul>
+          </section>
+          <section id="dashboard-tools" tabindex="-1" aria-labelledby="dashboard-tools-heading">
+            <h3 id="dashboard-tools-heading">Tools</h3>
+            <ul>
+              <li>Cast iron skillet</li>
+              <li>Vegetable peeler</li>
+            </ul>
+          </section>
+          <section
+            id="dashboard-locations"
+            tabindex="-1"
+            aria-labelledby="dashboard-locations-heading"
+          >
+            <h3 id="dashboard-locations-heading">Locations</h3>
+            <ul>
+              <li>Fridge</li>
+              <li>Pantry</li>
+              <li>Hanging rail</li>
+            </ul>
+          </section>
         </div>
       </section>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
@@ -1729,11 +2517,15 @@ export function initialize(root = document) {
       group.querySelector("[data-empty]").hidden = remaining !== 0;
     }
   }
-  page.addEventListener("change", event => {
+  page.addEventListener("change", (event) => {
     if (!event.target.matches("[data-task]")) return;
     const task = event.target;
     const group = task.closest("[data-task-group]");
-    const action = task.checked ? group.dataset.taskGroup === "soon" ? "planned" : "resolved" : "reopened";
+    const action = task.checked
+      ? group.dataset.taskGroup === "soon"
+        ? "planned"
+        : "resolved"
+      : "reopened";
     activity.textContent = `${task.dataset.task}: ${action} in this demo.`;
     updateCounts();
   });
@@ -1754,23 +2546,39 @@ import { Button } from "@wintermuted/ui-react";
 import { TemplateFrame } from "./TemplateFrame";
 
 const inventory = [
-  { id: "leftovers", title: "Leftovers", items: ["Roasted tomato soup", "Lemon lentils", "Roasted vegetables"] },
-  { id: "ingredients", title: "Ingredients", items: ["Baby spinach", "Arborio rice", "Oats", "Olive oil"] },
+  {
+    id: "leftovers",
+    title: "Leftovers",
+    items: ["Roasted tomato soup", "Lemon lentils", "Roasted vegetables"],
+  },
+  {
+    id: "ingredients",
+    title: "Ingredients",
+    items: ["Baby spinach", "Arborio rice", "Oats", "Olive oil"],
+  },
   { id: "tools", title: "Tools", items: ["Cast iron skillet", "Vegetable peeler"] },
   { id: "locations", title: "Locations", items: ["Fridge", "Pantry", "Hanging rail"] },
 ];
 const groups = [
   {
-    id: "soon", title: "Use soon", description: "Plan these into your next meal. Check an item once planned.",
+    id: "soon",
+    title: "Use soon",
+    description: "Plan these into your next meal. Check an item once planned.",
     empty: "Everything is planned. Uncheck an item to put it back on your list.",
     tasks: [
       { id: "soup", name: "Roasted tomato soup", note: "Fridge · 2 portions · Plan for today" },
       { id: "spinach", name: "Baby spinach", note: "Fridge · 1 bag · Plan for tomorrow" },
-      { id: "vegetables", name: "Roasted vegetables", note: "Fridge · 1 portion · Plan for tomorrow" },
+      {
+        id: "vegetables",
+        name: "Roasted vegetables",
+        note: "Fridge · 1 portion · Plan for tomorrow",
+      },
     ],
   },
   {
-    id: "attention", title: "Needs attention", description: "A short maintenance list. Check a task when it is resolved.",
+    id: "attention",
+    title: "Needs attention",
+    description: "A short maintenance list. Check a task when it is resolved.",
     empty: "Nothing needs attention. Uncheck a task to reopen it.",
     tasks: [
       { id: "oats", name: "Restock oats", note: "Pantry · Running low" },
@@ -1785,65 +2593,114 @@ const groups = [
  */
 export function DashboardPage() {
   const [completed, setCompleted] = useState<string[]>([]);
-  const [activity, setActivity] = useState("No changes yet. Start by planning a meal or resolving a task.");
-  return <TemplateFrame brand="Cedar kitchen">
-    <div className="dashboard-page">
-      <header className="dashboard-page__header">
-        <h1>Your kitchen, at a glance</h1>
-        <p className="template-muted">Know what you have. Make a plan for what comes next.</p>
-        <p className="template-muted">Local demo with sample inventory. Changes are not saved and do not remove stock.</p>
-      </header>
-      <nav className="dashboard-page__stats" aria-label="Inventory summary">
-        {inventory.map(group => <a className="dashboard-page__stat" key={group.id} href={`#dashboard-${group.id}`}>
-          <strong>{group.items.length}</strong><span>{group.title}</span>
-        </a>)}
-      </nav>
-      <div className="dashboard-page__columns">
-        {groups.map(group => {
-          const remaining = group.tasks.filter(task => !completed.includes(task.id)).length;
-          return <section className="dashboard-page__section" key={group.id} aria-labelledby={`dashboard-${group.id}-title`}>
-            <header className="dashboard-page__section-header">
-              <h2 id={`dashboard-${group.id}-title`}>{group.title}</h2>
-              <p className="template-muted">{group.description}</p>
-              <p role="status">{remaining} remaining</p>
-            </header>
-            <ul className="dashboard-page__tasks">
-              {group.tasks.map(task => <li key={task.id}>
-                {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Dynamic task text exceeds static inference depth; browser-tests/template-collection.test.js checks accessible names, label clicks and keyboard toggling. */}
-                <label className="dashboard-page__task">
-                  <input type="checkbox" checked={completed.includes(task.id)} onChange={event => {
-                    const checked = event.target.checked;
-                    setCompleted(current => checked ? [...current, task.id] : current.filter(id => id !== task.id));
-                    setActivity(`${task.name}: ${checked ? group.id === "soon" ? "planned" : "resolved" : "reopened"} in this demo.`);
-                  }} />
-                  <span><strong>{task.name}</strong><small>{task.note}</small></span>
-                </label>
-              </li>)}
-            </ul>
-            {remaining === 0 && <p className="dashboard-page__empty">{group.empty}</p>}
-          </section>;
-        })}
-      </div>
-      <section className="dashboard-page__context" aria-labelledby="dashboard-activity-title">
-        <h2 id="dashboard-activity-title">This session</h2>
-        <p role="status">{activity}</p>
-        <Button variant="secondary" onClick={() => {
-          setCompleted([]);
-          setActivity("Demo reset. All planning and maintenance tasks are open again.");
-        }}>Reset demo tasks</Button>
-      </section>
-      <section className="dashboard-page__context" aria-labelledby="dashboard-inventory-title">
-        <h2 id="dashboard-inventory-title">Inventory reference</h2>
-        <p className="template-muted">Nine tracked items across three locations. Planning a meal marks a task, not an item as used.</p>
-        <div className="dashboard-page__inventory">
-          {inventory.map(group => <section id={`dashboard-${group.id}`} tabIndex={-1} key={group.id} aria-labelledby={`dashboard-${group.id}-heading`}>
-            <h3 id={`dashboard-${group.id}-heading`}>{group.title}</h3>
-            <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
-          </section>)}
+  const [activity, setActivity] = useState(
+    "No changes yet. Start by planning a meal or resolving a task.",
+  );
+  return (
+    <TemplateFrame brand="Cedar kitchen">
+      <div className="dashboard-page">
+        <header className="dashboard-page__header">
+          <h1>Your kitchen, at a glance</h1>
+          <p className="template-muted">Know what you have. Make a plan for what comes next.</p>
+          <p className="template-muted">
+            Local demo with sample inventory. Changes are not saved and do not remove stock.
+          </p>
+        </header>
+        <nav className="dashboard-page__stats" aria-label="Inventory summary">
+          {inventory.map((group) => (
+            <a className="dashboard-page__stat" key={group.id} href={`#dashboard-${group.id}`}>
+              <strong>{group.items.length}</strong>
+              <span>{group.title}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="dashboard-page__columns">
+          {groups.map((group) => {
+            const remaining = group.tasks.filter((task) => !completed.includes(task.id)).length;
+            return (
+              <section
+                className="dashboard-page__section"
+                key={group.id}
+                aria-labelledby={`dashboard-${group.id}-title`}
+              >
+                <header className="dashboard-page__section-header">
+                  <h2 id={`dashboard-${group.id}-title`}>{group.title}</h2>
+                  <p className="template-muted">{group.description}</p>
+                  <p role="status">{remaining} remaining</p>
+                </header>
+                <ul className="dashboard-page__tasks">
+                  {group.tasks.map((task) => (
+                    <li key={task.id}>
+                      {/* oxlint-disable-next-line jsx-a11y/label-has-associated-control -- Dynamic task text exceeds static inference depth; browser-tests/template-collection.test.js checks accessible names, label clicks and keyboard toggling. */}
+                      <label className="dashboard-page__task">
+                        <input
+                          type="checkbox"
+                          checked={completed.includes(task.id)}
+                          onChange={(event) => {
+                            const checked = event.target.checked;
+                            setCompleted((current) =>
+                              checked
+                                ? [...current, task.id]
+                                : current.filter((id) => id !== task.id),
+                            );
+                            setActivity(
+                              `${task.name}: ${checked ? (group.id === "soon" ? "planned" : "resolved") : "reopened"} in this demo.`,
+                            );
+                          }}
+                        />
+                        <span>
+                          <strong>{task.name}</strong>
+                          <small>{task.note}</small>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+                {remaining === 0 && <p className="dashboard-page__empty">{group.empty}</p>}
+              </section>
+            );
+          })}
         </div>
-      </section>
-    </div>
-  </TemplateFrame>;
+        <section className="dashboard-page__context" aria-labelledby="dashboard-activity-title">
+          <h2 id="dashboard-activity-title">This session</h2>
+          <p role="status">{activity}</p>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setCompleted([]);
+              setActivity("Demo reset. All planning and maintenance tasks are open again.");
+            }}
+          >
+            Reset demo tasks
+          </Button>
+        </section>
+        <section className="dashboard-page__context" aria-labelledby="dashboard-inventory-title">
+          <h2 id="dashboard-inventory-title">Inventory reference</h2>
+          <p className="template-muted">
+            Nine tracked items across three locations. Planning a meal marks a task, not an item as
+            used.
+          </p>
+          <div className="dashboard-page__inventory">
+            {inventory.map((group) => (
+              <section
+                id={`dashboard-${group.id}`}
+                tabIndex={-1}
+                key={group.id}
+                aria-labelledby={`dashboard-${group.id}-heading`}
+              >
+                <h3 id={`dashboard-${group.id}-heading`}>{group.title}</h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
+      </div>
+    </TemplateFrame>
+  );
 }
 ```
 
@@ -2044,43 +2901,123 @@ Copy `template-base.css`, `workbench.css`, and the HTML or React source below. R
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Cell studio</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
-    <header><h1>Pattern workbench</h1><p class="template-muted">An editable workspace with a live inspector. Changes stay in this page.</p></header>
+    <header>
+      <h1>Pattern workbench</h1>
+      <p class="template-muted">
+        An editable workspace with a live inspector. Changes stay in this page.
+      </p>
+    </header>
     <div class="workbench-layout">
       <section class="template-panel template-stack" aria-labelledby="board-title">
-        <div class="template-toolbar"><h2 id="board-title">Pattern canvas</h2>
+        <div class="template-toolbar">
+          <h2 id="board-title">Pattern canvas</h2>
           <button class="wm-btn wm-btn-secondary" type="button" data-invert>Invert cells</button>
           <button class="wm-btn wm-btn-secondary" type="button" data-clear>Clear</button>
         </div>
         <div class="workbench-surface">
-          <div class="workbench-board" role="group" aria-label="Editable pattern" style="width: 85%">
-            <input type="checkbox" aria-label="Cell row 1 column 1"><input type="checkbox" aria-label="Cell row 1 column 2"><input type="checkbox" aria-label="Cell row 1 column 3"><input type="checkbox" aria-label="Cell row 1 column 4"><input type="checkbox" aria-label="Cell row 1 column 5"><input type="checkbox" aria-label="Cell row 1 column 6">
-            <input type="checkbox" aria-label="Cell row 2 column 1"><input type="checkbox" aria-label="Cell row 2 column 2"><input type="checkbox" aria-label="Cell row 2 column 3" checked><input type="checkbox" aria-label="Cell row 2 column 4"><input type="checkbox" aria-label="Cell row 2 column 5"><input type="checkbox" aria-label="Cell row 2 column 6">
-            <input type="checkbox" aria-label="Cell row 3 column 1"><input type="checkbox" aria-label="Cell row 3 column 2"><input type="checkbox" aria-label="Cell row 3 column 3"><input type="checkbox" aria-label="Cell row 3 column 4" checked><input type="checkbox" aria-label="Cell row 3 column 5"><input type="checkbox" aria-label="Cell row 3 column 6">
-            <input type="checkbox" aria-label="Cell row 4 column 1"><input type="checkbox" aria-label="Cell row 4 column 2"><input type="checkbox" aria-label="Cell row 4 column 3" checked><input type="checkbox" aria-label="Cell row 4 column 4" checked><input type="checkbox" aria-label="Cell row 4 column 5" checked><input type="checkbox" aria-label="Cell row 4 column 6">
-            <input type="checkbox" aria-label="Cell row 5 column 1"><input type="checkbox" aria-label="Cell row 5 column 2"><input type="checkbox" aria-label="Cell row 5 column 3"><input type="checkbox" aria-label="Cell row 5 column 4"><input type="checkbox" aria-label="Cell row 5 column 5"><input type="checkbox" aria-label="Cell row 5 column 6">
-            <input type="checkbox" aria-label="Cell row 6 column 1"><input type="checkbox" aria-label="Cell row 6 column 2"><input type="checkbox" aria-label="Cell row 6 column 3"><input type="checkbox" aria-label="Cell row 6 column 4"><input type="checkbox" aria-label="Cell row 6 column 5"><input type="checkbox" aria-label="Cell row 6 column 6">
+          <div
+            class="workbench-board"
+            role="group"
+            aria-label="Editable pattern"
+            style="width: 85%"
+          >
+            <input type="checkbox" aria-label="Cell row 1 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 1 column 2"
+            /><input type="checkbox" aria-label="Cell row 1 column 3" /><input
+              type="checkbox"
+              aria-label="Cell row 1 column 4"
+            /><input type="checkbox" aria-label="Cell row 1 column 5" /><input
+              type="checkbox"
+              aria-label="Cell row 1 column 6"
+            />
+            <input type="checkbox" aria-label="Cell row 2 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 2 column 2"
+            /><input type="checkbox" aria-label="Cell row 2 column 3" checked /><input
+              type="checkbox"
+              aria-label="Cell row 2 column 4"
+            /><input type="checkbox" aria-label="Cell row 2 column 5" /><input
+              type="checkbox"
+              aria-label="Cell row 2 column 6"
+            />
+            <input type="checkbox" aria-label="Cell row 3 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 3 column 2"
+            /><input type="checkbox" aria-label="Cell row 3 column 3" /><input
+              type="checkbox"
+              aria-label="Cell row 3 column 4"
+              checked
+            /><input type="checkbox" aria-label="Cell row 3 column 5" /><input
+              type="checkbox"
+              aria-label="Cell row 3 column 6"
+            />
+            <input type="checkbox" aria-label="Cell row 4 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 4 column 2"
+            /><input type="checkbox" aria-label="Cell row 4 column 3" checked /><input
+              type="checkbox"
+              aria-label="Cell row 4 column 4"
+              checked
+            /><input type="checkbox" aria-label="Cell row 4 column 5" checked /><input
+              type="checkbox"
+              aria-label="Cell row 4 column 6"
+            />
+            <input type="checkbox" aria-label="Cell row 5 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 5 column 2"
+            /><input type="checkbox" aria-label="Cell row 5 column 3" /><input
+              type="checkbox"
+              aria-label="Cell row 5 column 4"
+            /><input type="checkbox" aria-label="Cell row 5 column 5" /><input
+              type="checkbox"
+              aria-label="Cell row 5 column 6"
+            />
+            <input type="checkbox" aria-label="Cell row 6 column 1" /><input
+              type="checkbox"
+              aria-label="Cell row 6 column 2"
+            /><input type="checkbox" aria-label="Cell row 6 column 3" /><input
+              type="checkbox"
+              aria-label="Cell row 6 column 4"
+            /><input type="checkbox" aria-label="Cell row 6 column 5" /><input
+              type="checkbox"
+              aria-label="Cell row 6 column 6"
+            />
           </div>
         </div>
         <p>Toggle a cell with a click, or Tab to it and press Space.</p>
       </section>
       <aside class="template-stack" aria-label="Workspace inspector">
         <section class="template-panel template-stack">
-          <h2>Inspector</h2><label for="board-size">Board size</label>
-          <input class="wm-input" id="board-size" type="range" min="50" max="100" value="85">
+          <h2>Inspector</h2>
+          <label for="board-size">Board size</label>
+          <input class="wm-input" id="board-size" type="range" min="50" max="100" value="85" />
           <output for="board-size">85%</output>
           <button class="wm-btn wm-btn-primary" type="button" data-reset>Reset workspace</button>
         </section>
-        <section class="template-panel"><h2>Diagnostics</h2>
-          <p role="status" data-active-count>5 active cells</p><p class="template-muted">6 by 6 grid. No simulation is running.</p>
+        <section class="template-panel">
+          <h2>Diagnostics</h2>
+          <p role="status" data-active-count>5 active cells</p>
+          <p class="template-muted">6 by 6 grid. No simulation is running.</p>
         </section>
-        <details class="template-panel"><summary>Integration notes</summary><p>Replace this local pattern editor with your canvas, diagram, or simulation. Keep controls keyboard accessible.</p></details>
+        <details class="template-panel">
+          <summary>Integration notes</summary>
+          <p>
+            Replace this local pattern editor with your canvas, diagram, or simulation. Keep
+            controls keyboard accessible.
+          </p>
+        </details>
       </aside>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
@@ -2094,16 +3031,29 @@ export function initialize(root = document) {
   const cells = [...board.querySelectorAll("input")];
   const size = root.querySelector("#board-size");
   function update() {
-    root.querySelector("[data-active-count]").textContent = `${cells.filter(cell => cell.checked).length} active cells`;
+    root.querySelector("[data-active-count]").textContent =
+      `${cells.filter((cell) => cell.checked).length} active cells`;
     board.style.width = `${size.value}%`;
     root.querySelector("output").textContent = `${size.value}%`;
   }
   board.addEventListener("change", update);
   size.addEventListener("input", update);
-  root.querySelector("[data-invert]").addEventListener("click", () => { cells.forEach(cell => { cell.checked = !cell.checked; }); update(); });
-  root.querySelector("[data-clear]").addEventListener("click", () => { cells.forEach(cell => { cell.checked = false; }); update(); });
+  root.querySelector("[data-invert]").addEventListener("click", () => {
+    cells.forEach((cell) => {
+      cell.checked = !cell.checked;
+    });
+    update();
+  });
+  root.querySelector("[data-clear]").addEventListener("click", () => {
+    cells.forEach((cell) => {
+      cell.checked = false;
+    });
+    update();
+  });
   root.querySelector("[data-reset]").addEventListener("click", () => {
-    cells.forEach((cell, index) => { cell.checked = [8, 15, 20, 21, 22].includes(index); });
+    cells.forEach((cell, index) => {
+      cell.checked = [8, 15, 20, 21, 22].includes(index);
+    });
     size.value = "85";
     update();
   });
@@ -2123,42 +3073,89 @@ const initialCells = Array.from({ length: 36 }, (_, index) => [8, 15, 20, 21, 22
 export function WorkbenchPage() {
   const [cells, setCells] = useState(initialCells);
   const [size, setSize] = useState(85);
-  return <TemplateFrame brand="Cell studio">
-    <header><h1>Pattern workbench</h1><p className="template-muted">An editable workspace with a live inspector. Changes stay in this page.</p></header>
-    <div className="workbench-layout">
-      <section className="template-panel template-stack" aria-labelledby="board-title">
-        <div className="template-toolbar"><h2 id="board-title">Pattern canvas</h2>
-          <Button variant="secondary" onClick={() => setCells(cells.map(cell => !cell))}>Invert cells</Button>
-          <Button variant="secondary" onClick={() => setCells(cells.map(() => false))}>Clear</Button>
-        </div>
-        <div className="workbench-surface">
-          <div className="workbench-board" role="group" aria-label="Editable pattern" style={{ width: `${size}%` }}>
-            {cells.map((active, index) => <input key={index} type="checkbox" checked={active}
-              aria-label={`Cell row ${Math.floor(index / 6) + 1} column ${index % 6 + 1}`}
-              onChange={event => setCells(cells.map((cell, position) => position === index ? event.target.checked : cell))} />)}
+  return (
+    <TemplateFrame brand="Cell studio">
+      <header>
+        <h1>Pattern workbench</h1>
+        <p className="template-muted">
+          An editable workspace with a live inspector. Changes stay in this page.
+        </p>
+      </header>
+      <div className="workbench-layout">
+        <section className="template-panel template-stack" aria-labelledby="board-title">
+          <div className="template-toolbar">
+            <h2 id="board-title">Pattern canvas</h2>
+            <Button variant="secondary" onClick={() => setCells(cells.map((cell) => !cell))}>
+              Invert cells
+            </Button>
+            <Button variant="secondary" onClick={() => setCells(cells.map(() => false))}>
+              Clear
+            </Button>
           </div>
-        </div>
-        <p>Toggle a cell with a click, or Tab to it and press Space.</p>
-      </section>
-      <aside className="template-stack" aria-label="Workspace inspector">
-        <section className="template-panel template-stack">
-          <h2>Inspector</h2>
-          <label htmlFor="board-size">Board size</label>
-          <Input id="board-size" type="range" min="50" max="100" value={size} onChange={event => setSize(Number(event.target.value))} />
-          <output htmlFor="board-size">{size}%</output>
-          <Button onClick={() => { setCells(initialCells); setSize(85); }}>Reset workspace</Button>
+          <div className="workbench-surface">
+            <div
+              className="workbench-board"
+              role="group"
+              aria-label="Editable pattern"
+              style={{ width: `${size}%` }}
+            >
+              {cells.map((active, index) => (
+                <input
+                  key={index}
+                  type="checkbox"
+                  checked={active}
+                  aria-label={`Cell row ${Math.floor(index / 6) + 1} column ${(index % 6) + 1}`}
+                  onChange={(event) =>
+                    setCells(
+                      cells.map((cell, position) =>
+                        position === index ? event.target.checked : cell,
+                      ),
+                    )
+                  }
+                />
+              ))}
+            </div>
+          </div>
+          <p>Toggle a cell with a click, or Tab to it and press Space.</p>
         </section>
-        <section className="template-panel">
-          <h2>Diagnostics</h2>
-          <p role="status">{cells.filter(Boolean).length} active cells</p>
-          <p className="template-muted">6 by 6 grid. No simulation is running.</p>
-        </section>
-        <details className="template-panel"><summary>Integration notes</summary>
-          <p>Replace this local pattern editor with your canvas, diagram, or simulation. Keep controls keyboard accessible.</p>
-        </details>
-      </aside>
-    </div>
-  </TemplateFrame>;
+        <aside className="template-stack" aria-label="Workspace inspector">
+          <section className="template-panel template-stack">
+            <h2>Inspector</h2>
+            <label htmlFor="board-size">Board size</label>
+            <Input
+              id="board-size"
+              type="range"
+              min="50"
+              max="100"
+              value={size}
+              onChange={(event) => setSize(Number(event.target.value))}
+            />
+            <output htmlFor="board-size">{size}%</output>
+            <Button
+              onClick={() => {
+                setCells(initialCells);
+                setSize(85);
+              }}
+            >
+              Reset workspace
+            </Button>
+          </section>
+          <section className="template-panel">
+            <h2>Diagnostics</h2>
+            <p role="status">{cells.filter(Boolean).length} active cells</p>
+            <p className="template-muted">6 by 6 grid. No simulation is running.</p>
+          </section>
+          <details className="template-panel">
+            <summary>Integration notes</summary>
+            <p>
+              Replace this local pattern editor with your canvas, diagram, or simulation. Keep
+              controls keyboard accessible.
+            </p>
+          </details>
+        </aside>
+      </div>
+    </TemplateFrame>
+  );
 }
 ```
 
@@ -2233,42 +3230,98 @@ Copy `template-base.css`, `map-explorer.css`, and the HTML or React source below
 ```html
 <div class="template-page">
   <a class="template-skip" href="#template-main">Skip to content</a>
-  <header class="template-topbar"><a class="template-brand" href="./templates.html">Neighborhood atlas</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+  <header class="template-topbar">
+    <a class="template-brand" href="./templates.html">Neighborhood atlas</a>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
-    <header><h1>Explore nearby</h1><p class="template-muted">A map-and-results layout for places, transit, or local discovery.</p></header>
+    <header>
+      <h1>Explore nearby</h1>
+      <p class="template-muted">
+        A map-and-results layout for places, transit, or local discovery.
+      </p>
+    </header>
     <div class="map-explorer-layout" data-selected="riverside">
       <aside class="template-stack" aria-label="Nearby results">
-        <section class="template-panel"><h2>Places to explore</h2><p>Three sample locations</p>
+        <section class="template-panel">
+          <h2>Places to explore</h2>
+          <p>Three sample locations</p>
           <div class="map-place-list">
-            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="true" data-place="riverside">Riverside stop</button>
-            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="false" data-place="market">Market square</button>
-            <button type="button" class="wm-btn wm-btn-secondary" aria-pressed="false" data-place="gardens">Community gardens</button>
+            <button
+              type="button"
+              class="wm-btn wm-btn-secondary"
+              aria-pressed="true"
+              data-place="riverside"
+            >
+              Riverside stop
+            </button>
+            <button
+              type="button"
+              class="wm-btn wm-btn-secondary"
+              aria-pressed="false"
+              data-place="market"
+            >
+              Market square
+            </button>
+            <button
+              type="button"
+              class="wm-btn wm-btn-secondary"
+              aria-pressed="false"
+              data-place="gardens"
+            >
+              Community gardens
+            </button>
           </div>
         </section>
         <section class="template-panel" aria-live="polite" aria-atomic="true">
-          <h2 data-place-name>Riverside stop</h2><p data-place-description>Frequent service beside the river. Step-free boarding.</p>
+          <h2 data-place-name>Riverside stop</h2>
+          <p data-place-description>Frequent service beside the river. Step-free boarding.</p>
         </section>
-        <details class="template-panel"><summary>Location and integration</summary>
-          <p>This illustration does not request your location or fetch map tiles. Connect your map provider and handle permission, loading, and error states in your app.</p>
+        <details class="template-panel">
+          <summary>Location and integration</summary>
+          <p>
+            This illustration does not request your location or fetch map tiles. Connect your map
+            provider and handle permission, loading, and error states in your app.
+          </p>
         </details>
       </aside>
       <figure class="map-illustration">
-        <svg viewBox="0 0 600 460" role="img" aria-label="Illustrative neighborhood map. Selected: Riverside stop">
+        <svg
+          viewBox="0 0 600 460"
+          role="img"
+          aria-label="Illustrative neighborhood map. Selected: Riverside stop"
+        >
           <rect class="map-ground" width="600" height="460"></rect>
           <path class="map-water" d="M70 0 Q210 140 110 250 T130 460 H0 V0Z"></path>
-          <path class="map-street" d="M170 0V460M300 0V460M430 0V460M130 120H600M130 220H600M130 360H600"></path>
+          <path
+            class="map-street"
+            d="M170 0V460M300 0V460M430 0V460M130 120H600M130 220H600M130 360H600"
+          ></path>
           <path class="map-route" d="M190 120H390V220L300 360"></path>
-          <circle class="map-pin is-selected" data-pin="riverside" cx="190" cy="120" r="12"></circle><text x="208" y="102">Riverside stop</text>
-          <circle class="map-pin" data-pin="market" cx="390" cy="220" r="12"></circle><text x="408" y="202">Market square</text>
-          <circle class="map-pin" data-pin="gardens" cx="300" cy="360" r="12"></circle><text x="318" y="342">Community gardens</text>
+          <circle
+            class="map-pin is-selected"
+            data-pin="riverside"
+            cx="190"
+            cy="120"
+            r="12"
+          ></circle>
+          <text x="208" y="102">Riverside stop</text>
+          <circle class="map-pin" data-pin="market" cx="390" cy="220" r="12"></circle>
+          <text x="408" y="202">Market square</text>
+          <circle class="map-pin" data-pin="gardens" cx="300" cy="360" r="12"></circle>
+          <text x="318" y="342">Community gardens</text>
         </svg>
-        <figcaption>Illustrative map, not live geography. Select a place in the results to highlight it.</figcaption>
+        <figcaption>
+          Illustrative map, not live geography. Select a place in the results to highlight it.
+        </figcaption>
       </figure>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
@@ -2287,10 +3340,22 @@ export function initialize(root = document) {
     button.addEventListener("click", () => {
       root.querySelector(".map-explorer-layout").dataset.selected = button.dataset.place;
       root.querySelector("[data-place-name]").textContent = button.textContent;
-      root.querySelector("[data-place-description]").textContent = descriptions[button.dataset.place];
-      root.querySelector("svg").setAttribute("aria-label", `Illustrative neighborhood map. Selected: ${button.textContent}`);
-      root.querySelectorAll("[data-place]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-      root.querySelectorAll("[data-pin]").forEach(pin => pin.classList.toggle("is-selected", pin.dataset.pin === button.dataset.place));
+      root.querySelector("[data-place-description]").textContent =
+        descriptions[button.dataset.place];
+      root
+        .querySelector("svg")
+        .setAttribute(
+          "aria-label",
+          `Illustrative neighborhood map. Selected: ${button.textContent}`,
+        );
+      root
+        .querySelectorAll("[data-place]")
+        .forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      root
+        .querySelectorAll("[data-pin]")
+        .forEach((pin) =>
+          pin.classList.toggle("is-selected", pin.dataset.pin === button.dataset.place),
+        );
     });
   }
 }
@@ -2304,43 +3369,105 @@ import { Button } from "@wintermuted/ui-react";
 import { TemplateFrame } from "./TemplateFrame";
 
 const places = [
-  { id: "riverside", name: "Riverside stop", description: "Frequent service beside the river. Step-free boarding.", x: 190, y: 120 },
-  { id: "market", name: "Market square", description: "A neighborhood market with covered seating.", x: 390, y: 220 },
-  { id: "gardens", name: "Community gardens", description: "A quiet green space with a walking loop.", x: 300, y: 360 },
+  {
+    id: "riverside",
+    name: "Riverside stop",
+    description: "Frequent service beside the river. Step-free boarding.",
+    x: 190,
+    y: 120,
+  },
+  {
+    id: "market",
+    name: "Market square",
+    description: "A neighborhood market with covered seating.",
+    x: 390,
+    y: 220,
+  },
+  {
+    id: "gardens",
+    name: "Community gardens",
+    description: "A quiet green space with a walking loop.",
+    x: 300,
+    y: 360,
+  },
 ];
 
 /** Shows a map explorer template with sample places and a map that marks the selected one. */
 export function MapExplorerPage() {
   const [selected, setSelected] = useState("riverside");
-  const place = places.find(item => item.id === selected)!;
-  return <TemplateFrame brand="Neighborhood atlas">
-    <header><h1>Explore nearby</h1><p className="template-muted">A map-and-results layout for places, transit, or local discovery.</p></header>
-    <div className="map-explorer-layout" data-selected={selected}>
-      <aside className="template-stack" aria-label="Nearby results">
-        <section className="template-panel"><h2>Places to explore</h2><p>Three sample locations</p>
-          <div className="map-place-list">{places.map(item => <Button key={item.id} variant="secondary"
-            aria-pressed={selected === item.id} onClick={() => setSelected(item.id)}>{item.name}</Button>)}</div>
-        </section>
-        <section className="template-panel" aria-live="polite" aria-atomic="true">
-          <h2>{place.name}</h2><p>{place.description}</p>
-        </section>
-        <details className="template-panel"><summary>Location and integration</summary>
-          <p>This illustration does not request your location or fetch map tiles. Connect your map provider and handle permission, loading, and error states in your app.</p>
-        </details>
-      </aside>
-      <figure className="map-illustration">
-        <svg viewBox="0 0 600 460" role="img" aria-label={`Illustrative neighborhood map. Selected: ${place.name}`}>
-          <rect className="map-ground" width="600" height="460" />
-          <path className="map-water" d="M70 0 Q210 140 110 250 T130 460 H0 V0Z" />
-          <path className="map-street" d="M170 0V460M300 0V460M430 0V460M130 120H600M130 220H600M130 360H600" />
-          <path className="map-route" d="M190 120H390V220L300 360" />
-          {places.map(item => <g key={item.id}><circle className={`map-pin${selected === item.id ? " is-selected" : ""}`} cx={item.x} cy={item.y} r="12" />
-            <text x={item.x + 18} y={item.y - 18}>{item.name}</text></g>)}
-        </svg>
-        <figcaption>Illustrative map, not live geography. Select a place in the results to highlight it.</figcaption>
-      </figure>
-    </div>
-  </TemplateFrame>;
+  const place = places.find((item) => item.id === selected)!;
+  return (
+    <TemplateFrame brand="Neighborhood atlas">
+      <header>
+        <h1>Explore nearby</h1>
+        <p className="template-muted">
+          A map-and-results layout for places, transit, or local discovery.
+        </p>
+      </header>
+      <div className="map-explorer-layout" data-selected={selected}>
+        <aside className="template-stack" aria-label="Nearby results">
+          <section className="template-panel">
+            <h2>Places to explore</h2>
+            <p>Three sample locations</p>
+            <div className="map-place-list">
+              {places.map((item) => (
+                <Button
+                  key={item.id}
+                  variant="secondary"
+                  aria-pressed={selected === item.id}
+                  onClick={() => setSelected(item.id)}
+                >
+                  {item.name}
+                </Button>
+              ))}
+            </div>
+          </section>
+          <section className="template-panel" aria-live="polite" aria-atomic="true">
+            <h2>{place.name}</h2>
+            <p>{place.description}</p>
+          </section>
+          <details className="template-panel">
+            <summary>Location and integration</summary>
+            <p>
+              This illustration does not request your location or fetch map tiles. Connect your map
+              provider and handle permission, loading, and error states in your app.
+            </p>
+          </details>
+        </aside>
+        <figure className="map-illustration">
+          <svg
+            viewBox="0 0 600 460"
+            role="img"
+            aria-label={`Illustrative neighborhood map. Selected: ${place.name}`}
+          >
+            <rect className="map-ground" width="600" height="460" />
+            <path className="map-water" d="M70 0 Q210 140 110 250 T130 460 H0 V0Z" />
+            <path
+              className="map-street"
+              d="M170 0V460M300 0V460M430 0V460M130 120H600M130 220H600M130 360H600"
+            />
+            <path className="map-route" d="M190 120H390V220L300 360" />
+            {places.map((item) => (
+              <g key={item.id}>
+                <circle
+                  className={`map-pin${selected === item.id ? " is-selected" : ""}`}
+                  cx={item.x}
+                  cy={item.y}
+                  r="12"
+                />
+                <text x={item.x + 18} y={item.y - 18}>
+                  {item.name}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <figcaption>
+            Illustrative map, not live geography. Select a place in the results to highlight it.
+          </figcaption>
+        </figure>
+      </div>
+    </TemplateFrame>
+  );
 }
 ```
 
@@ -2440,44 +3567,80 @@ Copy `template-base.css`, `documentation.css`, and the HTML or React source belo
   <a class="template-skip" href="#template-main">Skip to content</a>
   <header class="template-topbar">
     <a class="template-brand" href="./templates.html">Wintermuted field guide</a>
-    <nav aria-label="Primary"><a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a></nav>
+    <nav aria-label="Primary">
+      <a href="#template-main">Overview</a><a href="./templates.html">Template gallery</a>
+    </nav>
   </header>
   <main id="template-main" tabindex="-1" class="template-body">
     <div class="documentation-template template-layout">
-      <nav class="template-sidebar documentation-template__navigation" aria-label="Guide navigation">
+      <nav
+        class="template-sidebar documentation-template__navigation"
+        aria-label="Guide navigation"
+      >
         <h2>Documentation</h2>
         <details open>
           <summary>Getting started</summary>
-          <ul><li><a href="#docs-introduction">Build a readable page</a></li><li><a href="#docs-styles">Load your styles</a></li><li><a href="#docs-structure">Define the structure</a></li></ul>
+          <ul>
+            <li><a href="#docs-introduction">Build a readable page</a></li>
+            <li><a href="#docs-styles">Load your styles</a></li>
+            <li><a href="#docs-structure">Define the structure</a></li>
+          </ul>
         </details>
         <details open>
           <summary>Page foundations</summary>
-          <ul><li><a href="#docs-theme">Use semantic tokens</a></li><li><a href="#docs-navigation">Make navigation useful</a></li><li><a href="#docs-checklist">Before you ship</a></li></ul>
+          <ul>
+            <li><a href="#docs-theme">Use semantic tokens</a></li>
+            <li><a href="#docs-navigation">Make navigation useful</a></li>
+            <li><a href="#docs-checklist">Before you ship</a></li>
+          </ul>
         </details>
-        <p class="template-muted">One compact guide. Every navigation link points to a section on this page.</p>
+        <p class="template-muted">
+          One compact guide. Every navigation link points to a section on this page.
+        </p>
       </nav>
       <article class="template-prose documentation-template__article">
         <header id="docs-introduction">
           <h1>Build a readable page</h1>
-          <p class="documentation-template__lead">Start with semantic HTML, add the theme once, and let the content set the pace.</p>
+          <p class="documentation-template__lead">
+            Start with semantic HTML, add the theme once, and let the content set the pace.
+          </p>
           <p class="template-muted">A compact integration guide · HTML and React</p>
         </header>
-        <p>This sample portal brings a complete guide into a three-column layout: topics on the left, the article in the middle, and a short outline on the right. On smaller screens the regions return to document flow.</p>
+        <p>
+          This sample portal brings a complete guide into a three-column layout: topics on the left,
+          the article in the middle, and a short outline on the right. On smaller screens the
+          regions return to document flow.
+        </p>
         <section aria-labelledby="docs-styles">
           <h2 id="docs-styles">Load your styles</h2>
-          <p>Load the Wintermuted theme at your application entry, followed by the shared template styles and this page’s stylesheet. The React page does not load CSS for you.</p>
-          <pre aria-label="Application stylesheet imports"><code>import '@wintermuted/ui-theme/index.css';
+          <p>
+            Load the Wintermuted theme at your application entry, followed by the shared template
+            styles and this page’s stylesheet. The React page does not load CSS for you.
+          </p>
+          <pre
+            aria-label="Application stylesheet imports"
+          ><code>import '@wintermuted/ui-theme/index.css';
 import './template-base.css';
 import './documentation.css';</code></pre>
-          <p>In a plain HTML application, serve these stylesheets as browser-accessible files and load them with <code>link</code> elements instead. A browser cannot resolve a package import on its own.</p>
+          <p>
+            In a plain HTML application, serve these stylesheets as browser-accessible files and
+            load them with <code>link</code> elements instead. A browser cannot resolve a package
+            import on its own.
+          </p>
           <aside class="documentation-template__note" aria-labelledby="docs-note-heading">
             <h3 id="docs-note-heading">Keep initialization at the edge</h3>
-            <p>Your application owns the document’s appearance and any saved preference. Do not initialize a second theme runtime inside a copied page.</p>
+            <p>
+              Your application owns the document’s appearance and any saved preference. Do not
+              initialize a second theme runtime inside a copied page.
+            </p>
           </aside>
         </section>
         <section aria-labelledby="docs-structure">
           <h2 id="docs-structure">Define the structure</h2>
-          <p>Use one main landmark and a single page title. Give each navigation region a distinct accessible name, and point links at stable section IDs.</p>
+          <p>
+            Use one main landmark and a single page title. Give each navigation region a distinct
+            accessible name, and point links at stable section IDs.
+          </p>
           <pre aria-label="Semantic page structure"><code>&lt;nav aria-label="On this page"&gt;
   &lt;a href="#your-section"&gt;Your section&lt;/a&gt;
 &lt;/nav&gt;
@@ -2488,81 +3651,173 @@ import './documentation.css';</code></pre>
     &lt;p&gt;Explain one useful idea.&lt;/p&gt;
   &lt;/section&gt;
 &lt;/main&gt;</code></pre>
-          <p>The React implementation uses the shared <code>TemplateFrame</code> for the header, main landmark, skip link, and footer. Page content belongs inside that frame; do not nest another <code>main</code> inside it.</p>
+          <p>
+            The React implementation uses the shared <code>TemplateFrame</code> for the header, main
+            landmark, skip link, and footer. Page content belongs inside that frame; do not nest
+            another <code>main</code> inside it.
+          </p>
         </section>
         <section aria-labelledby="docs-theme">
           <h2 id="docs-theme">Use semantic tokens</h2>
-          <p>Choose colors by their job rather than their appearance in one screenshot. Semantic tokens let the same page follow the host application’s light or dark theme.</p>
-          <dl class="documentation-template__tokens"><div><dt><code>--wm-color-text</code></dt><dd>Primary reading text.</dd></div><div><dt><code>--wm-color-text-secondary</code></dt><dd>Supporting explanations and captions.</dd></div><div><dt><code>--wm-color-border</code></dt><dd>Quiet divisions between related regions.</dd></div></dl>
-          <p>Keep layout rules in application-owned styles. A documentation composition does not need a new public component or a second set of theme variables.</p>
+          <p>
+            Choose colors by their job rather than their appearance in one screenshot. Semantic
+            tokens let the same page follow the host application’s light or dark theme.
+          </p>
+          <dl class="documentation-template__tokens">
+            <div>
+              <dt><code>--wm-color-text</code></dt>
+              <dd>Primary reading text.</dd>
+            </div>
+            <div>
+              <dt><code>--wm-color-text-secondary</code></dt>
+              <dd>Supporting explanations and captions.</dd>
+            </div>
+            <div>
+              <dt><code>--wm-color-border</code></dt>
+              <dd>Quiet divisions between related regions.</dd>
+            </div>
+          </dl>
+          <p>
+            Keep layout rules in application-owned styles. A documentation composition does not need
+            a new public component or a second set of theme variables.
+          </p>
         </section>
         <section aria-labelledby="docs-navigation">
           <h2 id="docs-navigation">Make navigation useful</h2>
-          <p>The topic groups use native <code>details</code> and <code>summary</code> elements. Activate a summary with Enter or Space to collapse or expand its links. No JavaScript is needed.</p>
-          <p>The outline links move to headings within this article. Keep content in natural page flow so that anchor navigation, text zoom, and browser Find work together. Sticky sidebars should be a convenience, never a separate scrolling requirement.</p>
+          <p>
+            The topic groups use native <code>details</code> and <code>summary</code> elements.
+            Activate a summary with Enter or Space to collapse or expand its links. No JavaScript is
+            needed.
+          </p>
+          <p>
+            The outline links move to headings within this article. Keep content in natural page
+            flow so that anchor navigation, text zoom, and browser Find work together. Sticky
+            sidebars should be a convenience, never a separate scrolling requirement.
+          </p>
         </section>
         <section aria-labelledby="docs-checklist">
           <h2 id="docs-checklist">Before you ship</h2>
-          <ul><li>Tab to the skip link and confirm that it reaches the main content.</li><li>Open and close each topic group using the keyboard.</li><li>Follow every outline link and confirm its target heading.</li><li>Check long code, narrow screens, enlarged text, and both themes.</li><li>Replace sample content and gallery routes with your own.</li></ul>
-          <p>This page has no search field, remote data, or private documentation runtime. Add those only when the application can provide their complete behavior.</p>
+          <ul>
+            <li>Tab to the skip link and confirm that it reaches the main content.</li>
+            <li>Open and close each topic group using the keyboard.</li>
+            <li>Follow every outline link and confirm its target heading.</li>
+            <li>Check long code, narrow screens, enlarged text, and both themes.</li>
+            <li>Replace sample content and gallery routes with your own.</li>
+          </ul>
+          <p>
+            This page has no search field, remote data, or private documentation runtime. Add those
+            only when the application can provide their complete behavior.
+          </p>
           <a href="#docs-introduction">Back to the introduction</a>
         </section>
       </article>
       <nav class="template-sidebar documentation-template__outline" aria-label="On this page">
         <h2>On this page</h2>
-        <a href="#docs-styles">Load your styles</a><a href="#docs-structure">Define the structure</a><a href="#docs-theme">Use semantic tokens</a><a href="#docs-navigation">Make navigation useful</a><a href="#docs-checklist">Before you ship</a>
+        <a href="#docs-styles">Load your styles</a><a href="#docs-structure">Define the structure</a
+        ><a href="#docs-theme">Use semantic tokens</a
+        ><a href="#docs-navigation">Make navigation useful</a
+        ><a href="#docs-checklist">Before you ship</a>
       </nav>
     </div>
   </main>
-  <footer class="template-footer">Sample content. Adapt routes and data for your application.</footer>
+  <footer class="template-footer">
+    Sample content. Adapt routes and data for your application.
+  </footer>
 </div>
 ```
 
 ### React: DocumentationPage.tsx
 
 ```tsx
-import { TemplateFrame } from './TemplateFrame';
+import { TemplateFrame } from "./TemplateFrame";
 
 /** Shows a documentation template with topic navigation, a guide article and its outline. */
 export function DocumentationPage() {
   return (
     <TemplateFrame brand="Wintermuted field guide">
       <div className="documentation-template template-layout">
-        <nav className="template-sidebar documentation-template__navigation" aria-label="Guide navigation">
+        <nav
+          className="template-sidebar documentation-template__navigation"
+          aria-label="Guide navigation"
+        >
           <h2>Documentation</h2>
           <details open>
             <summary>Getting started</summary>
-            <ul><li><a href="#docs-introduction">Build a readable page</a></li><li><a href="#docs-styles">Load your styles</a></li><li><a href="#docs-structure">Define the structure</a></li></ul>
+            <ul>
+              <li>
+                <a href="#docs-introduction">Build a readable page</a>
+              </li>
+              <li>
+                <a href="#docs-styles">Load your styles</a>
+              </li>
+              <li>
+                <a href="#docs-structure">Define the structure</a>
+              </li>
+            </ul>
           </details>
           <details open>
             <summary>Page foundations</summary>
-            <ul><li><a href="#docs-theme">Use semantic tokens</a></li><li><a href="#docs-navigation">Make navigation useful</a></li><li><a href="#docs-checklist">Before you ship</a></li></ul>
+            <ul>
+              <li>
+                <a href="#docs-theme">Use semantic tokens</a>
+              </li>
+              <li>
+                <a href="#docs-navigation">Make navigation useful</a>
+              </li>
+              <li>
+                <a href="#docs-checklist">Before you ship</a>
+              </li>
+            </ul>
           </details>
-          <p className="template-muted">One compact guide. Every navigation link points to a section on this page.</p>
+          <p className="template-muted">
+            One compact guide. Every navigation link points to a section on this page.
+          </p>
         </nav>
         <article className="template-prose documentation-template__article">
           <header id="docs-introduction">
             <h1>Build a readable page</h1>
-            <p className="documentation-template__lead">Start with semantic HTML, add the theme once, and let the content set the pace.</p>
+            <p className="documentation-template__lead">
+              Start with semantic HTML, add the theme once, and let the content set the pace.
+            </p>
             <p className="template-muted">A compact integration guide · HTML and React</p>
           </header>
-          <p>This sample portal brings a complete guide into a three-column layout: topics on the left, the article in the middle, and a short outline on the right. On smaller screens the regions return to document flow.</p>
+          <p>
+            This sample portal brings a complete guide into a three-column layout: topics on the
+            left, the article in the middle, and a short outline on the right. On smaller screens
+            the regions return to document flow.
+          </p>
           <section aria-labelledby="docs-styles">
             <h2 id="docs-styles">Load your styles</h2>
-            <p>Load the Wintermuted theme at your application entry, followed by the shared template styles and this page’s stylesheet. The React page does not load CSS for you.</p>
-            <pre aria-label="Application stylesheet imports"><code>{`import '@wintermuted/ui-theme/index.css';
+            <p>
+              Load the Wintermuted theme at your application entry, followed by the shared template
+              styles and this page’s stylesheet. The React page does not load CSS for you.
+            </p>
+            <pre aria-label="Application stylesheet imports">
+              <code>{`import '@wintermuted/ui-theme/index.css';
 import './template-base.css';
-import './documentation.css';`}</code></pre>
-            <p>In a plain HTML application, serve these stylesheets as browser-accessible files and load them with <code>link</code> elements instead. A browser cannot resolve a package import on its own.</p>
+import './documentation.css';`}</code>
+            </pre>
+            <p>
+              In a plain HTML application, serve these stylesheets as browser-accessible files and
+              load them with <code>link</code> elements instead. A browser cannot resolve a package
+              import on its own.
+            </p>
             <aside className="documentation-template__note" aria-labelledby="docs-note-heading">
               <h3 id="docs-note-heading">Keep initialization at the edge</h3>
-              <p>Your application owns the document’s appearance and any saved preference. Do not initialize a second theme runtime inside a copied page.</p>
+              <p>
+                Your application owns the document’s appearance and any saved preference. Do not
+                initialize a second theme runtime inside a copied page.
+              </p>
             </aside>
           </section>
           <section aria-labelledby="docs-structure">
             <h2 id="docs-structure">Define the structure</h2>
-            <p>Use one main landmark and a single page title. Give each navigation region a distinct accessible name, and point links at stable section IDs.</p>
-            <pre aria-label="Semantic page structure"><code>{`<nav aria-label="On this page">
+            <p>
+              Use one main landmark and a single page title. Give each navigation region a distinct
+              accessible name, and point links at stable section IDs.
+            </p>
+            <pre aria-label="Semantic page structure">
+              <code>{`<nav aria-label="On this page">
   <a href="#your-section">Your section</a>
 </nav>
 <main id="main-content" tabindex="-1">
@@ -2571,30 +3826,81 @@ import './documentation.css';`}</code></pre>
     <h2 id="your-section">Your section</h2>
     <p>Explain one useful idea.</p>
   </section>
-</main>`}</code></pre>
-            <p>The React implementation uses the shared <code>TemplateFrame</code> for the header, main landmark, skip link, and footer. Page content belongs inside that frame; do not nest another <code>main</code> inside it.</p>
+</main>`}</code>
+            </pre>
+            <p>
+              The React implementation uses the shared <code>TemplateFrame</code> for the header,
+              main landmark, skip link, and footer. Page content belongs inside that frame; do not
+              nest another <code>main</code> inside it.
+            </p>
           </section>
           <section aria-labelledby="docs-theme">
             <h2 id="docs-theme">Use semantic tokens</h2>
-            <p>Choose colors by their job rather than their appearance in one screenshot. Semantic tokens let the same page follow the host application’s light or dark theme.</p>
-            <dl className="documentation-template__tokens"><div><dt><code>--wm-color-text</code></dt><dd>Primary reading text.</dd></div><div><dt><code>--wm-color-text-secondary</code></dt><dd>Supporting explanations and captions.</dd></div><div><dt><code>--wm-color-border</code></dt><dd>Quiet divisions between related regions.</dd></div></dl>
-            <p>Keep layout rules in application-owned styles. A documentation composition does not need a new public component or a second set of theme variables.</p>
+            <p>
+              Choose colors by their job rather than their appearance in one screenshot. Semantic
+              tokens let the same page follow the host application’s light or dark theme.
+            </p>
+            <dl className="documentation-template__tokens">
+              <div>
+                <dt>
+                  <code>--wm-color-text</code>
+                </dt>
+                <dd>Primary reading text.</dd>
+              </div>
+              <div>
+                <dt>
+                  <code>--wm-color-text-secondary</code>
+                </dt>
+                <dd>Supporting explanations and captions.</dd>
+              </div>
+              <div>
+                <dt>
+                  <code>--wm-color-border</code>
+                </dt>
+                <dd>Quiet divisions between related regions.</dd>
+              </div>
+            </dl>
+            <p>
+              Keep layout rules in application-owned styles. A documentation composition does not
+              need a new public component or a second set of theme variables.
+            </p>
           </section>
           <section aria-labelledby="docs-navigation">
             <h2 id="docs-navigation">Make navigation useful</h2>
-            <p>The topic groups use native <code>details</code> and <code>summary</code> elements. Activate a summary with Enter or Space to collapse or expand its links. No JavaScript is needed.</p>
-            <p>The outline links move to headings within this article. Keep content in natural page flow so that anchor navigation, text zoom, and browser Find work together. Sticky sidebars should be a convenience, never a separate scrolling requirement.</p>
+            <p>
+              The topic groups use native <code>details</code> and <code>summary</code> elements.
+              Activate a summary with Enter or Space to collapse or expand its links. No JavaScript
+              is needed.
+            </p>
+            <p>
+              The outline links move to headings within this article. Keep content in natural page
+              flow so that anchor navigation, text zoom, and browser Find work together. Sticky
+              sidebars should be a convenience, never a separate scrolling requirement.
+            </p>
           </section>
           <section aria-labelledby="docs-checklist">
             <h2 id="docs-checklist">Before you ship</h2>
-            <ul><li>Tab to the skip link and confirm that it reaches the main content.</li><li>Open and close each topic group using the keyboard.</li><li>Follow every outline link and confirm its target heading.</li><li>Check long code, narrow screens, enlarged text, and both themes.</li><li>Replace sample content and gallery routes with your own.</li></ul>
-            <p>This page has no search field, remote data, or private documentation runtime. Add those only when the application can provide their complete behavior.</p>
+            <ul>
+              <li>Tab to the skip link and confirm that it reaches the main content.</li>
+              <li>Open and close each topic group using the keyboard.</li>
+              <li>Follow every outline link and confirm its target heading.</li>
+              <li>Check long code, narrow screens, enlarged text, and both themes.</li>
+              <li>Replace sample content and gallery routes with your own.</li>
+            </ul>
+            <p>
+              This page has no search field, remote data, or private documentation runtime. Add
+              those only when the application can provide their complete behavior.
+            </p>
             <a href="#docs-introduction">Back to the introduction</a>
           </section>
         </article>
         <nav className="template-sidebar documentation-template__outline" aria-label="On this page">
           <h2>On this page</h2>
-          <a href="#docs-styles">Load your styles</a><a href="#docs-structure">Define the structure</a><a href="#docs-theme">Use semantic tokens</a><a href="#docs-navigation">Make navigation useful</a><a href="#docs-checklist">Before you ship</a>
+          <a href="#docs-styles">Load your styles</a>
+          <a href="#docs-structure">Define the structure</a>
+          <a href="#docs-theme">Use semantic tokens</a>
+          <a href="#docs-navigation">Make navigation useful</a>
+          <a href="#docs-checklist">Before you ship</a>
         </nav>
       </div>
     </TemplateFrame>

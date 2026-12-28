@@ -75,35 +75,85 @@
         <h1 class="page-title wm-heading" id="color-picker-2" aria-label="Color picker" data-docs-heading="Color picker"><a class="wm-heading-anchor" href="#color-picker-2" aria-label="Link to Color picker">#</a>Color picker</h1>
         <p>Named swatches and custom colors with the same structure as React ColorPicker.</p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-color-picker">ColorPicker</a>.</p></nav>
       <h2 id="color-picker" aria-label="Swatches and custom input" data-docs-heading="Swatches and custom input" class="wm-heading"><a class="wm-heading-anchor" href="#color-picker" aria-label="Link to Swatches and custom input">#</a>Swatches and custom input</h2>
-      <p>Use the <code>.wm-color-picker</code> family from <code>styles/components/color-picker.css</code>.
-        The default popup sits above its trigger. <code>.wm-color-picker-right</code> moves it to the right,
-        returning above on narrow screens. Group and color labels must describe the choices without relying on color alone.</p>
+      <p>
+        Use the <code>.wm-color-picker</code> family from
+        <code>styles/components/color-picker.css</code>. The default popup sits above its trigger.
+        <code>.wm-color-picker-right</code> moves it to the right, returning above on narrow
+        screens. Group and color labels must describe the choices without relying on color alone.
+      </p>
       <div id="color-example" class="component-demo component-demo-popover" data-demo="color">
         <details class="wm-color-picker" aria-label="Document accent">
           <summary class="wm-color-picker-trigger" aria-label="Document accent">
-            <span class="wm-color-picker-dot" style="background-color: #2a4a8a;" aria-hidden="true"></span>
+            <span
+              class="wm-color-picker-dot"
+              style="background-color: #2a4a8a"
+              aria-hidden="true"
+            ></span>
           </summary>
           <div class="wm-color-picker-panel">
             <p class="wm-color-picker-title">Document accent</p>
             <div>
               <p class="wm-color-group-label">Palette</p>
               <div class="wm-color-swatch-grid" role="group" aria-label="Palette">
-                <button class="wm-color-swatch wm-color-swatch-active" type="button" aria-label="Blue" aria-pressed="true" data-color="#2a4a8a" style="background-color: #2a4a8a;"></button>
-                <button class="wm-color-swatch" type="button" aria-label="Green" aria-pressed="false" data-color="#137333" style="background-color: #137333;"></button>
-                <button class="wm-color-swatch" type="button" aria-label="Red" aria-pressed="false" data-color="#c5221f" style="background-color: #c5221f;"></button>
-                <button class="wm-color-swatch" type="button" aria-label="Gold (unavailable)" aria-pressed="false" data-color="#ea8600" style="background-color: #ea8600;" disabled></button>
+                <button
+                  class="wm-color-swatch wm-color-swatch-active"
+                  type="button"
+                  aria-label="Blue"
+                  aria-pressed="true"
+                  data-color="#2a4a8a"
+                  style="background-color: #2a4a8a"
+                ></button>
+                <button
+                  class="wm-color-swatch"
+                  type="button"
+                  aria-label="Green"
+                  aria-pressed="false"
+                  data-color="#137333"
+                  style="background-color: #137333"
+                ></button>
+                <button
+                  class="wm-color-swatch"
+                  type="button"
+                  aria-label="Red"
+                  aria-pressed="false"
+                  data-color="#c5221f"
+                  style="background-color: #c5221f"
+                ></button>
+                <button
+                  class="wm-color-swatch"
+                  type="button"
+                  aria-label="Gold (unavailable)"
+                  aria-pressed="false"
+                  data-color="#ea8600"
+                  style="background-color: #ea8600"
+                  disabled
+                ></button>
               </div>
             </div>
             <div class="wm-custom-color-row">
               <label class="wm-custom-color-label" for="accent-native">Custom color</label>
               <div class="wm-custom-color-inputs">
-                <input id="accent-native" class="wm-color-native-input" type="color" value="#2a4a8a" aria-label="Custom color" />
-                <input class="wm-color-hex-input" type="text" value="#2a4a8a" aria-label="Hex color" aria-invalid="false" />
+                <input
+                  id="accent-native"
+                  class="wm-color-native-input"
+                  type="color"
+                  value="#2a4a8a"
+                  aria-label="Custom color"
+                />
+                <input
+                  class="wm-color-hex-input"
+                  type="text"
+                  value="#2a4a8a"
+                  aria-label="Hex color"
+                  aria-invalid="false"
+                />
               </div>
-              <span id="accent-error" class="wm-color-error" role="alert" hidden>Enter three or six hexadecimal digits, for example #137333.</span>
+              <span id="accent-error" class="wm-color-error" role="alert" hidden
+                >Enter three or six hexadecimal digits, for example #137333.</span
+              >
             </div>
           </div>
         </details>
@@ -111,17 +161,29 @@
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Swatches and custom input"><code class="language-html" data-demo-markup="color-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Swatches and custom input"
+        ><code class="language-html" data-demo-markup="color-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="javascript">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript sample: Swatches and custom input"><code class="language-javascript" data-demo-script="color-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript sample: Swatches and custom input"
+        ><code class="language-javascript" data-demo-script="color-example"></code></pre>
       </div>
-      <p>A swatch selects and closes. Custom input normalizes three/six-digit hex on blur; Enter commits
-        and closes only valid input. Invalid input retains the previous selection and announces an error.
-        Escape restores summary focus; outside clicks dismiss. Set <code>disabled</code> on swatches and
-        both inputs for a read-only picker. These explicit sample colors are user data, not theme tokens.
-        <a href="./react.html">React counterpart</a>.</p>
+      <p>
+        A swatch selects and closes. Custom input normalizes three/six-digit hex on blur; Enter
+        commits and closes only valid input. Invalid input retains the previous selection and
+        announces an error. Escape restores summary focus; outside clicks dismiss. Set
+        <code>disabled</code> on swatches and both inputs for a read-only picker. These explicit
+        sample colors are user data, not theme tokens. <a href="./react.html">React counterpart</a>.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="ColorPicker">
@@ -150,17 +212,45 @@ import { ColorPicker, NumberStepper } from &quot;@wintermuted/ui-react&quot;;
 export default function ValueControlsExample() {
   const [value, setValue] = useState(3);
   const [color, setColor] = useState(&quot;#336699&quot;);
-  return &lt;&gt;
-    &lt;NumberStepper value={value} min={1} max={10} step={1} onChange={setValue}
-      label=&quot;Reviewers&quot; decreaseLabel=&quot;Remove reviewer&quot; increaseLabel=&quot;Add reviewer&quot; valueLabel={`${value} reviewers`}
-      decreaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;-&lt;/span&gt;} increaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;} /&gt;
-    &lt;ColorPicker value={color} onChange={setColor} onSelect={setColor}
-      label=&quot;Project color&quot; inputLabel=&quot;Custom color&quot; hexLabel=&quot;Hex&quot; invalidLabel=&quot;Enter a six-digit hex color&quot;
-      groups={[{ id: &quot;project&quot;, label: &quot;Project colors&quot;, choices: [
-        { value: &quot;#336699&quot;, label: &quot;Ocean&quot; }, { value: &quot;#996633&quot;, label: &quot;Clay&quot; },
-      ] }]} /&gt;
-    &lt;p&gt;Reviewers: {value}. Project color: {color}.&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;NumberStepper
+        value={value}
+        min={1}
+        max={10}
+        step={1}
+        onChange={setValue}
+        label=&quot;Reviewers&quot;
+        decreaseLabel=&quot;Remove reviewer&quot;
+        increaseLabel=&quot;Add reviewer&quot;
+        valueLabel={`${value} reviewers`}
+        decreaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;-&lt;/span&gt;}
+        increaseIcon={&lt;span aria-hidden=&quot;true&quot;&gt;+&lt;/span&gt;}
+      /&gt;
+      &lt;ColorPicker
+        value={color}
+        onChange={setColor}
+        onSelect={setColor}
+        label=&quot;Project color&quot;
+        inputLabel=&quot;Custom color&quot;
+        hexLabel=&quot;Hex&quot;
+        invalidLabel=&quot;Enter a six-digit hex color&quot;
+        groups={[
+          {
+            id: &quot;project&quot;,
+            label: &quot;Project colors&quot;,
+            choices: [
+              { value: &quot;#336699&quot;, label: &quot;Ocean&quot; },
+              { value: &quot;#996633&quot;, label: &quot;Clay&quot; },
+            ],
+          },
+        ]}
+      /&gt;
+      &lt;p&gt;
+        Reviewers: {value}. Project color: {color}.
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="color-picker.html">ColorPicker HTML/CSS anatomy and examples</a></p></section>
 <section id="react-color-picker-reference-3"><h4 id="react-color-picker-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-color-picker-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -169,8 +259,8 @@ export default function ValueControlsExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="ColorPicker props"><table><caption>Explicit library props for ColorPicker</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>groups</code></td><td><code>readonly ColorGroup[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onSelect</code></td><td><code>(value: string, group: string, index: number) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onChange</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onCommit</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>inputLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>hexLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>invalidLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>inputId</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>draftValue</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>onDraftChange</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>disabled</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;above&quot; | &quot;right&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>triggerClassName</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-color-picker-reference-4"><h4 id="react-color-picker-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-color-picker-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use className, triggerClassName and placement with color-picker.css. Keep swatch selection, invalid draft, disabled and focus states legible. Use named colors as well as color chips.</p></section>
 <section id="react-color-picker-reference-5"><h4 id="react-color-picker-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-color-picker-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

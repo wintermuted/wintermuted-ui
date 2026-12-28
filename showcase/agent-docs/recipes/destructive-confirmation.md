@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 
@@ -27,7 +27,9 @@ import { Alert, Button, Dialog } from "@wintermuted/ui-react";
  *
  * `onDelete` is called with the list id and defaults to resolving immediately.
  */
-export function DestructiveConfirmation({ onDelete = async () => {} }: {
+export function DestructiveConfirmation({
+  onDelete = async () => {},
+}: {
   onDelete?: (id: string) => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -44,7 +46,10 @@ export function DestructiveConfirmation({ onDelete = async () => {} }: {
   }, [deleted]);
 
   function close() {
-    if (!pending.current) { setOpen(false); setError(false); }
+    if (!pending.current) {
+      setOpen(false);
+      setError(false);
+    }
   }
   async function confirm() {
     if (pending.current) return;
@@ -63,23 +68,59 @@ export function DestructiveConfirmation({ onDelete = async () => {} }: {
     }
   }
 
-  return <section aria-label="Delete a saved list">
-    <p>Draft reading list contains 3 saved document references. Deleting this list does not delete the documents.</p>
-    {deleted
-      ? <><p role="status" tabIndex={-1} ref={resultRef}>Draft reading list deleted for this demo session.</p>
-        <Button variant="secondary" onClick={() => setDeleted(false)}>Reset demo</Button></>
-      : <Button variant="danger" onClick={() => { setError(false); setOpen(true); }}>Delete draft reading list</Button>}
-    <Dialog open={open} onClose={close} title="Delete draft reading list?"
-      aria-describedby={descriptionId} aria-busy={deleting}
-      closeAction={<Button variant="secondary" autoFocus disabled={deleting} onClick={close}>Keep list</Button>}>
-      <p id={descriptionId}>This removes the saved list and its 3 references. This action cannot be undone.</p>
-      {error ? <Alert tone="danger" role="alert">The list could not be deleted. Try again or keep the list.</Alert> : null}
-      <Button variant="danger" disabled={deleting} onClick={confirm}>
-        {deleting ? "Deleting list..." : "Confirm delete"}
-      </Button>
-    </Dialog>
-    <p>Demo data only. The application owns authorization, deletion, retry, and persistence.</p>
-  </section>;
+  return (
+    <section aria-label="Delete a saved list">
+      <p>
+        Draft reading list contains 3 saved document references. Deleting this list does not delete
+        the documents.
+      </p>
+      {deleted ? (
+        <>
+          <p role="status" tabIndex={-1} ref={resultRef}>
+            Draft reading list deleted for this demo session.
+          </p>
+          <Button variant="secondary" onClick={() => setDeleted(false)}>
+            Reset demo
+          </Button>
+        </>
+      ) : (
+        <Button
+          variant="danger"
+          onClick={() => {
+            setError(false);
+            setOpen(true);
+          }}
+        >
+          Delete draft reading list
+        </Button>
+      )}
+      <Dialog
+        open={open}
+        onClose={close}
+        title="Delete draft reading list?"
+        aria-describedby={descriptionId}
+        aria-busy={deleting}
+        closeAction={
+          <Button variant="secondary" autoFocus disabled={deleting} onClick={close}>
+            Keep list
+          </Button>
+        }
+      >
+        <p id={descriptionId}>
+          This removes the saved list and its 3 references. This action cannot be undone.
+        </p>
+        {error ? (
+          <Alert tone="danger" role="alert">
+            The list could not be deleted. Try again or keep the list.
+          </Alert>
+        ) : null}
+        <Button variant="danger" disabled={deleting} onClick={confirm}>
+          {deleting ? "Deleting list..." : "Confirm delete"}
+        </Button>
+      </Dialog>
+      <p>Demo data only. The application owns authorization, deletion, retry, and persistence.</p>
+    </section>
+  );
 }
 ```
 

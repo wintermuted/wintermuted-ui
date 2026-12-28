@@ -73,58 +73,113 @@
     <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"></path></svg></button><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#filters">Filters</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#filter-panel">Responsive FilterPanel</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#facet-filter">FacetFilter reset, counts and empty state</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#react-api-and-examples">React API and examples</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-facet-filter">FacetFilter</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-facet-filter-heading-8">Storybook</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-filter-panel">FilterPanel</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-filter-panel-heading-8">Storybook</a></li></ol></div></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#components"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span>Components</span></a></li><li><span><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg><span>Inputs and Actions</span></span></li><li><span aria-current="page">Filters</span></li></ol></nav>
       <header class="page-header">
         <h1 class="page-title wm-heading" id="filters" aria-label="Filters" data-docs-heading="Filters"><a class="wm-heading-anchor" href="#filters" aria-label="Link to Filters">#</a>Filters</h1>
-        <p>Faceted selection and a responsive non-modal panel, equivalent to React FacetFilter and FilterPanel.</p>
+        <p>
+          Faceted selection and a responsive non-modal panel, equivalent to React FacetFilter and
+          FilterPanel.
+        </p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-facet-filter">FacetFilter</a> | <a href="#react-filter-panel">FilterPanel</a>.</p></nav>
       <h2 id="filter-panel" aria-label="Responsive FilterPanel" data-docs-heading="Responsive FilterPanel" class="wm-heading"><a class="wm-heading-anchor" href="#filter-panel" aria-label="Link to Responsive FilterPanel">#</a>Responsive FilterPanel</h2>
-      <p>Use <code>.wm-filter-bar.wm-filter-panel</code> and its slots from
-        <code>styles/components/filter-panel.css</code>. Controls are inline above 48rem and disclosed below it.
-        Close, scrim and unconsumed Escape restore toggle focus. Controls stay mounted; there is no focus trap or scroll lock.
-        A nested disclosure consumes Escape before the outer panel.</p>
-      <div id="filters-example" class="component-demo wm-filter-bar wm-filter-panel" data-demo="filters">
+      <p>
+        Use <code>.wm-filter-bar.wm-filter-panel</code> and its slots from
+        <code>styles/components/filter-panel.css</code>. Controls are inline above 48rem and
+        disclosed below it. Close, scrim and unconsumed Escape restore toggle focus. Controls stay
+        mounted; there is no focus trap or scroll lock. A nested disclosure consumes Escape before
+        the outer panel.
+      </p>
+      <div
+        id="filters-example"
+        class="component-demo wm-filter-bar wm-filter-panel"
+        data-demo="filters"
+      >
         <div class="wm-filter-panel-search">
           <label for="document-search">Search documents</label>
           <input id="document-search" class="wm-input" type="search" placeholder="Document title" />
         </div>
-        <button class="wm-btn wm-btn-secondary wm-filter-panel-toggle" type="button"
-          aria-label="Open document filters" aria-controls="document-filters" aria-expanded="false">Filters</button>
-        <button class="wm-filter-panel-scrim" type="button" aria-label="Dismiss document filters" hidden></button>
+        <button
+          class="wm-btn wm-btn-secondary wm-filter-panel-toggle"
+          type="button"
+          aria-label="Open document filters"
+          aria-controls="document-filters"
+          aria-expanded="false"
+        >
+          Filters
+        </button>
+        <button
+          class="wm-filter-panel-scrim"
+          type="button"
+          aria-label="Dismiss document filters"
+          hidden
+        ></button>
         <aside id="document-filters" class="wm-filter-panel-controls" aria-label="Document filters">
           <div class="wm-filter-panel-header">
             <strong>Document filters</strong>
-            <button class="wm-btn wm-btn-ghost" type="button" data-close-filters aria-label="Close document filters">Close</button>
+            <button
+              class="wm-btn wm-btn-ghost"
+              type="button"
+              data-close-filters
+              aria-label="Close document filters"
+            >
+              Close
+            </button>
           </div>
           <details class="wm-facet-filter" data-facet open>
             <summary class="wm-facet-filter-summary">Category</summary>
             <div class="wm-checkbox-filter-group" role="group" aria-label="Category">
-              <label class="wm-checkbox-filter-label"><input type="checkbox" data-reset checked />
-                <span class="wm-checkbox-filter-name">All categories</span><span class="wm-checkbox-filter-count">8</span></label>
-              <label class="wm-checkbox-filter-label"><input type="checkbox" data-value="Guides" />
-                <span class="wm-checkbox-filter-name">Guides</span><span class="wm-checkbox-filter-count">5</span></label>
-              <label class="wm-checkbox-filter-label"><input type="checkbox" data-value="Reference" />
-                <span class="wm-checkbox-filter-name">Reference</span><span class="wm-checkbox-filter-count">2</span></label>
-              <label class="wm-checkbox-filter-label" data-extra hidden><input type="checkbox" data-value="all" />
-                <span class="wm-checkbox-filter-name">Literal value: all</span><span class="wm-checkbox-filter-count">1</span></label>
-              <label class="wm-checkbox-filter-label" data-extra hidden><input type="checkbox" data-value="Archived" disabled />
-                <span class="wm-checkbox-filter-name">Archived</span><span class="wm-checkbox-filter-count">0</span></label>
-              <button class="wm-facet-more" type="button" data-more aria-expanded="false">Show more</button>
+              <label class="wm-checkbox-filter-label"
+                ><input type="checkbox" data-reset checked />
+                <span class="wm-checkbox-filter-name">All categories</span
+                ><span class="wm-checkbox-filter-count">8</span></label
+              >
+              <label class="wm-checkbox-filter-label"
+                ><input type="checkbox" data-value="Guides" />
+                <span class="wm-checkbox-filter-name">Guides</span
+                ><span class="wm-checkbox-filter-count">5</span></label
+              >
+              <label class="wm-checkbox-filter-label"
+                ><input type="checkbox" data-value="Reference" />
+                <span class="wm-checkbox-filter-name">Reference</span
+                ><span class="wm-checkbox-filter-count">2</span></label
+              >
+              <label class="wm-checkbox-filter-label" data-extra hidden
+                ><input type="checkbox" data-value="all" />
+                <span class="wm-checkbox-filter-name">Literal value: all</span
+                ><span class="wm-checkbox-filter-count">1</span></label
+              >
+              <label class="wm-checkbox-filter-label" data-extra hidden
+                ><input type="checkbox" data-value="Archived" disabled />
+                <span class="wm-checkbox-filter-name">Archived</span
+                ><span class="wm-checkbox-filter-count">0</span></label
+              >
+              <button class="wm-facet-more" type="button" data-more aria-expanded="false">
+                Show more
+              </button>
             </div>
             <output aria-live="polite">All categories</output>
           </details>
           <details class="wm-accordion" data-filter-help>
             <summary>Filter help</summary>
-            <div class="wm-accordion-body">Reset clears selection. Escape closes this help before the mobile panel.</div>
+            <div class="wm-accordion-body">
+              Reset clears selection. Escape closes this help before the mobile panel.
+            </div>
           </details>
         </aside>
-        <p class="wm-filter-panel-summary">Selection controls only; connect these values to your own results.</p>
+        <p class="wm-filter-panel-summary">
+          Selection controls only; connect these values to your own results.
+        </p>
       </div>
       <h2 id="facet-filter" aria-label="FacetFilter reset, counts and empty state" data-docs-heading="FacetFilter reset, counts and empty state" class="wm-heading"><a class="wm-heading-anchor" href="#facet-filter" aria-label="Link to FacetFilter reset, counts and empty state">#</a>FacetFilter reset, counts and empty state</h2>
-      <p>Use <code>.wm-facet-filter</code> and <code>.wm-checkbox-filter-*</code> from
-        <code>styles/components/checkbox-filter.css</code>. Reset is separate from a real value named <code>all</code>.
-        Counts, unavailable options and the show-more labels belong to the caller. Hiding extra options must not discard selection.</p>
-      <p>Count badges use the theme's secondary text color so enabled counts remain
-        readable against the badge background in both themes. Unavailable option labels remain muted.</p>
+      <p>
+        Use <code>.wm-facet-filter</code> and <code>.wm-checkbox-filter-*</code> from
+        <code>styles/components/checkbox-filter.css</code>. Reset is separate from a real value
+        named <code>all</code>. Counts, unavailable options and the show-more labels belong to the
+        caller. Hiding extra options must not discard selection.
+      </p>
+      <p>
+        Count badges use the theme's secondary text color so enabled counts remain readable against
+        the badge background in both themes. Unavailable option labels remain muted.
+      </p>
       <div id="empty-facet" class="component-demo" data-demo="static">
         <details class="wm-facet-filter" open>
           <summary class="wm-facet-filter-summary">Owners</summary>
@@ -135,17 +190,34 @@
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: FacetFilter reset, counts and empty state"><code class="language-html" data-demo-markup="filters-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: FacetFilter reset, counts and empty state"
+        ><code class="language-html" data-demo-markup="filters-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="javascript">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript sample: FacetFilter reset, counts and empty state"><code class="language-javascript" data-demo-script="filters-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript sample: FacetFilter reset, counts and empty state"
+        ><code class="language-javascript" data-demo-script="filters-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: FacetFilter reset, counts and empty state (2)"><code class="language-html" data-demo-markup="empty-facet"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: FacetFilter reset, counts and empty state (2)"
+        ><code class="language-html" data-demo-markup="empty-facet"></code></pre>
       </div>
-      <p><a href="./forms.html">Basic filter bar</a> · <a href="./react.html">React counterparts</a></p>
+      <p>
+        <a href="./forms.html">Basic filter bar</a> · <a href="./react.html">React counterparts</a>
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="FacetFilter">
@@ -168,7 +240,14 @@ import &quot;@wintermuted/ui-theme/styles/components/checkbox-filter.css&quot;;<
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="SelectionExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from &quot;@wintermuted/ui-react&quot;;
+import {
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  LanguageSelector,
+  ToggleGroup,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the selection components: a toggle group, a language selector, and a filter panel with a
@@ -178,20 +257,65 @@ export default function SelectionExample() {
   const [view, setView] = useState(&quot;list&quot;);
   const [selected, setSelected] = useState&lt;string[]&gt;([]);
   const [language, setLanguage] = useState(&quot;en&quot;);
-  return &lt;&gt;
-    &lt;ToggleGroup label=&quot;Project layout&quot; value={view} onChange={setView}
-      options={[{ value: &quot;list&quot;, label: &quot;List&quot; }, { value: &quot;grid&quot;, label: &quot;Grid&quot; }]} /&gt;
-    &lt;LanguageSelector label=&quot;Example language&quot; value={language} onChange={setLanguage}
-      options={[{ value: &quot;en&quot;, label: &quot;English&quot; }, { value: &quot;fr&quot;, label: &quot;French&quot; }]} /&gt;
-    &lt;FilterPanel search={&lt;FieldGroup label=&quot;Find projects&quot;&gt;&lt;Input type=&quot;search&quot; /&gt;&lt;/FieldGroup&gt;}
-      labels={{ toggle: &quot;Filters&quot;, panel: &quot;Project filters&quot;, title: &quot;Project filters&quot;, dismiss: &quot;Dismiss filters&quot;, close: &quot;Close filters&quot; }}&gt;
-      &lt;FacetFilter label=&quot;Departments&quot; available emptyLabel=&quot;No departments&quot; selected={selected} onChange={setSelected}
-        options={[{ value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 }, { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 }]}
-        reset={{ label: &quot;All departments&quot;, count: 6, selected: selected.length === 0, onSelect: () =&gt; setSelected([]) }}
-        moreLabel=&quot;More departments&quot; fewerLabel=&quot;Fewer departments&quot; /&gt;
-    &lt;/FilterPanel&gt;
-    &lt;p&gt;Selected departments: {selected.length}. Layout: {view}. Language: {language}.&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;ToggleGroup
+        label=&quot;Project layout&quot;
+        value={view}
+        onChange={setView}
+        options={[
+          { value: &quot;list&quot;, label: &quot;List&quot; },
+          { value: &quot;grid&quot;, label: &quot;Grid&quot; },
+        ]}
+      /&gt;
+      &lt;LanguageSelector
+        label=&quot;Example language&quot;
+        value={language}
+        onChange={setLanguage}
+        options={[
+          { value: &quot;en&quot;, label: &quot;English&quot; },
+          { value: &quot;fr&quot;, label: &quot;French&quot; },
+        ]}
+      /&gt;
+      &lt;FilterPanel
+        search={
+          &lt;FieldGroup label=&quot;Find projects&quot;&gt;
+            &lt;Input type=&quot;search&quot; /&gt;
+          &lt;/FieldGroup&gt;
+        }
+        labels={{
+          toggle: &quot;Filters&quot;,
+          panel: &quot;Project filters&quot;,
+          title: &quot;Project filters&quot;,
+          dismiss: &quot;Dismiss filters&quot;,
+          close: &quot;Close filters&quot;,
+        }}
+      &gt;
+        &lt;FacetFilter
+          label=&quot;Departments&quot;
+          available
+          emptyLabel=&quot;No departments&quot;
+          selected={selected}
+          onChange={setSelected}
+          options={[
+            { value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 },
+            { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 },
+          ]}
+          reset={{
+            label: &quot;All departments&quot;,
+            count: 6,
+            selected: selected.length === 0,
+            onSelect: () =&gt; setSelected([]),
+          }}
+          moreLabel=&quot;More departments&quot;
+          fewerLabel=&quot;Fewer departments&quot;
+        /&gt;
+      &lt;/FilterPanel&gt;
+      &lt;p&gt;
+        Selected departments: {selected.length}. Layout: {view}. Language: {language}.
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="filters.html">FacetFilter HTML/CSS anatomy and examples</a></p></section>
 <section id="react-facet-filter-reference-3"><h4 id="react-facet-filter-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-facet-filter-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -200,8 +324,8 @@ export default function SelectionExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="FacetFilter props"><table><caption>Explicit library props for FacetFilter</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>options</code></td><td><code>readonly FacetOption&lt;Value&gt;[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>selected</code></td><td><code>readonly Value[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onChange</code></td><td><code>(selected: Value[]) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>available</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>emptyLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>reset</code></td><td><code>{ label: string; count: number; selected: boolean; onSelect: () =&gt; void }</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>moreLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>fewerLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>locale</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-facet-filter-reference-4"><h4 id="react-facet-filter-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-facet-filter-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use checkbox-filter.css and theme tokens. FacetFilter has no className/style prop; compose application layout outside it rather than targeting private markup. Selected, unavailable, hidden and expanded options have distinct meanings.</p></section>
 <section id="react-facet-filter-reference-5"><h4 id="react-facet-filter-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-facet-filter-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>
@@ -238,11 +362,11 @@ import &quot;@wintermuted/ui-theme/styles/components/filter-panel.css&quot;;</co
 <section id="react-filter-panel-reference-3"><h4 id="react-filter-panel-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-filter-panel-heading-3" aria-label="Link to API">#</a>API</h4>
 <p>Required search node, children and <code>labels: {toggle,panel,title,dismiss,close}</code>; optional summary, decorative toggle/close icons and additive class slots. Responsive non-modal disclosure: inline above 48rem; collapsed controls are CSS-hidden below. Inputs stay mounted; close, scrim and Escape within focused disclosure content restore toggle focus. Handled Escape is respected and consumed when dismissing, so a containing Dialog stays open. Instances dismiss independently. Long mobile panels use document scrolling, not an internal clipping scroller, so child popups can extend outside the panel. No focus trap, initial focus move or scroll lock; use Dialog for modality.</p>
 <p>Required library-defined props, generated from TypeScript. Inherited native attributes and conditional runtime contracts still apply; see the contract and installed declarations.</p>
-<div class="reference-table" tabindex="0" role="region" aria-label="FilterPanel props"><table><caption>Explicit library props for FilterPanel</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>search</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>summary</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>labels</code></td><td><code>{ toggle: string; panel: string; title: string; dismiss: string; close: string }</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>toggleIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>closeIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>classNames</code></td><td><code>Partial&lt;Record&lt; &quot;toolbar&quot; | &quot;search&quot; | &quot;toggle&quot; | &quot;toggleLabel&quot; | &quot;scrim&quot; | &quot;controls&quot; | &quot;controlsOpen&quot; | &quot;panelHeader&quot; | &quot;close&quot; | &quot;summary&quot;, string &gt;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
+<div class="reference-table" tabindex="0" role="region" aria-label="FilterPanel props"><table><caption>Explicit library props for FilterPanel</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>children</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>search</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>summary</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>labels</code></td><td><code>{ toggle: string; panel: string; title: string; dismiss: string; close: string }</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>toggleIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>closeIcon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>classNames</code></td><td><code>Partial&lt;Record&lt;&quot;toolbar&quot; | &quot;search&quot; | &quot;toggle&quot; | &quot;toggleLabel&quot; | &quot;scrim&quot; | &quot;controls&quot; | &quot;controlsOpen&quot; | &quot;panelHeader&quot; | &quot;close&quot; | &quot;summary&quot;, string&gt;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-filter-panel-reference-4"><h4 id="react-filter-panel-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-filter-panel-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use documented additive classNames slots with filter-panel.css, view-header.css and button.css. Controls are inline above 48rem; below that, collapsed controls are CSS-hidden but mounted. Allow document scrolling and child popups.</p></section>
 <section id="react-filter-panel-reference-5"><h4 id="react-filter-panel-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-filter-panel-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

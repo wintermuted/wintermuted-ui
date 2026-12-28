@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="SortableTableHeader">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="sortabletableheader" aria-label="SortableTableHeader" data-docs-heading="SortableTableHeader"><a class="wm-heading-anchor" href="#sortabletableheader" aria-label="Link to SortableTableHeader">#</a>SortableTableHeader</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./tables.html#react-sortable-table-header">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/SortableTableHeader.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -92,7 +92,13 @@ import &quot;@wintermuted/ui-theme/styles/components/table.css&quot;;</code></pr
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="DataExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { PreviewImage, RankedBarList, SortableTableHeader, StatCard, Table } from &quot;@wintermuted/ui-react&quot;;
+import {
+  PreviewImage,
+  RankedBarList,
+  SortableTableHeader,
+  StatCard,
+  Table,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the data components: a stat card, a sortable table, a ranked bar list and an image
@@ -101,21 +107,64 @@ import { PreviewImage, RankedBarList, SortableTableHeader, StatCard, Table } fro
 export default function DataExample() {
   const [direction, setDirection] = useState&lt;&quot;asc&quot; | &quot;desc&quot;&gt;(&quot;asc&quot;);
   const rows = direction === &quot;asc&quot; ? [&quot;Atlas&quot;, &quot;Beacon&quot;] : [&quot;Beacon&quot;, &quot;Atlas&quot;];
-  return &lt;&gt;
-    &lt;StatCard label=&quot;Projects&quot; value={2} /&gt;
-    &lt;Table responsive&gt;&lt;caption&gt;Project names&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;
-      &lt;SortableTableHeader column=&quot;name&quot; label=&quot;Name&quot; active direction={direction}
-        onSort={() =&gt; setDirection(&quot;asc&quot;)} onDirection={() =&gt; setDirection(value =&gt; value === &quot;asc&quot; ? &quot;desc&quot; : &quot;asc&quot;)}
-        directionLabel=&quot;Reverse name order&quot; directionIcon={&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
-          &lt;path d=&quot;M4 13V3m-3 3 3-3 3 3m5-3v10m-3-3 3 3 3-3&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; /&gt;
-        &lt;/svg&gt;} /&gt;
-    &lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;{rows.map(name =&gt; &lt;tr key={name}&gt;&lt;td&gt;{name}&lt;/td&gt;&lt;/tr&gt;)}&lt;/tbody&gt;&lt;/Table&gt;
-    &lt;RankedBarList label=&quot;Open reviews&quot; maximum={10} empty=&quot;No open reviews&quot; items={[
-      { id: &quot;atlas&quot;, label: &quot;Atlas&quot;, value: 8, valueLabel: &quot;8 reviews&quot; },
-      { id: &quot;beacon&quot;, label: &quot;Beacon&quot;, value: 3, valueLabel: &quot;3 reviews&quot; },
-    ]} /&gt;
-    &lt;PreviewImage src={null} alt=&quot;Project cover&quot; fallbackLabel=&quot;Project cover unavailable&quot; fallback={&lt;span&gt;No cover uploaded&lt;/span&gt;} /&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;StatCard label=&quot;Projects&quot; value={2} /&gt;
+      &lt;Table responsive&gt;
+        &lt;caption&gt;Project names&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;SortableTableHeader
+              column=&quot;name&quot;
+              label=&quot;Name&quot;
+              active
+              direction={direction}
+              onSort={() =&gt; setDirection(&quot;asc&quot;)}
+              onDirection={() =&gt; setDirection((value) =&gt; (value === &quot;asc&quot; ? &quot;desc&quot; : &quot;asc&quot;))}
+              directionLabel=&quot;Reverse name order&quot;
+              directionIcon={
+                &lt;svg
+                  width=&quot;16&quot;
+                  height=&quot;16&quot;
+                  viewBox=&quot;0 0 16 16&quot;
+                  aria-hidden=&quot;true&quot;
+                  focusable=&quot;false&quot;
+                &gt;
+                  &lt;path
+                    d=&quot;M4 13V3m-3 3 3-3 3 3m5-3v10m-3-3 3 3 3-3&quot;
+                    fill=&quot;none&quot;
+                    stroke=&quot;currentColor&quot;
+                  /&gt;
+                &lt;/svg&gt;
+              }
+            /&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          {rows.map((name) =&gt; (
+            &lt;tr key={name}&gt;
+              &lt;td&gt;{name}&lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+        &lt;/tbody&gt;
+      &lt;/Table&gt;
+      &lt;RankedBarList
+        label=&quot;Open reviews&quot;
+        maximum={10}
+        empty=&quot;No open reviews&quot;
+        items={[
+          { id: &quot;atlas&quot;, label: &quot;Atlas&quot;, value: 8, valueLabel: &quot;8 reviews&quot; },
+          { id: &quot;beacon&quot;, label: &quot;Beacon&quot;, value: 3, valueLabel: &quot;3 reviews&quot; },
+        ]}
+      /&gt;
+      &lt;PreviewImage
+        src={null}
+        alt=&quot;Project cover&quot;
+        fallbackLabel=&quot;Project cover unavailable&quot;
+        fallback={&lt;span&gt;No cover uploaded&lt;/span&gt;}
+      /&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="tables.html">SortableTableHeader HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -124,8 +173,8 @@ export default function DataExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="SortableTableHeader props"><table><caption>Explicit library props for SortableTableHeader</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>Key</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>active</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>direction</code></td><td><code>&quot;asc&quot; | &quot;desc&quot;</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onSort</code></td><td><code>(column: Key) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onDirection</code></td><td><code>(column: Key) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>directionLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>directionIcon</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Table supports native className/style and responsive overflow with table.css. SortableTableHeader supplies independent sort/direction controls; it has no className/style prop. Direction icon is decorative; aria-sort conveys order.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

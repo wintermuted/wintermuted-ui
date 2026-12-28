@@ -7,11 +7,11 @@ CSS, document scanning, event listeners or network requests on package import.
 Generic code-block layout and typography remain in `@wintermuted/ui-theme`.
 
 Node.js 24 or newer is required to install or build with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this adapter for explicit highlighting or direct grammar control. In a
 React tree, prefer the separately installed
-[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-prism/README.md),
+[`PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-prism/README.md),
 which owns initialization and prop updates. Do not batch-highlight its DOM.
 The six new runtime/React-runtime packages are not yet published; the installation
 examples below describe intended use after publication.
@@ -68,16 +68,18 @@ Copy the published `standalone/global.js`, `styles/prism.css`, and the theme's C
 assets (preserving relative CSS imports) to your own asset directory:
 
 ```html
-<link rel="stylesheet" href="./assets/ui-theme/index.css">
-<link rel="stylesheet" href="./assets/ui-prism/styles/prism.css">
+<link rel="stylesheet" href="./assets/ui-theme/index.css" />
+<link rel="stylesheet" href="./assets/ui-prism/styles/prism.css" />
 <script src="./assets/ui-prism/standalone/global.js"></script>
 <script>
-  WintermutedPrism.initPrism().then(function (highlighter) {
-    var root = document.querySelector("#article");
-    if (root) highlighter.highlightAll(root);
-  }).catch(function (error) {
-    console.warn("Code remains readable", error);
-  });
+  WintermutedPrism.initPrism()
+    .then(function (highlighter) {
+      var root = document.querySelector("#article");
+      if (root) highlighter.highlightAll(root);
+    })
+    .catch(function (error) {
+      console.warn("Code remains readable", error);
+    });
 </script>
 ```
 
@@ -98,18 +100,18 @@ provides the package-level upstream attribution.
 initialization. Failed loads reject and can be retried. It does not highlight
 anything. Common locally shipped grammars are:
 
-| Grammar | Common aliases |
-| --- | --- |
-| markup | html, xml, svg, mathml, ssml, atom, rss |
-| css | |
-| clike | |
-| javascript | js |
-| typescript | ts |
-| jsx | |
-| tsx | |
-| bash | sh, shell |
-| json | webmanifest |
-| yaml | yml |
+| Grammar    | Common aliases                          |
+| ---------- | --------------------------------------- |
+| markup     | html, xml, svg, mathml, ssml, atom, rss |
+| css        |                                         |
+| clike      |                                         |
+| javascript | js                                      |
+| typescript | ts                                      |
+| jsx        |                                         |
+| tsx        |                                         |
+| bash       | sh, shell                               |
+| json       | webmanifest                             |
+| yaml       | yml                                     |
 
 Prism's base distribution provides markup, CSS, clike and JavaScript. Additional
 grammars load in dependency order: TypeScript, JSX, TSX, Bash, JSON, YAML.

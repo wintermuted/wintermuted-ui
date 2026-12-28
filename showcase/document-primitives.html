@@ -73,31 +73,47 @@
     <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"></path></svg></button><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#document-primitives">Document primitives</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#page-header">PageHeader</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#breadcrumbs">Breadcrumbs</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#preview-image">PreviewImage</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#react-api-and-examples">React API and examples</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-page-header">PageHeader</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-page-header-heading-8">Storybook</a></li></ol></div></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#components"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span>Components</span></a></li><li><span><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4Zm4 4h8m-8 4h8m-8 4h5"/></svg><span>Surfaces and Content</span></span></li><li><span aria-current="page">Document Primitives</span></li></ol></nav>
       <header class="page-header">
         <h1 class="page-title wm-heading" id="document-primitives" aria-label="Document primitives" data-docs-heading="Document primitives"><a class="wm-heading-anchor" href="#document-primitives" aria-label="Link to Document primitives">#</a>Document primitives</h1>
-        <p>Page headings, breadcrumb trails and image fallbacks with the same styles as their React counterparts.</p>
+        <p>
+          Page headings, breadcrumb trails and image fallbacks with the same styles as their React
+          counterparts.
+        </p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-page-header">PageHeader</a>.</p></nav>
       <h2 id="page-header" aria-label="PageHeader" data-docs-heading="PageHeader" class="wm-heading"><a class="wm-heading-anchor" href="#page-header" aria-label="Link to PageHeader">#</a>PageHeader</h2>
-      <p>Use <code>.wm-view-header.wm-page-header</code> and the title/action slots from
-        <code>styles/components/view-header.css</code>. The heading, description, optional icon and actions are caller-owned.
-        Use an h1 for the actual page title, or any level that fits the outline: the title keeps its style at every level, and the embedded example uses h3, one below this section. In React, set <code>PageHeader</code>'s <code>headingLevel</code>.</p>
+      <p>
+        Use <code>.wm-view-header.wm-page-header</code> and the title/action slots from
+        <code>styles/components/view-header.css</code>. The heading, description, optional icon and
+        actions are caller-owned. Use an h1 for the actual page title, or any level that fits the
+        outline: the title keeps its style at every level, and the embedded example uses h3, one
+        below this section. In React, set <code>PageHeader</code>'s <code>headingLevel</code>.
+      </p>
       <div id="page-header-example" class="component-demo" data-demo="static">
         <header class="wm-view-header wm-page-header">
           <div>
             <div class="wm-page-header-title"><h3>Document library</h3></div>
             <p>Guides and reference material for your workspace.</p>
           </div>
-          <div class="wm-page-header-action"><a class="wm-btn wm-btn-secondary" href="./installation.html">Installation guide</a></div>
+          <div class="wm-page-header-action">
+            <a class="wm-btn wm-btn-secondary" href="./installation.html">Installation guide</a>
+          </div>
         </header>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: PageHeader"><code class="language-html" data-demo-markup="page-header-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: PageHeader"
+        ><code class="language-html" data-demo-markup="page-header-example"></code></pre>
       </div>
       <h2 id="breadcrumbs" aria-label="Breadcrumbs" data-docs-heading="Breadcrumbs" class="wm-heading"><a class="wm-heading-anchor" href="#breadcrumbs" aria-label="Link to Breadcrumbs">#</a>Breadcrumbs</h2>
-      <p>Use <code>.wm-nav.wm-breadcrumbs</code> from <code>styles/components/nav.css</code>.
-        Name the navigation, use an ordered list and mark the current item with <code>aria-current="page"</code>.
-        Normal anchors work with or without a router.</p>
+      <p>
+        Use <code>.wm-nav.wm-breadcrumbs</code> from <code>styles/components/nav.css</code>. Name
+        the navigation, use an ordered list and mark the current item with
+        <code>aria-current="page"</code>. Normal anchors work with or without a router.
+      </p>
       <div id="breadcrumbs-example" class="component-demo" data-demo="static">
         <nav class="wm-nav wm-breadcrumbs" aria-label="Document trail">
           <ol>
@@ -109,30 +125,67 @@
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Breadcrumbs"><code class="language-html" data-demo-markup="breadcrumbs-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Breadcrumbs"
+        ><code class="language-html" data-demo-markup="breadcrumbs-example"></code></pre>
       </div>
       <h2 id="preview-image" aria-label="PreviewImage" data-docs-heading="PreviewImage" class="wm-heading"><a class="wm-heading-anchor" href="#preview-image" aria-label="Link to PreviewImage">#</a>PreviewImage</h2>
-      <p>Use <code>.wm-preview-image</code> and <code>.wm-preview-image-fallback</code> from
-        <code>styles/components/gallery.css</code>. Provide image alt text and a separately labeled fallback.
-        Missing/failed sources show the fallback; a changed source retries. Loading defaults to lazy.</p>
+      <p>
+        Use <code>.wm-preview-image</code> and <code>.wm-preview-image-fallback</code> from
+        <code>styles/components/gallery.css</code>. Provide image alt text and a separately labeled
+        fallback. Missing/failed sources show the fallback; a changed source retries. Loading
+        defaults to lazy.
+      </p>
       <div id="preview-example" class="component-demo" data-demo="preview" data-source="./logo.png">
-        <img class="wm-preview-image" src="./logo.png" alt="Wintermuted project preview" loading="lazy" />
-        <div class="wm-preview-image wm-preview-image-fallback" role="img" aria-label="Preview unavailable" hidden>No preview available</div>
+        <img
+          class="wm-preview-image"
+          src="./logo.png"
+          alt="Wintermuted project preview"
+          loading="lazy"
+        />
+        <div
+          class="wm-preview-image wm-preview-image-fallback"
+          role="img"
+          aria-label="Preview unavailable"
+          hidden
+        >
+          No preview available
+        </div>
         <div class="component-demo-flow">
-          <button class="wm-btn wm-btn-secondary" type="button" data-missing-image>Use missing image</button>
-          <button class="wm-btn wm-btn-secondary" type="button" data-restore-image>Restore image</button>
+          <button class="wm-btn wm-btn-secondary" type="button" data-missing-image>
+            Use missing image
+          </button>
+          <button class="wm-btn wm-btn-secondary" type="button" data-restore-image>
+            Restore image
+          </button>
         </div>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: PreviewImage"><code class="language-html" data-demo-markup="preview-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: PreviewImage"
+        ><code class="language-html" data-demo-markup="preview-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="javascript">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript sample: PreviewImage"><code class="language-javascript" data-demo-script="preview-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript sample: PreviewImage"
+        ><code class="language-javascript" data-demo-script="preview-example"></code></pre>
       </div>
-      <p>For an initially missing source, render only the labeled fallback. Replace the sample logo path
-        with your own asset. <a href="./gallery.html">Gallery patterns</a> · <a href="./react.html">React counterparts</a>.</p>
+      <p>
+        For an initially missing source, render only the labeled fallback. Replace the sample logo
+        path with your own asset. <a href="./gallery.html">Gallery patterns</a> ·
+        <a href="./react.html">React counterparts</a>.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="PageHeader">
@@ -161,21 +214,35 @@ import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from &quot;@winterm
  * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
  * group. The page header&#39;s title takes `headingLevel`, so it fits under the heading it&#39;s shown in.
  */
-export default function NavigationExample({ headingLevel = 2 }: {
+export default function NavigationExample({
+  headingLevel = 2,
+}: {
   /** The page header title&#39;s heading level, one below the heading the example sits under. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }) {
-  return &lt;&gt;
-    &lt;Breadcrumbs label=&quot;Reference trail&quot; items={[
-      { id: &quot;home&quot;, label: &quot;Documentation&quot;, href: &quot;./index.html&quot; },
-      { id: &quot;current&quot;, label: &quot;Navigation example&quot; },
-    ]} /&gt;
-    &lt;PageHeader headingLevel={headingLevel} title=&quot;Project documentation&quot; description=&quot;Application routing remains caller-owned.&quot; /&gt;
-    &lt;Nav aria-label=&quot;Example navigation&quot;&gt;
-      &lt;a href=&quot;./cards.html&quot;&gt;Cards&lt;/a&gt; &lt;a href=&quot;./forms.html&quot;&gt;Forms&lt;/a&gt;
-    &lt;/Nav&gt;
-    &lt;ListGroup&gt;&lt;ListItem&gt;Brief&lt;/ListItem&gt;&lt;ListItem&gt;Delivery checklist&lt;/ListItem&gt;&lt;/ListGroup&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Breadcrumbs
+        label=&quot;Reference trail&quot;
+        items={[
+          { id: &quot;home&quot;, label: &quot;Documentation&quot;, href: &quot;./index.html&quot; },
+          { id: &quot;current&quot;, label: &quot;Navigation example&quot; },
+        ]}
+      /&gt;
+      &lt;PageHeader
+        headingLevel={headingLevel}
+        title=&quot;Project documentation&quot;
+        description=&quot;Application routing remains caller-owned.&quot;
+      /&gt;
+      &lt;Nav aria-label=&quot;Example navigation&quot;&gt;
+        &lt;a href=&quot;./cards.html&quot;&gt;Cards&lt;/a&gt; &lt;a href=&quot;./forms.html&quot;&gt;Forms&lt;/a&gt;
+      &lt;/Nav&gt;
+      &lt;ListGroup&gt;
+        &lt;ListItem&gt;Brief&lt;/ListItem&gt;
+        &lt;ListItem&gt;Delivery checklist&lt;/ListItem&gt;
+      &lt;/ListGroup&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="document-primitives.html">PageHeader HTML/CSS anatomy and examples</a></p></section>
 <section id="react-page-header-reference-3"><h4 id="react-page-header-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-page-header-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -184,8 +251,8 @@ export default function NavigationExample({ headingLevel = 2 }: {
 <div class="reference-table" tabindex="0" role="region" aria-label="PageHeader props"><table><caption>Explicit library props for PageHeader</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>headingLevel</code></td><td><code>1 | 2 | 3 | 4 | 5 | 6</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>eyebrow</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>description</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>action</code></td><td><code>React.ReactNode</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>classNames</code></td><td><code>Partial&lt;Record&lt;&quot;root&quot; | &quot;eyebrow&quot; | &quot;title&quot; | &quot;action&quot;, string&gt;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-page-header-reference-4"><h4 id="react-page-header-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-page-header-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use additive classNames root/eyebrow/title/action slots with view-header.css and theme tokens. Icons are decorative; actions own their control styles.</p></section>
 <section id="react-page-header-reference-5"><h4 id="react-page-header-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-page-header-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

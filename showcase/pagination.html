@@ -72,41 +72,80 @@
     <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"></path></svg></button><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#pagination">Pagination</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#react-api-and-examples">React API and examples</a></li><li style="--docs-outline-depth: 2;"><a class="docs-outline-link" href="#react-pagination">Pagination</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-0">Selection intent</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-1">Imports and CSS</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-2">Runnable HTML and React examples</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-3">API</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-4">Styling hooks and states</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-5">Keyboard and accessibility</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-6">Limitations</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-7">Alternatives</a></li><li style="--docs-outline-depth: 3;"><a class="docs-outline-link" href="#react-pagination-heading-8">Storybook</a></li></ol></div></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#components"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 9h18m-12 0v12"/></svg><span>Components</span></a></li><li><span><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-6-4-2 6-6 2 2-6Z"/></svg><span>Navigation and Structure</span></span></li><li><span aria-current="page">Pagination</span></li></ol></nav>
       <header class="page-header">
         <h1 class="page-title wm-heading" id="pagination" aria-label="Pagination" data-docs-heading="Pagination"><a class="wm-heading-anchor" href="#pagination" aria-label="Link to Pagination">#</a>Pagination</h1>
-        <p>Move through a bounded set of pages without handing application state to a navigation control.</p>
+        <p>
+          Move through a bounded set of pages without handing application state to a navigation
+          control.
+        </p>
       </header>
       <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-pagination">Pagination</a>.</p></nav>
       <section id="html-pagination" aria-labelledby="html-title">
         <h2 id="html-title">Native HTML anatomy</h2>
-        <p>This static five-page specimen shows the first-page boundary. CSS supplies
-          presentation only; application code must update the buttons, disabled
-          boundaries and aria-current when its data changes.</p>
+        <p>
+          This static five-page specimen shows the first-page boundary. CSS supplies presentation
+          only; application code must update the buttons, disabled boundaries and aria-current when
+          its data changes.
+        </p>
         <nav class="wm-pagination" aria-label="Static document pages">
           <button type="button" class="wm-pagination-button" aria-label="Previous page" disabled>
-            <svg class="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <svg
+              class="wm-pagination-icon"
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
           </button>
-          <button type="button" class="wm-pagination-button" aria-label="Page 1, current page" aria-current="page">1</button>
+          <button
+            type="button"
+            class="wm-pagination-button"
+            aria-label="Page 1, current page"
+            aria-current="page"
+          >
+            1
+          </button>
           <button type="button" class="wm-pagination-button" aria-label="Go to page 2">2</button>
           <button type="button" class="wm-pagination-button" aria-label="Go to page 3">3</button>
           <button type="button" class="wm-pagination-button" aria-label="Go to page 4">4</button>
           <button type="button" class="wm-pagination-button" aria-label="Go to page 5">5</button>
           <button type="button" class="wm-pagination-button" aria-label="Next page">
-            <svg class="wm-pagination-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <svg
+              class="wm-pagination-icon"
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
           </button>
         </nav>
-        <p>For gaps use a noninteractive <code>&lt;span aria-hidden="true" class="wm-pagination-ellipsis"&gt;&amp;hellip;&lt;/span&gt;</code>.
-          Decorative SVG chevrons use <code>wm-pagination-icon</code> to mirror in RTL.
-          Keep numeric DOM order ascending; never reverse the data for RTL.</p>
+        <p>
+          For gaps use a noninteractive
+          <code
+            >&lt;span aria-hidden="true"
+            class="wm-pagination-ellipsis"&gt;&amp;hellip;&lt;/span&gt;</code
+          >. Decorative SVG chevrons use <code>wm-pagination-icon</code> to mirror in RTL. Keep
+          numeric DOM order ascending; never reverse the data for RTL.
+        </p>
       </section>
       <section aria-labelledby="state-title">
         <h2 id="state-title">Controlled state and empty lists</h2>
-        <p>The React example below updates its page only in onPageChange. Zero pages
-          with currentPage=1 renders nothing. Invalid or out-of-range page/count
-          values throw RangeError rather than silently correcting state.
-          The numbered window defaults to five and is limited to nine, plus endpoints.</p>
-        <p>Applications own filtering, count changes, resets, content announcements and
-          fetching. See the <a href="./recipes.html#pagination">paginated-list composition</a>.
-          This component uses native buttons, not router links, page-size selectors or table state.</p>
+        <p>
+          The React example below updates its page only in onPageChange. Zero pages with
+          currentPage=1 renders nothing. Invalid or out-of-range page/count values throw RangeError
+          rather than silently correcting state. The numbered window defaults to five and is limited
+          to nine, plus endpoints.
+        </p>
+        <p>
+          Applications own filtering, count changes, resets, content announcements and fetching. See
+          the <a href="./recipes.html#pagination">paginated-list composition</a>. This component
+          uses native buttons, not router links, page-size selectors or table state.
+        </p>
       </section>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
@@ -135,12 +174,20 @@ import { Pagination } from &quot;@wintermuted/ui-react&quot;;
 /** Shows pagination through 20 pages, starting on page 6, and the selected page. */
 export default function PaginationExample() {
   const [currentPage, setCurrentPage] = useState(6);
-  return &lt;&gt;
-    &lt;p role=&quot;status&quot;&gt;Selected page: {currentPage}&lt;/p&gt;
-    &lt;Pagination currentPage={currentPage} totalPages={20} onPageChange={setCurrentPage}
-      label=&quot;Example document pages&quot; previousLabel=&quot;Previous page&quot; nextLabel=&quot;Next page&quot;
-      pageLabel={(page, current) =&gt; `Page ${page}${current ? &quot;, current page&quot; : &quot;&quot;}`} /&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;p role=&quot;status&quot;&gt;Selected page: {currentPage}&lt;/p&gt;
+      &lt;Pagination
+        currentPage={currentPage}
+        totalPages={20}
+        onPageChange={setCurrentPage}
+        label=&quot;Example document pages&quot;
+        previousLabel=&quot;Previous page&quot;
+        nextLabel=&quot;Next page&quot;
+        pageLabel={(page, current) =&gt; `Page ${page}${current ? &quot;, current page&quot; : &quot;&quot;}`}
+      /&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="pagination.html">Pagination HTML/CSS anatomy and examples</a></p></section>
 <section id="react-pagination-reference-3"><h4 id="react-pagination-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-pagination-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -150,8 +197,8 @@ export default function PaginationExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.HTMLAttributes&lt;HTMLElement&gt;, &quot;children&quot; | &quot;onChange&quot; | &quot;aria-label&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-pagination-reference-4"><h4 id="react-pagination-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-pagination-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Load tokens.css and pagination.css; no button, nav or base stylesheet dependency. The aggregate theme includes both. Native nav className/style/ref and dir are supported. Scoped hooks are .wm-pagination, .wm-pagination-item, .wm-pagination-button, .wm-pagination-ellipsis and .wm-pagination-icon. Use aria-current=&quot;page&quot; and native disabled states; inherited density changes control height/padding/gaps. The layout wraps without changing numeric DOM order.</p></section>
 <section id="react-pagination-reference-5"><h4 id="react-pagination-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-pagination-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="FacetFilter">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="facetfilter" aria-label="FacetFilter" data-docs-heading="FacetFilter"><a class="wm-heading-anchor" href="#facetfilter" aria-label="Link to FacetFilter">#</a>FacetFilter</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./filters.html#react-facet-filter">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/FacetFilter.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -92,7 +92,14 @@ import &quot;@wintermuted/ui-theme/styles/components/checkbox-filter.css&quot;;<
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="SelectionExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from &quot;@wintermuted/ui-react&quot;;
+import {
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  LanguageSelector,
+  ToggleGroup,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the selection components: a toggle group, a language selector, and a filter panel with a
@@ -102,20 +109,65 @@ export default function SelectionExample() {
   const [view, setView] = useState(&quot;list&quot;);
   const [selected, setSelected] = useState&lt;string[]&gt;([]);
   const [language, setLanguage] = useState(&quot;en&quot;);
-  return &lt;&gt;
-    &lt;ToggleGroup label=&quot;Project layout&quot; value={view} onChange={setView}
-      options={[{ value: &quot;list&quot;, label: &quot;List&quot; }, { value: &quot;grid&quot;, label: &quot;Grid&quot; }]} /&gt;
-    &lt;LanguageSelector label=&quot;Example language&quot; value={language} onChange={setLanguage}
-      options={[{ value: &quot;en&quot;, label: &quot;English&quot; }, { value: &quot;fr&quot;, label: &quot;French&quot; }]} /&gt;
-    &lt;FilterPanel search={&lt;FieldGroup label=&quot;Find projects&quot;&gt;&lt;Input type=&quot;search&quot; /&gt;&lt;/FieldGroup&gt;}
-      labels={{ toggle: &quot;Filters&quot;, panel: &quot;Project filters&quot;, title: &quot;Project filters&quot;, dismiss: &quot;Dismiss filters&quot;, close: &quot;Close filters&quot; }}&gt;
-      &lt;FacetFilter label=&quot;Departments&quot; available emptyLabel=&quot;No departments&quot; selected={selected} onChange={setSelected}
-        options={[{ value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 }, { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 }]}
-        reset={{ label: &quot;All departments&quot;, count: 6, selected: selected.length === 0, onSelect: () =&gt; setSelected([]) }}
-        moreLabel=&quot;More departments&quot; fewerLabel=&quot;Fewer departments&quot; /&gt;
-    &lt;/FilterPanel&gt;
-    &lt;p&gt;Selected departments: {selected.length}. Layout: {view}. Language: {language}.&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;ToggleGroup
+        label=&quot;Project layout&quot;
+        value={view}
+        onChange={setView}
+        options={[
+          { value: &quot;list&quot;, label: &quot;List&quot; },
+          { value: &quot;grid&quot;, label: &quot;Grid&quot; },
+        ]}
+      /&gt;
+      &lt;LanguageSelector
+        label=&quot;Example language&quot;
+        value={language}
+        onChange={setLanguage}
+        options={[
+          { value: &quot;en&quot;, label: &quot;English&quot; },
+          { value: &quot;fr&quot;, label: &quot;French&quot; },
+        ]}
+      /&gt;
+      &lt;FilterPanel
+        search={
+          &lt;FieldGroup label=&quot;Find projects&quot;&gt;
+            &lt;Input type=&quot;search&quot; /&gt;
+          &lt;/FieldGroup&gt;
+        }
+        labels={{
+          toggle: &quot;Filters&quot;,
+          panel: &quot;Project filters&quot;,
+          title: &quot;Project filters&quot;,
+          dismiss: &quot;Dismiss filters&quot;,
+          close: &quot;Close filters&quot;,
+        }}
+      &gt;
+        &lt;FacetFilter
+          label=&quot;Departments&quot;
+          available
+          emptyLabel=&quot;No departments&quot;
+          selected={selected}
+          onChange={setSelected}
+          options={[
+            { value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 },
+            { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 },
+          ]}
+          reset={{
+            label: &quot;All departments&quot;,
+            count: 6,
+            selected: selected.length === 0,
+            onSelect: () =&gt; setSelected([]),
+          }}
+          moreLabel=&quot;More departments&quot;
+          fewerLabel=&quot;Fewer departments&quot;
+        /&gt;
+      &lt;/FilterPanel&gt;
+      &lt;p&gt;
+        Selected departments: {selected.length}. Layout: {view}. Language: {language}.
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="filters.html">FacetFilter HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -124,8 +176,8 @@ export default function SelectionExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="FacetFilter props"><table><caption>Explicit library props for FacetFilter</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>options</code></td><td><code>readonly FacetOption&lt;Value&gt;[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>selected</code></td><td><code>readonly Value[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onChange</code></td><td><code>(selected: Value[]) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>available</code></td><td><code>boolean</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>emptyLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>reset</code></td><td><code>{ label: string; count: number; selected: boolean; onSelect: () =&gt; void }</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>moreLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>fewerLabel</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>locale</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Use checkbox-filter.css and theme tokens. FacetFilter has no className/style prop; compose application layout outside it rather than targeting private markup. Selected, unavailable, hidden and expanded options have distinct meanings.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

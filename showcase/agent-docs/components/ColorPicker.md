@@ -2,7 +2,7 @@
 
 # ColorPicker
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -44,17 +44,45 @@ import { ColorPicker, NumberStepper } from "@wintermuted/ui-react";
 export default function ValueControlsExample() {
   const [value, setValue] = useState(3);
   const [color, setColor] = useState("#336699");
-  return <>
-    <NumberStepper value={value} min={1} max={10} step={1} onChange={setValue}
-      label="Reviewers" decreaseLabel="Remove reviewer" increaseLabel="Add reviewer" valueLabel={`${value} reviewers`}
-      decreaseIcon={<span aria-hidden="true">-</span>} increaseIcon={<span aria-hidden="true">+</span>} />
-    <ColorPicker value={color} onChange={setColor} onSelect={setColor}
-      label="Project color" inputLabel="Custom color" hexLabel="Hex" invalidLabel="Enter a six-digit hex color"
-      groups={[{ id: "project", label: "Project colors", choices: [
-        { value: "#336699", label: "Ocean" }, { value: "#996633", label: "Clay" },
-      ] }]} />
-    <p>Reviewers: {value}. Project color: {color}.</p>
-  </>;
+  return (
+    <>
+      <NumberStepper
+        value={value}
+        min={1}
+        max={10}
+        step={1}
+        onChange={setValue}
+        label="Reviewers"
+        decreaseLabel="Remove reviewer"
+        increaseLabel="Add reviewer"
+        valueLabel={`${value} reviewers`}
+        decreaseIcon={<span aria-hidden="true">-</span>}
+        increaseIcon={<span aria-hidden="true">+</span>}
+      />
+      <ColorPicker
+        value={color}
+        onChange={setColor}
+        onSelect={setColor}
+        label="Project color"
+        inputLabel="Custom color"
+        hexLabel="Hex"
+        invalidLabel="Enter a six-digit hex color"
+        groups={[
+          {
+            id: "project",
+            label: "Project colors",
+            choices: [
+              { value: "#336699", label: "Ocean" },
+              { value: "#996633", label: "Clay" },
+            ],
+          },
+        ]}
+      />
+      <p>
+        Reviewers: {value}. Project color: {color}.
+      </p>
+    </>
+  );
 }
 ```
 
@@ -89,9 +117,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

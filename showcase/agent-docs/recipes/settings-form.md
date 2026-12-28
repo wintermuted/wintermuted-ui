@@ -4,7 +4,7 @@
 
 Install `@wintermuted/ui-react`, `@wintermuted/ui-theme`, React and React DOM. Check your installed exports and declarations before using these source-revision examples.
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
@@ -38,7 +38,10 @@ export type Settings = {
   notifications: boolean;
 };
 const defaults: Settings = {
-  workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
+  workspace: "Documentation workspace",
+  email: "reader@example.test",
+  digest: "weekly",
+  notifications: true,
 };
 
 /**
@@ -47,7 +50,9 @@ const defaults: Settings = {
  * `onSave` is called with the trimmed settings and defaults to resolving immediately. When it
  * rejects, the changes are kept and an error is shown.
  */
-export function SettingsForm({ onSave = async () => {} }: {
+export function SettingsForm({
+  onSave = async () => {},
+}: {
   onSave?: (settings: Settings) => Promise<void>;
 }) {
   const [saved, setSaved] = useState(defaults);
@@ -59,12 +64,16 @@ export function SettingsForm({ onSave = async () => {} }: {
   const emailRef = useRef<HTMLInputElement>(null);
   const workspaceError = draft.workspace.trim() ? undefined : "Enter a workspace name.";
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())
-    ? undefined : "Enter a valid notification email.";
-  const dirty = draft.workspace !== saved.workspace || draft.email !== saved.email
-    || draft.digest !== saved.digest || draft.notifications !== saved.notifications;
+    ? undefined
+    : "Enter a valid notification email.";
+  const dirty =
+    draft.workspace !== saved.workspace ||
+    draft.email !== saved.email ||
+    draft.digest !== saved.digest ||
+    draft.notifications !== saved.notifications;
 
   function update(change: Partial<Settings>) {
-    setDraft(current => ({ ...current, ...change }));
+    setDraft((current) => ({ ...current, ...change }));
     setNotice(null);
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -85,48 +94,104 @@ export function SettingsForm({ onSave = async () => {} }: {
       setSubmitted(false);
       setNotice({ error: false, text: "Settings saved for this demo session." });
     } catch {
-      setNotice({ error: true, text: "Settings could not be saved. Your changes are retained; try again." });
+      setNotice({
+        error: true,
+        text: "Settings could not be saved. Your changes are retained; try again.",
+      });
     } finally {
       setSaving(false);
     }
   }
 
-  return <form noValidate onSubmit={submit} aria-busy={saving}>
-    <fieldset disabled={saving}>
-      <legend>Workspace settings</legend>
-      <FieldGroup label="Workspace name" hint="Shown in the workspace header."
-        error={submitted ? workspaceError : undefined}>
-        <Input ref={workspaceRef} required name="workspace" value={draft.workspace}
-          onChange={event => update({ workspace: event.target.value })} />
-      </FieldGroup>
-      <FieldGroup label="Notification email" hint="Used only for the notifications you enable."
-        error={submitted ? emailError : undefined}>
-        <Input ref={emailRef} required type="email" name="email" autoComplete="email" value={draft.email}
-          onChange={event => update({ email: event.target.value })} />
-      </FieldGroup>
-      <label style={{ display: "flex", flexDirection: "row", alignItems: "center",
-        gap: "var(--wm-space-2)", marginBlock: "var(--wm-space-3)" }}>
-        <Checkbox name="notifications" checked={draft.notifications}
-        onChange={event => update({ notifications: event.target.checked })} /> Receive activity notifications</label>
-      <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
-        <Select name="digest" value={draft.digest} disabled={!draft.notifications}
-          onChange={event => update({ digest: event.target.value })}>
-          <option value="daily">Daily</option><option value="weekly">Weekly</option>
-        </Select>
-      </FieldGroup>
-      <div className="react-demo-actions">
-        <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>{saving ? "Saving settings..." : "Save settings"}</Button>
-        <Button variant="secondary" disabled={!dirty} onClick={() => {
-          setDraft(saved); setSubmitted(false); setNotice(null);
-        }}>Discard changes</Button>
-      </div>
-    </fieldset>
-    {submitted && (workspaceError || emailError)
-      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
-    {notice ? <Alert tone={notice.error ? "danger" : "success"}
-      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
-    <p>Demo data only. Saving updates local state, not a server or browser storage.</p>
-  </form>;
+  return (
+    <form noValidate onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}>
+        <legend>Workspace settings</legend>
+        <FieldGroup
+          label="Workspace name"
+          hint="Shown in the workspace header."
+          error={submitted ? workspaceError : undefined}
+        >
+          <Input
+            ref={workspaceRef}
+            required
+            name="workspace"
+            value={draft.workspace}
+            onChange={(event) => update({ workspace: event.target.value })}
+          />
+        </FieldGroup>
+        <FieldGroup
+          label="Notification email"
+          hint="Used only for the notifications you enable."
+          error={submitted ? emailError : undefined}
+        >
+          <Input
+            ref={emailRef}
+            required
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={draft.email}
+            onChange={(event) => update({ email: event.target.value })}
+          />
+        </FieldGroup>
+        <label
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: "var(--wm-space-2)",
+            marginBlock: "var(--wm-space-3)",
+          }}
+        >
+          <Checkbox
+            name="notifications"
+            checked={draft.notifications}
+            onChange={(event) => update({ notifications: event.target.checked })}
+          />{" "}
+          Receive activity notifications
+        </label>
+        <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
+          <Select
+            name="digest"
+            value={draft.digest}
+            disabled={!draft.notifications}
+            onChange={(event) => update({ digest: event.target.value })}
+          >
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </Select>
+        </FieldGroup>
+        <div className="react-demo-actions">
+          <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>
+            {saving ? "Saving settings..." : "Save settings"}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={!dirty}
+            onClick={() => {
+              setDraft(saved);
+              setSubmitted(false);
+              setNotice(null);
+            }}
+          >
+            Discard changes
+          </Button>
+        </div>
+      </fieldset>
+      {submitted && (workspaceError || emailError) ? (
+        <Alert tone="danger" role="alert">
+          Correct the indicated fields before saving.
+        </Alert>
+      ) : null}
+      {notice ? (
+        <Alert tone={notice.error ? "danger" : "success"} role={notice.error ? "alert" : "status"}>
+          {notice.text}
+        </Alert>
+      ) : null}
+      <p>Demo data only. Saving updates local state, not a server or browser storage.</p>
+    </form>
+  );
 }
 ```
 

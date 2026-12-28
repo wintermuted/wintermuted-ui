@@ -17,9 +17,9 @@
     <script type="module" crossorigin src="./assets/preload-helper-DclECHGd.js"></script>
     <script type="module" crossorigin src="./assets/prism-3fHGzMtr.js"></script>
     <script type="module" crossorigin src="./assets/runtime-integrations-B9DzJs8U.js"></script>
-    <script type="module" crossorigin src="./assets/LandingPage-02FcmytW.js"></script>
+    <script type="module" crossorigin src="./assets/LandingPage-BBqq777r.js"></script>
     <script type="module" crossorigin src="./assets/preview-options-DsV1Ldt-.js"></script>
-    <script type="module" crossorigin src="./assets/page-templates-CF-gadOl.js"></script>
+    <script type="module" crossorigin src="./assets/page-templates-CPU-wlV3.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/page-outline-BYRNZgva.css">
     <link rel="stylesheet" crossorigin href="./assets/prism-BtMokJ7_.css">
     <link rel="stylesheet" crossorigin href="./assets/showcase-BJzET4Qt.css">
@@ -77,82 +77,155 @@
            FORM: Focused extension of existing Read-mode docs; no new visual identity. -->
       <header class="page-header">
         <h1 class="page-title wm-heading" id="page-shell-and-landing-page" aria-label="Page shell and landing page" data-docs-heading="Page shell and landing page"><a class="wm-heading-anchor" href="#page-shell-and-landing-page" aria-label="Link to Page shell and landing page">#</a>Page shell and landing page</h1>
-        <p class="page-lead">A viewport-minimum shell with an optional header,
-          a growing main region, and a footer. The hero fills the remaining space,
-          not another viewport.</p>
-        <p><a href="./templates.html">All page and app templates</a> &middot;
-          <a href="./agent-docs/page-templates.md">Complete copyable guide</a></p>
+        <p class="page-lead">
+          A viewport-minimum shell with an optional header, a growing main region, and a footer. The
+          hero fills the remaining space, not another viewport.
+        </p>
+        <p>
+          <a href="./templates.html">All page and app templates</a> &middot;
+          <a href="./agent-docs/page-templates.md">Complete copyable guide</a>
+        </p>
       </header>
       <section class="docs-section">
         <h2 class="section-title wm-heading" id="try-the-full-page" aria-label="Try the full page" data-docs-heading="Try the full page"><a class="wm-heading-anchor" href="#try-the-full-page" aria-label="Link to Try the full page">#</a>Try the full page</h2>
-        <p>Open a preview at your actual viewport size. Expand its page notes to add
-          real content, or shorten the window. No height is fixed and no overflow is hidden.</p>
-        <p><a class="wm-btn wm-btn-primary" href="./template-preview-landing.html"
-          target="_blank" rel="noopener noreferrer">Open HTML template (new window)</a>
-          <a class="wm-btn wm-btn-secondary" href="./template-preview-landing-react.html"
-          target="_blank" rel="noopener noreferrer">Open React template (new window)</a></p>
-        <p>The standalone page shows only the complete template, without documentation navigation
-          or an embedded frame. Your browser may open it in a new tab instead of a window.</p>
+        <p>
+          Open a preview at your actual viewport size. Expand its page notes to add real content, or
+          shorten the window. No height is fixed and no overflow is hidden.
+        </p>
+        <p>
+          <a
+            class="wm-btn wm-btn-primary"
+            href="./template-preview-landing.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open HTML template (new window)</a
+          >
+          <a
+            class="wm-btn wm-btn-secondary"
+            href="./template-preview-landing-react.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open React template (new window)</a
+          >
+        </p>
+        <p>
+          The standalone page shows only the complete template, without documentation navigation or
+          an embedded frame. Your browser may open it in a new tab instead of a window.
+        </p>
         <ul>
-          <li><a href="./template-preview-landing.html">Bottom-aligned footer</a>: at the bottom
-            on short pages; after the content on long pages.</li>
-          <li><a href="./template-preview-landing.html?footer=sticky&amp;content=long">Sticky footer with long content</a>:
-            the existing <code>wm-sticky-bottom</code> utility keeps the footer visible while scrolling.</li>
-          <li><a href="./template-preview-landing.html?header=off">Without a header</a>:
-            the same main region grows into the extra space.</li>
+          <li>
+            <a href="./template-preview-landing.html">Bottom-aligned footer</a>: at the bottom on
+            short pages; after the content on long pages.
+          </li>
+          <li>
+            <a href="./template-preview-landing.html?footer=sticky&amp;content=long"
+              >Sticky footer with long content</a
+            >: the existing <code>wm-sticky-bottom</code> utility keeps the footer visible while
+            scrolling.
+          </li>
+          <li>
+            <a href="./template-preview-landing.html?header=off">Without a header</a>: the same main
+            region grows into the extra space.
+          </li>
         </ul>
-        <iframe class="page-template-preview" data-template-preview
-          src="./template-preview-landing.html" title="Landing page with bottom-aligned footer"></iframe>
-        <p>The embedded page has its own viewport and follows the documentation theme switch.
-          Standalone previews accept <code>?theme=light</code> or <code>?theme=dark</code>;
-          append with <code>&amp;</code> when combining options. Your application owns theme initialization.</p>
+        <iframe
+          class="page-template-preview"
+          data-template-preview
+          src="./template-preview-landing.html"
+          title="Landing page with bottom-aligned footer"
+        ></iframe>
+        <p>
+          The embedded page has its own viewport and follows the documentation theme switch.
+          Standalone previews accept <code>?theme=light</code> or <code>?theme=dark</code>; append
+          with <code>&amp;</code> when combining options. Your application owns theme
+          initialization.
+        </p>
       </section>
       <section class="docs-section">
         <h2 class="section-title wm-heading" id="choose-footer-behavior" aria-label="Choose footer behavior" data-docs-heading="Choose footer behavior"><a class="wm-heading-anchor" href="#choose-footer-behavior" aria-label="Link to Choose footer behavior">#</a>Choose footer behavior</h2>
-        <p><strong>Bottom aligned is not scroll-sticky.</strong> Leave the footer in normal flow
-          for reading pages. Add <code>wm-sticky-bottom</code> only when it should stay visible
-          while the document scrolls. Sticky positioning reserves the footer's normal-flow space;
-          it does not subtract the footer height from a separate <code>100svh</code> hero.</p>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Sticky footer class change"><code class="language-html">&lt;footer class="landing-page__footer wm-sticky-bottom"&gt;
+        <p>
+          <strong>Bottom aligned is not scroll-sticky.</strong> Leave the footer in normal flow for
+          reading pages. Add <code>wm-sticky-bottom</code> only when it should stay visible while
+          the document scrolls. Sticky positioning reserves the footer's normal-flow space; it does
+          not subtract the footer height from a separate <code>100svh</code> hero.
+        </p>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="Sticky footer class change"
+          ><code class="language-html">&lt;footer class="landing-page__footer wm-sticky-bottom"&gt;
   &lt;!-- Keep the same footer contents. --&gt;
 &lt;/footer&gt;</code></pre>
         </div>
-        <p>The example footer uses an opaque token background so scrolling text does not show through.
-          Keep sticky footers compact: they can cover content while it passes underneath.
-          Prefer normal flow for tall or interactive footers; check keyboard focus and zoom.
-          Avoid ancestor <code>overflow: auto/hidden</code> unless you deliberately want a different
-          sticky scroll container. This recipe does not use a fixed footer.</p>
+        <p>
+          The example footer uses an opaque token background so scrolling text does not show
+          through. Keep sticky footers compact: they can cover content while it passes underneath.
+          Prefer normal flow for tall or interactive footers; check keyboard focus and zoom. Avoid
+          ancestor <code>overflow: auto/hidden</code> unless you deliberately want a different
+          sticky scroll container. This recipe does not use a fixed footer.
+        </p>
       </section>
       <section class="docs-section">
         <h2 class="section-title wm-heading" id="copy-the-template" aria-label="Copy the template" data-docs-heading="Copy the template"><a class="wm-heading-anchor" href="#copy-the-template" aria-label="Link to Copy the template">#</a>Copy the template</h2>
-        <p>Install <code>@wintermuted/ui-theme</code>, then import the theme once and your local
-          application CSS afterward. No React, runtime adapter, or template package is needed.</p>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Template CSS imports"><code class="language-javascript">import "@wintermuted/ui-theme/index.css";
+        <p>
+          Install <code>@wintermuted/ui-theme</code>, then import the theme once and your local
+          application CSS afterward. No React, runtime adapter, or template package is needed.
+        </p>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="Template CSS imports"
+          ><code class="language-javascript">import "@wintermuted/ui-theme/index.css";
 import "./landing.css";</code></pre>
         </div>
-        <p>Place the HTML below inside the body or a normal-flow application root. For plain HTML,
+        <p>
+          Place the HTML below inside the body or a normal-flow application root. For plain HTML,
           link application-served theme CSS and <code>landing.css</code> instead of using npm
-          specifiers in <code>href</code>; serve the theme's relative CSS imports too.
-          Include a doctype, <code>lang</code>, charset, title, and
+          specifiers in <code>href</code>; serve the theme's relative CSS imports too. Include a
+          doctype, <code>lang</code>, charset, title, and
           <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.
-          The theme base resets body margin and uses border-box sizing.</p>
-        <p>Replace the sample copy and relative documentation links with your own routes.
-          Remove the optional header or notes block without changing the layout.
-          Only one main landmark and one instance of these example IDs belong in a document.</p>
+          The theme base resets body margin and uses border-box sizing.
+        </p>
+        <p>
+          Replace the sample copy and relative documentation links with your own routes. Remove the
+          optional header or notes block without changing the layout. Only one main landmark and one
+          instance of these example IDs belong in a document.
+        </p>
         <h3 id="html-template">HTML template</h3>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page HTML"><code class="language-html" id="landing-html-source"></code></pre>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="Landing page HTML"
+          ><code class="language-html" id="landing-html-source"></code></pre>
         </div>
         <h3 id="react-template">React template</h3>
-        <p>Copy <code>LandingPage.tsx</code> and the same <code>landing.css</code> into your React app.
-          Install React, React DOM, and <code>@wintermuted/ui-theme</code>; no extra template package
-          or core React component package is required for this native-element composition.</p>
-        <p>In a bundler-based React app, mount it inside <code>&lt;div id="root"&gt;&lt;/div&gt;</code>
-          in your HTML document. Keep the same document metadata and normal-flow root as the HTML version.</p>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="React landing page entry point"><code class="language-tsx">import { createRoot } from "react-dom/client";
+        <p>
+          Copy <code>LandingPage.tsx</code> and the same <code>landing.css</code> into your React
+          app. Install React, React DOM, and <code>@wintermuted/ui-theme</code>; no extra template
+          package or core React component package is required for this native-element composition.
+        </p>
+        <p>
+          In a bundler-based React app, mount it inside
+          <code>&lt;div id="root"&gt;&lt;/div&gt;</code> in your HTML document. Keep the same
+          document metadata and normal-flow root as the HTML version.
+        </p>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="React landing page entry point"
+          ><code class="language-tsx">import { createRoot } from "react-dom/client";
 import "@wintermuted/ui-theme/index.css";
 import "./landing.css";
 import { LandingPage } from "./LandingPage";
@@ -161,42 +234,69 @@ const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element.");
 createRoot(root).render(&lt;LandingPage /&gt;);</code></pre>
         </div>
-        <p>The application-owned component accepts <code>showHeader</code>,
-          <code>stickyFooter</code>, and <code>longContent</code> (initial notes disclosure).
-          These mirror the HTML variants; they are not public library props.
-          For example, <code>&lt;LandingPage stickyFooter longContent /&gt;</code> starts with
-          an expanded page and a scroll-sticky footer. Native links and disclosure keep their
-          browser behavior in both versions.</p>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page React TSX"><code class="language-tsx" id="landing-react-source"></code></pre>
+        <p>
+          The application-owned component accepts <code>showHeader</code>,
+          <code>stickyFooter</code>, and <code>longContent</code> (initial notes disclosure). These
+          mirror the HTML variants; they are not public library props. For example,
+          <code>&lt;LandingPage stickyFooter longContent /&gt;</code> starts with an expanded page
+          and a scroll-sticky footer. Native links and disclosure keep their browser behavior in
+          both versions.
+        </p>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="Landing page React TSX"
+          ><code class="language-tsx" id="landing-react-source"></code></pre>
         </div>
         <h3>Application CSS: landing.css</h3>
-        <div class="code-sample"><button class="code-copy-btn" type="button" data-copy>Copy</button>
-          <pre class="code-block" tabindex="0" role="region" aria-label="Landing page application CSS"><code class="language-css" id="landing-css-source"></code></pre>
+        <div class="code-sample">
+          <button class="code-copy-btn" type="button" data-copy>Copy</button>
+          <pre
+            class="code-block"
+            tabindex="0"
+            role="region"
+            aria-label="Landing page application CSS"
+          ><code class="language-css" id="landing-css-source"></code></pre>
         </div>
-        <noscript>Source slots need JavaScript. The
-          <a href="./agent-docs/page-templates.md">complete Markdown guide</a> includes the same sources.</noscript>
+        <noscript
+          >Source slots need JavaScript. The
+          <a href="./agent-docs/page-templates.md">complete Markdown guide</a> includes the same
+          sources.</noscript
+        >
       </section>
       <section class="docs-section">
         <h2 class="section-title wm-heading" id="layout-contract-and-integration" aria-label="Layout contract and integration" data-docs-heading="Layout contract and integration"><a class="wm-heading-anchor" href="#layout-contract-and-integration" aria-label="Link to Layout contract and integration">#</a>Layout contract and integration</h2>
-        <p>The outer shell alone gets <code>min-block-size: 100svh</code>, with a
-          <code>100vh</code> fallback. Header and footer keep their content height.
-          A flex main grows into the remainder, and its flex/grid hero centers content in that
-          remainder. Intrinsic content can grow the whole page. Do not add a viewport minimum to
-          the main, hero, or inner <code>wm-app-shell</code>, or a fixed height/scroll lock to the root.
-          Keep margins, padding, and external banners inside the shell's height budget.</p>
-        <p><code>svh</code> uses the small viewport for stable mobile browser chrome; it need not fill
-          the extra space after that chrome retracts. If your app explicitly needs dynamic viewport
-          tracking, choose <code>dvh</code> on the outer shell and test that behavior on devices.</p>
-        <p><code>wm-app-shell</code> supplies the existing centered width/padding,
-          <code>wm-app-nav</code> the wrapping navigation, and <code>wm-btn</code> the link treatment.
-          The <code>landing-page*</code> classes are application-owned example CSS, not new public utilities.
-          Use <a href="./layout-app-shell.html">app-shell primitives</a> for other compositions.</p>
-        <p>The HTML and React templates share semantic structure, tokens, and application CSS.
-          Theme switching, persistence, pre-CSS
-          initialization, SSR, and CSP follow the <a href="./agent-docs/theming.md">existing theme guide</a>.
-          Verify desktop/mobile, short heights, long translated content, text enlargement, skip-link
-          focus, and footer visibility in both appearances.</p>
+        <p>
+          The outer shell alone gets <code>min-block-size: 100svh</code>, with a
+          <code>100vh</code> fallback. Header and footer keep their content height. A flex main
+          grows into the remainder, and its flex/grid hero centers content in that remainder.
+          Intrinsic content can grow the whole page. Do not add a viewport minimum to the main,
+          hero, or inner <code>wm-app-shell</code>, or a fixed height/scroll lock to the root. Keep
+          margins, padding, and external banners inside the shell's height budget.
+        </p>
+        <p>
+          <code>svh</code> uses the small viewport for stable mobile browser chrome; it need not
+          fill the extra space after that chrome retracts. If your app explicitly needs dynamic
+          viewport tracking, choose <code>dvh</code> on the outer shell and test that behavior on
+          devices.
+        </p>
+        <p>
+          <code>wm-app-shell</code> supplies the existing centered width/padding,
+          <code>wm-app-nav</code> the wrapping navigation, and <code>wm-btn</code> the link
+          treatment. The <code>landing-page*</code> classes are application-owned example CSS, not
+          new public utilities. Use <a href="./layout-app-shell.html">app-shell primitives</a> for
+          other compositions.
+        </p>
+        <p>
+          The HTML and React templates share semantic structure, tokens, and application CSS. Theme
+          switching, persistence, pre-CSS initialization, SSR, and CSP follow the
+          <a href="./agent-docs/theming.md">existing theme guide</a>. Verify desktop/mobile, short
+          heights, long translated content, text enlargement, skip-link focus, and footer visibility
+          in both appearances.
+        </p>
       </section>
     </main>
     </div><footer class="docs-site-footer" aria-label="Showcase theme settings">

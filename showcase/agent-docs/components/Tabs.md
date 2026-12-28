@@ -2,7 +2,7 @@
 
 # Tabs
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -38,7 +38,17 @@ This live React composition imports the public package and includes this export 
 
 ```tsx
 import React, { useState } from "react";
-import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from "@wintermuted/ui-react";
+import {
+  Accordion,
+  ActionDisclosure,
+  Button,
+  FieldGroup,
+  Input,
+  Menu,
+  Popover,
+  Tabs,
+  Tooltip,
+} from "@wintermuted/ui-react";
 
 /**
  * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
@@ -46,20 +56,47 @@ import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, 
  */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
-  return <>
-    <Accordion title="Project details"><p>Native disclosure keeps its contents mounted.</p></Accordion>
-    <ActionDisclosure title="Review checklist" action={{ label: "Record review", onClick: () => setActions(value => value + 1) }}>
-      <p>Record a review with this action, the Project actions menu or the button below.</p>
-    </ActionDisclosure>
-    <Tabs label="Project views" items={[
-      { id: "overview", label: "Overview", content: <p>Project summary</p> },
-      { id: "activity", label: "Activity", content: <p>No recent activity</p> },
-    ]} />
-    <Menu label="Project actions" items={[{ id: "record", label: "Record review", onSelect: () => setActions(value => value + 1) }]} />
-    <Tooltip text="Records one local review"><Button onClick={() => setActions(value => value + 1)}>Record review</Button></Tooltip>
-    <Popover label="Edit project note"><FieldGroup label="Note"><Input defaultValue="Ready for review" /></FieldGroup></Popover>
-    <p><output aria-live="polite">Recorded reviews: {actions}</output></p>
-  </>;
+  return (
+    <>
+      <Accordion title="Project details">
+        <p>Native disclosure keeps its contents mounted.</p>
+      </Accordion>
+      <ActionDisclosure
+        title="Review checklist"
+        action={{ label: "Record review", onClick: () => setActions((value) => value + 1) }}
+      >
+        <p>Record a review with this action, the Project actions menu or the button below.</p>
+      </ActionDisclosure>
+      <Tabs
+        label="Project views"
+        items={[
+          { id: "overview", label: "Overview", content: <p>Project summary</p> },
+          { id: "activity", label: "Activity", content: <p>No recent activity</p> },
+        ]}
+      />
+      <Menu
+        label="Project actions"
+        items={[
+          {
+            id: "record",
+            label: "Record review",
+            onSelect: () => setActions((value) => value + 1),
+          },
+        ]}
+      />
+      <Tooltip text="Records one local review">
+        <Button onClick={() => setActions((value) => value + 1)}>Record review</Button>
+      </Tooltip>
+      <Popover label="Edit project note">
+        <FieldGroup label="Note">
+          <Input defaultValue="Ready for review" />
+        </FieldGroup>
+      </Popover>
+      <p>
+        <output aria-live="polite">Recorded reviews: {actions}</output>
+      </p>
+    </>
+  );
 }
 ```
 
@@ -85,9 +122,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLDivElement>, "defaultV
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

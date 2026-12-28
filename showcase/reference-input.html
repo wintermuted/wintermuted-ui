@@ -73,7 +73,7 @@
       <article class="component-reference" data-component-reference="Input">
 
 <header class="page-header"><h1 class="page-title wm-heading" id="input" aria-label="Input" data-docs-heading="Input"><a class="wm-heading-anchor" href="#input" aria-label="Link to Input">#</a>Input</h1>
-<p>Documentation: source. Source revision: <code>a2440126fde158de911197a345e3e92b175951ff</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
+<p>Documentation: source. Source revision: <code>de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1</code> (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.</p>
 <p><a href="./forms.html#react-input">Read with the HTML/CSS documentation</a> | <a href="./agent-docs/components/Input.md">Markdown reference</a> | <a href="./agent-docs/component-catalog.json">Catalog JSON</a></p></header>
 <nav aria-label="Reference sections"><a href="#reference-0">Selection intent</a> &middot; <a href="#reference-1">Imports and CSS</a> &middot; <a href="#examples">Runnable HTML and React examples</a> &middot; <a href="#reference-3">API</a> &middot; <a href="#reference-4">Styling hooks and states</a> &middot; <a href="#reference-5">Keyboard and accessibility</a> &middot; <a href="#reference-6">Limitations</a> &middot; <a href="#reference-7">Alternatives</a> &middot; <a href="#reference-8">Storybook</a></nav>
 <section id="reference-0"><h2 id="reference-heading-0" data-page-heading="" aria-label="Selection intent" data-docs-heading="Selection intent" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-0" aria-label="Link to Selection intent">#</a>Selection intent</h2>
@@ -92,22 +92,51 @@ import &quot;@wintermuted/ui-theme/styles/components/field.css&quot;;</code></pr
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="FormControlsExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React from &quot;react&quot;;
-import { Checkbox, FieldGroup, Input, RadioGroup, Select, Slider, Switch, Textarea } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Checkbox,
+  FieldGroup,
+  Input,
+  RadioGroup,
+  Select,
+  Slider,
+  Switch,
+  Textarea,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /** Shows each form control, labeled by a field group where it needs one. */
 export default function FormControlsExample() {
-  return &lt;&gt;
-    &lt;FieldGroup label=&quot;Project title&quot;&gt;&lt;Input defaultValue=&quot;Atlas&quot; /&gt;&lt;/FieldGroup&gt;
-    &lt;FieldGroup label=&quot;Summary&quot;&gt;&lt;Textarea defaultValue=&quot;Document the next milestone.&quot; rows={3} /&gt;&lt;/FieldGroup&gt;
-    &lt;FieldGroup label=&quot;Department&quot;&gt;&lt;Select defaultValue=&quot;engineering&quot;&gt;
-      &lt;option value=&quot;engineering&quot;&gt;Engineering&lt;/option&gt;&lt;option value=&quot;design&quot;&gt;Design&lt;/option&gt;
-    &lt;/Select&gt;&lt;/FieldGroup&gt;
-    &lt;FieldGroup label=&quot;Include archived projects&quot;&gt;&lt;Checkbox defaultChecked /&gt;&lt;/FieldGroup&gt;
-    &lt;Switch label=&quot;Send notifications&quot; defaultChecked /&gt;
-    &lt;RadioGroup name=&quot;reference-priority&quot; label=&quot;Priority&quot; defaultValue=&quot;normal&quot;
-      options={[{ value: &quot;normal&quot;, label: &quot;Normal&quot; }, { value: &quot;high&quot;, label: &quot;High&quot; }]} /&gt;
-    &lt;FieldGroup label=&quot;Capacity&quot; hint=&quot;Use arrow keys to adjust.&quot;&gt;&lt;Slider min={0} max={10} defaultValue={5} /&gt;&lt;/FieldGroup&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;FieldGroup label=&quot;Project title&quot;&gt;
+        &lt;Input defaultValue=&quot;Atlas&quot; /&gt;
+      &lt;/FieldGroup&gt;
+      &lt;FieldGroup label=&quot;Summary&quot;&gt;
+        &lt;Textarea defaultValue=&quot;Document the next milestone.&quot; rows={3} /&gt;
+      &lt;/FieldGroup&gt;
+      &lt;FieldGroup label=&quot;Department&quot;&gt;
+        &lt;Select defaultValue=&quot;engineering&quot;&gt;
+          &lt;option value=&quot;engineering&quot;&gt;Engineering&lt;/option&gt;
+          &lt;option value=&quot;design&quot;&gt;Design&lt;/option&gt;
+        &lt;/Select&gt;
+      &lt;/FieldGroup&gt;
+      &lt;FieldGroup label=&quot;Include archived projects&quot;&gt;
+        &lt;Checkbox defaultChecked /&gt;
+      &lt;/FieldGroup&gt;
+      &lt;Switch label=&quot;Send notifications&quot; defaultChecked /&gt;
+      &lt;RadioGroup
+        name=&quot;reference-priority&quot;
+        label=&quot;Priority&quot;
+        defaultValue=&quot;normal&quot;
+        options={[
+          { value: &quot;normal&quot;, label: &quot;Normal&quot; },
+          { value: &quot;high&quot;, label: &quot;High&quot; },
+        ]}
+      /&gt;
+      &lt;FieldGroup label=&quot;Capacity&quot; hint=&quot;Use arrow keys to adjust.&quot;&gt;
+        &lt;Slider min={0} max={10} defaultValue={5} /&gt;
+      &lt;/FieldGroup&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="forms.html">Input HTML/CSS anatomy and examples</a></p></section>
 <section id="reference-3"><h2 id="reference-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-3" aria-label="Link to API">#</a>API</h2>
@@ -117,8 +146,8 @@ export default function FormControlsExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>React.ComponentPropsWithRef&lt;&quot;input&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="reference-4"><h2 id="reference-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h2>
 <p>Input, Select, Textarea, Checkbox, RadioGroup, Switch and Slider preserve native control styling APIs. Use field.css, toggle.css for Switch and slider.css for Slider, plus field.css for composed FieldGroup labels/hints. Keep focus, disabled, checked and invalid states legible in both themes.</p></section>
 <section id="reference-5"><h2 id="reference-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#reference-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h2>

@@ -85,32 +85,45 @@
         <h1 class="page-title wm-heading" id="popover" aria-label="Popover" data-docs-heading="Popover"><a class="wm-heading-anchor" href="#popover" aria-label="Link to Popover">#</a>Popover</h1>
         <p>Interactive contextual content without modality, menu semantics, or a focus trap.</p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-popover">Popover</a>.</p></nav>
-      <p>Open a contextual form, edit a draft, then Save or Cancel. Escape restores the trigger;
-        clicking or tabbing outside dismisses without stealing the destination's focus.
-        Draft fields stay mounted when the panel closes.</p>
+      <p>
+        Open a contextual form, edit a draft, then Save or Cancel. Escape restores the trigger;
+        clicking or tabbing outside dismisses without stealing the destination's focus. Draft fields
+        stay mounted when the panel closes.
+      </p>
       <div id="popover-examples" class="react-demo-stack"></div>
       <h2 id="composition-and-placement" aria-label="Composition and placement" data-docs-heading="Composition and placement" class="wm-heading"><a class="wm-heading-anchor" href="#composition-and-placement" aria-label="Link to Composition and placement">#</a>Composition and placement</h2>
-      <p>The panel uses the native Popover API top layer while retaining its real DOM ancestry,
-        so scoped tokens, density, RTL and Dialog containment are preserved. Above/below placement
-        flips when the opposite side has more room, aligns to logical start/end, and clamps to
-        the visible viewport. Scrolling, resizing and content-size changes reposition it.</p>
-      <p>Native Popover API and ResizeObserver support are required; there is no silent fallback.
+      <p>
+        The panel uses the native Popover API top layer while retaining its real DOM ancestry, so
+        scoped tokens, density, RTL and Dialog containment are preserved. Above/below placement
+        flips when the opposite side has more room, aligns to logical start/end, and clamps to the
+        visible viewport. Scrolling, resizing and content-size changes reposition it.
+      </p>
+      <p>
+        Native Popover API and ResizeObserver support are required; there is no silent fallback.
         Check <a href="./supported-platforms.html">platform requirements and recovery guidance</a>.
-        Nested Popovers dismiss one level at a time. Child controls can prevent Escape;
-        Tooltip remains a description and Menu remains an action menu.</p>
+        Nested Popovers dismiss one level at a time. Child controls can prevent Escape; Tooltip
+        remains a description and Menu remains an action menu.
+      </p>
       <div class="code-sample" data-lang="tsx">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="TSX sample: Composition and placement"><code>import { Popover, FieldGroup, Input } from "@wintermuted/ui-react";
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="TSX sample: Composition and placement"
+        ><code>import { Popover, FieldGroup, Input } from "@wintermuted/ui-react";
 
 &lt;Popover label="Edit note"&gt;
   &lt;FieldGroup label="Note"&gt;&lt;Input /&gt;&lt;/FieldGroup&gt;
 &lt;/Popover&gt;</code></pre>
       </div>
-      <p>For controlled forms use <code>open</code> and <code>onOpenChange</code>.
-        Read the <a href="./agent-docs/components/Popover.md">public component contract</a>
-        for focus, trigger composition and browser constraints.</p>
+      <p>
+        For controlled forms use <code>open</code> and <code>onOpenChange</code>. Read the
+        <a href="./agent-docs/components/Popover.md">public component contract</a> for focus,
+        trigger composition and browser constraints.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="Popover">
@@ -134,7 +147,17 @@ import &quot;@wintermuted/ui-theme/styles/components/popover.css&quot;;</code></
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="DisclosureExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Accordion,
+  ActionDisclosure,
+  Button,
+  FieldGroup,
+  Input,
+  Menu,
+  Popover,
+  Tabs,
+  Tooltip,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
@@ -142,20 +165,47 @@ import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, 
  */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
-  return &lt;&gt;
-    &lt;Accordion title=&quot;Project details&quot;&gt;&lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;&lt;/Accordion&gt;
-    &lt;ActionDisclosure title=&quot;Review checklist&quot; action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions(value =&gt; value + 1) }}&gt;
-      &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
-    &lt;/ActionDisclosure&gt;
-    &lt;Tabs label=&quot;Project views&quot; items={[
-      { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
-      { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
-    ]} /&gt;
-    &lt;Menu label=&quot;Project actions&quot; items={[{ id: &quot;record&quot;, label: &quot;Record review&quot;, onSelect: () =&gt; setActions(value =&gt; value + 1) }]} /&gt;
-    &lt;Tooltip text=&quot;Records one local review&quot;&gt;&lt;Button onClick={() =&gt; setActions(value =&gt; value + 1)}&gt;Record review&lt;/Button&gt;&lt;/Tooltip&gt;
-    &lt;Popover label=&quot;Edit project note&quot;&gt;&lt;FieldGroup label=&quot;Note&quot;&gt;&lt;Input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/FieldGroup&gt;&lt;/Popover&gt;
-    &lt;p&gt;&lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Accordion title=&quot;Project details&quot;&gt;
+        &lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;
+      &lt;/Accordion&gt;
+      &lt;ActionDisclosure
+        title=&quot;Review checklist&quot;
+        action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions((value) =&gt; value + 1) }}
+      &gt;
+        &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
+      &lt;/ActionDisclosure&gt;
+      &lt;Tabs
+        label=&quot;Project views&quot;
+        items={[
+          { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
+          { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
+        ]}
+      /&gt;
+      &lt;Menu
+        label=&quot;Project actions&quot;
+        items={[
+          {
+            id: &quot;record&quot;,
+            label: &quot;Record review&quot;,
+            onSelect: () =&gt; setActions((value) =&gt; value + 1),
+          },
+        ]}
+      /&gt;
+      &lt;Tooltip text=&quot;Records one local review&quot;&gt;
+        &lt;Button onClick={() =&gt; setActions((value) =&gt; value + 1)}&gt;Record review&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Popover label=&quot;Edit project note&quot;&gt;
+        &lt;FieldGroup label=&quot;Note&quot;&gt;
+          &lt;Input defaultValue=&quot;Ready for review&quot; /&gt;
+        &lt;/FieldGroup&gt;
+      &lt;/Popover&gt;
+      &lt;p&gt;
+        &lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="popover.html">Popover HTML/CSS anatomy and examples</a></p></section>
 <section id="react-popover-reference-3"><h4 id="react-popover-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-popover-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -164,8 +214,8 @@ export default function DisclosureExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="Popover props"><table><caption>Explicit library props for Popover</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>children</code></td><td><code>React.ReactNode</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>open</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>defaultOpen</code></td><td><code>boolean</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>onOpenChange</code></td><td><code>(open: boolean, reason: PopoverChangeReason) =&gt; void</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>placement</code></td><td><code>&quot;above&quot; | &quot;below&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>align</code></td><td><code>&quot;start&quot; | &quot;end&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>initialFocusRef</code></td><td><code>React.RefObject&lt;HTMLElement | null&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>triggerRef</code></td><td><code>React.Ref&lt;HTMLButtonElement&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>triggerProps</code></td><td><code>Omit&lt;React.ButtonHTMLAttributes&lt;HTMLButtonElement&gt;, &quot;aria-expanded&quot; | &quot;aria-controls&quot; | &quot;aria-haspopup&quot; | &quot;type&quot;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>trigger</code></td><td><code>(props: PopoverTriggerProps) =&gt; React.ReactElement</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>panelProps</code></td><td><code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot; | &quot;role&quot; | &quot;tabIndex&quot; | &quot;popover&quot;&gt;</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-popover-reference-4"><h4 id="react-popover-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-popover-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use triggerProps and panelProps className/style with popover.css and button.css for the default trigger. Placement and alignment are preferences constrained by the viewport, not guaranteed coordinates. Keep panel focus visible.</p></section>
 <section id="react-popover-reference-5"><h4 id="react-popover-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-popover-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

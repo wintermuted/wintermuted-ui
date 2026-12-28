@@ -75,11 +75,13 @@
         <h1 class="page-title wm-heading" id="language-selector-2" aria-label="Language selector" data-docs-heading="Language selector"><a class="wm-heading-anchor" href="#language-selector-2" aria-label="Link to Language selector">#</a>Language selector</h1>
         <p>Native select and custom listbox variants, equivalent to React LanguageSelector.</p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-language-selector">LanguageSelector</a>.</p></nav>
       <h2 id="language-selector" aria-label="Native select" data-docs-heading="Native select" class="wm-heading"><a class="wm-heading-anchor" href="#language-selector" aria-label="Link to Native select">#</a>Native select</h2>
-      <p>Prefer the native <code>.wm-select</code> when a custom popup is unnecessary.
-        The application owns translation and persistence; this component only chooses a value.</p>
+      <p>
+        Prefer the native <code>.wm-select</code> when a custom popup is unnecessary. The
+        application owns translation and persistence; this component only chooses a value.
+      </p>
       <div id="native-language" class="component-demo" data-demo="static">
         <label for="native-language-value">Language</label>
         <select id="native-language-value" class="wm-select">
@@ -90,35 +92,94 @@
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Native select"><code class="language-html" data-demo-markup="native-language"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Native select"
+        ><code class="language-html" data-demo-markup="native-language"></code></pre>
       </div>
       <h2 id="custom-listbox" aria-label="Custom listbox" data-docs-heading="Custom listbox" class="wm-heading"><a class="wm-heading-anchor" href="#custom-listbox" aria-label="Link to Custom listbox">#</a>Custom listbox</h2>
-      <p>Use <code>.wm-language</code>, <code>.wm-language-trigger</code>, <code>.wm-language-menu</code>
-        and <code>.wm-language-option</code> from <code>styles/components/language-selector.css</code>.
-        Opening focuses the selected enabled option. Arrows wrap, Home/End jump, Enter/Space select,
-        Escape restores trigger focus, and Tab or outside activity dismisses without trapping focus.</p>
+      <p>
+        Use <code>.wm-language</code>, <code>.wm-language-trigger</code>,
+        <code>.wm-language-menu</code> and <code>.wm-language-option</code> from
+        <code>styles/components/language-selector.css</code>. Opening focuses the selected enabled
+        option. Arrows wrap, Home/End jump, Enter/Space select, Escape restores trigger focus, and
+        Tab or outside activity dismisses without trapping focus.
+      </p>
       <div id="language-example" class="component-demo component-demo-popover" data-demo="language">
         <div class="wm-language">
-          <button class="wm-language-trigger" type="button" aria-label="Language: English"
-            aria-haspopup="listbox" aria-controls="language-options" aria-expanded="false"><span>English</span></button>
-          <div id="language-options" class="wm-language-menu" role="listbox" aria-label="Language" hidden>
-            <button class="wm-language-option is-active" type="button" role="option" tabindex="-1" aria-selected="true">English</button>
-            <button class="wm-language-option" type="button" role="option" tabindex="-1" aria-selected="false" disabled>German</button>
-            <button class="wm-language-option" type="button" role="option" tabindex="-1" aria-selected="false">French</button>
+          <button
+            class="wm-language-trigger"
+            type="button"
+            aria-label="Language: English"
+            aria-haspopup="listbox"
+            aria-controls="language-options"
+            aria-expanded="false"
+          >
+            <span>English</span>
+          </button>
+          <div
+            id="language-options"
+            class="wm-language-menu"
+            role="listbox"
+            aria-label="Language"
+            hidden
+          >
+            <button
+              class="wm-language-option is-active"
+              type="button"
+              role="option"
+              tabindex="-1"
+              aria-selected="true"
+            >
+              English
+            </button>
+            <button
+              class="wm-language-option"
+              type="button"
+              role="option"
+              tabindex="-1"
+              aria-selected="false"
+              disabled
+            >
+              German
+            </button>
+            <button
+              class="wm-language-option"
+              type="button"
+              role="option"
+              tabindex="-1"
+              aria-selected="false"
+            >
+              French
+            </button>
           </div>
         </div>
         <output aria-live="polite">Selected language: English</output>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Custom listbox"><code class="language-html" data-demo-markup="language-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Custom listbox"
+        ><code class="language-html" data-demo-markup="language-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="javascript">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript sample: Custom listbox"><code class="language-javascript" data-demo-script="language-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript sample: Custom listbox"
+        ><code class="language-javascript" data-demo-script="language-example"></code></pre>
       </div>
-      <p>The trigger is disabled if all options are disabled. Labels and options belong to the caller.
-        <a href="./react.html">React counterpart</a>.</p>
+      <p>
+        The trigger is disabled if all options are disabled. Labels and options belong to the
+        caller. <a href="./react.html">React counterpart</a>.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="LanguageSelector">
@@ -142,7 +203,14 @@ import &quot;@wintermuted/ui-theme/styles/components/language-selector.css&quot;
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="SelectionExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from &quot;@wintermuted/ui-react&quot;;
+import {
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  LanguageSelector,
+  ToggleGroup,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the selection components: a toggle group, a language selector, and a filter panel with a
@@ -152,20 +220,65 @@ export default function SelectionExample() {
   const [view, setView] = useState(&quot;list&quot;);
   const [selected, setSelected] = useState&lt;string[]&gt;([]);
   const [language, setLanguage] = useState(&quot;en&quot;);
-  return &lt;&gt;
-    &lt;ToggleGroup label=&quot;Project layout&quot; value={view} onChange={setView}
-      options={[{ value: &quot;list&quot;, label: &quot;List&quot; }, { value: &quot;grid&quot;, label: &quot;Grid&quot; }]} /&gt;
-    &lt;LanguageSelector label=&quot;Example language&quot; value={language} onChange={setLanguage}
-      options={[{ value: &quot;en&quot;, label: &quot;English&quot; }, { value: &quot;fr&quot;, label: &quot;French&quot; }]} /&gt;
-    &lt;FilterPanel search={&lt;FieldGroup label=&quot;Find projects&quot;&gt;&lt;Input type=&quot;search&quot; /&gt;&lt;/FieldGroup&gt;}
-      labels={{ toggle: &quot;Filters&quot;, panel: &quot;Project filters&quot;, title: &quot;Project filters&quot;, dismiss: &quot;Dismiss filters&quot;, close: &quot;Close filters&quot; }}&gt;
-      &lt;FacetFilter label=&quot;Departments&quot; available emptyLabel=&quot;No departments&quot; selected={selected} onChange={setSelected}
-        options={[{ value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 }, { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 }]}
-        reset={{ label: &quot;All departments&quot;, count: 6, selected: selected.length === 0, onSelect: () =&gt; setSelected([]) }}
-        moreLabel=&quot;More departments&quot; fewerLabel=&quot;Fewer departments&quot; /&gt;
-    &lt;/FilterPanel&gt;
-    &lt;p&gt;Selected departments: {selected.length}. Layout: {view}. Language: {language}.&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;ToggleGroup
+        label=&quot;Project layout&quot;
+        value={view}
+        onChange={setView}
+        options={[
+          { value: &quot;list&quot;, label: &quot;List&quot; },
+          { value: &quot;grid&quot;, label: &quot;Grid&quot; },
+        ]}
+      /&gt;
+      &lt;LanguageSelector
+        label=&quot;Example language&quot;
+        value={language}
+        onChange={setLanguage}
+        options={[
+          { value: &quot;en&quot;, label: &quot;English&quot; },
+          { value: &quot;fr&quot;, label: &quot;French&quot; },
+        ]}
+      /&gt;
+      &lt;FilterPanel
+        search={
+          &lt;FieldGroup label=&quot;Find projects&quot;&gt;
+            &lt;Input type=&quot;search&quot; /&gt;
+          &lt;/FieldGroup&gt;
+        }
+        labels={{
+          toggle: &quot;Filters&quot;,
+          panel: &quot;Project filters&quot;,
+          title: &quot;Project filters&quot;,
+          dismiss: &quot;Dismiss filters&quot;,
+          close: &quot;Close filters&quot;,
+        }}
+      &gt;
+        &lt;FacetFilter
+          label=&quot;Departments&quot;
+          available
+          emptyLabel=&quot;No departments&quot;
+          selected={selected}
+          onChange={setSelected}
+          options={[
+            { value: &quot;engineering&quot;, label: &quot;Engineering&quot;, count: 4 },
+            { value: &quot;design&quot;, label: &quot;Design&quot;, count: 2 },
+          ]}
+          reset={{
+            label: &quot;All departments&quot;,
+            count: 6,
+            selected: selected.length === 0,
+            onSelect: () =&gt; setSelected([]),
+          }}
+          moreLabel=&quot;More departments&quot;
+          fewerLabel=&quot;Fewer departments&quot;
+        /&gt;
+      &lt;/FilterPanel&gt;
+      &lt;p&gt;
+        Selected departments: {selected.length}. Layout: {view}. Language: {language}.
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="language-selector.html">LanguageSelector HTML/CSS anatomy and examples</a></p></section>
 <section id="react-language-selector-reference-3"><h4 id="react-language-selector-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-language-selector-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -174,8 +287,8 @@ export default function SelectionExample() {
 <div class="reference-table" tabindex="0" role="region" aria-label="LanguageSelector props"><table><caption>Explicit library props for LanguageSelector</caption><thead><tr><th scope="col">Explicit library prop</th><th scope="col">Type / callback</th><th scope="col">Required</th><th scope="col">Documented default</th></tr></thead><tbody><tr><td><code>options</code></td><td><code>readonly LanguageOption[]</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>value</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>onChange</code></td><td><code>(value: string) =&gt; void</code> (callback)</td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>label</code></td><td><code>string</code></td><td>Yes</td><td>Unknown (not documented)</td></tr><tr><td><code>variant</code></td><td><code>&quot;native&quot; | &quot;dropup&quot;</code></td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>formatTriggerLabel</code></td><td><code>(label: string, selected: string) =&gt; string</code> (callback)</td><td>No</td><td>Unknown (not documented)</td></tr><tr><td><code>className</code></td><td><code>string</code></td><td>No</td><td>Unknown (not documented)</td></tr></tbody></table></div>
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: None.</p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-language-selector-reference-4"><h4 id="react-language-selector-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-language-selector-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use variant and className with language-selector.css and field.css. Native and dropup treatments preserve visible focus and disabled options.</p></section>
 <section id="react-language-selector-reference-5"><h4 id="react-language-selector-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-language-selector-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

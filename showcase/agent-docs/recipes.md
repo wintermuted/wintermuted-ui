@@ -2,12 +2,12 @@
 
 # Task-oriented React recipes
 
-These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
+These compositions use public `@wintermuted/ui-react` APIs and explicit `@wintermuted/ui-theme/index.css` imports. Install both packages plus React and React DOM as described in the [agent usage guide](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/agent-usage.md). Check the installed exports and declarations: source documentation can precede npm releases.
 
 Each recipe is independent. The application owns validation, records, sorting, filtering, persistence callbacks, and theme initialization. No react-select dependency or removed theme React entry point is used.
 
 For framework-neutral whole-page structure rather than React workflows, use
-the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/page-templates.md): a viewport-minimum shell,
+the [Web page / App Templates](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/page-templates.md): a viewport-minimum shell,
 landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
 
 ## Run the composition examples
@@ -27,7 +27,7 @@ the demo changes only mounted application state. Remounting resets it.
 
 The same page's **Composition stress** section and Storybook's
 **Recipes / Content stress** narrow-container, dense-layout and nested-overlay
-stories share [StressWorkspace.tsx](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/StressWorkspace.tsx)
+stories share [StressWorkspace.tsx](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/StressWorkspace.tsx)
 and its private scoped table-layout CSS. Reuse the existing public form/overlay
 components and InvoiceTable rather than copying their implementations.
 
@@ -40,13 +40,13 @@ The named, focusable table region intentionally scrolls horizontally, while
 surrounding actions and copy wrap. Keep popup triggers outside that scroller.
 
 Existing long-translation and 200% rem-enlargement stories complement these
-compositions. See the [stress guide](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/storybook/content-stress.md)
+compositions. See the [stress guide](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/storybook/content-stress.md)
 for measured conditions, automated keyboard/axe coverage and manual-review
 limits. Root-font enlargement is not browser zoom or accessibility certification.
 
 ## Build a complete settings form
 
-Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/SettingsForm.tsx).
+Use the complete [SettingsForm.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/SettingsForm.tsx).
 It composes `FieldGroup`, `Input`, `Checkbox`, `Select`, `Button`, and `Alert` with a native
 form, fieldset, and legend. Copy the module into your application and
 provide `onSave(settings): Promise<void>` for real persistence.
@@ -80,7 +80,10 @@ export type Settings = {
   notifications: boolean;
 };
 const defaults: Settings = {
-  workspace: "Documentation workspace", email: "reader@example.test", digest: "weekly", notifications: true,
+  workspace: "Documentation workspace",
+  email: "reader@example.test",
+  digest: "weekly",
+  notifications: true,
 };
 
 /**
@@ -89,7 +92,9 @@ const defaults: Settings = {
  * `onSave` is called with the trimmed settings and defaults to resolving immediately. When it
  * rejects, the changes are kept and an error is shown.
  */
-export function SettingsForm({ onSave = async () => {} }: {
+export function SettingsForm({
+  onSave = async () => {},
+}: {
   onSave?: (settings: Settings) => Promise<void>;
 }) {
   const [saved, setSaved] = useState(defaults);
@@ -101,12 +106,16 @@ export function SettingsForm({ onSave = async () => {} }: {
   const emailRef = useRef<HTMLInputElement>(null);
   const workspaceError = draft.workspace.trim() ? undefined : "Enter a workspace name.";
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())
-    ? undefined : "Enter a valid notification email.";
-  const dirty = draft.workspace !== saved.workspace || draft.email !== saved.email
-    || draft.digest !== saved.digest || draft.notifications !== saved.notifications;
+    ? undefined
+    : "Enter a valid notification email.";
+  const dirty =
+    draft.workspace !== saved.workspace ||
+    draft.email !== saved.email ||
+    draft.digest !== saved.digest ||
+    draft.notifications !== saved.notifications;
 
   function update(change: Partial<Settings>) {
-    setDraft(current => ({ ...current, ...change }));
+    setDraft((current) => ({ ...current, ...change }));
     setNotice(null);
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -127,54 +136,110 @@ export function SettingsForm({ onSave = async () => {} }: {
       setSubmitted(false);
       setNotice({ error: false, text: "Settings saved for this demo session." });
     } catch {
-      setNotice({ error: true, text: "Settings could not be saved. Your changes are retained; try again." });
+      setNotice({
+        error: true,
+        text: "Settings could not be saved. Your changes are retained; try again.",
+      });
     } finally {
       setSaving(false);
     }
   }
 
-  return <form noValidate onSubmit={submit} aria-busy={saving}>
-    <fieldset disabled={saving}>
-      <legend>Workspace settings</legend>
-      <FieldGroup label="Workspace name" hint="Shown in the workspace header."
-        error={submitted ? workspaceError : undefined}>
-        <Input ref={workspaceRef} required name="workspace" value={draft.workspace}
-          onChange={event => update({ workspace: event.target.value })} />
-      </FieldGroup>
-      <FieldGroup label="Notification email" hint="Used only for the notifications you enable."
-        error={submitted ? emailError : undefined}>
-        <Input ref={emailRef} required type="email" name="email" autoComplete="email" value={draft.email}
-          onChange={event => update({ email: event.target.value })} />
-      </FieldGroup>
-      <label style={{ display: "flex", flexDirection: "row", alignItems: "center",
-        gap: "var(--wm-space-2)", marginBlock: "var(--wm-space-3)" }}>
-        <Checkbox name="notifications" checked={draft.notifications}
-        onChange={event => update({ notifications: event.target.checked })} /> Receive activity notifications</label>
-      <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
-        <Select name="digest" value={draft.digest} disabled={!draft.notifications}
-          onChange={event => update({ digest: event.target.value })}>
-          <option value="daily">Daily</option><option value="weekly">Weekly</option>
-        </Select>
-      </FieldGroup>
-      <div className="react-demo-actions">
-        <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>{saving ? "Saving settings..." : "Save settings"}</Button>
-        <Button variant="secondary" disabled={!dirty} onClick={() => {
-          setDraft(saved); setSubmitted(false); setNotice(null);
-        }}>Discard changes</Button>
-      </div>
-    </fieldset>
-    {submitted && (workspaceError || emailError)
-      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
-    {notice ? <Alert tone={notice.error ? "danger" : "success"}
-      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
-    <p>Demo data only. Saving updates local state, not a server or browser storage.</p>
-  </form>;
+  return (
+    <form noValidate onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}>
+        <legend>Workspace settings</legend>
+        <FieldGroup
+          label="Workspace name"
+          hint="Shown in the workspace header."
+          error={submitted ? workspaceError : undefined}
+        >
+          <Input
+            ref={workspaceRef}
+            required
+            name="workspace"
+            value={draft.workspace}
+            onChange={(event) => update({ workspace: event.target.value })}
+          />
+        </FieldGroup>
+        <FieldGroup
+          label="Notification email"
+          hint="Used only for the notifications you enable."
+          error={submitted ? emailError : undefined}
+        >
+          <Input
+            ref={emailRef}
+            required
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={draft.email}
+            onChange={(event) => update({ email: event.target.value })}
+          />
+        </FieldGroup>
+        <label
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: "var(--wm-space-2)",
+            marginBlock: "var(--wm-space-3)",
+          }}
+        >
+          <Checkbox
+            name="notifications"
+            checked={draft.notifications}
+            onChange={(event) => update({ notifications: event.target.checked })}
+          />{" "}
+          Receive activity notifications
+        </label>
+        <FieldGroup label="Digest frequency" hint="Retained when notifications are turned off.">
+          <Select
+            name="digest"
+            value={draft.digest}
+            disabled={!draft.notifications}
+            onChange={(event) => update({ digest: event.target.value })}
+          >
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </Select>
+        </FieldGroup>
+        <div className="react-demo-actions">
+          <Button type="submit" className="wm-btn-primary-neutral" disabled={!dirty}>
+            {saving ? "Saving settings..." : "Save settings"}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={!dirty}
+            onClick={() => {
+              setDraft(saved);
+              setSubmitted(false);
+              setNotice(null);
+            }}
+          >
+            Discard changes
+          </Button>
+        </div>
+      </fieldset>
+      {submitted && (workspaceError || emailError) ? (
+        <Alert tone="danger" role="alert">
+          Correct the indicated fields before saving.
+        </Alert>
+      ) : null}
+      {notice ? (
+        <Alert tone={notice.error ? "danger" : "success"} role={notice.error ? "alert" : "status"}>
+          {notice.text}
+        </Alert>
+      ) : null}
+      <p>Demo data only. Saving updates local state, not a server or browser storage.</p>
+    </form>
+  );
 }
 ```
 
 ## Build a paginated list
 
-The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/PaginatedList.tsx)
+The [PaginatedList.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/PaginatedList.tsx)
 composes FieldGroup, Input, ListGroup/ListItem and Pagination. The application
 owns the two-record page size, search, slicing and result announcement.
 Pagination owns only labeled native buttons and bounded page generation.
@@ -200,23 +265,44 @@ export function PaginatedList() {
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 2;
-  const results = documents.filter(record => record.title.toLowerCase().includes(query.trim().toLowerCase()));
+  const results = documents.filter((record) =>
+    record.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
   const totalPages = Math.ceil(results.length / pageSize);
   const visible = results.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  return <section aria-label="Paginated document library">
-    <FieldGroup label="Search paginated documents">
-      <Input type="search" value={query} onChange={event => {
-        setQuery(event.target.value);
-        setCurrentPage(1);
-      }} />
-    </FieldGroup>
-    <p role="status">{totalPages ? `Page ${currentPage} of ${totalPages}` : "No matching documents."}</p>
-    {visible.length > 0 && <ListGroup>{visible.map(record =>
-      <ListItem key={record.id}>{record.title}</ListItem>)}</ListGroup>}
-    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage}
-      label="Document list pages" previousLabel="Previous document page" nextLabel="Next document page"
-      pageLabel={(page, current) => `Page ${page}${current ? ", current page" : ""}`} />
-  </section>;
+  return (
+    <section aria-label="Paginated document library">
+      <FieldGroup label="Search paginated documents">
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setCurrentPage(1);
+          }}
+        />
+      </FieldGroup>
+      <p role="status">
+        {totalPages ? `Page ${currentPage} of ${totalPages}` : "No matching documents."}
+      </p>
+      {visible.length > 0 && (
+        <ListGroup>
+          {visible.map((record) => (
+            <ListItem key={record.id}>{record.title}</ListItem>
+          ))}
+        </ListGroup>
+      )}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+        label="Document list pages"
+        previousLabel="Previous document page"
+        nextLabel="Next document page"
+        pageLabel={(page, current) => `Page ${page}${current ? ", current page" : ""}`}
+      />
+    </section>
+  );
 }
 ```
 
@@ -229,7 +315,9 @@ import "@wintermuted/ui-theme/index.css";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert, Button, FieldGroup, Input } from "@wintermuted/ui-react";
 
-export function ContactForm({ onSave }: {
+export function ContactForm({
+  onSave,
+}: {
   onSave: (contact: { name: string; email: string }) => Promise<void>;
 }) {
   const [name, setName] = useState("");
@@ -241,7 +329,8 @@ export function ContactForm({ onSave }: {
   const emailRef = useRef<HTMLInputElement>(null);
   const nameError = name.trim() ? undefined : "Enter a name.";
   const emailError = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-    ? undefined : "Enter a valid email address.";
+    ? undefined
+    : "Enter a valid email address.";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -257,32 +346,68 @@ export function ContactForm({ onSave }: {
       await onSave({ name: name.trim(), email: email.trim() });
       setNotice({ error: false, text: "Contact saved." });
     } catch (error) {
-      setNotice({ error: true, text: error instanceof Error ? error.message : "Could not save the contact." });
+      setNotice({
+        error: true,
+        text: error instanceof Error ? error.message : "Could not save the contact.",
+      });
     } finally {
       setSaving(false);
     }
   }
 
-  return <form noValidate onSubmit={submit} aria-busy={saving}>
-    <fieldset disabled={saving}>
-      <legend>Contact details</legend>
-      <FieldGroup label="Name" hint="Use the name shown on correspondence."
-        error={submitted ? nameError : undefined}>
-        <Input ref={nameRef} name="name" autoComplete="name" required
-          value={name} onChange={event => { setName(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <FieldGroup label="Email" hint="We will use this address to contact you."
-        error={submitted ? emailError : undefined}>
-        <Input ref={emailRef} name="email" type="email" autoComplete="email" required
-          value={email} onChange={event => { setEmail(event.target.value); setNotice(null); }} />
-      </FieldGroup>
-      <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
-    </fieldset>
-    {submitted && (nameError || emailError)
-      ? <Alert tone="danger" role="alert">Correct the indicated fields before saving.</Alert> : null}
-    {notice ? <Alert tone={notice.error ? "danger" : "success"}
-      role={notice.error ? "alert" : "status"}>{notice.text}</Alert> : null}
-  </form>;
+  return (
+    <form noValidate onSubmit={submit} aria-busy={saving}>
+      <fieldset disabled={saving}>
+        <legend>Contact details</legend>
+        <FieldGroup
+          label="Name"
+          hint="Use the name shown on correspondence."
+          error={submitted ? nameError : undefined}
+        >
+          <Input
+            ref={nameRef}
+            name="name"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <FieldGroup
+          label="Email"
+          hint="We will use this address to contact you."
+          error={submitted ? emailError : undefined}
+        >
+          <Input
+            ref={emailRef}
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              setNotice(null);
+            }}
+          />
+        </FieldGroup>
+        <Button type="submit">{saving ? "Saving contact..." : "Save contact"}</Button>
+      </fieldset>
+      {submitted && (nameError || emailError) ? (
+        <Alert tone="danger" role="alert">
+          Correct the indicated fields before saving.
+        </Alert>
+      ) : null}
+      {notice ? (
+        <Alert tone={notice.error ? "danger" : "success"} role={notice.error ? "alert" : "status"}>
+          {notice.text}
+        </Alert>
+      ) : null}
+    </form>
+  );
 }
 ```
 
@@ -317,7 +442,11 @@ type Sort = {
 };
 
 /** Shows invoices in a table that the user can sort by customer or total. */
-export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
+export function InvoiceTable({
+  invoices,
+  locale,
+  label = "Invoices",
+}: {
   /** The invoices to show. The table sorts a copy. */
   invoices: readonly Invoice[];
   /** The application's active locale, used to format totals and order customer names. */
@@ -327,10 +456,13 @@ export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
 }) {
   const [sort, setSort] = useState<Sort>({ key: "customer", direction: "asc" });
   const rows = [...invoices].sort((left, right) => {
-    const comparison = sort.key === "total"
-      ? left.total - right.total : left.customer.localeCompare(right.customer, locale);
-    return (sort.direction === "asc" ? comparison : -comparison)
-      || left.id.localeCompare(right.id, "en");
+    const comparison =
+      sort.key === "total"
+        ? left.total - right.total
+        : left.customer.localeCompare(right.customer, locale);
+    return (
+      (sort.direction === "asc" ? comparison : -comparison) || left.id.localeCompare(right.id, "en")
+    );
   });
   const money = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
 
@@ -338,31 +470,51 @@ export function InvoiceTable({ invoices, locale, label = "Invoices" }: {
     setSort({ key, direction: "asc" });
   }
   function reverseColumn(key: SortKey) {
-    setSort(current => ({
-      key, direction: current.key === key && current.direction === "desc" ? "asc" : "desc",
+    setSort((current) => ({
+      key,
+      direction: current.key === key && current.direction === "desc" ? "asc" : "desc",
     }));
   }
 
-  return <Table responsive aria-label={label}>
-    <caption>Invoices in US dollars</caption>
-    <thead><tr>
-      {(["customer", "total"] as const).map(key => {
-        const next = sort.key === key && sort.direction === "desc" ? "ascending" : "descending";
-        const label = key === "customer" ? "Customer" : "Total";
-        return <SortableTableHeader key={key} column={key} label={label}
-          active={sort.key === key} direction={sort.direction}
-          onSort={selectColumn} onDirection={reverseColumn}
-          directionLabel={`Sort ${label.toLowerCase()} ${next}`}
-          directionIcon={<span aria-hidden="true">{next === "ascending" ? "+" : "-"}</span>} />;
-      })}
-    </tr></thead>
-    <tbody>
-      {rows.map(invoice => <tr key={invoice.id}>
-        <th scope="row">{invoice.customer}</th><td>{money.format(invoice.total)}</td>
-      </tr>)}
-      {rows.length === 0 ? <tr><td colSpan={2}>No invoices available.</td></tr> : null}
-    </tbody>
-  </Table>;
+  return (
+    <Table responsive aria-label={label}>
+      <caption>Invoices in US dollars</caption>
+      <thead>
+        <tr>
+          {(["customer", "total"] as const).map((key) => {
+            const next = sort.key === key && sort.direction === "desc" ? "ascending" : "descending";
+            const label = key === "customer" ? "Customer" : "Total";
+            return (
+              <SortableTableHeader
+                key={key}
+                column={key}
+                label={label}
+                active={sort.key === key}
+                direction={sort.direction}
+                onSort={selectColumn}
+                onDirection={reverseColumn}
+                directionLabel={`Sort ${label.toLowerCase()} ${next}`}
+                directionIcon={<span aria-hidden="true">{next === "ascending" ? "+" : "-"}</span>}
+              />
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((invoice) => (
+          <tr key={invoice.id}>
+            <th scope="row">{invoice.customer}</th>
+            <td>{money.format(invoice.total)}</td>
+          </tr>
+        ))}
+        {rows.length === 0 ? (
+          <tr>
+            <td colSpan={2}>No invoices available.</td>
+          </tr>
+        ) : null}
+      </tbody>
+    </Table>
+  );
 }
 ```
 
@@ -375,7 +527,15 @@ Save this as `DocumentFilters.tsx` and pass the current document records. Search
 ```tsx
 import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
-import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
+import {
+  Button,
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  ListGroup,
+  ListItem,
+} from "@wintermuted/ui-react";
 
 /** The category a document belongs to. */
 type Category = "guide" | "reference";
@@ -397,43 +557,85 @@ const categories: readonly { value: Category; label: string }[] = [
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);
-  const searchResults = documents.filter(record =>
-    record.title.toLowerCase().includes(query.trim().toLowerCase()));
-  const options = categories.map(category => {
-    const count = searchResults.filter(record => record.category === category.value).length;
+  const searchResults = documents.filter((record) =>
+    record.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const options = categories.map((category) => {
+    const count = searchResults.filter((record) => record.category === category.value).length;
     return { ...category, count, disabled: count === 0 && !selected.includes(category.value) };
   });
-  const results = searchResults.filter(record =>
-    selected.length === 0 || selected.includes(record.category));
+  const results = searchResults.filter(
+    (record) => selected.length === 0 || selected.includes(record.category),
+  );
 
-  return <section aria-label="Document library">
-    <FilterPanel
-      labels={{ toggle: "Show filters", panel: "Document filters", title: "Filter documents",
-        dismiss: "Dismiss filters", close: "Close filters" }}
-      search={<FieldGroup label="Search documents">
-        <Input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-      </FieldGroup>}
-      summary={<p role="status">{results.length} {results.length === 1 ? "document" : "documents"} found</p>}>
-      <FacetFilter<Category> label="Category" options={options} selected={selected}
-        onChange={setSelected} available={documents.length > 0} emptyLabel="No categories available."
-        reset={{ label: "All categories", count: searchResults.length,
-          selected: selected.length === 0, onSelect: () => setSelected([]) }}
-        moreLabel="Show more categories" fewerLabel="Show fewer categories" />
-    </FilterPanel>
-    {results.length ? <ListGroup>{results.map(record =>
-      <ListItem key={record.id}>{record.title}</ListItem>)}</ListGroup> : <p>No matching documents.</p>}
-    <Button variant="secondary" disabled={!query && selected.length === 0}
-      onClick={() => { setQuery(""); setSelected([]); }}>Clear search and filters</Button>
-  </section>;
+  return (
+    <section aria-label="Document library">
+      <FilterPanel
+        labels={{
+          toggle: "Show filters",
+          panel: "Document filters",
+          title: "Filter documents",
+          dismiss: "Dismiss filters",
+          close: "Close filters",
+        }}
+        search={
+          <FieldGroup label="Search documents">
+            <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </FieldGroup>
+        }
+        summary={
+          <p role="status">
+            {results.length} {results.length === 1 ? "document" : "documents"} found
+          </p>
+        }
+      >
+        <FacetFilter<Category>
+          label="Category"
+          options={options}
+          selected={selected}
+          onChange={setSelected}
+          available={documents.length > 0}
+          emptyLabel="No categories available."
+          reset={{
+            label: "All categories",
+            count: searchResults.length,
+            selected: selected.length === 0,
+            onSelect: () => setSelected([]),
+          }}
+          moreLabel="Show more categories"
+          fewerLabel="Show fewer categories"
+        />
+      </FilterPanel>
+      {results.length ? (
+        <ListGroup>
+          {results.map((record) => (
+            <ListItem key={record.id}>{record.title}</ListItem>
+          ))}
+        </ListGroup>
+      ) : (
+        <p>No matching documents.</p>
+      )}
+      <Button
+        variant="secondary"
+        disabled={!query && selected.length === 0}
+        onClick={() => {
+          setQuery("");
+          setSelected([]);
+        }}
+      >
+        Clear search and filters
+      </Button>
+    </section>
+  );
 }
 ```
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
 
-The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
-and [table source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
 the documented snippets (apart from the entry's explicit CSS import).
-The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/sample-data.ts)
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/sample-data.ts)
 include duplicate customer names and numeric totals to make tie-breaking observable.
 Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
 and include a clear-all action and no-results state. Filtering remains synchronous
@@ -441,7 +643,7 @@ and local; server search, pagination, loading, and failure policy belong to the 
 
 ## Confirm a destructive action
 
-Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
+Use the complete [DestructiveConfirmation.tsx source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/DestructiveConfirmation.tsx).
 It composes `Dialog`, `Button`, and `Alert`; pass `onDelete(id): Promise<void>` to
 connect authorized deletion. The demo deletes a saved list, never its documents.
 
@@ -464,7 +666,9 @@ import { Alert, Button, Dialog } from "@wintermuted/ui-react";
  *
  * `onDelete` is called with the list id and defaults to resolving immediately.
  */
-export function DestructiveConfirmation({ onDelete = async () => {} }: {
+export function DestructiveConfirmation({
+  onDelete = async () => {},
+}: {
   onDelete?: (id: string) => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
@@ -481,7 +685,10 @@ export function DestructiveConfirmation({ onDelete = async () => {} }: {
   }, [deleted]);
 
   function close() {
-    if (!pending.current) { setOpen(false); setError(false); }
+    if (!pending.current) {
+      setOpen(false);
+      setError(false);
+    }
   }
   async function confirm() {
     if (pending.current) return;
@@ -500,23 +707,59 @@ export function DestructiveConfirmation({ onDelete = async () => {} }: {
     }
   }
 
-  return <section aria-label="Delete a saved list">
-    <p>Draft reading list contains 3 saved document references. Deleting this list does not delete the documents.</p>
-    {deleted
-      ? <><p role="status" tabIndex={-1} ref={resultRef}>Draft reading list deleted for this demo session.</p>
-        <Button variant="secondary" onClick={() => setDeleted(false)}>Reset demo</Button></>
-      : <Button variant="danger" onClick={() => { setError(false); setOpen(true); }}>Delete draft reading list</Button>}
-    <Dialog open={open} onClose={close} title="Delete draft reading list?"
-      aria-describedby={descriptionId} aria-busy={deleting}
-      closeAction={<Button variant="secondary" autoFocus disabled={deleting} onClick={close}>Keep list</Button>}>
-      <p id={descriptionId}>This removes the saved list and its 3 references. This action cannot be undone.</p>
-      {error ? <Alert tone="danger" role="alert">The list could not be deleted. Try again or keep the list.</Alert> : null}
-      <Button variant="danger" disabled={deleting} onClick={confirm}>
-        {deleting ? "Deleting list..." : "Confirm delete"}
-      </Button>
-    </Dialog>
-    <p>Demo data only. The application owns authorization, deletion, retry, and persistence.</p>
-  </section>;
+  return (
+    <section aria-label="Delete a saved list">
+      <p>
+        Draft reading list contains 3 saved document references. Deleting this list does not delete
+        the documents.
+      </p>
+      {deleted ? (
+        <>
+          <p role="status" tabIndex={-1} ref={resultRef}>
+            Draft reading list deleted for this demo session.
+          </p>
+          <Button variant="secondary" onClick={() => setDeleted(false)}>
+            Reset demo
+          </Button>
+        </>
+      ) : (
+        <Button
+          variant="danger"
+          onClick={() => {
+            setError(false);
+            setOpen(true);
+          }}
+        >
+          Delete draft reading list
+        </Button>
+      )}
+      <Dialog
+        open={open}
+        onClose={close}
+        title="Delete draft reading list?"
+        aria-describedby={descriptionId}
+        aria-busy={deleting}
+        closeAction={
+          <Button variant="secondary" autoFocus disabled={deleting} onClick={close}>
+            Keep list
+          </Button>
+        }
+      >
+        <p id={descriptionId}>
+          This removes the saved list and its 3 references. This action cannot be undone.
+        </p>
+        {error ? (
+          <Alert tone="danger" role="alert">
+            The list could not be deleted. Try again or keep the list.
+          </Alert>
+        ) : null}
+        <Button variant="danger" disabled={deleting} onClick={confirm}>
+          {deleting ? "Deleting list..." : "Confirm delete"}
+        </Button>
+      </Dialog>
+      <p>Demo data only. The application owns authorization, deletion, retry, and persistence.</p>
+    </section>
+  );
 }
 ```
 
@@ -556,13 +799,17 @@ import { storageKey } from "./theme-config";
 export function App() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  return <main>
-    <h1>Document library</h1>
-    {mounted ? <ThemeProvider storageKey={storageKey}>
-      <ThemeSelect label="Appearance" />
-    </ThemeProvider> : null}
-    <p>Theme styling is available before these controls mount.</p>
-  </main>;
+  return (
+    <main>
+      <h1>Document library</h1>
+      {mounted ? (
+        <ThemeProvider storageKey={storageKey}>
+          <ThemeSelect label="Appearance" />
+        </ThemeProvider>
+      ) : null}
+      <p>Theme styling is available before these controls mount.</p>
+    </main>
+  );
 }
 ```
 
@@ -574,23 +821,34 @@ import { getThemeScript } from "@wintermuted/ui-react/theme";
 import { App } from "./App";
 import { storageKey } from "./theme-config";
 
-export function renderDocument({ nonce, cssHref, clientSrc }: {
-  nonce: string; cssHref: string; clientSrc: string;
+export function renderDocument({
+  nonce,
+  cssHref,
+  clientSrc,
+}: {
+  nonce: string;
+  cssHref: string;
+  clientSrc: string;
 }) {
   const appMarkup = renderToString(<App />);
-  return "<!doctype html>" + renderToStaticMarkup(<html lang="en">
-    <head>
-      <meta charSet="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Document library</title>
-      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
-      <link rel="stylesheet" href={cssHref} />
-    </head>
-    <body>
-      <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
-      <script type="module" nonce={nonce} src={clientSrc} />
-    </body>
-  </html>);
+  return (
+    "<!doctype html>" +
+    renderToStaticMarkup(
+      <html lang="en">
+        <head>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <title>Document library</title>
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
+          <link rel="stylesheet" href={cssHref} />
+        </head>
+        <body>
+          <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
+          <script type="module" nonce={nonce} src={clientSrc} />
+        </body>
+      </html>,
+    )
+  );
 }
 ```
 

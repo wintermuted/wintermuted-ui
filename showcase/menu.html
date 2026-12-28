@@ -75,36 +75,72 @@
         <h1 class="page-title wm-heading" id="menu-2" aria-label="Menu" data-docs-heading="Menu"><a class="wm-heading-anchor" href="#menu-2" aria-label="Link to Menu">#</a>Menu</h1>
         <p>Action menus with explicit focus and dismissal behavior, equivalent to React Menu.</p>
       </header>
-        <nav aria-label="React components on this page"><p>React usage and API on this page:
+      <nav aria-label="React components on this page"><p>React usage and API on this page:
 <a href="#react-menu">Menu</a>.</p></nav>
       <h2 id="menu" aria-label="Actions and disabled items" data-docs-heading="Actions and disabled items" class="wm-heading"><a class="wm-heading-anchor" href="#menu" aria-label="Link to Actions and disabled items">#</a>Actions and disabled items</h2>
-      <p>Use <code>.wm-menu</code> and <code>.wm-menu-items</code> from
-        <code>styles/components/menu.css</code>. Arrow Down opens at the first enabled item;
-        Arrow Up opens at the last. Arrows wrap, Home/End jump, Enter activates, and Escape restores trigger focus.
-        Tab closes without trapping focus. Outside pointer activity and focus leaving the menu dismiss it.</p>
+      <p>
+        Use <code>.wm-menu</code> and <code>.wm-menu-items</code> from
+        <code>styles/components/menu.css</code>. Arrow Down opens at the first enabled item; Arrow
+        Up opens at the last. Arrows wrap, Home/End jump, Enter activates, and Escape restores
+        trigger focus. Tab closes without trapping focus. Outside pointer activity and focus leaving
+        the menu dismiss it.
+      </p>
       <div id="menu-example" class="component-demo" data-demo="menu">
         <div class="wm-menu">
-          <button class="wm-btn wm-btn-secondary" type="button" aria-haspopup="menu"
-            aria-expanded="false" aria-controls="document-actions">Document actions</button>
-          <ul id="document-actions" class="wm-menu-items" role="menu" aria-label="Document actions" hidden>
-            <li role="none"><button type="button" role="menuitem" tabindex="-1">Duplicate</button></li>
-            <li role="none"><button type="button" role="menuitem" tabindex="-1" aria-disabled="true">Archive (unavailable)</button></li>
-            <li role="none"><a role="menuitem" tabindex="-1" href="./installation.html">Installation guide</a></li>
+          <button
+            class="wm-btn wm-btn-secondary"
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="document-actions"
+          >
+            Document actions
+          </button>
+          <ul
+            id="document-actions"
+            class="wm-menu-items"
+            role="menu"
+            aria-label="Document actions"
+            hidden
+          >
+            <li role="none">
+              <button type="button" role="menuitem" tabindex="-1">Duplicate</button>
+            </li>
+            <li role="none">
+              <button type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+                Archive (unavailable)
+              </button>
+            </li>
+            <li role="none">
+              <a role="menuitem" tabindex="-1" href="./installation.html">Installation guide</a>
+            </li>
           </ul>
         </div>
         <output aria-live="polite">No action selected</output>
       </div>
       <div class="code-sample" data-lang="html">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Actions and disabled items"><code class="language-html" data-demo-markup="menu-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="HTML sample: Actions and disabled items"
+        ><code class="language-html" data-demo-markup="menu-example"></code></pre>
       </div>
       <div class="code-sample" data-lang="javascript">
         <button class="code-copy-btn" type="button" data-copy>Copy</button>
-        <pre class="code-block" tabindex="0" role="region" aria-label="JavaScript sample: Actions and disabled items"><code class="language-javascript" data-demo-script="menu-example"></code></pre>
+        <pre
+          class="code-block"
+          tabindex="0"
+          role="region"
+          aria-label="JavaScript sample: Actions and disabled items"
+        ><code class="language-javascript" data-demo-script="menu-example"></code></pre>
       </div>
-      <p>CSS positions the menu but does not supply behavior. Copy both samples after loading the theme.
-        Replace the output update with your action; do not suppress normal link navigation.
-        <a href="./react.html">React counterpart</a>.</p>
+      <p>
+        CSS positions the menu but does not supply behavior. Copy both samples after loading the
+        theme. Replace the output update with your action; do not suppress normal link navigation.
+        <a href="./react.html">React counterpart</a>.
+      </p>
     <section class="react-component-docs" aria-labelledby="react-api-and-examples"><h2 id="react-api-and-examples" data-page-heading="" aria-label="React API and examples" data-docs-heading="React API and examples" class="wm-heading"><a class="wm-heading-anchor" href="#react-api-and-examples" aria-label="Link to React API and examples">#</a>React API and examples</h2>
 <p>These React components share the HTML/CSS styles above. React supplies the documented interaction and state contracts; CSS anatomy alone does not.</p>
 <article class="component-reference" data-reference-embedded data-component-reference="Menu">
@@ -128,7 +164,17 @@ import &quot;@wintermuted/ui-theme/styles/components/menu.css&quot;;</code></pre
 <p>This live React composition imports the public package and includes this export in its required semantic context. Its complete source below is the same module that runs here; interactions only change local demonstration state.</p>
 <div class="reference-example" data-reference-example="DisclosureExample"><p>Loading interactive React example...</p></div><noscript>JavaScript is required for the React example. Source and HTML destinations remain available.</noscript>
 <pre class="code-block" tabindex="0" aria-label="Runnable HTML and React examples tsx source"><code>import React, { useState } from &quot;react&quot;;
-import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, Tabs, Tooltip } from &quot;@wintermuted/ui-react&quot;;
+import {
+  Accordion,
+  ActionDisclosure,
+  Button,
+  FieldGroup,
+  Input,
+  Menu,
+  Popover,
+  Tabs,
+  Tooltip,
+} from &quot;@wintermuted/ui-react&quot;;
 
 /**
  * Shows the disclosure components, with actions that count recorded reviews. The count is a polite
@@ -136,20 +182,47 @@ import { Accordion, ActionDisclosure, Button, FieldGroup, Input, Menu, Popover, 
  */
 export default function DisclosureExample() {
   const [actions, setActions] = useState(0);
-  return &lt;&gt;
-    &lt;Accordion title=&quot;Project details&quot;&gt;&lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;&lt;/Accordion&gt;
-    &lt;ActionDisclosure title=&quot;Review checklist&quot; action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions(value =&gt; value + 1) }}&gt;
-      &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
-    &lt;/ActionDisclosure&gt;
-    &lt;Tabs label=&quot;Project views&quot; items={[
-      { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
-      { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
-    ]} /&gt;
-    &lt;Menu label=&quot;Project actions&quot; items={[{ id: &quot;record&quot;, label: &quot;Record review&quot;, onSelect: () =&gt; setActions(value =&gt; value + 1) }]} /&gt;
-    &lt;Tooltip text=&quot;Records one local review&quot;&gt;&lt;Button onClick={() =&gt; setActions(value =&gt; value + 1)}&gt;Record review&lt;/Button&gt;&lt;/Tooltip&gt;
-    &lt;Popover label=&quot;Edit project note&quot;&gt;&lt;FieldGroup label=&quot;Note&quot;&gt;&lt;Input defaultValue=&quot;Ready for review&quot; /&gt;&lt;/FieldGroup&gt;&lt;/Popover&gt;
-    &lt;p&gt;&lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;&lt;/p&gt;
-  &lt;/&gt;;
+  return (
+    &lt;&gt;
+      &lt;Accordion title=&quot;Project details&quot;&gt;
+        &lt;p&gt;Native disclosure keeps its contents mounted.&lt;/p&gt;
+      &lt;/Accordion&gt;
+      &lt;ActionDisclosure
+        title=&quot;Review checklist&quot;
+        action={{ label: &quot;Record review&quot;, onClick: () =&gt; setActions((value) =&gt; value + 1) }}
+      &gt;
+        &lt;p&gt;Record a review with this action, the Project actions menu or the button below.&lt;/p&gt;
+      &lt;/ActionDisclosure&gt;
+      &lt;Tabs
+        label=&quot;Project views&quot;
+        items={[
+          { id: &quot;overview&quot;, label: &quot;Overview&quot;, content: &lt;p&gt;Project summary&lt;/p&gt; },
+          { id: &quot;activity&quot;, label: &quot;Activity&quot;, content: &lt;p&gt;No recent activity&lt;/p&gt; },
+        ]}
+      /&gt;
+      &lt;Menu
+        label=&quot;Project actions&quot;
+        items={[
+          {
+            id: &quot;record&quot;,
+            label: &quot;Record review&quot;,
+            onSelect: () =&gt; setActions((value) =&gt; value + 1),
+          },
+        ]}
+      /&gt;
+      &lt;Tooltip text=&quot;Records one local review&quot;&gt;
+        &lt;Button onClick={() =&gt; setActions((value) =&gt; value + 1)}&gt;Record review&lt;/Button&gt;
+      &lt;/Tooltip&gt;
+      &lt;Popover label=&quot;Edit project note&quot;&gt;
+        &lt;FieldGroup label=&quot;Note&quot;&gt;
+          &lt;Input defaultValue=&quot;Ready for review&quot; /&gt;
+        &lt;/FieldGroup&gt;
+      &lt;/Popover&gt;
+      &lt;p&gt;
+        &lt;output aria-live=&quot;polite&quot;&gt;Recorded reviews: {actions}&lt;/output&gt;
+      &lt;/p&gt;
+    &lt;/&gt;
+  );
 }</code></pre>
 <p><a href="menu.html">Menu HTML/CSS anatomy and examples</a></p></section>
 <section id="react-menu-reference-3"><h4 id="react-menu-heading-3" data-page-heading="" aria-label="API" data-docs-heading="API" class="wm-heading"><a class="wm-heading-anchor" href="#react-menu-heading-3" aria-label="Link to API">#</a>API</h4>
@@ -159,8 +232,8 @@ export default function DisclosureExample() {
 <p>Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.</p>
 <p>Inherited/delegated types: <code>Omit&lt;React.HTMLAttributes&lt;HTMLDivElement&gt;, &quot;children&quot;&gt;</code>.</p>
 <p><a href="https://react.dev/reference/react-dom/components/common">Inherited React DOM props</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div">Native HTML element APIs</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
-<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts">Canonical prop declarations</a></p>
+<p><a href="https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md">Installed-package integration contract</a></p></section>
 <section id="react-menu-reference-4"><h4 id="react-menu-heading-4" data-page-heading="" aria-label="Styling hooks and states" data-docs-heading="Styling hooks and states" class="wm-heading"><a class="wm-heading-anchor" href="#react-menu-heading-4" aria-label="Link to Styling hooks and states">#</a>Styling hooks and states</h4>
 <p>Use native wrapper className/style and menu.css plus button.css for the trigger. Preserve visible enabled, disabled and focused item states.</p></section>
 <section id="react-menu-reference-5"><h4 id="react-menu-heading-5" data-page-heading="" aria-label="Keyboard and accessibility" data-docs-heading="Keyboard and accessibility" class="wm-heading"><a class="wm-heading-anchor" href="#react-menu-heading-5" aria-label="Link to Keyboard and accessibility">#</a>Keyboard and accessibility</h4>

@@ -4,7 +4,7 @@
 
 Start with the package matching your application. Ask your agent to check your installed package's exports and TypeScript declarations before using a component: documentation from a newer source revision can describe APIs not yet published.
 
-Check [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/supported-platforms.md)
+Check [supported platforms and integration requirements](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/supported-platforms.md)
 for peers, native browser features, tested toolchains, CSS/SSR initialization,
 and failure/recovery routes. CI coverage is distinct from minimum requirements.
 
@@ -16,15 +16,15 @@ used by agent documentation. This is local keyword matching, not an AI service;
 the catalog's package versions still need to match your installed dependencies.
 
 For a complete copyable application rather than a composition snippet, use the
-[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/starters/README.md): CSS-only, client React, and
+[minimal consumer starters](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/starters/README.md): CSS-only, client React, and
 Node SSR with manifest-served assets, a pre-CSS CSP bootstrap, and root hydration.
 
-To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
+To check whether chat output avoids common integration mistakes, use the [agent usability evaluation](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/agent-usability.md). It provides repeatable consumer prompts and non-executing static checks, with fixture verification kept separate from real model-performance evidence.
 
 ## Design-to-code skill
 
 The repository-owned
-[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/.github/skills/wintermuted-design-to-code/SKILL.md)
+[`wintermuted-design-to-code` skill](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/.github/skills/wintermuted-design-to-code/SKILL.md)
 maps supplied Figma context, screenshots, or written specifications onto existing
 Wintermuted components, tokens, recipes, and accessibility contracts. It reuses
 the generated catalog below; it does not maintain a second component/value list.
@@ -224,8 +224,12 @@ import "@wintermuted/ui-theme/index.css";
 import { MultiSelect } from "@wintermuted/ui-react-select";
 
 export function DepartmentSelect() {
-  return <MultiSelect aria-label="Departments"
-    options={[{ value: "engineering", label: "Engineering" }]} />;
+  return (
+    <MultiSelect
+      aria-label="Departments"
+      options={[{ value: "engineering", label: "Engineering" }]}
+    />
+  );
 }
 ```
 
@@ -236,11 +240,11 @@ Use `Select` from `@wintermuted/ui-react` for native HTML selects. Use `MultiSel
 These integrations are not dependencies or re-exports of core `ui-react`.
 Choose the API matching who owns the rendered content:
 
-| Feature | React component | Framework-neutral API |
-| --- | --- | --- |
-| Icons | [`@wintermuted/ui-react-lucide`: `LucideIcon`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-lucide/README.md) | [`@wintermuted/ui-lucide`: `enhanceIcons`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-lucide/README.md) |
-| Code | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-prism/README.md) | [`@wintermuted/ui-prism`: `initPrism`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-prism/README.md) |
-| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-mermaid/README.md) |
+| Feature  | React component                                                                             | Framework-neutral API                                                                  |
+| -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Icons    | [`@wintermuted/ui-react-lucide`: `LucideIcon`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-lucide/README.md)       | [`@wintermuted/ui-lucide`: `enhanceIcons`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-lucide/README.md)            |
+| Code     | [`@wintermuted/ui-react-prism`: `PrismCodeBlock`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-prism/README.md)     | [`@wintermuted/ui-prism`: `initPrism`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-prism/README.md)                 |
+| Diagrams | [`@wintermuted/ui-react-mermaid`: `MermaidDiagram`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-mermaid/README.md) | [`@wintermuted/ui-mermaid`: `createMermaidRenderer`](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-mermaid/README.md) |
 
 Use the React components inside a React tree: initialization, prop updates and
 cleanup are component-owned. Do not separately enhance/highlight/render their
@@ -277,7 +281,7 @@ React applications import `initTheme` and `getThemeScript` from the React-free `
 
 ## Agent-readable documentation
 
-The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/recipes.md):
+The showcase serves `llms.txt` and `agent-docs/**/*.md` without requiring JavaScript. The index links to installation, CSS, React, searchable-select, migration, theming, individual component contracts, and [task-oriented recipes](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/recipes.md):
 
 - Build a validated form with application-owned validation and save callbacks.
 - Build a complete settings form with draft/save/discard state and notification preferences.

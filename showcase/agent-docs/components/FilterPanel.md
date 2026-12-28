@@ -2,7 +2,7 @@
 
 # FilterPanel
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -40,7 +40,14 @@ This live React composition imports the public package and includes this export 
 
 ```tsx
 import React, { useState } from "react";
-import { FacetFilter, FieldGroup, FilterPanel, Input, LanguageSelector, ToggleGroup } from "@wintermuted/ui-react";
+import {
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  LanguageSelector,
+  ToggleGroup,
+} from "@wintermuted/ui-react";
 
 /**
  * Shows the selection components: a toggle group, a language selector, and a filter panel with a
@@ -50,20 +57,65 @@ export default function SelectionExample() {
   const [view, setView] = useState("list");
   const [selected, setSelected] = useState<string[]>([]);
   const [language, setLanguage] = useState("en");
-  return <>
-    <ToggleGroup label="Project layout" value={view} onChange={setView}
-      options={[{ value: "list", label: "List" }, { value: "grid", label: "Grid" }]} />
-    <LanguageSelector label="Example language" value={language} onChange={setLanguage}
-      options={[{ value: "en", label: "English" }, { value: "fr", label: "French" }]} />
-    <FilterPanel search={<FieldGroup label="Find projects"><Input type="search" /></FieldGroup>}
-      labels={{ toggle: "Filters", panel: "Project filters", title: "Project filters", dismiss: "Dismiss filters", close: "Close filters" }}>
-      <FacetFilter label="Departments" available emptyLabel="No departments" selected={selected} onChange={setSelected}
-        options={[{ value: "engineering", label: "Engineering", count: 4 }, { value: "design", label: "Design", count: 2 }]}
-        reset={{ label: "All departments", count: 6, selected: selected.length === 0, onSelect: () => setSelected([]) }}
-        moreLabel="More departments" fewerLabel="Fewer departments" />
-    </FilterPanel>
-    <p>Selected departments: {selected.length}. Layout: {view}. Language: {language}.</p>
-  </>;
+  return (
+    <>
+      <ToggleGroup
+        label="Project layout"
+        value={view}
+        onChange={setView}
+        options={[
+          { value: "list", label: "List" },
+          { value: "grid", label: "Grid" },
+        ]}
+      />
+      <LanguageSelector
+        label="Example language"
+        value={language}
+        onChange={setLanguage}
+        options={[
+          { value: "en", label: "English" },
+          { value: "fr", label: "French" },
+        ]}
+      />
+      <FilterPanel
+        search={
+          <FieldGroup label="Find projects">
+            <Input type="search" />
+          </FieldGroup>
+        }
+        labels={{
+          toggle: "Filters",
+          panel: "Project filters",
+          title: "Project filters",
+          dismiss: "Dismiss filters",
+          close: "Close filters",
+        }}
+      >
+        <FacetFilter
+          label="Departments"
+          available
+          emptyLabel="No departments"
+          selected={selected}
+          onChange={setSelected}
+          options={[
+            { value: "engineering", label: "Engineering", count: 4 },
+            { value: "design", label: "Design", count: 2 },
+          ]}
+          reset={{
+            label: "All departments",
+            count: 6,
+            selected: selected.length === 0,
+            onSelect: () => setSelected([]),
+          }}
+          moreLabel="More departments"
+          fewerLabel="Fewer departments"
+        />
+      </FilterPanel>
+      <p>
+        Selected departments: {selected.length}. Layout: {view}. Language: {language}.
+      </p>
+    </>
+  );
 }
 ```
 
@@ -83,15 +135,15 @@ Required library-defined props, generated from TypeScript. Inherited native attr
 | <code>labels</code> | <code>{ toggle: string; panel: string; title: string; dismiss: string; close: string }</code> | Yes | Unknown (not documented) |
 | <code>toggleIcon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
 | <code>closeIcon</code> | <code>React.ReactNode</code> | No | Unknown (not documented) |
-| <code>classNames</code> | <code>Partial&lt;Record&lt; &quot;toolbar&quot; &#124; &quot;search&quot; &#124; &quot;toggle&quot; &#124; &quot;toggleLabel&quot; &#124; &quot;scrim&quot; &#124; &quot;controls&quot; &#124; &quot;controlsOpen&quot; &#124; &quot;panelHeader&quot; &#124; &quot;close&quot; &#124; &quot;summary&quot;, string &gt;&gt;</code> | No | Unknown (not documented) |
+| <code>classNames</code> | <code>Partial&lt;Record&lt;&quot;toolbar&quot; &#124; &quot;search&quot; &#124; &quot;toggle&quot; &#124; &quot;toggleLabel&quot; &#124; &quot;scrim&quot; &#124; &quot;controls&quot; &#124; &quot;controlsOpen&quot; &#124; &quot;panelHeader&quot; &#124; &quot;close&quot; &#124; &quot;summary&quot;, string&gt;&gt;</code> | No | Unknown (not documented) |
 
 Inherited attributes are not exhaustively listed. Unknown means no documented @default annotation, not an inferred runtime value.
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

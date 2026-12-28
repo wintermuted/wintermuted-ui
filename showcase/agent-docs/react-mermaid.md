@@ -3,11 +3,11 @@
 # `@wintermuted/ui-react-mermaid`
 
 Optional `MermaidDiagram`, independent of core `ui-react`. Read the packaged
-[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
+[consumer agent guide](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-mermaid/AGENTS.md). React 18.3/19 stays external in both transports.
 These new packages are source contracts until published.
 
 Node.js 24 or newer is required to install, build or server-render with this package. Browser
-requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/docs/supported-platforms.md#upgrading-from-nodejs-22).
+requirements don't change. See [upgrading from Node.js 22](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/docs/supported-platforms.md#upgrading-from-nodejs-22).
 
 Use this component when React owns a diagram: it handles initialization, prop
 updates and cleanup. Use `@wintermuted/ui-mermaid` for non-React targets or
@@ -29,8 +29,13 @@ npm install @wintermuted/ui-react-mermaid @wintermuted/ui-mermaid mermaid@^11 re
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid";
 
 export function BuildPipeline() {
-  return <MermaidDiagram label="Build pipeline" theme="light"
-    source={"flowchart LR\n Source --> Package"} />;
+  return (
+    <MermaidDiagram
+      label="Build pipeline"
+      theme="light"
+      source={"flowchart LR\n Source --> Package"}
+    />
+  );
 }
 ```
 
@@ -47,8 +52,13 @@ npm install @wintermuted/ui-react-mermaid react react-dom
 import { MermaidDiagram } from "@wintermuted/ui-react-mermaid/bundled";
 
 export function BuildPipeline() {
-  return <MermaidDiagram label="Build pipeline" theme="light"
-    source={"flowchart LR\n Source --> Package"} />;
+  return (
+    <MermaidDiagram
+      label="Build pipeline"
+      theme="light"
+      source={"flowchart LR\n Source --> Package"}
+    />
+  );
 }
 ```
 
@@ -85,6 +95,6 @@ without the theme: for the dark theme, the underlying adapter darkens Mermaid's
 edge-label background from `#585858` to `#4b4b4b`. This wrapper doesn't expose
 Mermaid's `themeVariables`, so that default always applies here; use the
 framework-neutral adapter to replace it. See the
-[`@wintermuted/ui-mermaid` themes section](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-mermaid/README.md#security-errors-and-themes).
+[`@wintermuted/ui-mermaid` themes section](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-mermaid/README.md#security-errors-and-themes).
 Do not pack the source workspace; Nx stages compiled ESM/declarations and
 the vendor-inclusive `/bundled` entry. CI exercises both installed transports.

@@ -70,8 +70,10 @@
     <nav class="docs-outline-rail" data-page-outline="" aria-label="On this page"><details class="docs-outline-group" open=""><summary class="docs-outline-label">On this page</summary><div class="docs-outline-panel"><button class="docs-outline-pin" type="button" aria-label="Pin page outline" aria-pressed="false" title="Pin page outline" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M5 17h14v-2l-3-3V5l1-2H7l1 2v7l-3 3z"></path></svg></button><ol class="docs-outline-links"><li style="--docs-outline-depth: 0;"><a class="docs-outline-link" href="#density-presets">Density presets</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#try-a-workspace-density">Try a workspace density</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#scope-not-scale">Scope, not scale</a></li><li style="--docs-outline-depth: 1;"><a class="docs-outline-link" href="#choose-for-the-input-method">Choose for the input method</a></li></ol></div></details></nav><main class="docs-main"><nav class="wm-nav wm-breadcrumbs docs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="./docs.html"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16m0-16C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/></svg><span>Docs</span></a></li><li><a href="./docs.html#foundations"><svg class="docs-breadcrumb-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>Foundations</span></a></li><li><span aria-current="page">Density</span></li></ol></nav>
       <header class="page-header">
         <h1 class="page-title wm-heading" id="density-presets" aria-label="Density presets" data-docs-heading="Density presets"><a class="wm-heading-anchor" href="#density-presets" aria-label="Link to Density presets">#</a>Density presets</h1>
-        <p>Adjust control heights, table cells, menu targets, and spacing within a subtree.
-          Typography, color themes, and surrounding page layout stay unchanged.</p>
+        <p>
+          Adjust control heights, table cells, menu targets, and spacing within a subtree.
+          Typography, color themes, and surrounding page layout stay unchanged.
+        </p>
       </header>
       <h2 id="try-a-workspace-density" aria-label="Try a workspace density" data-docs-heading="Try a workspace density" class="wm-heading"><a class="wm-heading-anchor" href="#try-a-workspace-density" aria-label="Link to Try a workspace density">#</a>Try a workspace density</h2>
       <div class="wm-field">
@@ -82,72 +84,141 @@
           <option value="comfortable">Comfortable: more room for touch</option>
         </select>
       </div>
-      <section id="density-workspace" class="density-demo component-demo" data-density="compact" aria-label="Density workspace">
+      <section
+        id="density-workspace"
+        class="density-demo component-demo"
+        data-density="compact"
+        aria-label="Density workspace"
+      >
         <div class="wm-field">
           <label for="density-project">Project name</label>
-          <input id="density-project" class="wm-input" value="Component library">
-          <span class="wm-field-hint">Editing this value does not change when density changes.</span>
+          <input id="density-project" class="wm-input" value="Component library" />
+          <span class="wm-field-hint"
+            >Editing this value does not change when density changes.</span
+          >
         </div>
         <div class="wm-field">
           <label for="density-status">Project status</label>
-          <select id="density-status" class="wm-select"><option>In review</option><option>Published</option></select>
+          <select id="density-status" class="wm-select">
+            <option>In review</option>
+            <option>Published</option>
+          </select>
         </div>
         <div class="density-actions">
           <button class="wm-btn wm-btn-primary" type="button">Save project</button>
           <button class="wm-btn" type="button" disabled>Unavailable</button>
           <button class="wm-btn wm-btn-sm" type="button">Explicit small size</button>
         </div>
-        <div class="wm-table-responsive" tabindex="0" role="region" aria-label="Scrollable example projects">
+        <div
+          class="wm-table-responsive"
+          tabindex="0"
+          role="region"
+          aria-label="Scrollable example projects"
+        >
           <table class="wm-table">
-            <caption>Example projects</caption>
-            <thead><tr><th scope="col">Project</th><th scope="col">Status</th></tr></thead>
+            <caption>
+              Example projects
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><th scope="row">Component library</th><td>In review</td></tr>
-              <tr><th scope="row">Documentation with a longer descriptive name</th><td>Published</td></tr>
+              <tr>
+                <th scope="row">Component library</th>
+                <td>In review</td>
+              </tr>
+              <tr>
+                <th scope="row">Documentation with a longer descriptive name</th>
+                <td>Published</td>
+              </tr>
             </tbody>
           </table>
         </div>
         <div id="density-menu-example" data-demo="menu">
           <div class="wm-menu">
-            <button class="wm-btn wm-btn-secondary" type="button" aria-haspopup="menu"
-              aria-expanded="false" aria-controls="density-actions">Project actions</button>
-            <ul id="density-actions" class="wm-menu-items" role="menu" aria-label="Project actions" hidden>
-              <li role="none"><button type="button" role="menuitem" tabindex="-1">Duplicate</button></li>
-              <li role="none"><button type="button" role="menuitem" tabindex="-1" aria-disabled="true">Archive (unavailable)</button></li>
-              <li role="none"><a role="menuitem" tabindex="-1" href="./menu.html">Menu documentation</a></li>
+            <button
+              class="wm-btn wm-btn-secondary"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="density-actions"
+            >
+              Project actions
+            </button>
+            <ul
+              id="density-actions"
+              class="wm-menu-items"
+              role="menu"
+              aria-label="Project actions"
+              hidden
+            >
+              <li role="none">
+                <button type="button" role="menuitem" tabindex="-1">Duplicate</button>
+              </li>
+              <li role="none">
+                <button type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+                  Archive (unavailable)
+                </button>
+              </li>
+              <li role="none">
+                <a role="menuitem" tabindex="-1" href="./menu.html">Menu documentation</a>
+              </li>
             </ul>
           </div>
           <output aria-live="polite">No action selected</output>
         </div>
         <div class="density-nested">
-          <div data-density="comfortable"><button class="wm-btn" type="button">Always comfortable</button></div>
-          <div data-density="default"><button class="wm-btn" type="button">Always original spacing</button></div>
+          <div data-density="comfortable">
+            <button class="wm-btn" type="button">Always comfortable</button>
+          </div>
+          <div data-density="default">
+            <button class="wm-btn" type="button">Always original spacing</button>
+          </div>
         </div>
       </section>
       <h2 id="scope-not-scale" aria-label="Scope, not scale" data-docs-heading="Scope, not scale" class="wm-heading"><a class="wm-heading-anchor" href="#scope-not-scale" aria-label="Link to Scope, not scale">#</a>Scope, not scale</h2>
-      <p>Set <code>data-density="compact"</code> or <code>data-density="comfortable"</code> on any container.
-        A nested preset wins; <code>data-density="default"</code> resets to original component fallbacks.
-        The selector above remains outside the scope. Presets work without JavaScript;
-        only this demo's chooser and menu interactions use it.</p>
-      <pre class="code-block" tabindex="0" role="region" aria-label="HTML sample: Scope, not scale"><code class="language-html">&lt;section data-density="compact"&gt;
+      <p>
+        Set <code>data-density="compact"</code> or <code>data-density="comfortable"</code> on any
+        container. A nested preset wins; <code>data-density="default"</code> resets to original
+        component fallbacks. The selector above remains outside the scope. Presets work without
+        JavaScript; only this demo's chooser and menu interactions use it.
+      </p>
+      <pre
+        class="code-block"
+        tabindex="0"
+        role="region"
+        aria-label="HTML sample: Scope, not scale"
+      ><code class="language-html">&lt;section data-density="compact"&gt;
   &lt;input class="wm-input" aria-label="Project name"&gt;
   &lt;button class="wm-btn"&gt;Save project&lt;/button&gt;
   &lt;div data-density="comfortable"&gt;Touch-oriented controls&lt;/div&gt;
   &lt;div data-density="default"&gt;Original spacing&lt;/div&gt;
 &lt;/section&gt;</code></pre>
-      <p>Use <code>gap: var(--wm-density-gap, var(--wm-space-2))</code> to opt application layouts into density.
-        General spacing tokens, fonts, and focus styles are unchanged. Portals need a density attribute
-        at their actual DOM mount point. Unclassed native controls and other components are unchanged.</p>
+      <p>
+        Use <code>gap: var(--wm-density-gap, var(--wm-space-2))</code> to opt application layouts
+        into density. General spacing tokens, fonts, and focus styles are unchanged. Portals need a
+        density attribute at their actual DOM mount point. Unclassed native controls and other
+        components are unchanged.
+      </p>
       <h2 id="choose-for-the-input-method" aria-label="Choose for the input method" data-docs-heading="Choose for the input method" class="wm-heading"><a class="wm-heading-anchor" href="#choose-for-the-input-method" aria-label="Link to Choose for the input method">#</a>Choose for the input method</h2>
-      <p>Compact is for pointer-driven desktop work. Comfortable provides standard controls at least 48px high,
-        and menu/toggle/sort actions at least 44px high, at a 16px root font size.
-        Explicit small, pill, link, and disclosure variants keep their existing sizes; avoid those for touch-only actions.
-        Check target widths, neighboring targets, zoom, keyboard operation, and real devices.
-        These presets are not accessibility certification.</p>
-      <p>Covered components include standard buttons and legacy aliases, Input, Select, FieldGroup,
+      <p>
+        Compact is for pointer-driven desktop work. Comfortable provides standard controls at least
+        48px high, and menu/toggle/sort actions at least 44px high, at a 16px root font size.
+        Explicit small, pill, link, and disclosure variants keep their existing sizes; avoid those
+        for touch-only actions. Check target widths, neighboring targets, zoom, keyboard operation,
+        and real devices. These presets are not accessibility certification.
+      </p>
+      <p>
+        Covered components include standard buttons and legacy aliases, Input, Select, FieldGroup,
         Table and sort controls, Menu, and ToggleGroup.
-        <a href="../storybook/?path=/story/components-table--compact-density">Explore the React density story</a>
-        or see <a href="./menu.html">menu keyboard behavior</a>.</p>
+        <a href="../storybook/?path=/story/components-table--compact-density"
+          >Explore the React density story</a
+        >
+        or see <a href="./menu.html">menu keyboard behavior</a>.
+      </p>
     </main>
     </div><footer class="docs-site-footer" aria-label="Showcase theme settings">
       <div class="docs-footer-control">
@@ -187,7 +258,7 @@
     <span hidden data-runtime-integrations data-icons="true" data-prism="true"></span>
     <script src="./component-demos.js"></script>
     <script>
-      document.getElementById("density-choice").addEventListener("change", event => {
+      document.getElementById("density-choice").addEventListener("change", (event) => {
         document.getElementById("density-workspace").dataset.density = event.target.value;
       });
     </script>

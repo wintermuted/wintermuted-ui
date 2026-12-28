@@ -2,7 +2,7 @@
 
 # Pagination
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -43,12 +43,20 @@ import { Pagination } from "@wintermuted/ui-react";
 /** Shows pagination through 20 pages, starting on page 6, and the selected page. */
 export default function PaginationExample() {
   const [currentPage, setCurrentPage] = useState(6);
-  return <>
-    <p role="status">Selected page: {currentPage}</p>
-    <Pagination currentPage={currentPage} totalPages={20} onPageChange={setCurrentPage}
-      label="Example document pages" previousLabel="Previous page" nextLabel="Next page"
-      pageLabel={(page, current) => `Page ${page}${current ? ", current page" : ""}`} />
-  </>;
+  return (
+    <>
+      <p role="status">Selected page: {currentPage}</p>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={20}
+        onPageChange={setCurrentPage}
+        label="Example document pages"
+        previousLabel="Previous page"
+        nextLabel="Next page"
+        pageLabel={(page, current) => `Page ${page}${current ? ", current page" : ""}`}
+      />
+    </>
+  );
 }
 ```
 
@@ -79,9 +87,9 @@ Inherited/delegated types: `Omit<React.HTMLAttributes<HTMLElement>, "children" |
 
 [Inherited React DOM props](https://react.dev/reference/react-dom/components/common) | [Native HTML element APIs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

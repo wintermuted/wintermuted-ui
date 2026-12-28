@@ -2,7 +2,7 @@
 
 # PageHeader
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -44,21 +44,35 @@ import { Breadcrumbs, ListGroup, ListItem, Nav, PageHeader } from "@wintermuted/
  * Shows the navigation components: breadcrumbs, a page header, a navigation landmark and a list
  * group. The page header's title takes `headingLevel`, so it fits under the heading it's shown in.
  */
-export default function NavigationExample({ headingLevel = 2 }: {
+export default function NavigationExample({
+  headingLevel = 2,
+}: {
   /** The page header title's heading level, one below the heading the example sits under. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }) {
-  return <>
-    <Breadcrumbs label="Reference trail" items={[
-      { id: "home", label: "Documentation", href: "./index.html" },
-      { id: "current", label: "Navigation example" },
-    ]} />
-    <PageHeader headingLevel={headingLevel} title="Project documentation" description="Application routing remains caller-owned." />
-    <Nav aria-label="Example navigation">
-      <a href="./cards.html">Cards</a> <a href="./forms.html">Forms</a>
-    </Nav>
-    <ListGroup><ListItem>Brief</ListItem><ListItem>Delivery checklist</ListItem></ListGroup>
-  </>;
+  return (
+    <>
+      <Breadcrumbs
+        label="Reference trail"
+        items={[
+          { id: "home", label: "Documentation", href: "./index.html" },
+          { id: "current", label: "Navigation example" },
+        ]}
+      />
+      <PageHeader
+        headingLevel={headingLevel}
+        title="Project documentation"
+        description="Application routing remains caller-owned."
+      />
+      <Nav aria-label="Example navigation">
+        <a href="./cards.html">Cards</a> <a href="./forms.html">Forms</a>
+      </Nav>
+      <ListGroup>
+        <ListItem>Brief</ListItem>
+        <ListItem>Delivery checklist</ListItem>
+      </ListGroup>
+    </>
+  );
 }
 ```
 
@@ -84,9 +98,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react/README.md)
 
 ## Styling hooks and states
 

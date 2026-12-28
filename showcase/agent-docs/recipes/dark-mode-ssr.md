@@ -24,13 +24,17 @@ import { storageKey } from "./theme-config";
 export function App() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  return <main>
-    <h1>Document library</h1>
-    {mounted ? <ThemeProvider storageKey={storageKey}>
-      <ThemeSelect label="Appearance" />
-    </ThemeProvider> : null}
-    <p>Theme styling is available before these controls mount.</p>
-  </main>;
+  return (
+    <main>
+      <h1>Document library</h1>
+      {mounted ? (
+        <ThemeProvider storageKey={storageKey}>
+          <ThemeSelect label="Appearance" />
+        </ThemeProvider>
+      ) : null}
+      <p>Theme styling is available before these controls mount.</p>
+    </main>
+  );
 }
 ```
 
@@ -42,23 +46,34 @@ import { getThemeScript } from "@wintermuted/ui-react/theme";
 import { App } from "./App";
 import { storageKey } from "./theme-config";
 
-export function renderDocument({ nonce, cssHref, clientSrc }: {
-  nonce: string; cssHref: string; clientSrc: string;
+export function renderDocument({
+  nonce,
+  cssHref,
+  clientSrc,
+}: {
+  nonce: string;
+  cssHref: string;
+  clientSrc: string;
 }) {
   const appMarkup = renderToString(<App />);
-  return "<!doctype html>" + renderToStaticMarkup(<html lang="en">
-    <head>
-      <meta charSet="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>Document library</title>
-      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
-      <link rel="stylesheet" href={cssHref} />
-    </head>
-    <body>
-      <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
-      <script type="module" nonce={nonce} src={clientSrc} />
-    </body>
-  </html>);
+  return (
+    "<!doctype html>" +
+    renderToStaticMarkup(
+      <html lang="en">
+        <head>
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <title>Document library</title>
+          <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(storageKey) }} />
+          <link rel="stylesheet" href={cssHref} />
+        </head>
+        <body>
+          <div id="root" dangerouslySetInnerHTML={{ __html: appMarkup }} />
+          <script type="module" nonce={nonce} src={clientSrc} />
+        </body>
+      </html>,
+    )
+  );
 }
 ```
 

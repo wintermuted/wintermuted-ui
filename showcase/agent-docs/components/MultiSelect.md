@@ -2,7 +2,7 @@
 
 # MultiSelect
 
-Documentation: source. Source revision: `a2440126fde158de911197a345e3e92b175951ff` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -50,12 +50,18 @@ const options = [
 /** Shows a labeled multi-select of teams and the number of teams selected. */
 export default function MultiSelectExample() {
   const [selected, setSelected] = useState<readonly (typeof options)[number][]>([]);
-  return <div>
-    <label htmlFor="reference-teams">Teams</label>
-    <MultiSelect inputId="reference-teams" options={options} value={selected}
-      onChange={value => setSelected(value)} />
-    <p role="status">Selected teams: {selected.length}</p>
-  </div>;
+  return (
+    <div>
+      <label htmlFor="reference-teams">Teams</label>
+      <MultiSelect
+        inputId="reference-teams"
+        options={options}
+        value={selected}
+        onChange={(value) => setSelected(value)}
+      />
+      <p role="status">Selected teams: {selected.length}</p>
+    </div>
+  );
 }
 ```
 
@@ -98,9 +104,9 @@ Inherited/delegated types: `react-select Props<Option, IsMulti, Group>`.
 
 [Delegated react-select Props, generics and callbacks](https://react-select.com/props) | [Vendor TypeScript contract (match installed version)](https://react-select.com/typescript)
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-select/src/components/MultiSelect.tsx)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-select/src/components/MultiSelect.tsx)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/ui-react-select/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/ui-react-select/README.md)
 
 ## Styling hooks and states
 

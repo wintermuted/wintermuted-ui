@@ -9,7 +9,15 @@ Save this as `DocumentFilters.tsx` and pass the current document records. Search
 ```tsx
 import "@wintermuted/ui-theme/index.css";
 import { useState } from "react";
-import { Button, FacetFilter, FieldGroup, FilterPanel, Input, ListGroup, ListItem } from "@wintermuted/ui-react";
+import {
+  Button,
+  FacetFilter,
+  FieldGroup,
+  FilterPanel,
+  Input,
+  ListGroup,
+  ListItem,
+} from "@wintermuted/ui-react";
 
 /** The category a document belongs to. */
 type Category = "guide" | "reference";
@@ -31,43 +39,85 @@ const categories: readonly { value: Category; label: string }[] = [
 export function DocumentFilters({ documents }: { documents: readonly DocumentRecord[] }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Category[]>([]);
-  const searchResults = documents.filter(record =>
-    record.title.toLowerCase().includes(query.trim().toLowerCase()));
-  const options = categories.map(category => {
-    const count = searchResults.filter(record => record.category === category.value).length;
+  const searchResults = documents.filter((record) =>
+    record.title.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const options = categories.map((category) => {
+    const count = searchResults.filter((record) => record.category === category.value).length;
     return { ...category, count, disabled: count === 0 && !selected.includes(category.value) };
   });
-  const results = searchResults.filter(record =>
-    selected.length === 0 || selected.includes(record.category));
+  const results = searchResults.filter(
+    (record) => selected.length === 0 || selected.includes(record.category),
+  );
 
-  return <section aria-label="Document library">
-    <FilterPanel
-      labels={{ toggle: "Show filters", panel: "Document filters", title: "Filter documents",
-        dismiss: "Dismiss filters", close: "Close filters" }}
-      search={<FieldGroup label="Search documents">
-        <Input type="search" value={query} onChange={event => setQuery(event.target.value)} />
-      </FieldGroup>}
-      summary={<p role="status">{results.length} {results.length === 1 ? "document" : "documents"} found</p>}>
-      <FacetFilter<Category> label="Category" options={options} selected={selected}
-        onChange={setSelected} available={documents.length > 0} emptyLabel="No categories available."
-        reset={{ label: "All categories", count: searchResults.length,
-          selected: selected.length === 0, onSelect: () => setSelected([]) }}
-        moreLabel="Show more categories" fewerLabel="Show fewer categories" />
-    </FilterPanel>
-    {results.length ? <ListGroup>{results.map(record =>
-      <ListItem key={record.id}>{record.title}</ListItem>)}</ListGroup> : <p>No matching documents.</p>}
-    <Button variant="secondary" disabled={!query && selected.length === 0}
-      onClick={() => { setQuery(""); setSelected([]); }}>Clear search and filters</Button>
-  </section>;
+  return (
+    <section aria-label="Document library">
+      <FilterPanel
+        labels={{
+          toggle: "Show filters",
+          panel: "Document filters",
+          title: "Filter documents",
+          dismiss: "Dismiss filters",
+          close: "Close filters",
+        }}
+        search={
+          <FieldGroup label="Search documents">
+            <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </FieldGroup>
+        }
+        summary={
+          <p role="status">
+            {results.length} {results.length === 1 ? "document" : "documents"} found
+          </p>
+        }
+      >
+        <FacetFilter<Category>
+          label="Category"
+          options={options}
+          selected={selected}
+          onChange={setSelected}
+          available={documents.length > 0}
+          emptyLabel="No categories available."
+          reset={{
+            label: "All categories",
+            count: searchResults.length,
+            selected: selected.length === 0,
+            onSelect: () => setSelected([]),
+          }}
+          moreLabel="Show more categories"
+          fewerLabel="Show fewer categories"
+        />
+      </FilterPanel>
+      {results.length ? (
+        <ListGroup>
+          {results.map((record) => (
+            <ListItem key={record.id}>{record.title}</ListItem>
+          ))}
+        </ListGroup>
+      ) : (
+        <p>No matching documents.</p>
+      )}
+      <Button
+        variant="secondary"
+        disabled={!query && selected.length === 0}
+        onClick={() => {
+          setQuery("");
+          setSelected([]);
+        }}
+      >
+        Clear search and filters
+      </Button>
+    </section>
+  );
 }
 ```
 
 The aggregate stylesheet includes FilterPanel and facet styles. FilterPanel is inline above 48rem and a non-modal disclosure below it; controls stay mounted, so closing does not reset the application's filters. It supplies dismissal/focus-return behavior, not fetching, a focus trap, or scroll locking. Use `Dialog` if modality is required. Keep popup-containing controls out of clipping overflow containers.
 
-The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
-and [table source](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
+The [runnable list source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/DocumentFilters.tsx)
+and [table source](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/InvoiceTable.tsx) match
 the documented snippets (apart from the entry's explicit CSS import).
-The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/a2440126fde158de911197a345e3e92b175951ff/packages/showcase/src/examples/recipes/sample-data.ts)
+The [sample records](https://github.com/wintermuted/wintermuted-ui/blob/de8a5a24ae476946789d2fd8b5d0aabd41c5d0c1/packages/showcase/src/examples/recipes/sample-data.ts)
 include duplicate customer names and numeric totals to make tie-breaking observable.
 Lists render native list semantics through `ListGroup`/`ListItem`, announce counts,
 and include a clear-all action and no-results state. Filtering remains synchronous
