@@ -153,7 +153,7 @@ test("missing showcase and empty Storybook indexes do not replace production", (
   );
 });
 
-test("the Pages root lands on the showcase and previews like its homepage at both deployment depths", (t) => {
+test("the Pages root links to the showcase without redirecting and previews like its homepage at both deployment depths", (t) => {
   const options = fixture(t);
   const tags = (document) =>
     [
@@ -183,10 +183,13 @@ test("the Pages root lands on the showcase and previews like its homepage at bot
     const { document } = dom.window;
     assert.deepEqual(tags(document), expected);
     assert.equal(
-      document.querySelector('meta[http-equiv="refresh"]').getAttribute("content"),
-      "0; url=./showcase/",
+      document.querySelector("meta[http-equiv]"),
+      null,
+      "The Pages root must not redirect with a meta refresh",
     );
+    assert.equal(document.querySelector("script"), null, "The Pages root must not run scripts");
     assert.equal(document.querySelector("main a").getAttribute("href"), "./showcase/");
+    assert.equal(document.querySelector("main a").textContent, "Open the Wintermuted UI showcase");
     assert.ok(existsSync(resolve(target, "showcase/index.html")));
     assert.equal(document.querySelector("h1").textContent, "Wintermuted UI");
     assert.equal(document.querySelector("main p").textContent, home.description);
