@@ -63,6 +63,38 @@ const box = (locator) =>
     return { left, right };
   });
 
+// A swatch's title is its hex code, which is never translated and, in an attribute, can't be marked
+// translate="no". So a title that holds only a hex code, isolated or not, may stay unlocalized (#291).
+const hexCode = /^\u2068?#[\da-f]{6}\u2069?$/i;
+
+// Opens the color picker, so the page check sees its swatches and fields (#291).
+async function openColorPicker(page) {
+  await page.locator(".wm-color-picker-trigger").evaluate((node) => node.click());
+  await page.locator(".wm-color-swatch").first().waitFor();
+}
+
+// The page check doesn't look at a field's value, which the browser draws as plain text in the field's
+// direction, so this draws it the same way and returns its characters from left to right.
+const drawnValue = (locator) =>
+  locator.evaluate((field) => {
+    const probe = document.createElement("div");
+    probe.dir = getComputedStyle(field).direction;
+    probe.style.cssText = `position: fixed; white-space: pre; visibility: hidden; font: ${getComputedStyle(field).font}`;
+    probe.textContent = field.value;
+    document.body.append(probe);
+    const chars = [...field.value].map((char, at) => {
+      const range = document.createRange();
+      range.setStart(probe.firstChild, at);
+      range.setEnd(probe.firstChild, at + 1);
+      return { char, left: range.getBoundingClientRect().left };
+    });
+    probe.remove();
+    return chars
+      .sort((a, b) => a.left - b.left)
+      .map(({ char }) => char)
+      .join("");
+  });
+
 // Values read left to right in a right-to-left page, as they do on their own, so each one's first
 // character is at its left: code (#256) and numbers (#283). Code is translate="no" and numbers have no
 // letters, so the page check skips both and nothing else checks their order.
@@ -334,33 +366,48 @@ test(
 
       // The wintermuted i18n standard's page check: no unlocalized text, the right lang and dir, and
       // no sideways scrolling. LanguageSelector marks its endonyms translate="no", which the check skips.
+      // The color picker is open, so the check covers its panel too.
       for (const locale of ["en-XA", "en-Arab"]) {
         for (const width of [1280, 320]) {
           await page.setViewportSize({ width, height: 900 });
           await expectPseudoLocalized(page, base, {
             locale,
-            ready: (ready) => ready.locator(".wm-toast").waitFor(),
+            allow: [hexCode],
+            ready: async (ready) => {
+              await ready.locator(".wm-toast").waitFor();
+              await openColorPicker(ready);
+            },
           });
         }
       }
 
       // In en-Arab the page check also fails a value drawn in a different order from how it reads on its
-      // own, and a main-content container that scrolls sideways or cuts content off. The toast and the
-      // dialog title hold values, so check with the dialog open. With ?bare the values aren't isolated, and
-      // the check must report both, or it isn't comparing the values the components draw (#289).
+      // own, and a main-content container that scrolls sideways or cuts content off. The toast, the
+      // dialog title and the color picker's swatch titles hold values, so check with the dialog and the
+      // picker open. With ?bare the fixture's values aren't isolated, and the check must report both, or
+      // it isn't comparing the values the components draw (#289). The picker isolates its own (#291).
       for (const width of [1280, 320]) {
         await page.setViewportSize({ width, height: 900 });
         for (const bare of [false, true]) {
           await page.goto(`${base}?lng=en-Arab${bare ? "&bare" : ""}`);
           await page.locator(".wm-toast").waitFor();
+          await openColorPicker(page);
           await page.locator("[data-open-dialog]").evaluate((node) => node.click());
           await page.locator("dialog.wm-dialog").waitFor();
-          const problems = await findPseudoLocaleProblems(page, { locale: "en-Arab" });
+          const problems = await findPseudoLocaleProblems(page, {
+            locale: "en-Arab",
+            allow: [hexCode],
+          });
           const moved = bare ? ["#design-team", "~/plans/q3.md"] : [];
           assert.deepEqual(
             problems.map((problem) => /moves "([^"]+)"/.exec(problem)?.[1] ?? problem).sort(),
             moved,
             `en-Arab ${width}px${bare ? " without isolation" : ""} page check`,
+          );
+          assert.equal(
+            await drawnValue(page.locator(".wm-color-hex-input")),
+            "#f97316",
+            `en-Arab ${width}px hex field reads left to right`,
           );
         }
       }

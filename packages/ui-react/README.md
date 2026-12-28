@@ -946,7 +946,9 @@ The contract is recorded in [ADR 0019](https://github.com/wintermuted/wintermute
 - **Direction:** set `dir` on `<html>` or a container. Components inherit it;
   see [Direction and contrast](#direction-and-contrast). Directional icons that
   the theme draws mirror, and so does the `ActionDisclosure` indicator; other
-  icons you supply are not mirrored for you.
+  icons you supply are not mirrored for you. `ColorPicker` keeps hex codes such
+  as `#f97316` left to right: it wraps each swatch's `title` in U+2068 and
+  U+2069, and its hex field is `dir="ltr"`.
 - **Developer errors:** messages thrown for invalid props, such as `RangeError`,
   are English diagnostics for developers and are not translated.
 
