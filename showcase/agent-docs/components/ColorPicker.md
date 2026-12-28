@@ -2,7 +2,7 @@
 
 # ColorPicker
 
-Documentation: source. Source revision: `cf7c6fd63b1e8b103515918f069976e387c4ba30` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
+Documentation: source. Source revision: `19d19b8b74f6b96c76b1dc51447bbd9e42492fd0` (modified working tree; source links identify the base commit). Manifest versions alone do not prove npm publication.
 
 ## Selection intent
 
@@ -117,9 +117,9 @@ Inherited attributes are not exhaustively listed. Unknown means no documented @d
 
 Inherited/delegated types: None.
 
-[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/cf7c6fd63b1e8b103515918f069976e387c4ba30/packages/ui-react/src/interfaces.ts)
+[Canonical prop declarations](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-react/src/interfaces.ts)
 
-[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/cf7c6fd63b1e8b103515918f069976e387c4ba30/packages/ui-react/README.md)
+[Installed-package integration contract](https://github.com/wintermuted/wintermuted-ui/blob/19d19b8b74f6b96c76b1dc51447bbd9e42492fd0/packages/ui-react/README.md)
 
 ## Styling hooks and states
 
