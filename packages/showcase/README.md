@@ -738,9 +738,13 @@ not by an assumed shared public-package version.
 The runtime resolves production, `previews/pr-N/`, and
 `releases/showcase-X.Y.Z/` beneath the same deployment prefix. Selection checks
 the current HTML filename in the destination and navigates in the same tab,
-retaining ordinary fragments. A missing page offers an explicit destination-home
-link rather than silently opening a different version or page. Query parameters
-and playground preset fragments are not transferred across versions.
+retaining ordinary fragments. When the host redirects that page, as the Worker
+redirects `cards.html` to `cards` and `index.html` to its directory, selection
+opens the final address only if it stays on the same origin within the
+destination version. A missing page, or any other redirect, offers an explicit
+destination-home link rather than silently opening a different version or page.
+Query parameters and playground preset fragments are not transferred across
+versions.
 Network/index/identity errors are visible with a retry; an empty index does not
 invent historical releases. Normal navigation remains usable without JavaScript.
 

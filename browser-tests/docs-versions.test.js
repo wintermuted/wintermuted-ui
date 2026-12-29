@@ -10,9 +10,29 @@ test(
   "documentation navigation uses sealed snapshots, retains pages and recovers from missing pages and offline indexes",
   { timeout: 90000 },
   async () => {
+    let releasePage = "";
     const server = await createServer({
       configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
       server: { host: "127.0.0.1", port: 0, open: false },
+      plugins: [
+        {
+          // Like the Cloudflare Worker's asset handling, which sends page.html to page. It runs on
+          // the server because routes don't see requests that follow a redirect fulfilled by a route.
+          name: "redirect-archived-html",
+          configureServer(dev) {
+            dev.middlewares.use((request, response, next) => {
+              const path = request.url.split("?")[0];
+              if (path === "/releases/showcase-1.0.0/showcase/cards.html") {
+                response.writeHead(307, { location: "/releases/showcase-1.0.0/showcase/cards" });
+                return response.end();
+              }
+              if (path !== "/releases/showcase-1.0.0/showcase/cards") return next();
+              response.writeHead(200, { "content-type": "text/html" });
+              response.end(releasePage);
+            });
+          },
+        },
+      ],
     });
     let browser;
     try {
@@ -21,6 +41,7 @@ test(
         base = `${origin}/showcase/`;
       const archived = `${origin}/releases/showcase-1.0.0/showcase/`;
       const html = await (await fetch(`${base}cards.html`)).text();
+      releasePage = html;
       const source = await (await fetch(`${base}agent-docs/documentation.json`)).json();
       const release = {
         ...source,
@@ -53,13 +74,16 @@ test(
         route.fulfill({ body: "", contentType: "text/plain" }),
       );
       let offline = false,
-        missing = false;
+        missing = false,
+        redirecting = false;
       await context.route("**/releases/index.json", (route) =>
         route.fulfill(offline ? { status: 503, body: "Offline" } : { json: index }),
       );
       await context.route("**/releases/showcase-1.0.0/showcase/**", (route) => {
-        if (route.request().url().endsWith("documentation.json"))
-          return route.fulfill({ json: release });
+        const url = route.request().url();
+        if (url.endsWith("documentation.json")) return route.fulfill({ json: release });
+        if (redirecting && /\/cards(?:\.html)?$/.test(new URL(url).pathname))
+          return route.continue();
         return route.fulfill({ status: missing ? 404 : 200, contentType: "text/html", body: html });
       });
       const page = await context.newPage(),
@@ -122,6 +146,17 @@ test(
       await detailsControl.click();
       await page.getByText("Source docs (not a release)", { exact: true }).waitFor();
       await page.keyboard.press("Escape");
+
+      redirecting = true;
+      await select.selectOption(archived);
+      await page.waitForURL(`${archived}cards#example`);
+      redirecting = false;
+      await page.goto(`${base}cards.html#example`);
+      await page.waitForFunction(
+        () =>
+          document.getElementById("docs-version-status").textContent ===
+          "Documentation versions ready.",
+      );
 
       missing = true;
       await select.selectOption(archived);

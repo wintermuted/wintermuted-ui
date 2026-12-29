@@ -115,7 +115,9 @@ export async function initializeVersions(
     choices = [];
   async function request(url, json = true) {
     const response = await fetcher(url.href ?? url, {
-      redirect: "error",
+      // Pages are checked after the host's redirects, such as a 307 from page.html to page;
+      // the change handler then keeps only a final address inside the chosen version.
+      redirect: json ? "error" : "follow",
       signal: AbortSignal.timeout(10000),
       headers: { Accept: json ? "application/json" : "text/html" },
     });
@@ -204,10 +206,15 @@ export async function initializeVersions(
     const page = new URL(window.location.href).pathname.split("/").pop() || "index.html";
     const destination = new URL(page, choice.url);
     try {
-      await request(destination, false);
+      const response = await request(destination, false);
+      const arrived = new URL(response.url || destination.href);
+      const root = new URL(choice.url);
+      if (arrived.origin !== root.origin || !arrived.pathname.startsWith(root.pathname)) {
+        throw new Error(`The page redirected outside ${choice.label}.`);
+      }
       // Presets are tied to the originating theme; do not silently import one into another version.
-      if (!window.location.hash.startsWith("#preset=")) destination.hash = window.location.hash;
-      navigate(destination.href);
+      arrived.hash = window.location.hash.startsWith("#preset=") ? "" : window.location.hash;
+      navigate(arrived.href);
     } catch (failure) {
       fallback.href = new URL("index.html", choice.url).href;
       fallback.textContent = `Open ${choice.label} documentation home`;
