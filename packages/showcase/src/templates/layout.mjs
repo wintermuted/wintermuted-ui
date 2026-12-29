@@ -220,7 +220,7 @@ export function renderPagesRoot(site) {
     <title>${escapeHtml(pageTitle(site, home))}</title>
     ${renderLinkPreview(site, home)}
     <link rel="icon" type="image/png" sizes="32x32" href="./showcase/logo.png" />
-    <style>body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }</style>
+    <style>${rootPageStyle}</style>
   </head>
   <body>
     <main>
@@ -233,6 +233,38 @@ export function renderPagesRoot(site) {
 </html>
 `;
 }
+
+// The deployment's 404 page. Hosts serve it for an unknown path at any depth, so its links are
+// root-absolute: under the deployment root's path, or at the domain root without a site URL.
+export function renderNotFound(site) {
+  validateSite(site);
+  const root = escapeHtml(site.url ? new URL("../", site.url).pathname : "/");
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Page not found | ${escapeHtml(site.brand)}</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="${root}showcase/logo.png" />
+    <style>${rootPageStyle}</style>
+  </head>
+  <body>
+    <main>
+      <img src="${root}showcase/wintermuted-ui.svg" alt="" width="64" height="64" />
+      <h1>Page not found</h1>
+      <p>There's no page at this address.</p>
+      <p><a href="${root}showcase/">Open the ${escapeHtml(site.brand)} showcase</a></p>
+    </main>
+  </body>
+</html>
+`;
+}
+
+// The page's canvas is painted, not left transparent, so axe measures text against the dark canvas
+// that `color-scheme` draws, instead of assuming white.
+const rootPageStyle =
+  ":root { background: Canvas; color: CanvasText; } body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }";
 
 function renderHead(site, page, profile) {
   return [

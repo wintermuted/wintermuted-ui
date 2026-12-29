@@ -984,10 +984,13 @@ src/
   styles/
   examples/
 public/
+site-root/
 vite.config.mjs
 ```
 
 Vite uses `src` as its source root and the package's existing `public` folder for copied assets. Development requests such as `/showcase/cards.html` map to their registered nested source, and requests to the source URL redirect to the canonical public URL. Production HTML is emitted with the same flat public filenames and relative asset URLs as before; moving a source folder does not change navigation or release URLs.
+
+`site-root/` holds files for the root of the deployed site, outside `showcase/`: the Cloudflare Worker's `_headers` and `.assetsignore`. The build doesn't copy them, so release archives keep only `showcase/`. `scripts/stage-pages.mjs` copies them when it stages the site, as the [repository guide](../../docs/repository-guide.md#cloudflare-worker-configuration) describes.
 
 ### Adding a page
 

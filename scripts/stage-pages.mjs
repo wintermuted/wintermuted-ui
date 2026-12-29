@@ -12,7 +12,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { site } from "../packages/showcase/src/site.config.mjs";
-import { renderPagesRoot } from "../packages/showcase/src/templates/layout.mjs";
+import { renderNotFound, renderPagesRoot } from "../packages/showcase/src/templates/layout.mjs";
 
 export function checkStorybook(directory) {
   for (const page of ["index.html", "iframe.html"]) {
@@ -41,12 +41,19 @@ export function checkStorybook(directory) {
   assert.ok(Object.keys(index.entries).length > 0, "Storybook has no published stories or docs");
 }
 
+// Files copied unchanged to the root of every staged site: the Cloudflare Worker's `_headers` and
+// `.assetsignore`, which Wrangler reads only at the root of its assets directory.
+export const siteRootDir = fileURLToPath(
+  new URL("../packages/showcase/site-root/", import.meta.url),
+);
+
 export function stagePages({
   showcaseDir,
   storybookDir,
   pagesDir,
   previewNumber,
   siteConfig = site,
+  siteRoot = siteRootDir,
 }) {
   assert.ok(
     previewNumber === undefined || /^[1-9]\d*$/.test(String(previewNumber)),
@@ -66,10 +73,12 @@ export function stagePages({
     }
   }
   mkdirSync(target, { recursive: true });
+  cpSync(siteRoot, target, { recursive: true });
   cpSync(showcaseDir, target, { recursive: true });
   cpSync(storybookDir, resolve(target, "storybook"), { recursive: true });
   // Generated here, not in the showcase build, so sealed release archives keep only `.nojekyll` and `showcase/`.
   writeFileSync(resolve(target, "index.html"), renderPagesRoot(siteConfig));
+  writeFileSync(resolve(target, "404.html"), renderNotFound(siteConfig));
   writeFileSync(resolve(pagesDir, ".nojekyll"), "");
 }
 
