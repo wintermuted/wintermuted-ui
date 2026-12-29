@@ -1107,7 +1107,7 @@ test("docs navigation, the homepage and React introduction link to the sibling S
       assert.match(link.closest("section").textContent, /editable prop controls/);
       assert.match(
         link.closest("section").textContent,
-        /Game of Life, Icon Builder, and Overworld/,
+        /Game of Life, Icon Builder, and Go\s+By\s+Transit/,
       );
     }
     if (page.file === "index.html") {
