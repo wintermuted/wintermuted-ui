@@ -153,28 +153,34 @@ The graph supports cache invalidation, task ordering, and independent release de
 
 The showcase uses both workspaces locally. Categorized HTML sources live under `packages/showcase/src/pages`, shared layouts and the Vite plugin under `src/templates`, CSS under `src/styles`, and the React example entry under `src/examples`. `src/site.config.mjs` is the single page/navigation registry: each page maps a nested `source` to a stable public `file`. Vite derives build inputs from that registry and recursively validates that every HTML source is registered, rather than maintaining a separate entry list.
 
-| Surface     | Location                                                           |
-| ----------- | ------------------------------------------------------------------ |
-| Development | `http://localhost:4174/showcase/`                                  |
-| Built HTML  | `dist/packages/showcase/showcase`                                  |
-| Production  | `https://wintermuted.github.io/wintermuted-ui/showcase/`           |
-| PR preview  | `/wintermuted-ui/previews/pr-<number>/showcase/` on the Pages host |
+| Surface     | Location                                                                     |
+| ----------- | ---------------------------------------------------------------------------- |
+| Development | `http://localhost:4174/showcase/`                                            |
+| Built HTML  | `dist/packages/showcase/showcase`                                            |
+| Production  | `showcase/` at `https://wintermuted-ui.jnyeholt.io/`                         |
+| PR preview  | `showcase/` at `https://pr-<number>-wintermuted-ui.wintermuted.workers.dev/` |
 
-Development uses `/showcase/`; the site plugin maps flat public page requests to nested sources and preserves canonical hot-reload URLs. Production emits the same flat HTML filenames with relative asset URLs so the same output works under nested previews. Source asset URLs resolve from Vite's `src` root, not each page's category folder. The shared classic script is `packages/showcase/public/showcase.js`. Preserve its runtime assets, including the logo, as well as page-local scripts and styles.
+Development uses `/showcase/`; the site plugin maps flat public page requests to nested sources and preserves canonical hot-reload URLs. Production emits the same flat HTML filenames with relative asset URLs so the same output works at any depth. Source asset URLs resolve from Vite's `src` root, not each page's category folder. The shared classic script is `packages/showcase/public/showcase.js`. Preserve its runtime assets, including the logo, as well as page-local scripts and styles.
 
-Neither build assumes a host or base path. Their relative links work at a domain root or under any path. The only absolute URLs that describe this site, the showcase homepage's canonical and `og:url` tags and the About page's badges, come from the `SITE_URL` deploy setting, the deployment root. The Pages workflow sets it from `actions/configure-pages`' `base_url` and Auto Release from the Pages API's `html_url`, so the deployment keeps the URL Pages reports, including a custom domain. Builds without it omit those tags. The other apps' URLs, for the showcase's project links and Storybook composition, are set once in `packages/showcase/src/apps.json`.
+Neither build assumes a host or base path. Their relative links work at a domain root or under any path. The only absolute URLs that describe this site, the showcase homepage's canonical and `og:url` tags and the About page's badges, come from the `SITE_URL` deploy setting, the deployment root. The documentation deploy and Auto Release set it to the Worker's address, `https://wintermuted-ui.jnyeholt.io/`, for every build, previews included. The deploy sets it for the whole job, because the Storybook build rebuilds the showcase. Builds without it omit those tags. The other apps' URLs, for the showcase's project links and Storybook composition, are set once in `packages/showcase/src/apps.json`.
 
 The private package is release-managed by Nx, starting at `0.1.0`, with independent changelogs and `showcase@X.Y.Z` tags. Its own releasable changes and declared dependency updates trigger releases. Each GitHub release includes a static archive containing `.nojekyll` and the `showcase/` directory, not an npm package. External framework distribution is deferred; internal templates share document metadata, assets, header, sidebar, and shell while preserving plain HTML content and presentation.
 
 `scripts/check-showcase.mjs` checks that all source HTML pages exist in the build and that referenced local assets resolve without root-relative URLs.
 
-The private `packages/storybook` workspace complements the showcase with interactive React documentation. It builds to `dist/packages/storybook` and uses relative Vite assets, including under query-based story/Docs deep links. Production is served at `/wintermuted-ui/storybook/` and PR previews at `/wintermuted-ui/previews/pr-<number>/storybook/`. Storybook is excluded from Nx Release and npm publishing.
+The private `packages/storybook` workspace complements the showcase with interactive React documentation. It builds to `dist/packages/storybook` and uses relative Vite assets, including under query-based story/Docs deep links. Production and each PR preview serve it at `storybook/`, beside `showcase/`. Storybook is excluded from Nx Release and npm publishing.
 
-The documentation Pages workflow builds both sites and runs `scripts/stage-pages.mjs` to check Storybook entry-point assets and assemble one shared tree. Production replacement preserves `.git`, `previews/`, and immutable `releases/`; a PR replaces only `previews/pr-<number>/`, containing both `showcase/` and `storybook/`. Staging also writes the deployment root's `index.html`. It links visitors to `showcase/` without redirecting them, since an instant meta refresh is a pattern phishing pages use, and has the showcase homepage's title, description, canonical URL and link-preview tags, so a shared root link previews like the homepage. It is generated during staging, not in the showcase build, so release archives keep only `.nojekyll` and `showcase/`. Preview comments link to both sites only after Pages succeeds. The cleanup workflow deletes the closed PR's whole tree and republishes the remaining artifact so removal takes effect on the live site. It republishes even when that directory is already absent, making retries reconcile live Pages after a successful branch update but failed publication. The deployment job and the cleanup workflow share the `pages` concurrency group with `queue: max` to retain up to 100 pending runs instead of replacing an earlier cleanup. The deployment job holds it from staging through publication. The deployment workflow's own group cancels only a pull request's older runs.
+The documentation deploy workflow builds both sites and runs `scripts/stage-pages.mjs` to check Storybook entry-point assets and assemble one tree in a fresh `dist/site/`. `scripts/stage-release-docs.mjs` adds the immutable `releases/` from the `release-docs` branch. Staging also writes the deployment root's `index.html`. It links visitors to `showcase/` without redirecting them, since an instant meta refresh is a pattern phishing pages use, and has the showcase homepage's title, description, canonical URL and link-preview tags, so a shared root link previews like the homepage. It is generated during staging, not in the showcase build, so release archives keep only `.nojekyll` and `showcase/`. The `cloudflare` job deploys `main`'s site to the Worker, and `cloudflare-preview.yml` publishes a pull request's as a Worker Preview; see [Documentation deployments](repository-guide.md#documentation-deployments). The deployment workflow's own group cancels only a pull request's older runs.
 
-Agent documentation records independent package versions and the actual source commit. Production and PR previews remain source documentation. Release sealing verifies all three prepared public artifacts against downloadable npm content before adding release identity/checksums to the existing showcase archive. Pages imports sealed archives at `releases/showcase-X.Y.Z/showcase/`, with a discoverable Markdown/JSON combination index. Imports verify the tag's commit and reject mutations; unsealed historical archives are omitted. A successful Auto Release `workflow_run` refreshes Pages even though release commits skip CI and workflow-token release events do not trigger workflows. No historical documentation is synthesized, and Storybook itself is not archived.
+Agent documentation records independent package versions and the actual source commit. Production and PR previews remain source documentation. Release sealing verifies all three prepared public artifacts against downloadable npm content before adding release identity/checksums to the existing showcase archive. Production deploys import sealed archives into the `release-docs` branch, which every site copies to `releases/showcase-X.Y.Z/showcase/`, with a discoverable Markdown/JSON combination index. Imports verify the tag's commit and reject mutations; unsealed historical archives are omitted. A successful Auto Release `workflow_run` refreshes the deployed site even though release commits skip CI and workflow-token release events do not trigger workflows. No historical documentation is synthesized, and Storybook itself is not archived.
 
-Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
+`cloudflare-preview-cleanup.yml` deletes a closed PR's Worker Preview. It runs on
+`pull_request_target`, which a repository Actions policy allows for that file only,
+and checks out only `wrangler.jsonc`, the lockfile and `.nvmrc` from the default branch.
+
+GitHub Pages previews published before the move stay on `gh-pages` until a cleanup
+removes them, and the old address keeps the rest of its last Pages deploy until it
+becomes notice pages. Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
 (`pull_request`, no permissions, no checkout). Its completion triggers cleanup
 through `workflow_run` in the trusted default-branch context. GitHub has blocked
 `pull_request_target` by default in public repositories since December 2, 2026,
@@ -189,8 +195,7 @@ and one run removes any preview an earlier closure left behind. Some closures
 produce no completed relay run: GitHub doesn't run `pull_request` workflows for a
 PR with merge conflicts, and a run that needs approval, such as one for a
 Copilot-authored PR, doesn't complete until someone approves it. A daily
-scheduled run removes those previews, and any preview a deployment publishes
-after its PR has closed.
+scheduled run removes those previews.
 The branch-update job has only `contents: write` and `pull-requests: read`.
 Pages configuration and publication run in a separate job with only `pages: write`
 and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.

@@ -14,8 +14,6 @@ permissions:
   actions: read
   contents: write
   id-token: write
-  # Reads the Pages URL that the released showcase's canonical and og:url tags name.
-  pages: read
 
 jobs:
   compatibility:
@@ -87,10 +85,9 @@ jobs:
       - name: Build and check the released showcase
         if: steps.release.outputs.showcase_released == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The address its canonical and og:url tags name, the same as the deploy's.
+          SITE_URL: https://wintermuted-ui.jnyeholt.io/
         run: |
-          SITE_URL="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"
-          export SITE_URL
           npm run showcase:build
           npm run test:showcase-output
       - name: Preserve the prepared release before any external publication

@@ -143,32 +143,35 @@ test("app links and Storybook refs each come from the app's one URL in apps.json
   );
 });
 
-test("deployments build with the URL Pages reports, and releases read the same URL", () => {
+test("every deploy, preview and release build names the Worker's custom domain", () => {
+  const domain = read("wrangler.jsonc").match(
+    /"routes": \[\{ "pattern": "([^"]+)", "custom_domain": true \}\]/,
+  )[1];
+  const address = `https://${domain}/`;
   const deploy = read(".github/workflows/deploy-showcase-pages.yml");
-  const pagesUrl = "SITE_URL: ${{ steps.pages.outputs.base_url }}";
-  const configure = deploy.indexOf("      - name: Configure Pages\n        id: pages\n");
-  const build = deploy.indexOf("      - run: npm run showcase:build\n");
-  assert.ok(configure > 0 && configure < build, "Configure Pages must run before the build");
-  assert.ok(
-    deploy
-      .slice(build, deploy.indexOf("      - run: npm run storybook:build", build))
-      .includes(pagesUrl),
-  );
-  const stage = deploy.slice(
-    deploy.indexOf("      - name: Deploy to gh-pages (full replace)"),
-    deploy.indexOf("      - name: Upload Pages artifact"),
-  );
-  assert.ok(stage.includes("node scripts/stage-pages.mjs") && stage.includes(pagesUrl));
+  const siteJob = deploy.slice(deploy.indexOf("\n  site:\n"), deploy.indexOf("\n  cloudflare:\n"));
+  const settings = `${siteJob.slice(0, siteJob.indexOf("\n    steps:\n"))}\n`;
+  // The Storybook build rebuilds the showcase, which Nx never caches, so SITE_URL on the showcase
+  // build's step alone was lost. The whole job, pull requests included, sets it.
+  assert.ok(settings.includes(`\n      SITE_URL: ${address}\n`), settings);
+  assert.equal(deploy.match(/^\s+SITE_URL:/gm).length, 1);
+  for (const build of ["npm run showcase:build", "npm run storybook:build"])
+    assert.ok(siteJob.includes(`      - run: ${build}\n`), build);
   const release = read(".github/workflows/auto-release.yml");
-  assert.match(release.slice(0, release.indexOf("\njobs:")), /\n {2}pages: read\n/);
   const releaseBuild = release.slice(
     release.indexOf("      - name: Build and check the released showcase"),
     release.indexOf("      - name: Preserve the prepared release"),
   );
-  const lookup = releaseBuild.indexOf(
-    'SITE_URL="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"\n          export SITE_URL\n',
-  );
-  assert.ok(lookup > 0 && lookup < releaseBuild.indexOf("npm run showcase:build"));
+  const url = releaseBuild.indexOf(`\n          SITE_URL: ${address}\n`);
+  assert.ok(url > 0 && url < releaseBuild.indexOf("npm run showcase:build"), releaseBuild);
+  for (const [file, workflow] of [
+    ["deploy-showcase-pages", deploy],
+    ["auto-release", release],
+  ]) {
+    assert.doesNotMatch(workflow, /pages: read|configure-pages|\/pages"/, file);
+    for (const [named] of workflow.matchAll(/https:\/\/[\w.-]+\.jnyeholt\.io\//g))
+      assert.equal(named, address, file);
+  }
   for (const file of readdirSync(new URL(".github/workflows/", root)))
     assert.doesNotMatch(read(`.github/workflows/${file}`), /github\.io/, file);
 });

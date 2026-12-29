@@ -303,7 +303,7 @@ Start component selection with `agent-docs/component-catalog.md` or its structur
 
 Component Markdown is generated from the canonical React README and checked against component exports. Update those existing contracts rather than editing generated output. Applications continue to own routing, fetching, filtering, sorting, formatting, translations, and notification timing.
 
-Share the [production index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. PR previews have their own index under `previews/pr-<number>/showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
+Share the [production index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. A pull request's Worker Preview has its own index at `showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
 
 For installed packages, prefer the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
 

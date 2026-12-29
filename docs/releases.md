@@ -2,7 +2,7 @@
 
 Nx Release owns package versions, dependency-range updates, changelogs, npm publication, and GitHub releases. The checked-in workflow independently releases the six public packages below and `showcase` after compatibility checks. The private root, Storybook, and showcase are never published to npm.
 
-This guide includes the original 1.0 split and the later standalone select package. A manifest version or successful Pages deployment is not evidence that a package has been published.
+This guide includes the original 1.0 split and the later standalone select package. A manifest version or successful documentation deployment is not evidence that a package has been published.
 
 ### Framework-neutral runtime packages
 
@@ -71,7 +71,7 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `scripts/release-source.mjs`            | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery                                                                 |
 | `scripts/release-assets.mjs`            | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets                                                                          |
 | `scripts/release-documentation.mjs`     | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives                                                                           |
-| `scripts/stage-release-docs.mjs`        | Import sealed release archives into Pages and maintain the package-combination index without historical reconstruction                                                         |
+| `scripts/stage-release-docs.mjs`        | Import sealed release archives into the `release-docs` branch and maintain the package-combination index without historical reconstruction                                     |
 | `scripts/release-changelog.mjs`         | Finalize each changed project's notes from its own pre-release baseline                                                                                                        |
 | `scripts/release-baseline.mjs`          | Temporary legacy/first-React baselines and first showcase/select release detection                                                                                             |
 | `scripts/stage-react.mjs`               | Assemble either React package without bundling peers                                                                                                                           |
@@ -132,7 +132,7 @@ package. Do not migrate consumers before the new package is available on npm.
 
 Confirm the public package boundary, update directly related documentation, and include migration instructions for breaks. For this split, external React consumers must migrate all removed subpaths, not merely upgrade the CSS dependency.
 
-Check the `CI` result, which covers lint, formatting, the compatibility workflow, size budgets and the Node 24 tests. Auto Release directly waits for its own run of the reusable compatibility workflow; it does not depend on CI's other jobs or the Pages jobs. The `main` ruleset requires the `CI` check before merge.
+Check the `CI` result, which covers lint, formatting, the compatibility workflow, size budgets and the Node 24 tests. Auto Release directly waits for its own run of the reusable compatibility workflow; it does not depend on CI's other jobs or the documentation deploy. The `main` ruleset requires the `CI` check before merge.
 
 Review the compatibility job's [public API change report](api-reports.md) for
 declaration, CSS export and token changes against each package's published
@@ -241,11 +241,14 @@ When showcase releases, CI builds it after version preparation and checks all bu
 
 Sealing regenerates only agent assets with `release` identity, independent package versions and registry checksums, and pins repository references to the archived commit. The existing archive at `dist/showcase-X.Y.Z.tar.gz` retains `.nojekyll` and `showcase/` for current URLs. CI extracts it into a fresh temporary directory and compares its complete contents with the sealed site. After finalization, archive upload verifies any existing bytes without clobbering or automatic retries. Build/check/seal/archive/upload errors fail the workflow. Showcase-only releases do not invoke npm publication or need npm publishing credentials, but still require downloadable matching public packages.
 
-Successful Auto Release completion triggers Pages via `workflow_run`, restricted to this repository's main runs. Main and manual Pages deployments also reconcile GitHub release archives. Sealed archives are copied unchanged to `releases/showcase-X.Y.Z/showcase/`; `releases/llms.txt` and `releases/index.json` expose exact package combinations, source revisions, and original release/archive links. Imports validate the tag commit, reject links/special files/path traversal, and refuse changed snapshot content or identity. Production replacement and preview cleanup preserve `releases/`; PR deployments do not modify the index. Historical archives without sealed identity are skipped, not rebuilt from current source.
+Successful Auto Release completion triggers the documentation deploy via `workflow_run`, restricted to this repository's main runs. Its `releases` job, in main and manual deployments too, reconciles GitHub release archives with the `release-docs` branch, which stores `releases/` outside `gh-pages`, and every site copies the branch's `releases/`. Sealed archives are copied unchanged to `releases/showcase-X.Y.Z/showcase/`; `releases/llms.txt` and `releases/index.json` expose exact package combinations, source revisions, and original release/archive links. Imports validate the tag commit, reject links/special files/path traversal, and refuse changed snapshot content or identity. The job only adds to the branch: it pushes without force and fails rather than change or remove a stored snapshot. PR deployments read the branch and never modify it. Historical archives without sealed identity are skipped, not rebuilt from current source.
 
-If upload or Pages publication fails after npm/Git finalization, inspect the existing release/archive read-only before recovery. Never clobber an archive or move tags to make a retry pass. A manual Pages dispatch reconciles already-uploaded archives and the live Pages artifact; missing archives require the original sealed artifact, not reconstructed historical documentation. Before the first sealed release, the index explicitly reports no available snapshots. Live Storybook is not immutable release evidence: snapshot component links use pinned Storybook source instead.
+If upload or the documentation deploy fails after npm/Git finalization, inspect the existing release/archive read-only before recovery. Never clobber an archive or move tags to make a retry pass. A manual dispatch of `deploy-showcase-pages.yml` from `main` reconciles already-uploaded archives and redeploys the site; missing archives require the original sealed artifact, not reconstructed historical documentation. Before the first sealed release, the index explicitly reports no available snapshots. Live Storybook is not immutable release evidence: snapshot component links use pinned Storybook source instead.
 
-For failed closed-PR preview cleanup, first ensure the default-branch cleanup
+Closing a PR deletes its Worker Preview through `cloudflare-preview-cleanup.yml`;
+if that fails, its log says how to delete the preview with `wrangler preview delete`.
+GitHub Pages previews published before the move stay on `gh-pages` until the
+cleanup below removes them. For failed closed-PR Pages preview cleanup, first ensure the default-branch cleanup
 workflow fix is on `main`. Do not rerun an old `pull_request` cleanup run:
 its PR ref remains disallowed by the protected `github-pages` environment.
 Runs that ended in `startup_failure` from the retired `pull_request_target`
@@ -258,8 +261,7 @@ gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui -
 
 Cleanup removes the preview of every PR that isn't open and republishes the
 current `gh-pages` tree even if no preview needed removing. It preserves
-production, release archives, and open PRs' previews, and shares the Pages
-deployment queue. If the
+the last production Pages deploy, release archives, and open PRs' previews. If the
 preview already returns 404 and production is healthy, no immediate redeployment
 is required solely to remove it; historical failed runs remain historical.
 

@@ -1,9 +1,9 @@
 # Response headers for a wintermuted app on Cloudflare Workers, from corpo's hosting template.
-# They follow ADR 0007 and the move runbook:
+# They follow ADR 0008 and the move runbook:
 # https://github.com/wintermuted/corpo/blob/main/hosting/README.md
 #
 # scripts/stage-pages.mjs copies this folder unchanged to the root of the assembled site,
-# gh-pages-out/, which is the Worker's assets directory. Cloudflare doesn't serve it.
+# dist/site/, which is the Worker's assets directory. Cloudflare doesn't serve it.
 #
 # Every rule whose pattern matches applies, in byte order of the pattern, so /* runs first.
 # A later rule removes a header with "! Name" (the space is required) and can then set it again.

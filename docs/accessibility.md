@@ -75,6 +75,6 @@ We'll add it to Known limitations and track the fix there.
   The pages come from `packages/showcase/src/site.config.mjs`, so a new page is scanned once it's registered. The scan writes `test-results/showcase-axe.json`, which `scripts/showcase-axe-badge.mjs` turns into the badge.
 
 - **Run the story scans** with `npm run test:storybook`, and the browser tests with `npm run test:browser`. The [repository guide](repository-guide.md#accessibility) describes each layer and its policy.
-- **The badge.** CI's "WCAG 2.2 AA checks badge" job writes it from both React lanes' page scans, and fails when they fail or don't run. The Pages deploy after CI on `main` publishes it with the site those scans checked, at `https://wintermuted.github.io/wintermuted-ui/badges/accessibility.json`.
+- **The badge.** CI's "WCAG 2.2 AA checks badge" job writes it from both React lanes' page scans, and fails when they fail or don't run. The documentation deploy after CI on `main` publishes it with the site those scans checked, at `https://wintermuted.github.io/wintermuted-ui/badges/accessibility.json`.
 - **Exclusions.** To exempt one element from one rule, link the issue that tracks the barrier next to the exemption. There are none today.
 - **Keep this statement current** in the pull request that changes what the checks cover, fixes a known limitation or records a manual check, and update "Last updated".
