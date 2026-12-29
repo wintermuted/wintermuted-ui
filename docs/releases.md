@@ -261,7 +261,8 @@ gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui -
 
 Cleanup removes the preview of every PR that isn't open and republishes the
 current `gh-pages` tree even if no preview needed removing. It preserves
-the last production Pages deploy, release archives, and open PRs' previews. If the
+the last production Pages deploy, or the notices once `publish-moved-notice.yml` has
+replaced it, release archives, and open PRs' previews. If the
 preview already returns 404 and production is healthy, no immediate redeployment
 is required solely to remove it; historical failed runs remain historical.
 

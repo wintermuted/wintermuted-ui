@@ -336,7 +336,9 @@ A second pass on each page runs axe's page-structure rules from
 exclusions. `tests/showcase-page-structure.test.js`
 checks the same structure in the authored pages without a browser.
 `browser-tests/site-root.test.js` runs both passes on the deployment's root and
-404 pages, which `scripts/stage-pages.mjs` generates outside the showcase.
+404 pages, which `scripts/stage-pages.mjs` generates outside the showcase, and
+`browser-tests/moved-notice.test.js` runs them on the notices that replace the
+[old address](#the-notice-at-the-old-address).
 The scan runs at one width; code samples overflow at narrower widths too, so
 `tests/showcase.test.js` also requires every authored `<pre>` to be a focusable,
 named region. To exempt one element from one rule, link the issue that tracks
@@ -549,7 +551,7 @@ The workflow has four jobs:
 - `cloudflare` deploys that artifact with the Wrangler version `package-lock.json` pins. It's the only job with the Cloudflare token, from the `cloudflare` environment, which only `main` can use, and it checks out only `wrangler.jsonc`, the lockfile and `.nvmrc`.
 - `cloudflare-health` checks that the address serves each part of the site.
 
-A pull request that changes the documentation builds the same site, without the badge. `cloudflare-preview.yml` then publishes that run's `site` artifact as a Worker Preview at `pr-<number>-wintermuted-ui.wintermuted.workers.dev` and links it in a comment, and `cloudflare-preview-cleanup.yml` deletes the preview when the pull request closes. Both come from corpo's template, run from `main` and never check out the pull request's code. GitHub Pages previews published before the move stay until `cleanup-showcase-preview.yml` removes them: every run, including a daily scheduled one, removes the Pages preview of any pull request that isn't open and republishes the rest of the old site.
+A pull request that changes the documentation builds the same site, without the badge. `cloudflare-preview.yml` then publishes that run's `site` artifact as a Worker Preview at `pr-<number>-wintermuted-ui.wintermuted.workers.dev` and links it in a comment, and `cloudflare-preview-cleanup.yml` deletes the preview when the pull request closes. Both come from corpo's template, run from `main` and never check out the pull request's code. GitHub Pages previews published before the move stay until `cleanup-showcase-preview.yml` removes them: every run, including a daily scheduled one, removes the Pages preview of any pull request that isn't open and republishes the rest of `gh-pages`, which is the old site until the [notice](#the-notice-at-the-old-address) replaces it.
 
 A new push to a pull request cancels that pull request's older run. Every other run has a concurrency group of its own, so it's never cancelled, whether it's running or still waiting. The `releases` and `cloudflare` jobs each wait in a queue of their own, whose `queue: max` keeps pending runs from being replaced by newer ones (up to GitHub's 100-pending-run limit). Production always builds `main`'s current commit, not the commit that triggered the run. When its turn comes, it deploys only if that commit is still `main`'s head, the `release-docs` branch hasn't moved since the site read it, and the run is on its latest attempt; otherwise the run that moved them deploys instead. So runs that finish out of order can't publish older content or fewer releases. A deploy after CI skips itself when `main` has moved past the commit CI scanned, or when that CI run has a later attempt, because the newer run deploys instead. Release commits on top of the scanned commit don't count as moving past it, so CI's deploy still publishes a release that Auto Release pushed before CI finished. A release commit has Nx Release's `chore(release): publish` subject and one parent, and changes only `package.json`, `package-lock.json` and `CHANGELOG.md` files; a commit with that subject that changes anything else needs its own scan. Deploys after Auto Release or by hand publish the badge of the newest finished, uncancelled CI push run that scanned the commit they build or, for a release commit, which gets no CI run of its own, the commit it was released from. With no such run, for example while `main`'s CI is still running, the deploy skips with a notice and the published site and badge stay until `main`'s CI run deploys. A missing or malformed badge from the chosen run publishes as `failing · no scans ran`.
 
@@ -564,6 +566,20 @@ node scripts/documentation-url.mjs https://docs.example.test/
 ```
 
 The script rewrites each link to the old root, as written and percent-encoded, in every tracked file except changelogs and ADRs, including tests that expect the production URL. Then it updates the setting and lists the files it changed. Commit them; the next releases publish READMEs, the skill and `llms.txt` with the new links. Set the new host's deploy settings separately. The [agent usage guide](agent-usage.md#if-the-documentation-moves) covers what stays at the old address and for how long.
+
+### The notice at the old address
+
+Once the links have moved and nothing reads files from the old GitHub Pages address any more, `publish-moved-notice.yml` ("Publish the moved notice") replaces the old site with notices, as step 4 of corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) asks. Run it by hand from `main`. The `github-pages` environment lets only `main` deploy and needs no reviewer, so the dispatch is the only action:
+
+```sh
+gh workflow run publish-moved-notice.yml --ref main
+```
+
+- `build` runs `scripts/build-moved-site.mjs` on a checkout of `gh-pages`, with the old address from the Pages settings and the new one from `scripts/documentation-url.json`. Each page outside `releases/` becomes a page that says the documentation has moved and links to the same page at the new address, which it also names as canonical. A short script adds the query and fragment the reader arrived with, such as a Storybook story or a search, to that link. Nothing navigates by itself: there's no redirect, meta refresh or timer. Each Markdown or text file, such as `showcase/llms.txt` and the agent docs, becomes a short Markdown notice that names its new address, for agents. Every other address, old previews included, gets the 404 notice. The job's token can only read, and it installs nothing.
+- `replace`, the only job that can push, copies the notices over everything on `gh-pages` except `releases/`. It stops before pushing if `releases/` would change or a preview would remain, and it pushes without force, so the old site stays in the branch's history. It runs no repository script.
+- `publish` deploys `gh-pages` to Pages, then checks that the old pages and text files show the notice, that other addresses show it with a 404 status, and that `releases/` is unchanged.
+
+Running it again publishes the same notices. It shares the `pages` queue with `cleanup-showcase-preview.yml`, whose later runs republish the notices rather than the old site. `releases/` stays at the old address, unchanged, for 12 months after the move. To undo the notice, revert its commit on `gh-pages` and run `cleanup-showcase-preview.yml` from `main`, which republishes the branch.
 
 ### Cloudflare Worker configuration
 

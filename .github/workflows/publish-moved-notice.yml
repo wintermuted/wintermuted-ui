@@ -1,0 +1,189 @@
+name: Publish the moved notice
+# Replaces the documentation at its old GitHub Pages address with notices that say it has moved and
+# link to the same page at its new address (step 4 of corpo's hosting runbook). Nothing deploys to
+# Pages since the move to Cloudflare, so run this by hand, from main, once nothing reads files from
+# the old address any more. Running it again publishes the same notices.
+#
+# releases/ stays on gh-pages unchanged for 12 months after the move, as docs/agent-usage.md
+# promises, so agents and checks pinned to the old releases/index.json still find their snapshots.
+#
+# The build job runs the notice builder with a read-only token and installs nothing. The replace job
+# only copies its output: it replaces everything on gh-pages except releases/, with no previews left,
+# so a later run of cleanup-showcase-preview.yml republishes the notices, not the old site. Only the
+# publish job can deploy to Pages.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# Shares the cleanup's group, so the two never push to gh-pages or deploy at once.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # pages: read lets configure-pages read the old address from the Pages settings.
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      moved_to: ${{ steps.build.outputs.moved_to }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout the old site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: old-site
+          persist-credentials: false
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build the notices
+        id: build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node scripts/build-moved-site.mjs old-site moved
+          echo "moved_to=$(jq -r .url scripts/documentation-url.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the notices
+        uses: actions/upload-artifact@v4
+        with:
+          name: moved-notice
+          path: moved
+          include-hidden-files: true
+          if-no-files-found: error
+
+  replace:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the notices
+        uses: actions/download-artifact@v4
+        with:
+          name: moved-notice
+          path: moved
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Replace everything on gh-pages except releases/ with the notices
+        id: replace
+        env:
+          MOVED_TO: ${{ needs.build.outputs.moved_to }}
+        run: |
+          : "${MOVED_TO:?The build job named no new address}"
+          git fetch origin gh-pages
+          git worktree add --detach gh-pages-out FETCH_HEAD
+          find gh-pages-out -mindepth 1 -maxdepth 1 ! -name .git ! -name releases -exec rm -rf {} +
+          cp -R moved/. gh-pages-out/
+
+          cd gh-pages-out
+          git add -A
+          if ! git diff --cached --quiet HEAD -- releases; then
+            echo "::error::releases/ would change. It stays on gh-pages as it is."
+            exit 1
+          fi
+          if [ -n "$(git ls-files -- previews pr-preview)" ]; then
+            echo "::error::A pull request preview would stay on gh-pages."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "gh-pages already shows the notices."
+          else
+            git commit -m "Replace the site with a notice that it has moved to $MOVED_TO"
+            git push origin HEAD:refs/heads/gh-pages
+          fi
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: gh-pages-out
+
+  publish:
+    needs: [build, replace]
+    runs-on: ubuntu-latest
+    # Longer than deploy-pages' own 10-minute wait for the deployment.
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      # Old pages and text files show the notice, any other address shows it with a 404 status, the
+      # previews included, and releases/ is unchanged. The query string skips Pages' CDN cache, which
+      # keeps a page for up to 10 minutes.
+      - name: Check the old address shows the notices
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          MOVED_TO: ${{ needs.build.outputs.moved_to }}
+        run: |
+          failed=0
+          for check in "200 moved " "200 moved showcase/" "200 moved showcase/buttons.html" \
+            "200 moved storybook/" "200 moved storybook/iframe.html" "200 moved showcase/llms.txt" \
+            "404 moved badges/accessibility.json" "404 moved previews/pr-1/showcase/" \
+            "200 kept releases/llms.txt" "200 kept releases/index.json"; do
+            read -r expected kind path <<< "$check"
+            url="${SITE_URL%/}/${path}?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            ok=false
+            for attempt in 1 2 3 4 5 6; do
+              status=$(curl -s -o body -w "%{http_code}" "$url" || true)
+              echo "$url: attempt $attempt: HTTP $status"
+              if [ "$status" = "$expected" ]; then
+                if [ "$kind" = moved ] && grep -q "Wintermuted UI has moved" body \
+                  && grep -qF "$MOVED_TO" body; then
+                  ok=true
+                  break
+                fi
+                if [ "$kind" = kept ] && ! grep -q "Wintermuted UI has moved" body; then
+                  ok=true
+                  break
+                fi
+              fi
+              sleep 10
+            done
+            if [ "$ok" != true ]; then
+              echo "::error::$url doesn't return HTTP $expected with the $kind content."
+              failed=1
+            fi
+          done
+          exit "$failed"

@@ -1,8 +1,9 @@
 name: Cleanup Documentation PR Preview
 # Removes closed pull requests' GitHub Pages previews from gh-pages and republishes it. New
 # previews are Cloudflare Worker Previews (cloudflare-preview.yml), so this only clears the Pages
-# previews that remain. It stays until step 4 of corpo's hosting runbook turns the old address
-# into notice pages. Each run redeploys gh-pages as it is: the last production Pages deploy.
+# previews that remain. It stays until step 4 of corpo's hosting runbook is done. Each run redeploys
+# gh-pages as it is: the last production Pages deploy, or the notices once publish-moved-notice.yml
+# has replaced it.
 
 on:
   # Trusted default-branch workflow only; never execute pull-request contents.
