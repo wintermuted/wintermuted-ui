@@ -337,7 +337,7 @@ exclusions. `tests/showcase-page-structure.test.js`
 checks the same structure in the authored pages without a browser.
 `browser-tests/site-root.test.js` runs both passes on the deployment's root and
 404 pages, which `scripts/stage-pages.mjs` generates outside the showcase, and
-`browser-tests/moved-notice.test.js` runs them on the notices that replace the
+`browser-tests/moved-notice.test.js` runs them on the notices that replaced the
 [old address](#the-notice-at-the-old-address).
 The scan runs at one width; code samples overflow at narrower widths too, so
 `tests/showcase.test.js` also requires every authored `<pre>` to be a focusable,
@@ -540,7 +540,7 @@ These Bash helpers resolve relative paths from the invoking directory and link t
 
 ## Documentation deployments
 
-`deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository name it: [Showcase](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/). Nothing deploys to the old GitHub Pages address, `https://wintermuted.github.io/wintermuted-ui/`, any more, so it keeps the last site it published until it becomes notice pages.
+`deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository name it: [Showcase](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/). Nothing deploys to the old GitHub Pages address, `https://wintermuted.github.io/wintermuted-ui/`, any more. It shows [a notice](#the-notice-at-the-old-address) that the documentation has moved.
 
 The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/`, `storybook/`, `coverage/`, in production the [WCAG checks badge](#accessibility) at `badges/accessibility.json`, and `releases/`. Production builds and deploys it after CI finishes on each push to `main`, passed or failed, so the site ships with the badge from CI's scans of the same commit. It also deploys after Auto Release and when dispatched from `main`; a run dispatched from another ref builds nothing. Every build sets `SITE_URL` to the new address, previews included, so canonical and `og:url` tags name it.
 
@@ -569,7 +569,7 @@ The script rewrites each link to the old root, as written and percent-encoded, i
 
 ### The notice at the old address
 
-Once the links have moved and nothing reads files from the old GitHub Pages address any more, `publish-moved-notice.yml` ("Publish the moved notice") replaces the old site with notices, as step 4 of corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) asks. Run it by hand from `main`. The `github-pages` environment lets only `main` deploy and needs no reviewer, so the dispatch is the only action:
+`publish-moved-notice.yml` ("Publish the moved notice") replaced the old GitHub Pages site with notices on 2026-12-29, in [run 52582617774](https://github.com/wintermuted/wintermuted-ui/actions/runs/52582617774), after the links had moved and nothing read files from the old address any more, as step 4 of corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) asks. It runs only by hand from `main`. The `github-pages` environment lets only `main` deploy and needs no reviewer, so the dispatch is the only action:
 
 ```sh
 gh workflow run publish-moved-notice.yml --ref main

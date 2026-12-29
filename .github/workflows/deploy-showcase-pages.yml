@@ -17,8 +17,8 @@ name: Deploy Documentation
 # finished CI push run that scanned the commit they build, or the commit a release commit came
 # from. With no such run they skip, keeping the published site and badge until main's CI deploys.
 #
-# releases/ lives on the release-docs branch, not gh-pages, which freezes when the old address
-# becomes notice pages. The releases job adds each newly sealed GitHub release to the branch
+# releases/ lives on the release-docs branch, not gh-pages, which froze when the old address
+# became notice pages. The releases job adds each newly sealed GitHub release to the branch
 # before the site job reads it. It's the only job that can push, and it runs no npm packages.
 #
 # A new push to a pull request cancels that pull request's older run. Every other run has a
