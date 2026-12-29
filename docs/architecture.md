@@ -178,29 +178,13 @@ Agent documentation records independent package versions and the actual source c
 `pull_request_target`, which a repository Actions policy allows for that file only,
 and checks out only `wrangler.jsonc`, the lockfile and `.nvmrc` from the default branch.
 
-GitHub Pages previews published before the move stay on `gh-pages` until a cleanup
-removes them, and the old address keeps the rest of its last Pages deploy until
-`publish-moved-notice.yml` replaces everything but `releases/` with notice pages; see
+The old GitHub Pages address shows notice pages, which `publish-moved-notice.yml`
+publishes by hand; see
 [the notice at the old address](repository-guide.md#the-notice-at-the-old-address).
-Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
-(`pull_request`, no permissions, no checkout). Its completion triggers cleanup
-through `workflow_run` in the trusted default-branch context. GitHub has blocked
-`pull_request_target` by default in public repositories since December 2, 2026,
-so cleanup no longer listens for it directly and needs no event-policy exception.
-Cleanup explicitly checks out the default branch
-and never builds, checks out, or executes PR contents, so Pages publication uses
-the allowed context without changing `github-pages` environment protections.
-Cleanup rejects other branch contexts and fork relays and reads nothing from the
-relay. Each run lists the open PRs through the repository API and removes every
-`previews/pr-<number>/` whose PR isn't open, so reopened PRs keep their previews
-and one run removes any preview an earlier closure left behind. Some closures
-produce no completed relay run: GitHub doesn't run `pull_request` workflows for a
-PR with merge conflicts, and a run that needs approval, such as one for a
-Copilot-authored PR, doesn't complete until someone approves it. A daily
-scheduled run removes those previews.
-The branch-update job has only `contents: write` and `pull-requests: read`.
-Pages configuration and publication run in a separate job with only `pages: write`
-and `id-token: write`; the cleanup steps do not receive Pages/OIDC privileges.
+It's the only workflow that deploys to Pages or pushes to `gh-pages`, which holds
+the notices and keeps `releases/` unchanged for 12 months. Only its job with
+`contents: write` pushes, and only its job with `pages: write` and `id-token: write`
+deploys.
 
 Markdown architecture/release documentation stays in `docs` on GitHub; it is not an HTML build input.
 

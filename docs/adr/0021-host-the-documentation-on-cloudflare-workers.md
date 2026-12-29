@@ -1,7 +1,7 @@
 # 0021: Host the documentation on Cloudflare Workers
 
 - Status: Accepted
-- Status note: Live at `https://wintermuted-ui.jnyeholt.io/` since 2026-12-29. This repository's links and badges name it; the old address still shows its last Pages deploy until it becomes notice pages.
+- Status note: Live at `https://wintermuted-ui.jnyeholt.io/` since 2026-12-29. This repository's links and badges name it, and since the same day the old address shows notice pages that link to it, with `releases/` unchanged.
 - Date: 2026-12-28
 - Supersedes: None
 - Superseded by: None

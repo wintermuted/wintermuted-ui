@@ -19,7 +19,7 @@ const readWorkflow = (name) =>
     "\r\n",
     "\n",
   );
-const cleanup = readWorkflow("cleanup-showcase-preview");
+const moved = readWorkflow("publish-moved-notice");
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 function githubScript(workflow) {
   const script = workflow
@@ -27,69 +27,6 @@ function githubScript(workflow) {
     .replace(/^ {12}/gm, "");
   return new AsyncFunction("github", "context", "core", script);
 }
-const removalStep = cleanup.slice(
-  cleanup.lastIndexOf("\n      - name: ", cleanup.indexOf("\n        id: remove\n")),
-);
-const cleanupScript = removalStep
-  .match(/^        run: \|\r?\n((?: {10}[^\r\n]*(?:\r?\n|$)|\r?\n)*)/m)[1]
-  .replace(/^ {10}/gm, "");
-// PRs #8 and #120 are open. #7, #12 and #80 are closed, and #80 checks that open #8 doesn't
-// keep it by matching part of its number.
-const openPulls = "8 120";
-const remainingFiles = [
-  ".nojekyll",
-  "showcase/index.html",
-  "storybook/index.html",
-  "coverage/index.html",
-  "releases/showcase-1.0.0/showcase/index.html",
-  "previews/pr-8/showcase/index.html",
-  "previews/pr-120/storybook/index.html",
-  "previews/pr-08/showcase/index.html",
-  "previews/README.md",
-];
-const closedPreviews = ["previews/pr-7", "previews/pr-12", "previews/pr-80"];
-
-function fixture(t, publishBranch = true) {
-  const root = mkdtempSync(join(tmpdir(), "wm-pages-cleanup-"));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
-  const cwd = join(root, "source");
-  mkdirSync(cwd);
-  const git = (...args) =>
-    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-  git("init", "--bare", "--quiet", join(root, "origin.git"));
-  git("init", "--quiet");
-  git("config", "user.name", "Pages test");
-  git("config", "user.email", "pages-test@example.invalid");
-  git("remote", "add", "origin", join(root, "origin.git"));
-  for (const file of [
-    ...remainingFiles,
-    "previews/pr-7/storybook/index.html",
-    "previews/pr-7/showcase/index.html",
-    "previews/pr-7/coverage/index.html",
-    "previews/pr-12/showcase/index.html",
-    "previews/pr-80/showcase/index.html",
-  ]) {
-    const path = join(cwd, file);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, file);
-  }
-  git("add", ".");
-  git("commit", "--quiet", "-m", "fixture");
-  if (publishBranch) git("push", "--quiet", "origin", "HEAD:refs/heads/gh-pages");
-  const output = join(cwd, "cleanup-output");
-  const run = () => {
-    writeFileSync(output, "");
-    execFileSync("bash", ["-e", "-o", "pipefail", "-c", cleanupScript], {
-      cwd,
-      env: { ...process.env, GITHUB_OUTPUT: output, OPEN_PRS: openPulls },
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    return readFileSync(output, "utf8");
-  };
-  return { cwd, git, run };
-}
-
 const workflowNames = readdirSync(new URL("../.github/workflows/", import.meta.url))
   .filter((file) => file.endsWith(".yml"))
   .map((file) => file.slice(0, -".yml".length));
@@ -202,9 +139,9 @@ test("every Node setup reads .nvmrc except one job that tests the lowest support
   assert.equal(lowestJobs, 1);
 });
 
-test("the Pages cleanup, the release import and the Cloudflare deploy each queue pending runs instead of replacing them", () => {
+test("the moved notice, the release import and the Cloudflare deploy each queue pending runs instead of replacing them", () => {
   assert.match(
-    cleanup,
+    moved,
     /^concurrency:\n  group: pages\n  cancel-in-progress: false\n  queue: max\n/m,
   );
   for (const [id, group] of [
@@ -221,8 +158,21 @@ test("the Pages cleanup, the release import and the Cloudflare deploy each queue
       id,
     );
   }
-  // Nothing in the deploy publishes to Pages, so it no longer shares the cleanup's queue.
+  // Nothing in the deploy publishes to Pages, so it doesn't share the moved notice's queue.
   assert.doesNotMatch(readWorkflow("deploy-showcase-pages"), /group: pages/);
+});
+
+test("only the moved notice deploys to GitHub Pages or pushes to gh-pages", () => {
+  const publishers = workflowNames.filter((name) =>
+    /actions\/upload-pages-artifact@|actions\/deploy-pages@|refs\/heads\/gh-pages/.test(
+      readWorkflow(name),
+    ),
+  );
+  assert.deepEqual(publishers, ["publish-moved-notice"]);
+  assert.deepEqual(
+    workflowNames.filter((name) => /^  group: pages$/m.test(readWorkflow(name))),
+    ["publish-moved-notice"],
+  );
 });
 
 test("only a pull request's newer push replaces a Pages run; every other run waits its turn", () => {
@@ -872,183 +822,12 @@ test("downstream dispatch preserves all consumers and sends the receiver contrac
   }
 });
 
-test("cleanup limits Pages and OIDC permissions to the publication job", () => {
-  assert.match(cleanup, /^permissions: \{\}$/m);
-  const publishStart = cleanup.indexOf("\n  publish:\n");
-  assert.ok(publishStart > 0);
-  const cleanupJob = cleanup.slice(cleanup.indexOf("\n  cleanup:\n"), publishStart);
-  const publishJob = cleanup.slice(publishStart);
-  assert.match(
-    cleanupJob,
-    /^    permissions:\n      contents: write\n      pull-requests: read\n/m,
-  );
-  assert.doesNotMatch(cleanupJob, /pages: write|id-token: write|actions: write/);
-  assert.doesNotMatch(cleanupJob, /actions\/configure-pages/);
-  assert.match(publishJob, /permissions:\n      pages: write\n      id-token: write/);
-  assert.doesNotMatch(publishJob, /contents: write/);
-  assert.ok(publishJob.includes("uses: actions/configure-pages@v5"));
-  assert.ok(
-    publishJob.indexOf("actions/configure-pages@v5") <
-      publishJob.indexOf("actions/deploy-pages@v4"),
-  );
-});
-
-test("cleanup runs on relay completions, default-branch dispatches and a daily schedule without reading the relay", () => {
-  assert.match(
-    cleanup,
-    /workflow_run:\n    workflows: \["Pull Request Closed"\]\n    types: \[completed\]\n  workflow_dispatch:\n/,
-  );
-  assert.doesNotMatch(cleanup, /inputs:|pr_number/);
-  assert.match(cleanup, /^  schedule:\n    - cron: "\d+ \d+ \* \* \*"$/m);
-  assert.doesNotMatch(cleanup, /^  pull_request(_target)?:/m);
-  assert.match(
-    cleanup,
-    /^    if: github.event_name == 'schedule' \|\| \(github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\) && \(github.event_name == 'workflow_dispatch' \|\| \(github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository\)\)\)$/m,
-  );
-  assert.match(
-    cleanup,
-    /uses: actions\/checkout@v4\n        with:\n          ref: \$\{\{ github.event.repository.default_branch \}\}/,
-  );
-  assert.match(removalStep, /OPEN_PRS: \$\{\{ steps.open.outputs.numbers \}\}/);
-  assert.doesNotMatch(cleanupScript, /\$\{\{/);
-  assert.doesNotMatch(
-    cleanup,
-    /display_title|head_sha|github\.event\.pull_request|pull_request\.head|head_ref|npm |download-artifact|actions: write|git push --force/,
-  );
-  assert.ok(
-    cleanup.indexOf("      - name: List open pull requests\n") <
-      cleanup.indexOf("      - name: Checkout\n"),
-  );
-});
-
-test("the close relay is unprivileged and only names the closed pull request", () => {
-  const relay = readWorkflow("pull-request-closed");
-  assert.match(relay, /^name: Pull Request Closed$/m);
-  assert.match(
-    relay,
-    /^run-name: "Pull request #\$\{\{ github\.event\.pull_request\.number \}\} closed"$/m,
-  );
-  assert.match(relay, /^on:\n  pull_request:\n    types: \[closed\]\n    branches: \[main\]\n\n/m);
-  assert.match(relay, /^permissions: \{\}$/m);
-  const steps = relay.slice(relay.indexOf("    steps:\n"));
-  assert.doesNotMatch(steps, /uses:|\$\{\{|secrets\./);
-  assert.doesNotMatch(
-    relay.replace(/^\s*#.*\n/gm, ""),
-    /pull_request_target|workflow_run|actions\/checkout|upload-artifact/,
-  );
-});
-
-test("cleanup keeps exactly the open pull requests' previews and changes nothing when the API fails", async () => {
-  const listOpen = githubScript(cleanup);
-  const list = Symbol("pulls.list");
-  const context = { repo: { owner: "owner", repo: "repo" } };
-  const paginate = (pulls) => async (method, args) => {
-    assert.equal(method, list);
-    assert.deepEqual(args, { owner: "owner", repo: "repo", state: "open", per_page: 100 });
-    return pulls;
-  };
-  for (const [pulls, numbers, message] of [
-    [[{ number: 8 }, { number: 120 }], openPulls, /^Keeping previews for open PRs #8, #120\.$/],
-    [[], "", /^No pull requests are open\.$/],
-  ]) {
-    const outputs = [];
-    const messages = [];
-    await listOpen({ paginate: paginate(pulls), rest: { pulls: { list } } }, context, {
-      setOutput: (...args) => outputs.push(args),
-      info: (text) => messages.push(text),
-    });
-    assert.deepEqual(outputs, [["numbers", numbers]]);
-    assert.match(messages[0], message);
-  }
-  for (const number of [0, -7, 7.5, "7; echo unsafe", undefined, 2 ** 53]) {
-    await assert.rejects(
-      listOpen(
-        { paginate: paginate([{ number: 8 }, { number }]), rest: { pulls: { list } } },
-        context,
-        { setOutput: () => assert.fail("An invalid number reached the removal step") },
-      ),
-      /invalid number/,
-    );
-  }
-  await assert.rejects(
-    listOpen(
-      {
-        paginate: async () => {
-          throw new Error("API unavailable");
-        },
-        rest: { pulls: { list } },
-      },
-      context,
-      { setOutput: () => assert.fail("API failure authorized cleanup") },
-    ),
-    /API unavailable/,
-  );
-});
-
-test("cleanup removes every closed pull request's preview, including closures without a relay run", (t) => {
-  const { cwd, git, run } = fixture(t);
-  assert.match(run(), /^ready=true$/m);
-  for (const preview of closedPreviews) {
-    assert.ok(!existsSync(join(cwd, "gh-pages-out", preview)), preview);
-  }
-  for (const file of remainingFiles) {
-    assert.equal(readFileSync(join(cwd, "gh-pages-out", file), "utf8"), file);
-  }
-  assert.equal(
-    git("log", "-1", "--format=%s", "refs/remotes/origin/gh-pages"),
-    "Remove previews for closed PRs #7 #12 #80",
-  );
-  assert.deepEqual(
-    git("ls-tree", "-r", "--name-only", "refs/remotes/origin/gh-pages", "previews/")
-      .split("\n")
-      .sort(),
-    remainingFiles.filter((file) => file.startsWith("previews/")).sort(),
-  );
-});
-test("cleanup republishes an existing Pages tree on retry even after its preview was removed", (t) => {
-  const { cwd, git, run } = fixture(t);
-  assert.match(run(), /^ready=true$/m);
-  const path = join(cwd, "gh-pages-out");
-  const checkRemainingSite = () => {
-    for (const preview of closedPreviews) assert.ok(!existsSync(join(path, preview)), preview);
-    for (const file of remainingFiles) {
-      assert.equal(readFileSync(join(path, file), "utf8"), file);
-    }
-  };
-  checkRemainingSite();
-  const cleanedHead = git("rev-parse", "refs/remotes/origin/gh-pages");
-  git("worktree", "remove", path);
-  assert.match(run(), /^ready=true$/m);
-  checkRemainingSite();
-  assert.equal(git("rev-parse", "refs/remotes/origin/gh-pages"), cleanedHead);
-  assert.match(cleanup, /ready: \$\{\{ steps\.remove\.outputs\.ready \}\}/);
-  assert.match(cleanup, /if: needs\.cleanup\.outputs\.ready == 'true'/);
-  assert.match(
-    cleanup,
-    /artifact_name: \$\{\{ format\('github-pages-\{0\}', github\.run_attempt\) \}\}/,
-  );
-  assert.match(cleanup, /name: github-pages-\$\{\{ github\.run_attempt \}\}/);
-  assert.match(cleanup, /artifact_name: \$\{\{ needs\.cleanup\.outputs\.artifact_name \}\}/);
-  assert.ok(
-    cleanup.includes(
-      "- name: Upload cleaned Pages artifact\n        if: steps.remove.outputs.ready == 'true'",
-    ),
-  );
-});
-
-test("cleanup skips Pages publication only when the gh-pages branch does not exist", (t) => {
-  const { cwd, run } = fixture(t, false);
-  assert.equal(run(), "");
-  assert.ok(!existsSync(join(cwd, "gh-pages-out")));
-});
-
-const moved = readWorkflow("publish-moved-notice");
 const replaceScript = moved
   .slice(moved.indexOf("\n        id: replace\n"))
   .match(/^        run: \|\n((?: {10}[^\n]*\n|\n)*)/m)[1]
   .replace(/^ {10}/gm, "");
 const movedTo = "https://docs.example.test/";
-// The old site on gh-pages, with a preview that the cleanup missed.
+// The old site on gh-pages, with a pull request preview left on it.
 const pagesFiles = [
   ".nojekyll",
   "index.html",
