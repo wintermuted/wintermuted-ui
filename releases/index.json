@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "75541df0644e48afad2107c62630a21a61dbdc9b",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "972d7d9c1c9c2c8e87d799e38d7cb31aee235377",
+          "integrity": "sha512-pdyLPSkn6p3pI7PVUofn59vVotC2yvtdC72OsCkZ9x/af8VZpNWB/SGWhN6Lc2Arn7+aT0lxIfXrDS3sTokSQw=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "c7f02aba9ede918fb520623da18929bd69197a9c",
+          "integrity": "sha512-XbYkDOUKiUmRakaO6zwjLBTgqedvh/ZwhEkV5ASq9UurB7TFfipZrreg5Dl8wTX4nLrniHLd36IBGM2QL4murg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.1.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "98969d6f4ef2e799b020b22007795288b240638f",
+          "integrity": "sha512-iXvf/lk9LAeFI2hChFgUZI57ufcSNavcg8A6XVevTlJLsyZCCSRPNjdQ5kSSbj0XFhPEy5/JNScuJng/Oy1tBg=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.6.0"
+        }
+      },
+      "releaseTag": "showcase@0.6.0",
+      "path": "./showcase-0.6.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.6.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.6.0/showcase-0.6.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "ca381f0ea3bfa9bfdddae294ac6f55a56c403a52",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "972d7d9c1c9c2c8e87d799e38d7cb31aee235377",
+          "integrity": "sha512-pdyLPSkn6p3pI7PVUofn59vVotC2yvtdC72OsCkZ9x/af8VZpNWB/SGWhN6Lc2Arn7+aT0lxIfXrDS3sTokSQw=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "c7f02aba9ede918fb520623da18929bd69197a9c",
+          "integrity": "sha512-XbYkDOUKiUmRakaO6zwjLBTgqedvh/ZwhEkV5ASq9UurB7TFfipZrreg5Dl8wTX4nLrniHLd36IBGM2QL4murg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.1.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "98969d6f4ef2e799b020b22007795288b240638f",
+          "integrity": "sha512-iXvf/lk9LAeFI2hChFgUZI57ufcSNavcg8A6XVevTlJLsyZCCSRPNjdQ5kSSbj0XFhPEy5/JNScuJng/Oy1tBg=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.7.0"
+        }
+      },
+      "releaseTag": "showcase@0.7.0",
+      "path": "./showcase-0.7.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.7.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.7.0/showcase-0.7.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "34bc6ceb642a78985df9a5e68fc96e8d59e28d7d",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "972d7d9c1c9c2c8e87d799e38d7cb31aee235377",
+          "integrity": "sha512-pdyLPSkn6p3pI7PVUofn59vVotC2yvtdC72OsCkZ9x/af8VZpNWB/SGWhN6Lc2Arn7+aT0lxIfXrDS3sTokSQw=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.0.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "c7f02aba9ede918fb520623da18929bd69197a9c",
+          "integrity": "sha512-XbYkDOUKiUmRakaO6zwjLBTgqedvh/ZwhEkV5ASq9UurB7TFfipZrreg5Dl8wTX4nLrniHLd36IBGM2QL4murg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.1.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "98969d6f4ef2e799b020b22007795288b240638f",
+          "integrity": "sha512-iXvf/lk9LAeFI2hChFgUZI57ufcSNavcg8A6XVevTlJLsyZCCSRPNjdQ5kSSbj0XFhPEy5/JNScuJng/Oy1tBg=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.8.0"
+        }
+      },
+      "releaseTag": "showcase@0.8.0",
+      "path": "./showcase-0.8.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.8.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.8.0/showcase-0.8.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "be0b2cf44df393ca3e8e104f0abb75440e977cec",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.2.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "156272057e52244d1b892570c7faeb0813c4914d",
+          "integrity": "sha512-2Ry5pKHTDQ4oTXubaIWPDn9Gdex+VJfrvxCvGjbgl7ITyojUOkr6AoeoZb4OEXpwgQXZDpdbu7z4ZwF9DEEhpA=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.2.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "19414fc56751b865ff0fcfaf9b42463afe12f148",
+          "integrity": "sha512-geDtEX2TS+PHDojNZ0e2gl8kZJjKD0AOHfrtiU4l+iLXx67aZEV/p+hx5xQHjtMSDkFH/PYKx9KiJsyxGRwzSA=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "2c0c425d5717d90e4f02d950e51f4fa3d9e25418",
+          "integrity": "sha512-iSG8wGYSlk2KQe0X5aE8loZ8+4cyi4fDjCIyX+iAoQA2PrH3WfJ6lg8TX1sf1GvlJbr8vDQ+TGni9tqpXHl0mw=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.10.0"
+        }
+      },
+      "releaseTag": "showcase@0.10.0",
+      "path": "./showcase-0.10.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.10.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.10.0/showcase-0.10.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "8dec848d654d5b216ad55cd2dddb12777174a261",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.2.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "6131b578400fda3d3039bb7ec91fa5e28c615cc2",
+          "integrity": "sha512-qsfsOgjsht4/96eNXSATPfblpqNvIeYXwA5K/AxHCPJb68AjO9orNXZr/cm5Upmvw5CsYQFf2NJRDHk+CgGPjQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.2.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "fe5c0d02f7e088735ba9788658d6a71546d32dbe",
+          "integrity": "sha512-HEELW+cHf5eMOU434sxDS/++xei+LtByq+WVVgTwkpPKZ+nIaxPnAT+wEVOyOLO+KmOZvQz1vyKBCc2kGtRb+A=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.3.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "1deb30512d3b3aac93e06d730e7627d3ed8db0ae",
+          "integrity": "sha512-YS1jxIcAFwMgoFCCzfyGBofPHuiSix8Byu3QP+XZxNFeQZDuks9qL7qFNM6zTlI3TIuJH2sw9qU4yYZa7pg1Kw=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.10.1"
+        }
+      },
+      "releaseTag": "showcase@0.10.1",
+      "path": "./showcase-0.10.1/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.10.1",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.10.1/showcase-0.10.1.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "bc586a6984dfd0bb569af98d662d0475a49d4598",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.2.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "6131b578400fda3d3039bb7ec91fa5e28c615cc2",
+          "integrity": "sha512-qsfsOgjsht4/96eNXSATPfblpqNvIeYXwA5K/AxHCPJb68AjO9orNXZr/cm5Upmvw5CsYQFf2NJRDHk+CgGPjQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.2.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "fe5c0d02f7e088735ba9788658d6a71546d32dbe",
+          "integrity": "sha512-HEELW+cHf5eMOU434sxDS/++xei+LtByq+WVVgTwkpPKZ+nIaxPnAT+wEVOyOLO+KmOZvQz1vyKBCc2kGtRb+A=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.3.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "1deb30512d3b3aac93e06d730e7627d3ed8db0ae",
+          "integrity": "sha512-YS1jxIcAFwMgoFCCzfyGBofPHuiSix8Byu3QP+XZxNFeQZDuks9qL7qFNM6zTlI3TIuJH2sw9qU4yYZa7pg1Kw=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.10.2"
+        }
+      },
+      "releaseTag": "showcase@0.10.2",
+      "path": "./showcase-0.10.2/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.10.2",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.10.2/showcase-0.10.2.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "f95cdc4ae3785430bb5d4d146a110a28480a9a71",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "20ade4ffdf20691bd78490c6f1cdd75ac65446f6",
+          "integrity": "sha512-J4aLrhrpKH+B2WDDAaf1jk0K99vw5Hvy5LRVFMDO7LY+ROlpl4MKLyosx1BhMpkyrhWXnHgGiqII2V0LeThpbQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ef35119a578a254551e16eb75effa2c6f25247d3",
+          "integrity": "sha512-0JSDbvr8/bOObn7V6hn6svw8EhK5CY813vcNE1Q5h6AYaB2peGLyz0c9qI+LaDnVaSg+q0ms4vW9eWGTFfsMSg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.4.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ac818397165d5e1e2c05cc9b42d5617af7e49a1a",
+          "integrity": "sha512-qnLB2kXw28PdPssEmhFIVbdvq3L3An72+4ZbGb8L9Wel+MX+iNc39q+YdBP3U+SQ772kCp5qJZ8OaY3FWvHkUA=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.11.0"
+        }
+      },
+      "releaseTag": "showcase@0.11.0",
+      "path": "./showcase-0.11.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.11.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.11.0/showcase-0.11.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "266052b2af1cb60d5b97cc08a7a500e8683d2588",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "20ade4ffdf20691bd78490c6f1cdd75ac65446f6",
+          "integrity": "sha512-J4aLrhrpKH+B2WDDAaf1jk0K99vw5Hvy5LRVFMDO7LY+ROlpl4MKLyosx1BhMpkyrhWXnHgGiqII2V0LeThpbQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ef35119a578a254551e16eb75effa2c6f25247d3",
+          "integrity": "sha512-0JSDbvr8/bOObn7V6hn6svw8EhK5CY813vcNE1Q5h6AYaB2peGLyz0c9qI+LaDnVaSg+q0ms4vW9eWGTFfsMSg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.4.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ac818397165d5e1e2c05cc9b42d5617af7e49a1a",
+          "integrity": "sha512-qnLB2kXw28PdPssEmhFIVbdvq3L3An72+4ZbGb8L9Wel+MX+iNc39q+YdBP3U+SQ772kCp5qJZ8OaY3FWvHkUA=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.12.0"
+        }
+      },
+      "releaseTag": "showcase@0.12.0",
+      "path": "./showcase-0.12.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.12.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.12.0/showcase-0.12.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "7173a3279e5651e9626c74b3eddfd2923d96fba6",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "20ade4ffdf20691bd78490c6f1cdd75ac65446f6",
+          "integrity": "sha512-J4aLrhrpKH+B2WDDAaf1jk0K99vw5Hvy5LRVFMDO7LY+ROlpl4MKLyosx1BhMpkyrhWXnHgGiqII2V0LeThpbQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "2.3.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ef35119a578a254551e16eb75effa2c6f25247d3",
+          "integrity": "sha512-0JSDbvr8/bOObn7V6hn6svw8EhK5CY813vcNE1Q5h6AYaB2peGLyz0c9qI+LaDnVaSg+q0ms4vW9eWGTFfsMSg=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "0.4.0",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "ac818397165d5e1e2c05cc9b42d5617af7e49a1a",
+          "integrity": "sha512-qnLB2kXw28PdPssEmhFIVbdvq3L3An72+4ZbGb8L9Wel+MX+iNc39q+YdBP3U+SQ772kCp5qJZ8OaY3FWvHkUA=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.13.0"
+        }
+      },
+      "releaseTag": "showcase@0.13.0",
+      "path": "./showcase-0.13.0/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.13.0",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.13.0/showcase-0.13.0.tar.gz"
+    }
+  ]
+}
