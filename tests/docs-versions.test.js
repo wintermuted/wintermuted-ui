@@ -61,6 +61,26 @@ function fixture(t, href = "https://example.test/repo/showcase/cards.html#usage"
 }
 const settled = () => new Promise((resolve) => setImmediate(resolve));
 
+// A host that redirects some pages, as Cloudflare's asset handling sends page.html to page.
+// Like fetch, redirect "error" rejects any redirect and "follow" ends at the final address.
+function redirectingHost(redirects, current = identity(), releases = index("1.0.0")) {
+  const requests = [];
+  const arrivedAt = (url) => {
+    const response = new Response("");
+    Object.defineProperty(response, "url", { value: url });
+    return response;
+  };
+  const fetcher = async (url, init) => {
+    requests.push([url, init.redirect]);
+    if (url.endsWith("documentation.json")) return Response.json(current);
+    if (url.endsWith("index.json")) return Response.json(releases);
+    if (!redirects[url]) return arrivedAt(url);
+    if (init.redirect !== "follow") throw new TypeError("Failed to fetch");
+    return arrivedAt(redirects[url]);
+  };
+  return { fetcher, requests };
+}
+
 test("deployment resolution keeps production, previews and snapshots under the same Pages prefix", () => {
   for (const path of [
     "/repo/showcase/cards.html",
@@ -187,6 +207,68 @@ test("a missing archived page offers an explicit version-home fallback without s
   assert.equal(ui.details.open, false);
   assert.equal(ui.details.dataset.status, "warning");
   assert.equal(ui.control.title, ui.status.textContent);
+});
+
+test("pages the host redirects inside the chosen version open at their final address", async (t) => {
+  const base = "https://example.test/repo";
+  for (const { from, current, releases, choose, redirects, expected } of [
+    {
+      // A release home asks for index.html, which the host sends to the directory.
+      from: `${base}/releases/showcase-1.2.0/showcase/`,
+      current: identity("release"),
+      releases: index("1.2.0"),
+      choose: `${base}/showcase/`,
+      redirects: { [`${base}/showcase/index.html`]: `${base}/showcase/` },
+      expected: `${base}/showcase/`,
+    },
+    {
+      // The search page writes search.html into its address; the anchor still carries over.
+      from: `${base}/showcase/search.html?q=button#results`,
+      current: identity(),
+      releases: index("1.0.0"),
+      choose: `${base}/releases/showcase-1.0.0/showcase/`,
+      redirects: {
+        [`${base}/releases/showcase-1.0.0/showcase/search.html`]: `${base}/releases/showcase-1.0.0/showcase/search`,
+      },
+      expected: `${base}/releases/showcase-1.0.0/showcase/search#results`,
+    },
+  ]) {
+    const ui = fixture(t, from),
+      host = redirectingHost(redirects, current, releases),
+      navigated = [];
+    await initializeVersions(ui.window, host.fetcher, (url) => navigated.push(url));
+    ui.select.value = choose;
+    ui.select.dispatchEvent(new ui.window.Event("change"));
+    await settled();
+    assert.deepEqual(navigated, [expected], from);
+    assert.equal(ui.fallback.hidden, true);
+    assert.doesNotMatch(ui.status.textContent, /Could not check/);
+    for (const [url, redirect] of host.requests) {
+      assert.equal(redirect, url.endsWith(".json") ? "error" : "follow", url);
+    }
+  }
+});
+
+test("a redirect that leaves the chosen version offers its home instead of following", async (t) => {
+  const release = "https://example.test/repo/releases/showcase-1.0.0/showcase/";
+  for (const target of [
+    "https://elsewhere.test/repo/releases/showcase-1.0.0/showcase/cards",
+    "https://example.test/repo/showcase/cards",
+    "https://example.test/repo/releases/showcase-1.0.0/showcase-other/cards",
+  ]) {
+    const ui = fixture(t),
+      host = redirectingHost({ [`${release}cards.html`]: target }),
+      navigated = [];
+    await initializeVersions(ui.window, host.fetcher, (url) => navigated.push(url));
+    ui.select.value = release;
+    ui.select.dispatchEvent(new ui.window.Event("change"));
+    await settled();
+    assert.deepEqual(navigated, [], target);
+    assert.match(ui.status.textContent, /redirected outside showcase@1\.0\.0/);
+    assert.equal(ui.fallback.hidden, false);
+    assert.equal(ui.fallback.href, `${release}index.html`);
+    assert.equal(ui.select.value, "https://example.test/repo/showcase/");
+  }
 });
 
 test("empty, offline and malformed indexes retain readable docs with honest status and retry", async (t) => {
