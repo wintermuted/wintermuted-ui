@@ -3,26 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Landing Page Preview | Wintermuted UI Library Docs</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="./logo.png" />
-<link rel="apple-touch-icon" href="./logo.png" />
-    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
-    <script type="module" crossorigin src="./assets/landing-DRctWFbs.js"></script>
-    <script type="module" crossorigin src="./assets/LandingPage-BBqq777r.js"></script>
-    <script type="module" crossorigin src="./assets/preview-options-DsV1Ldt-.js"></script>
-    <script type="module" crossorigin src="./assets/page-templates-CPU-wlV3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/landing-Dt9qN6cS.css">
-    <link rel="stylesheet" crossorigin href="./assets/showcase-BJzET4Qt.css">
+    <meta name="color-scheme" content="light dark" />
+    <title>Wintermuted UI has moved</title>
+    <link rel="canonical" href="https://wintermuted-ui.jnyeholt.io/showcase/template-preview-landing" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/wintermuted-ui/showcase/logo.png" />
+    <style>:root { background: Canvas; color: CanvasText; } body { max-inline-size: 40rem; margin-block: 4rem; margin-inline: auto; padding-inline: 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; } a { display: inline-block; padding-block: 0.5rem; font-weight: 600; } bdi { white-space: nowrap; }</style>
   </head>
   <body>
-    <div id="landing-preview"></div>
-    <noscript
-      >This showcase preview needs JavaScript to mount the shared HTML. The
-      <a href="./agent-docs/page-templates.md">complete copyable template</a> works without
-      JavaScript.</noscript
-    >
-    
-    
+    <main>
+      <img src="/wintermuted-ui/showcase/wintermuted-ui.svg" alt="" width="64" height="64" />
+      <h1>Wintermuted UI has moved</h1>
+      <p>Its documentation, showcase and Storybook are now at <bdi translate="no">wintermuted-ui.jnyeholt.io</bdi>. Update your bookmarks and links.</p>
+      <p><a id="moved-link" href="https://wintermuted-ui.jnyeholt.io/showcase/template-preview-landing">Open this page at the new address</a></p>
+    </main>
+    <script>
+      (() => {
+        const link = document.getElementById("moved-link");
+        const target = new URL(link.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        link.href = target.href;
+      })();
+    </script>
   </body>
 </html>

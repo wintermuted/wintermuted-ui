@@ -4,26 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Wintermuted UI | CSS theme and React components</title>
-    <meta name="description" content="Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook." />
-    <link rel="canonical" href="https://wintermuted.github.io/wintermuted-ui/showcase/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Wintermuted UI" />
-    <meta property="og:title" content="Wintermuted UI | CSS theme and React components" />
-    <meta property="og:description" content="Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook." />
-    <meta property="og:url" content="https://wintermuted.github.io/wintermuted-ui/showcase/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Wintermuted UI | CSS theme and React components" />
-    <meta name="twitter:description" content="Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook." />
-    <link rel="icon" type="image/png" sizes="32x32" href="./showcase/logo.png" />
-    <style>:root { background: Canvas; color: CanvasText; } body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }</style>
+    <title>Wintermuted UI has moved</title>
+    <link rel="canonical" href="https://wintermuted-ui.jnyeholt.io/" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/wintermuted-ui/showcase/logo.png" />
+    <style>:root { background: Canvas; color: CanvasText; } body { max-inline-size: 40rem; margin-block: 4rem; margin-inline: auto; padding-inline: 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; } a { display: inline-block; padding-block: 0.5rem; font-weight: 600; } bdi { white-space: nowrap; }</style>
   </head>
   <body>
     <main>
-      <img src="./showcase/wintermuted-ui.svg" alt="" width="64" height="64" />
-      <h1>Wintermuted UI</h1>
-      <p>Explore a framework-independent CSS theme, try the playground and browse optional React components in Storybook.</p>
-      <p><a href="./showcase/">Open the Wintermuted UI showcase</a></p>
+      <img src="/wintermuted-ui/showcase/wintermuted-ui.svg" alt="" width="64" height="64" />
+      <h1>Wintermuted UI has moved</h1>
+      <p>Its documentation, showcase and Storybook are now at <bdi translate="no">wintermuted-ui.jnyeholt.io</bdi>. Update your bookmarks and links.</p>
+      <p><a id="moved-link" href="https://wintermuted-ui.jnyeholt.io/">Open this page at the new address</a></p>
     </main>
+    <script>
+      (() => {
+        const link = document.getElementById("moved-link");
+        const target = new URL(link.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        link.href = target.href;
+      })();
+    </script>
   </body>
 </html>
