@@ -29,7 +29,7 @@ Use the theme toolbar to select light or dark. This applies the existing theme r
 ## Other project catalogs
 
 Storybook composition adds independently hosted project catalogs to the sidebar:
-Game of Life, Icon Builder and Overworld. `.storybook/main.ts` composes each app
+Game of Life, Icon Builder and Go By Transit. `.storybook/main.ts` composes each app
 in the showcase's `packages/showcase/src/apps.json` that lists a `storybook`
 directory, from that directory under the app's URL. The showcase's project links
 read the same file, so an app's URL changes in one place when it moves.
