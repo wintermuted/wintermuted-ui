@@ -335,6 +335,8 @@ A second pass on each page runs axe's page-structure rules from
 `landmark-one-main`, `landmark-no-duplicate-main` and `landmark-unique`, with no
 exclusions. `tests/showcase-page-structure.test.js`
 checks the same structure in the authored pages without a browser.
+`browser-tests/site-root.test.js` runs both passes on the deployment's root and
+404 pages, which `scripts/stage-pages.mjs` generates outside the showcase.
 The scan runs at one width; code samples overflow at narrower widths too, so
 `tests/showcase.test.js` also requires every authored `<pre>` to be a focusable,
 named region. To exempt one element from one rule, link the issue that tracks
@@ -551,6 +553,33 @@ node scripts/documentation-url.mjs https://docs.example.test/
 ```
 
 The script rewrites each link to the old root, as written and percent-encoded, in every tracked file except changelogs and ADRs, including tests that expect the production URL. Then it updates the setting and lists the files it changed. Commit them; the next releases publish READMEs, the skill and `llms.txt` with the new links. Set the new host's deploy settings separately. The [agent usage guide](agent-usage.md#if-the-documentation-moves) covers what stays at the old address and for how long.
+
+### Cloudflare Worker configuration
+
+`wrangler.jsonc` configures the `wintermuted-ui` Worker that will serve `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), copied from corpo's [hosting template](https://github.com/wintermuted/corpo/tree/main/hosting). Nothing deploys it yet. Its assets directory is `gh-pages-out/`, the production site as the Pages deploy assembles it: the root page, `showcase/`, `storybook/`, `coverage/`, `badges/` and `releases/`.
+
+`scripts/stage-pages.mjs` copies `packages/showcase/site-root/` unchanged to the root of each site it stages, because Cloudflare reads these files only there:
+
+- `_headers` sets the security headers, and lets other Storybooks read and frame this one's.
+- `.assetsignore` leaves out `previews/` and the files only GitHub Pages uses.
+
+Unknown paths get `404.html` with a 404 status. `stage-pages.mjs` generates it beside the root `index.html`, and its links are root-absolute, so they work at any depth. GitHub Pages serves the same page for unknown paths. `/showcase/` serves its `index.html`, and `/showcase/buttons.html` redirects to `/showcase/buttons`, which serves the same page.
+
+To check it locally without a Cloudflare account, assemble the site the way the deploy does, then serve it at `http://localhost:8787`:
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach gh-pages-out origin/gh-pages
+export SITE_URL=https://wintermuted-ui.jnyeholt.io/
+npm run showcase:build
+npm run storybook:build
+node scripts/stage-pages.mjs
+git -C gh-pages-out checkout HEAD -- coverage badges
+npx wrangler deploy --dry-run
+npx wrangler dev
+```
+
+The `gh-pages` worktree brings `releases/` with it, as each deploy does, along with the last deploy's coverage and badge, which `stage-pages.mjs` removes. To check the snapshots against the GitHub releases as a deploy does, run `GITHUB_REPOSITORY=wintermuted/wintermuted-ui node scripts/stage-release-docs.mjs` with `gh` signed in.
 
 ## Nx Release
 

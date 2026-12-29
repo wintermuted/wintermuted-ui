@@ -1,0 +1,6 @@
+# Files in the assembled site that the Cloudflare Worker doesn't serve. gh-pages-out/ is a
+# worktree of the gh-pages branch, so it also holds GitHub Pages' files and PR previews.
+# Wrangler already leaves out _headers and this file.
+/.git
+/.nojekyll
+/previews/

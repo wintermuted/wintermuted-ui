@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 packages/ui-theme/react/
 .impeccable/hook.cache.json
+# The assembled site (a gh-pages worktree) and Wrangler's local state.
+gh-pages-out/
+.wrangler/

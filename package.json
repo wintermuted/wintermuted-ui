@@ -72,7 +72,8 @@
     "stylelint-config-standard": "^41.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
-    "webpack": "^5.102.1"
+    "webpack": "^5.102.1",
+    "wrangler": "^4.176.2"
   },
   "overrides": {
     "mermaid": {
@@ -86,6 +87,7 @@
   "allowScripts": {
     "esbuild": true,
     "fsevents": false,
-    "nx": true
+    "nx": true,
+    "workerd": false
   }
 }

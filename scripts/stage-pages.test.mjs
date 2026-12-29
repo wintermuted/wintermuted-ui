@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
-import { checkStorybook, stagePages } from "./stage-pages.mjs";
+import { checkStorybook, siteRootDir, stagePages } from "./stage-pages.mjs";
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { renderPage } from "../packages/showcase/src/templates/layout.mjs";
 
@@ -60,6 +60,15 @@ test("production publishes both validated sites and preserves PR previews", (t) 
   assert.equal(readFileSync(resolve(options.pagesDir, ".git"), "utf8"), "gitdir: preserved");
   assert.ok(existsSync(resolve(options.pagesDir, ".nojekyll")));
   assert.ok(!existsSync(resolve(options.pagesDir, "obsolete.html")));
+  // The Cloudflare Worker reads these only at the root of the assembled site.
+  for (const file of ["_headers", ".assetsignore"]) {
+    assert.equal(
+      readFileSync(resolve(options.pagesDir, file), "utf8"),
+      readFileSync(resolve(siteRootDir, file), "utf8"),
+      file,
+    );
+  }
+  assert.match(readFileSync(resolve(options.pagesDir, ".assetsignore"), "utf8"), /^\/previews\/$/m);
 });
 
 test("PR publication replaces only that PR and supports nested manager, iframe, and story links", (t) => {
@@ -98,6 +107,7 @@ test("PR publication replaces only that PR and supports nested manager, iframe, 
     );
   }
   assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/showcase/index.html")));
+  assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/_headers")));
 });
 
 test("invalid or incomplete output fails before replacing published content", (t) => {
@@ -194,6 +204,41 @@ test("the Pages root links to the showcase without redirecting and previews like
     assert.ok(existsSync(resolve(target, "showcase/index.html")));
     assert.equal(document.querySelector("h1").textContent, "Wintermuted UI");
     assert.equal(document.querySelector("main p").textContent, home.description);
+    dom.window.close();
+  }
+});
+
+test("the 404 page reaches the showcase from any unknown path, at a domain root or under one", (t) => {
+  const options = fixture(t);
+  const unhosted = { ...site };
+  delete unhosted.url;
+  for (const [url, root] of [
+    ["https://docs.example.test/showcase/", "https://docs.example.test/"],
+    ["https://docs.example.test/ui/showcase/", "https://docs.example.test/ui/"],
+    [undefined, "https://docs.example.test/"],
+  ]) {
+    stagePages({ ...options, siteConfig: url ? { ...site, url } : unhosted });
+    const dom = new JSDOM(readFileSync(resolve(options.pagesDir, "404.html"), "utf8"));
+    const { document } = dom.window;
+    assert.equal(document.querySelector("h1").textContent, "Page not found");
+    assert.equal(document.querySelector("main a").textContent, "Open the Wintermuted UI showcase");
+    for (const unknown of ["no-such-page", "showcase/no-such-page.html", "releases/a/b/c/"]) {
+      const at = new URL(unknown, root);
+      for (const [selector, attribute, path] of [
+        ["main a", "href", "showcase/"],
+        ["main img", "src", "showcase/wintermuted-ui.svg"],
+        ['link[rel="icon"]', "href", "showcase/logo.png"],
+      ])
+        assert.equal(
+          new URL(document.querySelector(selector).getAttribute(attribute), at).href,
+          new URL(path, root).href,
+          `${selector} from ${at}`,
+        );
+    }
+    // An error page isn't a page to share or index, and never sends readers elsewhere by itself.
+    assert.equal(document.querySelector('link[rel="canonical"], meta[property^="og:"]'), null);
+    assert.equal(document.querySelector("meta[http-equiv]"), null);
+    assert.equal(document.querySelector("script"), null);
     dom.window.close();
   }
 });

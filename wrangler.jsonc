@@ -1,0 +1,34 @@
+// Cloudflare Worker configuration for wintermuted-ui, from corpo's hosting template.
+// It follows ADR 0007 and the move runbook:
+// https://github.com/wintermuted/corpo/blob/main/hosting/README.md
+// Wrangler 4.135.0 or later reads this file.
+// Don't add "main" or "build". The deploy and preview jobs hold an account-wide Cloudflare
+// token, so they run only Wrangler on the site CI built, never code from the repository.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The Worker's name, the same as the repository's.
+  "name": "wintermuted-ui",
+  // The day this file was copied. Static assets don't depend on it, but Wrangler requires one.
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    // The production site as scripts/stage-pages.mjs and the Pages deploy assemble it: the root
+    // page, showcase/, storybook/, coverage/, badges/ and releases/. The .assetsignore that
+    // stage-pages copies there leaves out previews/ and the files only GitHub Pages uses.
+    "directory": "./gh-pages-out",
+    // The site is static pages with no client-side routes, so an unknown page is a 404, as on
+    // GitHub Pages: the 404.html that stage-pages writes at the root, with its links root-absolute.
+    "not_found_handling": "404-page",
+    // Cloudflare's default: /showcase/ serves showcase/index.html, /showcase/buttons serves
+    // showcase/buttons.html, and /showcase/buttons.html redirects to /showcase/buttons.
+    "html_handling": "auto-trailing-slash",
+  },
+  // Production is served only at the app's subdomain of jnyeholt.io. Never use "mail", which
+  // sign-in email uses.
+  "routes": [{ "pattern": "wintermuted-ui.jnyeholt.io", "custom_domain": true }],
+  "workers_dev": false,
+  // Pull request previews are served only on workers.dev, at
+  // pr-<number>-wintermuted-ui.wintermuted.workers.dev. Never add a jnyeholt.io preview domain.
+  "preview_urls": true,
+  // Worker Previews need this block. A static app has no variables or bindings, so it's empty.
+  "previews": {},
+}
