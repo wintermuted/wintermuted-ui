@@ -34,8 +34,8 @@ It requires no Figma tool, account installation, MCP service, or publishing step
 
 Read [agent usage](../../../docs/agent-usage.md) for documentation discovery.
 No Wintermuted source checkout is required in a consuming application.
-Start with the [released combination index](https://wintermuted.github.io/wintermuted-ui/releases/index.json)
-and [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt).
+Start with the [released combination index](https://wintermuted-ui.jnyeholt.io/releases/index.json)
+and [released documentation index](https://wintermuted-ui.jnyeholt.io/releases/llms.txt).
 In an installed consumer, inspect each installed package's exports, README,
 consumer guide, peer ranges, and generated declarations. Prefer a sealed snapshot
 from the released documentation index matching every Wintermuted package used.

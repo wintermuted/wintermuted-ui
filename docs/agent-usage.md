@@ -269,7 +269,7 @@ not `"system"`. No core ThemeProvider is required by these wrappers.
 
 The six packages are not yet published. Verify registry availability and
 installed exports before using these source-revision examples. The
-[React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+[React runtime showcase](https://wintermuted-ui.jnyeholt.io/showcase/react-runtimes.html)
 runs the shared external-peer examples; its installation sections document
 both entries without implying that npm publication has occurred.
 
@@ -303,15 +303,15 @@ Start component selection with `agent-docs/component-catalog.md` or its structur
 
 Component Markdown is generated from the canonical React README and checked against component exports. Update those existing contracts rather than editing generated output. Applications continue to own routing, fetching, filtering, sorting, formatting, translations, and notification timing.
 
-Share the [production index](https://wintermuted.github.io/wintermuted-ui/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. A pull request's Worker Preview has its own index at `showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
+Share the [production index](https://wintermuted-ui.jnyeholt.io/showcase/llms.txt) with your agent once the documentation deployment containing it has succeeded. A pull request's Worker Preview has its own index at `showcase/llms.txt`, describing that preview's source. Local development serves the index at `http://localhost:4174/showcase/llms.txt`.
 
-For installed packages, prefer the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
+For installed packages, prefer the [released documentation index](https://wintermuted-ui.jnyeholt.io/releases/llms.txt), also available as `releases/index.json`. Select a snapshot matching the exact versions of every Wintermuted package your application uses: theme/core/adapter are independently versioned. The showcase version labels the archive, not a shared package version. CSS-only and adapter-only applications need match only the packages they actually install.
 
 Each catalog records component package versions and the CSS package version. `agent-docs/documentation.json` distinguishes `source` deployments from sealed `release` snapshots, recording the actual source commit and, for releases, verified npm checksums. Source manifest versions alone do not prove publication. No matching snapshot means guidance for that combination has not been archived; inspect the installed declarations/exports rather than claim latest docs match. Historical archives without sealed evidence are not backfilled. Snapshot component catalogs link to pinned Storybook source because live Storybook is not version-archived.
 
 ### If the documentation moves
 
-The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/`, is set once in `scripts/documentation-url.json`. If it moves to another address:
+The documentation's root URL, now `https://wintermuted-ui.jnyeholt.io/`, is set once in `scripts/documentation-url.json`. It moved there from `https://wintermuted.github.io/wintermuted-ui/` in December 2026, and the points below apply to that old root. If it moves to another address:
 
 - The new root serves the whole tree first: `showcase/`, `storybook/` and every sealed snapshot under `releases/`, with `releases/llms.txt` and `releases/index.json`. A snapshot keeps its path under `releases/`, so a pinned version is at the same place under the new root.
 - From the next release on, this repository's links, the package READMEs, the design-to-code skill and the generated `llms.txt` name the new root.

@@ -1,7 +1,7 @@
 # 0018: Adopt the wintermuted accessibility standard
 
 - Status: Accepted
-- Status note: The standard's badges and statement are in place. [`docs/accessibility.md`](../accessibility.md) is the statement, and CI writes the WCAG 2.2 AA checks badge from the showcase page scans, which production Pages deploys after CI publish with the site they checked.
+- Status note: The standard's badges and statement are in place. [`docs/accessibility.md`](../accessibility.md) is the statement, and CI writes the WCAG 2.2 AA checks badge from the showcase page scans, which production documentation deploys after CI publish with the site they checked.
 - Date: 2026-12-20
 - Supersedes: None
 - Superseded by: None

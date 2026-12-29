@@ -10,7 +10,7 @@ landing page, and explicit bottom-aligned versus scroll-sticky footer variants.
 
 ## Run the composition examples
 
-The [showcase composition page](https://wintermuted.github.io/wintermuted-ui/showcase/recipes.html)
+The [showcase composition page](https://wintermuted-ui.jnyeholt.io/showcase/recipes.html)
 runs complete settings forms, searchable lists, sortable tables, and destructive
 confirmations. Storybook's **Recipes / Composition** group uses the same source
 modules, with empty and persistence-failure scenarios, not copied implementations.
