@@ -1,13 +1,5 @@
 import assert from "node:assert/strict";
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
@@ -41,54 +33,40 @@ export function checkStorybook(directory) {
   assert.ok(Object.keys(index.entries).length > 0, "Storybook has no published stories or docs");
 }
 
-// Files copied unchanged to the root of every staged site: the Cloudflare Worker's `_headers` and
-// `.assetsignore`, which Wrangler reads only at the root of its assets directory.
+// Files copied unchanged to the root of every staged site: the Cloudflare Worker's `_headers`, which
+// Wrangler reads only at the root of its assets directory.
 export const siteRootDir = fileURLToPath(
   new URL("../packages/showcase/site-root/", import.meta.url),
 );
 
+// Stages the whole site in a fresh `siteDir`, which is the Worker's assets directory: the root page,
+// the 404 page, the showcase and Storybook. The deploy then adds coverage, the badge and releases/.
 export function stagePages({
   showcaseDir,
   storybookDir,
-  pagesDir,
-  previewNumber,
+  siteDir,
   siteConfig = site,
   siteRoot = siteRootDir,
 }) {
-  assert.ok(
-    previewNumber === undefined || /^[1-9]\d*$/.test(String(previewNumber)),
-    "Invalid PR number",
-  );
   assert.ok(existsSync(resolve(showcaseDir, "showcase", "index.html")), "Missing built showcase");
   checkStorybook(storybookDir);
 
-  const target =
-    previewNumber === undefined ? pagesDir : resolve(pagesDir, "previews", `pr-${previewNumber}`);
-  if (previewNumber !== undefined) {
-    rmSync(target, { recursive: true, force: true });
-  } else if (existsSync(target)) {
-    for (const name of readdirSync(target)) {
-      if (name !== ".git" && name !== "previews" && name !== "releases")
-        rmSync(resolve(target, name), { recursive: true, force: true });
-    }
-  }
-  mkdirSync(target, { recursive: true });
-  cpSync(siteRoot, target, { recursive: true });
-  cpSync(showcaseDir, target, { recursive: true });
-  cpSync(storybookDir, resolve(target, "storybook"), { recursive: true });
+  rmSync(siteDir, { recursive: true, force: true });
+  mkdirSync(siteDir, { recursive: true });
+  cpSync(siteRoot, siteDir, { recursive: true });
+  cpSync(showcaseDir, siteDir, { recursive: true });
+  cpSync(storybookDir, resolve(siteDir, "storybook"), { recursive: true });
   // Generated here, not in the showcase build, so sealed release archives keep only `.nojekyll` and `showcase/`.
-  writeFileSync(resolve(target, "index.html"), renderPagesRoot(siteConfig));
-  writeFileSync(resolve(target, "404.html"), renderNotFound(siteConfig));
-  writeFileSync(resolve(pagesDir, ".nojekyll"), "");
+  writeFileSync(resolve(siteDir, "index.html"), renderPagesRoot(siteConfig));
+  writeFileSync(resolve(siteDir, "404.html"), renderNotFound(siteConfig));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  assert.ok(process.argv.length <= 3, "Usage: node scripts/stage-pages.mjs [PR-number]");
+  assert.ok(process.argv.length <= 2, "Usage: node scripts/stage-pages.mjs");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   stagePages({
     showcaseDir: resolve(root, "dist/packages/showcase"),
     storybookDir: resolve(root, "dist/packages/storybook"),
-    pagesDir: resolve(root, "gh-pages-out"),
-    previewNumber: process.argv[2],
+    siteDir: resolve(root, "dist/site"),
   });
 }

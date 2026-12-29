@@ -206,7 +206,7 @@ function renderLinkPreview(site, page) {
     .join("\n    ");
 }
 
-// The Pages deployment root links visitors to the showcase homepage and previews exactly like it when shared.
+// The deployment root links visitors to the showcase homepage and previews exactly like it when shared.
 // It doesn't redirect: an instant meta refresh is a pattern phishing pages use and filters can count against.
 export function renderPagesRoot(site) {
   const home = validateSite(site).get("index.html");

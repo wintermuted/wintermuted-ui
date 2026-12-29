@@ -14,7 +14,7 @@ before making changes, or return to the [documentation index](README.md).
 - [Static accessibility](#static-accessibility)
 - [Static internationalization](#static-internationalization)
 - [Local consumer linking](#local-consumer-linking)
-- [Pages deployments](#pages-deployments)
+- [Documentation deployments](#documentation-deployments)
 - [Releases](#nx-release)
 
 ## Package metrics
@@ -35,7 +35,7 @@ Coverage badges measure runtime-transformed React library code exercised by
 component and integration unit tests, excluding tests, tooling, and CSS.
 The aggregate badges combine `ui-react` and `ui-react-select`; the package
 listing separates their line coverage, weighted by measured line counts rather
-than averaging file percentages. The Pages workflow publishes coverage from
+than averaging file percentages. The documentation deploy publishes coverage from
 successful `main` deployments (package badges become available after the first
 deployment with this reporter); PR previews cannot replace production coverage.
 Download the `react-unit-coverage` artifact from a workflow run for the per-file
@@ -365,8 +365,8 @@ CI's "WCAG 2.2 AA checks badge" job reads both React lanes' reports and writes
 the [standard's endpoint badge](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md#endpoint-badge)
 with `scripts/showcase-axe-badge.mjs`. It fails when a scan fails, no scans
 ran, or the scan run errored, on pull requests as well as on `main`. Production
-Pages deploys publish it at `badges/accessibility.json`, with the site those
-scans checked; see [Pages deployments](#pages-deployments).
+deploys publish it at `badges/accessibility.json`, with the site those
+scans checked; see [Documentation deployments](#documentation-deployments).
 
 **Known gaps.** What the checks don't cover is listed at the end of the
 statement's [Automated checks](accessibility.md#automated-checks), and barriers
@@ -536,11 +536,22 @@ npm run unlink:local -- ../sub-killer ../cv
 
 These Bash helpers resolve relative paths from the invoking directory and link the CSS-only theme workspace, not the private root. Internal npm workspaces are linked automatically during installation. For React consumer linking, see the migration guide.
 
-## Pages deployments
+## Documentation deployments
 
-Production documentation remains at [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/), with [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/) alongside it. Production publishes both sites together after CI finishes on each push to `main`, passed or failed, so the site ships with the [WCAG checks badge](#accessibility) from CI's scans of the same commit; it also deploys after Auto Release and when dispatched. Pull requests publish `/previews/pr-<number>/showcase/` and `/previews/pr-<number>/storybook/`; the preview comment links to both after a successful Pages deployment. Closing a PR removes both preview directories and republishes the remaining site. Every cleanup run, including a daily scheduled one, removes the preview of any PR that isn't open, so a closure that didn't start a cleanup run doesn't leave its preview behind.
+`deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository still name the old GitHub Pages address, [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/) and [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/), until [moving the documentation](#moving-the-documentation) points them at the new one. Nothing deploys to GitHub Pages any more, so the old address keeps the last site it published.
 
-Deployments consume built output, not copied source. Production replacements preserve all PR previews, and a PR deployment replaces only its own preview. A new push to a pull request cancels that pull request's older deployment run. Every other deployment run has a concurrency group of its own, so it's never cancelled, whether it's running or still waiting. The deployment job and the cleanup workflow also share the `pages` concurrency group, whose `queue: max` keeps pending cleanup runs from being replaced by newer runs (up to GitHub's 100-pending-run limit). The deployment job holds that group from staging `gh-pages` until the site is live, so no other run can publish in between. Production always builds `main`'s current commit, not the commit that triggered the run, so runs that finish waiting out of order can't publish older content. A deploy after CI skips itself when `main` has moved past the commit CI scanned, or when that CI run has a later attempt, because the newer run deploys instead. Release commits on top of the scanned commit don't count as moving past it, so CI's deploy still publishes a release that Auto Release pushed before CI finished. A release commit has Nx Release's `chore(release): publish` subject and one parent, and changes only `package.json`, `package-lock.json` and `CHANGELOG.md` files; a commit with that subject that changes anything else needs its own scan. Deploys after Auto Release or by hand publish the badge of the newest finished, uncancelled CI push run that scanned the commit they build or, for a release commit, which gets no CI run of its own, the commit it was released from. With no such run, for example while `main`'s CI is still running, the deploy skips with a notice and the published site and badge stay until `main`'s CI run deploys. A missing or malformed badge from the chosen run publishes as `failing · no scans ran`. Previews never change the root badge. Cleanup republishes an existing Pages tree even if no preview needs removing, allowing a retry to reconcile a previous publication failure. The workflow can also be dispatched manually; dispatch from `main` to refresh production. Manual runs on other refs are skipped before staging or publishing documentation and coverage.
+The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/`, `storybook/`, `coverage/`, in production the [WCAG checks badge](#accessibility) at `badges/accessibility.json`, and `releases/`. Production builds and deploys it after CI finishes on each push to `main`, passed or failed, so the site ships with the badge from CI's scans of the same commit. It also deploys after Auto Release and when dispatched from `main`; a run dispatched from another ref builds nothing. Every build sets `SITE_URL` to the new address, previews included, so canonical and `og:url` tags name it.
+
+The workflow has four jobs:
+
+- `releases`, in production only, adds each newly sealed showcase GitHub release to the `release-docs` branch, which stores `releases/` outside `gh-pages`. It's the only job that can push. It uses only Node's built-in modules, pushes without force, and fails rather than change or remove a release the branch already holds.
+- `site` builds and checks both sites and coverage, assembles the site with `scripts/stage-pages.mjs` and `scripts/stage-release-docs.mjs`, and uploads it as the `site` artifact. Its token can only read.
+- `cloudflare` deploys that artifact with the Wrangler version `package-lock.json` pins. It's the only job with the Cloudflare token, from the `cloudflare` environment, which only `main` can use, and it checks out only `wrangler.jsonc`, the lockfile and `.nvmrc`.
+- `cloudflare-health` checks that the address serves each part of the site.
+
+A pull request that changes the documentation builds the same site, without the badge. `cloudflare-preview.yml` then publishes that run's `site` artifact as a Worker Preview at `pr-<number>-wintermuted-ui.wintermuted.workers.dev` and links it in a comment, and `cloudflare-preview-cleanup.yml` deletes the preview when the pull request closes. Both come from corpo's template, run from `main` and never check out the pull request's code. GitHub Pages previews published before the move stay until `cleanup-showcase-preview.yml` removes them: every run, including a daily scheduled one, removes the Pages preview of any pull request that isn't open and republishes the rest of the old site.
+
+A new push to a pull request cancels that pull request's older run. Every other run has a concurrency group of its own, so it's never cancelled, whether it's running or still waiting. The `releases` and `cloudflare` jobs each wait in a queue of their own, whose `queue: max` keeps pending runs from being replaced by newer ones (up to GitHub's 100-pending-run limit). Production always builds `main`'s current commit, not the commit that triggered the run. When its turn comes, it deploys only if that commit is still `main`'s head, the `release-docs` branch hasn't moved since the site read it, and the run is on its latest attempt; otherwise the run that moved them deploys instead. So runs that finish out of order can't publish older content or fewer releases. A deploy after CI skips itself when `main` has moved past the commit CI scanned, or when that CI run has a later attempt, because the newer run deploys instead. Release commits on top of the scanned commit don't count as moving past it, so CI's deploy still publishes a release that Auto Release pushed before CI finished. A release commit has Nx Release's `chore(release): publish` subject and one parent, and changes only `package.json`, `package-lock.json` and `CHANGELOG.md` files; a commit with that subject that changes anything else needs its own scan. Deploys after Auto Release or by hand publish the badge of the newest finished, uncancelled CI push run that scanned the commit they build or, for a release commit, which gets no CI run of its own, the commit it was released from. With no such run, for example while `main`'s CI is still running, the deploy skips with a notice and the published site and badge stay until `main`'s CI run deploys. A missing or malformed badge from the chosen run publishes as `failing · no scans ran`.
 
 ### Moving the documentation
 
@@ -556,30 +567,25 @@ The script rewrites each link to the old root, as written and percent-encoded, i
 
 ### Cloudflare Worker configuration
 
-`wrangler.jsonc` configures the `wintermuted-ui` Worker that will serve `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), copied from corpo's [hosting template](https://github.com/wintermuted/corpo/tree/main/hosting). Nothing deploys it yet. Its assets directory is `gh-pages-out/`, the production site as the Pages deploy assembles it: the root page, `showcase/`, `storybook/`, `coverage/`, `badges/` and `releases/`.
+`wrangler.jsonc` configures the Worker, copied from corpo's [hosting template](https://github.com/wintermuted/corpo/tree/main/hosting). Its assets directory is `dist/site/`, the site the deploy assembles. It has no `main` or `build`, so the jobs that hold the Cloudflare token run only Wrangler on the site CI built.
 
-`scripts/stage-pages.mjs` copies `packages/showcase/site-root/` unchanged to the root of each site it stages, because Cloudflare reads these files only there:
+`scripts/stage-pages.mjs` stages the root page, the 404 page, the showcase and Storybook in a fresh `dist/site/`. It copies `packages/showcase/site-root/` unchanged to the site's root, because Cloudflare reads `_headers` only there. `_headers` sets the security headers, and lets other Storybooks read and frame this one's.
 
-- `_headers` sets the security headers, and lets other Storybooks read and frame this one's.
-- `.assetsignore` leaves out `previews/` and the files only GitHub Pages uses.
-
-Unknown paths get `404.html` with a 404 status. `stage-pages.mjs` generates it beside the root `index.html`, and its links are root-absolute, so they work at any depth. GitHub Pages serves the same page for unknown paths. `/showcase/` serves its `index.html`, and `/showcase/buttons.html` redirects to `/showcase/buttons`, which serves the same page.
+Unknown paths get `404.html` with a 404 status. `stage-pages.mjs` generates it beside the root `index.html`, and its links are root-absolute, so they work at any depth. `/showcase/` serves its `index.html`, and `/showcase/buttons.html` redirects to `/showcase/buttons`, which serves the same page.
 
 To check it locally without a Cloudflare account, assemble the site the way the deploy does, then serve it at `http://localhost:8787`:
 
 ```sh
-git fetch origin gh-pages
-git worktree add --detach gh-pages-out origin/gh-pages
 export SITE_URL=https://wintermuted-ui.jnyeholt.io/
 npm run showcase:build
 npm run storybook:build
 node scripts/stage-pages.mjs
-git -C gh-pages-out checkout HEAD -- coverage badges
+node scripts/stage-release-docs.mjs
 npx wrangler deploy --dry-run
 npx wrangler dev
 ```
 
-The `gh-pages` worktree brings `releases/` with it, as each deploy does, along with the last deploy's coverage and badge, which `stage-pages.mjs` removes. To check the snapshots against the GitHub releases as a deploy does, run `GITHUB_REPOSITORY=wintermuted/wintermuted-ui node scripts/stage-release-docs.mjs` with `gh` signed in.
+`stage-release-docs.mjs` copies `releases/` from the `release-docs` branch, as every deploy does. The deploy also copies `coverage/` from `npm run test:coverage` into the site and, in production, adds the badge; a local check can leave them out. Only the deploy's `releases` job runs `stage-release-docs.mjs --publish`, which adds new releases to the branch.
 
 ## Nx Release
 

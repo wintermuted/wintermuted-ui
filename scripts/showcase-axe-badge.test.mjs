@@ -288,7 +288,7 @@ test("a release commit has Nx Release's subject, one parent and only release fil
   }
 });
 
-test("root staging puts a failing badge in the site and replaces the one published before", (t) => {
+test("the deploy puts CI's badge, a failing one included, in a freshly staged site", (t) => {
   const directory = mkdtempSync(join(tmpdir(), "showcase-axe-site-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const write = (path, content) => {
@@ -314,23 +314,18 @@ test("root staging puts a failing badge in the site and replaces the one publish
     message: "failing · 3 of 244 tests",
     color: colors.failing,
   };
-  // The live site from an earlier deploy, with its passing badge and a preview's own copy.
-  write("gh-pages-out/badges/accessibility.json", JSON.stringify(passing));
-  write("gh-pages-out/previews/pr-7/badges/accessibility.json", JSON.stringify(passing));
+  // An earlier site, with a passing badge.
+  write("dist/site/badges/accessibility.json", JSON.stringify(passing));
   // CI's artifact for the commit this deploy builds.
   write("wcag-badge/accessibility.json", JSON.stringify(failing));
-  const site = (path) => JSON.parse(readFileSync(join(directory, "gh-pages-out", path), "utf8"));
+  const site = (path) => JSON.parse(readFileSync(join(directory, "dist/site", path), "utf8"));
   const options = {
     showcaseDir: join(directory, "showcase-output"),
     storybookDir: join(directory, "storybook-output"),
-    pagesDir: join(directory, "gh-pages-out"),
+    siteDir: join(directory, "dist/site"),
   };
 
-  // A preview never touches the root badge.
-  stagePages({ ...options, previewNumber: "9" });
-  assert.deepEqual(site("badges/accessibility.json"), passing);
-
-  // Root staging, then the deploy's badge command exactly as the workflow runs it.
+  // Staging, then the deploy's badge command exactly as the workflow runs it.
   const workflow = readFileSync(
     join(root, ".github/workflows/deploy-showcase-pages.yml"),
     "utf8",
@@ -339,14 +334,13 @@ test("root staging puts a failing badge in the site and replaces the one publish
     .match(/^ +node (scripts\/showcase-axe-badge\.mjs --stage .+)$/m)[1]
     .split(" ");
   stagePages(options);
-  assert.equal(existsSync(join(options.pagesDir, "badges/accessibility.json")), false);
+  assert.equal(existsSync(join(options.siteDir, "badges/accessibility.json")), false);
   const result = spawnSync(process.execPath, [join(root, command[0]), ...command.slice(1)], {
     cwd: directory,
     encoding: "utf8",
   });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(site("badges/accessibility.json"), failing);
-  assert.deepEqual(site("previews/pr-7/badges/accessibility.json"), passing);
 });
 
 test("the deploy recognises Nx Release's version commits", () => {

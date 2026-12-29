@@ -103,3 +103,4 @@ inferred approval dates.
 | [0018](0018-adopt-wintermuted-accessibility-standard.md)            | Adopt the wintermuted accessibility standard                         | Accepted |
 | [0019](0019-library-neutral-internationalization-contract.md)       | Keep the component packages free of an i18n library                  | Accepted |
 | [0020](0020-follow-dir-in-theme-css.md)                             | Follow dir with attribute selectors in theme CSS                     | Proposed |
+| [0021](0021-host-the-documentation-on-cloudflare-workers.md)        | Host the documentation on Cloudflare Workers                         | Accepted |

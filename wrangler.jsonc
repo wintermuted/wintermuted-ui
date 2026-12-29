@@ -1,5 +1,5 @@
 // Cloudflare Worker configuration for wintermuted-ui, from corpo's hosting template.
-// It follows ADR 0007 and the move runbook:
+// It follows ADR 0008 and the move runbook:
 // https://github.com/wintermuted/corpo/blob/main/hosting/README.md
 // Wrangler 4.135.0 or later reads this file.
 // Don't add "main" or "build". The deploy and preview jobs hold an account-wide Cloudflare
@@ -11,12 +11,12 @@
   // The day this file was copied. Static assets don't depend on it, but Wrangler requires one.
   "compatibility_date": "2026-12-28",
   "assets": {
-    // The production site as scripts/stage-pages.mjs and the Pages deploy assemble it: the root
-    // page, showcase/, storybook/, coverage/, badges/ and releases/. The .assetsignore that
-    // stage-pages copies there leaves out previews/ and the files only GitHub Pages uses.
-    "directory": "./gh-pages-out",
-    // The site is static pages with no client-side routes, so an unknown page is a 404, as on
-    // GitHub Pages: the 404.html that stage-pages writes at the root, with its links root-absolute.
+    // The site that deploy-showcase-pages.yml assembles, with scripts/stage-pages.mjs and
+    // scripts/stage-release-docs.mjs: the root page, showcase/, storybook/, coverage/, badges/
+    // and releases/. The deploy and preview jobs download it here from the run that built it.
+    "directory": "./dist/site",
+    // The site is static pages with no client-side routes, so an unknown page is a 404: the
+    // 404.html that stage-pages writes at the root, with its links root-absolute.
     "not_found_handling": "404-page",
     // Cloudflare's default: /showcase/ serves showcase/index.html, /showcase/buttons serves
     // showcase/buttons.html, and /showcase/buttons.html redirects to /showcase/buttons.

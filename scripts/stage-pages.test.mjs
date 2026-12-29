@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
@@ -14,7 +22,7 @@ function fixture(t) {
   const options = {
     showcaseDir: resolve(root, "showcase-output"),
     storybookDir: resolve(root, "storybook-output"),
-    pagesDir: resolve(root, "pages"),
+    siteDir: resolve(root, "site"),
   };
   const write = (path, content = "existing") => {
     mkdirSync(dirname(path), { recursive: true });
@@ -36,83 +44,41 @@ function fixture(t) {
     resolve(options.storybookDir, "index.json"),
     JSON.stringify({ entries: { "components-button--playground": { type: "story" } } }),
   );
-  write(resolve(options.pagesDir, ".git"), "gitdir: preserved");
   return { ...options, write };
 }
 
-test("production publishes both validated sites and preserves PR previews", (t) => {
+test("staging replaces the whole site with both validated sites, the root pages and the Worker's headers", (t) => {
   const options = fixture(t);
-  options.write(resolve(options.pagesDir, "previews/pr-7/storybook/index.html"));
-  options.write(
-    resolve(options.pagesDir, "releases/showcase-1.0.0/showcase/llms.txt"),
-    "immutable",
-  );
-  options.write(resolve(options.pagesDir, "obsolete.html"));
+  for (const stale of [
+    "obsolete.html",
+    "previews/pr-7/storybook/index.html",
+    "releases/showcase-1.0.0/showcase/llms.txt",
+    ".nojekyll",
+  ])
+    options.write(resolve(options.siteDir, stale));
   stagePages(options);
-  assert.equal(readFileSync(resolve(options.pagesDir, "showcase/index.html"), "utf8"), "showcase");
-  assert.ok(existsSync(resolve(options.pagesDir, "storybook/iframe.html")));
-  assert.ok(existsSync(resolve(options.pagesDir, "storybook/index.json")));
-  assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/storybook/index.html")));
+  // The deploy adds coverage/, badges/ and releases/ afterwards. Nothing else is in the site.
+  assert.deepEqual(readdirSync(options.siteDir).sort(), [
+    "404.html",
+    "_headers",
+    "index.html",
+    "showcase",
+    "storybook",
+  ]);
+  assert.equal(readFileSync(resolve(options.siteDir, "showcase/index.html"), "utf8"), "showcase");
+  assert.ok(existsSync(resolve(options.siteDir, "storybook/iframe.html")));
+  assert.ok(existsSync(resolve(options.siteDir, "storybook/index.json")));
+  // The Cloudflare Worker reads its headers only at the root of its assets directory.
   assert.equal(
-    readFileSync(resolve(options.pagesDir, "releases/showcase-1.0.0/showcase/llms.txt"), "utf8"),
-    "immutable",
+    readFileSync(resolve(options.siteDir, "_headers"), "utf8"),
+    readFileSync(resolve(siteRootDir, "_headers"), "utf8"),
   );
-  assert.equal(readFileSync(resolve(options.pagesDir, ".git"), "utf8"), "gitdir: preserved");
-  assert.ok(existsSync(resolve(options.pagesDir, ".nojekyll")));
-  assert.ok(!existsSync(resolve(options.pagesDir, "obsolete.html")));
-  // The Cloudflare Worker reads these only at the root of the assembled site.
-  for (const file of ["_headers", ".assetsignore"]) {
-    assert.equal(
-      readFileSync(resolve(options.pagesDir, file), "utf8"),
-      readFileSync(resolve(siteRootDir, file), "utf8"),
-      file,
-    );
-  }
-  assert.match(readFileSync(resolve(options.pagesDir, ".assetsignore"), "utf8"), /^\/previews\/$/m);
-});
-
-test("PR publication replaces only that PR and supports nested manager, iframe, and story links", (t) => {
-  const options = fixture(t);
-  options.write(resolve(options.pagesDir, "showcase/index.html"), "production");
-  options.write(resolve(options.pagesDir, "storybook/index.html"), "production");
-  options.write(resolve(options.pagesDir, "previews/pr-8/storybook/index.html"), "other PR");
-  options.write(resolve(options.pagesDir, "previews/pr-7/stale.js"));
-  stagePages({ ...options, previewNumber: 7 });
-  assert.equal(
-    readFileSync(resolve(options.pagesDir, "showcase/index.html"), "utf8"),
-    "production",
-  );
-  assert.equal(
-    readFileSync(resolve(options.pagesDir, "storybook/index.html"), "utf8"),
-    "production",
-  );
-  assert.equal(
-    readFileSync(resolve(options.pagesDir, "previews/pr-8/storybook/index.html"), "utf8"),
-    "other PR",
-  );
-  assert.ok(!existsSync(resolve(options.pagesDir, "previews/pr-7/stale.js")));
-  checkStorybook(resolve(options.pagesDir, "previews/pr-7/storybook"));
-  for (const base of [
-    "https://example.test/repo/storybook/",
-    "https://example.test/repo/previews/pr-7/storybook/",
-  ]) {
-    const deepLink = new URL("?path=/story/components-button--playground", base);
-    assert.equal(
-      new URL("./iframe.html?id=components-button--playground&viewMode=story", deepLink).pathname,
-      `${new URL(base).pathname}iframe.html`,
-    );
-    assert.equal(
-      new URL("./assets/preview.js", deepLink).pathname,
-      `${new URL(base).pathname}assets/preview.js`,
-    );
-  }
-  assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/showcase/index.html")));
-  assert.ok(existsSync(resolve(options.pagesDir, "previews/pr-7/_headers")));
+  assert.deepEqual(readdirSync(siteRootDir), ["_headers"]);
 });
 
 test("invalid or incomplete output fails before replacing published content", (t) => {
   const options = fixture(t);
-  options.write(resolve(options.pagesDir, "storybook/index.html"), "production");
+  options.write(resolve(options.siteDir, "storybook/index.html"), "production");
   options.write(
     resolve(options.storybookDir, "iframe.html"),
     '<script src="/assets/preview.js"></script>',
@@ -127,43 +93,50 @@ test("invalid or incomplete output fails before replacing published content", (t
   rmSync(resolve(options.storybookDir, "index.json"));
   assert.throws(() => stagePages(options), /ENOENT/);
   assert.equal(
-    readFileSync(resolve(options.pagesDir, "storybook/index.html"), "utf8"),
+    readFileSync(resolve(options.siteDir, "storybook/index.html"), "utf8"),
     "production",
   );
 });
 
-test("showcase Storybook links resolve to the validated sibling catalog at both deployment depths", (t) => {
+test("showcase Storybook links resolve to the validated sibling catalog, with nested manager, iframe and story links", (t) => {
   const options = fixture(t);
   options.write(
     resolve(options.showcaseDir, "showcase/index.html"),
     '<a href="../storybook/">Storybook</a>',
   );
-  for (const previewNumber of [undefined, 7]) {
-    stagePages({ ...options, previewNumber });
-    const target =
-      previewNumber === undefined ? options.pagesDir : resolve(options.pagesDir, "previews/pr-7");
-    const dom = new JSDOM(readFileSync(resolve(target, "showcase/index.html"), "utf8"));
-    const href = dom.window.document.querySelector("a").getAttribute("href");
-    assert.ok(existsSync(resolve(target, "showcase", href, "index.html")));
-    dom.window.close();
-    checkStorybook(resolve(target, "storybook"));
+  stagePages(options);
+  const dom = new JSDOM(readFileSync(resolve(options.siteDir, "showcase/index.html"), "utf8"));
+  const href = dom.window.document.querySelector("a").getAttribute("href");
+  assert.ok(existsSync(resolve(options.siteDir, "showcase", href, "index.html")));
+  dom.window.close();
+  checkStorybook(resolve(options.siteDir, "storybook"));
+  for (const base of ["https://example.test/storybook/", "https://example.test/repo/storybook/"]) {
+    const deepLink = new URL("?path=/story/components-button--playground", base);
+    assert.equal(
+      new URL("./iframe.html?id=components-button--playground&viewMode=story", deepLink).pathname,
+      `${new URL(base).pathname}iframe.html`,
+    );
+    assert.equal(
+      new URL("./assets/preview.js", deepLink).pathname,
+      `${new URL(base).pathname}assets/preview.js`,
+    );
   }
 });
 
 test("missing showcase and empty Storybook indexes do not replace production", (t) => {
   const options = fixture(t);
-  options.write(resolve(options.pagesDir, "storybook/index.html"), "production");
+  options.write(resolve(options.siteDir, "storybook/index.html"), "production");
   options.write(resolve(options.storybookDir, "index.json"), '{"entries":{}}');
   assert.throws(() => stagePages(options), /no published stories or docs/);
   rmSync(resolve(options.showcaseDir, "showcase/index.html"));
   assert.throws(() => stagePages(options), /Missing built showcase/);
   assert.equal(
-    readFileSync(resolve(options.pagesDir, "storybook/index.html"), "utf8"),
+    readFileSync(resolve(options.siteDir, "storybook/index.html"), "utf8"),
     "production",
   );
 });
 
-test("the Pages root links to the showcase without redirecting and previews like its homepage at both deployment depths", (t) => {
+test("the site root links to the showcase without redirecting and previews like its homepage", (t) => {
   const options = fixture(t);
   const tags = (document) =>
     [
@@ -181,31 +154,22 @@ test("the Pages root links to the showcase without redirecting and previews like
   const expected = tags(showcase.window.document);
   showcase.window.close();
   assert.equal(expected.length, 11);
-  for (const previewNumber of [7, undefined]) {
-    stagePages({ ...options, previewNumber, siteConfig: hosted });
-    if (previewNumber)
-      assert.ok(
-        !existsSync(resolve(options.pagesDir, "index.html")),
-        "Previews must not publish the production root",
-      );
-    const target =
-      previewNumber === undefined ? options.pagesDir : resolve(options.pagesDir, "previews/pr-7");
-    const dom = new JSDOM(readFileSync(resolve(target, "index.html"), "utf8"));
-    const { document } = dom.window;
-    assert.deepEqual(tags(document), expected);
-    assert.equal(
-      document.querySelector("meta[http-equiv]"),
-      null,
-      "The Pages root must not redirect with a meta refresh",
-    );
-    assert.equal(document.querySelector("script"), null, "The Pages root must not run scripts");
-    assert.equal(document.querySelector("main a").getAttribute("href"), "./showcase/");
-    assert.equal(document.querySelector("main a").textContent, "Open the Wintermuted UI showcase");
-    assert.ok(existsSync(resolve(target, "showcase/index.html")));
-    assert.equal(document.querySelector("h1").textContent, "Wintermuted UI");
-    assert.equal(document.querySelector("main p").textContent, home.description);
-    dom.window.close();
-  }
+  stagePages({ ...options, siteConfig: hosted });
+  const dom = new JSDOM(readFileSync(resolve(options.siteDir, "index.html"), "utf8"));
+  const { document } = dom.window;
+  assert.deepEqual(tags(document), expected);
+  assert.equal(
+    document.querySelector("meta[http-equiv]"),
+    null,
+    "The site root must not redirect with a meta refresh",
+  );
+  assert.equal(document.querySelector("script"), null, "The site root must not run scripts");
+  assert.equal(document.querySelector("main a").getAttribute("href"), "./showcase/");
+  assert.equal(document.querySelector("main a").textContent, "Open the Wintermuted UI showcase");
+  assert.ok(existsSync(resolve(options.siteDir, "showcase/index.html")));
+  assert.equal(document.querySelector("h1").textContent, "Wintermuted UI");
+  assert.equal(document.querySelector("main p").textContent, home.description);
+  dom.window.close();
 });
 
 test("the 404 page reaches the showcase from any unknown path, at a domain root or under one", (t) => {
@@ -218,7 +182,7 @@ test("the 404 page reaches the showcase from any unknown path, at a domain root 
     [undefined, "https://docs.example.test/"],
   ]) {
     stagePages({ ...options, siteConfig: url ? { ...site, url } : unhosted });
-    const dom = new JSDOM(readFileSync(resolve(options.pagesDir, "404.html"), "utf8"));
+    const dom = new JSDOM(readFileSync(resolve(options.siteDir, "404.html"), "utf8"));
     const { document } = dom.window;
     assert.equal(document.querySelector("h1").textContent, "Page not found");
     assert.equal(document.querySelector("main a").textContent, "Open the Wintermuted UI showcase");
@@ -240,12 +204,5 @@ test("the 404 page reaches the showcase from any unknown path, at a domain root 
     assert.equal(document.querySelector("meta[http-equiv]"), null);
     assert.equal(document.querySelector("script"), null);
     dom.window.close();
-  }
-});
-
-test("PR numbers cannot escape the preview directory", (t) => {
-  const options = fixture(t);
-  for (const previewNumber of ["../production", "0", "-1", "1/../../", ""]) {
-    assert.throws(() => stagePages({ ...options, previewNumber }), /Invalid PR number/);
   }
 });

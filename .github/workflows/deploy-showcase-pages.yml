@@ -1,6 +1,13 @@
-name: Deploy Documentation to GitHub Pages
-# Deploys main to the Pages root while keeping PR previews under previews/pr-<number>/.
-# This allows production and preview deployments to coexist on gh-pages.
+name: Deploy Documentation
+# Builds the documentation site and deploys main's to the Cloudflare Worker at
+# https://wintermuted-ui.jnyeholt.io/, following corpo's hosting runbook (step 2) and ADR 0008:
+# https://github.com/wintermuted/corpo/blob/main/hosting/README.md
+#
+# The site job builds the root page, the showcase, Storybook, coverage and, in production, the
+# WCAG checks badge, adds releases/ from the release-docs branch and uploads it all as the `site`
+# artifact. For a pull request, cloudflare-preview.yml publishes that artifact as the pull
+# request's Worker Preview. The cloudflare job deploys main's. It's the only job with the
+# Cloudflare token, and it runs only Wrangler on the artifact, never code from the repository.
 #
 # Production deploys after CI finishes on a push to main, rather than on the push itself, so the
 # site ships with the WCAG 2.2 AA checks badge from CI's scans of the same commit (corpo's
@@ -10,10 +17,15 @@ name: Deploy Documentation to GitHub Pages
 # finished CI push run that scanned the commit they build, or the commit a release commit came
 # from. With no such run they skip, keeping the published site and badge until main's CI deploys.
 #
+# releases/ lives on the release-docs branch, not gh-pages, which freezes when the old address
+# becomes notice pages. The releases job adds each newly sealed GitHub release to the branch
+# before the site job reads it. It's the only job that can push, and it runs no npm packages.
+#
 # A new push to a pull request cancels that pull request's older run. Every other run has a
-# concurrency group of its own, so it's never cancelled or replaced while it waits. The one job
-# waits in the "pages" queue it shares with preview cleanup, in order, and holds it from staging
-# gh-pages until the site is live, so no other run can publish in between.
+# concurrency group of its own, so it's never cancelled or replaced while it waits. The releases
+# and cloudflare jobs each wait in a queue of their own, in order. A deploy goes ahead only while
+# its site has main's head and the release-docs branch's head, so an older site never replaces a
+# newer one.
 
 on:
   pull_request:
@@ -53,6 +65,7 @@ on:
       - "scripts/pages-badge-source*"
       - "tests/**"
       - "package*.json"
+      - "wrangler.jsonc"
       - ".github/workflows/deploy-showcase-pages.yml"
       - ".github/workflows/cleanup-showcase-preview.yml"
       - ".github/workflows/pull-request-closed.yml"
@@ -62,39 +75,70 @@ on:
     types: [completed]
     branches: [main]
 
-# contents: write  — push to gh-pages branch
-# pull-requests: write — post/update preview comment
-permissions:
-  actions: read
-  contents: write
-  pages: write
-  id-token: write
-  pull-requests: write
-  deployments: write
+permissions: {}
 
 concurrency:
   # Only pull requests share a group here. queue: max can't be combined with cancel-in-progress,
-  # so the job's "pages" group queues every other run instead.
+  # so the releases and cloudflare jobs queue every other run instead.
   group: ${{ github.event_name == 'pull_request' && format('{0}-pull_request-{1}', github.workflow, github.event.pull_request.number) || format('{0}-{1}', github.workflow, github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  deploy:
+  # Adds each newly sealed GitHub release to the release-docs branch, for production deploys.
+  releases:
     # CI deploys after a failed run too, since its badge then says the checks are failing.
     if: >-
-      (github.event_name != 'workflow_run' && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main')) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && (
         (github.event.workflow_run.name == 'Auto Release' && github.event.workflow_run.conclusion == 'success') ||
         (github.event.workflow_run.name == 'CI' && github.event.workflow_run.event == 'push' &&
           (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'))))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     concurrency:
-      group: pages
+      group: release-docs
       cancel-in-progress: false
       queue: max
-    environment:
-      name: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || 'github-pages' }}
-      url: ${{ github.event_name == 'pull_request' && format('{0}/previews/pr-{1}/storybook/', steps.pages.outputs.base_url, github.event.pull_request.number) || format('{0}/storybook/', steps.pages.outputs.base_url) }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # The import uses only Node's built-in modules, so no npm package runs with the write token.
+      # It pushes without force, and fails rather than change or remove a stored release.
+      - name: Add new sealed releases to the release-docs branch
+        run: node scripts/stage-release-docs.mjs --publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Builds and assembles the site, for production or for a pull request's preview.
+  site:
+    needs: releases
+    if: ${{ !cancelled() && (needs.releases.result == 'success' || (github.event_name == 'pull_request' && needs.releases.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      revision: ${{ steps.assemble.outputs.revision }}
+      releases: ${{ steps.assemble.outputs.releases }}
+    env:
+      # Canonical and og:url tags name the new address in every build, previews included, so a
+      # preview is the site production would get. It's set for the whole job because the Storybook
+      # build rebuilds the showcase, which Nx never caches.
+      SITE_URL: https://wintermuted-ui.jnyeholt.io/
     steps:
       # Post-CI and post-release runs wait separately, so an older one can start last. Production
       # always builds main's current commit, never the older commit that triggered the run.
@@ -141,15 +185,8 @@ jobs:
           name: react-unit-coverage
           path: coverage
           if-no-files-found: error
-      - name: Configure Pages
-        id: pages
-        if: steps.source.outputs.proceed != 'false'
-        uses: actions/configure-pages@v5
       - run: npm run showcase:build
         if: steps.source.outputs.proceed != 'false'
-        # Canonical and og:url tags name the deployed site; Pages reports its URL.
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: npm run storybook:build
         if: steps.source.outputs.proceed != 'false'
       - run: npm run test:showcase-output
@@ -157,145 +194,135 @@ jobs:
       - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs scripts/showcase-axe-badge.test.mjs
         if: steps.source.outputs.proceed != 'false'
 
-      - name: Configure git identity
+      - name: Assemble the site
+        id: assemble
         if: steps.source.outputs.proceed != 'false'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-      - name: Create PR deployment record
-        if: github.event_name == 'pull_request'
-        id: create_deployment
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const deployment = await github.rest.repos.createDeployment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: context.payload.pull_request.head.sha,
-              environment: `preview/pr-${context.payload.pull_request.number}`,
-              description: `Showcase and Storybook preview for PR #${context.payload.pull_request.number}`,
-              auto_merge: false,
-              required_contexts: []
-            });
-
-            core.setOutput('deployment_id', String(deployment.data.id));
-
-      - name: Deploy to gh-pages (full replace)
-        if: steps.source.outputs.proceed != 'false'
-        run: |
-          revision="$(git rev-parse HEAD)"
-          if git ls-remote --exit-code --heads origin gh-pages > /dev/null 2>&1; then
-            git fetch origin gh-pages
-            git worktree add --detach ./gh-pages-out FETCH_HEAD
-          else
-            git worktree add --orphan -b gh-pages ./gh-pages-out
-          fi
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            node scripts/stage-pages.mjs "${{ github.event.pull_request.number }}"
-            cp -R coverage "gh-pages-out/previews/pr-${{ github.event.pull_request.number }}/coverage"
-          else
-            node scripts/stage-pages.mjs
-            cp -R coverage gh-pages-out/coverage
-            # The badge from the CI run chosen above, or "failing · no scans ran" when it's missing.
-            node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out gh-pages-out/badges/accessibility.json
-          fi
-
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
-            node scripts/stage-release-docs.mjs
-          fi
-
-          cd gh-pages-out
-          git add -A
-          if ! git diff --staged --quiet; then
-            git commit -m "Deploy (${{ github.event_name }}): $revision"
-            git push --force origin HEAD:refs/heads/gh-pages
-          fi
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node scripts/stage-pages.mjs
+          cp -R coverage dist/site/coverage
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            # The badge from the CI run chosen above, or "failing · no scans ran" when it's missing.
+            node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out dist/site/badges/accessibility.json
+          fi
+          node scripts/stage-release-docs.mjs
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload Pages artifact
+      - name: Upload the site
         if: steps.source.outputs.proceed != 'false'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: github-pages-${{ github.run_attempt }}
-          path: gh-pages-out
+          name: site # cloudflare-preview.yml's SITE_ARTIFACT.
+          path: dist/site # assets.directory in wrangler.jsonc.
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        if: steps.source.outputs.proceed != 'false'
-        uses: actions/deploy-pages@v4
+  # Deploys the site this run assembled to https://wintermuted-ui.jnyeholt.io/ (corpo ADR 0008).
+  # Only the default branch can read the `cloudflare` environment, and this job runs only Wrangler.
+  cloudflare:
+    needs: site
+    if: ${{ !cancelled() && needs.site.result == 'success' && needs.site.outputs.revision != '' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    environment:
+      name: cloudflare
+      url: https://wintermuted-ui.jnyeholt.io/
+    # Deploys run one at a time, and each run's deploy waits its turn instead of replacing the one
+    # already waiting.
+    concurrency:
+      group: cloudflare
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      deployed: ${{ steps.current.outputs.current }}
+    steps:
+      # The run that moved main or the release-docs branch since this site was built deploys
+      # instead, as does a later attempt of this run.
+      - name: Check the site has main's head and every stored release, in the run's latest attempt
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REVISION: ${{ needs.site.outputs.revision }}
+          RELEASES: ${{ needs.site.outputs.releases }}
+        run: |
+          head="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
+          store="$(gh api "repos/$REPO/git/ref/heads/release-docs" --jq .object.sha)"
+          attempt="$(gh run view "$RUN_ID" --repo "$REPO" --json attempt --jq .attempt)"
+          if [ "$head" != "$REVISION" ]; then
+            echo "::notice::Not deploying: main is now at $head."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          elif [ "$store" != "$RELEASES" ]; then
+            echo "::notice::Not deploying: release-docs is now at $store."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          elif [ "$attempt" != "$RUN_ATTEMPT" ]; then
+            echo "::notice::Not deploying: attempt $attempt of this run replaces attempt $RUN_ATTEMPT."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.current.outputs.current == 'true'
+        uses: actions/checkout@v4
         with:
-          artifact_name: github-pages-${{ github.run_attempt }}
-
-      - name: Mark PR deployment success
-        if: github.event_name == 'pull_request' && success()
-        uses: actions/github-script@v7
+          sparse-checkout: |
+            wrangler.jsonc
+            package-lock.json
+            .nvmrc
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - if: steps.current.outputs.current == 'true'
+        uses: actions/setup-node@v4
         with:
-          script: |
-            const deploymentId = Number('${{ steps.create_deployment.outputs.deployment_id }}');
-            if (!deploymentId) {
-              core.info('No deployment id found; skipping deployment status update.');
-              return;
-            }
-
-            const base = '${{ steps.pages.outputs.base_url }}'.replace(/\/$/, '');
-            const previewUrl = `${base}/previews/pr-${context.issue.number}/storybook/`;
-            const runUrl = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}';
-
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: deploymentId,
-              state: 'success',
-              environment_url: previewUrl,
-              log_url: runUrl,
-              description: 'Preview deployed'
-            });
-
-      - name: Post or update PR preview links
-        if: github.event_name == 'pull_request' && success()
-        uses: actions/github-script@v7
+          node-version-file: .nvmrc
+      - if: steps.current.outputs.current == 'true'
+        uses: actions/download-artifact@v4
         with:
-          script: |
-            const base = '${{ steps.pages.outputs.base_url }}'.replace(/\/$/, '');
-            const preview = `${base}/previews/pr-${context.issue.number}`;
-            const sha = context.payload.pull_request.head.sha.substring(0, 7);
-            const marker = '<!-- documentation-pages-preview -->';
-            const body = `${marker}\n**PR Preview deployed!**\n\n[Open showcase preview](${preview}/showcase/) | [Open Storybook preview](${preview}/storybook/)\n\nProduction: [Showcase](${base}/showcase/) | [Storybook](${base}/storybook/)\n\n_Run \`${context.runId}\` - commit \`${sha}\`_`;
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              ...context.repo,
-              issue_number: context.issue.number,
-              per_page: 100,
-            });
-            const existing = comments.find(comment => comment.user?.login === 'github-actions[bot]' &&
-              (comment.body?.includes(marker) || comment.body?.includes('**PR Preview deployed!**')));
-            if (existing) {
-              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
-            } else {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
-            }
+          name: site # The assembled site's artifact.
+          path: dist/site # assets.directory in wrangler.jsonc.
+      - name: Deploy with the Wrangler version the lockfile pins
+        if: steps.current.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          version="$(node -p "require('./package-lock.json').packages['node_modules/wrangler'].version")"
+          npx --yes "wrangler@$version" deploy
 
-      - name: Mark PR deployment failure or cancellation
-        if: github.event_name == 'pull_request' && (failure() || cancelled())
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const deploymentId = Number('${{ steps.create_deployment.outputs.deployment_id }}');
-            if (!deploymentId) {
-              core.info('No deployment id found; skipping deployment status update.');
-              return;
-            }
-
-            const cancelled = '${{ job.status }}' === 'cancelled';
-            const runUrl = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}';
-
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: deploymentId,
-              state: cancelled ? 'inactive' : 'failure',
-              log_url: runUrl,
-              description: cancelled ? 'Preview deployment cancelled' : 'Preview deployment failed'
-            });
+  # Checks that the new address serves the site after a deploy. It has no token and only reads
+  # the public site.
+  cloudflare-health:
+    needs: cloudflare
+    if: ${{ !cancelled() && needs.cloudflare.result == 'success' && needs.cloudflare.outputs.deployed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Check the root page, the showcase, Storybook, coverage, the badge and releases
+        env:
+          SITE: https://wintermuted-ui.jnyeholt.io/
+        run: |
+          check() {
+            url="$SITE$1"
+            for attempt in 1 2 3 4 5; do
+              status="$(curl -s -o response -w "%{http_code}" -L "$url" || true)"
+              echo "$url, attempt $attempt: HTTP $status"
+              if [ "$status" = "200" ] && grep -qF -- "$2" response; then
+                return 0
+              fi
+              sleep 10
+            done
+            echo "::error::$url didn't return 200 with $2."
+            return 1
+          }
+          check "" 'href="./showcase/"'
+          check showcase/ "property=\"og:url\" content=\"${SITE}showcase/\""
+          check storybook/index.json '"entries"'
+          check coverage/lines.json '"React unit lines"'
+          check badges/accessibility.json '"WCAG 2.2 AA checks"'
+          check releases/index.json '"snapshots"'

@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, join } from "node:path";
 import { test } from "node:test";
 
 const readWorkflow = (name) =>
@@ -97,6 +97,22 @@ const triggers = (workflow) =>
     workflow.indexOf("\non:\n"),
     workflow.search(/\n(?:permissions|concurrency|jobs):/),
   );
+// One job of the deploy workflow, from its id to the next job.
+function deployJob(id) {
+  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
+  const start = jobs.indexOf(`\n  ${id}:\n`);
+  assert.ok(start >= 0, id);
+  const next = jobs.slice(start + 1).search(/\n  [\w-]+:\n/);
+  return next < 0 ? jobs.slice(start) : jobs.slice(start, start + 1 + next);
+}
+// The site job's "Assemble the site" script, unindented.
+function assembly() {
+  const site = deployJob("site");
+  return site
+    .slice(site.indexOf("        id: assemble\n"))
+    .match(/^        run: \|\n((?: {10}[^\n]*\n|\n)*)/m)[1]
+    .replace(/^ {10}/gm, "");
+}
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 test("CI runs on every pull request and ends in a CI job that requires every other job", () => {
@@ -184,17 +200,27 @@ test("every Node setup reads .nvmrc except one job that tests the lowest support
   assert.equal(lowestJobs, 1);
 });
 
-test("Pages deploy and cleanup queue pending runs instead of replacing cleanup events", () => {
+test("the Pages cleanup, the release import and the Cloudflare deploy each queue pending runs instead of replacing them", () => {
   assert.match(
     cleanup,
     /^concurrency:\n  group: pages\n  cancel-in-progress: false\n  queue: max\n/m,
   );
-  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
-  const settings = jobs.slice(0, jobs.indexOf("\n    steps:\n"));
-  assert.match(
-    settings,
-    /^    concurrency:\n      group: pages\n      cancel-in-progress: false\n      queue: max$/m,
-  );
+  for (const [id, group] of [
+    ["releases", "release-docs"],
+    ["cloudflare", "cloudflare"],
+  ]) {
+    const settings = deployJob(id).split("\n    steps:\n")[0];
+    assert.match(
+      settings,
+      new RegExp(
+        `^    concurrency:\\n      group: ${group}\\n      cancel-in-progress: false\\n      queue: max$`,
+        "m",
+      ),
+      id,
+    );
+  }
+  // Nothing in the deploy publishes to Pages, so it no longer shares the cleanup's queue.
+  assert.doesNotMatch(readWorkflow("deploy-showcase-pages"), /group: pages/);
 });
 
 test("only a pull request's newer push replaces a Pages run; every other run waits its turn", () => {
@@ -224,7 +250,7 @@ test("only a pull request's newer push replaces a Pages run; every other run wai
   const cancel = expression("cancel-in-progress");
   const run = (event_name, run_id, pull_request) => ({
     github: {
-      workflow: "Deploy Documentation to GitHub Pages",
+      workflow: workflow.match(/^name: (.+)$/m)[1],
       event_name,
       run_id,
       ref: "refs/heads/main",
@@ -241,7 +267,7 @@ test("only a pull request's newer push replaces a Pages run; every other run wai
   assert.equal(pushes[1].cancel, true);
   assert.notEqual(evaluate(run("pull_request", 3, 8)).group, pushes[0].group);
   // Deploys after CI, after Auto Release and by hand each get their own group, so a waiting one is
-  // never cancelled when the next arrives; the job's "pages" queue runs them in order.
+  // never cancelled when the next arrives; the releases and cloudflare jobs' queues run them in order.
   const production = [
     run("workflow_run", 4),
     run("workflow_run", 5),
@@ -254,72 +280,160 @@ test("only a pull request's newer push replaces a Pages run; every other run wai
   for (const settings of production) assert.equal(settings.cancel, false);
 });
 
-test("one Pages job stages, pushes and publishes, so cleanup cannot run in between", () => {
-  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
+test("only the releases job can push and only the cloudflare job holds the token, and neither runs npm", () => {
+  const workflow = readWorkflow("deploy-showcase-pages");
+  assert.match(workflow, /^permissions: \{\}$/m);
   assert.deepEqual(
-    [...jobs.matchAll(/^  ([\w-]+):$/gm)].map((match) => match[1]),
-    ["deploy"],
+    [...workflow.split("\njobs:\n")[1].matchAll(/^  ([\w-]+):$/gm)].map((match) => match[1]),
+    ["releases", "site", "cloudflare", "cloudflare-health"],
   );
-  const order = [
-    "git fetch origin gh-pages",
-    "node scripts/stage-pages.mjs",
-    "git push --force origin HEAD:refs/heads/gh-pages",
-    "uses: actions/upload-pages-artifact@",
-    "uses: actions/deploy-pages@",
-  ].map((step) => jobs.indexOf(step));
-  assert.ok(
-    order.every((index, position) => index > (order[position - 1] ?? 0)),
-    String(order),
+  const permissions = (id) =>
+    deployJob(id).match(/^    permissions:(?: \{\}|\n((?:      [^\n]*\n)+))/m)[1] ?? "";
+  assert.equal(permissions("releases"), "      contents: write\n");
+  assert.equal(permissions("site"), "      actions: read\n      contents: read\n");
+  assert.equal(permissions("cloudflare"), "      actions: read\n      contents: read\n");
+  assert.equal(permissions("cloudflare-health"), "");
+  for (const [id, needs] of [
+    ["site", "releases"],
+    ["cloudflare", "site"],
+    ["cloudflare-health", "cloudflare"],
+  ])
+    assert.match(deployJob(id), new RegExp(`^    needs: ${needs}$`, "m"), id);
+  // The write token imports releases with Node's built-in modules only.
+  const releases = deployJob("releases");
+  assert.doesNotMatch(releases.replace(/^\s*#.*\n/gm, ""), /\bnpm\b|npx|secrets\.CLOUDFLARE/);
+  assert.match(releases, /^        run: node scripts\/stage-release-docs\.mjs --publish$/m);
+  assert.match(releases, /^          ref: refs\/heads\/main$/m);
+  assert.doesNotMatch(
+    workflow.replace(/^\s*#.*\n/gm, ""),
+    /actions\/(?:configure-pages|upload-pages-artifact|deploy-pages)@|gh-pages/,
   );
-  assert.match(jobs, /name: github-pages-\$\{\{ github\.run_attempt \}\}/);
-  assert.match(jobs, /artifact_name: github-pages-\$\{\{ github\.run_attempt \}\}/);
 });
 
-test("production Pages runs build main's current commit even when an older run starts last", () => {
-  const workflow = readWorkflow("deploy-showcase-pages");
-  const checkout = workflow
-    .slice(workflow.indexOf("        uses: actions/checkout@v4"))
+test("production builds main's current commit even when an older run starts last", () => {
+  const site = deployJob("site");
+  const checkout = site
+    .slice(site.indexOf("        uses: actions/checkout@v4"))
     .split("\n      - ")[0];
   assert.ok(
     checkout.includes("ref: ${{ github.event_name != 'pull_request' && 'refs/heads/main' || '' }}"),
   );
-  assert.ok(
-    workflow.indexOf('revision="$(git rev-parse HEAD)"') < workflow.indexOf("cd gh-pages-out"),
-  );
-  assert.ok(workflow.includes('git commit -m "Deploy (${{ github.event_name }}): $revision"'));
-  assert.doesNotMatch(workflow, /\$\{\{ github\.sha \}\}/);
+  assert.ok(site.includes('echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"'));
+  assert.match(site, /^      revision: \$\{\{ steps\.assemble\.outputs\.revision \}\}$/m);
+  assert.doesNotMatch(readWorkflow("deploy-showcase-pages"), /\$\{\{ github\.sha \}\}/);
 });
 
-test("a cancelled preview closes its deployment record instead of leaving it pending", async () => {
-  const workflow = readWorkflow("deploy-showcase-pages");
-  const step = workflow.slice(
-    workflow.indexOf("      - name: Mark PR deployment failure or cancellation\n"),
+test("Cloudflare deploys only main's head with every stored release, in the run's latest attempt", (t) => {
+  const job = deployJob("cloudflare");
+  assert.match(job, /^ {10}REVISION: \$\{\{ needs\.site\.outputs\.revision \}\}$/m);
+  assert.match(job, /^ {10}RELEASES: \$\{\{ needs\.site\.outputs\.releases \}\}$/m);
+  const steps = job.split("\n      - ").slice(1);
+  const current = steps.findIndex((step) => /^        id: current$/m.test(step));
+  const script = `${steps[current]}\n`
+    .match(/^        run: \|\n((?: {10}[^\n]*\n|\n)*)/m)[1]
+    .replace(/^ {10}/gm, "");
+  for (const step of steps.slice(current + 1))
+    assert.match(step, /^(?: {8})?if: steps\.current\.outputs\.current == 'true'$/m, step);
+  const directory = mkdtempSync(join(tmpdir(), "wm-cloudflare-current-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  writeFileSync(
+    join(directory, "gh"),
+    '#!/bin/sh\ncase "$*" in\n  *heads/main*) echo "$MAIN" ;;\n  *heads/release-docs*) echo "$STORE" ;;\n  "run view"*) echo "$ATTEMPT" ;;\n  *) exit 1 ;;\nesac\n',
+    { mode: 0o755 },
   );
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([key]) => key.toUpperCase() !== "PATH"),
+  );
+  const run = (overrides) => {
+    const output = join(directory, "output");
+    writeFileSync(output, "");
+    execFileSync("bash", ["-e", "-o", "pipefail", "-c", script], {
+      env: {
+        ...env,
+        PATH: `${directory}${delimiter}${process.env.PATH}`,
+        GITHUB_OUTPUT: output,
+        REVISION: "a1",
+        RELEASES: "b1",
+        RUN_ATTEMPT: "2",
+        MAIN: "a1",
+        STORE: "b1",
+        ATTEMPT: "2",
+        ...overrides,
+      },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    return readFileSync(output, "utf8");
+  };
+  assert.equal(run({}), "current=true\n");
+  // A newer commit on main, a release another run added since this site read the store, or a
+  // later attempt of this run: that run deploys instead.
+  for (const overrides of [{ MAIN: "a2" }, { STORE: "b2" }, { ATTEMPT: "3" }])
+    assert.equal(run(overrides), "current=false\n", JSON.stringify(overrides));
+});
+
+test("Cloudflare previews publish the deploy workflow's site artifact from wrangler.jsonc's assets directory", () => {
+  const deploy = readWorkflow("deploy-showcase-pages");
+  const preview = readWorkflow("cloudflare-preview");
+  const assets = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8").match(
+    /^\s+"directory": "\.\/([^"]+)",$/m,
+  )[1];
   assert.match(
-    step,
-    /^        if: github\.event_name == 'pull_request' && \(failure\(\) \|\| cancelled\(\)\)$/m,
+    preview,
+    new RegExp(`^    workflows: \\[${deploy.match(/^name: (.+)$/m)[1]}\\]$`, "m"),
   );
-  for (const [status, state] of [
-    ["cancelled", "inactive"],
-    ["failure", "failure"],
-  ]) {
-    const calls = [];
-    await githubScript(
-      step
-        .replaceAll("${{ steps.create_deployment.outputs.deployment_id }}", "42")
-        .replaceAll("${{ job.status }}", status),
-    )(
-      { rest: { repos: { createDeploymentStatus: async (args) => calls.push(args) } } },
-      { repo: { owner: "owner", repo: "repo" } },
-      {},
+  const site = deployJob("site");
+  const upload = site.slice(site.indexOf("      - name: Upload the site\n"));
+  const artifact = upload.match(/^          name: ([\w-]+) #/m)[1];
+  assert.match(upload, new RegExp(`^          path: ${assets} #`, "m"));
+  assert.match(preview, new RegExp(`^      SITE_ARTIFACT: ${artifact} #`, "m"));
+  assert.match(preview, new RegExp(`^          path: ${assets} #`, "m"));
+  const cloudflare = deployJob("cloudflare");
+  const download = cloudflare.slice(cloudflare.indexOf("uses: actions/download-artifact@"));
+  assert.match(download, new RegExp(`^          name: ${artifact} #`, "m"));
+  assert.match(download, new RegExp(`^          path: ${assets} #`, "m"));
+  // A pull request's previews and its cleanup run one at a time, in order.
+  for (const [workflow, number] of [
+    [preview, "github.event.workflow_run.pull_requests[0].number"],
+    [readWorkflow("cloudflare-preview-cleanup"), "github.event.pull_request.number"],
+  ])
+    assert.ok(
+      workflow.includes(
+        `    concurrency:\n      group: cloudflare-preview-\${{ ${number} }}\n      cancel-in-progress: false\n      queue: max\n`,
+      ),
+      number,
     );
-    assert.equal(calls.length, 1, status);
-    assert.equal(calls[0].deployment_id, 42);
-    assert.equal(calls[0].state, state);
-  }
 });
 
-test("Pages publishes measured coverage beside the matching production or preview site", () => {
+test("only jobs in the cloudflare environment read the Cloudflare token, with only Wrangler's files checked out", () => {
+  const checked = [];
+  for (const name of workflowNames) {
+    const jobs =
+      readWorkflow(name)
+        .split("\njobs:\n")[1]
+        ?.split(/\n(?= {2}[\w-]+:\n)/) ?? [];
+    for (const job of jobs) {
+      if (!job.includes("secrets.CLOUDFLARE_API_TOKEN")) continue;
+      assert.match(job, /^ {4}environment:(?: cloudflare|\n {6}name: cloudflare)$/m, name);
+      assert.doesNotMatch(job, /\bnpm (?:ci|install|run)\b/, name);
+      assert.ok(
+        job.includes(
+          "          sparse-checkout: |\n            wrangler.jsonc\n            package-lock.json\n            .nvmrc\n          sparse-checkout-cone-mode: false\n          persist-credentials: false\n",
+        ),
+        name,
+      );
+      assert.equal(job.match(/uses: actions\/checkout@/g).length, 1, name);
+      checked.push(name);
+    }
+  }
+  assert.deepEqual(checked.sort(), [
+    "cloudflare-preview",
+    "cloudflare-preview-cleanup",
+    "deploy-showcase-pages",
+  ]);
+});
+
+test("the site publishes measured coverage, in production and in previews", () => {
   const workflow = readWorkflow("deploy-showcase-pages");
   assert.ok(
     workflow.indexOf("npm run test:coverage") < workflow.indexOf("node scripts/stage-pages.mjs"),
@@ -329,14 +443,7 @@ test("Pages publishes measured coverage beside the matching production or previe
     /name: react-unit-coverage\n\s+path: coverage\n\s+if-no-files-found: error/,
   );
   assert.ok(
-    workflow.includes(
-      'node scripts/stage-pages.mjs "${{ github.event.pull_request.number }}"\n            cp -R coverage "gh-pages-out/previews/pr-${{ github.event.pull_request.number }}/coverage"',
-    ),
-  );
-  assert.ok(
-    workflow.includes(
-      "node scripts/stage-pages.mjs\n            cp -R coverage gh-pages-out/coverage",
-    ),
+    assembly().startsWith("node scripts/stage-pages.mjs\ncp -R coverage dist/site/coverage\n"),
   );
   for (const event of ["pull_request"]) {
     const trigger = workflow.split(`  ${event}:\n`)[1].split(/^  \w/m)[0];
@@ -385,34 +492,42 @@ test("agent guide changes invalidate the showcase build and trigger a preview", 
   }
 });
 
-test("Pages restricts deployment to main or pull-request previews before any staging", () => {
-  const workflow = readWorkflow("deploy-showcase-pages");
-  const deployJob = workflow.slice(workflow.indexOf("\n  deploy:\n"));
-  const jobSettings = deployJob.slice(0, deployJob.indexOf("\n    steps:\n"));
+test("the deploy builds only main or pull requests, and deploys only main", () => {
+  const releases = deployJob("releases").split("\n    steps:\n")[0];
   assert.match(
-    jobSettings,
-    /github\.event_name != 'workflow_run'.*github\.ref == 'refs\/heads\/main'/,
+    releases,
+    /\(github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main'\) \|\|/,
   );
   assert.match(
-    jobSettings,
+    releases,
     /github\.event_name == 'workflow_run' && github\.event\.workflow_run\.head_repository\.full_name == github\.repository && \(/,
   );
   assert.match(
-    jobSettings,
+    releases,
     /github\.event\.workflow_run\.name == 'Auto Release' && github\.event\.workflow_run\.conclusion == 'success'/,
   );
   // CI deploys after main's push runs, failed ones included, but never a cancelled run or a PR's.
   assert.match(
-    jobSettings,
+    releases,
     /github\.event\.workflow_run\.name == 'CI' && github\.event\.workflow_run\.event == 'push' &&\n\s+\(github\.event\.workflow_run\.conclusion == 'success' \|\| github\.event\.workflow_run\.conclusion == 'failure'\)/,
   );
-  assert.doesNotMatch(deployJob, /always\(\)/);
+  assert.doesNotMatch(releases, /pull_request/);
+  // The site builds after the releases job for production, and without it only for a pull request.
+  assert.match(
+    deployJob("site"),
+    /^    if: \$\{\{ !cancelled\(\) && \(needs\.releases\.result == 'success' \|\| \(github\.event_name == 'pull_request' && needs\.releases\.result == 'skipped'\)\) \}\}$/m,
+  );
+  assert.match(
+    deployJob("cloudflare"),
+    /^    if: \$\{\{ !cancelled\(\) && needs\.site\.result == 'success' && needs\.site\.outputs\.revision != '' && github\.event_name != 'pull_request' && github\.ref == 'refs\/heads\/main' \}\}$/m,
+  );
+  assert.doesNotMatch(readWorkflow("deploy-showcase-pages"), /always\(\)/);
   // A production deploy may only skip itself, when its badge source says another run deploys
   // instead or that no scan describes the commit it builds.
-  const publication = deployJob
-    .slice(deployJob.indexOf("      - name: Deploy to GitHub Pages\n"))
+  const upload = deployJob("site")
+    .slice(deployJob("site").indexOf("      - name: Upload the site\n"))
     .split("\n      - ")[0];
-  assert.deepEqual(publication.match(/^        if: .*$/gm), [
+  assert.deepEqual(upload.match(/^        if: .*$/gm), [
     "        if: steps.source.outputs.proceed != 'false'",
   ]);
 });
@@ -425,7 +540,7 @@ test("production Pages ships the WCAG checks badge from CI's scans of the commit
     on,
     /^  workflow_run:\n    workflows: \["Auto Release", "CI"\]\n    types: \[completed\]\n    branches: \[main\]$/m,
   );
-  const steps = workflow.slice(workflow.indexOf("\n    steps:\n")).split("\n      - ").slice(1);
+  const steps = deployJob("site").split("\n      - ").slice(1);
   const index = (text) => steps.findIndex((step) => step.includes(text));
   const source = steps[index("run: node scripts/pages-badge-source.mjs")];
   assert.match(source, /^        id: source$/m);
@@ -434,17 +549,17 @@ test("production Pages ships the WCAG checks badge from CI's scans of the commit
   assert.match(download, /^        continue-on-error: true$/m);
   assert.match(download, /^          run-id: \$\{\{ steps\.source\.outputs\.run_id \}\}$/m);
   // Every step from the build to publication skips when the source step says another run deploys.
-  for (const step of steps.slice(index("npm ci"), index("uses: actions/deploy-pages@") + 1)) {
+  for (const step of steps.slice(index("npm ci"), index("name: Upload the site") + 1)) {
     if (/if: github\.event_name == 'pull_request'/.test(step)) continue;
     assert.ok(step.includes("if: steps.source.outputs.proceed != 'false'"), step.split("\n")[0]);
   }
   assert.ok(index("run: node scripts/pages-badge-source.mjs") < index("npm ci"));
-  // Only the root gets the badge, after root staging replaces the old site; previews never touch it.
+  // Production gets the badge after staging replaces the old site. Previews have none.
   assert.ok(
-    workflow.includes(
-      "node scripts/stage-pages.mjs\n            cp -R coverage gh-pages-out/coverage\n" +
-        '            # The badge from the CI run chosen above, or "failing · no scans ran" when it\'s missing.\n' +
-        "            node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out gh-pages-out/badges/accessibility.json\n",
+    assembly().includes(
+      'if [ "$EVENT_NAME" != "pull_request" ]; then\n' +
+        '  # The badge from the CI run chosen above, or "failing · no scans ran" when it\'s missing.\n' +
+        "  node scripts/showcase-axe-badge.mjs --stage wcag-badge/accessibility.json --out dist/site/badges/accessibility.json\nfi\n",
     ),
   );
   assert.equal(workflow.match(/showcase-axe-badge\.mjs --stage/g).length, 1);
@@ -691,10 +806,12 @@ test("release archives are sealed after publication and refreshed without workfl
     deploy,
     /workflow_run:\n    workflows: \["Auto Release", "CI"\]\n    types: \[completed\]\n    branches: \[main\]/,
   );
-  assert.ok(
-    deploy.includes(
-      'if [ "${{ github.event_name }}" != "pull_request" ]; then\n            node scripts/stage-release-docs.mjs',
-    ),
+  // The releases job adds new releases to the store; every site, previews included, then reads it.
+  assert.match(deployJob("releases"), /run: node scripts\/stage-release-docs\.mjs --publish$/m);
+  assert.match(assembly(), /^fi\nnode scripts\/stage-release-docs\.mjs\n/m);
+  assert.match(
+    deployJob("site"),
+    /^      releases: \$\{\{ steps\.assemble\.outputs\.releases \}\}$/m,
   );
 });
 

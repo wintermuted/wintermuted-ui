@@ -60,7 +60,7 @@ See [metric definitions and limitations](docs/repository-guide.md#package-metric
 | Local development, checks and linking                 | [Repository guide](docs/repository-guide.md#setup)                                                                                                                                                                         |
 | Accessibility validation                              | [Accessibility statement](docs/accessibility.md) · [Static accessibility](docs/repository-guide.md#static-accessibility) · [Storybook checks](packages/storybook/README.md#automated-interaction-and-accessibility-checks) |
 | Size budgets and public API reports                   | [Import costs](docs/package-sizes.md) · [API reports](docs/api-reports.md)                                                                                                                                                 |
-| Documentation deployment and releases                 | [Pages deployments](docs/repository-guide.md#pages-deployments) · [Release runbook](docs/releases.md)                                                                                                                      |
+| Documentation deployment and releases                 | [Documentation deployments](docs/repository-guide.md#documentation-deployments) · [Release runbook](docs/releases.md)                                                                                                      |
 
 ## Accessibility
 

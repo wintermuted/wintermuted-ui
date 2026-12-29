@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  appendFileSync,
   cpSync,
   existsSync,
   lstatSync,
@@ -13,7 +14,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 function tree(directory, prefix = "") {
@@ -207,6 +208,122 @@ export function importReleaseDocumentation(
   }
 }
 
+// The branch that stores `releases/` for the deploy, outside gh-pages, which freezes when the old
+// address becomes notice pages. Production deploys add new releases to it; every deploy reads it.
+export const releaseStoreBranch = "release-docs";
+
+// The only store files an import may change rather than add: its generated indexes.
+const releaseIndexes = new Set(["releases/index.json", "releases/llms.txt"]);
+
+/** Runs git in `directory`, returning its standard output. */
+function runGit(args, directory) {
+  return execFileSync("git", args, {
+    cwd: directory,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+  });
+}
+
+/**
+ * Checks out the release-docs branch's head in a fresh worktree at `storeDir`, calls `use` with
+ * that commit, and removes the worktree.
+ *
+ * @returns What `use` returns.
+ * @throws `AssertionError` if the branch has no `releases/index.json`. Git errors, such as a
+ * missing branch, also throw.
+ */
+function withReleaseStore({ cwd, storeDir, git }, use) {
+  rmSync(storeDir, { recursive: true, force: true });
+  git(["worktree", "prune"], cwd);
+  git(["fetch", "--no-tags", "origin", `refs/heads/${releaseStoreBranch}`], cwd);
+  git(["worktree", "add", "--detach", storeDir, "FETCH_HEAD"], cwd);
+  try {
+    assert.ok(
+      existsSync(join(storeDir, "releases/index.json")),
+      `The ${releaseStoreBranch} branch has no releases/index.json`,
+    );
+    return use(git(["rev-parse", "HEAD"], storeDir).trim());
+  } finally {
+    git(["worktree", "remove", "--force", storeDir], cwd);
+  }
+}
+
+/**
+ * Imports every sealed GitHub release archive that the release-docs branch doesn't hold yet, and
+ * pushes them to the branch as a fast-forward. It never forces, so a concurrent push fails it.
+ *
+ * @returns The branch's commit after the import: a new one, or the one it fetched when nothing
+ * was new.
+ * @throws `AssertionError` without pushing if an import would change or remove anything the branch
+ * already stores, other than regenerating its two indexes.
+ */
+export function publishReleaseStore({ cwd, storeDir, repository, gh, git = runGit }) {
+  return withReleaseStore({ cwd, storeDir, git }, (fetched) => {
+    const indexPath = join(storeDir, "releases/index.json");
+    const tags = () =>
+      JSON.parse(readFileSync(indexPath, "utf8")).snapshots.map((item) => item.releaseTag);
+    const stored = new Set(tags());
+    importReleaseDocumentation(storeDir, repository, gh);
+    git(["add", "-A"], storeDir);
+    const changes = git(["diff", "--cached", "--name-status", "--no-renames"], storeDir)
+      .split("\n")
+      .filter(Boolean);
+    for (const change of changes) {
+      const [status, path] = change.split("\t");
+      assert.ok(
+        status === "A" || (status === "M" && releaseIndexes.has(path)),
+        `Importing releases would change or remove ${path}`,
+      );
+    }
+    if (!changes.length) {
+      console.log(`The ${releaseStoreBranch} branch already holds every sealed release.`);
+      return fetched;
+    }
+    const added = tags().filter((tag) => !stored.has(tag));
+    const subject = added.length
+      ? `docs(releases): add ${added.join(", ")}`
+      : "docs(releases): regenerate the indexes";
+    git(
+      ["commit", "--quiet", "-m", subject, "-m", `Imported from ${repository}'s GitHub releases.`],
+      storeDir,
+    );
+    git(["push", "origin", `HEAD:refs/heads/${releaseStoreBranch}`], storeDir);
+    console.log(`Pushed "${subject}" to ${releaseStoreBranch}.`);
+    return git(["rev-parse", "HEAD"], storeDir).trim();
+  });
+}
+
+/**
+ * Replaces `siteDir/releases` with the release-docs branch's `releases/`.
+ *
+ * @returns The branch commit it copied.
+ */
+export function stageReleaseStore({ cwd, siteDir, storeDir, git = runGit }) {
+  return withReleaseStore({ cwd, storeDir, git }, (commit) => {
+    const target = join(siteDir, "releases");
+    rmSync(target, { recursive: true, force: true });
+    cpSync(join(storeDir, "releases"), target, { recursive: true });
+    return commit;
+  });
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  importReleaseDocumentation(resolve("gh-pages-out"), process.env.GITHUB_REPOSITORY);
+  const args = process.argv.slice(2);
+  assert.ok(
+    args.length === 0 || (args.length === 1 && args[0] === "--publish"),
+    "Usage: node scripts/stage-release-docs.mjs [--publish]",
+  );
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const storeDir = resolve(root, "dist/release-docs");
+  if (args[0] === "--publish") {
+    const repository = process.env.GITHUB_REPOSITORY;
+    assert.ok(repository, "--publish needs GITHUB_REPOSITORY");
+    publishReleaseStore({ cwd: root, storeDir, repository });
+  } else {
+    const commit = stageReleaseStore({ cwd: root, siteDir: resolve(root, "dist/site"), storeDir });
+    console.log(`Staged releases/ from ${releaseStoreBranch} at ${commit}.`);
+    // The deploy compares this with the branch's head, so it never publishes fewer releases.
+    if (process.env.GITHUB_OUTPUT)
+      appendFileSync(process.env.GITHUB_OUTPUT, `releases=${commit}\n`);
+  }
 }
