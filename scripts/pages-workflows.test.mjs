@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { test } from "node:test";
+import { buildMovedSite } from "./build-moved-site.mjs";
 
 const readWorkflow = (name) =>
   readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8").replaceAll(
@@ -97,14 +98,15 @@ const triggers = (workflow) =>
     workflow.indexOf("\non:\n"),
     workflow.search(/\n(?:permissions|concurrency|jobs):/),
   );
-// One job of the deploy workflow, from its id to the next job.
-function deployJob(id) {
-  const jobs = readWorkflow("deploy-showcase-pages").split("\njobs:\n")[1];
+// One job of a workflow, from its id to the next job.
+function workflowJob(name, id) {
+  const jobs = `\n${readWorkflow(name).split("\njobs:\n")[1]}`;
   const start = jobs.indexOf(`\n  ${id}:\n`);
   assert.ok(start >= 0, id);
   const next = jobs.slice(start + 1).search(/\n  [\w-]+:\n/);
   return next < 0 ? jobs.slice(start) : jobs.slice(start, start + 1 + next);
 }
+const deployJob = (id) => workflowJob("deploy-showcase-pages", id);
 // The site job's "Assemble the site" script, unindented.
 function assembly() {
   const site = deployJob("site");
@@ -1038,4 +1040,161 @@ test("cleanup skips Pages publication only when the gh-pages branch does not exi
   const { cwd, run } = fixture(t, false);
   assert.equal(run(), "");
   assert.ok(!existsSync(join(cwd, "gh-pages-out")));
+});
+
+const moved = readWorkflow("publish-moved-notice");
+const replaceScript = moved
+  .slice(moved.indexOf("\n        id: replace\n"))
+  .match(/^        run: \|\n((?: {10}[^\n]*\n|\n)*)/m)[1]
+  .replace(/^ {10}/gm, "");
+const movedTo = "https://docs.example.test/";
+// The old site on gh-pages, with a preview that the cleanup missed.
+const pagesFiles = [
+  ".nojekyll",
+  "index.html",
+  "404.html",
+  "showcase/index.html",
+  "showcase/llms.txt",
+  "showcase/assets/app.js",
+  "badges/accessibility.json",
+  "releases/.nojekyll",
+  "releases/llms.txt",
+  "releases/index.json",
+  "releases/showcase-1.0.0/showcase/index.html",
+  "previews/pr-7/showcase/index.html",
+];
+
+// gh-pages holds the old site, and the build job's notices are in the source checkout's moved/.
+function movedFixture(t) {
+  const root = mkdtempSync(join(tmpdir(), "wm-moved-notice-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const cwd = join(root, "source");
+  const old = join(root, "old-site");
+  mkdirSync(cwd);
+  const git = (...args) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const originGit = (...args) => git("--git-dir", join(root, "origin.git"), ...args);
+  git("init", "--bare", "--quiet", join(root, "origin.git"));
+  git("init", "--quiet");
+  git("config", "user.name", "Pages test");
+  git("config", "user.email", "pages-test@example.invalid");
+  git("remote", "add", "origin", join(root, "origin.git"));
+  for (const file of pagesFiles) {
+    for (const directory of [cwd, old]) {
+      mkdirSync(dirname(join(directory, file)), { recursive: true });
+      writeFileSync(join(directory, file), file);
+    }
+  }
+  git("add", ".");
+  git("commit", "--quiet", "-m", "fixture");
+  git("push", "--quiet", "origin", "HEAD:refs/heads/gh-pages");
+  buildMovedSite({
+    oldSiteDir: old,
+    outDir: join(cwd, "moved"),
+    siteUrl: "https://wintermuted.github.io/wintermuted-ui/",
+    movedTo,
+  });
+  const run = (env = {}) =>
+    execFileSync("bash", ["-e", "-o", "pipefail", "-c", replaceScript], {
+      cwd,
+      env: { ...process.env, MOVED_TO: movedTo, ...env },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  return { cwd, git, originGit, run };
+}
+
+test("the moved notice runs by hand from main in the Pages queue, and only its publish job can deploy", () => {
+  assert.equal(triggers(moved), "\non:\n  workflow_dispatch:\n");
+  assert.match(moved, /^permissions: \{\}$/m);
+  assert.match(
+    moved,
+    /^concurrency:\n  group: pages\n  cancel-in-progress: false\n  queue: max\n/m,
+  );
+  const build = workflowJob("publish-moved-notice", "build");
+  const replace = workflowJob("publish-moved-notice", "replace");
+  const publish = workflowJob("publish-moved-notice", "publish");
+  assert.match(
+    build,
+    /^    if: github.ref == format\('refs\/heads\/\{0\}', github.event.repository.default_branch\)$/m,
+  );
+  assert.match(build, /^    permissions:\n      contents: read\n      pages: read\n    outputs:/m);
+  assert.equal(build.match(/persist-credentials: false/g).length, 2);
+  assert.match(build, /run: \|\n          node scripts\/build-moved-site.mjs old-site moved\n/);
+  assert.match(build, /include-hidden-files: true/);
+  // The job that can push runs no repository script, only the copy the step below tests.
+  assert.match(replace, /^    needs: build\n/m);
+  assert.match(replace, /^    permissions:\n      contents: write\n    steps:/m);
+  assert.doesNotMatch(replace, /node |scripts\/|--force/);
+  assert.match(publish, /^    needs: \[build, replace\]\n/m);
+  assert.match(
+    publish,
+    /^    permissions:\n      pages: write\n      id-token: write\n    environment:/m,
+  );
+  assert.doesNotMatch(moved, /npm |pull_request|workflow_run|secrets\./);
+  assert.equal(moved.match(/actions\/deploy-pages@v4/g).length, 1);
+  assert.ok(publish.includes("actions/deploy-pages@v4"));
+  assert.ok(publish.includes('status=$(curl -s -o body -w "%{http_code}" "$url" || true)'));
+});
+
+test("the moved notice replaces everything on gh-pages but releases/, leaves no preview, and a second run changes nothing", (t) => {
+  const { git, originGit, run } = movedFixture(t);
+  const before = originGit("rev-parse", "gh-pages");
+  const releases = originGit("rev-parse", "gh-pages:releases");
+  run();
+  const after = originGit("rev-parse", "gh-pages");
+  assert.notEqual(after, before);
+  assert.equal(originGit("rev-parse", "gh-pages^"), before);
+  assert.equal(originGit("rev-parse", "gh-pages:releases"), releases);
+  assert.equal(
+    originGit("log", "-1", "--format=%s", "gh-pages"),
+    `Replace the site with a notice that it has moved to ${movedTo}`,
+  );
+  assert.deepEqual(originGit("ls-tree", "-r", "--name-only", "gh-pages").split("\n").sort(), [
+    ".nojekyll",
+    "404.html",
+    "index.html",
+    "releases/.nojekyll",
+    "releases/index.json",
+    "releases/llms.txt",
+    "releases/showcase-1.0.0/showcase/index.html",
+    "showcase/index.html",
+    "showcase/llms.txt",
+    "showcase/logo.png",
+    "showcase/wintermuted-ui.svg",
+  ]);
+  assert.match(originGit("show", "gh-pages:showcase/index.html"), /Wintermuted UI has moved/);
+  assert.match(
+    originGit("show", "gh-pages:404.html"),
+    /Page not found \| Wintermuted UI has moved/,
+  );
+
+  git("worktree", "remove", "--force", "gh-pages-out");
+  assert.match(run(), /gh-pages already shows the notices\./);
+  assert.equal(originGit("rev-parse", "gh-pages"), after);
+});
+
+test("the moved notice stops before pushing when it would change releases/ or keep a preview", (t) => {
+  const { cwd, git, originGit, run } = movedFixture(t);
+  const before = originGit("rev-parse", "gh-pages");
+  for (const [file, message] of [
+    ["releases/llms.txt", /releases\/ would change/],
+    ["releases/showcase-2.0.0/showcase/index.html", /releases\/ would change/],
+    ["previews/pr-7/showcase/index.html", /preview would stay/],
+    ["pr-preview/pr-8/index.html", /preview would stay/],
+  ]) {
+    mkdirSync(dirname(join(cwd, "moved", file)), { recursive: true });
+    writeFileSync(join(cwd, "moved", file), "changed");
+    assert.throws(
+      () => run(),
+      (error) => message.test(error.stdout),
+      file,
+    );
+    assert.equal(originGit("rev-parse", "gh-pages"), before, file);
+    // The builder writes none of these folders, so removing one restores its notices.
+    rmSync(join(cwd, "moved", file.split("/")[0]), { recursive: true });
+    git("worktree", "remove", "--force", "gh-pages-out");
+  }
+  assert.throws(() => run({ MOVED_TO: "" }), /named no new address/);
+  assert.equal(originGit("rev-parse", "gh-pages"), before);
 });

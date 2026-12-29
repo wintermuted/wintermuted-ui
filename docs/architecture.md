@@ -179,8 +179,10 @@ Agent documentation records independent package versions and the actual source c
 and checks out only `wrangler.jsonc`, the lockfile and `.nvmrc` from the default branch.
 
 GitHub Pages previews published before the move stay on `gh-pages` until a cleanup
-removes them, and the old address keeps the rest of its last Pages deploy until it
-becomes notice pages. Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
+removes them, and the old address keeps the rest of its last Pages deploy until
+`publish-moved-notice.yml` replaces everything but `releases/` with notice pages; see
+[the notice at the old address](repository-guide.md#the-notice-at-the-old-address).
+Closed PRs targeting `main` start the unprivileged `Pull Request Closed` relay
 (`pull_request`, no permissions, no checkout). Its completion triggers cleanup
 through `workflow_run` in the trusted default-branch context. GitHub has blocked
 `pull_request_target` by default in public repositories since December 2, 2026,

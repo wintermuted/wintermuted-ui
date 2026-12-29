@@ -315,6 +315,6 @@ The documentation's root URL, now `https://wintermuted.github.io/wintermuted-ui/
 
 - The new root serves the whole tree first: `showcase/`, `storybook/` and every sealed snapshot under `releases/`, with `releases/llms.txt` and `releases/index.json`. A snapshot keeps its path under `releases/`, so a pinned version is at the same place under the new root.
 - From the next release on, this repository's links, the package READMEs, the design-to-code skill and the generated `llms.txt` name the new root.
-- The old root shows a notice that the documentation moved, with a link to the new root, at every old address, including the showcase and Storybook. It doesn't redirect by itself.
+- The old root shows a notice that the documentation moved, with a link to the same page at the new root, at every old address, including the showcase and Storybook. It doesn't redirect by itself. Its Markdown and text files, such as `showcase/llms.txt` and the agent docs, become short Markdown notices that name their new address. Its other files are gone, so their addresses show the notice with a 404 status.
 - The old `releases/` tree, including `releases/llms.txt` and `releases/index.json`, stays unchanged for 12 months after the move, so agents and checks pinned to the old index still find their snapshots. Then the notice replaces it too.
 - Package READMEs already published to npm can't change, so they keep linking to the old root and reach the notice. Use the new root's `releases/llms.txt` for those versions too.
