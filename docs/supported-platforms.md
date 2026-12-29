@@ -4,7 +4,7 @@ Use this page to establish prerequisites, separate tested configurations from
 unverified ones, and find recovery guidance. It describes the current source
 revision, not proof that an API or package is published. Check installed
 manifests, exports, README contracts and declarations first; match independently
-versioned packages through the [released documentation index](https://wintermuted.github.io/wintermuted-ui/releases/llms.txt).
+versioned packages through the [released documentation index](https://wintermuted-ui.jnyeholt.io/releases/llms.txt).
 Production and PR-preview documentation are source documentation. A showcase
 version is not a shared version for all packages.
 

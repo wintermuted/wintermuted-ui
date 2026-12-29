@@ -41,9 +41,9 @@ deployment with this reporter); PR previews cannot replace production coverage.
 Download the `react-unit-coverage` artifact from a workflow run for the per-file
 report.
 
-[![React unit line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Flines.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
-[![React unit branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Fbranches.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
-[![React unit function coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fcoverage%2Ffunctions.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
+[![React unit line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted-ui.jnyeholt.io%2Fcoverage%2Flines.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
+[![React unit branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted-ui.jnyeholt.io%2Fcoverage%2Fbranches.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
+[![React unit function coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted-ui.jnyeholt.io%2Fcoverage%2Ffunctions.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/deploy-showcase-pages.yml?query=branch%3Amain)
 
 [Package size budgets](package-sizes.md) separately gate real packed CSS and
 JavaScript import costs in CI, with explicit peer-exclusive and peer-inclusive
@@ -137,7 +137,7 @@ may use different entries.
 The six runtime packages are not yet published. The commands in their source
 guides describe intended post-publication use, not current registry availability.
 For working React examples and both installation modes, see the
-[optional React runtime showcase](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html).
+[optional React runtime showcase](https://wintermuted-ui.jnyeholt.io/showcase/react-runtimes.html).
 
 ### Framework-neutral delivery
 
@@ -538,7 +538,7 @@ These Bash helpers resolve relative paths from the invoking directory and link t
 
 ## Documentation deployments
 
-`deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository still name the old GitHub Pages address, [Showcase](https://wintermuted.github.io/wintermuted-ui/showcase/) and [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/), until [moving the documentation](#moving-the-documentation) points them at the new one. Nothing deploys to GitHub Pages any more, so the old address keeps the last site it published.
+`deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository name it: [Showcase](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/). Nothing deploys to the old GitHub Pages address, `https://wintermuted.github.io/wintermuted-ui/`, any more, so it keeps the last site it published until it becomes notice pages.
 
 The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/`, `storybook/`, `coverage/`, in production the [WCAG checks badge](#accessibility) at `badges/accessibility.json`, and `releases/`. Production builds and deploys it after CI finishes on each push to `main`, passed or failed, so the site ships with the badge from CI's scans of the same commit. It also deploys after Auto Release and when dispatched from `main`; a run dispatched from another ref builds nothing. Every build sets `SITE_URL` to the new address, previews included, so canonical and `og:url` tags name it.
 

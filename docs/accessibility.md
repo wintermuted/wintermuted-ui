@@ -1,11 +1,11 @@
 # Accessibility statement for Wintermuted UI
 
-[![WCAG 2.2 AA checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted.github.io%2Fwintermuted-ui%2Fbadges%2Faccessibility.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml?query=branch%3Amain)
+[![WCAG 2.2 AA checks](https://img.shields.io/endpoint?url=https%3A%2F%2Fwintermuted-ui.jnyeholt.io%2Fbadges%2Faccessibility.json)](https://github.com/wintermuted/wintermuted-ui/actions/workflows/ci.yml?query=branch%3Amain)
 [![Manual accessibility check: not yet](https://img.shields.io/badge/manual_check-not_yet-6e7781)](#manual-checks)
 
 Wintermuted UI should be usable by everyone, including people who use a keyboard, a screen reader, zoom or reduced motion. This statement says what we check, what we know doesn't work yet and how to tell us about a barrier.
 
-It covers the [showcase site](https://wintermuted.github.io/wintermuted-ui/showcase/) and [Storybook](https://wintermuted.github.io/wintermuted-ui/storybook/), and the published packages (`@wintermuted/ui-theme`, `@wintermuted/ui-react`, `@wintermuted/ui-react-select` and the runtime adapters) as the showcase and the stories render them. An app that uses the packages adds its own content, labels and states, so it still runs its own checks and keeps its own statement.
+It covers the [showcase site](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/), and the published packages (`@wintermuted/ui-theme`, `@wintermuted/ui-react`, `@wintermuted/ui-react-select` and the runtime adapters) as the showcase and the stories render them. An app that uses the packages adds its own content, labels and states, so it still runs its own checks and keeps its own statement.
 
 Last updated: December 28, 2026.
 
@@ -75,6 +75,6 @@ We'll add it to Known limitations and track the fix there.
   The pages come from `packages/showcase/src/site.config.mjs`, so a new page is scanned once it's registered. The scan writes `test-results/showcase-axe.json`, which `scripts/showcase-axe-badge.mjs` turns into the badge.
 
 - **Run the story scans** with `npm run test:storybook`, and the browser tests with `npm run test:browser`. The [repository guide](repository-guide.md#accessibility) describes each layer and its policy.
-- **The badge.** CI's "WCAG 2.2 AA checks badge" job writes it from both React lanes' page scans, and fails when they fail or don't run. The documentation deploy after CI on `main` publishes it with the site those scans checked, at `https://wintermuted.github.io/wintermuted-ui/badges/accessibility.json`.
+- **The badge.** CI's "WCAG 2.2 AA checks badge" job writes it from both React lanes' page scans, and fails when they fail or don't run. The documentation deploy after CI on `main` publishes it with the site those scans checked, at `https://wintermuted-ui.jnyeholt.io/badges/accessibility.json`.
 - **Exclusions.** To exempt one element from one rule, link the issue that tracks the barrier next to the exemption. There are none today.
 - **Keep this statement current** in the pull request that changes what the checks cover, fixes a known limitation or records a manual check, and update "Last updated".

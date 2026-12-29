@@ -32,7 +32,7 @@ keys. Long close labels wrap within the header at narrow widths.
 
 Modular imports: tokens and `styles/components/drawer.css`; Drawer CSS imports
 `dialog.css` and `button.css`. React's Drawer composes Dialog without injecting CSS.
-See the [runnable native and React examples](https://wintermuted.github.io/wintermuted-ui/showcase/drawer.html).
+See the [runnable native and React examples](https://wintermuted-ui.jnyeholt.io/showcase/drawer.html).
 
 ## Usage
 
@@ -66,7 +66,7 @@ setting `color-scheme` with `data-theme` so other native controls and scrollbars
 follow the theme.
 
 For complete page compositions, use the
-[Web page / App Templates](https://wintermuted.github.io/wintermuted-ui/showcase/templates.html)
+[Web page / App Templates](https://wintermuted-ui.jnyeholt.io/showcase/templates.html)
 and [copyable page-shell guide](https://github.com/wintermuted/wintermuted-ui/blob/main/docs/page-templates.md).
 The landing example combines the existing `wm-app-shell`, `wm-app-nav` and button
 styles with application-owned flex/grid CSS. Only its outer shell has a viewport
@@ -132,7 +132,7 @@ CSS owns no page generation, state or callbacks. Supply navigation/button labels
 ascending numeric DOM order, native disabled boundaries and current-page ARIA
 in HTML, or use the controlled React Pagination. Applications own records,
 count/page resets, filtering and fetching. See the
-[Pagination examples](https://wintermuted.github.io/wintermuted-ui/showcase/pagination.html).
+[Pagination examples](https://wintermuted-ui.jnyeholt.io/showcase/pagination.html).
 Color-picker and selector styles never depend on application toolbar or game selectors.
 
 PageHeader reuses `view-header.css` with additive `.wm-page-header` slots.
@@ -462,7 +462,7 @@ and negative outside gutter: no hover-only discovery, faded focus or horizontal
 overflow is required. Applications own ID/duplicate-ID policy, permalink URL
 construction/insertion, history updates, scrolling and sticky offsets. CSS
 adds no controller, generated content, or React API.
-See the [typography example](https://wintermuted.github.io/wintermuted-ui/showcase/typography.html#heading-permalinks).
+See the [typography example](https://wintermuted-ui.jnyeholt.io/showcase/typography.html#heading-permalinks).
 This source contract requires a verified published package before consumer adoption.
 
 ## Nested section navigation
@@ -514,7 +514,7 @@ Keep real `href` targets, a named `nav`, and one semantic current location;
 use `.active` alone only for supplemental visual highlighting.
 New sublinks/labels use secondary-text tokens rather than the resume's faint
 text, with visible focus, reduced-motion and forced-colors treatments.
-See the [navigation examples](https://wintermuted.github.io/wintermuted-ui/showcase/navigation.html#nested-navigation).
+See the [navigation examples](https://wintermuted-ui.jnyeholt.io/showcase/navigation.html#nested-navigation).
 This additive source contract requires an upstream release before consumer adoption.
 
 ## Gallery media viewer (opt-in)
@@ -619,7 +619,7 @@ Keep placeholders empty, noninteractive and hidden from assistive technology.
 Announce loading once outside the placeholder group. Retain useful content
 during background refresh instead of replacing it. Explicit dimensions can
 reserve layout space, but do not guarantee zero layout shift. See the
-[loading continuity recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html).
+[loading continuity recipe](https://wintermuted-ui.jnyeholt.io/showcase/loading-continuity.html).
 
 ## Scoped density
 

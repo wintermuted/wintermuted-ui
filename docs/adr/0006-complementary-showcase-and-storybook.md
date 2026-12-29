@@ -1,6 +1,7 @@
 # 0006: Keep the static showcase and interactive Storybook complementary
 
 - Status: Accepted
+- Status note: Since [ADR 0021](0021-host-the-documentation-on-cloudflare-workers.md), production publishes to a Cloudflare Worker and pull requests to Worker Previews, not GitHub Pages. Each still serves the showcase and Storybook side by side at distinct URLs, `showcase/` and `storybook/`.
 - Date: 2026-12-01
 - Supersedes: None
 - Superseded by: None

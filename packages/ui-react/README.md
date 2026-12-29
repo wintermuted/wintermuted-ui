@@ -28,7 +28,7 @@ Icons, syntax highlighting and diagrams are also opt-in:
 `@wintermuted/ui-react-lucide`, `@wintermuted/ui-react-prism`, and
 `@wintermuted/ui-react-mermaid`. Each has external-peer default ESM and an explicit
 vendor-inclusive `/bundled` entry; React stays external. None is a dependency or
-re-export of core. See the [optional React runtime examples](https://wintermuted.github.io/wintermuted-ui/showcase/react-runtimes.html)
+re-export of core. See the [optional React runtime examples](https://wintermuted-ui.jnyeholt.io/showcase/react-runtimes.html)
 and each package README for installation and stylesheet requirements.
 Prefer default imports to share dependencies or tree-shake selected icons.
 "External" means our package does not embed the vendor; your application's
@@ -1030,7 +1030,7 @@ components and interactive descendants inside the trigger are unsupported.
 
 For modular CSS load tokens, `popover.css`, `button.css`, and the styles required
 by composed controls (for example `field.css`). The aggregate theme includes them.
-Runnable examples: [showcase](https://wintermuted.github.io/wintermuted-ui/showcase/popover.html)
+Runnable examples: [showcase](https://wintermuted-ui.jnyeholt.io/showcase/popover.html)
 and Storybook `components-popover` stories.
 
 ## Form toolkit
@@ -1234,7 +1234,7 @@ an error message without `retry` callbacks when RefreshAction owns retry; clear
 the previous error when retry starts. Commit new content on success; on failure
 retain the previous snapshot and explicitly say that it may be stale.
 
-The runnable [showcase recipe](https://wintermuted.github.io/wintermuted-ui/showcase/loading-continuity.html)
+The runnable [showcase recipe](https://wintermuted-ui.jnyeholt.io/showcase/loading-continuity.html)
 and Storybook `Recipes/Loading continuity` share one private example using public
 components. Demo controls settle simulated requests manually, without timers.
 Loading and failures are announced once; completion updates the visible snapshot
