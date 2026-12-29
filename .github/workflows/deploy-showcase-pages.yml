@@ -67,8 +67,6 @@ on:
       - "package*.json"
       - "wrangler.jsonc"
       - ".github/workflows/deploy-showcase-pages.yml"
-      - ".github/workflows/cleanup-showcase-preview.yml"
-      - ".github/workflows/pull-request-closed.yml"
   workflow_dispatch:
   workflow_run:
     workflows: ["Auto Release", "CI"]

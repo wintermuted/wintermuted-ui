@@ -8,16 +8,15 @@ name: Publish the moved notice
 # promises, so agents and checks pinned to the old releases/index.json still find their snapshots.
 #
 # The build job runs the notice builder with a read-only token and installs nothing. The replace job
-# only copies its output: it replaces everything on gh-pages except releases/, with no previews left,
-# so a later run of cleanup-showcase-preview.yml republishes the notices, not the old site. Only the
-# publish job can deploy to Pages.
+# only copies its output: it replaces everything on gh-pages except releases/, with no previews left.
+# This is the only workflow that deploys to Pages, and only its publish job can.
 
 on:
   workflow_dispatch:
 
 permissions: {}
 
-# Shares the cleanup's group, so the two never push to gh-pages or deploy at once.
+# Runs one at a time, so two runs never push to gh-pages or deploy at once.
 concurrency:
   group: pages
   cancel-in-progress: false

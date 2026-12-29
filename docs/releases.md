@@ -247,24 +247,8 @@ If upload or the documentation deploy fails after npm/Git finalization, inspect 
 
 Closing a PR deletes its Worker Preview through `cloudflare-preview-cleanup.yml`;
 if that fails, its log says how to delete the preview with `wrangler preview delete`.
-GitHub Pages previews published before the move stay on `gh-pages` until the
-cleanup below removes them. For failed closed-PR Pages preview cleanup, first ensure the default-branch cleanup
-workflow fix is on `main`. Do not rerun an old `pull_request` cleanup run:
-its PR ref remains disallowed by the protected `github-pages` environment.
-Runs that ended in `startup_failure` from the retired `pull_request_target`
-trigger cannot be rerun either.
-Dispatch cleanup on `main` instead, or wait for its daily scheduled run:
-
-```powershell
-gh workflow run cleanup-showcase-preview.yml --repo wintermuted/wintermuted-ui --ref main
-```
-
-Cleanup removes the preview of every PR that isn't open and republishes the
-current `gh-pages` tree even if no preview needed removing. It preserves
-the last production Pages deploy, or the notices once `publish-moved-notice.yml` has
-replaced it, release archives, and open PRs' previews. If the
-preview already returns 404 and production is healthy, no immediate redeployment
-is required solely to remove it; historical failed runs remain historical.
+Nothing publishes PR previews to GitHub Pages any more, and the notice that replaced
+the old site left none on `gh-pages`.
 
 The release commit and all selected package tags are pushed together with `git push --atomic`. This protects Git references only. npm publication is a separate external operation and is not transactional across packages.
 
