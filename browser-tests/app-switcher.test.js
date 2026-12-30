@@ -65,12 +65,19 @@ for (const engine of engines) {
         const box = await list.boundingBox();
         assert.ok(box.x === 0 && box.y === 0, `${size}: ${JSON.stringify(box)}`);
         assert.ok(box.height === height && box.width <= width, `${size}: ${JSON.stringify(box)}`);
-        assert.equal(await list.evaluate((element) => element.matches(":popover-open")), true, size);
+        assert.equal(
+          await list.evaluate((element) => element.matches(":popover-open")),
+          true,
+          size,
+        );
         const close = page.getByRole("button", { name: "Close apps" });
         assert.equal(await close.evaluate((element) => element.matches(":focus")), true, size);
         await page.keyboard.press("Tab");
         assert.equal(
-          await list.locator("a").first().evaluate((element) => element.matches(":focus")),
+          await list
+            .locator("a")
+            .first()
+            .evaluate((element) => element.matches(":focus")),
           true,
           `${size}: ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 300))}`,
         );
