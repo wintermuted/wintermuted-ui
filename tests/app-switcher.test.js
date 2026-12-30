@@ -71,9 +71,15 @@ test("a published list keeps only named https apps on jnyeholt.io, and only SVG 
 });
 
 test("the button opens and closes the built-in list, with icons and the current app marked", async () => {
-  const { root, button, list } = mount('label="Aplicaciones" built-in-only');
+  const { element, root, button, list } = mount(
+    'label="Aplicaciones" close-label="Cerrar" built-in-only',
+  );
+  const close = list.querySelector("button");
   assert.equal(button.textContent, "Aplicaciones");
   assert.equal(list.getAttribute("aria-label"), "Aplicaciones");
+  assert.equal(close.getAttribute("aria-label"), "Cerrar");
+  element.setAttribute("close-label", "Cerrar menú");
+  assert.equal(close.getAttribute("aria-label"), "Cerrar menú");
   assert.equal(list.hidden, true);
   button.click();
   assert.equal(list.hidden, false);
@@ -96,6 +102,11 @@ test("the button opens and closes the built-in list, with icons and the current 
     .dispatchEvent(
       new dom.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, composed: true }),
     );
+  assert.equal(list.hidden, true);
+  assert.equal(root.activeElement, button);
+  button.click();
+  close.focus();
+  close.click();
   assert.equal(list.hidden, true);
   assert.equal(root.activeElement, button);
   button.click();
@@ -124,6 +135,8 @@ test("native activation keys stay inside the switcher without preventing default
   assert.equal(dispatch(button, " "), false);
   assert.equal(dispatch(button, "Enter"), false);
   button.click();
+  assert.equal(dispatch(list.querySelector("button"), " "), false);
+  assert.equal(dispatch(list.querySelector("button"), "Enter"), false);
   assert.equal(dispatch(list.querySelector("a"), "Enter"), false);
   assert.equal(dispatch(button, "m"), false);
   assert.deepEqual(keys, ["m"]);

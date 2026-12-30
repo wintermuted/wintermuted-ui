@@ -18,8 +18,6 @@ export interface SwitcherApp {
 export const appListUrl = "https://jnyeholt.io/apps.json";
 
 const TAG = "wm-app-switcher";
-const EDGE = 8;
-const MIN_LIST_HEIGHT = 200;
 
 const STYLES = `
 :host {
@@ -52,22 +50,36 @@ button:focus-visible, a:focus-visible {
 }
 nav {
   box-sizing: border-box;
-  position: absolute;
+  position: fixed;
   z-index: 1000;
-  inset-block-end: calc(100% + ${EDGE}px);
-  inset-inline-start: 0;
-  inline-size: max-content;
-  min-inline-size: 14rem;
-  max-inline-size: calc(100vw - ${2 * EDGE}px);
+  inset-block: 0;
+  left: 0;
+  right: auto;
+  margin: 0;
+  inline-size: min(20rem, 100vw);
+  max-inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
   padding: var(--wm-space-2, 0.5rem);
   overflow-y: auto;
   border: 1px solid var(--wm-color-border-strong, currentColor);
-  border-radius: var(--wm-radius-base, 0.375rem);
   background: var(--wm-color-surface-solid, Canvas);
+  color: var(--wm-color-text, CanvasText);
+  box-shadow: var(--wm-shadow-soft, 0 0 1rem rgb(0 0 0 / 20%));
   text-align: start;
 }
-nav.below {
-  inset-block: calc(100% + ${EDGE}px) auto;
+.drawer-header {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--wm-color-surface-solid, Canvas);
+}
+.close {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  font-size: 1.5rem;
 }
 ul { margin: 0; padding: 0; list-style: none; }
 a {
@@ -139,24 +151,26 @@ function refreshApps(): Promise<void> {
 }
 
 /**
- * Registers the `<wm-app-switcher>` element: a button that opens a list of the jnyeholt.io apps
- * above it. Does nothing if it's already registered, or outside a browser.
+ * Registers the `<wm-app-switcher>` element: a button that opens a left-edge app drawer.
+ * Does nothing if it's already registered, or outside a browser.
  *
- * Give the element a translated `label`. The list is built in, and is replaced by the one at
- * {@link appListUrl} when the button is first focused, pointed at or pressed. With the
- * `built-in-only` attribute, the element makes no request.
+ * Give the element translated `label` and `close-label` attributes. The list is built in, and is
+ * replaced by the one at {@link appListUrl} when the button is first focused, pointed at or pressed.
+ * With the `built-in-only` attribute, the element makes no request.
  */
 export function defineAppSwitcher(): void {
   if (typeof customElements === "undefined" || customElements.get(TAG)) return;
 
   class AppSwitcher extends HTMLElement {
     /** The attributes that update the switcher's accessible name. */
-    static readonly observedAttributes = ["label"];
+    static readonly observedAttributes = ["label", "close-label"];
 
     readonly #button = document.createElement("button");
     readonly #label = document.createElement("span");
     readonly #nav = document.createElement("nav");
+    readonly #dismiss = document.createElement("button");
     readonly #list = document.createElement("ul");
+    readonly #nativePopover = typeof this.#nav.showPopover === "function";
     #shown: readonly SwitcherApp[] = [];
 
     constructor() {
@@ -167,30 +181,47 @@ export function defineAppSwitcher(): void {
       this.#button.setAttribute("part", "button");
       this.#button.setAttribute("aria-expanded", "false");
       this.#button.setAttribute("aria-controls", "apps");
-      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      arrow.setAttribute("viewBox", "0 0 10 10");
-      arrow.setAttribute("aria-hidden", "true");
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("viewBox", "0 0 10 10");
+      icon.setAttribute("aria-hidden", "true");
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", "M5 1 10 9H0z");
-      arrow.append(path);
-      this.#button.append(this.#label, arrow);
+      path.setAttribute("d", "M0 0h3v3H0zm7 0h3v3H7zM0 7h3v3H0zm7 0h3v3H7z");
+      icon.append(path);
+      this.#button.append(this.#label, icon);
       this.#nav.id = "apps";
       this.#nav.hidden = true;
       this.#nav.setAttribute("part", "list");
+      if (this.#nativePopover) this.#nav.setAttribute("popover", "manual");
+      const header = document.createElement("div");
+      header.className = "drawer-header";
+      this.#dismiss.type = "button";
+      this.#dismiss.className = "close";
+      this.#dismiss.setAttribute("part", "close-button");
+      this.#dismiss.textContent = "\u00d7";
+      header.append(this.#dismiss);
       // Safari drops the list role from a list without markers.
       this.#list.setAttribute("role", "list");
-      this.#nav.append(this.#list);
+      this.#nav.append(header, this.#list);
       this.attachShadow({ mode: "open" }).append(style, this.#button, this.#nav);
 
       this.#button.addEventListener("click", () => {
         if (this.#nav.hidden) this.#open();
         else this.#close();
       });
-      this.#button.addEventListener("keydown", (event) => {
-        if (event.key === " " || event.key === "Enter") event.stopPropagation();
+      this.#dismiss.addEventListener("click", () => {
+        this.#close();
+        this.#button.focus();
       });
+      for (const button of [this.#button, this.#dismiss])
+        button.addEventListener("keydown", (event) => {
+          if (event.key === " " || event.key === "Enter") event.stopPropagation();
+        });
       this.#list.addEventListener("keydown", (event) => {
         if (event.key === "Enter") event.stopPropagation();
+      });
+      this.#nav.addEventListener("toggle", () => {
+        if (this.#nativePopover && !this.#nav.hidden && !this.#nav.matches(":popover-open"))
+          this.#close();
       });
       for (const type of ["pointerenter", "focus", "click"]) {
         this.#button.addEventListener(type, () => this.#refresh());
@@ -228,6 +259,7 @@ export function defineAppSwitcher(): void {
       const label = this.getAttribute("label") || "Apps";
       this.#label.textContent = label;
       this.#nav.setAttribute("aria-label", label);
+      this.#dismiss.setAttribute("aria-label", this.getAttribute("close-label") || "Close");
     }
 
     #refresh(): void {
@@ -235,7 +267,6 @@ export function defineAppSwitcher(): void {
       void refreshApps().then(() => {
         if (!this.isConnected) return;
         this.#render();
-        if (!this.#nav.hidden) this.#place();
       });
     }
 
@@ -248,6 +279,7 @@ export function defineAppSwitcher(): void {
         ...apps.map((app) => {
           const link = document.createElement("a");
           link.href = app.url;
+          link.tabIndex = 0;
           link.dataset.app = app.id;
           if (new URL(app.url).hostname === location.hostname) {
             link.setAttribute("aria-current", "true");
@@ -274,36 +306,21 @@ export function defineAppSwitcher(): void {
 
     #open(): void {
       this.#nav.hidden = false;
+      if (this.#nativePopover) this.#nav.showPopover();
       this.#button.setAttribute("aria-expanded", "true");
-      this.#place();
+      this.#dismiss.focus();
       document.addEventListener("pointerdown", this.#closeOutside, true);
-      window.addEventListener("resize", this.#place);
     }
 
     #close(): void {
+      if (this.#nativePopover && this.#nav.matches(":popover-open")) this.#nav.hidePopover();
       this.#nav.hidden = true;
       this.#button.setAttribute("aria-expanded", "false");
       document.removeEventListener("pointerdown", this.#closeOutside, true);
-      window.removeEventListener("resize", this.#place);
     }
 
     readonly #closeOutside = (event: Event): void => {
       if (!event.composedPath().includes(this)) this.#close();
-    };
-
-    /** Keeps the list inside the window: above the button unless only the space below fits it. */
-    readonly #place = (): void => {
-      const button = this.#button.getBoundingClientRect();
-      const above = button.top - 2 * EDGE;
-      const below = window.innerHeight - button.bottom - 2 * EDGE;
-      const down = above < MIN_LIST_HEIGHT && below > above;
-      this.#nav.classList.toggle("below", down);
-      this.#nav.style.maxHeight = `${Math.max(down ? below : above, 0)}px`;
-      this.#nav.style.transform = "";
-      const list = this.#nav.getBoundingClientRect();
-      const right = document.documentElement.clientWidth - EDGE;
-      const shift = Math.max(Math.min(0, right - list.right), EDGE - list.left);
-      if (shift !== 0) this.#nav.style.transform = `translateX(${shift}px)`;
     };
   }
 

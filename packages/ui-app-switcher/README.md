@@ -1,6 +1,6 @@
 # `@wintermuted/ui-app-switcher`
 
-A button for an app's footer that opens a list of every jnyeholt.io app above it, with their icons.
+A button for an app's footer that opens a full-height app drawer at the left edge of the window.
 It's a custom element, so it works in any framework or none, and it has no dependencies.
 
 ## Install
@@ -18,21 +18,25 @@ defineAppSwitcher();
 ```
 
 ```html
-<wm-app-switcher label="Apps"></wm-app-switcher>
+<wm-app-switcher label="Apps" close-label="Close"></wm-app-switcher>
 ```
 
 | Attribute       | Effect                                                                         |
 | --------------- | ------------------------------------------------------------------------------ |
 | `label`         | The button's text and the list's accessible name. Translate it. Default `Apps` |
+| `close-label`   | The close button's accessible name. Translate it. Default `Close`              |
 | `built-in-only` | Shows only the built-in list, and makes no request                             |
 
 The app the reader is in, matched by host name, has `aria-current`. Links open in the same tab.
 
-The switcher stops propagation of its button's Space and Enter keys and its links' Enter key,
-without preventing their native actions. Escape closes the list. Applications with global keyboard
-shortcuts should also ignore events whose `composedPath()` contains `wm-app-switcher`: outside its
-shadow root, the event target is the custom element rather than the focused button or link.
-This applies to capture-phase listeners as well.
+The drawer is non-modal, scrolls when necessary and uses the native Popover API where available.
+Without that API it uses fixed positioning, which can be clipped by a transformed ancestor.
+Opening it focuses its close button. Escape and the close button return focus to the trigger;
+clicking or moving focus outside closes the drawer without moving focus. The switcher stops
+propagation of its buttons' Space and Enter keys and its links' Enter key, without preventing their
+native actions. Applications with global keyboard shortcuts should also ignore events whose
+`composedPath()` contains `wm-app-switcher`: outside its shadow root, the event target is the custom
+element rather than the focused button or link. This applies to capture-phase listeners as well.
 
 In React 19, declare the element for TypeScript once in the app:
 
@@ -44,6 +48,7 @@ declare module "react" {
     interface IntrinsicElements {
       "wm-app-switcher": DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
         label: string;
+        "close-label": string;
         "built-in-only"?: boolean;
       };
     }
@@ -71,4 +76,5 @@ node packages/ui-app-switcher/update-apps.mjs
 ## Style
 
 It uses the `--wm-*` colors, spacing and radii of `@wintermuted/ui-theme` when the page has them, in
-light and dark, and system colors otherwise. Style `::part(button)` and `::part(list)` to change it.
+light and dark, and system colors otherwise. Style `::part(button)`, `::part(list)` and
+`::part(close-button)` to change it.
