@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import { setTimeout } from "node:timers/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -110,9 +118,24 @@ export async function retryingFetch(
   throw new Error(`Request failed after ${delays.length + 1} attempts: ${url}: ${failure}`);
 }
 
-async function json(url) {
-  const response = await retryingFetch(url);
-  assert.ok(response.ok, `Documentation request failed: ${url}: HTTP ${response.status}`);
+// The directory the combination index and every sealed snapshot are published under.
+const releasesUrl = new URL("releases/", documentationUrl).href;
+
+// Reads a released documentation file by its published URL. Given `staged`, a copy of the
+// release-docs branch's releases/ directory, which the deploy publishes unchanged, it reads the
+// file from there instead of the live site, so CI doesn't depend on the site answering it.
+export async function documentationJson(url, staged) {
+  const href = String(url);
+  if (staged) {
+    assert.ok(href.startsWith(releasesUrl), `Documentation is outside ${releasesUrl}: ${href}`);
+    const directory = resolve(staged);
+    const path = resolve(directory, decodeURIComponent(href.slice(releasesUrl.length)));
+    assert.ok(within(directory, path), `Documentation is outside ${directory}: ${href}`);
+    assert.ok(existsSync(path), `Documentation file missing from ${directory}: ${href}`);
+    return readJson(path);
+  }
+  const response = await retryingFetch(href);
+  assert.ok(response.ok, `Documentation request failed: ${href}: HTTP ${response.status}`);
   return response.json();
 }
 
@@ -123,6 +146,7 @@ export async function checkPublishedConsumer({
   packageOnly,
   releaseAssets,
   reportPath,
+  releaseDocs,
 }) {
   const fixture = join(root, "tests", "fixtures", "published-consumer");
   const pins = readJson(join(fixture, "packages.json"));
@@ -140,16 +164,24 @@ export async function checkPublishedConsumer({
   );
   const dependencies = { ...pins.peers };
   const origins = {};
-  const snapshot = matchingRelease(await json(documentationIndex), pins.packages);
-  let documentation = { status: "no-verified-match", index: documentationIndex };
+  const readFrom = releaseDocs ? "release-docs branch" : "documentation site";
+  const snapshot = matchingRelease(
+    await documentationJson(documentationIndex, releaseDocs),
+    pins.packages,
+  );
+  let documentation = { status: "no-verified-match", index: documentationIndex, readFrom };
   if (snapshot) {
     const indexUrl = releaseSnapshotUrl(documentationIndex, snapshot.path);
-    const identity = await json(new URL("agent-docs/documentation.json", indexUrl));
+    const identity = await documentationJson(
+      new URL("agent-docs/documentation.json", indexUrl),
+      releaseDocs,
+    );
     const { path, releaseUrl, archiveUrl, ...expectedIdentity } = snapshot;
     assert.deepEqual(identity, expectedIdentity, "Snapshot identity differs from sealed index");
     documentation = {
       status: "sealed-release-match",
       index: indexUrl.href,
+      readFrom,
       sourceRevision: identity.sourceRevision,
       releaseTag: identity.releaseTag,
     };

@@ -14,6 +14,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import {
+  documentationIndex,
+  documentationJson,
   matchingRelease,
   preparePublishedJavaScript,
   releaseSnapshotUrl,
@@ -134,6 +136,37 @@ test("sealed snapshots sit beside the release index, at a domain root or under a
     ])
       assert.throws(() => releaseSnapshotUrl(index, path), assert.AssertionError, path);
   }
+});
+
+test("released documentation comes from a staged release-docs copy by its published URL, without the site", async (t) => {
+  const staged = mkdtempSync(join(tmpdir(), "wm-release-docs-"));
+  const fetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = fetch;
+    rmSync(staged, { recursive: true, force: true });
+  });
+  globalThis.fetch = () => assert.fail("A staged copy must not fetch the live site");
+  const index = { schemaVersion: 1, snapshots: [{ path: "./showcase-1.2.3/showcase/llms.txt" }] };
+  const identity = { releaseTag: "showcase@1.2.3" };
+  mkdirSync(join(staged, "showcase-1.2.3/showcase/agent-docs"), { recursive: true });
+  writeFileSync(join(staged, "index.json"), JSON.stringify(index));
+  writeFileSync(
+    join(staged, "showcase-1.2.3/showcase/agent-docs/documentation.json"),
+    JSON.stringify(identity),
+  );
+
+  assert.deepEqual(await documentationJson(documentationIndex, staged), index);
+  const snapshotUrl = releaseSnapshotUrl(documentationIndex, index.snapshots[0].path);
+  assert.deepEqual(
+    await documentationJson(new URL("agent-docs/documentation.json", snapshotUrl), staged),
+    identity,
+  );
+  for (const [path, message] of [
+    ["../showcase/llms.txt", /Documentation is outside/],
+    ["..%2Fpackage.json", /Documentation is outside/],
+    ["showcase-9.9.9/showcase/agent-docs/documentation.json", /Documentation file missing/],
+  ])
+    await assert.rejects(documentationJson(new URL(path, documentationIndex), staged), message);
 });
 
 test("published archive verification rejects changed bytes instead of substituting source", () => {

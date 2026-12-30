@@ -121,10 +121,18 @@ jobs:
             dist/packages/ui-react-prism
             dist/packages/ui-react-mermaid
           if-no-files-found: error
+      # The deploy publishes the release-docs branch's releases/ unchanged, so the published check
+      # matches the pinned packages against that copy rather than the live site. CI then doesn't
+      # depend on the site answering GitHub's runners; Deploy Documentation's health check covers
+      # the live site.
+      - name: Stage the released documentation from the release-docs branch
+        if: matrix.react == 19
+        run: node scripts/stage-release-docs.mjs
       - name: Verify pinned published packages in an isolated rendered, declaration and bundler consumer
         if: matrix.react == 19
         env:
           WM_CONSUMER_REPORT: dist/published-consumer-results.json
+          WM_RELEASE_DOCS: dist/site/releases
         run: npm run test:consumers -- --published
       - name: Export portable design-to-code skill
         if: matrix.react == 19

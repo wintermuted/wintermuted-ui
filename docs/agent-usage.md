@@ -146,7 +146,13 @@ evidence before the temporary app is cleaned up.
 
 CI runs the same mode through `npm run test:consumers -- --published`, adding
 strict declaration checks under bundler/NodeNext resolution and Vite/Webpack
-production builds. The isolated app includes an explicit declaration for its
+production builds. CI first stages `releases/` from the `release-docs` branch
+with `node scripts/stage-release-docs.mjs` and sets `WM_RELEASE_DOCS` to
+`dist/site/releases`, so the documentation match reads the same files the deploy
+publishes, by their published URLs, without depending on the live site. Without
+`WM_RELEASE_DOCS`, the check fetches them from the documentation site; the
+report's `documentation.readFrom` names which one it read. The
+isolated app includes an explicit declaration for its
 theme CSS side-effect import while retaining unchecked-side-effect checking.
 Webpack's JavaScript entry is emitted through the TypeScript CLI with explicit
 ESNext/bundler and emission overrides, not the unavailable TypeScript 7 JavaScript

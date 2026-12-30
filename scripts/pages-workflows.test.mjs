@@ -630,6 +630,26 @@ test("compatibility deadlines bound stalled tests without dropping either React 
   assert.match(visual, /^    needs: package$/m);
 });
 
+test("the published check reads the release-docs branch's copy of releases/, not the live site", () => {
+  const packageJob = workflowJob("react-package", "package");
+  const step = (name) => {
+    const start = packageJob.indexOf(`      - name: ${name}\n`);
+    assert.ok(start >= 0, name);
+    return { start, text: packageJob.slice(start).split("\n      - ")[0] };
+  };
+  const stage = step("Stage the released documentation from the release-docs branch");
+  const check = step(
+    "Verify pinned published packages in an isolated rendered, declaration and bundler consumer",
+  );
+  assert.ok(stage.start < check.start, "releases/ must be staged before the check reads it");
+  assert.match(stage.text, /^        if: matrix\.react == 19$/m);
+  assert.match(stage.text, /^        run: node scripts\/stage-release-docs\.mjs$/m);
+  assert.match(check.text, /^          WM_RELEASE_DOCS: dist\/site\/releases$/m);
+  assert.match(check.text, /^        run: npm run test:consumers -- --published$/m);
+  const consumers = readFileSync(new URL("../tests/consumers.mjs", import.meta.url), "utf8");
+  assert.match(consumers, /releaseDocs: process\.env\.WM_RELEASE_DOCS,/);
+});
+
 test("both React peers run the browser suite with the lockfile's Playwright", () => {
   const workflow = readWorkflow("react-package");
   const packageJob = workflow.slice(
