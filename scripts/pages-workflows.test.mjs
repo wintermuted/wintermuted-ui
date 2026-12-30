@@ -769,7 +769,7 @@ test("release archives are sealed after publication and refreshed without workfl
   );
   assert.ok(
     release.indexOf("node scripts/release-documentation.mjs") <
-      release.indexOf('node "$RUNNER_TEMP/release-push.mjs"'),
+      release.indexOf('node "$RUNNER_TEMP/release-push.mjs"\n'),
   );
   assert.ok(release.includes("node scripts/release-documentation.mjs --upload"));
   assert.doesNotMatch(release, /--clobber/);
@@ -785,6 +785,19 @@ test("release archives are sealed after publication and refreshed without workfl
     deployJob("site"),
     /^      releases: \$\{\{ steps\.assemble\.outputs\.releases \}\}$/m,
   );
+});
+
+test("the release checks its merge into main after preserving it and before any npm publication", () => {
+  const release = readWorkflow("auto-release");
+  const step = release
+    .slice(release.indexOf("      - name: Check the prepared release merges into main"))
+    .split("\n      - ")[0];
+  assert.match(step, /^        if: steps\.release\.outputs\.released == 'true'$/m);
+  assert.match(step, /^        run: node "\$RUNNER_TEMP\/release-push\.mjs" --check$/m);
+  const check = release.indexOf(step);
+  assert.ok(release.indexOf("git bundle create .nx/release.bundle") < check);
+  assert.ok(release.indexOf("          name: prepared-release\n") < check);
+  assert.ok(check < release.indexOf("node scripts/release-publication.mjs"));
 });
 
 test("downstream theme notifications wait for successful release completion and exclude other package releases", () => {

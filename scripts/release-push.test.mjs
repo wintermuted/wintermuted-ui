@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { pushRelease } from "./release-push.mjs";
+import { checkRelease, pushRelease } from "./release-push.mjs";
 import { optionalRuntimeProjects as runtimeProjects } from "./public-packages.mjs";
 
 function fixture(t) {
@@ -75,6 +75,10 @@ test("the standalone copied reconciliation helper atomically pushes all runtime 
   writeFileSync(join(cwd, ".nx", "release-state.json"), JSON.stringify(state));
   const helper = join(cwd, "..", "release-push.mjs");
   copyFileSync(new URL("./release-push.mjs", import.meta.url), helper);
+  const before = git("ls-remote", "origin", "refs/heads/main");
+  execFileSync(process.execPath, [helper, "--check"], { cwd, stdio: "pipe" });
+  assert.equal(git("ls-remote", "origin", "refs/heads/main"), before, "The check pushes nothing");
+  assert.equal(git("ls-remote", "--tags", "origin"), "");
   execFileSync(process.execPath, [helper], { cwd, stdio: "pipe" });
   for (const [project, data] of Object.entries(state.projectsVersionData)) {
     assert.equal(
@@ -93,6 +97,36 @@ test("release push refuses conflicting changes without pushing any tag", (t) => 
   assert.equal(git("ls-remote", "origin", "refs/heads/main"), before);
   assert.equal(git("ls-remote", "origin", "refs/tags/ui-theme@1.1.0"), "");
   assert.equal(readFileSync(join(cwd, "version"), "utf8"), "1.1.0\n");
+});
+
+test("the pre-publication check names conflicting files and changes nothing", (t) => {
+  const { cwd, git, state, advance } = fixture(t);
+  advance("version", "conflicting main version\n");
+  const before = git("ls-remote", "origin", "refs/heads/main");
+  assert.throws(
+    () => checkRelease(state, cwd),
+    new RegExp(`^Error: Prepared release ${state.commit} conflicts with main \\w+ in version\\.`),
+  );
+  assert.equal(git("ls-remote", "origin", "refs/heads/main"), before);
+  assert.equal(git("ls-remote", "origin", "refs/tags/ui-theme@1.1.0"), "");
+  assert.equal(git("rev-parse", "HEAD"), state.commit);
+  assert.equal(git("status", "--porcelain"), "");
+});
+
+test("the pre-publication check accepts newer main work without pushing it", (t) => {
+  const { cwd, git, state, advance } = fixture(t);
+  advance("feature", "newer work\n");
+  const main = git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0];
+  assert.equal(checkRelease(state, cwd), main);
+  assert.equal(git("ls-remote", "origin", "refs/heads/main").split(/\s/)[0], main);
+  assert.equal(git("ls-remote", "origin", "refs/tags/ui-theme@1.1.0"), "");
+  assert.equal(git("rev-parse", "HEAD"), state.commit);
+});
+
+test("the pre-publication check refuses an existing different remote tag", (t) => {
+  const { cwd, git, state } = fixture(t);
+  git("push", "--quiet", "origin", "HEAD~1:refs/tags/ui-theme@1.1.0");
+  assert.throws(() => checkRelease(state, cwd), /Remote tag differs: ui-theme@1\.1\.0/);
 });
 
 test("release push refuses an existing different remote tag before changing main", (t) => {

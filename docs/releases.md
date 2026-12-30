@@ -67,7 +67,7 @@ Legacy `vX.Y.Z` theme tags are retained. Do not rewrite them, move an existing p
 | `packages/*/package.json`               | Public exports, package files, dependencies, pack/publish targets                                                                                                              |
 | `scripts/release.mjs`                   | Dry run, preparation state, and GitHub release finalization                                                                                                                    |
 | `scripts/release-publication.mjs`       | First-time-name publication order, per-package authentication fallback, and exact downloadable-content verification                                                            |
-| `scripts/release-push.mjs`              | Atomic release tag/main reconciliation without changing prepared source identity                                                                                               |
+| `scripts/release-push.mjs`              | Pre-publication merge check (`--check`) and atomic release tag/main reconciliation without changing prepared source identity                                                   |
 | `scripts/release-source.mjs`            | Pin normal releases to the tested triggering main SHA and require original compatibility evidence for recovery                                                                 |
 | `scripts/release-assets.mjs`            | Attach checksum-verified npm tarballs to existing matching GitHub releases without overwriting assets                                                                          |
 | `scripts/release-documentation.mjs`     | Seal source/tag/package identity after exact npm verification and attach immutable showcase archives                                                                           |
@@ -159,7 +159,9 @@ flowchart TD
     Prepare --> Changes{"Any package changed?"}
     Changes -->|"No"| Stop["Finish without publication"]
     Changes -->|"Yes"| Stage["Stage public packages; build/check/archive released showcase"]
-    Stage --> Public{"Public packages released?"}
+    Stage --> MergeCheck{"Prepared commit merges into main and no remote tag differs?"}
+    MergeCheck -->|"No"| Block
+    MergeCheck -->|"Yes"| Public{"Public packages released?"}
     Public -->|"No"| Seal
     Public -->|"Yes"| Trusted["Verify existing content; publish each missing prepared package with provenance / trusted publishing"]
     Trusted --> Result{"Publication succeeded?"}
@@ -190,6 +192,13 @@ The package recovery workflow shares the same group, non-cancelling policy, and
 `queue: max`, including its read-only verification and assets-only modes.
 The release job uses the GitHub environment `wintermuted-ui-theme` for all public
 packages.
+
+Before anything is published, the job runs the copied reconciliation helper with
+`--check`. It fetches main, checks that origin holds none of the prepared tags at
+another commit, and merges the prepared commit with main without writing a ref. A
+conflict stops the run while nothing is public, and the error names the
+conflicting files. Main can still move between the check and the push, so the
+push repeats the same checks.
 
 Before publishing, the job looks up every prepared package name in the registry
 and publishes names that have never been published before the names that already
@@ -290,6 +299,7 @@ Identify the failed stage and inspect npm and GitHub before retrying. Never infe
 | Failure                      | What may already exist                                                    | Response                                                                                                                                                                  |
 | ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Compatibility or preparation | No publication from this run                                              | Fix the reported source/configuration problem and rerun CI.                                                                                                               |
+| Pre-publication merge check  | No publication from this run                                              | Reconcile main with the named files, or recover deliberately. Never publish a release that cannot reach main.                                                             |
 | Trusted npm attempt          | Some package versions may exist                                           | Inspect the fallback result and registry before further action.                                                                                                           |
 | Both npm attempts            | One package may have published; Git refs have not been pushed by this run | Correct permissions/content problems, then recover the failed release run. Do not reuse a published version with different content.                                       |
 | Atomic Git push              | npm packages may exist; release Git refs were not updated by that push    | Resolve remote advancement/access issues and verify the exact published content before retrying. Do not force-push main.                                                  |
@@ -430,6 +440,37 @@ To recover:
    queue before dispatching again.
 
 4. The next push to main then plans versions after the recovered tags.
+
+On December 29, 2026, step 3 stopped being safe as written:
+
+- [#294](https://github.com/wintermuted/wintermuted-ui/pull/294) reformatted every
+  package manifest on December 27. Prepared commit `75bec27` now conflicts with
+  main `145552b` in `package-lock.json` and the `showcase`, `ui-lucide`,
+  `ui-react-mermaid` and `ui-react-prism` manifests. Recovery publishes before it
+  pushes, so that dispatch would have published the six runtime packages at `0.1.0`
+  from December 3 source and then failed at the push, leaving a second partial
+  release. The pre-publication merge check now stops it before anything is
+  published. Don't dispatch it until
+  [#153](https://github.com/wintermuted/wintermuted-ui/issues/153) settles how
+  `2.4.0` is reconciled.
+- [#178](https://github.com/wintermuted/wintermuted-ui/pull/178) made the Node.js
+  24 requirement a breaking change on December 21, so normal runs now plan theme
+  and React `3.0.0` and select `1.0.0`, not `2.4.0`. They no longer reach the
+  existing-content refusal.
+- Auto Release
+  [52614821472](https://github.com/wintermuted/wintermuted-ui/actions/runs/52614821472)
+  on `145552b` published first-time names first, as intended. Trusted publishing
+  of `@wintermuted/ui-lucide@0.1.0` was rejected before submission, and the
+  `NPM_TOKEN` fallback got `404 Not Found` on `PUT`. It published nothing and
+  pushed no commit or tag, so it needs no recovery. The environment's
+  `NPM_TOKEN`, last changed on December 4, can't create the new names.
+  `DOWNSTREAM_PAT` was last changed in May.
+
+Once the six names are authorized, the next normal run publishes them and theme
+and React `3.0.0` from current main. Recovering run `47139322420` afterwards would
+no longer be possible, because its runtime `0.1.0` content would differ, and `2.4.0`
+would keep no tag or GitHub release unless they were added separately. Decide in
+#153 before authorizing the names.
 
 Releases prepared after this incident publish first-time names before existing
 ones (see [Automated release sequence](#automated-release-sequence)), so a
