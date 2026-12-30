@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -322,6 +322,122 @@ test("Cloudflare deploys only main's head with every stored release, in the run'
   // later attempt of this run: that run deploys instead.
   for (const overrides of [{ MAIN: "a2" }, { STORE: "b2" }, { ATTEMPT: "3" }])
     assert.equal(run(overrides), "current=false\n", JSON.stringify(overrides));
+});
+
+// Runs one of the deploy workflow's bash scripts in `directory`.
+function runScript(script, directory, env = {}) {
+  return spawnSync("bash", ["-e", "-o", "pipefail", "-c", script], {
+    cwd: directory,
+    env: { ...process.env, ...env },
+    encoding: "utf8",
+  });
+}
+// A step's `run: |` script, unindented.
+const stepScript = (step) =>
+  `${step}\n`.match(/^        run: \|\n((?: {10}[^\n]*\n|\n)*)/m)[1].replace(/^ {10}/gm, "");
+
+// A shallow clone dates every file to the newest commit, so the sitemap would leave lastmod out.
+test("the site job writes robots.txt and the sitemap from the full history, once releases/ is staged, and checks them", (t) => {
+  const site = deployJob("site");
+  const steps = site.split("\n      - ").slice(1);
+  const index = (text) => steps.findIndex((step) => step.includes(text));
+  assert.match(steps[index("uses: actions/checkout@v4")], /^          fetch-depth: 0$/m);
+  assert.match(site, /^      - run: node --test .* scripts\/search-files\.test\.mjs$/m);
+  const write = index("name: Write robots.txt and the sitemap");
+  const check = index("name: Check robots.txt and the sitemap");
+  assert.ok(index("id: assemble") < write && write < check && check < index("Upload the site"));
+  assert.match(steps[write], /^        run: node scripts\/search-files\.mjs dist\/site$/m);
+  assert.ok(assembly().indexOf("stage-release-docs.mjs") > 0);
+
+  const directory = mkdtempSync(join(tmpdir(), "wm-search-files-check-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const address = "https://wintermuted-ui.jnyeholt.io/";
+  const files = {
+    "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${address}sitemap.xml\n`,
+    "sitemap.xml": `<urlset>\n  <url>\n    <loc>${address}showcase/</loc>\n    <lastmod>2026-12-29T11:01:03-08:00</lastmod>\n  </url>\n</urlset>\n`,
+  };
+  const run = (changes) => {
+    mkdirSync(join(directory, "dist/site"), { recursive: true });
+    for (const [file, text] of Object.entries({ ...files, ...changes }))
+      writeFileSync(join(directory, "dist/site", file), text);
+    return runScript(stepScript(steps[check]), directory, { SITE_URL: address });
+  };
+  assert.equal(run({}).status, 0);
+  for (const [changes, error] of [
+    [{ "robots.txt": "User-agent: *\nAllow: /\n" }, "robots.txt doesn't name"],
+    [{ "sitemap.xml": files["sitemap.xml"].replace("showcase/", "") }, "doesn't list"],
+    [{ "sitemap.xml": files["sitemap.xml"].replace(/ *<lastmod>.*\n/, "") }, "has no lastmod"],
+  ]) {
+    const { status, stdout } = run(changes);
+    assert.equal(status, 1, error);
+    assert.ok(
+      stdout.split("\n").some((line) => line.startsWith("::error::") && line.includes(error)),
+      stdout,
+    );
+  }
+});
+
+test("the health check needs robots.txt and the sitemap at the new address, as text and XML", (t) => {
+  const health = deployJob("cloudflare-health");
+  assert.match(health, /^ {10}check robots\.txt "Sitemap: \$\{SITE\}sitemap\.xml" text\/plain$/m);
+  assert.match(
+    health,
+    /^ {10}check sitemap\.xml "<loc>\$\{SITE\}showcase\/<\/loc>" application\/xml$/m,
+  );
+  const directory = mkdtempSync(join(tmpdir(), "wm-cloudflare-health-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const address = "https://wintermuted-ui.jnyeholt.io/";
+  // Functions, which bash runs before anything on PATH, so the check never reaches the network.
+  // curl serves the files in site/, typed by extension, and XML_TYPE overrides the sitemap's type.
+  const fakes = [
+    "curl() {",
+    '  local out="" url="" path type',
+    '  while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift ;; -w) shift ;; -*) ;; *) url="$1" ;; esac; shift; done',
+    '  path="${url#"$SITE"}"',
+    '  case "$path" in ""|*/) path="${path}index.html" ;; esac',
+    '  if [ ! -f "site/$path" ]; then : > "$out"; printf "404 text/html"; return 0; fi',
+    '  cp "site/$path" "$out"',
+    '  case "$path" in *.txt) type="text/plain; charset=utf-8" ;; *.xml) type="${XML_TYPE:-application/xml}" ;; *.json) type=application/json ;; *) type=text/html ;; esac',
+    '  printf "200 %s" "$type"',
+    "}",
+    "sleep() { :; }",
+    "",
+  ].join("\n");
+  const pages = {
+    "index.html": '<a href="./showcase/">',
+    "showcase/index.html": `<meta property="og:url" content="${address}showcase/" />`,
+    "storybook/index.json": '{"entries":{}}',
+    "coverage/lines.json": '{"label":"React unit lines"}',
+    "badges/accessibility.json": '{"label":"WCAG 2.2 AA checks"}',
+    "releases/index.json": '{"snapshots":[]}',
+    "robots.txt": `User-agent: *\nSitemap: ${address}sitemap.xml\n`,
+    "sitemap.xml": `<urlset><url><loc>${address}showcase/</loc></url></urlset>\n`,
+  };
+  const run = (served, env = {}) => {
+    rmSync(join(directory, "site"), { recursive: true, force: true });
+    for (const [file, text] of Object.entries(served)) {
+      mkdirSync(dirname(join(directory, "site", file)), { recursive: true });
+      writeFileSync(join(directory, "site", file), text);
+    }
+    return runScript(fakes + stepScript(health), directory, { SITE: address, ...env });
+  };
+  const passed = run(pages);
+  assert.equal(passed.status, 0, passed.stdout + passed.stderr);
+  const withoutRobots = Object.fromEntries(
+    Object.entries(pages).filter(([file]) => file !== "robots.txt"),
+  );
+  for (const [served, env, error] of [
+    [withoutRobots, {}, `${address}robots.txt didn't return 200 as text/plain with Sitemap:`],
+    [
+      pages,
+      { XML_TYPE: "text/html" },
+      `${address}sitemap.xml didn't return 200 as application/xml`,
+    ],
+  ]) {
+    const { status, stdout } = run(served, env);
+    assert.equal(status, 1, stdout);
+    assert.ok(stdout.includes(`::error::${error}`), stdout);
+  }
 });
 
 test("Cloudflare previews publish the deploy workflow's site artifact from wrangler.jsonc's assets directory", () => {

@@ -547,9 +547,9 @@ The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/
 The workflow has four jobs:
 
 - `releases`, in production only, adds each newly sealed showcase GitHub release to the `release-docs` branch, which stores `releases/` outside `gh-pages`. It's the only job that can push. It uses only Node's built-in modules, pushes without force, and fails rather than change or remove a release the branch already holds.
-- `site` builds and checks both sites and coverage, assembles the site with `scripts/stage-pages.mjs` and `scripts/stage-release-docs.mjs`, and uploads it as the `site` artifact. Its token can only read.
+- `site` builds and checks both sites and coverage, assembles the site with `scripts/stage-pages.mjs` and `scripts/stage-release-docs.mjs`, writes [`robots.txt` and the sitemap](#search-engines), and uploads it as the `site` artifact. Its token can only read.
 - `cloudflare` deploys that artifact with the Wrangler version `package-lock.json` pins. It's the only job with the Cloudflare token, from the `cloudflare` environment, which only `main` can use, and it checks out only `wrangler.jsonc`, the lockfile and `.nvmrc`.
-- `cloudflare-health` checks that the address serves each part of the site.
+- `cloudflare-health` checks that the address serves each part of the site, `robots.txt` and the sitemap included.
 
 A pull request that changes the documentation builds the same site, without the badge. `cloudflare-preview.yml` then publishes that run's `site` artifact as a Worker Preview at `pr-<number>-wintermuted-ui.wintermuted.workers.dev` and links it in a comment, and `cloudflare-preview-cleanup.yml` deletes the preview when the pull request closes. Both come from corpo's template, run from `main` and never check out the pull request's code. Nothing publishes pull request previews to GitHub Pages any more, and the [notice](#the-notice-at-the-old-address) leaves none on `gh-pages`.
 
@@ -585,7 +585,7 @@ Running it again publishes the same notices. It's the only workflow that deploys
 
 `wrangler.jsonc` configures the Worker, copied from corpo's [hosting template](https://github.com/wintermuted/corpo/tree/main/hosting). Its assets directory is `dist/site/`, the site the deploy assembles. It has no `main` or `build`, so the jobs that hold the Cloudflare token run only Wrangler on the site CI built.
 
-`scripts/stage-pages.mjs` stages the root page, the 404 page, the showcase and Storybook in a fresh `dist/site/`. It copies `packages/showcase/site-root/` unchanged to the site's root, because Cloudflare reads `_headers` only there. `_headers` sets the security headers, and lets other Storybooks read and frame this one's.
+`scripts/stage-pages.mjs` stages the root page, the 404 page, the showcase and Storybook in a fresh `dist/site/`. It copies `packages/showcase/site-root/` unchanged to the site's root, because Cloudflare reads `_headers` only there. `_headers` sets the security headers, lets other Storybooks read and frame this one's, and keeps `workers.dev` previews, Storybook and older releases out of [search results](#search-engines).
 
 Unknown paths get `404.html` with a 404 status. `stage-pages.mjs` generates it beside the root `index.html`, and its links are root-absolute, so they work at any depth. `/showcase/` serves its `index.html`, and `/showcase/buttons.html` redirects to `/showcase/buttons`, which serves the same page.
 
@@ -597,11 +597,40 @@ npm run showcase:build
 npm run storybook:build
 node scripts/stage-pages.mjs
 node scripts/stage-release-docs.mjs
+node scripts/search-files.mjs dist/site
 npx wrangler deploy --dry-run
 npx wrangler dev
 ```
 
 `stage-release-docs.mjs` copies `releases/` from the `release-docs` branch, as every deploy does. The deploy also copies `coverage/` from `npm run test:coverage` into the site and, in production, adds the badge; a local check can leave them out. Only the deploy's `releases` job runs `stage-release-docs.mjs --publish`, which adds new releases to the branch.
+
+### Search engines
+
+The site follows corpo's [search standard](https://github.com/wintermuted/corpo/blob/main/search/STANDARD.md) ([#319](https://github.com/wintermuted/wintermuted-ui/issues/319)). Once the `site` job has assembled the site, `releases/` included, `scripts/search-files.mjs` writes two files at its root for `SITE_URL`:
+
+- `robots.txt`, as the standard gives it: every crawler may read every page, for search results and AI answers, and it names `https://wintermuted-ui.jnyeholt.io/sitemap.xml`. Previews have the same file. It has no `Disallow`, because a crawler that can't fetch a page can't see its `noindex`.
+- `sitemap.xml`, which lists each indexable page at the address the Worker serves it from, such as `/showcase/buttons`, not `/showcase/buttons.html`, which redirects there. It has no `priority` or `changefreq`.
+
+The script reads every HTML file in the site, so what each page says about itself decides whether it's listed:
+
+| Pages                                                                                             | Listed | Why                                                                                     |
+| ------------------------------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------- |
+| The showcase's documentation pages, `/showcase/` included                                         | Yes    | They're the documentation.                                                              |
+| The root page, `/`                                                                                | No     | Its canonical URL is `/showcase/`, as the standard says for wintermuted-ui.             |
+| The 404 page                                                                                      | No     | `noindex`, as on every not-found page.                                                  |
+| `/showcase/search`                                                                                | No     | `noindex`: without a query, it's an empty search form.                                  |
+| The theme playground's preview frame, the three template previews and the three layout mock pages | No     | `noindex`: they're previews and mock pages that the documentation shows or opens.       |
+| Storybook, `iframe.html` included                                                                 | No     | `X-Robots-Tag: noindex` from `/storybook/*` in `_headers`.                              |
+| Older releases' documentation, `/releases/*`                                                      | No     | `X-Robots-Tag: noindex` from `/releases/*` in `_headers`. See below.                    |
+| Every `workers.dev` address, such as a pull request's preview                                     | No     | `X-Robots-Tag: noindex` from `https://:version.:subdomain.workers.dev/*` in `_headers`. |
+
+A showcase page gets `noindex` from `noindex: true` on its registration in `packages/showcase/src/site.config.mjs`, which can't be combined with a `description`, because a described page names its canonical URL. A page that names no canonical URL is listed only when it's a registered showcase page; any other page without one, or with a relative canonical URL, two of them or one that redirects, stops the build. So nothing is listed or left out by accident. The homepage is the only showcase page with a canonical URL so far; [#320](https://github.com/wintermuted/wintermuted-ui/issues/320) adds the rest, each equal to its sitemap address. Text and data files, such as `showcase/llms.txt`, the agent docs and the JSON files, aren't pages, so the sitemap doesn't list them.
+
+**Older releases.** Each sealed release under `releases/` is an older copy of the showcase, with the same pages at other addresses. Indexed, they'd compete with the current pages in search results and send readers to outdated documentation, so only the current showcase is indexable. Readers who need a release reach it from the version menu or `releases/llms.txt`. A release's HTML never changes, so `_headers` sends `noindex` for it rather than its pages. It doesn't name the current page as canonical, because a page can be renamed or removed since that release.
+
+**`lastmod`** is the date of the newest commit to the files the page's content comes from: its source in `packages/showcase/src/pages/`, plus the component catalog's sources (the React packages, the theme's styles, the stories and the reference examples) for the pages that show reference sections, and `packages/showcase/src/apps.json` for the pages that link to the other apps. Navigation and the shared layout aren't a page's own content, so they don't date it. Git needs the full history for this, so the `site` job checks out with `fetch-depth: 0`. A shallow clone gets no `lastmod`, never the build date.
+
+The job's "Check robots.txt and the sitemap" step fails unless `robots.txt` names the sitemap and the sitemap lists `/showcase/` with `lastmod` dates. After a deploy, `cloudflare-health` checks that the address serves `robots.txt` as `text/plain`, naming the sitemap, and `sitemap.xml` as `application/xml`, listing `/showcase/`. `node --test scripts/search-files.test.mjs` covers the script and `_headers`, and `scripts/pages-workflows.test.mjs` the workflow's steps.
 
 ## Nx Release
 

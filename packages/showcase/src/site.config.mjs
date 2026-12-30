@@ -54,7 +54,14 @@ export const site = {
       label: "Overview",
       title: "Documentation | Wintermuted UI",
     },
-    { file: "search.html", source: "foundations/search.html", label: "Search documentation" },
+    // noindex keeps a page out of search results and the sitemap (corpo's search standard). Search
+    // is empty without a query, and each standalone page is a preview or mock page, not docs.
+    {
+      file: "search.html",
+      source: "foundations/search.html",
+      label: "Search documentation",
+      noindex: true,
+    },
     {
       file: "examples.html",
       source: "foundations/examples.html",
@@ -124,6 +131,7 @@ export const site = {
       label: "Theme Playground Preview",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "react.html",
@@ -162,6 +170,7 @@ export const site = {
       label: "Landing Page Preview",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "template-preview-landing-react.html",
@@ -169,6 +178,7 @@ export const site = {
       label: "React Landing Page Preview",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "template-example.html",
@@ -181,6 +191,7 @@ export const site = {
       label: "Page and App Template Preview",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "direction-contrast.html",
@@ -283,6 +294,7 @@ export const site = {
       title: "App Shell Mock Page | Wintermuted UI Library",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "layout-example-sidebar.html",
@@ -291,6 +303,7 @@ export const site = {
       title: "Sidebar Workspace Mock Page | Wintermuted UI Library",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
     {
       file: "layout-example-topnav.html",
@@ -299,6 +312,7 @@ export const site = {
       title: "Top Nav Mock Page | Wintermuted UI Library",
       layout: "standalone",
       profile: "standalone",
+      noindex: true,
     },
   ],
   navigation: [

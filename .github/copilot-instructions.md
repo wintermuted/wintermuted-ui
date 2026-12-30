@@ -16,6 +16,8 @@ Accessibility: see the Accessibility section in [AGENTS.md](../AGENTS.md#accessi
 
 Internationalization: see the Internationalization section in [AGENTS.md](../AGENTS.md#internationalization).
 
+Search engines: see the Search engines section in [AGENTS.md](../AGENTS.md#search-engines).
+
 For Copilot app setup and manual development scripts, follow the
 [repository setup guide](../README.md#setup) and `.github/github-app.yml`.
 Keep shared contributor rules in the root guide rather than duplicating them here.

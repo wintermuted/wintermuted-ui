@@ -1268,6 +1268,11 @@ test("registry errors identify invalid filenames, references, profiles and sourc
     ],
     [(config) => (config.url = "http://example.test/showcase"), /absolute https directory URL/],
     [(config) => (config.pages[0].description = " "), /Empty description for index.html/],
+    [(config) => (config.pages[1].noindex = "yes"), /noindex must be true or false for docs.html/],
+    [
+      (config) => (config.pages[0].noindex = true),
+      /A noindex page can't have a description and canonical URL: index.html/,
+    ],
   ];
   for (const [change, expected] of cases) {
     const config = structuredClone(site);
