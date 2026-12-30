@@ -1,6 +1,10 @@
 export const runtimeProjects = ["ui-lucide", "ui-prism", "ui-mermaid"];
 export const reactRuntimeProjects = ["ui-react-lucide", "ui-react-prism", "ui-react-mermaid"];
-export const optionalRuntimeProjects = [...runtimeProjects, ...reactRuntimeProjects];
+export const optionalRuntimeProjects = [
+  ...runtimeProjects,
+  ...reactRuntimeProjects,
+  "ui-app-switcher",
+];
 export const publicProjects = [
   "ui-theme",
   "ui-react",

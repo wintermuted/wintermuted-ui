@@ -20,6 +20,7 @@ on:
             ui-react-lucide,
             ui-react-prism,
             ui-react-mermaid,
+            ui-app-switcher,
           ]
         default: ui-theme
       dry_run:

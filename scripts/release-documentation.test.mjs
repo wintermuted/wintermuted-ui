@@ -31,6 +31,7 @@ test("sealing requires downloadable exact source artifacts and pins all document
     "packages/ui-react-lucide",
     "packages/ui-react-prism",
     "packages/ui-react-mermaid",
+    "packages/ui-app-switcher",
     "packages/showcase/package.json",
     "packages/showcase/src/examples/recipes",
     "packages/showcase/src/examples/reference",

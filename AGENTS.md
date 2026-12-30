@@ -17,6 +17,7 @@ This is a private Nx monorepo with npm workspaces and one root lockfile.
 | `packages/ui-react-select/src`                                                     | Standalone typed react-select adapter                                                      |
 | `packages/ui-lucide`, `packages/ui-prism`, `packages/ui-mermaid`                   | Framework-neutral vendor adapters, explicit initialization, and standalone browser entries |
 | `packages/ui-react-lucide`, `packages/ui-react-prism`, `packages/ui-react-mermaid` | Optional React runtime components, external-vendor and vendor-inclusive ESM                |
+| `packages/ui-app-switcher`                                                         | The footer menu of jnyeholt.io apps, a dependency-free custom element with a built-in list |
 | `packages/showcase`                                                                | Private, independently versioned Vite HTML documentation and runnable examples             |
 | `packages/storybook`                                                               | Private interactive React stories; excluded from release and npm publishing                |
 | `scripts`, `tests`, `browser-tests`                                                | Packaging/release tooling and behavioral regression checks                                 |

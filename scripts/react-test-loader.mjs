@@ -12,6 +12,7 @@ const sources = [
   "ui-lucide",
   "ui-prism",
   "ui-mermaid",
+  "ui-app-switcher",
 ].map((project) => new URL(`../packages/${project}/src/`, import.meta.url).href);
 
 export async function resolve(specifier, context, nextResolve) {

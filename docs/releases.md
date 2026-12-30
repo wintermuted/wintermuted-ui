@@ -41,6 +41,11 @@ and immutable. Standalone bundle size evidence is collected separately from
 existing reviewed core budgets; establish reviewed adapter budgets from actual
 CI evidence rather than inventing baselines.
 
+`ui-app-switcher` is released the same way, starting at 0.1.0, and also needs its
+own publication authorization. `scripts/stage-app-switcher.mjs` stages it. Until
+npm has it, apps install a tarball of the staged package that's committed to their
+repository. Its built-in app list comes from `packages/ui-app-switcher/update-apps.mjs`.
+
 ## Release identities and artifacts
 
 | Package                           | Source manifest                         | Published content                                                                                     | Tag                     |
