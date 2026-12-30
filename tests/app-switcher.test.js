@@ -107,6 +107,28 @@ test("the button opens and closes the built-in list, with icons and the current 
   assert.deepEqual(requests, []);
 });
 
+test("native activation keys stay inside the switcher without preventing default actions", () => {
+  const { button, list } = mount('label="Apps" built-in-only');
+  const keys = [];
+  window.addEventListener("keydown", (event) => keys.push(event.key));
+  const dispatch = (target, key) => {
+    const event = new dom.window.KeyboardEvent("keydown", {
+      key,
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+    });
+    target.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  assert.equal(dispatch(button, " "), false);
+  assert.equal(dispatch(button, "Enter"), false);
+  button.click();
+  assert.equal(dispatch(list.querySelector("a"), "Enter"), false);
+  assert.equal(dispatch(button, "m"), false);
+  assert.deepEqual(keys, ["m"]);
+});
+
 test("the published list loads once on first use, keeps focus, and is retried after a failure", async (t) => {
   const warn = t.mock.method(console, "warn", () => {});
   const { root, button, list } = mount();

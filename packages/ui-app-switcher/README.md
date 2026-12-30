@@ -28,6 +28,12 @@ defineAppSwitcher();
 
 The app the reader is in, matched by host name, has `aria-current`. Links open in the same tab.
 
+The switcher stops propagation of its button's Space and Enter keys and its links' Enter key,
+without preventing their native actions. Escape closes the list. Applications with global keyboard
+shortcuts should also ignore events whose `composedPath()` contains `wm-app-switcher`: outside its
+shadow root, the event target is the custom element rather than the focused button or link.
+This applies to capture-phase listeners as well.
+
 In React 19, declare the element for TypeScript once in the app:
 
 ```ts

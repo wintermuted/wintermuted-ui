@@ -186,6 +186,12 @@ export function defineAppSwitcher(): void {
         if (this.#nav.hidden) this.#open();
         else this.#close();
       });
+      this.#button.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.key === "Enter") event.stopPropagation();
+      });
+      this.#list.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") event.stopPropagation();
+      });
       for (const type of ["pointerenter", "focus", "click"]) {
         this.#button.addEventListener(type, () => this.#refresh());
       }

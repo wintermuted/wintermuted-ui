@@ -49,6 +49,16 @@ for (const engine of engines) {
         await page.addScriptTag({ content });
         const button = page.getByRole("button", { name: "Apps" });
         const list = page.getByRole("navigation", { name: "Apps" });
+        await page.evaluate(() => {
+          window.switcherKeys = [];
+          window.addEventListener("keydown", (event) => window.switcherKeys.push(event.key));
+        });
+        await button.focus();
+        await page.keyboard.press("Space");
+        await list.waitFor();
+        assert.deepEqual(await page.evaluate(() => window.switcherKeys), []);
+        await page.keyboard.press("Escape");
+        await list.waitFor({ state: "hidden" });
         await button.focus();
         await page.keyboard.press("Enter");
         await list.waitFor();
