@@ -48,6 +48,7 @@ try {
       packageOnly,
       releaseAssets: process.argv.includes("--release-assets"),
       reportPath: process.env.WM_CONSUMER_REPORT,
+      releaseDocs: process.env.WM_RELEASE_DOCS,
     });
   } else {
     const reactDist = join(root, "dist", "packages", "ui-react");
