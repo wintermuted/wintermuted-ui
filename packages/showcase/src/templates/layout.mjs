@@ -87,6 +87,12 @@ export function validateSite(site, sourceFiles) {
       if (typeof page.description !== "string" || !page.description.trim())
         fail(`Empty description for ${page.file}`);
     }
+    if (page.noindex !== undefined && typeof page.noindex !== "boolean")
+      fail(`noindex must be true or false for ${page.file}`);
+    // The search standard: a page asks to be left out of search results or names its canonical
+    // URL, never both. Described pages name theirs.
+    if (page.noindex && page.description !== undefined)
+      fail(`A noindex page can't have a description and canonical URL: ${page.file}`);
     pages.set(page.file, page);
   }
   const navigationPages = new Set();
@@ -236,6 +242,7 @@ export function renderPagesRoot(site) {
 
 // The deployment's 404 page. Hosts serve it for an unknown path at any depth, so its links are
 // root-absolute: under the deployment root's path, or at the domain root without a site URL.
+// It has noindex, as the search standard asks of every not-found page.
 export function renderNotFound(site) {
   validateSite(site);
   const root = escapeHtml(site.url ? new URL("../", site.url).pathname : "/");
@@ -245,6 +252,7 @@ export function renderNotFound(site) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
     <title>Page not found | ${escapeHtml(site.brand)}</title>
     <link rel="icon" type="image/png" sizes="32x32" href="${root}showcase/logo.png" />
     <style>${rootPageStyle}</style>
@@ -271,6 +279,7 @@ function renderHead(site, page, profile) {
     '<meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     `<title>${escapeHtml(pageTitle(site, page))}</title>`,
+    page.noindex ? '<meta name="robots" content="noindex" />' : "",
     renderLinkPreview(site, page),
     profile.runtime
       ? `<script src="/site-palette.js?v=5" data-theme-key="${escapeHtml(site.themeStorageKey)}" data-palette-key="${escapeHtml(`${site.themeStorageKey}:palette`)}" data-palette-ids="${escapeHtml(JSON.stringify(starterPresets.map((preset) => preset.id)))}" data-font-config="${escapeHtml(JSON.stringify({ roles: fontRoles, pattern: fontStackPattern.source, flags: fontStackPattern.flags, limit: fontStackLimit }))}"></script>`

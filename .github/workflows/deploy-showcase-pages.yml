@@ -4,10 +4,11 @@ name: Deploy Documentation
 # https://github.com/wintermuted/corpo/blob/main/hosting/README.md
 #
 # The site job builds the root page, the showcase, Storybook, coverage and, in production, the
-# WCAG checks badge, adds releases/ from the release-docs branch and uploads it all as the `site`
-# artifact. For a pull request, cloudflare-preview.yml publishes that artifact as the pull
-# request's Worker Preview. The cloudflare job deploys main's. It's the only job with the
-# Cloudflare token, and it runs only Wrangler on the artifact, never code from the repository.
+# WCAG checks badge, adds releases/ from the release-docs branch, writes robots.txt and the
+# sitemap, and uploads it all as the `site` artifact. For a pull request, cloudflare-preview.yml
+# publishes that artifact as the pull request's Worker Preview. The cloudflare job deploys main's.
+# It's the only job with the Cloudflare token, and it runs only Wrangler on the artifact, never
+# code from the repository.
 #
 # Production deploys after CI finishes on a push to main, rather than on the push itself, so the
 # site ships with the WCAG 2.2 AA checks badge from CI's scans of the same commit (corpo's
@@ -63,6 +64,7 @@ on:
       - "scripts/coverage-reporter*"
       - "scripts/showcase-axe-badge*"
       - "scripts/pages-badge-source*"
+      - "scripts/search-files*"
       - "tests/**"
       - "package*.json"
       - "wrangler.jsonc"
@@ -139,11 +141,14 @@ jobs:
       SITE_URL: https://wintermuted-ui.jnyeholt.io/
     steps:
       # Post-CI and post-release runs wait separately, so an older one can start last. Production
-      # always builds main's current commit, never the older commit that triggered the run.
+      # always builds main's current commit, never the older commit that triggered the run. The full
+      # history dates each page in the sitemap: a shallow clone dates every file to the newest
+      # commit, so the sitemap would leave lastmod out.
       - name: Checkout source
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name != 'pull_request' && 'refs/heads/main' || '' }}
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -189,7 +194,7 @@ jobs:
         if: steps.source.outputs.proceed != 'false'
       - run: npm run test:showcase-output
         if: steps.source.outputs.proceed != 'false'
-      - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs scripts/showcase-axe-badge.test.mjs
+      - run: node --test scripts/agent-docs.test.mjs scripts/stage-pages.test.mjs scripts/stage-release-docs.test.mjs scripts/release-documentation.test.mjs scripts/pages-workflows.test.mjs scripts/showcase-axe-badge.test.mjs scripts/search-files.test.mjs
         if: steps.source.outputs.proceed != 'false'
 
       - name: Assemble the site
@@ -206,6 +211,24 @@ jobs:
           fi
           node scripts/stage-release-docs.mjs
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # corpo's search standard: robots.txt and a sitemap of the pages the assembled site serves,
+      # releases/ included, so a page there that _headers doesn't keep out stops the build.
+      - name: Write robots.txt and the sitemap
+        if: steps.source.outputs.proceed != 'false'
+        run: node scripts/search-files.mjs dist/site
+
+      # Checks the files the site serves, with the dates the full history gives the sitemap.
+      - name: Check robots.txt and the sitemap
+        if: steps.source.outputs.proceed != 'false'
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          grep -qxF "Sitemap: ${SITE_URL}sitemap.xml" dist/site/robots.txt ||
+            fail "robots.txt doesn't name ${SITE_URL}sitemap.xml."
+          grep -qF "<loc>${SITE_URL}showcase/</loc>" dist/site/sitemap.xml ||
+            fail "sitemap.xml doesn't list ${SITE_URL}showcase/."
+          grep -qF '<lastmod>' dist/site/sitemap.xml || fail 'sitemap.xml has no lastmod, as in a shallow clone.'
+          cat dist/site/robots.txt dist/site/sitemap.xml
 
       - name: Upload the site
         if: steps.source.outputs.proceed != 'false'
@@ -301,21 +324,23 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - name: Check the root page, the showcase, Storybook, coverage, the badge and releases
+      - name: Check the root page, the showcase, Storybook, coverage, the badge, releases and the search files
         env:
           SITE: https://wintermuted-ui.jnyeholt.io/
         run: |
+          # check <path> <text the response has> [<the start of its content type>]
           check() {
             url="$SITE$1"
             for attempt in 1 2 3 4 5; do
-              status="$(curl -s -o response -w "%{http_code}" -L "$url" || true)"
-              echo "$url, attempt $attempt: HTTP $status"
-              if [ "$status" = "200" ] && grep -qF -- "$2" response; then
+              result="$(curl -s -o response -w "%{http_code} %{content_type}" -L "$url" || true)"
+              echo "$url, attempt $attempt: HTTP $result"
+              if [ "${result%% *}" = "200" ] && [[ "${result#* }" == "${3:-}"* ]] &&
+                grep -qF -- "$2" response; then
                 return 0
               fi
               sleep 10
             done
-            echo "::error::$url didn't return 200 with $2."
+            echo "::error::$url didn't return 200${3:+ as $3} with $2."
             return 1
           }
           check "" 'href="./showcase/"'
@@ -324,3 +349,5 @@ jobs:
           check coverage/lines.json '"React unit lines"'
           check badges/accessibility.json '"WCAG 2.2 AA checks"'
           check releases/index.json '"snapshots"'
+          check robots.txt "Sitemap: ${SITE}sitemap.xml" text/plain
+          check sitemap.xml "<loc>${SITE}showcase/</loc>" application/xml
