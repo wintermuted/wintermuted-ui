@@ -1219,6 +1219,7 @@ test("local adapter initialization replaces vendor globals while classic page sc
   assert.deepEqual(sources, [
     "/site-palette.js?v=5",
     "/showcase.js?v=27",
+    "/examples/app-switcher.js",
     "/examples/runtime-integrations.ts",
     "/examples/docs-versions.js",
     "/examples/docs-search.js",
