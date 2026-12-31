@@ -104,7 +104,14 @@ for (const engine of engines) {
           true,
           size,
         );
-        if (box.width < width - 10) {
+        const outside = await page.getByRole("button", { name: "Outside" }).boundingBox();
+        const open = await list.boundingBox();
+        // A tall popup can cover the outside button, which then can't be clicked.
+        if (
+          open.x + open.width <= outside.x ||
+          open.x >= outside.x + outside.width ||
+          open.y >= outside.y + outside.height
+        ) {
           await page.getByRole("button", { name: "Outside" }).click();
           await list.waitFor({ state: "hidden" });
           assert.notEqual(
