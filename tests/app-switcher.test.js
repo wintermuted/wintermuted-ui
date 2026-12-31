@@ -71,9 +71,7 @@ test("a published list keeps only named https apps on jnyeholt.io, and only SVG 
 });
 
 test("the button opens and closes the built-in list, with icons and the current app marked", async () => {
-  const { element, root, button, list } = mount(
-    'label="Aplicaciones" built-in-only',
-  );
+  const { element, root, button, list } = mount('label="Aplicaciones" built-in-only');
   assert.equal(button.textContent, "");
   assert.equal(button.getAttribute("aria-label"), "Aplicaciones");
   assert.equal(list.getAttribute("aria-label"), "Aplicaciones");

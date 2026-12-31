@@ -22,10 +22,10 @@ defineAppSwitcher();
 <wm-app-switcher label="Apps"></wm-app-switcher>
 ```
 
-| Attribute       | Effect                                                                         |
-| --------------- | ------------------------------------------------------------------------------ |
-| `label`         | The accessible name of the button and list. Translate it. Default `Apps`       |
-| `built-in-only` | Shows only the built-in list, and makes no request                             |
+| Attribute       | Effect                                                                   |
+| --------------- | ------------------------------------------------------------------------ |
+| `label`         | The accessible name of the button and list. Translate it. Default `Apps` |
+| `built-in-only` | Shows only the built-in list, and makes no request                       |
 
 The app the reader is in, matched by host name, has `aria-current`. Links open in the same tab.
 

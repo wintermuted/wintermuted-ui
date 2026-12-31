@@ -302,6 +302,8 @@ export function defineAppSwitcher(): void {
       this.#nav.hidden = false;
       if (this.#nativePopover) this.#nav.showPopover();
       this.#button.setAttribute("aria-expanded", "true");
+      // Safari doesn't focus a clicked button, and Escape needs focus inside the element.
+      this.#button.focus({ preventScroll: true });
       document.addEventListener("pointerdown", this.#closeOutside, true);
     }
 
