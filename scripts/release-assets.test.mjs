@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { attachReleaseAsset } from "./release-assets.mjs";
+import { attachReleaseAsset, runGh } from "./release-assets.mjs";
+
+test("asset downloads larger than Node's default output buffer are read completely", () => {
+  const size = 5 * 1024 * 1024;
+  const output = runGh(["-e", `process.stdout.write(Buffer.alloc(${size}))`], process.execPath);
+  assert.equal(output.length, size);
+});
 
 const tag = "ui-react@1.2.1";
 const repository = "wintermuted/wintermuted-ui";

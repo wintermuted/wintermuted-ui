@@ -6,7 +6,12 @@ import { pathToFileURL } from "node:url";
 import { inspectPublication } from "./release-publication.mjs";
 import { publicProjects, publicTagPattern } from "./public-packages.mjs";
 
-const runGh = (args) => execFileSync("gh", args, { stdio: ["ignore", "pipe", "inherit"] });
+// Asset verification reads whole downloads from stdout, which outgrow Node's 1 MiB default.
+export const runGh = (args, command = "gh") =>
+  execFileSync(command, args, {
+    stdio: ["ignore", "pipe", "inherit"],
+    maxBuffer: 100 * 1024 * 1024,
+  });
 
 export async function attachReleaseAsset(
   tag,

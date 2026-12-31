@@ -10,6 +10,7 @@ import { documentationSearchAssets } from "../packages/showcase/src/templates/do
 import { site } from "../packages/showcase/src/site.config.mjs";
 import { inspectPublication } from "./release-publication.mjs";
 import { publicProjects } from "./public-packages.mjs";
+import { runGh } from "./release-assets.mjs";
 
 export async function sealDocumentation(
   root,
@@ -100,12 +101,7 @@ export async function sealDocumentation(
   return identity;
 }
 
-export function attachShowcaseArchive(
-  tag,
-  repository,
-  path,
-  gh = (args) => execFileSync("gh", args, { stdio: ["ignore", "pipe", "inherit"] }),
-) {
+export function attachShowcaseArchive(tag, repository, path, gh = runGh) {
   assert.match(tag, /^showcase@\d+\.\d+\.\d+$/);
   assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
   const name = `showcase-${tag.slice("showcase@".length)}.tar.gz`;
