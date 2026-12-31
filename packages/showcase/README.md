@@ -30,6 +30,11 @@ one `h1` for its title, don't skip heading levels, and keep demo documents'
 headings below the section they sit in, or mark specimens `role="presentation"`.
 Nested layout demos use `div`s, not a second `main`.
 
+The shared showcase footer starts with `@wintermuted/ui-app-switcher`, registered
+through its public module and given the English label "Apps". The switcher uses its
+built-in list until its first interaction refreshes the list from jnyeholt.io;
+standalone template previews do not include the showcase footer.
+
 ## Web page / App Templates
 
 `templates.html` is the documentation section for ready-to-use whole-page

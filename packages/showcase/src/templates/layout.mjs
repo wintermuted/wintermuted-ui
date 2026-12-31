@@ -307,7 +307,8 @@ function renderHead(site, page, profile) {
 }
 
 function renderFooter(page) {
-  return `<footer class="docs-site-footer" aria-label="Showcase theme settings">
+  return `<footer class="docs-site-footer" aria-label="Showcase controls">
+      <wm-app-switcher label="Apps"></wm-app-switcher>
       <div class="docs-footer-control">
         <label for="site-palette">Theme</label>
         <select id="site-palette" class="docs-topbar-toggle" aria-describedby="site-palette-status" disabled>${starterPresetGroups
@@ -584,6 +585,7 @@ export function renderPage(html, file, site) {
     vendors: "",
     scripts: [
       profile.runtime ? '<script src="/showcase.js?v=27"></script>' : "",
+      docs ? '<script type="module" src="/examples/app-switcher.js"></script>' : "",
       profile.icons || profile.prism
         ? `<span hidden data-runtime-integrations data-icons="${Boolean(profile.icons)}" data-prism="${Boolean(profile.prism)}"></span>
     <script type="module" src="/examples/runtime-integrations.ts"></script>`
