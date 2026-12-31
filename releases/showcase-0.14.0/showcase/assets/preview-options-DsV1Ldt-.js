@@ -1,0 +1,1 @@
+function e(){let e=new URLSearchParams(location.search);return{showHeader:e.get(`header`)!==`off`,stickyFooter:e.get(`footer`)===`sticky`,longContent:e.get(`content`)===`long`,theme:e.get(`theme`)}}function t(e){(e===`light`||e===`dark`)&&(document.documentElement.dataset.theme=e,document.documentElement.style.colorScheme=e)}export{e as n,t};
