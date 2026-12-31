@@ -1,3 +1,13 @@
+## 0.14.0 (2026-12-31)
+
+### 🚀 Features
+
+- **showcase:** add shared footer app switcher ([#333](https://github.com/wintermuted/wintermuted-ui/pull/333))
+
+### ❤️ Thank You
+
+- Jameson Nyeholt @wintermuted
+
 ## 0.13.1 (2026-12-31)
 
 ### 🚀 Features

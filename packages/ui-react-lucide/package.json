@@ -1,6 +1,6 @@
 {
   "name": "@wintermuted/ui-react-lucide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional React Lucide icons with external or bundled vendor delivery.",
   "license": "MIT",
   "repository": {

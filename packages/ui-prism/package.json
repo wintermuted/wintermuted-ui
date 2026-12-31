@@ -1,6 +1,6 @@
 {
   "name": "@wintermuted/ui-prism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explicit, framework-neutral Prism syntax highlighting for Wintermuted UI.",
   "license": "MIT",
   "repository": {
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@types/prismjs": "^1.26.5",
-    "@wintermuted/ui-theme": "^3.0.0"
+    "@wintermuted/ui-theme": "^3.0.1"
   },
   "devDependencies": {
     "prismjs": "~1.30.0"
