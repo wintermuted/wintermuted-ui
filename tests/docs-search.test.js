@@ -327,6 +327,7 @@ test(
       "packages/ui-react-lucide",
       "packages/ui-react-prism",
       "packages/ui-react-mermaid",
+      "packages/ui-app-switcher",
       "packages/showcase/package.json",
       "packages/showcase/src/pages",
       "packages/showcase/src/examples",

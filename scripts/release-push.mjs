@@ -22,7 +22,7 @@ function preparedTags(state, git) {
       // This helper is copied alone to RUNNER_TEMP before checking out release sources.
       assert.match(
         project,
-        /^(ui-theme|ui-react|ui-react-select|ui-lucide|ui-prism|ui-mermaid|ui-react-lucide|ui-react-prism|ui-react-mermaid|showcase)$/,
+        /^(ui-theme|ui-react|ui-react-select|ui-lucide|ui-prism|ui-mermaid|ui-react-lucide|ui-react-prism|ui-react-mermaid|ui-app-switcher|showcase)$/,
       );
       assert.match(data.newVersion, /^\d+\.\d+\.\d+$/);
       return `${project}@${data.newVersion}`;

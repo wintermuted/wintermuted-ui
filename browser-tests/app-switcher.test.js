@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { build } from "vite";
+import { axeOptions } from "./helpers/axe.js";
+import { engines, launchEngine } from "./helpers/engines.js";
+
+const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
+
+const script = async () => {
+  const [{ output }] = await build({
+    configFile: false,
+    logLevel: "error",
+    build: {
+      write: false,
+      lib: {
+        entry: fileURLToPath(new URL("../packages/ui-app-switcher/src/index.ts", import.meta.url)),
+        name: "AppSwitcher",
+        formats: ["iife"],
+      },
+    },
+  });
+  return `${output[0].code}\nAppSwitcher.defineAppSwitcher();`;
+};
+
+for (const engine of engines) {
+  test(
+    `${engine.name()}: the app drawer stays at the left edge and closes accessibly`,
+    { timeout: 120000 },
+    async (t) => {
+      const content = await script();
+      const browser = await launchEngine(engine, t);
+      t.after(() => browser.close());
+      const page = await browser.newPage();
+      await page.route("https://jnyeholt.io/apps.json", (route) => route.abort());
+      for (const { width, height, dir, justify } of [
+        { width: 1280, height: 720, dir: "ltr", justify: "flex-end" },
+        { width: 320, height: 640, dir: "ltr", justify: "center" },
+        { width: 320, height: 640, dir: "rtl", justify: "flex-start" },
+        { width: 640, height: 256, dir: "ltr", justify: "flex-start" },
+      ]) {
+        const size = `${width}x${height} ${dir}`;
+        await page.setViewportSize({ width, height });
+        await page.setContent(`<!doctype html><html lang="en" dir="${dir}"><title>Test</title>
+          <style>footer { position: fixed; inset: auto 0 0; display: flex; justify-content: ${justify}; overflow: hidden; transform: translateZ(0); } #outside { position: fixed; inset: 0 0 auto auto; }</style>
+          <main><h1>Test</h1><button id="outside">Outside</button></main>
+          <footer><wm-app-switcher label="Apps" close-label="Close apps"></wm-app-switcher></footer></html>`);
+        await page.addScriptTag({ content });
+        const button = page.getByRole("button", { name: "Apps" });
+        const list = page.getByRole("navigation", { name: "Apps" });
+        await page.evaluate(() => {
+          window.switcherKeys = [];
+          window.addEventListener("keydown", (event) => window.switcherKeys.push(event.key));
+        });
+        await button.focus();
+        await page.keyboard.press("Space");
+        await list.waitFor();
+        assert.deepEqual(await page.evaluate(() => window.switcherKeys), []);
+        await page.keyboard.press("Escape");
+        await list.waitFor({ state: "hidden" });
+        await button.focus();
+        await page.keyboard.press("Enter");
+        await list.waitFor();
+        const box = await list.boundingBox();
+        assert.ok(box.x === 0 && box.y === 0, `${size}: ${JSON.stringify(box)}`);
+        assert.ok(box.height === height && box.width <= width, `${size}: ${JSON.stringify(box)}`);
+        assert.equal(
+          await list.evaluate((element) => element.matches(":popover-open")),
+          true,
+          size,
+        );
+        const close = page.getByRole("button", { name: "Close apps" });
+        assert.equal(await close.evaluate((element) => element.matches(":focus")), true, size);
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await list
+            .locator("a")
+            .first()
+            .evaluate((element) => element.matches(":focus")),
+          true,
+          `${size}: ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 300))}`,
+        );
+        await page.keyboard.press("Shift+Tab");
+        await page.keyboard.press("Enter");
+        await list.waitFor({ state: "hidden" });
+        assert.equal(await button.evaluate((element) => element.matches(":focus")), true, size);
+        await page.keyboard.press("Enter");
+        await list.waitFor();
+        await page.addScriptTag({ path: axePath });
+        const { violations } = await page.evaluate((options) => axe.run(options), axeOptions);
+        assert.deepEqual(violations, [], size);
+        assert.equal(
+          await list.evaluate((element) => {
+            const items = element.querySelector("ul");
+            for (let i = 0; i < 30; i++) items.append(items.firstElementChild.cloneNode(true));
+            element.scrollTop = element.scrollHeight;
+            return element.scrollTop > 0;
+          }),
+          true,
+          size,
+        );
+        if (box.width < width - 10) {
+          await page.getByRole("button", { name: "Outside" }).click();
+          await list.waitFor({ state: "hidden" });
+          assert.notEqual(
+            await button.evaluate((element) => element.matches(":focus")),
+            true,
+            size,
+          );
+          await button.click();
+          await list.waitFor();
+        }
+        await page.keyboard.press("Escape");
+        await list.waitFor({ state: "hidden" });
+        assert.equal(
+          await page.evaluate(() => document.activeElement.localName),
+          "wm-app-switcher",
+        );
+      }
+    },
+  );
+}

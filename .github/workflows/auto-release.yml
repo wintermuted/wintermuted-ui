@@ -81,7 +81,7 @@ jobs:
         run: npm run release -- --prepare
       - name: Stage public packages with the prepared release versions
         if: steps.release.outputs.released == 'true'
-        run: npx nx run-many -t build --projects=ui-react,ui-react-select,ui-lucide,ui-prism,ui-mermaid,ui-react-lucide,ui-react-prism,ui-react-mermaid
+        run: npx nx run-many -t build --projects=ui-react,ui-react-select,ui-lucide,ui-prism,ui-mermaid,ui-react-lucide,ui-react-prism,ui-react-mermaid,ui-app-switcher
       - name: Build and check the released showcase
         if: steps.release.outputs.showcase_released == 'true'
         env:
@@ -111,6 +111,7 @@ jobs:
             dist/packages/ui-react-lucide
             dist/packages/ui-react-prism
             dist/packages/ui-react-mermaid
+            dist/packages/ui-app-switcher
             dist/packages/showcase
       - name: Check the prepared release merges into main before publishing
         if: steps.release.outputs.released == 'true'

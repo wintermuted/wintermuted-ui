@@ -66,6 +66,12 @@ depends on none of these. See [ADR 0014](adr/0014-optional-react-runtime-transpo
 compiler: it bundles the browser transport, compiles ESM/declarations, and retains
 vendor notices. Build/typecheck/lint remain CI-owned.
 
+`@wintermuted/ui-app-switcher` is a dependency-free custom element that lists the
+jnyeholt.io apps in an app's footer. It isn't part of the theme or React packages,
+because apps on any theme version, and apps without React, use it. It reads
+`--wm-*` tokens when the page has them. `scripts/stage-app-switcher.mjs` compiles it.
+See [ADR 0022](adr/0022-app-switcher-custom-element.md).
+
 The theme root is deliberately small:
 
 ```text

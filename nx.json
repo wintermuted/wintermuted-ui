@@ -20,6 +20,7 @@
       "{workspaceRoot}/scripts/stage-react.mjs",
       "{workspaceRoot}/scripts/stage-runtime.mjs",
       "{workspaceRoot}/scripts/stage-react-runtime.mjs",
+      "{workspaceRoot}/scripts/stage-app-switcher.mjs",
       "{workspaceRoot}/scripts/bundled-notices.mjs",
       "{workspaceRoot}/scripts/public-packages.mjs"
     ]
@@ -66,6 +67,7 @@
       "ui-react-lucide",
       "ui-react-prism",
       "ui-react-mermaid",
+      "ui-app-switcher",
       "showcase"
     ],
     "projectsRelationship": "independent",

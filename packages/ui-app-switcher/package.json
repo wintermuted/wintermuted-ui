@@ -1,0 +1,75 @@
+{
+  "name": "@wintermuted/ui-app-switcher",
+  "version": "0.1.0",
+  "description": "A footer menu that links the jnyeholt.io apps to each other, as a custom element.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wintermuted/wintermuted-ui.git",
+    "directory": "packages/ui-app-switcher"
+  },
+  "files": [
+    "src/**/*.js",
+    "src/**/*.d.ts",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/block-react-source-pack.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "nx": {
+    "name": "ui-app-switcher",
+    "tags": [
+      "type:library"
+    ],
+    "release": {
+      "version": {
+        "fallbackCurrentVersionResolver": "disk"
+      }
+    },
+    "targets": {
+      "build": {
+        "command": "node scripts/stage-app-switcher.mjs",
+        "outputs": [
+          "{workspaceRoot}/dist/packages/ui-app-switcher"
+        ]
+      },
+      "typecheck": {
+        "command": "tsc --project packages/ui-app-switcher/tsconfig.json --noEmit"
+      },
+      "pack": {
+        "dependsOn": [
+          "build"
+        ],
+        "command": "npm pack ./dist/packages/ui-app-switcher"
+      },
+      "nx-release-publish": {
+        "executor": "@nx/js:release-publish",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "packageRoot": "dist/packages/ui-app-switcher"
+        }
+      }
+    }
+  }
+}

@@ -267,7 +267,11 @@ test(
     assert.match(outputs, /^theme_released=true$/m);
     assert.deepEqual(
       new Set(outputs.match(/^projects=(.*)$/m)[1].split(",")),
-      new Set(publicProjects.filter((project) => project !== "ui-react-lucide")),
+      new Set(
+        publicProjects.filter(
+          (project) => !["ui-react-lucide", "ui-app-switcher"].includes(project),
+        ),
+      ),
     );
     assert.equal(
       state.projectsVersionData["ui-react-lucide"].newVersion,
@@ -313,7 +317,7 @@ test(
       Object.fromEntries(
         releaseProjects.map((project) => [
           project,
-          project === "ui-react-lucide" ? initialBaseline : state.commit,
+          ["ui-react-lucide", "ui-app-switcher"].includes(project) ? initialBaseline : state.commit,
         ]),
       ),
     );
