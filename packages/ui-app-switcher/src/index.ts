@@ -197,6 +197,8 @@ export function defineAppSwitcher(): void {
       this.#nav.id = "apps";
       this.#nav.hidden = true;
       this.#nav.setAttribute("part", "list");
+      // Firefox otherwise makes an overflowing list its own Tab stop, ahead of the first app.
+      this.#nav.tabIndex = -1;
       if (this.#nativePopover) this.#nav.setAttribute("popover", "manual");
       // Safari drops the list role from a list without markers.
       this.#list.setAttribute("role", "list");
