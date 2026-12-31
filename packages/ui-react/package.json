@@ -1,6 +1,6 @@
 {
   "name": "@wintermuted/ui-react",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "description": "React components and theme utilities for Wintermuted UI.",
   "license": "MIT",
   "repository": {
@@ -44,7 +44,7 @@
     "prepack": "node ../../scripts/block-react-source-pack.mjs"
   },
   "dependencies": {
-    "@wintermuted/ui-theme": "^2.3.0"
+    "@wintermuted/ui-theme": "^3.0.0"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",

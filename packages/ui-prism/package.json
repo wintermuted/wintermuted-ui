@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@types/prismjs": "^1.26.5",
-    "@wintermuted/ui-theme": "^2.3.0"
+    "@wintermuted/ui-theme": "^3.0.0"
   },
   "devDependencies": {
     "prismjs": "~1.30.0"

@@ -36,7 +36,7 @@
     "prepack": "node ../../scripts/block-react-source-pack.mjs"
   },
   "dependencies": {
-    "@wintermuted/ui-theme": "^2.3.0"
+    "@wintermuted/ui-theme": "^3.0.0"
   },
   "devDependencies": {
     "lucide": "0.475.0"
