@@ -1,0 +1,43 @@
+name: Reserve New npm Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or SHA to look for new packages in"
+        required: true
+        default: main
+        type: string
+      dry_run:
+        description: "Only list the packages that are not on npm yet"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  reserve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: wintermuted-ui-theme
+    concurrency:
+      group: reserve-packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: package-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install npm with staged publishing support
+        run: npm install --global npm@11.15.0 --registry=https://registry.npmjs.org
+      - name: Stage a placeholder for each new package
+        run: node scripts/reserve-packages.mjs
+        env:
+          PACKAGE_SOURCE: package-source
+          DRY_RUN: ${{ inputs.dry_run }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
