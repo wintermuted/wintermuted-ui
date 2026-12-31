@@ -1,6 +1,6 @@
 {
   "name": "@wintermuted/ui-app-switcher",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A footer menu that links the jnyeholt.io apps to each other, as a custom element.",
   "license": "MIT",
   "repository": {
