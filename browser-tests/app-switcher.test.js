@@ -26,7 +26,7 @@ const script = async () => {
 
 for (const engine of engines) {
   test(
-    `${engine.name()}: the app drawer stays at the left edge and closes accessibly`,
+    `${engine.name()}: the app popup opens above its button and closes accessibly`,
     { timeout: 120000 },
     async (t) => {
       const content = await script();
@@ -45,7 +45,7 @@ for (const engine of engines) {
         await page.setContent(`<!doctype html><html lang="en" dir="${dir}"><title>Test</title>
           <style>footer { position: fixed; inset: auto 0 0; display: flex; justify-content: ${justify}; overflow: hidden; transform: translateZ(0); } #outside { position: fixed; inset: 0 0 auto auto; }</style>
           <main><h1>Test</h1><button id="outside">Outside</button></main>
-          <footer><wm-app-switcher label="Apps" close-label="Close apps"></wm-app-switcher></footer></html>`);
+          <footer><wm-app-switcher label="Apps"></wm-app-switcher></footer></html>`);
         await page.addScriptTag({ content });
         const button = page.getByRole("button", { name: "Apps" });
         const list = page.getByRole("navigation", { name: "Apps" });
@@ -63,15 +63,19 @@ for (const engine of engines) {
         await page.keyboard.press("Enter");
         await list.waitFor();
         const box = await list.boundingBox();
-        assert.ok(box.x === 0 && box.y === 0, `${size}: ${JSON.stringify(box)}`);
-        assert.ok(box.height === height && box.width <= width, `${size}: ${JSON.stringify(box)}`);
+        assert.ok(box.x >= 0 && box.y >= 0, `${size}: ${JSON.stringify(box)}`);
+        const anchor = await button.boundingBox();
+        assert.ok(box.y + box.height <= anchor.y, `${size}: ${JSON.stringify({ box, anchor })}`);
+        assert.ok(
+          box.x + box.width <= width && box.y + box.height <= height,
+          `${size}: ${JSON.stringify(box)}`,
+        );
         assert.equal(
           await list.evaluate((element) => element.matches(":popover-open")),
           true,
           size,
         );
-        const close = page.getByRole("button", { name: "Close apps" });
-        assert.equal(await close.evaluate((element) => element.matches(":focus")), true, size);
+        assert.equal(await button.evaluate((element) => element.matches(":focus")), true, size);
         await page.keyboard.press("Tab");
         assert.equal(
           await list
@@ -100,7 +104,14 @@ for (const engine of engines) {
           true,
           size,
         );
-        if (box.width < width - 10) {
+        const outside = await page.getByRole("button", { name: "Outside" }).boundingBox();
+        const open = await list.boundingBox();
+        // A tall popup can cover the outside button, which then can't be clicked.
+        if (
+          open.x + open.width <= outside.x ||
+          open.x >= outside.x + outside.width ||
+          open.y >= outside.y + outside.height
+        ) {
           await page.getByRole("button", { name: "Outside" }).click();
           await list.waitFor({ state: "hidden" });
           assert.notEqual(

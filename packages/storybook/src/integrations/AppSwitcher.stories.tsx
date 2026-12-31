@@ -11,7 +11,6 @@ const meta = {
   render: () =>
     createElement("wm-app-switcher", {
       label: "Apps",
-      "close-label": "Close apps",
       "built-in-only": "",
     }),
   parameters: {
