@@ -36,8 +36,22 @@ test("shared layouts expose palette settings before CSS while standalone preview
         standalone ? 0 : 1,
         file,
       );
-      if (standalone) continue;
+      if (standalone) {
+        assert.equal(
+          document.querySelector('script[src$="/examples/app-switcher.js"]'),
+          null,
+          file,
+        );
+        continue;
+      }
       assert.equal(document.querySelector(".docs-site-footer").parentElement, document.body, file);
+      const footer = document.querySelector(".docs-site-footer");
+      assert.equal(footer.firstElementChild.localName, "wm-app-switcher", file);
+      assert.equal(footer.firstElementChild.getAttribute("label"), "Apps", file);
+      assert.ok(
+        document.querySelector('script[type="module"][src$="/examples/app-switcher.js"]'),
+        file,
+      );
       assert.equal(document.querySelector('label[for="site-palette"]').textContent, "Theme", file);
       assert.equal(
         document.querySelectorAll('#site-palette optgroup[label="Press"] option').length,
@@ -1205,6 +1219,7 @@ test("local adapter initialization replaces vendor globals while classic page sc
   assert.deepEqual(sources, [
     "/site-palette.js?v=5",
     "/showcase.js?v=27",
+    "/examples/app-switcher.js",
     "/examples/runtime-integrations.ts",
     "/examples/docs-versions.js",
     "/examples/docs-search.js",

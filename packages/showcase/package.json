@@ -5,6 +5,7 @@
   "description": "Versioned static documentation and React examples for Wintermuted UI.",
   "type": "module",
   "dependencies": {
+    "@wintermuted/ui-app-switcher": "0.2.0",
     "@wintermuted/ui-lucide": "0.1.0",
     "@wintermuted/ui-mermaid": "0.1.0",
     "@wintermuted/ui-prism": "0.1.0",
