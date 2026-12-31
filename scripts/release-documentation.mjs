@@ -101,12 +101,7 @@ export async function sealDocumentation(
   return identity;
 }
 
-export function attachShowcaseArchive(
-  tag,
-  repository,
-  path,
-  gh = runGh,
-) {
+export function attachShowcaseArchive(tag, repository, path, gh = runGh) {
   assert.match(tag, /^showcase@\d+\.\d+\.\d+$/);
   assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
   const name = `showcase-${tag.slice("showcase@".length)}.tar.gz`;
