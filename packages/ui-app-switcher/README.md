@@ -1,6 +1,7 @@
 # `@wintermuted/ui-app-switcher`
 
-A button for an app's footer that opens a full-height app drawer at the left edge of the window.
+A grid-icon button for an app's footer that opens a full-height app drawer at the left edge of the
+window. Place it first in the footer, at its left.
 It's a custom element, so it works in any framework or none, and it has no dependencies.
 
 ## Install
@@ -23,7 +24,7 @@ defineAppSwitcher();
 
 | Attribute       | Effect                                                                         |
 | --------------- | ------------------------------------------------------------------------------ |
-| `label`         | The button's text and the list's accessible name. Translate it. Default `Apps` |
+| `label`         | The accessible name of the button and list. Translate it. Default `Apps`       |
 | `close-label`   | The close button's accessible name. Translate it. Default `Close`              |
 | `built-in-only` | Shows only the built-in list, and makes no request                             |
 

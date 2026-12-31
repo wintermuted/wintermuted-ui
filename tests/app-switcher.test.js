@@ -75,7 +75,8 @@ test("the button opens and closes the built-in list, with icons and the current 
     'label="Aplicaciones" close-label="Cerrar" built-in-only',
   );
   const close = list.querySelector("button");
-  assert.equal(button.textContent, "Aplicaciones");
+  assert.equal(button.textContent, "");
+  assert.equal(button.getAttribute("aria-label"), "Aplicaciones");
   assert.equal(list.getAttribute("aria-label"), "Aplicaciones");
   assert.equal(close.getAttribute("aria-label"), "Cerrar");
   element.setAttribute("close-label", "Cerrar menú");

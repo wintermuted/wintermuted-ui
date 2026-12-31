@@ -38,10 +38,15 @@ button {
   font: inherit;
   cursor: pointer;
 }
-button svg {
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  margin-inline-start: 0.5em;
+.trigger {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.25rem;
+  padding: var(--wm-space-1, 0.25rem);
+}
+.trigger svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
   fill: currentColor;
 }
 button:focus-visible, a:focus-visible {
@@ -166,7 +171,6 @@ export function defineAppSwitcher(): void {
     static readonly observedAttributes = ["label", "close-label"];
 
     readonly #button = document.createElement("button");
-    readonly #label = document.createElement("span");
     readonly #nav = document.createElement("nav");
     readonly #dismiss = document.createElement("button");
     readonly #list = document.createElement("ul");
@@ -178,6 +182,7 @@ export function defineAppSwitcher(): void {
       const style = document.createElement("style");
       style.textContent = STYLES;
       this.#button.type = "button";
+      this.#button.className = "trigger";
       this.#button.setAttribute("part", "button");
       this.#button.setAttribute("aria-expanded", "false");
       this.#button.setAttribute("aria-controls", "apps");
@@ -185,9 +190,12 @@ export function defineAppSwitcher(): void {
       icon.setAttribute("viewBox", "0 0 10 10");
       icon.setAttribute("aria-hidden", "true");
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", "M0 0h3v3H0zm7 0h3v3H7zM0 7h3v3H0zm7 0h3v3H7z");
+      path.setAttribute(
+        "d",
+        "M0 0h2v2H0zm4 0h2v2H4zm4 0h2v2H8zM0 4h2v2H0zm4 0h2v2H4zm4 0h2v2H8zM0 8h2v2H0zm4 0h2v2H4zm4 0h2v2H8z",
+      );
       icon.append(path);
-      this.#button.append(this.#label, icon);
+      this.#button.append(icon);
       this.#nav.id = "apps";
       this.#nav.hidden = true;
       this.#nav.setAttribute("part", "list");
@@ -257,7 +265,8 @@ export function defineAppSwitcher(): void {
 
     #rename(): void {
       const label = this.getAttribute("label") || "Apps";
-      this.#label.textContent = label;
+      this.#button.setAttribute("aria-label", label);
+      this.#button.title = label;
       this.#nav.setAttribute("aria-label", label);
       this.#dismiss.setAttribute("aria-label", this.getAttribute("close-label") || "Close");
     }
