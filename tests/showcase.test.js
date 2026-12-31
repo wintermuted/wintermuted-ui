@@ -37,7 +37,11 @@ test("shared layouts expose palette settings before CSS while standalone preview
         file,
       );
       if (standalone) {
-        assert.equal(document.querySelector('script[src$="/examples/app-switcher.js"]'), null, file);
+        assert.equal(
+          document.querySelector('script[src$="/examples/app-switcher.js"]'),
+          null,
+          file,
+        );
         continue;
       }
       assert.equal(document.querySelector(".docs-site-footer").parentElement, document.body, file);
