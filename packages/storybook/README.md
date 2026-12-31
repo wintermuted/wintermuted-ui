@@ -184,6 +184,11 @@ with axe in both themes, because Mermaid draws edge labels as HTML paragraphs on
 its own label background. Standalone script-tag usage is documented in each adapter README and
 the matching showcase pages.
 
+**Integrations / App switcher** uses the public custom element with its built-in
+list. Its play function opens the drawer, so the every-story axe scan checks the
+open state in both themes. A focused Storybook test also checks the theme surface
+token and keyboard dismissal.
+
 The **CSS-only** group documents existing theme surfaces without public React
 counterparts: **Tags** (neutral/accent metadata and a native linked reference),
 **Empty state** (first use and no-results recovery), and **Code block** (plain

@@ -4,6 +4,7 @@
   "description": "Interactive React component development and documentation.",
   "type": "module",
   "dependencies": {
+    "@wintermuted/ui-app-switcher": "*",
     "@wintermuted/ui-lucide": "*",
     "@wintermuted/ui-mermaid": "*",
     "@wintermuted/ui-prism": "*",
