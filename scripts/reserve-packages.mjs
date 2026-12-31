@@ -29,6 +29,8 @@ export async function unpublishedPackages(root, exists = packageExists) {
 
 function stagePlaceholder(name) {
   const directory = mkdtempSync(join(tmpdir(), "wm-reserve-"));
+  // Kept outside the package directory so that it is never packed.
+  const credentials = mkdtempSync(join(tmpdir(), "wm-reserve-auth-"));
   try {
     const manifest = {
       name,
@@ -38,7 +40,7 @@ function stagePlaceholder(name) {
       repository: { type: "git", url: "git+https://github.com/wintermuted/wintermuted-ui.git" },
     };
     writeFileSync(join(directory, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-    const config = join(directory, "auth.npmrc");
+    const config = join(credentials, "auth.npmrc");
     writeFileSync(config, "//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n", { mode: 0o600 });
     const result = spawnSync(
       "npm",
@@ -52,6 +54,7 @@ function stagePlaceholder(name) {
     return result.status === 0;
   } finally {
     rmSync(directory, { recursive: true, force: true });
+    rmSync(credentials, { recursive: true, force: true });
   }
 }
 
