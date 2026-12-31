@@ -137,6 +137,10 @@ test(
     git("config", "user.name", "Release test");
     git("config", "user.email", "release-test@example.invalid");
     git("remote", "add", "origin", "https://github.com/wintermuted/wintermuted-ui.git");
+    // The runtime packages bootstrap here, so drop any changelog a real release has written.
+    for (const project of runtimeProjects) {
+      rmSync(join(cwd, "packages", project, "CHANGELOG.md"), { force: true });
+    }
     git("add", ".");
     git("commit", "--quiet", "-m", "chore: package baseline");
     const expected = {};
