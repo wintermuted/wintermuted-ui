@@ -297,6 +297,23 @@ The automatic downstream matrix includes `wintermuted/cv`, `wintermuted/sub-kill
 
 Each recipient receives the repository dispatch event `ui-theme-release` with `client_payload.version` (the stable `X.Y.Z` version without a prefix) and `client_payload.release_tag` (the matching `ui-theme@X.Y.Z` or legacy `vX.Y.Z` tag). Manual calls default an omitted tag to `ui-theme@<version>` and reject mismatched or non-stable versions/tags. The existing `DOWNSTREAM_PAT` must have repository-dispatch access to all three recipients, including the resume theme; secret metadata cannot confirm its repository selection. If dispatch reports missing access, have the credential owner authorize that repository rather than replacing credentials. Their repository dispatch handlers control what happens next; a successful dispatch is not a completed consumer migration.
 
+## Reserving a new package name
+
+npm only accepts a trusted publisher for a package that exists. To create new names without
+publishing from a developer machine:
+
+1. Run the **Reserve New npm Packages** workflow from `main`. Set `ref` to the branch that adds
+   the package. It finds every non-private `packages/*` name that npm does not have and stages a
+   `0.0.0` placeholder for it with `NPM_TOKEN`.
+2. Approve the staged versions on npmjs.com.
+3. Add the trusted publisher to each package, using the links in the workflow summary.
+4. Release within 2 days, before the new trusted publisher configuration expires.
+
+`NPM_TOKEN` must be a granular token with read and write access to the `@wintermuted` scope. It
+only needs to stage, so it keeps working after npm stops tokens from publishing directly. This
+reserves names only; a new package still has to be registered for release in
+`scripts/public-packages.mjs` and the release workflow.
+
 ## Recovery
 
 Identify the failed stage and inspect npm and GitHub before retrying. Never infer that nothing published merely because the overall job failed.
