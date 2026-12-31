@@ -53,38 +53,37 @@ button:focus-visible, a:focus-visible {
   outline: 2px solid var(--wm-color-accent, Highlight);
   outline-offset: 2px;
 }
+.trigger { anchor-name: --wm-app-switcher; }
+/* Without anchor positioning, the list opens in the window's bottom corner, above the footer. */
 nav {
   box-sizing: border-box;
   position: fixed;
   z-index: 1000;
-  inset-block: 0;
-  left: 0;
-  right: auto;
+  inset: auto;
+  inset-block-end: 5rem;
+  inset-inline-start: var(--wm-space-6, 1.5rem);
   margin: 0;
-  inline-size: min(20rem, 100vw);
-  max-inline-size: 100vw;
-  block-size: 100vh;
-  block-size: 100dvh;
-  max-block-size: 100dvh;
+  min-inline-size: 14rem;
+  max-inline-size: calc(100vw - 2 * var(--wm-space-6, 1.5rem));
+  max-block-size: calc(100vh - 7rem);
   padding: var(--wm-space-2, 0.5rem);
   overflow-y: auto;
   border: 1px solid var(--wm-color-border-strong, currentColor);
+  border-radius: var(--wm-radius-base, 0.375rem);
   background: var(--wm-color-surface-solid, Canvas);
   color: var(--wm-color-text, CanvasText);
   box-shadow: var(--wm-shadow-soft, 0 0 1rem rgb(0 0 0 / 20%));
   text-align: start;
 }
-.drawer-header {
-  position: sticky;
-  inset-block-start: 0;
-  display: flex;
-  justify-content: flex-end;
-  background: var(--wm-color-surface-solid, Canvas);
-}
-.close {
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  font-size: 1.5rem;
+@supports (position-area: block-start span-inline-end) {
+  nav {
+    inset: auto;
+    position-anchor: --wm-app-switcher;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-inline;
+    max-block-size: calc(100% - var(--wm-space-2, 0.5rem));
+    margin-block-end: var(--wm-space-2, 0.5rem);
+  }
 }
 ul { margin: 0; padding: 0; list-style: none; }
 a {
@@ -156,10 +155,10 @@ function refreshApps(): Promise<void> {
 }
 
 /**
- * Registers the `<wm-app-switcher>` element: a button that opens a left-edge app drawer.
+ * Registers the `<wm-app-switcher>` element: a button that opens a popup list of apps above it.
  * Does nothing if it's already registered, or outside a browser.
  *
- * Give the element translated `label` and `close-label` attributes. The list is built in, and is
+ * Give the element a translated `label` attribute. The list is built in, and is
  * replaced by the one at {@link appListUrl} when the button is first focused, pointed at or pressed.
  * With the `built-in-only` attribute, the element makes no request.
  */
@@ -168,11 +167,10 @@ export function defineAppSwitcher(): void {
 
   class AppSwitcher extends HTMLElement {
     /** The attributes that update the switcher's accessible name. */
-    static readonly observedAttributes = ["label", "close-label"];
+    static readonly observedAttributes = ["label"];
 
     readonly #button = document.createElement("button");
     readonly #nav = document.createElement("nav");
-    readonly #dismiss = document.createElement("button");
     readonly #list = document.createElement("ul");
     readonly #nativePopover = typeof this.#nav.showPopover === "function";
     #shown: readonly SwitcherApp[] = [];
@@ -200,30 +198,18 @@ export function defineAppSwitcher(): void {
       this.#nav.hidden = true;
       this.#nav.setAttribute("part", "list");
       if (this.#nativePopover) this.#nav.setAttribute("popover", "manual");
-      const header = document.createElement("div");
-      header.className = "drawer-header";
-      this.#dismiss.type = "button";
-      this.#dismiss.className = "close";
-      this.#dismiss.setAttribute("part", "close-button");
-      this.#dismiss.textContent = "\u00d7";
-      header.append(this.#dismiss);
       // Safari drops the list role from a list without markers.
       this.#list.setAttribute("role", "list");
-      this.#nav.append(header, this.#list);
+      this.#nav.append(this.#list);
       this.attachShadow({ mode: "open" }).append(style, this.#button, this.#nav);
 
       this.#button.addEventListener("click", () => {
         if (this.#nav.hidden) this.#open();
         else this.#close();
       });
-      this.#dismiss.addEventListener("click", () => {
-        this.#close();
-        this.#button.focus();
+      this.#button.addEventListener("keydown", (event) => {
+        if (event.key === " " || event.key === "Enter") event.stopPropagation();
       });
-      for (const button of [this.#button, this.#dismiss])
-        button.addEventListener("keydown", (event) => {
-          if (event.key === " " || event.key === "Enter") event.stopPropagation();
-        });
       this.#list.addEventListener("keydown", (event) => {
         if (event.key === "Enter") event.stopPropagation();
       });
@@ -239,7 +225,7 @@ export function defineAppSwitcher(): void {
         event.preventDefault();
         event.stopPropagation();
         this.#close();
-        this.#button.focus();
+        this.#button.focus({ preventScroll: true });
       });
       this.addEventListener("focusout", (event) => {
         const next = event.relatedTarget;
@@ -268,7 +254,6 @@ export function defineAppSwitcher(): void {
       this.#button.setAttribute("aria-label", label);
       this.#button.title = label;
       this.#nav.setAttribute("aria-label", label);
-      this.#dismiss.setAttribute("aria-label", this.getAttribute("close-label") || "Close");
     }
 
     #refresh(): void {
@@ -317,7 +302,6 @@ export function defineAppSwitcher(): void {
       this.#nav.hidden = false;
       if (this.#nativePopover) this.#nav.showPopover();
       this.#button.setAttribute("aria-expanded", "true");
-      this.#dismiss.focus();
       document.addEventListener("pointerdown", this.#closeOutside, true);
     }
 

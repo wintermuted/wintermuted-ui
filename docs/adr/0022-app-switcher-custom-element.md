@@ -24,7 +24,8 @@ We will publish the menu as `@wintermuted/ui-app-switcher`, a custom element wit
   them as images, so scripts in them can't run.
 - It accepts only https addresses on jnyeholt.io and its subdomains.
 - Its styles are in a shadow root. They read `--wm-*` tokens, and fall back to system colors.
-- The app passes translated labels for the trigger and the drawer's close button.
+- The app passes a translated label for the grid-icon trigger. The list is a popup above it, as on
+  jnyeholt.io.
 
 ## Alternatives considered
 
