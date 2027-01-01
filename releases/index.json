@@ -447,6 +447,81 @@
       "path": "./showcase-0.14.0/showcase/llms.txt",
       "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.14.0",
       "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.14.0/showcase-0.14.0.tar.gz"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "release",
+      "sourceRevision": "102997ecf0be3433ff28b0d677ce9180628ad888",
+      "sourceDirty": false,
+      "packages": {
+        "@wintermuted/ui-theme": {
+          "version": "3.0.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "9ebb1615d2f3f26f56a0eda6fce804315a7f697e",
+          "integrity": "sha512-h+W+pYxPruYGoqx+jvxPs/yIgrQlc/OLtirRxv1HM+m4JtIIGGAAjepfz93ICkaxawK0z+7Mepk1t0N9CxsJzQ=="
+        },
+        "@wintermuted/ui-react": {
+          "version": "3.0.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "3b8dee07e56e7f1d13fd8c84db6186953d96ce33",
+          "integrity": "sha512-/ZYrbyeK7I0AJwotFPjX5Te8A8MpeGoy2n5taZv3BvQAk+ZWsElAocGMnvrZv3QxgA7t/pn3mqOCh6jxHlWKoA=="
+        },
+        "@wintermuted/ui-react-select": {
+          "version": "1.0.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "a7031867be0797945aa4abec6ec9ef4fc7955e5a",
+          "integrity": "sha512-JOlPzq1YgCGURpjUBKYKknjrtVxG37/AU3fgRnQz3aJTlKJNQMPFcT9cNUzAFmEs4vRK23KT5wghRn5OHRCSmg=="
+        },
+        "@wintermuted/ui-lucide": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "8cea9a27e1c8034eae827661895262a438692277",
+          "integrity": "sha512-aWUx6KBlGPXs1LMiLbCK2kL9eXrBmRbXldi7kfiN/cIO0jVJvFpYkY8B+fyDS6Ru6puvUKoUeHSP2fiu8mLqcA=="
+        },
+        "@wintermuted/ui-prism": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "d88cfcf33e9a3ec020b86ee1f89609e49a47e224",
+          "integrity": "sha512-q9qrUUFU95eFTW6hYKLNyp6Ksn+cc0YUraSEcU4F3/PxDDXHhvUnELQVkrt96EbxTT5hpl6yKYtbuOgbpnGlfg=="
+        },
+        "@wintermuted/ui-mermaid": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "b010cba3e217759f42dc9caa8baae1ed179bb704",
+          "integrity": "sha512-9wxZ3TV0ZOUXf63V3kGTWZIrum2kzItE7RUEPRqnzJVfXWu2Ox1OOsnjRxA3dmwS5HAfHevKz8ArYEJH9wb+kQ=="
+        },
+        "@wintermuted/ui-react-lucide": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "84e9d051d3ce4e92eb434f5690c2a7b1ae2a09b3",
+          "integrity": "sha512-golwigig8tGFQ/x7kPsd2z/vW3ZGjibrbd8yRXh1AHnjY0748aU9wj2MsgQkStY64O9N4HcYq8lZbkQJHThzXw=="
+        },
+        "@wintermuted/ui-react-prism": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "15399539acc9745fec3cbdb5699f75f89ec0d250",
+          "integrity": "sha512-GF741y+RtS1RFYtDzrR7EVKw9FxYtH/rf4lltkauSyDLlzzlenmrP+Q0JAEn7xompA+SQ+FCs9rPzTbgz1Q5Tg=="
+        },
+        "@wintermuted/ui-react-mermaid": {
+          "version": "0.1.1",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "6ae1253ae7276a84445949a0f4e1e93ce8ad1e76",
+          "integrity": "sha512-csCx7ZvSFtdEpLTWaWYJn/HGF+r3i52I2N0s0WxFopVAWvb5uY0ywySwW6h+f8zGLyuylwfkfjJNMIIA77wLCw=="
+        },
+        "@wintermuted/ui-app-switcher": {
+          "version": "0.2.2",
+          "registry": "https://registry.npmjs.org",
+          "shasum": "40c488e172d555c699c4c56d976e4a7ec20686c9",
+          "integrity": "sha512-5NmDvULMXjDree0oBCDnWpfnQ4V1fKY5lAa6wos+OZ7f5zsZQv7rOjyagC0HnU3zqRIIXusBI+QlZiHkFzPeyw=="
+        },
+        "@wintermuted/showcase": {
+          "version": "0.14.1"
+        }
+      },
+      "releaseTag": "showcase@0.14.1",
+      "path": "./showcase-0.14.1/showcase/llms.txt",
+      "releaseUrl": "https://github.com/wintermuted/wintermuted-ui/releases/tag/showcase%400.14.1",
+      "archiveUrl": "https://github.com/wintermuted/wintermuted-ui/releases/download/showcase%400.14.1/showcase-0.14.1.tar.gz"
     }
   ]
 }
