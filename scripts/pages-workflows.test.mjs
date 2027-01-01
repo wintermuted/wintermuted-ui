@@ -59,7 +59,7 @@ test("CI runs on pull requests, main and nightly with an event-specific required
   const on = triggers(workflow);
   assert.match(on, /^  pull_request:\n/m);
   assert.match(on, /^  push:\n    branches: \[main\]\n/m);
-  assert.match(on, /^  schedule:\n    - cron: '0 9 \* \* \*'\n/m);
+  assert.match(on, /^  schedule:\n    - cron: ["']0 9 \* \* \*["']\n/m);
   assert.doesNotMatch(on, /paths/);
   const compatibility = workflowJob("ci", "compatibility");
   assert.match(
@@ -585,10 +585,11 @@ test("the deploy builds only main or pull requests, and deploys only main", () =
     releases,
     /github\.event\.workflow_run\.name == 'Auto Release' && github\.event\.workflow_run\.conclusion == 'success'/,
   );
-  // CI deploys after main's push runs, failed ones included, but never a cancelled run or a PR's.
+  // CI deploys after main's push and scheduled runs, failed ones included, but never a cancelled
+  // run or a PR's. The repository and conclusion checks still guard the broader event allowlist.
   assert.match(
     releases,
-    /github\.event\.workflow_run\.name == 'CI' && github\.event\.workflow_run\.event == 'push' &&\n\s+\(github\.event\.workflow_run\.conclusion == 'success' \|\| github\.event\.workflow_run\.conclusion == 'failure'\)/,
+    /github\.event\.workflow_run\.name == 'CI' &&\n\s+\(github\.event\.workflow_run\.event == 'push' \|\| github\.event\.workflow_run\.event == 'schedule'\) &&\n\s+\(github\.event\.workflow_run\.conclusion == 'success' \|\| github\.event\.workflow_run\.conclusion == 'failure'\)/,
   );
   assert.doesNotMatch(releases, /pull_request/);
   // The site builds after the releases job for production, and without it only for a pull request.
@@ -665,7 +666,10 @@ test("CI writes the WCAG checks badge from both React lanes' showcase scans", ()
   );
   assert.match(job, /^    name: WCAG 2\.2 AA checks badge$/m);
   assert.match(job, /^    needs: compatibility$/m);
-  assert.match(job, /^    if: \$\{\{ always\(\) && needs\.compatibility\.result != 'skipped' \}\}$/m);
+  assert.match(
+    job,
+    /^    if: \$\{\{ always\(\) && needs\.compatibility\.result != 'skipped' \}\}$/m,
+  );
   assert.match(
     job,
     /node scripts\/showcase-axe-badge\.mjs --exit-code --out badge\/accessibility\.json/,
