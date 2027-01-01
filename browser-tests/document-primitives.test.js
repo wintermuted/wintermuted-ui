@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -10,8 +11,12 @@ import { listenTestServer } from "../scripts/vite-test-server.mjs";
 test(
   "review regressions: nested Escape, unclipped filter popups, long-panel scrolling and standalone gallery sizing",
   { timeout: 90000 },
-  async () => {
+  async (t) => {
+    // Concurrent browser tests must not replace this server's optimized dependencies.
+    const cacheDir = await mkdtemp(join(tmpdir(), "wm-document-review-vite-"));
+    t.after(() => rm(cacheDir, { recursive: true, force: true }));
     const server = await createServer({
+      cacheDir,
       configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
       server: { host: "127.0.0.1", port: 0 },
     });
@@ -108,8 +113,11 @@ test(
 test(
   "document primitives retain navigation, image retry and non-modal responsive disclosure behavior",
   { timeout: 90000 },
-  async () => {
+  async (t) => {
+    const cacheDir = await mkdtemp(join(tmpdir(), "wm-document-primitives-vite-"));
+    t.after(() => rm(cacheDir, { recursive: true, force: true }));
     const server = await createServer({
+      cacheDir,
       configFile: fileURLToPath(new URL("../packages/showcase/vite.config.mjs", import.meta.url)),
       server: { host: "127.0.0.1", port: 0 },
     });
