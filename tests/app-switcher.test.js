@@ -84,8 +84,11 @@ test("the button opens and closes the built-in list, with icons and the current 
   assert.equal(button.getAttribute("aria-expanded"), "true");
   assert.deepEqual(
     names(list),
-    builtInApps.map(({ name }) => name),
+    [...builtInApps.map(({ name }) => name), "jnyeholt.io"],
   );
+  const home = list.querySelector("li:last-child a");
+  assert.equal(home.href, "https://jnyeholt.io/");
+  assert.equal(home.getAttribute("translate"), "no");
   assert.deepEqual(
     [...list.querySelectorAll("img")].map(({ src, alt }) => [src, alt]),
     builtInApps.map((entry) => [entry.icon, ""]),
@@ -132,6 +135,7 @@ test("native activation keys stay inside the switcher without preventing default
   assert.equal(dispatch(button, "Enter"), false);
   button.click();
   assert.equal(dispatch(list.querySelector("a"), "Enter"), false);
+  assert.equal(dispatch(list.querySelector("li:last-child a"), "Enter"), false);
   assert.equal(dispatch(button, "m"), false);
   assert.deepEqual(keys, ["m"]);
 });
@@ -143,14 +147,14 @@ test("the published list loads once on first use, keeps focus, and is retried af
   assert.deepEqual(requests, [], "a page load makes no request");
   button.click();
   await settle();
-  assert.equal(names(list).length, builtInApps.length, "a failed read keeps the built-in list");
+  assert.deepEqual(names(list), [...builtInApps.map(({ name }) => name), "jnyeholt.io"]);
   assert.equal(warn.mock.callCount(), 1);
   assert.deepEqual(requests, [appListUrl]);
   root.querySelector(`a[data-app="${builtInApps[1].id}"]`).focus();
   respond = async () => ({ ok: true, json: async () => [app, builtInApps[1]] });
   button.dispatchEvent(new dom.window.Event("pointerenter"));
   await settle();
-  assert.deepEqual(names(list), ["One", builtInApps[1].name]);
+  assert.deepEqual(names(list), ["One", builtInApps[1].name, "jnyeholt.io"]);
   assert.equal(root.activeElement.dataset.app, builtInApps[1].id);
   button.click();
   button.click();

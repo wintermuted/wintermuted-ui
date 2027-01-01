@@ -85,6 +85,16 @@ for (const engine of engines) {
           true,
           `${size}: ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 300))}`,
         );
+        const home = list.getByRole("link", { name: "jnyeholt.io" });
+        assert.equal(await home.getAttribute("href"), "https://jnyeholt.io/");
+        await list.locator("a").nth((await list.locator("a").count()) - 2).focus();
+        await page.keyboard.press("Tab");
+        assert.equal(await home.evaluate((element) => element.matches(":focus")), true, size);
+        await page.keyboard.press("Escape");
+        await list.waitFor({ state: "hidden" });
+        await page.keyboard.press("Enter");
+        await list.waitFor();
+        await page.keyboard.press("Tab");
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Enter");
         await list.waitFor({ state: "hidden" });
@@ -131,4 +141,32 @@ for (const engine of engines) {
       }
     },
   );
+  test(`${engine.name()}: a live refresh retains focus on the home link`, async (t) => {
+    const content = await script();
+    const browser = await launchEngine(engine, t);
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    let release;
+    const response = new Promise((resolve) => {
+      release = resolve;
+    });
+    await page.route("https://jnyeholt.io/apps.json", async (route) => {
+      await response;
+      await route.fulfill({
+        json: [{ id: "new", name: "New app", url: "https://new.jnyeholt.io/" }],
+      });
+    });
+    await page.setContent(
+      '<!doctype html><html lang="en"><title>Test</title><wm-app-switcher label="Apps"></wm-app-switcher></html>',
+    );
+    await page.addScriptTag({ content });
+    await page.getByRole("button", { name: "Apps" }).click();
+    const list = page.getByRole("navigation", { name: "Apps" });
+    const home = list.getByRole("link", { name: "jnyeholt.io" });
+    await home.focus();
+    release();
+    await list.getByRole("link", { name: "New app" }).waitFor();
+    assert.equal(await home.evaluate((element) => element.matches(":focus")), true);
+    assert.deepEqual(await list.locator("a").allTextContents(), ["New app", "jnyeholt.io"]);
+  });
 }

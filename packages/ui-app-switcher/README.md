@@ -27,7 +27,9 @@ defineAppSwitcher();
 | `label`         | The accessible name of the button and list. Translate it. Default `Apps` |
 | `built-in-only` | Shows only the built-in list, and makes no request                       |
 
-The app the reader is in, matched by host name, has `aria-current`. Links open in the same tab.
+The app the reader is in, matched by host name, has `aria-current`. A link to
+<https://jnyeholt.io/> follows the app list, even when the live list is unavailable. Links open in
+the same tab.
 
 The popup is non-modal, scrolls when necessary and uses the native Popover API where available.
 Without that API it uses fixed positioning, which can be clipped by a transformed ancestor. Without
