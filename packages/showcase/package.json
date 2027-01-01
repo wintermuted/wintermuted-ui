@@ -1,11 +1,11 @@
 {
   "name": "@wintermuted/showcase",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "private": true,
   "description": "Versioned static documentation and React examples for Wintermuted UI.",
   "type": "module",
   "dependencies": {
-    "@wintermuted/ui-app-switcher": "0.2.1",
+    "@wintermuted/ui-app-switcher": "0.2.2",
     "@wintermuted/ui-lucide": "0.1.1",
     "@wintermuted/ui-mermaid": "0.1.1",
     "@wintermuted/ui-prism": "0.1.1",

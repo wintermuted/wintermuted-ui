@@ -1,3 +1,7 @@
+## 0.14.1 (2027-01-01)
+
+This was a version bump only for showcase to align it with other projects, there were no code changes.
+
 ## 0.14.0 (2026-12-31)
 
 ### 🚀 Features
