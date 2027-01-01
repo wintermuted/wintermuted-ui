@@ -54,12 +54,21 @@ function assembly() {
 }
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
-test("CI runs on every pull request and ends in a CI job that requires every other job", () => {
+test("CI runs on pull requests, main and nightly with an event-specific required validation lane", () => {
   const workflow = readWorkflow("ci");
   const on = triggers(workflow);
   assert.match(on, /^  pull_request:\n/m);
   assert.match(on, /^  push:\n    branches: \[main\]\n/m);
+  assert.match(on, /^  schedule:\n    - cron: '0 9 \* \* \*'\n/m);
   assert.doesNotMatch(on, /paths/);
+  const compatibility = workflowJob("ci", "compatibility");
+  assert.match(
+    compatibility,
+    /if: \$\{\{ github\.event_name == 'push'.*github\.event_name == 'schedule'.*refs\/heads\/main'/,
+  );
+  const focused = workflowJob("ci", "focused-pr-checks");
+  assert.match(focused, /github\.event_name == 'pull_request'/);
+  assert.match(focused, /github\.event_name == 'workflow_dispatch'.*refs\/heads\/main/);
   const jobs = workflow.slice(workflow.indexOf("\njobs:\n"));
   const ids = [...jobs.matchAll(/^  ([\w-]+):\n/gm)].map((match) => match[1]);
   const gate = jobs.slice(jobs.indexOf("\n  ci:\n"));
@@ -71,14 +80,16 @@ test("CI runs on every pull request and ends in a CI job that requires every oth
     .map((id) => id.trim());
   assert.deepEqual(needs.toSorted(), ids.filter((id) => id !== "ci").toSorted());
   assert.ok(gate.includes("RESULTS: ${{ toJSON(needs) }}"));
+  assert.match(gate, /REQUIRED_LANE: \$\{\{ .*'focused-pr-checks'.*'compatibility' \}\}/);
+  assert.match(gate, /required_result" != "success"/);
   assert.ok(gate.includes('select(.value.result != "success" and .value.result != "skipped")'));
-  for (const name of ["lint", "react-package", "package-sizes"]) {
+  for (const name of ["lint", "react-package", "react-pr-checks", "package-sizes"]) {
     assert.ok(workflow.includes(`    uses: ./.github/workflows/${name}.yml\n`), name);
   }
 });
 
 test("CI runs the five standard scripts the root package defines", () => {
-  const ci = ["ci", "lint", "react-package"].map(readWorkflow).join("\n");
+  const ci = ["ci", "lint", "react-package", "react-pr-checks"].map(readWorkflow).join("\n");
   for (const name of ["lint", "format:check", "typecheck", "test", "build"]) {
     assert.ok(rootManifest.scripts[name], name);
     assert.match(ci, new RegExp(`\\bnpm (?:run )?${name}\\n`), name);
@@ -86,7 +97,7 @@ test("CI runs the five standard scripts the root package defines", () => {
 });
 
 test("CI's reusable workflows have no push or pull request triggers or concurrency of their own", () => {
-  for (const name of ["lint", "react-package", "package-sizes"]) {
+  for (const name of ["lint", "react-package", "react-pr-checks", "package-sizes"]) {
     const workflow = readWorkflow(name);
     assert.match(triggers(workflow), /^  workflow_call:\n/m, name);
     assert.doesNotMatch(triggers(workflow), /^  (?:push|pull_request):/m, name);
@@ -654,7 +665,7 @@ test("CI writes the WCAG checks badge from both React lanes' showcase scans", ()
   );
   assert.match(job, /^    name: WCAG 2\.2 AA checks badge$/m);
   assert.match(job, /^    needs: compatibility$/m);
-  assert.match(job, /^    if: \$\{\{ !cancelled\(\) \}\}$/m);
+  assert.match(job, /^    if: \$\{\{ always\(\) && needs\.compatibility\.result != 'skipped' \}\}$/m);
   assert.match(
     job,
     /node scripts\/showcase-axe-badge\.mjs --exit-code --out badge\/accessibility\.json/,
@@ -670,6 +681,22 @@ test("CI writes the WCAG checks badge from both React lanes' showcase scans", ()
     job,
     /name: wcag-checks-badge\n          path: badge\/accessibility\.json\n          if-no-files-found: error/,
   );
+  assert.match(job, /^        if: \$\{\{ !cancelled\(\) \}\}$/m);
+});
+
+test("the focused PR workflow retains build, browser and accessibility checks", () => {
+  const workflow = readWorkflow("react-pr-checks");
+  assert.match(triggers(workflow), /^  workflow_call:\n/m);
+  for (const command of [
+    "npm run build",
+    "npm run typecheck",
+    "npm run test:storybook",
+    "npm run test:browser",
+    "npm run test:showcase-axe",
+    "npm run test:showcase-palettes",
+  ]) {
+    assert.ok(workflow.includes(`run: ${command}\n`), command);
+  }
 });
 
 test("only publication holds the release lock, retaining recovery jobs without cancelling active publication", () => {

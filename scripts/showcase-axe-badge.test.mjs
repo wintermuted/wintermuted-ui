@@ -120,6 +120,33 @@ test("the badge fails when a report is missing or empty", () => {
   assert.equal(message(badgeFor([uneven])), "passing · 2 tests");
 });
 
+test("the CI command writes a failing badge before failing when compatibility reports are missing", (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "showcase-axe-missing-report-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const file = join(directory, "accessibility.json");
+  const result = spawnSync(
+    process.execPath,
+    [
+      join(root, "scripts/showcase-axe-badge.mjs"),
+      "--report",
+      join(directory, "react-18.json"),
+      "--report",
+      join(directory, "react-19.json"),
+      "--out",
+      file,
+      "--exit-code",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), {
+    schemaVersion: 1,
+    label,
+    message: "failing · no scans ran",
+    color: colors.failing,
+  });
+});
+
 test("staging publishes only a well-formed badge and otherwise says no scans ran", (t) => {
   const directory = mkdtempSync(join(tmpdir(), "showcase-axe-stage-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
@@ -162,6 +189,7 @@ test("a production deploy publishes the badge of the scans behind the site it bu
   const runs = {
     "repos/o/r/actions/runs/7": { run_attempt: 1 },
     "repos/o/r/actions/runs/8": { run_attempt: 2 },
+    "repos/o/r/actions/runs/12": { run_attempt: 1, conclusion: "failure" },
     "repos/o/r/actions/workflows/ci.yml/runs?branch=main&event=push&status=completed&per_page=30": {
       workflow_runs: [
         { id: 30, conclusion: "cancelled", head_sha: "a" },
@@ -212,6 +240,12 @@ test("a production deploy publishes the badge of the scans behind the site it bu
     proceed: true,
     runId: "7",
     reason: "CI run 7 scanned x",
+  });
+  // A failed CI run with a retained failing badge remains the direct deploy's source.
+  assert.deepEqual(await badgeSource({ ...ci, runId: "12" }), {
+    proceed: true,
+    runId: "12",
+    reason: "CI run 12 scanned x",
   });
   assert.equal((await badgeSource({ ...ci, mainSha: "d" })).proceed, false);
   // Auto Release pushed r2 and r on top of a before CI on a finished, so CI's deploy still runs.

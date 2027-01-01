@@ -1,13 +1,15 @@
 name: CI
 
-# The checks every pull request and every push to main runs, with no paths filter. The `CI` job at
-# the end is the one check the "Green builds" ruleset requires (corpo ADR 0004). The other
-# workflows run here as reusable workflows, so the gate covers them; Auto Release reuses the
-# compatibility workflow as its release gate.
+# Every pull request and every push to main runs these checks, with no paths filter. The full
+# compatibility matrix also runs nightly; pull requests keep focused browser, accessibility and
+# build checks. The `CI` job is the required "Green builds" check (corpo ADR 0004); Auto Release
+# keeps its separate full compatibility gate.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +24,12 @@ jobs:
     uses: ./.github/workflows/lint.yml
 
   compatibility:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
     uses: ./.github/workflows/react-package.yml
+
+  focused-pr-checks:
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') }}
+    uses: ./.github/workflows/react-pr-checks.yml
 
   sizes:
     uses: ./.github/workflows/package-sizes.yml
@@ -46,13 +53,12 @@ jobs:
         run: npm test
 
   # Writes the WCAG 2.2 AA checks badge from both compatibility lanes' showcase scans, as corpo's
-  # accessibility standard defines it. It fails when the scans failed or didn't run, so the
-  # failing path runs on pull requests too. Deploy Showcase Pages publishes main's badge with the
-  # site it scanned.
+  # accessibility standard defines it. Run after a failed compatibility matrix too, so missing
+  # reports produce a failing badge that Deploy Showcase Pages can publish with the site.
   wcag-checks:
     name: WCAG 2.2 AA checks badge
     needs: compatibility
-    if: ${{ !cancelled() }}
+    if: ${{ always() && needs.compatibility.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -86,13 +92,19 @@ jobs:
   ci:
     name: CI
     if: always()
-    needs: [lint, compatibility, sizes, lowest-node, wcag-checks]
+    needs: [lint, compatibility, focused-pr-checks, sizes, lowest-node, wcag-checks]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every job to succeed or be skipped
+      - name: Require the event's validation lane to succeed
         env:
           RESULTS: ${{ toJSON(needs) }}
+          REQUIRED_LANE: ${{ (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && 'focused-pr-checks' || 'compatibility' }}
         run: |
+          required_result="$(jq -r --arg lane "$REQUIRED_LANE" '.[$lane].result // "missing"' <<< "$RESULTS")"
+          if [ "$required_result" != "success" ]; then
+            echo "$REQUIRED_LANE: $required_result (required validation lane)"
+            exit 1
+          fi
           failed="$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key): \(.value.result)"' <<< "$RESULTS")"
           if [ -n "$failed" ]; then
             echo "$failed"

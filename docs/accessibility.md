@@ -7,7 +7,7 @@ Wintermuted UI should be usable by everyone, including people who use a keyboard
 
 It covers the [showcase site](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/), and the packages (`@wintermuted/ui-theme`, `@wintermuted/ui-react`, `@wintermuted/ui-react-select`, the proposed `@wintermuted/ui-app-switcher` and the runtime adapters) as the showcase, stories and browser fixtures render them. An app that uses the packages adds its own content, labels and states, so it still runs its own checks and keeps its own statement.
 
-Last updated: December 30, 2026.
+Last updated: December 31, 2026.
 
 ## Target
 
@@ -78,6 +78,6 @@ We'll add it to Known limitations and track the fix there.
   The pages come from `packages/showcase/src/site.config.mjs`, so a new page is scanned once it's registered. The scan writes `test-results/showcase-axe.json`, which `scripts/showcase-axe-badge.mjs` turns into the badge.
 
 - **Run the story scans** with `npm run test:storybook`, and the browser tests with `npm run test:browser`. The [repository guide](repository-guide.md#accessibility) describes each layer and its policy.
-- **The badge.** CI's "WCAG 2.2 AA checks badge" job writes it from both React lanes' page scans, and fails when they fail or don't run. The documentation deploy after CI on `main` publishes it with the site those scans checked, at `https://wintermuted-ui.jnyeholt.io/badges/accessibility.json`.
+- **The badge.** Main-push and nightly CI runs write it from both React compatibility lanes' page scans. The badge job still runs when a lane fails or never reports, writes and uploads a failing badge, and keeps the required CI check failed. Pull requests retain focused Storybook, browser, page and palette accessibility checks but do not publish a badge. The documentation deploy publishes the main or nightly badge with the site those scans checked, at `https://wintermuted-ui.jnyeholt.io/badges/accessibility.json`.
 - **Exclusions.** To exempt one element from one rule, link the issue that tracks the barrier next to the exemption. There are none today.
 - **Keep this statement current** in the pull request that changes what the checks cover, fixes a known limitation or records a manual check, and update "Last updated".
