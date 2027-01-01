@@ -87,7 +87,10 @@ for (const engine of engines) {
         );
         const home = list.getByRole("link", { name: "jnyeholt.io" });
         assert.equal(await home.getAttribute("href"), "https://jnyeholt.io/");
-        await list.locator("a").nth((await list.locator("a").count()) - 2).focus();
+        await list
+          .locator("a")
+          .nth((await list.locator("a").count()) - 2)
+          .focus();
         await page.keyboard.press("Tab");
         assert.equal(await home.evaluate((element) => element.matches(":focus")), true, size);
         await page.keyboard.press("Escape");

@@ -82,10 +82,7 @@ test("the button opens and closes the built-in list, with icons and the current 
   button.click();
   assert.equal(list.hidden, false);
   assert.equal(button.getAttribute("aria-expanded"), "true");
-  assert.deepEqual(
-    names(list),
-    [...builtInApps.map(({ name }) => name), "jnyeholt.io"],
-  );
+  assert.deepEqual(names(list), [...builtInApps.map(({ name }) => name), "jnyeholt.io"]);
   const home = list.querySelector("li:last-child a");
   assert.equal(home.href, "https://jnyeholt.io/");
   assert.equal(home.getAttribute("translate"), "no");
