@@ -212,12 +212,17 @@ npx nx pack ui-react-select
 
 The theme needs no CSS compilation. React's build compiles TypeScript/TSX to ESM and generates declarations in `dist/packages/ui-react`, without bundling peers. Vite builds every showcase HTML page into `dist/packages/showcase/showcase`, using relative URLs compatible with nested previews. Workspace dependencies and shared configuration participate in Nx cache invalidation.
 
-CI owns lint, typecheck, and build validation. Every pull request and push to
-`main` runs the [CI workflow](../.github/workflows/ci.yml), with no paths filter.
-It runs the Lint, React package compatibility and package size workflows as
-reusable workflows, runs `npm run build` and `npm test` on Node.js 24, and ends in
-a job named `CI` that fails unless every other job succeeded or was skipped. `CI`
-is the one check the `main` ruleset requires, as
+CI owns lint, typecheck, and build validation. Every pull request, push to
+`main`, and nightly schedule runs the [CI workflow](../.github/workflows/ci.yml),
+with no paths filter. Pull requests run Lint, package sizes, the Node.js 24
+`npm run build` and `npm test`, and the focused React workflow for build,
+typecheck, browser behavior, Storybook accessibility and showcase axe scans.
+The full React 18/19 compatibility matrix runs on pushes to `main` and nightly;
+Auto Release keeps its own full compatibility gate. A manual CI dispatch on a
+non-main branch uses the focused React workflow. The required `CI` job checks
+that the event's validation lane succeeded and that no other job failed; a
+skipped required lane cannot make the result green. `CI` is the one check the
+`main` ruleset requires, as
 [corpo ADR 0004](https://github.com/wintermuted/corpo/blob/main/docs/adr/0004-keep-pull-requests-and-default-branches-green-grouping-runs-by-pull-request.md)
 describes, so add new PR jobs to its `needs`. A new push to a pull request cancels
 that pull request's older CI run; a run on `main` is never cancelled once it starts.
@@ -298,14 +303,14 @@ records the standard's adoption. Any failing layer fails CI. The
 checks cover, the last manual check, and the known limitations, one for each
 open barrier issue.
 
-| Layer             | What CI checks                                                                                                                                                                                                                                                             | Where                                                                                                                                        | Workflow                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Static JSX lint   | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook                                                                                                                              | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility)                                       | Lint: `npm run test:lint-a11y`, `npm run lint:a11y`                              |
-| Storybook         | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks)         | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan                                                                        | React package compatibility: `npm run test:storybook`                            |
-| Showcase pages    | An axe scan of every page registered in `packages/showcase/src/site.config.mjs`, in light and dark themes at 1280 px, against the built site; plus axe scans of selected pages and sections across viewports and, for overlays, Chromium, Firefox and WebKit               | `browser-tests/every-page/axe.test.js` runs the full scan; the others are `browser-tests/*.test.js`. Both use `browser-tests/helpers/axe.js` | React package compatibility: `npm run test:showcase-axe`, `npm run test:browser` |
-| Showcase palettes | An axe scan of each Theme menu palette other than the default, in light and dark themes at 1280 px, on the built home, code block, tables, forms and feedback pages; plus a contrast check of every palette's text, accent, status and slider-value colors on its surfaces | `browser-tests/every-page/palettes.test.js` and `tests/showcase-palette-contrast.test.js`                                                    | React package compatibility: `npm run test:showcase-palettes`; Test: `npm test`  |
-| Behavior          | Accessible names, keyboard behavior and native state in source tests for each React component                                                                                                                                                                              | `tests/react/*.test.js`                                                                                                                      | React package compatibility                                                      |
-| Visual            | Reviewed screenshot baselines of selected stories                                                                                                                                                                                                                          | `packages/storybook/visual`                                                                                                                  | React package compatibility: `npm run test:visual`                               |
+| Layer             | What CI checks                                                                                                                                                                                                                                                             | Where                                                                                                                                        | Workflow                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Static JSX lint   | The standard's 27 `jsx-a11y` error rules on core React, the select adapter, the React runtime wrappers, showcase React examples and Storybook                                                                                                                              | `.oxlintrc.a11y.json`, extended by `.oxlintrc.json`; see [static accessibility](#static-accessibility)                                       | Lint: `npm run test:lint-a11y`, `npm run lint:a11y`                                                         |
+| Storybook         | An axe scan of every story in the built `index.json`, in light and dark themes, plus keyboard interactions and named axe cases for the stories and states in the [coverage tables](../packages/storybook/README.md#automated-interaction-and-accessibility-checks)         | `packages/storybook/tests`; `every-story.test.mjs` runs the full scan                                                                        | Focused PR checks and full React package compatibility: `npm run test:storybook`                            |
+| Showcase pages    | An axe scan of every page registered in `packages/showcase/src/site.config.mjs`, in light and dark themes at 1280 px, against the built site; plus axe scans of selected pages and sections across viewports and, for overlays, Chromium, Firefox and WebKit               | `browser-tests/every-page/axe.test.js` runs the full scan; the others are `browser-tests/*.test.js`. Both use `browser-tests/helpers/axe.js` | Focused PR checks and full React package compatibility: `npm run test:showcase-axe`, `npm run test:browser` |
+| Showcase palettes | An axe scan of each Theme menu palette other than the default, in light and dark themes at 1280 px, on the built home, code block, tables, forms and feedback pages; plus a contrast check of every palette's text, accent, status and slider-value colors on its surfaces | `browser-tests/every-page/palettes.test.js` and `tests/showcase-palette-contrast.test.js`                                                    | Focused PR checks and full React package compatibility: `npm run test:showcase-palettes`; Test: `npm test`  |
+| Behavior          | Accessible names, keyboard behavior and native state in source tests for each React component                                                                                                                                                                              | `tests/react/*.test.js`                                                                                                                      | Node 24 `npm test` on PRs and main; full React package compatibility on main/nightly                        |
+| Visual            | Reviewed screenshot baselines of selected stories                                                                                                                                                                                                                          | `packages/storybook/visual`                                                                                                                  | Full React package compatibility on main/nightly and Auto Release: `npm run test:visual`                    |
 
 Every axe scan selects the tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and
 `wcag22aa`, and explicitly enables `target-size` (2.5.8), which axe-core 4.14.1
@@ -363,12 +368,15 @@ reader, 200% zoom and 320px reflow, reduced motion, and contrast in every theme.
 
 **WCAG checks badge.** `npm run test:showcase-axe` also writes
 `test-results/showcase-axe.json` through `scripts/showcase-axe-reporter.mjs`.
-CI's "WCAG 2.2 AA checks badge" job reads both React lanes' reports and writes
-the [standard's endpoint badge](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md#endpoint-badge)
-with `scripts/showcase-axe-badge.mjs`. It fails when a scan fails, no scans
-ran, or the scan run errored, on pull requests as well as on `main`. Production
-deploys publish it at `badges/accessibility.json`, with the site those
-scans checked; see [Documentation deployments](#documentation-deployments).
+The full CI matrix on `main` and nightly writes a report for each React lane.
+CI's "WCAG 2.2 AA checks badge" job reads both and writes the
+[standard's endpoint badge](https://github.com/wintermuted/corpo/blob/main/accessibility/STANDARD.md#endpoint-badge)
+with `scripts/showcase-axe-badge.mjs`. The job still runs when compatibility
+fails: missing reports create and upload a failing "no scans ran" badge, and
+the required CI check remains failed. The focused PR workflow runs the page and
+palette scans but does not publish a badge; previews have none. Production
+deploys publish the badge from the CI run for the site they build, whether its
+scans passed or failed; see [Documentation deployments](#documentation-deployments).
 
 **Known gaps.** What the checks don't cover is listed at the end of the
 statement's [Automated checks](accessibility.md#automated-checks), and barriers
@@ -542,7 +550,7 @@ These Bash helpers resolve relative paths from the invoking directory and link t
 
 `deploy-showcase-pages.yml` ("Deploy Documentation") builds the documentation site and deploys `main`'s to the `wintermuted-ui` Cloudflare Worker at `https://wintermuted-ui.jnyeholt.io/` ([#308](https://github.com/wintermuted/wintermuted-ui/issues/308)), following corpo's [hosting runbook](https://github.com/wintermuted/corpo/blob/main/hosting/README.md) and [ADR 0021](adr/0021-host-the-documentation-on-cloudflare-workers.md). The links in this repository name it: [Showcase](https://wintermuted-ui.jnyeholt.io/showcase/) and [Storybook](https://wintermuted-ui.jnyeholt.io/storybook/). Nothing deploys to the old GitHub Pages address, `https://wintermuted.github.io/wintermuted-ui/`, any more. It shows [a notice](#the-notice-at-the-old-address) that the documentation has moved.
 
-The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/`, `storybook/`, `coverage/`, in production the [WCAG checks badge](#accessibility) at `badges/accessibility.json`, and `releases/`. Production builds and deploys it after CI finishes on each push to `main`, passed or failed, so the site ships with the badge from CI's scans of the same commit. It also deploys after Auto Release and when dispatched from `main`; a run dispatched from another ref builds nothing. Every build sets `SITE_URL` to the new address, previews included, so canonical and `og:url` tags name it.
+The site is one tree in `dist/site/`: the root page and the 404 page, `showcase/`, `storybook/`, `coverage/`, in production the [WCAG checks badge](#accessibility) at `badges/accessibility.json`, and `releases/`. Production builds and deploys it after CI finishes on each push to `main` and each nightly run, passed or failed, so the site ships with the badge from CI's scans of the same commit. It also deploys after Auto Release and when dispatched from `main`; a run dispatched from another ref builds nothing. Every build sets `SITE_URL` to the new address, previews included, so canonical and `og:url` tags name it.
 
 The workflow has four jobs:
 

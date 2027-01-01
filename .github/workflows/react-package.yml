@@ -1,7 +1,7 @@
 name: React package compatibility
 
-# Runs as part of CI (ci.yml) on every pull request and push to main, and as Auto Release's
-# release gate. Dispatch it directly to generate candidate visual baselines.
+# Runs as the full compatibility matrix on main and nightly, and as Auto Release's release gate.
+# Dispatch it directly to generate candidate visual baselines.
 on:
   workflow_call:
   workflow_dispatch:

@@ -302,7 +302,7 @@ Storybook tooling is pinned to 10.6.7; keep core, framework, and addons aligned.
 
 ## CI and static output
 
-The existing React package compatibility workflow builds and typechecks Storybook in its React 18/19 matrix through Nx. Only the React 19 lane uploads the `storybook-static` artifact. Download and extract that artifact, then serve the extracted directory with a static HTTP server; opening its HTML directly from disk is not supported.
+The full React package compatibility workflow builds and typechecks Storybook in its React 18/19 matrix through Nx on main pushes and nightly, and as the Auto Release gate. Focused pull request checks also build Storybook and run its keyboard/accessibility tests. Only the React 19 lane in the full matrix uploads the `storybook-static` artifact. Download and extract that artifact, then serve the extracted directory with a static HTTP server; opening its HTML directly from disk is not supported.
 
 Story/configuration source is checked in strict mode with TypeScript 7. Only this private tooling project's declaration-file checking is skipped: Storybook 10's transitive docgen declarations require the removed TypeScript compiler API, and its React/Vitest declarations also fail independent library checks. Docgen uses `react-docgen`, not the TypeScript compiler plugin. The published React library retains its existing full declaration checks.
 
