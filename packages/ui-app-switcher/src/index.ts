@@ -172,6 +172,8 @@ export function defineAppSwitcher(): void {
     readonly #button = document.createElement("button");
     readonly #nav = document.createElement("nav");
     readonly #list = document.createElement("ul");
+    readonly #home = document.createElement("a");
+    readonly #homeItem = document.createElement("li");
     readonly #nativePopover = typeof this.#nav.showPopover === "function";
     #shown: readonly SwitcherApp[] = [];
 
@@ -202,6 +204,13 @@ export function defineAppSwitcher(): void {
       if (this.#nativePopover) this.#nav.setAttribute("popover", "manual");
       // Safari drops the list role from a list without markers.
       this.#list.setAttribute("role", "list");
+      this.#home.href = "https://jnyeholt.io/";
+      this.#home.textContent = "jnyeholt.io";
+      this.#home.setAttribute("translate", "no");
+      const homeIcon = document.createElement("span");
+      homeIcon.className = "icon";
+      this.#home.prepend(homeIcon);
+      this.#homeItem.append(this.#home);
       this.#nav.append(this.#list);
       this.attachShadow({ mode: "open" }).append(style, this.#button, this.#nav);
 
@@ -270,6 +279,7 @@ export function defineAppSwitcher(): void {
       const apps = this.hasAttribute("built-in-only") ? builtInApps : currentApps;
       if (apps === this.#shown) return;
       this.#shown = apps;
+      const homeFocused = this.shadowRoot?.activeElement === this.#home;
       const focused = (this.shadowRoot?.activeElement as HTMLElement | null)?.dataset.app;
       this.#list.replaceChildren(
         ...apps.map((app) => {
@@ -294,7 +304,12 @@ export function defineAppSwitcher(): void {
           item.append(link);
           return item;
         }),
+        this.#homeItem,
       );
+      if (homeFocused) {
+        this.#home.focus();
+        return;
+      }
       if (focused === undefined) return;
       const links = [...this.#list.querySelectorAll("a")];
       (links.find((link) => link.dataset.app === focused) ?? this.#button).focus();
